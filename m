@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795881257;
-	b=BpXd7X2040ymOOuhVP2s8QHZH0jAc+q1webf3Mr0cmFAIbQnsx+my1AlcyKyzpE0uKC7
-	 jDlZtTLrzvYnzXI7+cYSjFyIFm5bghqsgzrcHG5CBlwgvCUGAubHDq6WyF26HKOX8Tkg3
-	 6rsryUcvo2DtIHLA3uTruIYRIqBenTVDf5uSNIx5tP3tCaOYPndsk8VPaBTRx23v3hivc
-	 YaZMDqJ09u9i7gJhhrGAl41wRf47dimIirq+sIB+v7tN0UgjfQqkiio7dpC7G+yUShsA5
-	 dAtE9peJLC91fdLs6NDkgs04w5oDnO+/ZW5tuE4C9VSEpbU0g+1r44z06iuK8uXgHaQ==
+	t=1795888391;
+	b=lOfq+jOiqoP1JZ93VV/XFx/1WNWrof8l3S3gYD7kIuzZ+la5+FYIZu4C1cxSxb+QjWFt
+	 07uqFJtvM6epmpeMq4fsMePrpjlmg1DbAqw3DMYssKgSIwT0A4p1yXdhJgCsSnYzMSmGK
+	 odWTu/FVCG+BGGWaiX22Rz3uF4Njt5uzuIcE41UIahJmCBBe5pG/62M7vETkOGAFjTYFu
+	 jrU/RdTXTMjXFMfJvVYrDMQHhb6nv8+gCZrENN2nkZsH/ivSqUTWwVzDPxjuNX7Ad6uYW
+	 Ekp1Wzla7LTJYksRgxBxiTD8gO1Cp2TJOGZBffbXcbzv3htOIqUEhuy3/f2itBzT+Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795881257;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=orAW4VA6gXoOYwjgpOWFb0op6zmUyN/G4uA/CQXph88=;
-	b=Rk8eREJxFQD8dKza4lA/zTpyHaUw5Y/BMj2FMEXHyUm/kAwspJvX2Sq1uysUh0JZoqM2
-	 cVSNiXk7z8tKzrpHn/c8V1rNsRcWfrIpaWTJ2gN5CuJneWMXjN5ZpIfHMeCTWVFgitGAy
-	 G47A8rfEEybMhIpN4gBLI1XN8P3znNiQmJNVWrdRXSD6ApdfzJvXycd7KW8SQBefkcyRp
-	 xVxhB0M9bG0TbX28LmdQcUtr0sqdKfXSZcaP0oN4NNS5LF7dir+qmpoY146FYTCesxAss
-	 bs6M2mgJbiK4q3CTtJ0MvWmzrM0rQzso7WgYolNsU1NSm+X/FUsfcYi6HXQU8vCPfDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888391;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=t58Hg6B9PUFx2JLjsNx/WVFf2xI3VnErF2dDmvHEpKM=;
+	b=Lc/Xoje/7bcdZQwq1BQJMsxdew94M3bK2u4a6+Y0UoCx6MH36sVAC5MqbCLcCNfGpmWs
+	 KN1TGDKfdxI5qGEQVN/60BDadLb4LUiA3tC04lcyWirEQnwQ6iFjjTWiTGkATw8rQ9Kku
+	 V2aW/0V/Vv09LNpWbWfnYHgdWw1FmcCjjdW5KLw4dlDzUh9eZZMcPLrniBq5izST4aCv7
+	 gZgETz+JxUapUhw0rFZ/Aw6HdGn0PPNXl1zGcHW7IZWR6hqp3SGfnCEnVG9qCApOuRG11
+	 bAnClcFYPyMK9nhBTDVpMv2khPdJAgidLU28svvnsWwgLStV5ZgFb/nfCClmK3PqalQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KG9nNg7e;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LeYPIL/o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94C4606A327
-	for <linux-s390@vger.kernel.org>; Sat, 28 Nov 2026 15:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94C4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038DE606A329;
+	Sat, 28 Nov 2026 17:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KG9nNg7e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795881254; x=1796140454;
-	bh=orAW4VA6gXoOYwjgpOWFb0op6zmUyN/G4uA/CQXph88=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KG9nNg7eIsyEB56GwR/MwAGEFPbmn2vqbmAvep2ujySievDjG1yx+/z4zhhawEXEn
-	 GREUAvLop5ndNRxXibPy5apzP87h62OFOju/Tcg/ZYS48q4OT5OKmMdUxNCLbMGXiP
-	 cG6iUZZ7ER4YkaILn67Gj5IudkWIKT4FstLGpYUqKZdtX7ooYjQnmWtDjbsqlc8QHY
-	 yST8TMZQcN4mXCc6pCH261blCOu5lWKMfhW1wDmqi7fxAwVMFbVcLHmZVa0iQ8YfF+
-	 VFH8Eo3B8T/84fLsPhJU4tCWpaK9R9/b0eP657M6YIc3pihJQN+ovm2uGH58t+jBHq
-	 O6/vgCndB+GkA==
-Date: Sat, 28 Nov 2026 15:54:10 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Hans Wippel <hwippel@linux.ibm.com>, linux-kernel@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>, Ursula Braun <ubraun@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v6 3/3] net/smc: skip the DMB nocopy accounting until the send buffer is set
-Message-ID: <20261128155407.1427708-1-hexlabsecurity@proton.me>
-In-Reply-To: <179487758596.3136.12928828467382443502@kernel.org>
-References: <20261112-b4-disp-1c8d3a53-v6-3-36a38ae35021@proton.me> <179487758596.3136.12928828467382443502@kernel.org>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: cd7fbe08df8e0d49868652c7f51bf9d63e36efaf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeYPIL/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BF21F00923;
+	Sat, 28 Nov 2026 17:53:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795888390;
+	bh=t58Hg6B9PUFx2JLjsNx/WVFf2xI3VnErF2dDmvHEpKM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LeYPIL/o77ze2i2P29FYMhUqZZShFs890EBnpnL+F72vXi+GBBwlRW7W+A/Z/V7+N
+	 QJy8N5L/tTpDH+mXkka2x4EgDzCOO8BmQDh+Md18IJBbpq766+zIieKDyAbgQLPaXO
+	 qRy+XmLLUlxqz3K5bH6x77rrwfySFdiUQwAtlIL4hqpt9uNjwaqkAOcs/JGSs5W5xJ
+	 HBCUq5BEBt4qZeANuvX4jx1hJ8KcySZB5QVijTAMdIvyHXq4gqWkAcyQpewvuTNSm3
+	 3mfOGeGGfunIDdQ/1vYjDuC/FrgyHALERgJOMYuWtGJxviiOb9XxUpTfKXyY8KRcOr
+	 7T+Sr6MzdP4VQ==
+Subject: Re: [PATCH net v3] net/smc: drop the connection when the peer's
+ failover cursor is impossible
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: wenjia@linux.ibm.com, jaka@linux.ibm.com, alibuda@linux.alibaba.com,
+ tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kapil@presceralabs.ai, stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 17:53:09 +0000
+Message-ID: <179588838919.3135.9363376589664257773@kernel.org>
+In-Reply-To: <20261124173044.591937-1-piyus@iiitd.ac.in>
+References: <20261124173044.591937-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -64,61 +65,221 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, 17 Nov 2026 01:06:25 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The new NULL check only covers the time before
->   smcd_buf_attach().
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Yes. 3/3 removes the NULL deref and nothing else. The cover has the
-rest as the second item under "Not fixed here": the old peer's CDCs are
-still applied to the new connection, and once the sndbuf is attached
-they add to its sndbuf_space. They can also close it during its
-handshake, as the cover says. The MSG_OOB wait you describe follows
-from the consumer cursor they leave in the connection; by inspection,
-not run. 3/6 of the cursor series [1] keeps the send() copy inside the
-send buffer; it doesn't correct sndbuf_space.
+Critical: 0 · High: 1 · Medium: 1 · Low: 2
 
-> - [Medium] The patch stops the NULL dereference, but it keeps processing
->   a CDC that, by the patch's own new comment, can come from the old peer.=
-..
-[...]
-> Is that comparison accurate? A CDC that leaves the consumer cursor alone
-> does not create a cons/tx_curs_fin mismatch.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Right, it isn't the same. A consumer cursor that moved stays in
-local_rx_ctrl.cons, and the new peer's updates are then measured
-against it. The comparison holds only for the flags and the producer
-cursor; the code does not depend on it.
+- [High] In smc_switch_cursor() (net/smc/smc_core.c), the patch's bound
+  does not stop the overflow it says it fixes.
+- [Medium] The new check in smc_switch_cursor() can abort the connection
+  of an honest peer.
+- [Low] The new check in smc_switch_cursor() bounds only the single-wrap
+  diff, and only against a sndbuf-derived limit, so some impossible peer…
+- [Low] The new abort path in smc_switch_cursor() returns after the
+  function has already rewound conn->tx_curs_sent to tx_curs_fin and…
 
-> A CDC that moves the consumer cursor before smcd_buf_attach() cannot come
-> from the real peer. That is the reasoning behind "Nothing of ours can hav=
-e
-> been consumed before the attach".
->
-> Would it be better to drop such a CDC, or to stop reusing a DMB that a
-> previous peer can still signal, instead of applying part of it?
+--
 
-Stop reusing it. That is a series of its own [2]: it stops pooling
-DMBs on nocopy devices, so the next connection gets a new DMB and
-token. Measured on the loopback device, 8 reuse rounds: on net, the
-old peer's CDCs reach the new connection every time; with v3 of [2],
-none does. With it on top of this series, no test reached 3/3's skip.
+net/smc: drop the connection when the peer's failover cursor is impossible
 
-Dropping covers less. Before the attach, a CDC that moves the consumer
-cursor is known not to be the new peer's, and could be dropped whole
-(by inspection, not tried). The rest looks like the new peer's: the old
-peer's CDCs that leave that cursor alone, with its flags and its
-producer cursor, and all it sends after the attach. An SMC-D CDC has no
-token and no sequence number, and smcd_handle_irq() finds the
-connection by the DMB alone.
+This patch adds a check to smc_switch_cursor(). It compares the
+peer-reported consumer cursor advance (diff) against
+sndbuf_desc->len - sndbuf_space. If diff is larger, the connection is
+marked out_of_sync, peer_conn_abort is set and abort_work is queued,
+instead of crediting sndbuf_space and advancing the tx cursors.
 
-[1] https://lore.kernel.org/all/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177=
-@proton.me/
-[2] https://lore.kernel.org/all/20261128-b4-disp-2c190c90-v3-0-c566f64196c8=
-@proton.me/
+Link: https://lore.kernel.org/all/20261122053223.2497832-2-piyus@iiitd.ac.in/
 
-Thanks,
-Bryam
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c1420..ccfc3b1dc8498 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
 
+[ ... ]
+
+> @@ -1069,6 +1070,38 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  		 * fin above, so now prod is smaller than cons. Fix that.
+>  		 */
+>  		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+
+[ ... ]
+
+> +		unconfirmed = conn->sndbuf_desc->len -
+> +			      atomic_read(&conn->sndbuf_space);
+> +		if (diff > max_t(int, unconfirmed, 0)) {
+
+[Severity: High]
+Can sndbuf_space still end up above sndbuf_desc->len with this bound?
+
+unconfirmed is sndbuf_desc->len - sndbuf_space, which is tx_curs_prep -
+tx_curs_fin. That range includes data that was copied into the sndbuf but
+never RDMA-written or announced in any CDC message. A forged cons that
+passes this check can therefore move tx_curs_fin past the cursor of a CDC
+message that is still pending on the old link.
+
+The old QP is still live during the switch.
+smc_llc_process_cli_delete_link() only moves it to error afterwards:
+
+	if (smc_link_downing(&lnk_del->state))
+		smc_switch_conns(lgr, lnk_del, false);
+	smcr_link_clear(lnk_del, true);
+
+So a pending old-link CDC can still complete with wc_status == 0.
+smc_cdc_tx_handler() has no link or ordering filter:
+
+		diff = smc_curs_diff(sndbuf_desc->len,
+				     &cdcpend->conn->tx_curs_fin,
+				     &cdcpend->cursor);
+		...
+		atomic_add(diff, &cdcpend->conn->sndbuf_space);
+
+When the wraps differ, smc_curs_diff() returns
+(size - old->count) + new->count, even if new is behind old.
+
+With len = peer_rmbe_size = 100:
+
+  fin = (0,80), sent = (0,95), prep = (1,10), sndbuf_space = 70
+  pending CDC c1 with cursor (0,95)
+  peer forges cons = (1,10)
+
+  smc_switch_cursor(): diff = 30, unconfirmed = 30, check passes
+    tx_curs_fin = (1,10), sndbuf_space = 100
+  late c1 completion in smc_cdc_tx_handler():
+    diff = (100 - 10) + 95 = 185, sndbuf_space = 285
+
+smc_tx_sendmsg() then computes copylen = min(send_remaining, 285). The
+second memcpy_from_msg() chunk is not bounded, so it writes past the end
+of the send buffer.
+
+Isn't that the same out-of-bounds write this commit is meant to close?
+
+A same-wrap variant also over-credits. The late completion credits 0 and
+moves tx_curs_fin back to c1's cursor. The switch's own validation CDC
+then credits the same range a second time.
+
+The changelog describes the remaining race as one that "needs a completion
+to land in the window rather than a hostile cursor". In this case the
+completion can land at any point between the switch and smcr_link_clear(),
+and the peer chooses the cursor.
+
+Would the bound need to be tied to data that was actually sent, rather
+than prepared? Would old-link completions also need to be filtered or
+serialised against the switch?
+
+[Severity: Medium]
+Could this check also abort a connection with an honest peer?
+
+diff comes from fin, which is snapshotted from local_tx_ctrl_fin at the
+top of smc_switch_cursor(). unconfirmed comes from a later atomic_read()
+of sndbuf_space.
+
+smc_switch_cursor() runs only under conn->send_lock, which
+smc_switch_conns() takes. smc_cdc_tx_handler() runs under bh_lock_sock()
+and never takes send_lock. It also credits sndbuf_space before it updates
+local_tx_ctrl_fin:
+
+		atomic_add(diff, &cdcpend->conn->sndbuf_space);
+		...
+		smc_curs_copy(&conn->local_tx_ctrl_fin, &cdcpend->p_cursor,
+			      conn);
+
+Take an idle connection where prep == sent, the peer has consumed
+everything (cons == prod), and the last CDC completion is still pending
+on the old link, so fin < cons. If that completion's atomic_add() lands
+between the fin snapshot and the atomic_read(), sndbuf_space becomes len
+and unconfirmed becomes 0, while diff = cons - fin is still > 0.
+
+The new branch then sets out_of_sync and peer_conn_abort and queues
+abort_work during an ordinary link deletion. Doesn't that contradict "for
+a correct peer neither path is reached" in the commit message?
+
+The race between the switch and old-link completions existed before this
+patch, where it double-credited sndbuf_space, and the changelog defers it.
+Aborting a correct peer's connection is new with this check, though.
+
+[Severity: Low]
+Does this check catch every impossible cursor?
+
+smc_cdc_cursor_to_host() accepts any larger wrap and does not check
+cons.count against peer_rmbe_size. smc_curs_diff() treats any wrap
+mismatch as exactly one wrap.
+
+Take peer_rmbe_size = 100, fin = (0,90) and cons = (2,5). diff is 15,
+which passes whenever 15 or more bytes are unconfirmed. Afterwards
+prod = (1,5) and cons = (2,5), so smc_write_space() returns 0.
+smc_tx_rdma_writes() then returns early on "rmbespace <= 0", and prod
+stays a full wrap behind cons. That is the stalled state the commit
+message gives as the reason not to cap diff.
+
+diff is also in peer RMB units, but it is compared against a sndbuf
+amount. When sndbuf_desc->len > peer_rmbe_size, a diff in
+(peer_rmbe_size, unconfirmed] passes. smc_curs_add(conn->peer_rmbe_size,
+&conn->local_tx_ctrl.prod, diff) subtracts the size only once, so
+prod.count can stay at or above peer_rmbe_size. smc_tx_rdma_writes() then
+uses it as the destination offset:
+
+	dst_off = prod.count;
+	if (prod.wrap == cons.wrap) {
+		dst_len = min_t(size_t,
+				conn->peer_rmbe_size - prod.count, len);
+
+Here the subtraction wraps, and the RDMA write goes past the end of the
+peer's RMBE.
+
+The local sndbuf cursors stay in range in both cases, so only the
+misbehaving peer's own connection is affected. Would also rejecting
+cons.wrap > fin.wrap + 1 and diff > peer_rmbe_size make the check match
+its stated rationale?
+
+> +			conn->out_of_sync = 1;	/* prevent any further receives */
+> +			conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+> +			smc_wr_tx_put_slot(conn->lnk,
+> +					   (struct smc_wr_tx_pend_priv *)pend);
+> +			sock_hold(&smc->sk); /* sock_put in abort_work */
+> +			if (!queue_work(smc_close_wq, &conn->abort_work))
+> +				sock_put(&smc->sk);
+> +			return 0;
+> +		}
+
+[Severity: Low]
+Are the cursors really left alone on this abort path?
+smc_switch_cursor() has already rewound them before the check:
+
+	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+	/* set prod cursor to old state, enforce tx_rdma_writes() */
+	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
+
+The early return also skips the recalculation:
+
+	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
+
+conn->killed is set only later, when smc_conn_abort_work() runs
+smc_conn_kill() after lock_sock(). smc_tx_sndbuf_nonempty() checks only:
+
+	if (conn->killed ||
+	    conn->local_rx_ctrl.conn_state_flags.peer_conn_abort) {
+
+This path sets neither of those. It sets out_of_sync and the
+local_tx_ctrl flag.
+
+Until abort_work runs, could smc_tx_sendmsg(), smc_tx_pending() or the
+release_cb path reach smcr_tx_sndbuf_nonempty() on the new link with the
+rewound prod and a stale peer_rmbe_space? That would rewrite data that
+was already sent at dst_off = fin.count, and send a CDC whose prod is
+behind the peer's cons.
+
+This conflicts with "and leave the cursors alone" and "Dropping the
+connection has no such state to get wrong" in the commit message. Would
+running the check before the cursors are rewound avoid it?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124173044.591937-1-piyus%40iiitd.ac.in
