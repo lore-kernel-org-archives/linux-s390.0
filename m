@@ -1,61 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795889862;
-	b=SwFkJ0WUfPiFhWLWyKjHl0v/hr0f1MIW4H7YLj4uJ2j+hjIqkfEPdTmzXsYL0Zwlpavv
-	 GdLzSn+5C7t9tIHFSKQO2MVj3IgU2nlqM8cFTIJ93VF3ubIrmfvB29zoLq+h/s+FVcAHM
-	 1IYX8lY2t1n+wEgu4bP09HtoWBLktnGWJAXQo7v3ftEmolYhNtStm33XRmIFP+AaZc8+Z
-	 2E/hcjm/bX5zjhiKUlqrfyH0a0ZMMjjOt7ioenVXEIJK0tjyLxm8rQbfJYU8k8xo9LypD
-	 pQKvbdNKXiBa6ImOekUtUiwx9fMjMZvPfzp/QPZcoyM9+Xlioh6oPh/ySTshE7LRpcw==
+	t=1795893453;
+	b=dVumSnlRHvd/+4ek01Lx8ml8JDK8an/UO52OlPbvdXXwVMVxXAvqcOnb3BX/oSLKlFl6
+	 hqSs8kgibaNOjyHsED7nq9BehVXFz48OkU/V8h+xtXATzz+Es+XWfNBoQF42Ftd11y4EL
+	 xbSReB37EsmWOcG2kh8aNjTXfs/kV0jtwKLW43G6/M0mKRWMLzHVAWUJgqFFMuvXi6Lgq
+	 koIwvA3urzl7bGE0LwivZLRZNpIoKlnNeppaGx/DMw2Za4blJqkp24otyUsMIhOslYTC+
+	 0nwJl5Sbroa+eIC2EZGXNtFt0gEqFZoRKQA0JO7sbeWo3cBa7Ly4r2TiI9z2+UyzHOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795889862;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
-	b=y83U6wp0T89fHGCgOfUGlV9UHetZ29ofSWFE4cRAmMe9lpTVPCSe6Cd4YwpesIVxpl4u
-	 rvN7UcaRZzdb8VczSlFoykpI+0oKMFipm9C3vLublXvy0XYT7KpJ7Ndf0JU6/5BSZU/+F
-	 NmCx/rimoQ9ixYORmuRv9wfeS34UUoZV5ouxSRpnat+eHSl1eBSQ3gREO3fLfLmfFugBr
-	 NV6hSReBY6xUEljKebQL0mU8HrDGoWf6W/Cr4w3EMZMbrhB4j6KmKZAZsh2+Wlpnxmfyu
-	 RIKFuGNZxqj+SPWEAL2gGBwtkis/KCN9mEpassbdtomcDaq27CY3+4X2/ZGjvjo/xCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795893453;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+	b=IqArwcvuh0/d7GiiFdCmI9v8Xch95gK7A3dpTsDj+4ocRhl3iq/4k4FcQ6SVv1XDOA69
+	 C65dnNBZSI2hPRONdBAjosBuLy8h5k++JeRNaOlADFiTd6dFRZMYsxGGrSWQxk4PAKn23
+	 n5KyV8w87UNx6RkgSEsb8eG+qKgKM37Jz7y9WWDq0NRhExLaWN4K6rA+f7/PGwgkSAhdZ
+	 ePtf8XC3cc8j9CoPQRxxYiPdH/qYAd/sj4ky9SNyIXErsCzH7HiBgPaT+NJgycwJGY42u
+	 9/cB+pIsYaixf0B/gzG8MvCvevyeXDiPSHt9YQi5vJR6ODV1Y9Zn+y90cfQQnwxQpNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E47606A31C;
-	Sat, 28 Nov 2026 18:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98000606A321
+	for <linux-s390@vger.kernel.org>; Sat, 28 Nov 2026 19:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98000606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF461F00897;
-	Sat, 28 Nov 2026 18:17:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795889861;
-	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QPPOsXkSK7ugcz0Fu71I9XF37uIkWIs5HzufIFmcmOMq4/27XFFN95o47G8YSWTaA
-	 xQC6Km6ErfPsjr8XX7zIvyT9zyc9jtJ9Sb4P6ThRMLyKZ0Q6E5OXfG2FDNqmxBaNXA
-	 8/+TVKgdpRJdQolucSbw95cIL8DfOetZfX5U1XWI1E6/fnx0AbvmCTBRqG2GR02k65
-	 UOnxKTYERLb6OACKFCooCBoc5mtJn9hNNArprCl/GGooOmNa7LaKRXOkJVd9fCI0iQ
-	 R8yHx3XIRQE+WR0xAmGfx0Wuxt4SnAkE7qurjCkzKdRMUPXtcZc4GpV99YNGrXrEKE
-	 tMnEgbFmHFf/Q==
-Subject: Re: [PATCH net v3] net/smc: bound the DMB-nocopy send-buffer credit
- by what was sent
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: wenjia@linux.ibm.com, jaka@linux.ibm.com, alibuda@linux.alibaba.com,
- tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kapil@presceralabs.ai, stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 18:17:40 +0000
-Message-ID: <179588986049.3135.2340709178320333740@kernel.org>
-In-Reply-To: <20261124180257.622064-1-piyus@iiitd.ac.in>
-References: <20261124180257.622064-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55c4e670fc6so68808331cf.0
+        for <linux-s390@vger.kernel.org>; Sat, 28 Nov 2026 11:17:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795893451; x=1796498251; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+        b=AFJ5oKHusF5vvk5vu+no/sehvZCKlvIrqH7ZP2K0MMpvtA+M4cE2S+Vj+l8t7/IdxR
+         5bG5zIOV6/Q5Gkq849/WPlyqRuihasm4O3ZPDuypd7Boan+h/NcFGU9zK7mtn+Ekie5V
+         g32KHuOp1SBSVkEK9biiUGDlgz+DXcxGqe14UyDL71Ihv1bHYiPwXduIVPacbIV68iz7
+         wwHAL2KlvQRM78YGpdwNe6KNT2zO6eXrRUWGjmRNJMDLWwoD2Na+X0QFbUy/IXWiNP+q
+         +Ae4V3sRfz4VtxiA3cpCRwcQEIxZuDlvw8EaUZJzN70O/cjLUDvMOLfUP06esHrewzRM
+         yXhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795893451; x=1796498251;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+        b=bwRBzp+t7u45sM15T1TdVldqKhLs6ZEfpn+npkQBaXtr6V00QPuaHrS7affbBLkwrN
+         TplRpqIN3xuVFzbRuWvDy/Z3dF06sAC80jupw2jQIzE4mWIGVt3re6s4shfDH/gEKpL6
+         AHj7dlJ/EKFz5qrWblJ7ZEluJPro0voZ6KOrrkluoqu/JX5nAo247cVedzozakSHOpQx
+         fKyf5w2bnEl2UPyoeaQ5deUNHtiV8Pv8GmJqMlKOPeg7SHQimHBk1aUrKyAzosuJOc9K
+         Fek4aWOfMT/VwG8lbgwmSwMSic4DHYjch867eIRaHTHnjU+z3gmbykth1GmZW0p1N0GG
+         GZ0A==
+X-Forwarded-Encrypted: i=1; AL+hErFPQxs/BW70K4DeOP8M2DdPKDgZJ7+nXrjrOc2adfPcSNq0alXrtmMXU5orSLhnBQSNPhgr+KhruDua@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wsEeWbzESjcNXe0O48qR3xZu7pWEhWImuEUwCY16OdrfzXqDv
+	maidrN7nCCMWleOE2sA/siYzMdarikxLhY7T7WHFbzo++kHU84xsL/7ACupbZARGX2s=
+X-Gm-Gg: AZFdTZcMkDJIuXPM00CuKKsjYiI351VfdgkYcxjX5qrcioR+OElbHBY6oN9/f++y1WL
+	v08Bi8FE8ULpt4qO9SuazEATHNWw3FMh+62pK2PDAXrjePrVS+mAQlE7OMsP28mjNoJF2pPbrwO
+	FfmkPba/7fXcSz967FM/9uzV3h5VBmQxHQ5otdJ0TpS3QLUcyVzFvOdUn2dSet9J3hkEpT7vsv5
+	YguIsC19qg47eN6wC35TTssj00OyYhCsOrzk0rqp3ZOQqrhAqrkVju06zivotab569CIfX8K7Vz
+	tdMsQhg+dlazhICGGnw5xhx6O/nqhFbpPg+fNWY/9hZmBLI/GfA5qYrUciMiflT9mrkn/Rl0HeT
+	6BcRNwm0/BzzsKFbQJltsrMrv2XveNUNRWrmKCeBbR/88dPhNF/IABOd4PhGGpnst/uDEnbau+B
+	Ou++ecOQPxp+v6Gh+VsJGEAOE+jIYARGA02IMMwO6x0WQVU/XbM8HlWktC3Ujf7NJwni7Uf9bf8
+	YBkSqtsh5NlyCx3RJM5XAL/jszrmGtJjVB4iEPlAxvmG2gXwF2S+dbMvCvuJ2DFc2u8O+kreBAj
+	rz1tMvT1qnxcwBJd9EsgQuTVbQgpShGCK4N///eteabL59js/HdWGX7xUxHLNrVnoojNHakRZ47
+	+RQ==
+X-Received: by 2002:a05:622a:2446:b0:54f:ba12:8496 with SMTP id d75a77b69052e-55d76a4a16amr483659121cf.46.1795893451625;
+        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a4e3:fb15:aef5:60c7])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884d01csm238698441cf.21.2026.11.28.11.17.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+Date: Sat, 28 Nov 2026 14:17:30 -0500
+Message-ID: <20261128191730.30196-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -65,206 +107,63 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+smc_llc_fill_ext_v2() writes one 16-byte rkey entry per connection in
+the link group into the 8192-byte SMC-Rv2 work-request buffer. The
+count is lgr->conns_num and has no upper bound. After the headers there
+is room for 507 entries, so a count of 508 writes eight bytes past the
+buffer.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+smc_conn_create() checks max_conns and the rtoken bitmap only for the
+server role, and smc_rtoken_add() reuses an rtoken slot when the peer
+repeats an RMB rkey and address, so a client link group isn't limited
+to 255 connections. I didn't run a case where a peer brought a link
+group to 508 connections.
 
-- [Medium] The new bound in smc_cdc_msg_recv_action()
-  (net/smc/smc_cdc.c:381-384) reads the live cursor conn->tx_curs_sent…
-- [Low] The commit message says "smc_switch_cursor() uses the longer
-  distance, but it rewinds tx_curs_sent to tx_curs_fin first and…
-- [Low] The commit message says the problem "is not reachable from a
-  hostile peer today" and that "this is hardening rather than a fix for…
-- [Low] The new block comment in smc_cdc_msg_recv_action()
-  (net/smc/smc_cdc.c:365-380) refers to "the fin <= sent <= prep order…
+Cap the count at SMC_LLC_RKEYS_PER_MSG_V2 (255), the limit that
+smc_llc_save_add_link_rkeys() applies on receive. This changes existing
+behaviour: in a group with more than 255 connections, ADD LINK now
+carries only the first 255 rkeys, and later connections get no rkey on
+the new link.
 
---
+Tested on mainline (7.4.0-rc4) in arm64 QEMU with KASAN and SoftRoCE.
+A test-only change forced a count of 508 and reused one RMB for the
+extra entries, and KASAN reported an 8-byte out-of-bounds write. With
+this patch there was no report, and reverting only the cap brought it
+back. A two-connection SMC-R run with only this patch applied gave no
+KASAN report.
 
-net/smc: bound the DMB-nocopy send-buffer credit by what was sent
+The issue was found by Claude Opus 5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-On the SMC-D DMB-nocopy path, the send-buffer credit taken from the
-peer's consumer cursor in smc_cdc_msg_recv_action() is now bounded by
-the bytes sent but not yet confirmed (tx_curs_fin to tx_curs_sent).
-tx_curs_fin is advanced by the bounded amount instead of being assigned
-the reported cursor.
+Fixes: b4ba4652b3f8 ("net/smc: extend LLC layer for SMC-Rv2")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+A reproducer is available on request.
 
-Link: https://lore.kernel.org/all/179552966151.3135.8162716126718648323@kernel.org/
+ net/smc/smc_llc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> Unlike the failover path in smc_switch_cursor() this is not reachable
-> from a hostile peer today.
-
-[ ... ]
-
-> So this is
-> hardening rather than a fix for an observed attack
-
-[Severity: Low]
-The message describes this as hardening with no in-tree trigger, but it
-also carries:
-
-> Fixes: cc0ab806fc52 ("net/smc: adapt cursor update when sndbuf and peer DMB are merged")
-
-v2 was also posted against net.
-
-The patched branch only runs when smc_ism_support_dmb_nocopy() is true.
-The only provider of support_mmapped_rdmb() is
-drivers/dibs/dibs_loopback.c. The overflow was only reproduced with a
-debug patch that forges the cursor.
-
-Should this go to net-next without the Fixes: tag instead? The maintainers
-will need to decide which tree it targets and whether the tag stays.
-
-> smc_switch_cursor() uses the longer
-> distance, but it rewinds tx_curs_sent to tx_curs_fin first and advances
-> both, so the order holds there; here only tx_curs_fin moves.
-
-[Severity: Low]
-Is this accurate for the tree this patch lands in? In this tree,
-smc_switch_cursor() applies an unbounded diff taken from the peer's
-cursor:
-
-net/smc/smc_core.c:smc_switch_cursor() {
-    ...
-	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
-		...
-		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
-		smc_curs_add(conn->sndbuf_desc->len,
-			     &conn->tx_curs_sent, diff);
-		smc_curs_add(conn->sndbuf_desc->len,
-			     &conn->tx_curs_fin, diff);
-
-		smp_mb__before_atomic();
-		atomic_add(diff, &conn->sndbuf_space);
-    ...
-}
-
-It has no sndbuf_desc->len - sndbuf_space limit. That bound seems to come
-from the companion patch "net/smc: drop the connection when the peer's
-failover cursor is impossible". This commit neither contains that patch
-nor names it as a prerequisite.
-
-Could the sentence be dropped, or could it name the companion patch
-explicitly?
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..ecac93023d327 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-
-[ ... ]
-
-> @@ -361,13 +362,34 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
->  			diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
->  						&conn->tx_curs_fin,
->  						&conn->local_rx_ctrl.cons);
-> +			/* This difference comes from the cursor the peer
-> +			 * reported, which is taken as it arrives.  The peer
-> +			 * can only have consumed what this side actually
-> +			 * sent - smc_tx_rdma_writes() advances tx_curs_sent
-> +			 * together with the producer cursor the peer sees -
-> +			 * so bound it by that and advance tx_curs_fin by the
-> +			 * bounded amount rather than assigning the reported
-> +			 * cursor.  The invariant below then holds by
-> +			 * construction, tx_curs_fin stays inside the send
-> +			 * buffer, and it stays at or behind tx_curs_sent:
-> +			 * bounding by sndbuf_desc->len - sndbuf_space would
-> +			 * also admit bytes that are only PREPARED, which
-> +			 * would move tx_curs_fin past tx_curs_sent and break
-> +			 * the fin <= sent <= prep order the three cursors are
-> +			 * documented with.
-> +			 */
-
-[Severity: Low]
-Where is this order documented? The commit message also says "the
-fin <= sent <= prep order the three cursors are documented with in
-smc.h".
-
-In net/smc/smc.h, struct smc_connection describes each cursor on its own
-and states no ordering between them:
-
-	union smc_host_cursor	tx_curs_prep;	/* tx - prepared data
-						 * snd_max..wmem_alloc
-						 */
-	union smc_host_cursor	tx_curs_sent;	/* tx - sent data
-						 * snd_nxt ?
-						 */
-	union smc_host_cursor	tx_curs_fin;	/* tx - confirmed by peer
-						 * snd-wnd-begin ?
-						 */
-
-Could the order be added to the smc.h struct comment, or stated here as
-its own rule?
-
-> +			unconfirmed = smc_curs_diff(conn->sndbuf_desc->len,
-> +						    &conn->tx_curs_fin,
-> +						    &conn->tx_curs_sent);
-> +			diff_tx = min_t(int, diff_tx, unconfirmed);
-
-[Severity: Medium]
-Can this read of conn->tx_curs_sent tear? smc_curs_diff() loads
-new->wrap and new->count separately. Nothing here takes a snapshot of
-tx_curs_sent, and send_lock is not held.
-
-The writer can run at the same time on another CPU:
-
-smc_tx_sendmsg()                     (lock_sock() owner, slock dropped)
-  smc_tx_sndbuf_nonempty()
-    smcd_tx_sndbuf_nonempty()        (spin_lock_bh(&conn->send_lock))
-      smc_tx_rdma_writes()
-        smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-
-The reader runs as:
-
-smcd_cdc_rx_tsklet()
-  smc_cdc_msg_recv()                 (bh_lock_sock() only)
-    smc_cdc_msg_recv_action()
-
-Take fin = {W, f}, old sent = {W, c1} and new sent = {W+1, c2}, with
-c2 <= f.
-
-If the read sees {W, c2}, unconfirmed is 0 and a valid credit is
-dropped. Neither sndbuf_space nor tx_curs_fin advances, although the peer
-has confirmed those bytes. The credit only comes back on a later CDC that
-moves cons.
-
-If the lost amount is more than half the buffer, the receiver's
-smc_tx_consumer_update() may never send another update. Could a
-unidirectional sender then block in smc_tx_wait() with
-sndbuf_space == 0? This stall was not traced end to end.
-
-If the read sees {W+1, c1}, which needs load reordering, unconfirmed is
->= len. min_t() then does not limit a forged cursor, so the overflow this
-patch closes is open again inside that window.
-
-Other readers of tx_curs_sent outside send_lock take a snapshot first.
-One example is smc_tx_prepared_sends(), which this function calls a few
-lines later:
-
-net/smc/smc_tx.h:smc_tx_prepared_sends() {
-    ...
-	smc_curs_copy(&sent, &conn->tx_curs_sent, conn);
-	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
-	return smc_curs_diff(sndbuf_desc->len, &sent, &prep);
-}
-
-Would it work to take a local snapshot with
-smc_curs_copy(&sent, &conn->tx_curs_sent, conn) and diff against &sent?
-A stale but consistent value should be safe for this bound.
-
-> +
->  			/* increase local sndbuf space and fin_curs */
->  			smp_mb__before_atomic();
->  			atomic_add(diff_tx, &conn->sndbuf_space);
-
-[ ... ]
-
+diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
+index c9ccd8480369ca..9f6ba5f75b8f2b 100644
+--- a/net/smc/smc_llc.c
++++ b/net/smc/smc_llc.c
+@@ -638,7 +638,8 @@ static int smc_llc_fill_ext_v2(struct smc_llc_msg_add_link_v2_ext *ext,
+ 	prim_lnk_idx = link->link_idx;
+ 	lnk_idx = link_new->link_idx;
+ 	down_write(&lgr->rmbs_lock);
+-	ext->num_rkeys = lgr->conns_num;
++	ext->num_rkeys = min_t(unsigned int, lgr->conns_num,
++			       SMC_LLC_RKEYS_PER_MSG_V2);
+ 	if (!ext->num_rkeys)
+ 		goto out;
+ 	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124180257.622064-1-piyus%40iiitd.ac.in
+2.53.0
+
