@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795845137;
-	b=yWf+A+oF8nMBZl+AIV6+k5zKU3EyBxh92iMcSZMrHMJzxM30TLlUN1kf1hqOnu29BRZQ
-	 XuB8X7qf1wOb3PHVnoy/EZs0pQIX2ivhGU+dT6jYElBGVv+N8BP6DvnfA00EddxHmOctQ
-	 dRMzE0RpmHd8Wc47UbLepRrFFmjj8OzHX85TXS29rUWlqinABmldgESB5fDHTSdG3AJRR
-	 yVnEnzg0RqUcbl+GD+RCfTWQ4YUsHKT9XqBufzJDJaT9pjNv95HvY859j9fmG7lWVYApp
-	 KYGhORYRo66Bliy8tWK+Sg2FdYz9fWsOULCjEtpSiPrfWW0NEyDhpdx09OVKREnPWag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795845137;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ab+lSdPJaU2a4nuLI1R1HyzlOGrxxkzdOiE4XIkUwes=;
-	b=kShKM2pFmDyXUu+MBEGaKEIaIDZXLjfxzKH+3+GVZxpgxWGEKLOwnrp40vGvaQa2KK40
-	 JMLmyTy+qGP3A5/Kf6V3MPUtpb5VmqTEt8NiLWDACI+hjgbUuVV8v9g3gD7BdmfFfqQsx
-	 KSSzsjjIZYOxyGJ4ua7whNkY1ln0v88p9qbwA/kIxDqCyMDwDdEEHyOw75Vf+TP68pfsK
-	 5aYbTQf90W9iU6Pwy2YdCppz/+lcpUJ1XwtBZrNxaYmBbYUj7K6Il845fFiLMeBWH4lx6
-	 tA3+t0TJbRFkPDF/B+90k5QPxMWinrO4vgtt6cJI3+c7/F7sRBFdL7SiLFOXNcwCQpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="BRy8Gr/g";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795875825;
+	b=e4IZDvvNFqlQGNZYQn+VFc3TzFoXo/2Bjfu1YUNiLfcMbDVWxCW7iQevrvn/6dEVW71a
+	 3RG0cJ3wVzwpOo+InNN8fYmgWWNFn6xdKlkJtGmtybnHFyPSxdkXkJvatQWzW2PDs1Htw
+	 uzld89OFHLsaZ03SJZtEM1LEiidL6R7Kgr/7Qrg6TP7e62dXNYOCHgHHeYKGRtjpZ2qUO
+	 wZefEEWuir41RyAAACJa5J99z+mOnRNd9afqYry9cxvPGS6bYXQq8vcLlPn6Cc2GbMTR5
+	 xZg8RwSdGTVVkkT+YLKZGtFpLrEvaeW21S912hNWAbKCjZOQCv9iS+GuwwImtPJ5PiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875825;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6WavpcbGIkMg579M2AEaAzrW7M4pV/z+6EVYUJ9118I=;
+	b=0aGscmUEXBZ29cUiysq4KkVh7NtyaQ//MFgGVoY7s8fBGJWM7qbFhSlP3Xhq3wMHA4sW
+	 6JKYPsGpUFBaUBMeIhr/JNAjpRlNl3XNKemmbvHogCeOeuPOvdbP+KiHU3IKIYTC/AgQR
+	 CfSD5BeXmRlziwSBk1ZRvLSyHHMNPL5W5UMi5meTDSwh+hCmLrOwmXKgoyQcIk1AiiYPg
+	 3tEnBFT9PQ63dMfB4Z9cnFWHW4J99BWfgszunnjy6YzZo7UAxYBjgCGRpJNPmGVYYiNDG
+	 ArLykuVb6dVrt4cP7x6/UZnasSpA+fS8VKinc2jNOlT80D8JPo/EedtTIVRgaYJmlUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpZj0qLL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EDE606A31C
-	for <linux-s390@vger.kernel.org>; Sat, 28 Nov 2026 05:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EDE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C24606A31C;
+	Sat, 28 Nov 2026 14:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BRy8Gr/g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795845136; x=1827381136;
-  h=date:from:to:cc:subject:message-id;
-  bh=/MeIyFIjjUYrlGHYXOz9kG56tnOateDy4/A4wCUYnO0=;
-  b=BRy8Gr/gvKfG4RSQQ7IG6ZxvXiwlIo8VBcgtGYlUtzPE59VxLUFgMyFi
-   RnlOxv7eyeFAqeC4Iy1XTtaXJ2ng/WyZkyBga/SY8hDe2IF4KmhKXPeJq
-   4cfpRKzdcJ/W2MVjnE3S/uwmtaR+7zpqVZ2ZCymthrcT6+bUtN7S1AAEc
-   Z5TSK7tYwimAAfRBxCympOxd99XDbDNkqp1/D5gWxgq/YVrCiT5u/ZimQ
-   m80TGY0jT4Teo75HaebOi+OJUp9Qh1X3mGesFy9+okUDwMT85ZoZn2Ljp
-   qdgJtVgZY/AZaIlCpiZgON9z22nKc8JVUPZnUf0EJesxdm0eBqnOGIyvZ
-   g==;
-X-CSE-ConnectionGUID: z3a8hE2wRb+BnkdfA/NwOQ==
-X-CSE-MsgGUID: RalheOq4Spil9Ajiy7uxhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11979"; a="4761306"
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4761306"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Nov 2026 21:52:16 -0800
-X-CSE-ConnectionGUID: BwOIQU14TH6r2+JfsC6IIA==
-X-CSE-MsgGUID: UAyH73qMTYy3xqEW1qmXeA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="12513993"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 27 Nov 2026 21:52:14 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXBM3-000000000WQ-3toi;
-	Sat, 28 Nov 2026 05:52:11 +0000
-Date: Sat, 28 Nov 2026 06:52:07 +0100
-From: kernel test robot <lkp@intel.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-s390@vger.kernel.org,
- Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [s390:for-next 2/3] arch/s390/kernel/machine_kexec.c:162:17:
- warning: ignoring return value of 'set_memory_ro' declared with attribute
- 'warn_unused_result'
-Message-ID: <20261128064234.Tufw6OTb-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpZj0qLL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795875824;
+	b=TrAHSlsR/uVMjNlPhxjhqW1QSjYBLKS1/VDwAzYT+XGMihYW55+3qMQExOrrptKvyprN
+	 eoaIHEMHJ5pR35VH/nzGlkrVZWGwJicaFiMLQvhXDJb1hT5LDG8RAa2RdGVz88rxOSlv7
+	 dtVHPaw61tpQHYzRc+E7nX2c5Y2tx77hiLvZOMsJI7/W7z4oUUHNuujV9YPYxtANJ/M6s
+	 Gv0955hSKJb/OLdSGxY1YQ0CJu1bxGiwCzmJiADT20SwjD5xmhA5JVcTk38JesenJf5Zh
+	 c3QDkRMLKvwVxaVVofLlGQ0Cg06sy+H2HRjH3TS6RscOUlE8QBVmrosLeb8BW8RX8ag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795875824;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6WavpcbGIkMg579M2AEaAzrW7M4pV/z+6EVYUJ9118I=;
+	b=FqB070GfAJDT52eUlaadblqpm8z76J45Jfa1Dbg7fQfhf18aivEZAVBFo9Tkinx3Verk
+	 o17jQfmo+MsUQtT4D3LVCRO8nBz7jdq11NgBh1pLzuEOyT3qLPCY8YVc5tAt19ZzQrjle
+	 LRi+uCf2O1OHcdcm+2Gi5z78qG9th7rahH3S+6ci86j5lY0TmpyDO9Hk7wlKKzvOQwa7n
+	 1g5N6eYUrhJv/c2c8CQinP/MD6qw9vjoVt06oMOAC9bpOgKCZUecThsNmdtmOjcbZjtbP
+	 w//6otfdYGc4KvDnUTtn7fT5nKmNAV/cWwoSxZ0WkszyfbJlgzGx5cWTFWlTYcyDLkg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20D471F000C1;
+	Sat, 28 Nov 2026 14:23:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795875824;
+	bh=6WavpcbGIkMg579M2AEaAzrW7M4pV/z+6EVYUJ9118I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kpZj0qLLErGr0QJOSUANO9x4nKSYmamYxK3cj40DaOm1kHpZsCQ4doTtqZyWnSPbw
+	 MLfAJSZd573LWTv+xRqR6TCPJO4sJwqOTTN9V3sQSXPLs26r2CQSJHBm+Hf0159JF/
+	 c0UKmA+MovbF+TaLDGlalFnLTpbH9rnOHyU0hsFot9qmXRGlYIkc34zubdb1Bl2NDy
+	 XQTdop62jgjfbsSfCsGqDwjBdutaPir0tue2UY5cyMvTIpghH7k0Qpd9lR/7wa5L6g
+	 ke5h7KtME5V9QKU/nOIJt6j21qw6KVVI1tDU8EabMQGL4LEH9LP+PqPjUclaFOrG9A
+	 5eueTOz2GxeNg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9FA244E105;
+	Sat, 28 Nov 2026 14:23:43 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sat, 28 Nov 2026 09:23:43 -0500
+Subject: [PATCH net v2 1/6] net/smc: take the socket spinlock across the
+ failover cursor switch
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -81,57 +82,90 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-b4-disp-360e65c5-v2-1-d9c05004d430@proton.me>
+References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me>
+In-Reply-To: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, 
+ "D. Wythe" <alibuda@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>
+Cc: Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
+ Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
+ Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, 
+ linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, 
+ Ursula Braun <ubraun@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, 
+ Wenjia Zhang <wenjia@linux.ibm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795875822; l=2185;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=cCRiCnC+YxlLo6QXNZaXzgExyAfy7EI8Muf90INS40o=;
+ b=C6qvcvFSAcXZffJqvFJgzwgIOhyM3GxuDlJEJ0VOW/BR2S1BtzC1u/HqPJhlBQCWHcWGbM1+0
+ 6n37hGBM5fGDIdIrDNYrIy733Uh2tByRn+tBjxQTWVCaERWBxIpJEh/
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git for-next
-head:   e8f20a7b5952e0d5f12f11af4966092242ce7f81
-commit: fd5d165900beb00e33763af707cb9be32367e217 [2/3] Merge branch 'features' into for-next
-config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261128/20261128064234.Tufw6OTb-lkp@intel.com/config)
-compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261128/20261128064234.Tufw6OTb-lkp@intel.com/reproduce)
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261128064234.Tufw6OTb-lkp@intel.com/
+smc_switch_cursor() rewrites the send cursors, sndbuf_space and
+peer_rmbe_space under send_lock only. smc_cdc_tx_handler() updates
+tx_curs_fin, local_tx_ctrl_fin and sndbuf_space, and
+smc_cdc_msg_recv_action() updates the peer's consumer cursor and
+peer_rmbe_space, under bh_lock_sock(). A CDC completion handled during a
+link switch can credit its bytes twice and leave tx_curs_fin ahead of
+tx_curs_sent, or leave tx_curs_sent and the producer cursor out of step,
+so the resend writes at the wrong RMB offset. A CDC received at the same
+time can be counted twice in peer_rmbe_space.
 
-All warnings (new ones prefixed by >>):
+Take bh_lock_sock() around the link change and the cursor switch, in
+the order the receive path already uses (the socket spinlock, then
+send_lock).
 
-   arch/s390/kernel/machine_kexec.c: In function 'crash_protect_pages':
->> arch/s390/kernel/machine_kexec.c:162:17: warning: ignoring return value of 'set_memory_ro' declared with attribute 'warn_unused_result' [-Wunused-result]
-     162 |                 set_memory_ro(addr, size >> PAGE_SHIFT);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> arch/s390/kernel/machine_kexec.c:164:17: warning: ignoring return value of 'set_memory_rw' declared with attribute 'warn_unused_result' [-Wunused-result]
-     164 |                 set_memory_rw(addr, size >> PAGE_SHIFT);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+ net/smc/smc_core.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-
-vim +162 arch/s390/kernel/machine_kexec.c
-
-2d0af2247906cf Heiko Carstens            2016-05-31  151  
-4e042af463f806 Heiko Carstens            2016-05-31  152  static void crash_protect_pages(int protect)
-dab7a7b1538fec Michael Holzheu           2011-10-30  153  {
-a07bc01bec2337 Mike Rapoport (Microsoft  2026-11-17  154) 	unsigned long addr, size;
-21f8d19ddeb3c0 Heiko Carstens            2026-11-18  155  	int rc;
-dab7a7b1538fec Michael Holzheu           2011-10-30  156  
-4e042af463f806 Heiko Carstens            2016-05-31  157  	if (!crashk_res.end)
-4e042af463f806 Heiko Carstens            2016-05-31  158  		return;
-a07bc01bec2337 Mike Rapoport (Microsoft  2026-11-17  159) 	addr = (unsigned long)__va(crashk_res.start);
-4e042af463f806 Heiko Carstens            2016-05-31  160  	size = resource_size(&crashk_res);
-4e042af463f806 Heiko Carstens            2016-05-31  161  	if (protect)
-a07bc01bec2337 Mike Rapoport (Microsoft  2026-11-17 @162) 		set_memory_ro(addr, size >> PAGE_SHIFT);
-a9fbf1a53836d4 Michael Holzheu           2012-05-18  163  	else
-a07bc01bec2337 Mike Rapoport (Microsoft  2026-11-17 @164) 		set_memory_rw(addr, size >> PAGE_SHIFT);
-21f8d19ddeb3c0 Heiko Carstens            2026-11-18  165  	if (rc)
-21f8d19ddeb3c0 Heiko Carstens            2026-11-18  166  		pr_warn("Failed to %sprotect crashkernel memory: %d\n",	protect ? "" : "un", rc);
-dab7a7b1538fec Michael Holzheu           2011-10-30  167  }
-dab7a7b1538fec Michael Holzheu           2011-10-30  168  
-
-:::::: The code at line 162 was first introduced by commit
-:::::: a07bc01bec2337151166442b15047b8861c4b23e s390/kdump: Write protect the crash kernel memory by its virtual address
-
-:::::: TO: Mike Rapoport (Microsoft) <rppt@kernel.org>
-:::::: CC: Alexander Gordeev <agordeev@linux.ibm.com>
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..73e86100e6db 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1171,11 +1171,18 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
+ 		/* pre-fetch buffer outside of send_lock, might sleep */
+ 		rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
+ 		if (!rc) {
+-			/* avoid race with smcr_tx_sndbuf_nonempty() */
+-			spin_lock_bh(&conn->send_lock);
++			/* the CDC completion handler and the receive path
++			 * update the same cursors under the socket's spinlock,
++			 * smcr_tx_sndbuf_nonempty() under send_lock
++			 */
++			local_bh_disable();
++			bh_lock_sock(&smc->sk);
++			spin_lock(&conn->send_lock);
+ 			smc_switch_link_and_count(conn, to_lnk);
+ 			rc = smc_switch_cursor(smc, pend, wr_buf);
+-			spin_unlock_bh(&conn->send_lock);
++			spin_unlock(&conn->send_lock);
++			bh_unlock_sock(&smc->sk);
++			local_bh_enable();
+ 		}
+ 		sock_put(&smc->sk);
+ 		if (rc)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
+
