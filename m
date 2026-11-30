@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034309;
-	b=d9SWiiFvDb2NCP9t2rji0W+SS69JIxc4AmeZyqB05poiET//rCbUgudeB4NZP40kRdTF
-	 pedirKNJ106eDlWAtEMwoA0UNiqL00Xfy9parP8waaBfhUpfQ260kpmcE110xnTjPOesF
-	 yNjXRpAoUhvIDvoKpjifQjAm3NrTTQacKE2Z8181504y+1C7iJ/jcOHIAMuubn9YdELHo
-	 fIaYzCUxwTTU+mghzkagxPGSHbhxZAMEFVZuqwQnxQk6B202Bx7g9HDWVZMM/l0ZeaGp+
-	 93vvITMyv25RWjwGuY7160pROwyzsEN6y43mu9weOjN+e44WhQJjsv3rXgrulPkFVnQ==
+	t=1796040336;
+	b=SXQFPVzozG7/uNSOk0fWBlywY3PGVkzuKamiG8fae82ZYS4nMt2gJlJoMLqMkntYPOOE
+	 6YI4eteH3W+UmywX/q0hrMU0AOvE+s5euSOINp15KGjvaXapmOWm/EsAPcfJ/vV/KFkCb
+	 ZovIAL/Ums0dBkdAAbJAZAA2DpWoQ4+QvMHr7o0U175YhSu9nH21GFfj8Aad4W2WZlAyb
+	 mfkj/3tynrqFeuB72sNNOfEGPtxt0mdT6W40Hd96BeFuXTJ2p+D3U162ZYhOXdXgDMlvn
+	 brmAIW7NMFhlLj3Bl8vGVTehf8TnWcOf1ZcSl1zD4q83zCVM5Vy4B8w2LejAKH0Acgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040336;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tehBptJgSjhN6IqqgQrLTsoWypkVnrvjNeB/aRamPYw=;
-	b=HaQV9EHFBToJbHtw1C9Q77eMJEemIFGWd9IyPXNVz+isV2qI7ZpgAFxfpEDVwmWRmwmg
-	 jxwWaEHffwoq2Lew6FGborlCISxTgBH4pxBeqtfu0HlSOU4yFJksOo/Cq4eW6GOEQ75KT
-	 us0vlZMj2xcKvPf79kTfHoyri5nTti30rVnWwG5Qq5YoxQP6/ItjLK6cWn2Fu/Dg8gGOg
-	 eqAkeRtElV45b632THjU4rXBGRIwY2+XwcyVxJEGOvyPgUWuVcvpELMEqV6u80gmBwzOM
-	 bYP6evcpKYEqbwy04qqm5j/N0WGf/J/IScB9B4D3awdwTyd71BdYutabTmEhU4/WZyA==
+	bh=izV2zwc+EBxBydXn2nJ4g7g3Hqnz4QeuYI0DewO4tg0=;
+	b=YysGvmFCJMHXwzSDqa6ncK9XkMgWIzCP8IfoyGAPmUbUjCWXMwr6hYmx3l3wQnShjfZ+
+	 vCFqgdqfMwrOBNYXjarLd3JvYQqwtFeKlS7EqZRzwHNxYJrgiOQ8ncPzS9oggQg0f75KQ
+	 aEPylvO5mUW7SuSbWlQXQMHys0/5PDKTxEG2Bh1vhLXVP2YtsmePV3kalN3MnDn8uH0Mn
+	 oyZnKoxIOXSmUwRpvBwKoEdtyfOqwTUPvfNz2pcW/8NWJwZUZVuc7IgigbpKUEftaOibP
+	 Mf+koDPz0KQUhozGPtOiZsInX2sjbSB8ka+n1DTvkqocV0LEUGfl+WrvAfEtk6o0z7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pXHShYCy;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="M/xmcNC5";
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8277F606A329;
-	Mon, 30 Nov 2026 10:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8277F606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63ED606A31C;
+	Mon, 30 Nov 2026 12:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63ED606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pXHShYCy
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YYns2931603;
-	Mon, 30 Nov 2026 10:24:47 GMT
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M/xmcNC5
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YUFn1164913;
+	Mon, 30 Nov 2026 12:05:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=tehBpt
-	JgSjhN6IqqgQrLTsoWypkVnrvjNeB/aRamPYw=; b=pXHShYCysxvDazUj09udEM
-	BR4+zEa90R4gth713GObC/Xk+xaFyQ7I60T9sLffDAr3h5F0x5N3Qy+NMqt+RV6g
-	eABMm7GM2SnIsv3TnahJvF0rl7GVbAMUySSUzZ/8XMOPfAy6hRfUWpkJQc6MoydR
-	O/HXqYjOEB9301ikQFYNAsZ4YaGSV0FoziIthZHbuRgn4EeuuqoSmHPJcp+j2X9e
-	dpvJs4UUqsgb6hEAjai1wJTENyDzx94xg511c0eS1EhbB+knAZNK5jhvf4C4lx0m
-	2lII3VNgaCJdh4ZeNqGgUy8eqoKHJ62YyCod1JvGtajT5yoTYY8pzROBSzv2Yc+A
+	:message-id:mime-version:references:subject:to; s=pp1; bh=izV2zw
+	c+EBxBydXn2nJ4g7g3Hqnz4QeuYI0DewO4tg0=; b=M/xmcNC5sI80pzcnCLocGW
+	sns6DANP5pn0OiflbiROATa/oekKZ78k1PJRkVk3KzDTlO6W8ojzPIE6nWoepf4s
+	2q7245PKOdhjjg0Zu6F3R0exNmSUWP62sxl2MF757ic+H6Yg6eIWR+fK7y/izu+L
+	HecF5MrORl2bEIH+ss1kv6QIOEHe/YXZDkb1E32P0mS1e1115d88b9LHAmJHAnbG
+	N4P4KmIwk0vxgo1IPKuS5wujhH7+AKfSJkLGKuGDwK53/S8JuKNa1X3l355KpPjI
+	qBqWIWvNzYb4NfARZJJO8PVpfCvngbliiFI6DGCaR2mrglHjqfkkVW8VKzhCl/bA
 	==
 Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3qag3-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsyn1j-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 10:24:46 +0000 (GMT)
+	Mon, 30 Nov 2026 12:05:28 +0000 (GMT)
 Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YQQl3289256;
-	Mon, 30 Nov 2026 10:24:46 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvckk3-1
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YP5i3289232;
+	Mon, 30 Nov 2026 12:05:27 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvcvvb-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 10:24:45 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUAOgsj49545622
+	Mon, 30 Nov 2026 12:05:27 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUC5Njo37683530
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 10:24:42 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0C8532004D;
-	Mon, 30 Nov 2026 10:24:42 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B739C2004B;
-	Mon, 30 Nov 2026 10:24:41 +0000 (GMT)
-Received: from [9.68.25.8] (unknown [9.68.25.8])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 10:24:41 +0000 (GMT)
-Message-ID: <25c88570-8cd6-4058-b82e-cde76dd6cac8@linux.ibm.com>
-Date: Mon, 30 Nov 2026 11:24:41 +0100
+	Mon, 30 Nov 2026 12:05:23 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 186322004E;
+	Mon, 30 Nov 2026 12:05:23 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D330B20043;
+	Mon, 30 Nov 2026 12:05:22 +0000 (GMT)
+Received: from [9.87.147.119] (unknown [9.87.147.119])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 12:05:22 +0000 (GMT)
+Message-ID: <637bf57d-9732-4325-a407-b3e8c1d81197@linux.ibm.com>
+Date: Mon, 30 Nov 2026 13:05:22 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,101 +86,101 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/2] net/smc: do not reuse the DMB of a nocopy
- device
-To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
-        Dust Li <dust.li@linux.alibaba.com>
-Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>,
-        Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org,
-        linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
-        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
-References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
- <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
+Subject: Re: [PATCH v1 07/12] KVM: s390: Fix race in gmap_clear_young_pte()
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
+ <20261127150411.221072-8-imbrenda@linux.ibm.com>
 Content-Language: en-US
-From: Alexandra Winter <wintera@linux.ibm.com>
-In-Reply-To: <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
-Content-Type: text/plain; charset=UTF-8
+From: Janosch Frank <frankja@linux.ibm.com>
+Autocrypt: addr=frankja@linux.ibm.com; keydata=
+ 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
+In-Reply-To: <20261127150411.221072-8-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfX6/mKzSuEVHOU
- bYIh+4GF10oPIrxrtkneNGuqGBEhY0IMkfbBYOGJ8K/W76NdxeIanZjv+1D5dBkRBeh1aJNJrf/
- fC8OzBnPRWmz3fuBrnNk2eRUdJFd6lA=
-X-Proofpoint-ORIG-GUID: xNMxhg-zxQcaGi_xyv71W3xUswOla3Iu
-X-Proofpoint-GUID: 2zbAeDO4SCpAo3nUyNOhMyTq7lg5JERC
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0d4eef cx=c_pps
+X-Proofpoint-ORIG-GUID: n_9GnQYDbzjkpZkGC4_aKSzupGTaTF9V
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX6h9MpHP2N5p+
+ ZyRM1gz8j2TYV3WP0/SGATM7b26gbH1zubeDWFrVRgD6ppAkDyG9RmKhjXcBXqS15zS8w0NHRaL
+ bayP8WnqnKO4YpiPMdwwqLMNiaSI9oXVxf67n2M9mkDCSrNUSkTsX+f4wb78EA+0aY2zKiPTkmn
+ Mn7hK8Byv5DrcBWWX+N0k1D1CZEdH5IRW3upi4Y4jZ4GGC5hSTG7BPRJi3B2apgVPjVnXvWs0IV
+ gY582RL7QR0Jn0pLzEInKSFq7ShNVTZZRe+g3i5oUOXsxZ6arxilZ05meN2roxSy/wBJZjeSFyO
+ /vWrUJw0cQ/HnGn9swEaxgrpZmF+jD6O+1sECXAIeN2/UyCHLuZfDzoihJWrv3cXiZ56mLMs8GE
+ PRJgmjlAVXiWNL3DTJ9F7IfbMROz6NNC5t6UBTF7iR/m1BahP0Vm1mJKqxccz4PPlQndGioI3+W
+ xqCDUlekwc6lGcDCXPQ==
+X-Proofpoint-GUID: n_9GnQYDbzjkpZkGC4_aKSzupGTaTF9V
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXznvuw5zExYb3
+ lZ/By00wbljAnW1OFzhcHb5Ya7gRoh5yWvw0ekEmjg5CIEbRN8iNz5oxeoudo3UzQPLLIo3X3Hf
+ Ywvdagq5/cLZuL0jm4+SRR5pFmfNMWs=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d6688 cx=c_pps
  a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=LUNE6GlwEK1ry7LBa5AA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfXxlWep+fm8KVW
- Rua47r2Vh8UarecsfgUhHc/S4p7ePVGK3MwyJVkBaFd8t5znfvbzG0YjqogZlttXAHY/2eXw5Jz
- yRVIfGK93UgWJw/mDkK7fC8MO4kQhN14nDFExKX7h7o2oYV+Y35sIN3L1qGtZIu+4bkumjebxVU
- t/jwnTfXr+gyzE/i1g/ktKFBrvXaaRX8pNGnW0PdvatdJQKV60jPvQvG+sJE5P1QbnZcqHSd+ay
- Ygiw0PFNxW58HaFU5w6K2kJN5CW36QpSyA9R10dqN7aiahYx9WUw0r2IAqdv9xhEqP/mhHPTROT
- auh8vd+aIjAusOgQXhJQaslwmCERg939Ck3qTCMVV/jQ2jFu6gWesEbVRmKOMdl0rNDGuRdRlrN
- 5pXCk4r8bYqzErNiVwnE0Tq96CEvCe6rmeiSNOU9dgnMglBqxmsZjl/xg8GeCIhuJ+JWILs3Ybr
- mC50aQ3NSXcvWz3CrCA==
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=GwxBwQO6kiMgh5bAbiYA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300040
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 
-
-
-On 28.11.26 16:05, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
+On 11/27/26 4:04 PM, Claudio Imbrenda wrote:
+> In gmap_clear_young_pte(), pte is being READ_ONCE() outside of the lock
+> for an opportunistic check, and then the same value is reused inside
+> the lock without checking again.
 > 
-> With DMB nocopy (the dibs loopback device) the peer writes into the RMB
-> through its own attachment, and it can attach late. smc_buf_unuse() puts
-> the DMB back in the link group's pool with its token still registered
-> while the old peer can still write to it: the next connection that takes
-> it gets the old peer's CDCs, and a peer that attaches after the other
-> end gave up lands in another connection's DMB.
+> If the actual value of the pte has changed between the opportunistic
+> check and the lock, a stale value for pte is used and written to the
+> pte.
 > 
-
-I think the same concept applies when the smcd device does not support
-nocopy (ISM devices). When the dmb is in link group's unused pool, while
-it is still registered with the dibs device, the peer can write into the
-dmb.
-
-
-> Unregister a nocopy DMB when the connection ends instead of pooling it:
-> the next connection gets a new DMB and token, a peer still attached
-> keeps the old one until it detaches, and a later attach fails. When the
-> link group is off its list smc_conn_free() skips smc_buf_unuse() and the
-> link group's free unregisters the DMB: clear conn->rmb_desc there, or a
-> retried connect() that cannot allocate its RMB unlinks and frees the
-> stale descriptor. Devices without nocopy keep their pool.
+> Fix by reading the value of the pte again inside the lock, and
+> performing the check again.
 > 
-
-This idea seems to defeat the whole concept of a reuse pool. If that is
-necessary, you may as well remove the whole pool concept for SMC-D (not
-sure about SMC-R).
-
-Isn't there some mechanism in SMC that makes sure old date can never be
-read in a re-used dmb?
-I don't understand all the observed issues in v3 0/2, but maybe some of
-them can be solved in __smc_buf_create() instead of smc_buf_unuse() ?
-Some of the issues (link group fee or link group terminate) may allpy to
-loopback only.
-
-Would it make sense to postpone 2/2 and proceed with 1/2?
-
-smc maintainers please chime in, maybe I misunderstood something here.
-
-
-> Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
+> Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-> ---
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
