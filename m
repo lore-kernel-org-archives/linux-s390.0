@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124387;
-	b=B4lomypXRtSdUXrZjek8i9j2PwsDX4QovoE5SLxDKQ1CYtkrfpf5b6OA1/t1NFMMnGOB
-	 3ygZvuSQPWOYECk/Y77wdHKT3R1Jdx+Z/RxcRR6lIy359dk9eDkE4daHbt/x2t47R0GF0
-	 35XZ2kELiRXUtMgvXbUxizpRi04QtzEKjNOGwukEEj2dFszqtImxSDf97PaYem7JJPwVJ
-	 fTcjZVqfoyjuAFzusAh5HLB+OpzSEV4C7RhTj3o1j+nPsX/UniwlE6veEtUysUIjNioxw
-	 lKbVhrCDNULPxLCJR4pUgG5TUBMG5K8PX674ZFIJTppZXibWobDVOYvXRwsE2q/pf+A==
+	t=1796128911;
+	b=ObsO5nobUzdDGlZMdtAw2j8FY5zYdPp35YP+Pm57NN5AT63nf7I9+wlpjWg12RPwVCtI
+	 WBt11dLfZLCJB+3SvwEunGf1AdcHlnCh+4lGYL1Y5wbQCFUbDIKk/8+miuqKMErRDtxwk
+	 57wCkz2/CYOJFE2yt/e4ZyPRh2AB4iuoXuCrsfse5PQvSvt0ua9MbrYTsP6p9W1HpAvjZ
+	 jqmM51rjm9+qXwK0vvu25GbYPeQM50mRH6SmUZWeCvcPRmznOTE/ZWifHxHZamYvEyvdV
+	 8a5YM+q+8OIed5taaaUEgzyeaRUGtfg/6D2WHDiRN4WzfoSshr5JrjRH4zHsgVn5xwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128911;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=IlHBrVt1zUgzuM0Bo8mFTFKK9APAl9HXJTpggaaK3mg=;
-	b=YVPS/cIb/lafDkESOpwaqG1ml5wYvcgCGgCbiraGd4SRqX9tq3+Zw5VAhRjUA50JKC+6
-	 dsEgch/kpr7jqt5fmfNLneh9i2ICU5dZIxzudia5c9XfA819iAo3zHnZ8kMXUnBOs55nG
-	 pM78Sko/E3ju0OD6DvaGfEIB2i8AmnLk6e2nrZ1YcEv0YBVQwjz2gU6Vp/e4DJ+kOsrvJ
-	 iSGXRpFp5nKRfnECW3NPfcBKbWdzLqKTEHN43DRGRG10oC/vXTbLN//4GlRE3Na1Mt70y
-	 VDwSMrcvrTQEn9sw+sAsVH7JtXbkKCNRWOJNOsZySBamFLsrZQJDzUwqbtsSs0v0FHQ==
+	bh=kfolHwWl7F5LTfGnKNQvbx6UJFWhwNNa8ezCEou2pTQ=;
+	b=tdsvQ+YeQq0wYoyvjGtcpg60AzkADa1L1EdHqyhzV/nX8a0A5cV5H3u/I4CetrGQwFt6
+	 mO/0nV9DA0ph7rfN3NgIJ3X2h0NnZCLnznaIjtp22k07T2MIcdloY/4el9OWTOrvrveAN
+	 DaUQ+WVDtQjMebHD6tORtbMYdaHnW4rY6hHk3jEJpfup024k1ckycDxwF3gNTUx4pVf70
+	 AqfDYVzIIN122NXyDH7Jo65wuyHYWfrRdFlESDFxCIW2OUKfAZK3V+wqo54vA6Q5PRZXC
+	 nFTGneJnW/fa/gvl/z98Pukk8k4Ry+jHGy6+RFTSDuEC3YaNPrKqSSBnmgG0t4pihmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TJpgQA7C;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kCINkdDJ;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EF9606A330;
-	Tue,  1 Dec 2026 11:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97EF9606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894D2606A320;
+	Tue,  1 Dec 2026 12:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 894D2606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TJpgQA7C
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYsCY1729062;
-	Tue, 1 Dec 2026 11:26:24 GMT
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kCINkdDJ
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYfiA316736;
+	Tue, 1 Dec 2026 12:41:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=IlHBrVt1zUgzuM0Bo8mFTFKK9APAl9
-	HXJTpggaaK3mg=; b=TJpgQA7CdCNSc8A9qGbV6EB46SyOi/dpkT2cyDbO1bz0FD
-	BhRp9I5OwrpjBh9lR3FPV41i/p5DAUjKJTKr04uNPg/o13eMIS4ox416+4NgrSuC
-	/SpVEh1kbbXWlvMsIi2GfX7XTrR08AY/V/TQTHhHnIuH3vdsZ0Qq44pZ7y/U1RkZ
-	NowZGS0nME9wbk+kuF4T2oA/PQx4t094KUcZsmU+fg4tHuXADpq9YOX6yeXHhO77
-	bm/y3dt6MY9wiwsf7dBLPH3dF+3KnGG2n2ojaLDstsYFlDVozcMpX0H8SNZwuXnr
-	cj4AVdyADIJwQPfqsvKQFfFxUrFLrWljbj5B5xmw==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3vefs-1
+	:references:subject:to; s=pp1; bh=kfolHwWl7F5LTfGnKNQvbx6UJFWhwN
+	Na8ezCEou2pTQ=; b=kCINkdDJMXuVkhMSlcq/jImCvmhkkkCZxDRll4au0lafud
+	HXgQsn7Ug1JXUlYw/kxYpqbmqGcUBxwGglQtzbJos4mM+exbN3l5TstRjaQs5UUl
+	i8DFd2efhbTFVaLTW/YDi+MxXCdOfRg5nLcSA858llFyiD091J206nS1k23ZhKQS
+	w0Y4qV6CA06Ahjf9UQ1PCH/Zn2sQxpPTuNdgMYF4A2t5YQdLL6nGn1Lx0Lvg3kNp
+	e0QRyoNFNLNjh8CTb02BiZQqLfiaPojv13OGS7PQomp6zCarreGkqzu5r/kyOasm
+	2vdQEHEiaO3NitBIIi/LUP/GyNz5zi8VWxa+r9ZA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchm4sw-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:26:24 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYSaD2844790;
-	Tue, 1 Dec 2026 11:26:23 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5frerx-1
+	Tue, 01 Dec 2026 12:41:36 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYRJ71352481;
+	Tue, 1 Dec 2026 12:41:36 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujngjqp-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:26:23 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1BQHGP51446236
+	Tue, 01 Dec 2026 12:41:36 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1CfWaD52625666
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 11:26:18 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DB97A20040;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7B67D2004B;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
+	Tue, 1 Dec 2026 12:41:32 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7675B20043;
+	Tue,  1 Dec 2026 12:41:32 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 28F0820040;
+	Tue,  1 Dec 2026 12:41:32 +0000 (GMT)
 Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.87.159.116])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
-Date: Tue, 1 Dec 2026 12:26:15 +0100
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 12:41:32 +0000 (GMT)
+Date: Tue, 1 Dec 2026 13:41:30 +0100
 From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        linux-s390@vger.kernel.org, linux-debuggers@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH v2] s390: add CFI directives for call_on_stack
-Message-ID: <98eaacb6-a089-45be-aa4a-de38cd4fb458-agordeev@linux.ibm.com>
-References: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Mike Rapoport <rppt@kernel.org>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org
+Subject: Re: [PATCH] s390/mm: Skip holes in identity mapping in set_memory()
+Message-ID: <67fbc518-b455-461e-9afd-c75dd91d7742-agordeev@linux.ibm.com>
+References: <20261129165327.1188117-1-hca@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -96,64 +94,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
+In-Reply-To: <20261129165327.1188117-1-hca@linux.ibm.com>
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NCBTYWx0ZWRfX7/GmRlPQT3Am
- 3JYIV90+lrfvprb46Ejx0x8Sj9h3+DWPia+Rg3qalIUytrMCsO0jfn6WjJWIE2j3CqrdsW6fFIn
- uVMD3pXU2od2GDT0syoFRlBndWca+6U=
-X-Proofpoint-ORIG-GUID: xMat1-mlJHmEM5g0mZFp2C_N5h2YwKrh
-X-Proofpoint-GUID: xMat1-mlJHmEM5g0mZFp2C_N5h2YwKrh
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0eaee0 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX6KhfLH/WRLFe
+ 24UqZHmAofZE0cSqomDDaS6MbMJ9QBVGdalrkcg1RNqP8T93Pzqc9WGZvnEYpRnmGCxQMKwsdHV
+ WqSeI1RZpKf6/1GdaNfYRKEeZshBpOeCaJ9Loq0KuLMuAxpxd3Eag9aXujEQYTqquEmh7xpwsXB
+ ZGlv+NJJQwoGR1Nch8eptCs/ByAw5ry8w/GIHauF7yWvz+OveamikXyVnHhJ6tYCkF17aWPwZcY
+ kRf2mrckVeutvpLu1/SdBZC53T6J4FoGeOuvfWh3jG4ca428V/ET3lqIgJfSZ5VRWPib2yFnw05
+ Hkq7Z6YKGG0RERVpkdOkbnf/FYrsoWG9LyGoAPc94Eip9U+gx2wn3hTluvVHyJAn7XOxvHI/0MD
+ 5OlDuxJwpHF5TmZR8NEdyFWANor6sfIfgb2+Zrcm10Bp0LnzADy1i1E1YTjzqH8XInQjunBb/1b
+ coIW7RzEiF9L5DeS/yg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0ec081 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=17FYL03jAAAA:20
- a=yPCof4ZbAAAA:8 a=NHV7Ha0uC3VOG44dLV0A:9 a=CjuIK1q_8ugA:10
- a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NCBTYWx0ZWRfX/ZkVqB0Rt9Bc
- 8TN13jDmEYSHrXpwK1HzIl+2Oc6Hc4pyjiEpj9aZpYvxL9B9HgXBn4dYuVMpWzR8S4QmT2NkiXT
- 29ShUHwLPEfA1fE1s7ntQp+1qtfDsZvKvRGlQvfKvbXEtGoB0QWTmbhw7ivfmEMkCDCmQjgrvKC
- k/2rJKKNPYyjfILgFsv8plesCtZfgYBStLyTQPK5QOUDL1ScDxz3eRXXEm0SLpEqdRt6J3wuZUk
- HFZYNqouyps5nlx0kLzrN0xXSRJbz3pd1Q2ronm/n6/R4rlC8RLO+O3uccmilJ+I9uQ1xsfFh3R
- 0Ur2LelgLMWMfsvgCsEH4Ir+L6+2fowRw9OdrrGll9lmL5vKHxyShQJ5Bj3nrSf6uZyBxO03X7K
- QpKgSB3Y8Ayv7hbj+L+ptB/n/3FsetM0JjZMalG9mGi4cFparD4Ozjzp1XnVcl4EHU2twXoVr76
- D9uao/uAUz1xKtCLUZA==
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=0WVp0Hqc5IHGOSeAkI0A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: Js3u3qAHhrCDvh1QKmbTCCIrFE0mS-wq
+X-Proofpoint-GUID: Js3u3qAHhrCDvh1QKmbTCCIrFE0mS-wq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX5rjW5DjmSlJY
+ 2GcDosnfYdssj4Q7jLpdI7fVGDhw1ZvimtaCfT69srwUO340I8yhAIHoO7CZtG4dAHPCi6dMHjg
+ rE8tYbgwMKhWz1g7O1ANZEafONhmDdY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010044
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010050
 
-On Mon, Nov 30, 2026 at 01:46:28PM -0800, Stephen Brennan wrote:
-> When debugging s390 on drgn, we experience two issues. First, when a
-> panic is triggered on CPU 0, drgn is unable to unwind past a stack
-> switching event[1,2]. Second, drgn is unable to unwind through an
-> interrupt exception frame.
+On Sun, Nov 29, 2026 at 05:53:27PM +0100, Heiko Carstens wrote:
+> With debug_pagealloc=on, vmem_map_init() panics with "Failed to set
+> kernel mapping permissions" if the identity mapping contains holes, e.g.
+> standby memory. __set_memory_4k() is called for [0, ident_map_size),
+> which may include holes, and change_page_attr() returns -EINVAL for the
+> first empty page table entry, which was silently ignored before [1].
 > 
-> It turns out that the reason for both is the generated call_on_stack()
-> assembly. It modifies %r15 (the stack pointer) without any CFI
-> directives describing this change. Thus, the compiler-generated CFI is
-> wrong, and drgn tries to unwind using rules based on the wrong SP value.
+> Fix this by skipping empty entries if the range is within the identity
+> mapping, similar to x86.
 > 
-> To resolve this, use a callee-saved register to store the CFA before the
-> call. Then, emit a CFI directive describing the change. So long as DWARF
-> CFI is used to unwind all leaf functions, the register value should be
-> recoverable, so unwinders will be able to use it to determine the CFA
-> and continue to the new stack.
+> Note: the fixes tag points to the commit which reveals this bug, but it
+> exists since much longer. Nobody noticed so far, since hardly anybody
+> uses debug_pagealloc, and also hardly anybody has configurations with
+> holes within the identity mapping.
 > 
-> I've tested this only in a QEMU VM using drgn's vmtest framework.
-> With the patch, drgn is able to unwind through two stack changes: the
-> change to the IRQ stack, and the change to the CPU0 nodat_stack during a
-> panic on CPU 0.
-> 
-> [1]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/vmtest/enter_kdump.py#L69-L74
-> [2]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/tests/linux_kernel/vmcore/test_vmcore.py#L19-L25
-> 
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> Fixes: 4634f260683b ("s390/mm: Add error handling to vmem_map_init()") [1]
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 > ---
->  arch/s390/include/asm/stacktrace.h | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
+>  arch/s390/mm/pageattr.c | 53 +++++++++++++++++++++++++++++++----------
+>  1 file changed, 41 insertions(+), 12 deletions(-)
 
-Applied, thanks!
+Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
