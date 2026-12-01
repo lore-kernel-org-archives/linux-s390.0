@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117023;
-	b=deQI9+xndELFJJ/ew/mCxOJffLl1hqVy0VeAtiG7OibnSvCFJ5g4gW0wM8KuzMCyQEy1
-	 epSdNto86ubVcV+Bx9qHMwNakWfOv+vX9ETtFiYqmOXWIRYDENhRYuIYaTA/fPVK7f9BD
-	 AKKsVdDcZOJ1G75NqwU3EwtWS6qjJS7BB+6N3zQAHEM/5GkYIo8hC1oySNHGBtIl70Kys
-	 Pg+9oyzq9Ll7bqoL0j8c4NY5usm78V/YxCIsQH/Jznel1ZpDpjV3qQVQwOsfEFE5IxA/6
-	 12b4aWQZ4CE/t9+0Izd0Mqf+2gUHPLheph6igPWsNORwl+AqyVOsG/LMX5Q4eIe69Nw==
+	t=1796117575;
+	b=DVrEINEqyGlq7KZQWsTLa37EOnOYByvNIJPlop3ud68suatbtVZDT15PSaXa7/jx+LX0
+	 K1oF20vtqJ155Vur25qahEBo65U3FXryhWWCkQkEmI1ZU8Cg0cMCAMvzmxm/vZgBkbieF
+	 e8KT9icVlgbYEaKhUAU7rOu3qXlVjkHoLdewXO6zLiBphJ7Li/3Mso47eqJt653puR3W4
+	 YOgeMuLnUi5h8TQWe1Bly6kIsrtdh6qHe4enjz973oeiXcqSCKZrcU/JSQm49BxsON+MH
+	 GjSPRRjw647sD6dxvIvHRcQnpLWOLNyQjGmuLKJEAhZQh0t4uSwJoiqKK+yJsf4BR9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117575;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jTVAIU2gXzLEOD7gXoRWsW5NStVZ9nu9dE/tFRiqrdc=;
-	b=sHNqYB5aYjQijJmz/wWPmyNOTX07rWKUu1SPdB+m4vp6MS4cXKz7Qs2sI35BJF2UokWO
-	 KEGzVJxdx803nu2R1TZGx0ro5nw89ghaqOsu4l6+NQbrrmVqNsUBOgCETF47h9q3bdNp9
-	 E0rmOYouNXnIPJg8xBg0q7xlgabOrmK6Ubv30v3u4KyrhHNigZScF2xKaqxrz+TKoxQfX
-	 5NWSQy8EhOhQW7+1e+XcFtn2cWgqisMqIvC6snqucPCR34JpflU8YWCAmANQNRjnJMv2A
-	 UMvC53Gtf3Kflh0yD98rhdv/vfKCBsOZ2oB3HeBVGZPypI9Ey+lZeHnxjuhG9QiPfog==
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=X61AGZ6WdQ3gR8SEdDooBk5rn2TKrsj3IDTFwIR1I60=;
+	b=yonAf4U5/MESFB8f64KUio3aEJdQ0MLPhnb/IyeuWGsBccavqHH6Ne77Ao0eAD+agBm5
+	 Ls9ztR+xnxUifMFHiCDO1Zpe9d7GfKd42YFmvNAWJozep3/ChYteTcwDWLBv2A9fSMwby
+	 jdfS+XfifZdS6Lr810CjTRjhHCGTJI0PQiR1fxg4cY/BcvCVWPyZRBdr5VPaMLgjZCfDe
+	 6EXp0wArv+5enG2UdUuIZ89/+5NcpsJPkba9B5syzQ24H6MICTMU0uhWoWPCF8Kol3t+A
+	 53jk9CQ5/ckiQ1BKxK9xmbE3g1K4z2gkfWuv47kJ7FlAtHMipHiXoDKMMitw//LKYbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mC2F5JJW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PbhI153Q;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FB6606A320;
-	Tue,  1 Dec 2026 09:23:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22FB6606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65928606A320;
+	Tue,  1 Dec 2026 09:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65928606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mC2F5JJW
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Yk793200857;
-	Tue, 1 Dec 2026 09:23:38 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PbhI153Q
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Z2l23573150;
+	Tue, 1 Dec 2026 09:32:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=jTVAIU
-	2gXzLEOD7gXoRWsW5NStVZ9nu9dE/tFRiqrdc=; b=mC2F5JJWJ441DaK+aSZNu0
-	lLeIpWao/vWIm1olOBsYPjJzt/tgD9JfB7iRSWgKLCoLLTsB5/L+3VyIsIzPyiIO
-	NCoRWe8DN2BeKBUYBxL/DEqVdNl+/xSJ/haB3c4Bme5x/GAsksvooqiNOKa67sFO
-	N3TBZZM7Yey8H84yq/UFgnuPpaWiBDGkWCJFKGtLx+1bZNgsR/79IqQUPj8/e6mZ
-	Mja9NOy+eFk7Mfs42YAMZr6PFxqUAnZXlgKAXsoqm6sBUAAR/elVrx0gTSWlXBzN
-	2xEjGTcyF6AoBKs6hjVH18BZ5x3ci7xP4hQyp9S/OriKwEd1F5AIKOMWBV0GHDXw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=X61AGZ
+	6WdQ3gR8SEdDooBk5rn2TKrsj3IDTFwIR1I60=; b=PbhI153Qx6uY/HFikjnNXj
+	VmVzrZOZH6+3mHltevyMavedOO2r9R0trloAR/fR6RVsXPZCzp/PQYcTPg2OTZhG
+	/LsSrY6Yt2Mb0QAmpmKhrhqlR6CrpvlaXbyh5l3UyrubkFoDdXUNhvZ3JJ8Yy3vl
+	HFovO20huxrIYpMsONPLecf0FQFeJjyffPso8FYFOz8iUJCTrM2R8DNwDsLJTK/+
+	I1xqDNUZ9NcWX7hg5VnAhkc4EYGM1cBnlBW7vNI0Ff9yiWXT7WzngUwNDryXsduX
+	4g87yRZ8bTK5Qz+1S34oPfYijw4R9ua5vqWVGXK/FsiIcpaQWN349jazx758Z/7A
 	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt3y31-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchkh3f-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 09:23:38 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17jMd33950061;
-	Tue, 1 Dec 2026 09:23:37 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bgggce8-1
+	Tue, 01 Dec 2026 09:32:33 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17oaYL939050;
+	Tue, 1 Dec 2026 09:32:32 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byy0b65-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 09:23:37 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B19NXAg50397590
+	Tue, 01 Dec 2026 09:32:32 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B19WR3P51053012
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 09:23:33 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 48DCB2004E;
-	Tue,  1 Dec 2026 09:23:33 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 944E620043;
-	Tue,  1 Dec 2026 09:23:32 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 09:23:32 +0000 (GMT)
-Message-ID: <5803e770-67a7-435d-8b42-e7d12bad06e1@linux.ibm.com>
-Date: Tue, 1 Dec 2026 10:23:32 +0100
+	Tue, 1 Dec 2026 09:32:27 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 46EB72004B;
+	Tue,  1 Dec 2026 09:32:27 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D7F1D20043;
+	Tue,  1 Dec 2026 09:32:23 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 09:32:23 +0000 (GMT)
+Message-ID: <cba71de0-4d7e-4bb2-8e08-ed7ecf0883f4@linux.ibm.com>
+Date: Tue, 1 Dec 2026 15:02:23 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,208 +87,253 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] s390/vfio: Allow untainted use of
- driver_override
-To: Peter Oberparleiter <oberpar@linux.ibm.com>,
-        =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Harald Freudenberger <freude@linux.ibm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Eric Farman <farman@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tony Krowiak <akrowiak@linux.ibm.com>,
-        Jason Herne <jjherne@linux.ibm.com>,
-        Holger Dengler <dengler@linux.ibm.com>,
-        Alex Williamson <alex@shazbot.org>,
-        Vineeth Vijayan <vneethv@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        linux-s390@vger.kernel.org, kvm@vger.kernel.org
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <a53e12ad841fb18e45b3cf7a4580846943ed0c6d.1795171088.git.u.kleine-koenig@baylibre.com>
- <8548e9504ec70bec02c6f2cebf69ea91@linux.ibm.com> <awBSb7VOGyCCBDv2@monoceros>
- <7008c5ea-58fd-4452-a70a-2162cc3d562b@linux.ibm.com>
- <awgBZ4vKmsLzU2qo@monoceros>
- <8213e556-4a5d-46d5-8caa-00384a688145@linux.ibm.com>
+Subject: Re: [PATCH net v2 6/6] net/smc: update the urgent state under the
+ socket spinlock
+To: hexlabsecurity@proton.me, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        "David S. Miller" <davem@davemloft.net>,
+        Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+        Dust Li <dust.li@linux.alibaba.com>
+Cc: Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
+        Ursula Braun <ubraun@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>,
+        Wenjia Zhang <wenjia@linux.ibm.com>
+References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me>
+ <20261128-b4-disp-360e65c5-v2-6-d9c05004d430@proton.me>
 Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <8213e556-4a5d-46d5-8caa-00384a688145@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261128-b4-disp-360e65c5-v2-6-d9c05004d430@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: Aaq-gqrkK91VxvPjHnLUF7VRczBaDPfD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX+PQcAq7mMb4g
- sF0FwClu5pT+62mPGTohdANQBlE04Kf/RHIPy39X/Mt0lJldIEULB88W96JvV29NiMTGCKWxP+L
- dl03w224p8PQ677yvZRn2iythded2blJJ7nJKGscjzC3gMSyLV51txAiaOYBwCbrW8twzy/fWl9
- QW0Lvuby8g/YB2laUeF9FTDacx9s2OpiKA/tLQYkBshG0pPLwMoZ+AycfPafl0txCLNhW4zX7b+
- RQuaya0sSNRJKbxMb8CZEneJ4aCjZKaHpybtfetCWmxDjGPBR8WfFFBlooG75EApslg04eqS/dR
- flx050R3fvwzXOFEvvBtHsv6wiudPe1/NdxWRd5ShdSpbFTreEJzlxMluBYsjTG0eZJ/k6vJ23z
- Fbl3ONJk9Ho0MBaECJb4EuL0p0mhRup/KZ06PNNd6K6W/y1m2lB5cgf9CeKKGC77tkBoRBqW10l
- FFtDrrIV7xDzHkiNyew==
-X-Proofpoint-GUID: Aaq-gqrkK91VxvPjHnLUF7VRczBaDPfD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfXxaqEShCtZQYw
- b1Idw+LXR4LP4cqGEEJBbGebINfln2E7LinzKtjjDZsuw7ylU4UGG1fsRCxSgKLoAWR0zuIszZc
- 8NAOcc8d6iSMW70EzdN3kPOii43RxRQ=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0e921a cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX7cA80leFhro7
+ XWE7Mdh8ENFM3k0jKo3LZG7aTMbJnFHcU8mkOUavm7Fd1RkQIQD+aMGolXhkqCqWBIRxDp/K8Sh
+ nP07lW/2e/dMcclwT5P1V6uJeZoh0+0nRLvxfw9fYCJWVkOIrzGnnOq5G7NgvhJKtYEan7Ts2G+
+ 2ZOe6ctXPHMjzxmP2GtlM00+ua6Tdo8NHBk4jPPsPLMPrdl7/0VMhvWsz5eUN28l9G6zOmx12KU
+ 6YekZsHllcGds4MGIVEtb4iYQtvTUSxR0/5H3yNr34pWztF/IuyUFqXCxWXgOd55YsUNyNqheKC
+ D6ijuUOf2TSVdz8UQ1HTqeRUFkn7Z67xm8civ5EAihQAo4vzjgo72McAix1qXoyymxc5VXGpv+I
+ CoV5jMf5RfAR4Cd6BX+F9W9woljyRQ7pvjDbhtNlKe9W1rFcNmt+yq6G/zeS8y/KxwyESPT9zMK
+ xgdxOr/jdmjfAKkLNhQ==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0e9432 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=sQYK6QVIcBkP09KG9KYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=mzhWIDl2xS_pjuvghnAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: _T-ldI7-NlxpHc6nZVe_qCQRnf0MxdML
+X-Proofpoint-GUID: aPXAH3mqryJj8r4yGQqrqh-eidou0lB9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX8DWPOPZL4tSC
+ A0g6JPfWWzqGIQLSjLEsR9jAogWK07nXAw2Q+FVUo0pNOWaO39fAAdjCDl9vrWLFP9lwGequ7ex
+ x0PesYRYcAbLou6Hb7LiXr1L9OnxdJ8=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010036
 
-Am 27.11.26 um 19:38 schrieb Peter Oberparleiter:
-> On 26.11.2026 11:01, Uwe Kleine-König wrote:
->> On Mon, Nov 23, 2026 at 05:31:42PM +0100, Christian Borntraeger wrote:
-> 
-> [...]
-> 
->>> So let me try to translate
->>> On s390, driver_override is how a device moves
->>> between the host and a guest, in both directions:
->>>
->>>    driverctl -b css set-override 0.0.0004 vfio_ccw        # to the guest
->>>    driverctl -b css set-override 0.0.0004 io_subchannel   # back to the host
->>>
->>>    driverctl -b ap set-override 17.0005 vfio_ap           # to the guest
->>>    driverctl -b ap set-override 17.0005 cex4queue         # back to the host
->>>
->>> Your series keeps the first direction working but breaks the second
->>> one, because io_subchannel_driver and zcrypt_cex4_queue_driver do not
->>> set support_driver_override. On the AP bus this is unwanted:
->>> driver_override and apmask/aqmask are mutually exclusive
->>> (46030379f13c "s390/ap: Restrict driver_override versus apmask and
->>> aqmask use"), so once overrides are in use there is no other way to
->>> assign a queue to zcrypt.
->>>
->>> We want to keep the way back working, and there is no reason not to.
->>> The problem patch 1 addresses, i.e. a driver being forced onto a
->>> device it was never written for, cannot happen on these two buses:
->>>
->>> - css_bus_match() still requires the driver's subchannel_type to match
->>>    after the override matched. This was a deliberate design decision
->>>    when driver_override was added for css (ebc3d17915034 "s390/cio:
->>>    introduce driver_override on the css bus": "unlike pci we still
->>>    require a driver override to match the subchannel type")
->>>
->>> - ap_bus_match() always does the device type match. driver_override
->>>    only decides in ap_device_probe() which of the matching drivers
->>>    gets the queue, and the AP bus handles an override to the default
->>>    driver explicitly (ap_owned_by_def_drv()).
->>>
->>> So on css and AP, driver_override never force binds anything. It only
->>> selects between drivers that already match the device, and
->>> io_subchannel and cex4queue are the regular drivers for exactly these
->>> devices. They are unbound and rebound every time a device moves to
->>> vfio and back.
->>
->> Ah, understood better now. Feels like a misuse of driver_override to me
->> and because the ap_bus's usecase doesn't match the intention of
->> driver_override, keeping the bus working is strange as it exposes this
->> difference.
->>
->> Without having checked all the details, I wonder if something like that
->> would be the more robust change then:
->>
->> diff --git a/drivers/s390/cio/css.c b/drivers/s390/cio/css.c
->> index efd3df3e90ba..2d07bca149cc 100644
->> --- a/drivers/s390/cio/css.c
->> +++ b/drivers/s390/cio/css.c
->> @@ -1398,6 +1398,15 @@ static const struct bus_type css_bus_type = {
->>   int css_driver_register(struct css_driver *cdrv)
->>   {
->>   	cdrv->drv.bus = &css_bus_type;
->> +
->> +	/*
->> +	 * The driver_override mechanism provided via sysfs is used in a
->> +	 * non-common way for the AP bus: There might be more than one regular
->> +	 * driver per device and using driver_override the right one is
->> +	 * selected. Wrong drivers cannot be forced on a devices as the
->> +	 * subchannel type still has to match.
->> +	 */
->> +	cdrv->drv.support_driver_override = true;
->>   	return driver_register(&cdrv->drv);
->>   }
->>   EXPORT_SYMBOL_GPL(css_driver_register);
-> 
-> I consider this approach not preferable since someone who doesn’t know
-> about the extra logic might get confused why driver_override works
-> despite a driver not specifying it explicitly.
-> 
-> [...]
-> 
->>> We (s390 team) should probably send two followup patches, simple oneliners
->>>
->>>    s390/cio: Allow untainted use of driver_override for io_subchannel
->>>      sets .support_driver_override in io_subchannel_driver.drv
->>>      (drivers/s390/cio/device.c)
->>>
->>>    s390/zcrypt: Allow untainted use of driver_override for cex4queue
->>>      sets .driver.support_driver_override in zcrypt_cex4_queue_driver
->>>      (drivers/s390/crypto/zcrypt_cex4.c)
->>>
->>>
->>> Peter/Vineeth for cio and Harald for zcrypt: could you provide such
->>> changes as additional patches?
->>>
->>> Uwe, would you be willing to take those in your series?
->>
->> If you don't like the above change, that would be fine for me.
-> Here's the patch for the CSS bus:
-> 
 
 
-
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-
-Uwe, can you take this patch into your series?
-
-
->  From ea91296ce7ee0f31aa584736f130a86237f054eb Mon Sep 17 00:00:00 2001
-> From: Peter Oberparleiter <oberpar@linux.ibm.com>
-> Date: Thu, 26 Nov 2026 17:27:04 +0100
-> Subject: [PATCH] s390/cio: Allow untainted use of driver_override
+On 28/11/26 7:53 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
 > 
-> I/O subchannel devices on the CSS bus can be bound to either of two
-> drivers:
+> smc_cdc_msg_recv_action() sets a new urgent mark, byte and state under
+> the socket spinlock, even while a reader owns the socket, and the
+> reader tests and changes urg_state under the socket lock only. In
+> smc_rx_recv_urg() a second urgent byte that arrives after the state was
+> set to SMC_URG_READ is returned in place of the first, and the next
+> recv(MSG_OOB) returns it again. In smc_rx_update_consumer() a mark set
+> after the test is overwritten with SMC_URG_READ: its byte is neither
+> returned nor skipped, and the sender, which waits for its urgent data
+> to be consumed, stalls.
 > 
->    1. io_subchannel: the default driver
->    2. vfio_ccw: used for KVM guest pass-through
+> Take the socket spinlock around both test-and-set sequences.
+> smc_rx_update_consumer() takes it only after a test without the lock
+> finds a mark or a pending skip, so a read with no urgent data is
+> unchanged. The lines of smc_rx_recv_urg() after its SMC_URG_VALID block
+> could only be reached through this race; drop them.
 > 
-> Although the CSS bus also hosts devices that are not I/O subchannels,
-> css_bus_match() ensures that only compatible drivers can be bound, even
-> when driver_override is used.
-> 
-> A previous change marked vfio_ccw as compatible with driver_override as
-> part of the logic that disables driver_override by default. This created
-> an asymmetry between vfio_ccw and io_subchannel: users can switch a
-> subchannel device from io_subchannel to vfio_ccw, but not back to
-> io_subchannel.
-> 
-> Restore symmetry by marking io_subchannel as compatible with
-> driver_override as well.
-> 
-> Signed-off-by: Peter Oberparleiter <oberpar@linux.ibm.com>
+> Fixes: de8474eb9d50 ("net/smc: urgent data support")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-215220@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 > ---
->   drivers/s390/cio/device.c | 1 +
->   1 file changed, 1 insertion(+)
+>  net/smc/smc_rx.c | 102 +++++++++++++++++++++++++++++++++----------------------
+>  1 file changed, 62 insertions(+), 40 deletions(-)
 > 
-> diff --git a/drivers/s390/cio/device.c b/drivers/s390/cio/device.c
-> index 68dd4a62975d..bfb0a18c395a 100644
-> --- a/drivers/s390/cio/device.c
-> +++ b/drivers/s390/cio/device.c
-> @@ -164,6 +164,7 @@ static struct css_driver io_subchannel_driver = {
->   	.drv = {
->   		.owner = THIS_MODULE,
->   		.name = "io_subchannel",
-> +		.support_driver_override = true,
->   	},
->   	.subchannel_type = io_subchannel_ids,
->   	.irq = io_subchannel_irq,
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 564b976426ca..2680b91e882b 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -67,26 +67,38 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+>  
+>  	smc_curs_add(conn->rmb_desc->len, &cons, len);
+>  
+> -	/* did we process urgent data? */
+> +	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
+> +	 * mark under the socket spinlock, even while we own the socket:
+> +	 * test again under it. A mark set after the first test is left to
+> +	 * the next call, like one set after the unlock.
+> +	 */
+>  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+> -		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> -				      &conn->urg_curs);
+> -		if (sock_flag(sk, SOCK_URGINLINE)) {
+> -			if (diff == 0) {
+> -				force = true;
+> -				rc = 1;
+> -				conn->urg_state = SMC_URG_READ;
+> +		local_bh_disable();
+> +		bh_lock_sock(sk);
+> +		if (conn->urg_state == SMC_URG_VALID ||
+> +		    conn->urg_rx_skip_pend) {
+> +			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +					      &conn->urg_curs);
+> +			if (sock_flag(sk, SOCK_URGINLINE)) {
+> +				if (diff == 0) {
+> +					force = true;
+> +					rc = 1;
+> +					conn->urg_state = SMC_URG_READ;
+> +				}
+> +			} else {
+> +				if (diff == 1) {
+> +					/* skip urgent byte */
+> +					force = true;
+> +					smc_curs_add(conn->rmb_desc->len,
+> +						     &cons, 1);
+> +					conn->urg_rx_skip_pend = false;
+> +				} else if (diff < -1)
+> +					/* we read past urgent byte */
+> +					conn->urg_state = SMC_URG_READ;
+>  			}
+> -		} else {
+> -			if (diff == 1) {
+> -				/* skip urgent byte */
+> -				force = true;
+> -				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+> -				conn->urg_rx_skip_pend = false;
+> -			} else if (diff < -1)
+> -				/* we read past urgent byte */
+> -				conn->urg_state = SMC_URG_READ;
+>  		}
+> +		bh_unlock_sock(sk);
+> +		local_bh_enable();
+>  	}
+>  
+>  	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+> @@ -314,42 +326,52 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+>  	struct smc_connection *conn = &smc->conn;
+>  	union smc_host_cursor cons;
+>  	struct sock *sk = &smc->sk;
+> +	bool valid;
+> +	char byte;
+>  	int rc = 0;
+>  
+> -	if (sock_flag(sk, SOCK_URGINLINE) ||
+> -	    !(conn->urg_state == SMC_URG_VALID) ||
+> -	    conn->urg_state == SMC_URG_READ)
+> +	if (sock_flag(sk, SOCK_URGINLINE))
+>  		return -EINVAL;
+>  
+> -	SMC_STAT_INC(smc, urg_data_cnt);
+> -	if (conn->urg_state == SMC_URG_VALID) {
+> -		if (!(flags & MSG_PEEK))
+> -			smc->conn.urg_state = SMC_URG_READ;
+> -		msg->msg_flags |= MSG_OOB;
+> +	/* smc_cdc_msg_recv_action() sets a new mark and byte under the
+> +	 * socket spinlock, even while we own the socket: take the byte
+> +	 * together with the state it belongs to.
+> +	 */
+> +	local_bh_disable();
+> +	bh_lock_sock(sk);
+> +	valid = conn->urg_state == SMC_URG_VALID;
+> +	if (valid) {
+> +		byte = conn->urg_rx_byte;
+>  		if (len > 0) {
+> -			if (!(flags & MSG_TRUNC))
+> -				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
+> -			len = 1;
+>  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+>  			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+>  					   &conn->urg_curs) > 1)
+>  				conn->urg_rx_skip_pend = true;
+> -			/* Urgent Byte was already accounted for, but trigger
+> -			 * skipping the urgent byte in non-inline case
+> -			 */
+> -			if (!(flags & MSG_PEEK))
+> -				smc_rx_update_consumer(smc, cons, 0);
+> -		} else {
+> -			msg->msg_flags |= MSG_TRUNC;
+>  		}
+> -
+> -		return rc ? -EFAULT : len;
+> +		if (!(flags & MSG_PEEK))
+> +			conn->urg_state = SMC_URG_READ;
+>  	}
+> +	bh_unlock_sock(sk);
+> +	local_bh_enable();
+> +	if (!valid)
+> +		return -EINVAL;
+>  
+> -	if (sk->sk_state == SMC_CLOSED || sk->sk_shutdown & RCV_SHUTDOWN)
+> -		return 0;
+> +	SMC_STAT_INC(smc, urg_data_cnt);
+> +	msg->msg_flags |= MSG_OOB;
+> +	if (len > 0) {
+> +		if (!(flags & MSG_TRUNC))
+> +			rc = memcpy_to_msg(msg, &byte, 1);
+> +		len = 1;
+> +		/* Urgent Byte was already accounted for, but trigger
+> +		 * skipping the urgent byte in non-inline case
+> +		 */
+> +		if (!(flags & MSG_PEEK))
+> +			smc_rx_update_consumer(smc, cons, 0);
+> +	} else {
+> +		msg->msg_flags |= MSG_TRUNC;
+> +	}
+>  
+> -	return -EAGAIN;
+> +	return rc ? -EFAULT : len;
+>  }
+>  
+>  static bool smc_rx_recvmsg_data_available(struct smc_sock *smc, size_t peeked)
+> 
 
+The locking looks right to me. One thing, though: since this block is
+being rewritten anyway, the "> 1" here is the bug in the last item of
+your "Not fixed here", and it is not hard to hit.
+
+If the urgent byte is the only unread byte, e.g. after a one-byte
+send(MSG_OOB) to a reader that has drained everything, cons is
+urg_curs - 1 and the distance is 1. skip_pend stays false and
+urg_state becomes SMC_URG_READ, so the gate in smc_rx_update_consumer()
+is false and the byte is never skipped. smc_rx_recvmsg_data_available()
+only skips while the state is SMC_URG_VALID. The sender keeps
+urg_tx_pend set because peer_rmbe_space never gets back to
+peer_rmbe_size, and its next send() waits. That is just the normal
+poll(POLLPRI) + recv(MSG_OOB) pattern, and it matches your own test
+in the cover letter. No race or wrap is needed.
+
+Changing the test to "> 0" fixes that case. smc_rx_update_consumer()
+then sees skip_pend and takes its diff == 1 branch.
+
+A zero-length recv(MSG_OOB) still sets SMC_URG_READ, but it never
+computes skip_pend or calls smc_rx_update_consumer(), so it leaves
+the byte behind at any distance. Doing both outside the len > 0
+check would cover that as well.
+
+Could you add this as a follow-up patch with the same Fixes tag? It's
+not a reason to hold this one.
+
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+
+Thanks,
+Sidraya
