@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796153348;
-	b=tMd5epw6hljGuFFeat1n4BraRCEsvqVdy2KZfBr7mcUp6P8+pnCtPpag2RDcA/jrH+O/
-	 rDafMJW1tKFKunVF35rU4a0ZassKtjUxHzTkYIsY8BxMb6pIeyRZzM9Gv9bQ99d7pJZhm
-	 zZwv47QMgto7shm4FGpu/qvQbvEmPajgdhrK90BCHj/z2bm2veTzH3u8cbEl3mHKJWDan
-	 SQ9AKTecwQt+5oBnH0uLVRhxptZU8dKtkuPLRkbuh97wXZN8RBCCxFxQ5CAOM7ehlvl7C
-	 Lk/+IbdkWM3wo365RJdOhRl/X4LNShne2/HS97QXynl3dmNRKXwDufVlQZLFhd1CEMA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796157840;
+	b=q53DsZfc8KhON1F105k3NzH7NccrlqhrPIQ/I7n+rf8Sh9jddvvDVX0eS/sJ42LEfIsv
+	 dKPRdmP1RgyDnPrvqdyNo5eC20rXm+UHtyJLq4ou4Vo/u57bEFtdIC8K20gVUdArsawdS
+	 FBK2dGIgF6B0TnARlGJmensCuNxoBZRJJuH867OYm8yADoQmZ94NRAzN1jm6opchBsFj5
+	 Ow2eqNExMvFifxtmmNNpCljqi2Rk0F8cYB+Z/Gt7Krp5YpcRXjGoviR6iDopq70Hqqet2
+	 tHaqgQxdtIFOdDU4qe1ahGiBPaJ4rWvLfK4suaNiudtEg3yn/Qzzf8G0v/nvU6j/gzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157840;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-	b=BA2qsDrvfPOwsdBXfNzgVgOGQvNfxiP354+LbskpCAG8J7vzBeCmnK9s2PElqaUSvYJJ
-	 SQdzQhOEVaEj2TkA/8OHgMcaaa4qtR3h9tH2jbtql1oVdmoLpbbcL2ivZ+X/1+kETv8jA
-	 fRvL0v/oYkwrlGPhgzgzjLCvneIIhUThFNYkRo+6vSNI+zJ3CJZa5eIaps1VXocpdCII4
-	 tiWNsQW2MjH4cXm8ZjGZwwdJzdVTpUxlZ0mgVADG0fy43GbllQLTLSmPdQzUiR5Y6s8M3
-	 m/7SASuMETVSZu01U2qO26VLjZYe5Ldja+kXY8cgt3yX4OuhVwAQSh0xZabcAMA+7bQ==
+	bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
+	b=aowtJiVWbt03enac37/OxwnBdJ4OOoNjE7FzftTfL8OFrW1rIf8YsgYyPKWr+m2eDIZe
+	 tLrhkK42iWy3fuDG9l4efDnkjVv7V9PGl2YFuXraN+EBtm7XhHIx3k7bj3creBLur4eGV
+	 m94A+PdFuYv+UXgvU4HHBBjEj2KzKb9a4fehzYhXOADZkYnaZJQoJijEGjZKgoXDir62v
+	 ArzyjH2cPicnOoeD+75ARUOCQwRRfnUuCtFJubMDsH5E6h7BOpCzI3FxxmC3VtocTsoJN
+	 L5raY9XhdTBkk+USQZHMe1Wo3FcFBNqsQyYPRZjDnrH9XotDmBb18Coi4H2fC2+fVeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sa12MEvR;
-	arc=fail smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye+WTLcp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B746606A31A
-	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 19:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B746606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB059606A320
+	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 20:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB059606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sa12MEvR
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so1716a12.0
-        for <linux-s390@vger.kernel.org>; Tue, 01 Dec 2026 11:29:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796153347; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye+WTLcp
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50ac25cdd4so1524241866b.1
+        for <linux-s390@vger.kernel.org>; Tue, 01 Dec 2026 12:43:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796157837; cv=none;
         d=google.com; s=arc-20260327;
-        b=eCbY9HKPLkqXujwL50Ds1RHq1RjtiZkPGsnWUPa2Nhcug9xYjfHncUKoDHLO75Xj3x
-         MQV34J2spnexUGLHwa8t4S975Q24DfiEzDUHMIDRWxX4SSVp7F6lZCe6plgP6XnpXBSY
-         PxlWlcSZ1EvKqBrfZmjqXItSyPngVBwsnN2UzyTOJAHrNWA/p9xlcVj9rIonnGRNvrKm
-         j+G0qJUXesy0Z0OHjvN9Lx6SN1mVIJ0KDfNne1FPL/ogqqFTjqGIroWm7DtX24F8Dur6
-         XbN5lZCiETi0XVHg3wouritS4i0c91cDjailZM4HdjsHG+8QCpIQ+pnEIbAKkefoAwn7
-         UbnQ==
+        b=Rwvf2KiwXtSF53DblSwv5m19ivSia5dAiaBRgJ7chcvJTP4PMdcf2ZjKlGd+hfR6BA
+         qjSXAJ/uKiRY/L/6R7oaTlBCkJsexsafYmA+N6Dj24rBDJJMpWxK58iJZRaJbXsZwqOT
+         MJKiKHGnSfjPxMNjmZXViaCq1pLb/KXfheDWoZ89HxSxr+40KbmRsGc7dmPWeiHJVOdb
+         CNWNSdEVqxa3TaIyojQc4Uo7kgJtbGZWWIXo5LomLTEXz31Ik1jnRuf60GmtamEfnXOR
+         FimtMLTfIZkvoTX6Y43heeI4b5eXY/D7M9ECp3FGtFLLCMV/lYOE6kGxL94ACyvtaL37
+         PJGg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        fh=0EJkrFzCC1g1SIxPKAsvTVA4oyPigrSxH24LPCHqNk0=;
-        b=YnowaaR8UzJ2m0YT5/Y/6HvID29RBd42dGnP8LF5L2iPmbZT+u/abKxeL5qVJAqwJd
-         g+/qsf2zuN25ZSAO275bsFxHqx9HgGP0Qw0kFfrtnjahPqR9CGGh5knwgCRAirZw+qzs
-         fPLUAUuB2RY30Ec0F3Fi4hUt3AhrI74uPipqkgpaoEpq6NRWOw/zHL3DN2tfVdLbnA/G
-         2446KDUBWaT1y2D6fAT0rEqziKQeSn+0Ggsnyumdo/tcWkwee35+lfqizA6M2X792lyX
-         NWf1oCMhotTax/C6BRoEJeRrYZZukLaxfIiLyHaWXMM6sMxvAcTrerciI6JcVP5CBxf0
-         RtcQ==;
+        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
+        fh=t0U+hx47Fahay9kBKyUcKDIYFCpwg/ZEt8y7qSv8H0c=;
+        b=iI6GupPNgDktLuNa6tqKakATFMoP5LOXsKSgRvfr/yFc3xDCRhX+caoiFSMMvwOzT0
+         oWruhAJg97Xpp254eI20mMwFJ4Yvv4DESAQ7cg39bGgvZNsaqVAtu/8UaZx3tn98Yzqi
+         c0tP/DhtZmLYcCux8Jsp9P4DK4BtjpRwT76gkyYclHmgGbBKVGEQ3aJQkTE3iKd3pgWl
+         RY2CWt4fzcKlMZJrWzoKZM64vlagEKxcHTu8R82Dyq7AQ6b7lE3BgZ7ImIrBBtCS4OMb
+         JmvDrPcmzw8MKMetaaWKG7gU5sxyNeI1ZqAkM8kbFa5Q+ey5h+1P80wnP8YJvmDxmjbk
+         KtSg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796153347; x=1796758147; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796157837; x=1796762637; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        b=Sa12MEvRDLGHyYlsij3DRdZEMOfVzQzpyAPgJ98FF6nHjA9twssF/DebK2K6rF6Edu
-         cg+3LGA4g2J0VQK2gdj4uKJbu4E4zZGJXty8N0Q5I7gGgZs0uDzpaSJqlyEinrqMFKh8
-         8UkSaglb/OOKrub+tHf/MccKxqZoSFPCWiZTihil2xxr8tnDoYx34NSOuDbLQKyqOPPe
-         CZxyk05HuZPAHhey2q3hgerAMnaO2BEXY1btj/eCmiWrDFsm9/55hHQ5oNSdx3kLa9Gj
-         ZlQWSYHtIeAF0qKz5u0RRV6X5M++ZD8/VLMVghFsxcZA5xdu5/uC4kQaCHjXZqQEYPCI
-         H7bQ==
+        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
+        b=Ye+WTLcpu+PJRYFo3i9xtNv8Vq0RHSkp345Psoa2YkUbctPtDBF9RWCcntk68pksV9
+         XeryuxOO5ilNz65ScrjxIWo/LHPsMP85jsuYbMVr9t8u0CM92I4XJvDTH3TbNKXiGsRe
+         5WN+jPOSBsZwbNYd43eGE/Pn7RL3xHr/9fEFmpZ9c8tZoGGHoqc9HHNkMOgg6/P05cU3
+         Gs7ozZqNvDmOEmIVZvcjt/4XoMyckr2aP0A2V6dISf8bOQ8OW24YYjTnd4aNky3oWwjv
+         m0q7OQW9/TWP3+43h9d3UrYx2SsgvoBdWiqileHJCdzoIQa1GX0q9/rQdQHyVXUX5D7z
+         GD/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796153347; x=1796758147;
+        d=1e100.net; s=20260707; t=1796157837; x=1796762637;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d/xDY22x6Doe6qo8gFh7IfqqgueR1cYroUFE/zdKOB0=;
-        b=ydMWrWBHhKyNzlLTweI/In4SF9uuYkz85kwPYeWpDELG2uWPAN0+3hc81QBWwrzBk0
-         ya74UeTY1v4BY4b1wYSFQZhvT0VLDENnakx/7R9saEj9xo9+OCGlQdEa/1kBUdB57Udc
-         WMAWDfTeZBhLPJficAnwTzvy2S4xZbCSHEWqmxjYC+KFRy1EwTJuDB21jXXS5D7g6/wc
-         Oqjp3Lc4aQ6fyyBn176WKxplagFF12fFEQUvHiD9x6kkl9z9PSPgol65InOJAp1T6MqC
-         VxONgAr8YAvcnY9I6hnGDbkUio4A5lcrmIdPLB1nzYAZ9Jb922w41akvokzVNtI8qwh8
-         nQEQ==
-X-Forwarded-Encrypted: i=1; AL+hErGu1qyHgnCECQVmDtoYlhJIiTB2vg7Iu3fyHOUwfGstPFiAAnCB7EUok2D9QxoYpUjT8msZaPN3Dme6@vger.kernel.org
-X-Gm-Message-State: APuU4Z9klmEt7V/RnzTigLstCVB42rg4hLQgTt/O3mjBnSugsqJCBycv
-	eWexzeK0P2U6SgG1EJh5GQkokU0iYnRA65mZG4PKO7Y4kkxiLzNNn2rR0Jap3KyzCXTl8IBUWax
-	Ut2eqf40iFjbGpRWqLdCErVTLMbJLZAl8UoyU6gPs
-X-Gm-Gg: AZFdTZek7+zto6b5En7h3+82fJFVIOHbd/EJZi0BzdXr4AiWhHaHCCcOG0Gz8z1VYKw
-	DfAUUNKJPafA2bC2Hmsy/xANa3eK2h1GO0Wyc3qOQ6W9sWdWZLb8uWVLQ47klRcTacERmjP3dql
-	6K2PJBcLwVV4MMJ01vLjMhPdGUZIdQZGzu0wamVX8vzYuDkJXJ2WOy7Khem+tsKCru2Xy9+RyfN
-	xNdLE+D/4/Se4URiDs6tog4g64NCSFaOjlTR80XquJ2aNopE1xQ3zLiT0RU1x8mfTsLjZ9knst5
-	YsSGuXNPZppM0hvBbR0Zq7I7oge41Zlijo9i7p1npfTcdsgHd65ER/S6clrvK9VANvd1IonZbZZ
-	vgQIB92UJ7UTQt7dMeFADc/A2u3VuT1C2iECVAzKynxEwO+5Ao4CxZH0SCUDyEUv+1BlDJ8Ga2A
-	AxPTauuPs9C4mtDH7Xn7x8wX3QCW0=
-X-Received: by 2002:aa7:d841:0:b0:6b5:65ef:440e with SMTP id
- 4fb4d7f45d1cf-6ba6edd314dmr633772a12.12.1796153346015; Tue, 01 Dec 2026
- 11:29:06 -0800 (PST)
+        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
+        b=ZehBr5KyZuwG9EPKuuNbogLKBRA+wuIRViV2oIv382mZzeqfm5NgA2fHMA38FzKhhl
+         Z6yXfHl2hL27EoWOFdv84GsXb9f+qHj6vzsAUuE+3rh+nbpRiK+kVEW2m8YkqKqRtpdj
+         e6tijhE54jxETKwt7SvNXa0Ko2bBBDqklgRIhvtJeY1hSe9zMwvmU8D7VP5R2otJ/YTq
+         VBSfd0m2IyBHRBFgFD8CUm1nOf4k+1RJN2WRKU+WJwhqjEE5CXhpt0ls+wEqgMMMU5zJ
+         x4mNAP2M/Hojg4vgal3DkPTGFumhJ1J2HCxHTxlO/wgPCbiNM6M4Jz7lQVhq/2pTYiAi
+         WiAw==
+X-Forwarded-Encrypted: i=1; AL+hErGi2V0z+JnteKZvLNlTZgCSHZg4YAkYCc9ffVyrVrAL7dXZ9ZL+lLxhYc+OX6VfwJgow1WqRAHUUQYt@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rgC7yRP0yv/APrw0kAxDXSYbRLXyWyFq2UsyYuJRsob8j5QNS
+	jyRjRD5gJHAqJS3IbV/PnNZbxoz6QVCASbRTNEA/FaiafSo8xoRD8dTLGPcHKY4da/8oM1PIa/h
+	yuOwB4CzKEeI7wR4gOCHKti3zpSmAJno=
+X-Gm-Gg: AZFdTZcrbc6zQRcI12gSK4pNg/VebtA8PWl/vFIxXOkDoHD7OWn6P97gs87n2WLqOJS
+	9zID9vdmlQYpDjhFw2v5YhMT3zlO5VUs5oQKhXhtTnnlKX+wRKMTdxlbW6ocQmgK+JHapzb3Dts
+	PBCDCpnU4Dely2/X0aL550X+4EoHHvtGJ7br2ni3TVXT92sAZabDH8ryBz2Ag3TFEyauoFvPaxZ
+	Lb+WFh42HfubvrHZR6oxBTJWpKHc1DpHPRMcL4ECIydByLEBT4qIljXvAbbIKyr2BKDK0dY3Lyi
+	vtu5Y5nZr2geDUiLSUWXXLYlUtNmJ3GdNPg8A25pv/ymWTgfcWUfhNLVlSUYTdaa/aUjHoyWGeQ
+	prmjjQRFiD7aOeQQNkEkqp9P4NsbR9mr/
+X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id
+ a640c23a62f3a-c513a8920damr2439665866b.31.1796157837046; Tue, 01 Dec 2026
+ 12:43:57 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -105,66 +104,243 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129202203.1183277-1-surenb@google.com> <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
-In-Reply-To: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 11:28:50 -0800
-X-Gm-Features: Aa3M54rUQgmXSqlzzdQy3_By1AolAevrwMKQbYZJlwBZEBAnZOKt3EjOImQmDOc
-Message-ID: <CAJuCfpGoBMP_+KyNHmgKWFJnah2_vcE3qAMmoVo3ZGyCcCakwg@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from VM_FAULT_RETRY
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: akpm@linux-foundation.org, willy@infradead.org, ljs@kernel.org, 
-	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, jannh@google.com, 
-	ziy@nvidia.com, baolin.wang@linux.alibaba.com, nico.pache@linux.dev, 
-	ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
-	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, 
-	muchun.song@linux.dev, osalvador@suse.de, dave.hansen@linux.intel.com, 
-	luto@kernel.org, peterz@infradead.org, linux@armlinux.org.uk, 
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
-	ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	agordeev@linux.ibm.com, gerald.schaefer@linux.ibm.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
+From: Yang Shi <shy828301@gmail.com>
+Date: Tue, 1 Dec 2026 12:43:44 -0800
+X-Gm-Features: Aa3M54rvAtJCwguDo5WqltJPp70zbYB_NIvDhvBpVryQVkmYvCD0F2FPwgTnEgQ
+Message-ID: <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 52/54] arm64: count the mappings of the linear map
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
+	Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linux-doc@vger.kernel.org
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 3:08=E2=80=AFAM David Hildenbrand (Arm) <david@kerne=
-l.org> wrote:
+On Thu, Nov 26, 2026 at 3:23=E2=80=AFAM Mike Rapoport (Microsoft)
+<rppt@kernel.org> wrote:
 >
-> On 11/29/26 21:22, Suren Baghdasaryan wrote:
-> > VM_FAULT_RETRY is returned from the page fault path for two different
-> > reasons.  Usually it means that the fault handler had to drop its lock,
-> > typically to wait for something, and the fault has to be handled again.
-> > With per-VMA locks it is also returned when the fault can not be handle=
+> The core keeps a counter of the direct map entries at every page table
+> level. A split moves an entry to the level below and counts a
+> direct_map_level2_splits or direct_map_level3_splits event in /proc/vmsta=
+t.
+> The counters start from what the architecture mapped.
+>
+> arm64 never counts its linear map, so the core finds no large pages to ta=
+ke
+> a split from, and the split events stay at zero.
+>
+> Count the linear map when it is created at boot and on memory hotplug, an=
 d
-> > under the per-VMA lock at all and has to be handled under mmap_lock. Th=
-e
-> > architecture fault handlers can not tell these two cases apart, so ever=
-y
-> > VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
-> > retry under mmap_lock.
+> when memory is removed. map_mem() maps the kernel alias and the KFENCE po=
+ol
+> before it maps all of memory over them, so only the entries that were emp=
+ty
+> count. The split of the linear map at boot, when not all CPUs support
+> BBML3, bypasses the core, so count its splits as well.
 >
-> I think having a separate return value makes sense.
->
-> just wondering, whether something like
->
-> VM_FAULT_NEED_MM_LOCK
->
-> would be clearer while we are at it.
+> Report the counters in /proc/meminfo.
 
-I'm open to suggestions, hence marked it as RFC. To be clear, this is
-not urgent or critical. I just wanted to post it early to get some
-feedback.
-Thanks!
+Hi Mike,
 
+I had been working on this a couple of months ago. Please refer to
+this patch: https://lore.kernel.org/linux-arm-kernel/20260609214205.1260279=
+-1-yang@os.amperecomputing.com/
+
+There are three tricky things for ARM64 if I remember correctly (my
+memory is a little vague):
+1. ARM64 supports CONT_PTE/CONT_PMD, we do prefer show the counters
+for them too.
+2. Memory hotunplug. The current memory hotunplug code doesn't handle
+CONT_PTE/CONT_PMD because it is unnecessary if we don't need to count
+the direct mapping entries.
+3. Locking. IIRC, x86 protects the counters update with pgd_lock.
+IIUC, ARM64 should need such a lock too.
+
+Anyway I don't think I'm going to have time to work on this. So please
+feel free to take the patch.
+
+Thanks,
+Yang
+
+>
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/arm64/mm/mmu.c      | 28 ++++++++++++++++++++++++++++
+>  arch/arm64/mm/pageattr.c | 13 +++++++++++++
+>  2 files changed, 41 insertions(+)
+>
+> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+> index 40c5ac95f574..c415b81fb6f3 100644
+> --- a/arch/arm64/mm/mmu.c
+> +++ b/arch/arm64/mm/mmu.c
+> @@ -160,9 +160,19 @@ static void init_clear_pgtable(void *table)
+>         dsb(ishst);
+>  }
+>
+> +static void linear_map_count(unsigned long addr, enum pgtable_level leve=
+l,
+> +                            long nr)
+> +{
+> +       if (__is_lm_address(addr))
+> +               direct_map_count_update(level, nr);
+> +}
+> +
+>  static void init_pte(pte_t *ptep, unsigned long addr, unsigned long end,
+>                      phys_addr_t phys, pgprot_t prot)
+>  {
+> +       unsigned long start =3D addr;
+> +       long nr =3D 0;
+> +
+>         do {
+>                 pte_t old_pte =3D __ptep_get(ptep);
+>
+> @@ -179,8 +189,12 @@ static void init_pte(pte_t *ptep, unsigned long addr=
+, unsigned long end,
+>                 BUG_ON(!pgattr_change_is_safe(pte_val(old_pte),
+>                                               pte_val(__ptep_get(ptep))))=
+;
+>
+> +               if (pte_none(old_pte))
+> +                       nr++;
+>                 phys +=3D PAGE_SIZE;
+>         } while (ptep++, addr +=3D PAGE_SIZE, addr !=3D end);
+> +
+> +       linear_map_count(start, PGTABLE_LEVEL_PTE, nr);
+>  }
+>
+>  static bool pte_range_has_valid_noncont(pte_t *ptep)
+> @@ -274,6 +288,9 @@ static int init_pmd(pmd_t *pmdp, unsigned long addr, =
+unsigned long end,
+>                          */
+>                         BUG_ON(!pgattr_change_is_safe(pmd_val(old_pmd),
+>                                                       READ_ONCE(pmd_val(*=
+pmdp))));
+> +
+> +                       if (pmd_none(old_pmd))
+> +                               linear_map_count(addr, PGTABLE_LEVEL_PMD,=
+ 1);
+>                 } else {
+>                         int ret;
+>
+> @@ -410,6 +427,9 @@ static int alloc_init_pud(p4d_t *p4dp, unsigned long =
+addr, unsigned long end,
+>                          */
+>                         BUG_ON(!pgattr_change_is_safe(pud_val(old_pud),
+>                                                       READ_ONCE(pud_val(*=
+pudp))));
+> +
+> +                       if (pud_none(old_pud))
+> +                               linear_map_count(addr, PGTABLE_LEVEL_PUD,=
+ 1);
+>                 } else {
+>                         ret =3D alloc_init_cont_pmd(pudp, addr, next, phy=
+s, prot,
+>                                                   pgtable_alloc, flags);
+> @@ -750,6 +770,7 @@ static int split_to_ptes_pud_entry(pud_t *pudp, unsig=
+ned long addr,
+>                 return -ENOMEM;
+>
+>         split_pud(pudp, pud, pmdp, false);
+> +       direct_map_count_split(PGTABLE_LEVEL_PUD);
+>
+>         return 0;
+>  }
+> @@ -771,6 +792,7 @@ static int split_to_ptes_pmd_entry(pmd_t *pmdp, unsig=
+ned long addr,
+>         if (pmd_cont(pmd))
+>                 split_contpmd(pmdp);
+>         split_pmd(pmdp, pmd, ptep, false);
+> +       direct_map_count_split(PGTABLE_LEVEL_PMD);
+>
+>         /*
+>          * We have split the pmd directly to ptes so there is no need to
+> @@ -1424,6 +1446,8 @@ static void unmap_hotplug_pte_range(pmd_t *pmdp, un=
+signed long addr,
+>                         flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
+>                         free_hotplug_page_range(pte_page(pte),
+>                                                 PAGE_SIZE, altmap);
+> +               } else {
+> +                       direct_map_count_update(PGTABLE_LEVEL_PTE, -1);
+>                 }
+>                 /* unmap_hotplug_range() flushes TLB for !free_mapped */
+>         } while (addr +=3D PAGE_SIZE, addr < end);
+> @@ -1458,6 +1482,8 @@ static void unmap_hotplug_pmd_range(pud_t *pudp, un=
+signed long addr,
+>                                 flush_tlb_kernel_range(addr, addr + PAGE_=
+SIZE);
+>                                 free_hotplug_page_range(pmd_page(pmd),
+>                                                         PMD_SIZE, altmap)=
+;
+> +                       } else {
+> +                               direct_map_count_update(PGTABLE_LEVEL_PMD=
+, -1);
+>                         }
+>                         /* unmap_hotplug_range() flushes TLB for !free_ma=
+pped */
+>                         continue;
+> @@ -1489,6 +1515,8 @@ static void unmap_hotplug_pud_range(p4d_t *p4dp, un=
+signed long addr,
+>                                 flush_tlb_kernel_range(addr, addr + PAGE_=
+SIZE);
+>                                 free_hotplug_page_range(pud_page(pud),
+>                                                         PUD_SIZE, altmap)=
+;
+> +                       } else {
+> +                               direct_map_count_update(PGTABLE_LEVEL_PUD=
+, -1);
+>                         }
+>                         /* unmap_hotplug_range() flushes TLB for !free_ma=
+pped */
+>                         continue;
+> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
+> index a2f5266b77b2..5e6782ef4b6c 100644
+> --- a/arch/arm64/mm/pageattr.c
+> +++ b/arch/arm64/mm/pageattr.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/sched.h>
+>  #include <linux/vmalloc.h>
+>  #include <linux/pageattr.h>
+> +#include <linux/proc_fs.h>
+>
+>  #include <asm/cacheflush.h>
+>  #include <asm/pgtable-prot.h>
+> @@ -16,6 +17,18 @@
+>  #include <asm/tlbflush.h>
+>  #include <asm/kfence.h>
+>
+> +#ifdef CONFIG_PROC_FS
+> +void arch_report_meminfo(struct seq_file *m)
+> +{
+> +       unsigned long levels =3D BIT(PGTABLE_LEVEL_PTE) | BIT(PGTABLE_LEV=
+EL_PMD);
+> +
+> +       if (pud_sect_supported())
+> +               levels |=3D BIT(PGTABLE_LEVEL_PUD);
+> +
+> +       cpa_report_meminfo(m, levels);
+> +}
+> +#endif
+> +
+>  void arch_cpa_decode_leaf(struct cpa_leaf *leaf)
+>  {
+>         enum pgtable_level level =3D leaf->level;
 >
 > --
-> Cheers,
+> 2.53.0
 >
-> David
+>
