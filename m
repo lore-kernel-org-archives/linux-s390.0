@@ -1,100 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796157840;
-	b=q53DsZfc8KhON1F105k3NzH7NccrlqhrPIQ/I7n+rf8Sh9jddvvDVX0eS/sJ42LEfIsv
-	 dKPRdmP1RgyDnPrvqdyNo5eC20rXm+UHtyJLq4ou4Vo/u57bEFtdIC8K20gVUdArsawdS
-	 FBK2dGIgF6B0TnARlGJmensCuNxoBZRJJuH867OYm8yADoQmZ94NRAzN1jm6opchBsFj5
-	 Ow2eqNExMvFifxtmmNNpCljqi2Rk0F8cYB+Z/Gt7Krp5YpcRXjGoviR6iDopq70Hqqet2
-	 tHaqgQxdtIFOdDU4qe1ahGiBPaJ4rWvLfK4suaNiudtEg3yn/Qzzf8G0v/nvU6j/gzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157840;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796160718;
+	b=PySx8DCSuDTgfJpI8m/hud29rSM8Mgq+rDN20s1T+L3crSi0pC9UjOv2mEBl+/lwmrGa
+	 fj33QN+jaOd9ubgeVxmrZNPFOUanykCYIv8GW5cZZnamUk4iKv4aLXvQm4AiBD02sS6Z5
+	 LbE9dwDH1cWLQhyJ+ReQbYPgJUqRu4Jg5pYSG+RmQm3m1QdB/ZmZAiqv+Un425qVXJ2WH
+	 6aAoynGtuFueJPTAEY6GCUtRXWfzK7Pqgeb80Y8IuaSgzyY6xg0U5cSdepPzX1qu2z8Gi
+	 gnMfzz8qK15557d1xjoFQq+FLDiTEpudZL2gHkWnELEFc5KWSKIn0/85oKq330FXZhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-	b=aowtJiVWbt03enac37/OxwnBdJ4OOoNjE7FzftTfL8OFrW1rIf8YsgYyPKWr+m2eDIZe
-	 tLrhkK42iWy3fuDG9l4efDnkjVv7V9PGl2YFuXraN+EBtm7XhHIx3k7bj3creBLur4eGV
-	 m94A+PdFuYv+UXgvU4HHBBjEj2KzKb9a4fehzYhXOADZkYnaZJQoJijEGjZKgoXDir62v
-	 ArzyjH2cPicnOoeD+75ARUOCQwRRfnUuCtFJubMDsH5E6h7BOpCzI3FxxmC3VtocTsoJN
-	 L5raY9XhdTBkk+USQZHMe1Wo3FcFBNqsQyYPRZjDnrH9XotDmBb18Coi4H2fC2+fVeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye+WTLcp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+	b=QmFc6r54WYzjfBvPAEQ+FbwscN2A7shl+g1rqmqAFz+W4gaXWB/auagtERaq/bxCFSxM
+	 1IXsphNfL3VB+aLBgCvzQwsEQBM5dBlfyrtSJVyLyyZDSxQBvjVbwr8OxQalqd3TvwiGi
+	 WMuanfN77XNfJWVgy3tEPK8HrnHHQaLC5C7yE5guXQRtMlmBFur3ElqOMbVN4K0eCwpfY
+	 uFccDK6vn9K4sB55pJPoGi6+ZFGgVz9bvDVqNGUs6ueJv9PBUeBLUY25gXK+lcZ+htmza
+	 FWETgUyS58cOmwvMXW8uqKS6LB5oIJoSfZZIEOsEP5O43iUwSP9+lFjNrQ6cTQ/KYow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB059606A320
-	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 20:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB059606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB3E606A333
+	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 21:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB3E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye+WTLcp
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50ac25cdd4so1524241866b.1
-        for <linux-s390@vger.kernel.org>; Tue, 01 Dec 2026 12:43:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796157837; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rwvf2KiwXtSF53DblSwv5m19ivSia5dAiaBRgJ7chcvJTP4PMdcf2ZjKlGd+hfR6BA
-         qjSXAJ/uKiRY/L/6R7oaTlBCkJsexsafYmA+N6Dj24rBDJJMpWxK58iJZRaJbXsZwqOT
-         MJKiKHGnSfjPxMNjmZXViaCq1pLb/KXfheDWoZ89HxSxr+40KbmRsGc7dmPWeiHJVOdb
-         CNWNSdEVqxa3TaIyojQc4Uo7kgJtbGZWWIXo5LomLTEXz31Ik1jnRuf60GmtamEfnXOR
-         FimtMLTfIZkvoTX6Y43heeI4b5eXY/D7M9ECp3FGtFLLCMV/lYOE6kGxL94ACyvtaL37
-         PJGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        fh=t0U+hx47Fahay9kBKyUcKDIYFCpwg/ZEt8y7qSv8H0c=;
-        b=iI6GupPNgDktLuNa6tqKakATFMoP5LOXsKSgRvfr/yFc3xDCRhX+caoiFSMMvwOzT0
-         oWruhAJg97Xpp254eI20mMwFJ4Yvv4DESAQ7cg39bGgvZNsaqVAtu/8UaZx3tn98Yzqi
-         c0tP/DhtZmLYcCux8Jsp9P4DK4BtjpRwT76gkyYclHmgGbBKVGEQ3aJQkTE3iKd3pgWl
-         RY2CWt4fzcKlMZJrWzoKZM64vlagEKxcHTu8R82Dyq7AQ6b7lE3BgZ7ImIrBBtCS4OMb
-         JmvDrPcmzw8MKMetaaWKG7gU5sxyNeI1ZqAkM8kbFa5Q+ey5h+1P80wnP8YJvmDxmjbk
-         KtSg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94961b68685so988384985a.3
+        for <linux-s390@vger.kernel.org>; Tue, 01 Dec 2026 13:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796157837; x=1796762637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=Ye+WTLcpu+PJRYFo3i9xtNv8Vq0RHSkp345Psoa2YkUbctPtDBF9RWCcntk68pksV9
-         XeryuxOO5ilNz65ScrjxIWo/LHPsMP85jsuYbMVr9t8u0CM92I4XJvDTH3TbNKXiGsRe
-         5WN+jPOSBsZwbNYd43eGE/Pn7RL3xHr/9fEFmpZ9c8tZoGGHoqc9HHNkMOgg6/P05cU3
-         Gs7ozZqNvDmOEmIVZvcjt/4XoMyckr2aP0A2V6dISf8bOQ8OW24YYjTnd4aNky3oWwjv
-         m0q7OQW9/TWP3+43h9d3UrYx2SsgvoBdWiqileHJCdzoIQa1GX0q9/rQdQHyVXUX5D7z
-         GD/Q==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796160717; x=1796765517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+        b=IyB2k9Jt9lkjMCHFWhL7sQqeNxbV68Dzv5ETRmmg29EHFsRggo2dEmorl+mcza4jsf
+         qXZdwg1EHeGYhiiARgUX5JLs7K6NtKHcQhXos4bAz+pXLz4bHVPp+UgKUHYpm3lqemuh
+         PpMI2DT2fJQtCakQR/bgazyK2LIJAOJBhkXNu3tkkiilcLTST15l5wF87KXKhK6blXls
+         Cgz746uaEDnmLyXTDO5rWRwe+zpYkDDTCtTuIbwB75xhT/8App9pxTog12EklDN2xFmr
+         ML6JzKpZOzf6bRKib+POBuvHzqkdzUlZ94cQoYjUsnnbxAz/eVK/k2PpIz/OGpsCqVvb
+         eeMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157837; x=1796762637;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XfcZOD7Bl3JWSISf1qWllpwr897bakFXACtGXV1dvk=;
-        b=ZehBr5KyZuwG9EPKuuNbogLKBRA+wuIRViV2oIv382mZzeqfm5NgA2fHMA38FzKhhl
-         Z6yXfHl2hL27EoWOFdv84GsXb9f+qHj6vzsAUuE+3rh+nbpRiK+kVEW2m8YkqKqRtpdj
-         e6tijhE54jxETKwt7SvNXa0Ko2bBBDqklgRIhvtJeY1hSe9zMwvmU8D7VP5R2otJ/YTq
-         VBSfd0m2IyBHRBFgFD8CUm1nOf4k+1RJN2WRKU+WJwhqjEE5CXhpt0ls+wEqgMMMU5zJ
-         x4mNAP2M/Hojg4vgal3DkPTGFumhJ1J2HCxHTxlO/wgPCbiNM6M4Jz7lQVhq/2pTYiAi
-         WiAw==
-X-Forwarded-Encrypted: i=1; AL+hErGi2V0z+JnteKZvLNlTZgCSHZg4YAkYCc9ffVyrVrAL7dXZ9ZL+lLxhYc+OX6VfwJgow1WqRAHUUQYt@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rgC7yRP0yv/APrw0kAxDXSYbRLXyWyFq2UsyYuJRsob8j5QNS
-	jyRjRD5gJHAqJS3IbV/PnNZbxoz6QVCASbRTNEA/FaiafSo8xoRD8dTLGPcHKY4da/8oM1PIa/h
-	yuOwB4CzKEeI7wR4gOCHKti3zpSmAJno=
-X-Gm-Gg: AZFdTZcrbc6zQRcI12gSK4pNg/VebtA8PWl/vFIxXOkDoHD7OWn6P97gs87n2WLqOJS
-	9zID9vdmlQYpDjhFw2v5YhMT3zlO5VUs5oQKhXhtTnnlKX+wRKMTdxlbW6ocQmgK+JHapzb3Dts
-	PBCDCpnU4Dely2/X0aL550X+4EoHHvtGJ7br2ni3TVXT92sAZabDH8ryBz2Ag3TFEyauoFvPaxZ
-	Lb+WFh42HfubvrHZR6oxBTJWpKHc1DpHPRMcL4ECIydByLEBT4qIljXvAbbIKyr2BKDK0dY3Lyi
-	vtu5Y5nZr2geDUiLSUWXXLYlUtNmJ3GdNPg8A25pv/ymWTgfcWUfhNLVlSUYTdaa/aUjHoyWGeQ
-	prmjjQRFiD7aOeQQNkEkqp9P4NsbR9mr/
-X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id
- a640c23a62f3a-c513a8920damr2439665866b.31.1796157837046; Tue, 01 Dec 2026
- 12:43:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796160717; x=1796765517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+        b=DuU5gvgj3wzWFjfk3kACtIjsCxu4CFa1524iTWS9GeQKVH4dr/Y4s8D8A6LYQJRUYI
+         c9yyc2hF/Yx5eBHJ3goIBRD+XSPBGcmsb3u2fvqXCAhntwOpgYy4Ygir0kI/6yPVm8dM
+         XHzGnrtdV+kqOsWx6s6g2aNn0E3gRF7V+JpNRt0YpopSJPmMFURgNUy0jR+k3hk57OtK
+         GSftlesUkzAVEBsyWc6HrXPvHWyDUNY68xnxcAhwuXWe+HnvTgnADusjuUGTMoo850x8
+         VJZECgiQ/9sO77dQ1JYSf0cBAgC8cZ0hQjfhG4K1o7vs0R7pgy/+qC9GyEXvbWpJ5G4J
+         GPBg==
+X-Forwarded-Encrypted: i=1; AL+hErFcxJIi8iA+hoGdAJxafJYLtpnxV7LNFTzk/Qp4+VuJbewtQHfjEM1fBHpj7DmCHBF3g0DvlX07UNOO@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fjIHDwjT7/K0rlIwqzpwiVZqDuh304PosvRoNKkAL564OtDoF
+	TsmJaSDoBKLXfU4cb7bApk8Jb1ZiQD/dO5AHk2AinXbTdeEjmx4rX9LdixPgtGydCi0=
+X-Gm-Gg: AZFdTZdDA+GDkaUh/TRlIaBHX7xdRNjmWWZVKr4clVzA9QUw8osjksc+tlg305VhqhM
+	DNZ/v3lqm/0IOFRHlH+RbK9tleSQUQf2pqHHL1qzbGUdvgEqYGZYMlhgWlvIKzdMU1we2cXAJhL
+	U+wPX8w/1rGsf+tQ2yC60BSh88CiIbgjIMDev2QWp+7evIiY6EO+Ty45gEP/tByyf3nN+q6b3nL
+	oJ6ogu6nMFut+W3IDDtzyrVzGlqGTP8MHdDZErbBM/kC2DkOMvIfcHychVi+Bn414Pbtc2LcLBz
+	7CsiRo++adUvabI2jqb4oToEtKqgOEQSxKoTPCF41jOq0EHcoIl2ptJ2uVazycy+5blTTtVYcOj
+	2xpB1hO6iFUBIhFMdsLaoIBePqTyiWKcefebaoHNSqCu/KEa33SzbDpM44BA7F/cDFZxq3XenMS
+	r1lJ8QoqgC+Ki1zKcNnhjAIdUmnXDL0tBWqdxvvYeKqjvlF+ftcmbNr1YJbPOxLCMLH8Mf1zFq2
+	SV/NsDs0isOmf//AjOFiYZw+SJOrTuJUf2vbQ2O55B6uepguyZNTU1Cp5f3sYj47RYLhHETKj0c
+	Y69GO5Xvwjp/T87kEhSi8cxazcX2ov8TkCLaE1JkJ+5SnI3pKfesurfL6iT0sXj5DTF7ApbX1fp
+	bUQaEBEPwMTxG6ZN2RAvgHVo=
+X-Received: by 2002:a05:620a:2956:b0:93f:2d10:ea49 with SMTP id af79cd13be357-949bab2fcf2mr7041597585a.45.1796160717063;
+        Tue, 01 Dec 2026 13:31:57 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:f93e:7018:6806:9e16])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3f2de5sm2901148485a.29.2026.12.01.13.31.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 13:31:56 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+Date: Tue,  1 Dec 2026 16:31:55 -0500
+Message-ID: <20261201213155.65668-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
+References: <20261128191730.30196-1-bugs@stellman-greene.com> <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -104,243 +110,26 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-52-723f1e33c3d8@kernel.org>
-From: Yang Shi <shy828301@gmail.com>
-Date: Tue, 1 Dec 2026 12:43:44 -0800
-X-Gm-Features: Aa3M54rvAtJCwguDo5WqltJPp70zbYB_NIvDhvBpVryQVkmYvCD0F2FPwgTnEgQ
-Message-ID: <CAHbLzkqTxentkVauiGVb=dJza9rQU9vVdzAJz12=9MZMyQrFog@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 52/54] arm64: count the mappings of the linear map
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 3:23=E2=80=AFAM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> The core keeps a counter of the direct map entries at every page table
-> level. A split moves an entry to the level below and counts a
-> direct_map_level2_splits or direct_map_level3_splits event in /proc/vmsta=
-t.
-> The counters start from what the architecture mapped.
->
-> arm64 never counts its linear map, so the core finds no large pages to ta=
-ke
-> a split from, and the split events stay at zero.
->
-> Count the linear map when it is created at boot and on memory hotplug, an=
-d
-> when memory is removed. map_mem() maps the kernel alias and the KFENCE po=
-ol
-> before it maps all of memory over them, so only the entries that were emp=
-ty
-> count. The split of the linear map at boot, when not all CPUs support
-> BBML3, bypasses the core, so count its splits as well.
->
-> Report the counters in /proc/meminfo.
+On Tue, Dec 01, 2026 at 02:45:27PM +0530, Mahanta Jambigi wrote:
+> Would dropping role == SMC_CLNT be the *better fix*?
 
-Hi Mike,
+I tried it. On mainline (fe6ff8d5d675) in arm64 QEMU with KASAN,
+lockdep and SoftRoCE, I opened 260 SMC-R connections from one client to
+one server, held them, and then closed them.
 
-I had been working on this a couple of months ago. Please refer to
-this patch: https://lore.kernel.org/linux-arm-kernel/20260609214205.1260279=
--1-yang@os.amperecomputing.com/
+Without any patch, both runs closed cleanly. With role == SMC_CLNT
+dropped, the client hung in close() in both runs. The stacks show a
+link-group termination worker waiting in smc_cdc_wait_pend_tx_wr()
+while close() waits for the same socket lock in smc_release(). With 64
+connections, both builds closed cleanly.
 
-There are three tricky things for ARM64 if I remember correctly (my
-memory is a little vague):
-1. ARM64 supports CONT_PTE/CONT_PMD, we do prefer show the counters
-for them too.
-2. Memory hotunplug. The current memory hotunplug code doesn't handle
-CONT_PTE/CONT_PMD because it is unnecessary if we don't need to count
-the direct mapping entries.
-3. Locking. IIRC, x86 protects the counters update with pgd_lock.
-IIUC, ARM64 should need such a lock too.
+I haven't found why the CDC completion never comes, and I haven't run a
+peer that reuses its QPN. Dust, as I said before, the 508 count came
+from a test-only change inside the writer, not from real connections.
 
-Anyway I don't think I'm going to have time to work on this. So please
-feel free to take the patch.
+Given that, would you rather keep the cap in smc_llc_fill_ext_v2() as
+sent, or should I keep looking into the hang with the client bound?
 
-Thanks,
-Yang
-
->
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/arm64/mm/mmu.c      | 28 ++++++++++++++++++++++++++++
->  arch/arm64/mm/pageattr.c | 13 +++++++++++++
->  2 files changed, 41 insertions(+)
->
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 40c5ac95f574..c415b81fb6f3 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -160,9 +160,19 @@ static void init_clear_pgtable(void *table)
->         dsb(ishst);
->  }
->
-> +static void linear_map_count(unsigned long addr, enum pgtable_level leve=
-l,
-> +                            long nr)
-> +{
-> +       if (__is_lm_address(addr))
-> +               direct_map_count_update(level, nr);
-> +}
-> +
->  static void init_pte(pte_t *ptep, unsigned long addr, unsigned long end,
->                      phys_addr_t phys, pgprot_t prot)
->  {
-> +       unsigned long start =3D addr;
-> +       long nr =3D 0;
-> +
->         do {
->                 pte_t old_pte =3D __ptep_get(ptep);
->
-> @@ -179,8 +189,12 @@ static void init_pte(pte_t *ptep, unsigned long addr=
-, unsigned long end,
->                 BUG_ON(!pgattr_change_is_safe(pte_val(old_pte),
->                                               pte_val(__ptep_get(ptep))))=
-;
->
-> +               if (pte_none(old_pte))
-> +                       nr++;
->                 phys +=3D PAGE_SIZE;
->         } while (ptep++, addr +=3D PAGE_SIZE, addr !=3D end);
-> +
-> +       linear_map_count(start, PGTABLE_LEVEL_PTE, nr);
->  }
->
->  static bool pte_range_has_valid_noncont(pte_t *ptep)
-> @@ -274,6 +288,9 @@ static int init_pmd(pmd_t *pmdp, unsigned long addr, =
-unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pmd_val(old_pmd),
->                                                       READ_ONCE(pmd_val(*=
-pmdp))));
-> +
-> +                       if (pmd_none(old_pmd))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PMD,=
- 1);
->                 } else {
->                         int ret;
->
-> @@ -410,6 +427,9 @@ static int alloc_init_pud(p4d_t *p4dp, unsigned long =
-addr, unsigned long end,
->                          */
->                         BUG_ON(!pgattr_change_is_safe(pud_val(old_pud),
->                                                       READ_ONCE(pud_val(*=
-pudp))));
-> +
-> +                       if (pud_none(old_pud))
-> +                               linear_map_count(addr, PGTABLE_LEVEL_PUD,=
- 1);
->                 } else {
->                         ret =3D alloc_init_cont_pmd(pudp, addr, next, phy=
-s, prot,
->                                                   pgtable_alloc, flags);
-> @@ -750,6 +770,7 @@ static int split_to_ptes_pud_entry(pud_t *pudp, unsig=
-ned long addr,
->                 return -ENOMEM;
->
->         split_pud(pudp, pud, pmdp, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PUD);
->
->         return 0;
->  }
-> @@ -771,6 +792,7 @@ static int split_to_ptes_pmd_entry(pmd_t *pmdp, unsig=
-ned long addr,
->         if (pmd_cont(pmd))
->                 split_contpmd(pmdp);
->         split_pmd(pmdp, pmd, ptep, false);
-> +       direct_map_count_split(PGTABLE_LEVEL_PMD);
->
->         /*
->          * We have split the pmd directly to ptes so there is no need to
-> @@ -1424,6 +1446,8 @@ static void unmap_hotplug_pte_range(pmd_t *pmdp, un=
-signed long addr,
->                         flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
->                         free_hotplug_page_range(pte_page(pte),
->                                                 PAGE_SIZE, altmap);
-> +               } else {
-> +                       direct_map_count_update(PGTABLE_LEVEL_PTE, -1);
->                 }
->                 /* unmap_hotplug_range() flushes TLB for !free_mapped */
->         } while (addr +=3D PAGE_SIZE, addr < end);
-> @@ -1458,6 +1482,8 @@ static void unmap_hotplug_pmd_range(pud_t *pudp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pmd_page(pmd),
->                                                         PMD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PMD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> @@ -1489,6 +1515,8 @@ static void unmap_hotplug_pud_range(p4d_t *p4dp, un=
-signed long addr,
->                                 flush_tlb_kernel_range(addr, addr + PAGE_=
-SIZE);
->                                 free_hotplug_page_range(pud_page(pud),
->                                                         PUD_SIZE, altmap)=
-;
-> +                       } else {
-> +                               direct_map_count_update(PGTABLE_LEVEL_PUD=
-, -1);
->                         }
->                         /* unmap_hotplug_range() flushes TLB for !free_ma=
-pped */
->                         continue;
-> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-> index a2f5266b77b2..5e6782ef4b6c 100644
-> --- a/arch/arm64/mm/pageattr.c
-> +++ b/arch/arm64/mm/pageattr.c
-> @@ -9,6 +9,7 @@
->  #include <linux/sched.h>
->  #include <linux/vmalloc.h>
->  #include <linux/pageattr.h>
-> +#include <linux/proc_fs.h>
->
->  #include <asm/cacheflush.h>
->  #include <asm/pgtable-prot.h>
-> @@ -16,6 +17,18 @@
->  #include <asm/tlbflush.h>
->  #include <asm/kfence.h>
->
-> +#ifdef CONFIG_PROC_FS
-> +void arch_report_meminfo(struct seq_file *m)
-> +{
-> +       unsigned long levels =3D BIT(PGTABLE_LEVEL_PTE) | BIT(PGTABLE_LEV=
-EL_PMD);
-> +
-> +       if (pud_sect_supported())
-> +               levels |=3D BIT(PGTABLE_LEVEL_PUD);
-> +
-> +       cpa_report_meminfo(m, levels);
-> +}
-> +#endif
-> +
->  void arch_cpa_decode_leaf(struct cpa_leaf *leaf)
->  {
->         enum pgtable_level level =3D leaf->level;
->
-> --
-> 2.53.0
->
->
+Andrew
