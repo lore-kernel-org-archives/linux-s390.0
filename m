@@ -1,111 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796097981;
-	b=yiDygPgwS+1tQLjxLz679WNQYzoZw9aB8/BcLPrnqj8BZ7Y/69X9OV3fy76HA/rtBluV
-	 BQXPw9HRgm85C2obN6zYjmPhLm3hnI7CbvhMqxbgbKgKRnm348KJc9winvSPYJo3Ujjqm
-	 usXGQhDX0SJrtN8bKTqyU5TnxWKJKkVpF1rCLz1bzhpEmY9L1SPIxoNcwEopWfJFFhpct
-	 a1uP987fxGx4hFugm5WD1Fobl4D7l2id+TbNPucMGzGbZCYhVqFVUvA1DJ9XFyrO69aP6
-	 vciV4ZT6urEA0WYLjMl3CSHVRKCU/DwKQuNvtMzXDDmnjIfPRYr1s1Tv6UVizBN58oQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097981;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KLdYCg5UKkkZgtH0KA9zmFxp/9CIWDM+M/bbdTMHp80=;
-	b=KOIWuXv9xbm98NHMdxUuCaqcQJm1Go2PrllyggNjtBiVXYRsVL2WXx4gggUIdHld52dP
-	 19APasniCQ64QvC78m3cNumP7+voV8v9WoSxy7IV/xUYf5L5s630MTBna1ecChSV9X3Vy
-	 ly0CVh5fKVqG5OF5aqtWxxpgOyGxqQ4ob6bVIZexmuElbRZFgsz0K1NGNgsKp9iy+70+V
-	 0eO/rV4Qk4x/+IvcC0MxYFHPag6CXA4MRx43w1fOb4ke9RWd5oTrjqBRq4ITtaUtAVcwo
-	 LCcEeFA7bMbmEuHmVmBxP74+xahwNOFAFBIJIQODGqDiliz97O8Vjv53s1Fbq6UEV6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cXEr2u4N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.44
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010044.outbound.protection.outlook.com [52.101.201.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796103954;
+	b=3VyqIBCKeEHILyeAzDJBM8jNz8agyUJK2v7L07s1L1ujuHYm1EC8mDxG6aOCRZd27Vy9
+	 rFBLQM2k8TXxi3Eh5OuMIUZcLztrpKb7PehUL0iB8rzpf8UE/vbgxBqtDdUnjI+9UvSqo
+	 LnM0C/AZYOSOj3YnUl7A+BHl+sjofJPkOWqiZ3CW4s87i2NCGnCQ9Yj4Zh+6tmMc8uLrC
+	 3CbPn3LjIxkFWCFjYjeEZndDmF7y9SLivPMuLC64xh7vaT5ggrVGYRQEqy5OyZSG+mR5T
+	 /YWOZMJFujcnhpextmWcMaZrcOHINSz//O6ZF+Xe9yhenz4nDCzUDt62xOS4x9TbFLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103954;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=cpIgNoIlR4q7SCADVglbS/RTEaflJbmcCB9RIPgM6RY=;
+	b=uZN/K2eSAkHq7vH2l3o58+I9bf49COBzMukaKT+VVjULjubmjC1t+0QBtmmG/bzLmJAf
+	 Z26QI+UD13HqMI6XNA6K3UfUL11AWU1w6joPfsozUkjwWrCwTZvU5ZlPj1L840PP+Bpuh
+	 LU8z2xqzWQZ70B76QCRr+d34D2B3xWPhAPIYOOnKnrGEP2ufOvJBUQVDR3B1F+rAgarSj
+	 cqQTxH4VWvva2/OX2tjn1/ucwylPNG0qfsWNUw9+CZwCUB3CS0cPSlmn2dmUrQ8TqmSsF
+	 eUA0c06vDhtlw/rTB/gbnY7ISb8AEIKRQPWj06wumW6/lDJ8VIiiaQh1xjYQTzgvPJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XOznnumy;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EEC606A31A;
-	Tue,  1 Dec 2026 04:06:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10EEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C18F606A31A;
+	Tue,  1 Dec 2026 05:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C18F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cXEr2u4N
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bkcaut+xYYH8ws3a6gIj5YHLNXM/kd+ZeuXDIkY/uhWHnpaYdYS7HbG3RYWjflxOE0XyE93DjT14sCl/Lv2Skwo49Q0GiCWkjVpX8Q/bSsYKWmHdwgkGLwJO3F6D/o8GMX/bTvCJt3cgRYESAIdf93K9+cSj1/S3PkPju6riSTuBBkqtODBFfKyaJqoXK8WOg/hqy4kqDZUeMJsTZ59ESAUBgFFGYnAFfaseriiAVAA4oagFUXlrPHSGBoZytzikpBAau9XQWxh8is/eRdWXZBjqGA3RwSlxgW1U96CRroJ5bNWXN4a56ltqGHHlfFphm2sIfNJyhPm/K9y67HfFpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KLdYCg5UKkkZgtH0KA9zmFxp/9CIWDM+M/bbdTMHp80=;
- b=EreX/e6DaJZiHI0J/CW2kBwzJL1W96Y5TiOqFCN+cWtfiYkmOjyEd0SnUp0RBNchnO/7rO5Sf+EWqtmBcmDTjkeyU9Sp8y5xyAd1KlMQDB3NgHdnDit2h3vrIAusa83VRV46SDhNAJL3/Q+9I5p+CK8/+hvnBwr10SvSFDiHKnUVecs0psx81UTW/Fc5uM6rBT0m86GR/NxPziNitWDMNGSP5NUEZW+fsCS0+rKI+hAQlkjaeo3VojfLjMWXgcxTXVvr/7dGiZrhYNxLwx0QrIqcFbSz9TH5up9+SFtTFmqvIGgFLd4qUTatVCU49ba7BciFDRmrsDpY9S7snTHV4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KLdYCg5UKkkZgtH0KA9zmFxp/9CIWDM+M/bbdTMHp80=;
- b=cXEr2u4NP2lVekSXJ+2oyKpXXU0xW+8ve9h0ysGql28wsI+PXolnJq3hlPhwBkTdat0bW14I6Fb8b0DvmpbN78qeb4sRxTnxwht1aEsnm+kU/jVkKWmJkHT/4JVqW/OsBi0o4Ynw2JCXPEnR+SL1WjTNTaLu/G3GqUHllKDivbIIVctyx9aZTRu+e9NTJz2nl3IUJUewyitiAFvw0dV9HSvkkZJp39iQsDtZJlyh46wvmUnupute5sv30sKyzlsUMifBXgS+HEi5S4WduAwu7to5NLXNda8kSM9bhIkl9nxEL2LGyl7nCH/E+ThXnhTCP/XsVyafdgTvqwcmBO5Zbw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by DM4PR12MB6445.namprd12.prod.outlook.com (2603:10b6:8:bd::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 04:06:13 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 04:06:13 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, linux-s390@vger.kernel.org,
- Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
- _SEGMENT_ENTRY_READ in pmdp_invalidate()
-Date: Mon, 30 Nov 2026 23:06:11 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
-In-Reply-To: <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
-References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
- <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
- <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BLAPR05CA0009.namprd05.prod.outlook.com
- (2603:10b6:208:36e::16) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XOznnumy
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Ympw639535;
+	Tue, 1 Dec 2026 05:45:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=cpIgNo
+	IlR4q7SCADVglbS/RTEaflJbmcCB9RIPgM6RY=; b=XOznnumy/zRqTIGtfAH94o
+	zKk7Kpob4AmmKgvvlVIKPcRfwem7nPE2DT2gKQTsd7JYeZTjGcJ1BaijlJCQsy7K
+	lFIMEqzdt5wKpBtMMCOIuCNX+p1xF4TiWztCaTfrJO9TZ8EV+/PWdapm2PaKySoF
+	Xkh7Cij99PLIQq2aLrQhF7iWBQlV5Z1N5bM68vBVsQcP1PI1ZP57GYXYdkdaJLpj
+	qvqblHCSrLlIynemA4cGL2PwTjdKo9Cj7n/amurDfqudlGsrD3GNCzi1Z1TAzzAB
+	FpgvdnrOsYira1Q289Va3r+8nPdpZHMh4XWEhToBKoHfOSH8Y2w9CLy+dy5qljsw
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku2pd4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:45:38 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JLBm939098;
+	Tue, 1 Dec 2026 05:45:38 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxynes-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:45:38 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B15jbxe19726954
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 05:45:37 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 409CB5805A;
+	Tue,  1 Dec 2026 05:45:37 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A324558056;
+	Tue,  1 Dec 2026 05:45:32 +0000 (GMT)
+Received: from [9.39.20.227] (unknown [9.39.20.227])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 05:45:32 +0000 (GMT)
+Message-ID: <05057376-2f04-4643-b8f5-d33f6b273211@linux.ibm.com>
+Date: Tue, 1 Dec 2026 11:15:30 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -115,177 +85,141 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DM4PR12MB6445:EE_
-X-MS-Office365-Filtering-Correlation-Id: 529485ab-c144-4c77-163e-08df4f6070a0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|7416014|23010399003|10067099003|4143699003|56012099006|261028144727099003|11063799006|261009223027099003|261021121427099003|261022105027099003|261021123027099003|261102123227099003|261026121527099003|261026140227099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	7ch3p0lHPRU2x9tSZVYQ/g62ozwfze21fCWFPLYGvSboHvxYZVfkHhlgTK8ncJZy9g08lgaPYNlTXTy5TxQ9isRfP6L4PVo1+lpZyyA1rGsjQQq2w0TYab6cSbSJwge+LnMBn2ziNihFL+YOxPXW08QByXXPSVhELGXSHYH647zKiarl1MpKCzRWzvJ81GN8jg0LBoZFmTt/fWNUcpFhdBdFP7qTnFYjpjLaYF1vTkeS9slVCvYP82KHtrA+cUy5ZMw9kcEcv+jrkhNpflXYMuxCww2yRdUvnIQS66O1v7HIEL1qsZfGp6nIph9BUszieK7dfoSm2N41mP6jLyx2WjCSowlpg/ilB30NClTJihEC9epcVaYsLa7h2gEFK3pB4VeSJf2VtqK/aaAbVsnxSUFxV1aKynzpMaMDqTD2zACAJPAk4S2+oOLaeSmlX2iMIS3loJk2vepiB4leyL58myR+DxV3GAs+Pm38AcxvcsRpCXsdamvk+7fgm4TJQXFHWg5SPY9s8xTOJcDISbtw3t0q5SZ+23ORfbdS8YzSsge8A5dsHQ1beXmEyQdE8+6aWG5EA4h0/rUuBq7qTOt4y/5Vp2LSLbE+t45HmzLOo9pOsWIV4hSrIX/bmpEcfCAeb8wG4IHvmr+iT0ms0tu3JLnc2B877kxMO7Lhn0nLHwE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(7416014)(23010399003)(10067099003)(4143699003)(56012099006)(261028144727099003)(11063799006)(261009223027099003)(261021121427099003)(261022105027099003)(261021123027099003)(261102123227099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?3tNfivU9WHoBnyEMM/adjSZ3P/7DR0grp1YGamdQndKlyxtIyVUzNAJKtm6h?=
- =?us-ascii?Q?+py8oCL/SIXjchHnhk6tvkRP/DgiXoa1evCeJXaV74UOhWqRU5CmxrEF7t6F?=
- =?us-ascii?Q?b5JM2f4Sl9vvWfaoypGcRoEtpBgA1G5d+AP9HlIoSsva9XWwOsjx6kWprto/?=
- =?us-ascii?Q?N5SQcsgfS/zgMphjFrIEoBuqR+IRZlkaQxQHjocjYZbQxGDdSphqCTfx39WK?=
- =?us-ascii?Q?h7lzxWAMrYCsQMeOzEw2fexO1TLRdDCKKTKVG8AI/xGnx99fnLqhiXx8sXww?=
- =?us-ascii?Q?tBmzVN5ovQ+6HpWI4dCZ4oRwsKdQFTLOnydG16qcIyHsjvbpKd5OqeUrX0BM?=
- =?us-ascii?Q?2o9ZyP2BSH3wwDz/9hvra28D0sQQz66X21ACa5aSfXghCGV/jwFWPwNSg8Il?=
- =?us-ascii?Q?rUaejXZsiq6cyBDJMXKKkxzRhIRGbofORs1LpBky69PUq/jN/LXcP87K087c?=
- =?us-ascii?Q?pLoKGpKvDu2ditk1N8JmRMTEZypWkXGKtC7Vv+KVEYhsGMrEwdb2ChKbQvn/?=
- =?us-ascii?Q?uqCO34/yQIDTs748VfESb1tV3xMcoVR8ASEWzVXi4LksNOtUJDvMa4wI5QEG?=
- =?us-ascii?Q?4gtufZyqmg+W2Qv8Zjy6PgHowVSsl5V8eg0NuxZN8REyxR3D8gutMNblwfNy?=
- =?us-ascii?Q?wPv4Nbfxg9R3jDj4cBfKqanZoNb315bSd7m7ZCEvapP9yS9QM9luDsA/RN4c?=
- =?us-ascii?Q?DBUI0VF9Dct4rd/fmB9CCtwT2nQEnY4Jnb9Nh6YEI+DyxVRnRMperQX9+Md+?=
- =?us-ascii?Q?c8y2mDycLFXniX0qM9BFxfX1rn83QLsx9YXPup48Ulq5vYdKqdTNTW1K5c1Q?=
- =?us-ascii?Q?TB5CxCeEsgMWqhEUDQogLCRC9Kzkv931cV+gPvpfOrJEcdiubJTFySOmFjG7?=
- =?us-ascii?Q?yUVdtJ1ouksebkZEFkNvMvJy1ESM4uuH4SuR1ApFRws4y2mK8adgvjnmertS?=
- =?us-ascii?Q?3lJJDyCUlQyDIp3p/m782r7u92m0zyqVY6WfkFMRg+Uq8Ui0mNQ6TJ6Q16Tj?=
- =?us-ascii?Q?fi0PX1im64UmsXxPydUNsbEyJ6oX9uU3qjQ1v/JqSjWnI8eCFZDK/ekxD/5/?=
- =?us-ascii?Q?VJS330rV9YnV5WiIxsu4krRGm1ZV2YSH2nLOJOVFQofVK+6zXrJQ31zGq4Bc?=
- =?us-ascii?Q?quWMeo+sL4E6Jc6+4ObRdSyYZIWaIs+T22cMVQXQCh20kGT7vOLWaRTz9Ko9?=
- =?us-ascii?Q?jmcwEBmAzWAb2uqhS6k/e6G8oov6hriPH6xeM6tzDxCFJ7q/QPR298xqk+Lp?=
- =?us-ascii?Q?iTjNiFIyGDYc6soDD74HZ6TnFp9bt8ukCoaX2J0Q8NXjpf6xFGfH1PJTaBa6?=
- =?us-ascii?Q?2szWGE/29AAtkti3ESX6ttZCfbVCh0YARIhmEndsALUeEf4gV69Pu4odK1Gh?=
- =?us-ascii?Q?VM/Tm8q34ylNxdh4ZWwsN6CD/Es5/gAS0iL0KitdDN2DpFTa8mQ6o9qZNCPk?=
- =?us-ascii?Q?f7b22GIJgZNu9CQO+bTVx3p+58JEKZsCKXrmk0YRsu2ZMf9bjFUgb/TTzwQ9?=
- =?us-ascii?Q?DnmJp6uwx0Y5PkqXVugUIoKqERBKTBPDwE3ZCxwnF340ZdIxCwgSLmhes5X0?=
- =?us-ascii?Q?+5uB6DNxWw9y2g46h6ecK4ov1GUzR7H0flIBHPoHfbOdUXZmyC7+sQCUf/f8?=
- =?us-ascii?Q?o0zpBHSEIwCWJpTtx/nA6diXmAFnP+XO52ihtg310JeVgewantyOMSYSNyb5?=
- =?us-ascii?Q?iwdyhaDL8ko1zKM6uN5sV6RFTeDqEy7ffzsIF1qeTP+ze+wBzP0qpy3SdSm3?=
- =?us-ascii?Q?/3Msz0XrvQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 529485ab-c144-4c77-163e-08df4f6070a0
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 04:06:13.6868
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: L3AV61y7pBT3VZKyPL5sw/2MpGrsJ/VNQ+fLrzJTSYWEYqpj/AO0rZ7o6kxTYMOE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6445
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+From: Hidayath Khan <hidayath@linux.ibm.com>
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
+        Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
+        linux-s390@vger.kernel.org
+References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+ <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
+ <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com>
+Content-Language: en-GB
+In-Reply-To: <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0e5f02 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=A43KvyeItag3EoAhvnsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX/+ZQUSpaH+ie
+ yeNImx96Usvxi+QJoiucEhTisPdeYGk1Dg79NX2UVY56PRBeHsXxBk9K+QdEM3P+0aXo39ZOdd1
+ isXiLEBq+sAakXjdOJWpaKC+JHt+Jx9o2LUKTMiDS9R4CqN8Z3dyfKwpIXa0fZhNwwYk8higNFb
+ UzCSF5Pj0l7yylUUbTSIlOOnuqiRHTDZA7xBGEr4IGgvpD5/Ds/faHqyAK6zKoB1lMj3py/v4KI
+ V/Emy3FZ9EX5pu9kicPwrRo2VhEpbgZYhliD2cfJtlsVf0S7+vchG3Ib6/8OC4imEcloWzUy8cP
+ eRys2gtKl6belDM/I1dw2x0/aoZcVdcOBA98VsYYJZNUn9Bcf91GUNgAHQss9+Y19iV9/Yu/g4R
+ V7FAaEeiQGvwYxJ6zjR2/T44UfDSJxJwK+2xmXKgbmVYLlvPd7hzF0pxMn7S0vYMcvN0u/j+s4N
+ nz4d77Npk3uHDCS62Lw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX+xakqQ9zHJPH
+ VMzrhAJDoGbFVcrP7a0kUKJwsw70+TlOHzopCxRkuPt+NoainiacjIJZc32BLp97LTPNl0RQ6iM
+ qz5w85+rtvZMyPreie6L8fh6zDuqKwE=
+X-Proofpoint-ORIG-GUID: YY7UQzDuwct8qw9sROdtsDaFV2X8aXtZ
+X-Proofpoint-GUID: YY7UQzDuwct8qw9sROdtsDaFV2X8aXtZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010022
 
-On 16 Nov 2026, at 3:06, Alexander Gordeev wrote:
 
-> On Thu, Oct 15, 2026 at 02:13:04PM -0400, Zi Yan wrote:
->> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but on s390 that bit
->> alone also marks an old (not young) PMD, which is still a valid mappin=
-g
->> that GUP-fast follows. Without CONFIG_PAGE_TABLE_CHECK, an invalidated=
-
->> PMD is therefore not pmd_protnone(), so GUP-fast can grab a reference =
-on
->> the folio and, as the PMD value doesn't change until the caller
->> finishes, the recheck after taking the reference passes too.
+On 30/11/26 9:14 pm, Hidayath Khan wrote:
 >
-> I do not quite get how where pmd_young() (or whatever) participates in
-> the scenarios you described. If you meant something else, then the
-> wording is rather confusing.
->
-> In my reading it is the notion of pmd_protnone() decisive for GUP, not
-> old/young.
-
-How about:
-
-pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does
-not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
-bit to achieve it, so that GUP-fast can no longer grab a reference on the=
-
-folio mapped by the invalidated pmd.
-
-Code can invalidate a PMD and then based on folio refcount decides
-whether it may drop the mapping. That relies on GUP-fast backing off
-from an invalidated PMD, as it does on x86, arm64, and powerpc.
-For example, lazyfree THP discard is about to use pmdp_invalidate() to
-prevent GUP-fast before dropping a lazyfree folio.
-
-
-
->
->> Code that invalidates a PMD and then decides, from the folio refcount,=
-
->> whether it may drop the mapping relies on GUP-fast backing off from an=
-
->> invalidated PMD, like it does from a cleared one. x86, arm64 and power=
-pc
->> already make GUP-fast reject invalidated PMDs.
->
-> Why the code change itself looks fine, I would love the commit message
-> to provide bit more details.
-
-See the second paragraph above.
-
->
->> With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
->> _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fast=
-
->> does not follow it. Do that unconditionally. As noted in commit
->> 7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"),=
-
->> an invalidated PMD that is pmd_protnone() is fine for the remaining
->> pmd_protnone() users, which run under the page table lock or are
->> lockless walkers that should not follow it anyway.
+> On 30/11/26 2:04 pm, Hidayath Khan wrote:
+>> Hi Bryam,
 >>
->> Assisted-by: LLM
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Alexander Gordeev <agordeev@linux.ibm.com>
->> To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
->> To: Heiko Carstens <hca@linux.ibm.com>
->> To: Vasily Gorbik <gor@linux.ibm.com>
->> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
->> Cc: Sven Schnelle <svens@linux.ibm.com>
->> Cc: Jason Gunthorpe <jgg@nvidia.com>
->> Cc: John Hubbard <jhubbard@nvidia.com>
->> Cc: Peter Xu <peterx@redhat.com>
->> Cc: linux-s390@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> ---
->>  arch/s390/include/asm/pgtable.h | 8 ++++++--
->>  1 file changed, 6 insertions(+), 2 deletions(-)
+>> Here are the Stage 1 v4 patch series results from the z/VM machine.
 >>
->> diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/p=
-gtable.h
->> index 2d5c2ab06de98..fe1ba746203ab 100644
->> --- a/arch/s390/include/asm/pgtable.h
->> +++ b/arch/s390/include/asm/pgtable.h
->> @@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct vm_=
-area_struct *vma,
->>  	pmd_t pmd =3D *pmdp;
+>> One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
+>> afiucv_test_locking_hs.
+>> Baselines in brackets are my v1 run on net-next.
 >>
->>  	VM_WARN_ON_ONCE(!pmd_present(pmd));
->> +	/*
->> +	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entry,=
+>>   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
+>>   shut_rd          0 misses / 148 cycles       (32 / 212)
+>>   recvrecv         0 backwards / 4.2M words    (3917 backwards)
+>>   rxclose          0 of 127 races              (51 / 906)
+>>   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
+>>   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
+>>   backlog          0 lost over 312602 windows  (guard)
+Correction to my table:
 
->> +	 * which lockless walkers like GUP-fast may follow. Clear
->> +	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protnone=
-()
->> +	 * and is not followed, and page table check does not count it.
->> +	 */
+The msglimit_bound bracket, 1 lost in 6297 cycles, is from v1 of the 
+series, not from
+net-next. net-next has no budget so the scenario cannot fail there. The 
+other 6
+baselines are net-next.
+>>
+>> msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
+>> cycles,
+>> no data lost in any of them.
+>>
+>> KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any 
+>> scenario. That
+>> is the control I expected rather than a result, since stage 1's 
+>> defects are
+>> missing locks and show up as lost data or a wrong errno, not as bad 
+>> memory.
+>>
+>> KCSAN: no af_iucv report left that this series owns. In a v3 run I 
+>> did not
+>> post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, 
+>> and they
+>> are gone, so 2/8 does what it says on the z/VM machine too.
+>>
+>> Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close 
+>> against
+>> afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written 
+>> from
+>> close(). 1/2 of the two net fixes covers it, as your cover letter says.
+>>
+>> I went through the series as well. Two questions on 6/8, neither of 
+>> which
+>> should change behaviour.
+>>
+>> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays 
+>> NULL and
+>> tracker is never set, and the netdev_put() at the end still runs. 
+>> Harmless,
+>> since netdev_put() tests dev first, but should it be under if (dev) 
+>> rather
+>> than passing the address of an uninitialised local? The rest of that 
+>> function
+>> looks right to me, including copying dev and the tracker out before the
+>> dispatch consumes the skb.
+>>
+>> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in 
+>> softirq, while
+>> iucv_sock_listen() writes it plainly under lock_sock(). 
+>> sk_acceptq_is_full()
+>> uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
+>> Should both be marked again? KCSAN did not report it here and a stale 
+>> read
+>> costs one frame of budget, so this looks like annotation rather than 
+>> a bug.
+>>
+>> On your question about 2/8, and on the stable tags and which tree the 
+>> later
+>> patches belong in: Alexandra and I will come back to you on those 
+>> together.
+> 2/8 stays a patch of its own.
 >
-> Could you please remove this comment in favour of more descriptive
-> commit message?
-
-How about putting the comment below right above clear_pmd_bit()?
-If you still does not like it, I can remove it.
-
-Clearing _SEGMENT_ENTRY_READ makes the invalidated entry pmd_protnone(),
-so GUP-fast rejects it.
+> The series should go to stable as a unit. Could you say in each 
+> changelog why
+> the patch is needed in stable ? Is 5/8 included as a prerequisite ?
+>>
+>> Thanks,
+>> Hidayath
 >
->>  	pmd =3D set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
->> -#ifdef CONFIG_PAGE_TABLE_CHECK
->>  	pmd =3D clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
->> -#endif
->>  	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
->>  	pmd =3D pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
->>  	return pmd;
->
-> Thanks!
-
-
-Best Regards,
-Yan, Zi
