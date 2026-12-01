@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105863;
-	b=jar9MtSzv3uhxSxC5f8r+Iz74IrXxhgCwITfZQ45YisEACqzkXjRclMi9wsm+7/mSLRh
-	 l4OO7wwJUyOWAfw0JbRjOP0/Q4xQTGIsKlwlm+hzLv29lwruG92dB5N7b7VzzKVJ2yVuF
-	 QZupUeT0g8cqALsxMFUlDrmzPDJKmj9WQoLmfQzfBgeVANN3KS3kU84JWA/lWqf0yn5Ee
-	 VwLjhM6QerihjQec8fvbVbS+NTPgDumMTnrJFPhUG6vQFbn0Y6yPixSU79BykGIlKxCfI
-	 Z6ZkcmNNkaPbjl+HMYm79soqnSvxW2ZhIU0U3y2HeuGX9nQYj6iDMDLH0mBPTPcmE8g==
+	t=1796106300;
+	b=YmAbZlVo1xcHNe1ep1LTZgX3U4MK0PqkRCIg6gRmAzcKkbtLvNSyQXUuk8n6ER/9C2Vm
+	 gJvQwKZKwstiXDhJL5jf4wzfANjiAQotSksn9buT38Wo1QDpo12LNkFJbuXnjn5oiC6Wi
+	 nYEMU812S5kbA+bhjFdPa/beGFPD4eu6wnkSpdMWUrMJkAIrReH3B/s8hEgL9UrYo+2gg
+	 mEtR1rFUyfhLL7NqDsUJ1lxV/olA2TZdEQ41jy42pOnsLqTdLzPDQbQu1IbFmk+yE0raB
+	 dG9y9HvW3+fO3Q22BKm/a61J/9ZsWHb2Q3MEGrMi3HufdIl/SVg3n/BscEKza7bitiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=5xKAXHoVPm9bDMJu96XWN1M98s5q7xHzoNBKjSF0XRU=;
-	b=WHOv6VaZT3NBuaC18ahV/0BO01BJb+Q143UrvCaFHF8PIJErxXJBUewBfmTCJoysNYYj
-	 HQHQ22z8zZMy8Cj8Qk8bQDdKRE3JSNdNUJnClnYAMksRwHQcCXrzacOtMeHcdcVuQTJSq
-	 zs9PtxigrGBMkcCYWyaOa1+PoaPq9wNVyjvfyw6K78PytESSz2VYMGhsk8RMLnoaj+i04
-	 lYi+8wRgxlxYqm6dZSsMUYZ7+FEGlY/pdlhhG3zjPue4QMmeGPXbo3GtT1xJbvsF4N2P+
-	 NS88PeqUkZvNsifS2mC8YnTSkHJZMn+8yiWC1DUA7TYhFO5O5ozs/vhZcKJNTKtyaqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106300;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=kNRpvj6r0YTevx1AerXig7VK7kt6KS8L5p9d+pAAwNc=;
+	b=yMvc8D0NGOru4yVFzPbfSpjz7a1iTc20UI6A0r9DB17vUUyEn/T1SM9ouWsyt33bBLg6
+	 kEWZmzAxVD5BLEL1LsHKqR6N4oM6UdEUmNo28MI71fQhyxtMZCEEPbuKnhw32AGIkGu21
+	 dP5E1ZZvGGyECbNvlsba6SZceUKNUN31vbNmNc+I+rdEtlyrICwLE0kmT9CQ2icq5ZRlq
+	 bb857fgdbQUG8XaS+IT0SRg8Q4ooQDYYJqGOISvXFgvpe3UBijtnPa/aHgOIQSmy5JpXz
+	 ntzMQATi8MyZq8ZRc6n+zT5INU7hEgAJ9drzJv80qzeqmx0zRzbyao0Fsf0/ch1wVrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BtswiIf7;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K040jSRN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE54606A31A
-	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 06:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F76606A31A;
+	Tue,  1 Dec 2026 06:25:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BtswiIf7
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so1934130b3a.1
-        for <linux-s390@vger.kernel.org>; Mon, 30 Nov 2026 22:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796105862; x=1796710662; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5xKAXHoVPm9bDMJu96XWN1M98s5q7xHzoNBKjSF0XRU=;
-        b=BtswiIf77swyVcYbh0zPO+tJbH5CuYTH3eGXjw0hSw5/OcnndcmqaK751OiHe/oRpf
-         F+U8TwXqQHSxuKIEc7nXpWtTjZh+Y3rRCTUic0hdk2oBxDcQwt1ocQMX8C+i1vRZ4Kev
-         bzBIbZHx17IT9xrPc0mgMW8mfftzkZ19Zye3sCh8somAt/0/THweynZMY+TXmPiV0NnW
-         NeYB2PY/qpSBc+Mi30Yr2+mDuKGmX9juievApMzUB6vWRYGVzK9NuZVi0bu90oxcgcvC
-         ckrG+ubvjJV85EvjPtmNWE9PkZE1995J2smUWwYr4AN4jGYvhkhLU5ZcxEyOyjVk3NCe
-         m/KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796105862; x=1796710662;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5xKAXHoVPm9bDMJu96XWN1M98s5q7xHzoNBKjSF0XRU=;
-        b=XRnJ0lMnFZDr3Wk1fnVVRlDkYm5klxCEwnL+P4g4EAbbQvLM+PV5Dwnpaxpw9DhsaY
-         zxIsync1GBPJe7IPRB/9SN37EaxhrDtQfnAO5XwbGtbU4FbeXNByuZuSam4H+4nFitqT
-         poWE/O+PGxyD4fhTCNNhaz0bozVa/OrmHmgQifxda3oOzw+p7n+TtiMBAWDjfuNRzRCt
-         vbkNBwp0PmofDxSNegMAtVKOxWfgrKPStQKF+JhRztOHWLXQf1AGBFgWMHqkhQXRDDFI
-         8NV8VYt0UpiaAlk5pM5tBY53AqZ8u1f3X+R9JW6MWqm7u31w5UClnU/qrt1PQfzBmneH
-         rDCg==
-X-Forwarded-Encrypted: i=1; AL+hErH69TrbOQ0kjNG1N4F+GZmpm5HWoFx+LDJ85b7ho0XkO4y2MzX3CAo/4Pn4NYbhiLERxt90KncOXthr@vger.kernel.org
-X-Gm-Message-State: APuU4Z92FdZN8ABqQD6YtVtSBRCd1+J8VjCWy0rQme7mUCIRV6wW4aOP
-	Lg1SDguOek3KZw/EDKM2KNkXT+3EjykKVsQzqOl7o9aAmm+0fSX8dSlh
-X-Gm-Gg: AZFdTZdt+5JF/ZtT3USfEmt1NKXPLEig0BS+AFJ8rS6MKg6TVLPpFu9XIXrLqYGc9OY
-	WYyfG1hN1VA0vgH0qKQIV0Vvwkk64mSkYHrBLQhxCBfRlBFbA+wzvCCTH/hirJYzx0UAAy3eOjI
-	jPIJujZUVZgkxI8IE875rLonzKghiNW7uxJR6OzFU+etuG11RfQZD8J7nbIkWq+ziVyBKDx+qiV
-	NaqrB4H3/HvAE+xFJleGNawY8KhytRXfVgHVvDQi2lcnHj9hx0m20oZfECzYcp3ih4U43H3u9g0
-	XfLCRM8+/GNzmtKy8OBphQxIvNe2/mk07Xo7o3ZUlILSe/x1a3qICDDr+NfdOxY5Y2xc3aT+uxX
-	jJljklODjnlM7hCnZ+fBNKSMWW4NuM4ataPMGnWg/nPxSrEwrd3lU/X1pfo8xjt01rbbKi2aYNT
-	7GIAEvhgm7kV0vO8MRUg9wbOLHpcFsyPC3ISAyMv7t9SKjBeFcOGxfme6HcUjE8Q/3fjgVAhh13
-	lT4BuSJ4SJp47WdZJdY3eHzVpo2xGRjB3r7Xh5fLabTk2tnRDy68DCLWwIamG5gBxjSc/hOtPXf
-	94sK0LGjQQoRkAIpPwYkhteVZ51ikOTW70++csR2IjW9lMURvvmiZOGU7mqe/tpbF59LVR3tx7R
-	gnXU00vOR3mA8ig==
-X-Received: by 2002:a05:6a20:c6c8:b0:3f9:9114:8030 with SMTP id adf61e73a8af0-4014ee51501mr38629130637.72.1796105862110;
-        Mon, 30 Nov 2026 22:17:42 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2001:df6:11c0:e720::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f83dsm19214714b3a.39.2026.11.30.22.17.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:17:41 -0800 (PST)
-From: Qican Ma <goonsomeway@gmail.com>
-To: willemb@google.com
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: serialize clcsock release against CDC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K040jSRN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C8D1F00897;
+	Tue,  1 Dec 2026 06:24:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796106300;
+	bh=kNRpvj6r0YTevx1AerXig7VK7kt6KS8L5p9d+pAAwNc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K040jSRNn01h2uRWItIiZxzPG3/tJemhDxLFmxaHRASCaMK2GYJqyrUupmlRry4R6
+	 N9McROdi5fwGeb9qGgsrhpHToUTv4eqoervWBwSG/OyrJ/DQQxgQjmGBESP1ym7llK
+	 4QIavnzoNspbyt7Spie9K6tScxtvTJolXCb6VsAppxyFNLUHkeIJbXMVUhra0JVjgm
+	 kYA1fMw0JrSVY6FTT+j7lr9pHI/7NIvgUCq2j7jZKXgKkYKDEngQkV3r/xdgiJ7RDJ
+	 809/om+QWUb1/5nBretzmxXjUR6TmrLQhav4crp4poyqeTvWhcdZ3TgGu4lEcFff8N
+	 C3BYp5VLJRH3A==
+Message-ID: <sashiko-outbox-242694@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3] net/smc: serialize clcsock release against CDC
  receive path
-Date: Tue, 01 Dec 2026 14:17:30 +0800
-Message-ID: <179610585056.84615.2078192857285494033@gmail.com>
-In-Reply-To: <willemb.db8d33da2b70@google.com>
-References: <179550535135.21127.16258389542236461283@gmail.com>
- <willemb.db8d33da2b70@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qican Ma" <goonsomeway@gmail.com>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <179610581608.84222.8603821461741221796@gmail.com>
+References: <179610581608.84222.8603821461741221796@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 06:24:59 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -104,17 +61,40 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Hi Willem,
+> In smc_cdc_msg_recv_action(), receiving a close or senddone flag writes
+> RCV_SHUTDOWN to smc->clcsock->sk->sk_shutdown while holding only
+> bh_lock_sock(&smc->sk). Meanwhile __smc_release() drops the socket lock
+> and calls smc_clcsock_release() (which clears smc->clcsock and calls
+> sock_release() under clcsock_release_lock) before calling
+> smc_conn_free(&smc->conn). Even on paths that call smc_conn_free() first,
+> an in-flight SMC-R softirq that already looked up the connection in
+> smc_cdc_rx_handler() can still enter smc_cdc_msg_recv() concurrently with
+> smc_clcsock_release() and dereference or write through a freed clcsock.
+>=20
+> Free the SMC connection before releasing clcsock in __smc_release(),
+> matching smc_close_active_abort() and smc_close_passive_work(). Because
+> smc_conn_free() sets conn->freed while lock_sock(sk) is held and
+> release_sock(sk) synchronizes on sk->sk_lock.slock before
+> smc_clcsock_release() runs, checking !smc->conn.freed under
+> bh_lock_sock(&smc->sk) in smc_cdc_msg_recv() guarantees that no CDC
+> handler accesses smc->clcsock once smc_clcsock_release() can start.
+>=20
+> The freed flag is written under lock_sock() but read under bh_lock_sock()
+> in softirq context, so the writer side and the smc_conn_create()
+> initializer use WRITE_ONCE() and the CDC reader uses READ_ONCE() to avoid
+> a KCSAN data race, as pointed out by Willem de Bruijn.
+>=20
+> Found with an LLM-assisted code review tool and verified by inspection on
+> v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to lack
+> of an SMC-R/SMC-D setup.
+>=20
+> Fixes: b38d732477e4 ("smc: socket closing and linkgroup cleanup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qican Ma <goonsomeway@gmail.com>
 
-Thanks for the careful review - you are right, the conn->freed write in
-smc_conn_free() (under lock_sock) and the new read in smc_cdc_msg_recv()
-(under bh_lock_sock) are not mutually excluded and would trigger a KCSAN
-data race.
+Sashiko has reviewed this patch and found no issues.
 
-I have sent v3 with WRITE_ONCE(conn->freed, ...) in smc_conn_free() and
-smc_conn_create() paired with READ_ONCE(smc->conn.freed) on the CDC side.
-
-Thanks,
-Qican Ma
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179610581608.84222.=
+8603821461741221796@gmail.com?part=3D1
