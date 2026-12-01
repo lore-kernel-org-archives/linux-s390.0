@@ -1,106 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.136.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131996;
-	b=ZBGG2ExazyJrLCZLuR+9WPhnk7nWoPPHDpXHBOzLBDPqOCWmJSCM7z7/sxlxEBeCed+K
-	 sKMZBZgytAXXQWFiL+/gNb1uA0TilSh88TtTMj9HY1EbqnDkPy1QyotcNY7IxdVoYS0Ws
-	 UAsizZrFHbMHGNH+PC7ikMkO+ixwFA++KSrzTFHPEOZeWHbj9FJQHmuR22TjAWhOc7xmq
-	 ppoEmzkBfurpsUHl/bDWs0i/LxYb5AgbtOBWf55qFT9o7IbbcoOCHLJ67mtUIA6bnZND7
-	 loIeXISUSlb20e91CA4v9JLAgPTzn59Z9FDQRsUwI+sn9ilmAiMOLsJc/poSbM7fo3Q==
+	t=1796132488;
+	b=0fzyHJm/4QJOBmuupfXKZtFkqootDUiBCjMlmbrATMfSC9Bszvo83ixvZtQ4EFXkvI68
+	 mti/vnl4s7KuMFEe02/aqWV0aLVlVGExdqvP8l+OseMoWJXLGGdL7xzboSJd3Dc8TZUM/
+	 v+1YI81KvSf7rmiw/NXYWcex0XughkGtG51SNoM3PG8ArI9U/RT4mXwQt7D8i5KD8u3Gb
+	 7S3zBF+iBIeOcNB7TtdDQWRMQ/dz+9Mbruzhn0YpOISPvbGEbPeUExwLxje0B/sh2BnwM
+	 zNkD+5rDd0z4gUUa2r2sVrCAr85NxAHdyJRHhRI2cTN/x6t8q/TSKrMky62bzuz7A3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ikN0upR5tnFQFRdpe+5QUov3FIJ73+SRb6KXQnjiMic=;
-	b=3p+AV6sFnGK0iaXERuCVi66TGaOSvpQhLvSu78neIjtsTkwlRIGkbEefJ8bJK6X7rwPF
-	 qws7MpPOCCWLD65LVzv/JUbNbibcmFeRhtHIp5Qi9t2LIeI9EdTN4zJ/m8tpmjYCG4Rus
-	 AInxXG+7+42fyX2OAsCw9VUCukrIigeA+5f9GiOnGOB37GO928Op1skiRRIWEz/NqKdLu
-	 E6MBx6YecZKvfuRpGVBSUMkRvWq8PULF8xN7Qr3JLK1N5kEa63r8H8gfpUx6RIluRF5ll
-	 wqXVGHlpmma6kS2G678Rz3+0C2vbhBcvSloFjOsq2/XbtJb7/6L1OTPeKDoDksWl5ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132488;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=t3J6IPELVyiDEBXxC5ZOznVnpTKelL23GXNEbHiZKnM=;
+	b=0VP3JXEnefy/eV36+0cd10AqDwkWU6ToKw8NzMQvoJq13LN6fC3sevw4PNXMl7NpM6LW
+	 XGmR4M6DBE1pPXj+5hPcZfMza71efjbe3z6dXW9kHozaFiIlyBFZ8X3qJAxLnz6XYU8cz
+	 HckVfuWaThttwOrOPFnDD/11qbi7CR7ypaf+F+DgUB4ZyNY1qvLDfVEZSqrgphbRLvbJT
+	 /VDLaYoQ8sykvImb4k5n4ly8ketxsBk1DxOe9+hEaOaxpZa1OFzzVTtjBxMZ22sequeFi
+	 oXzUyw7mrGkhWi9jBdK4xlYMnC3yux3s5j33VI5dxR4tEqqW0RfvAJgxkqnYfg56SXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DSUvV7+V;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761C4606A327
-	for <linux-s390@vger.kernel.org>; Tue,  1 Dec 2026 13:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761C4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	dmarc=pass header.from=cs.unibo.it;
+	spf=pass smtp.mailfrom=cs.unibo.it;
+	dkim=pass header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b="U8rH/mha";
+	arc=none smtp.remote-ip=130.136.161.50
+Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8896E606A32E;
+	Tue,  1 Dec 2026 13:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8896E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unibo.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DSUvV7+V
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9211bbce3abso90322256d6.3
-        for <linux-s390@vger.kernel.org>; Tue, 01 Dec 2026 05:33:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796131995; x=1796736795; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ikN0upR5tnFQFRdpe+5QUov3FIJ73+SRb6KXQnjiMic=;
-        b=DSUvV7+VuyuT45QOwhZPTmKN7YMqYzMsqq0aD/RID4AnYNJWgbXOxsXI2FKRP3RAnD
-         wWpFtrdxZdSQmBEZIvR+wwYcYpuiezetCXikj/zcU1kCT1tqlGfIfFryVgZrEGHFDfBU
-         HzstpzGcqEYNUoXr8V5HELv9C60iA2ZBkLExBOtiPmEQubQzLF9+5LXNe0GwBbjB5bJ0
-         U1bIbx6zba18gLYDwSdrd6oJszObfz8LlkpbYJWZFSrMMZQppipvnxHjgYagGUhv9du9
-         bwUxAXle2OphlGKlwDWRpE+99WudWyPWwHqbuXrBKmnMCr9lTofU9KcX9WrRN0ssh9zQ
-         M6tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131995; x=1796736795;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ikN0upR5tnFQFRdpe+5QUov3FIJ73+SRb6KXQnjiMic=;
-        b=PX9iV4vQ5PQSp5V/2zoS70M+Xcax4r9MLoeNuvULtsC9BZHIGd2kX1DVrKGp7uK1Ad
-         CgxQ1SdjzWQlgtIFfeILa1fLdcQgTLSotykpFSbdqiYs+mDLnpaIyzePlLJYADLOBdWx
-         zqC96lvrHkvNuROvCXOTToeer3mzZ72r2Clo1jJMkuiuPxM22FwHHwcVd1UfFEN3mGhB
-         8kR7u46+Da7HY9UeXEZsVE5lnwvqxoWyg2vNmfe1piHUCD05oJDHh7msUjqz0WVcdH/Y
-         h9+5yC5acgILMm+YjrYJibS+Iq8ttFerMehVWNlSj/Vx/UZytAhqdSJDFAgedn3rNeRH
-         68lA==
-X-Forwarded-Encrypted: i=1; AL+hErHdbfkjpRS3YRFX92t7RMZGzHcr0R63FHm1XOiE4OaxMHUBh64qoFrnHNMtjTq2710htiZ6NpPXoxVM@vger.kernel.org
-X-Gm-Message-State: APuU4Z8brtlOltANSZXK6SSOAWHH3d/a+Lhy7F7YfZavFYYz9toa7d5a
-	ZZkLf7snoJtHDnwwbMuXn6LiafouwruD+yC08j/Cnk1fPQbZrt+O0qebX5iyoTIiIE0=
-X-Gm-Gg: AZFdTZcomPHAVS3cjGDC2GZ6FOsYxbOqWQ0M9RQdO575qHO2EGPldHnxDW1enbjmNB0
-	4YmfIZYZqeaMIXVz+eIscXXmXLZcdCbYTouav+mL9hNw8YlHcny1Q9v4jzWxHuSfAMICa9OLa+k
-	/bINeXTxYopzl273G2BvMPspBb+FFz2oJw5Li69mI5ghuYvR4QbmpT441v7pzg+DrFM5lLKphXv
-	7QDek4rnKrQfjJV+rAIm5YutXJ0+g0aMFbHRqvw+oDfLKDsbCidCbWjer7iI46AgB35w1+evi7x
-	fYybbabvX0CYIYeo8Uq09RKVzEVM8/NTfMh+kkEVyHQLuMOOawL/6+7wT+/Yaz1vtGxlTq8Qmli
-	Z4GOZfxcqvk2kpDt4ZRxWUY7sQtDIcpDDVJb22Fy/DhCxatUbVinErg6CWGVi5rb0tpA2TtAGrW
-	DZPht62qHOPJY12Lm3WFvKaNNJI5CFj39tV5SxA8KSJIqOy/xaaUFo1zTCvCxwq1P6QXniC0Cgr
-	E7wtLclv323lDaSkAz/Ss3GGpbH5HzM1cSfm6uRiO9vqqn82K3FVZWk1242DluPyf0OSb+usPhg
-	yMCm2lPQtJHGOgPIzrWj7XBQd4yT1XlPEiUnAbQ7DU7EyA8wIClf9f/A0elzxYWpar1BUulOu19
-	CuA==
-X-Received: by 2002:a05:6214:1d06:b0:920:faca:a7f with SMTP id 6a1803df08f44-92134b393a1mr711905506d6.48.1796131995409;
-        Tue, 01 Dec 2026 05:33:15 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:f93e:7018:6806:9e16])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a15b99sm323278196d6.38.2026.12.01.05.33.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 05:33:15 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	"D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net/smc: abort old connection when peer reuses RMB element
-Date: Tue,  1 Dec 2026 08:33:14 -0500
-Message-ID: <20261201133314.21489-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <de75d515-59fb-4be4-b523-3ac3d44ce62c@linux.ibm.com>
-References: <20261129001734.78551-1-bugs@stellman-greene.com> <de75d515-59fb-4be4-b523-3ac3d44ce62c@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=U8rH/mha
+Received: from cs.unibo.it (host0.studiodavoli.it [109.234.61.1])
+	by mail.virtlab.unibo.it (Postfix) with ESMTPSA id 3D7711C006E;
+	Tue,  1 Dec 2026 14:41:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
+	s=virtlab; t=1796132475;
+	bh=LqvTKvLq5GlTZ8EN0xeQYUootEyJ00K5AoYI4ZtJVIA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=U8rH/mhauKgKNH8bkGJEEE8ybX8VYeofrjdxXD3r1vWja5oAHfIy7zOPpjERtkzLB
+	 jWDne8rBRovgpxl8FDKY7ADNBr2oUCL/gqNUgdfnZE5rj6fihttSiiw+LROThzg3lE
+	 r74KFajpEoJ6H8B1ASURtWqC9U52ZeN5jXPzN5VU=
+Date: Tue, 1 Dec 2026 14:41:13 +0100
+From: Renzo Davoli <renzo@cs.unibo.it>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Kees Cook <kees@kernel.org>, linux-kernel@vger.kernel.org,
+	Davide Berardi <berardi.dav@gmail.com>,
+	Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, "Dmitry V . Levin" <ldv@strace.io>,
+	Alexey Gladkov <legion@kernel.org>,
+	Eugene Syromyatnikov <evgsyr@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, strace-devel@lists.strace.io
+Subject: Re: [PATCH v11 1/3] seccomp: let the tracer skip a syscall
+ independently of its number
+Message-ID: <aw7OeaUqwQr_Mfnu@cs.unibo.it>
+References: <20261114181923.370930-1-renzo@cs.unibo.it>
+ <20261114181923.370930-2-renzo@cs.unibo.it>
+ <avyGylgRmpAHan9r@redhat.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -110,23 +73,50 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <avyGylgRmpAHan9r@redhat.com>
 
-On Tue, Dec 01, 2026 at 02:09:51PM +0530, Mahanta Jambigi wrote:
-> Can two handshakes deadlock here?
+Hi Kees,
 
-Thanks for the careful review. I agree with all of it, and I'd like to
-withdraw this version.
+gentle ping on this one. Oleg has reviewed it, and the only open point is
+the new ptrace_skip member in struct seccomp.
 
-A follow-up test on my side also found that a connection killed this
-way keeps its send buffer and RMB marked as in use on the link group,
-the leak Sashiko flagged. Together with the deadlock you describe and
-the stall behind smc_client_lgr_pending, I don't have a safe small fix
-for this version.
+If you'd prefer it stored elsewhere, I'll rework the patch.
 
-I'll wait for "net/smc: fix sock reference leak on abort_work cancel"
-to land and then look at the asynchronous approach. When I send that,
-I'll word the changelog around the duplicated element index rather
-than the shared rtoken.
+Thanks,
+  renzo
 
-Andrew
+On Tue, Nov 17, 2026 at 05:54:34PM +0100, Oleg Nesterov wrote:
+> On 11/14, Renzo Davoli wrote:
+> >
+> > Add a per-task flag which the tracer sets with
+> > seccomp_ptrace_skip_syscall() while the tracee is stopped at the
+> > PTRACE_EVENT_SECCOMP stop, after it has set the return value.  When the
+> > tracee resumes, seccomp skips the system call like for
+> > SECCOMP_RET_ERRNO, which every architecture already handles without
+> > touching the return value.
+> >
+> > The flag is cleared by the tracee before the stop and written by the
+> > tracer only while the tracee is stopped, so it needs no locking: the
+> > wake-up of the tracee orders it like the registers written by the
+> > tracer.
+> >
+> > The next patch uses this in PTRACE_SET_SYSCALL_INFO.
+> >
+> > Suggested-by: Michal Suchánek <msuchanek@suse.de>
+> > Assisted-by: claude-opus-5-5
+> > Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+> 
+> I am not comfortable to review this change ;) Kees, can you take a look?
+> 
+> But it LGTM. So FWIW
+> 
+> Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+> 
+> 
+> 
+> (As for the new new member in struct seccomp... we can probably avoid it
+>  if you don't like it, but .ptrace_skip looks like the simplest solution
+>  for the start)
