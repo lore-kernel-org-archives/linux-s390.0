@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214343;
-	b=TOijRiP23m+AGWbVMBYvv++6sbFwl7sxKmjKmeyUjloepnQQFtHruuGhx62ZWLC1QDoU
-	 L4Lx756tCZbkTue9z7n3Q8aYNPqjgaEZm81GZmiM9fKDqPzMRXZx3E5HDx/k6snoZE8lL
-	 BCZbnulO/OvmRPVLMIg8qI4/EKKnjpB08jDlMyzUV/PRuhmE+dq5StX8FLv61ZqnEeOVT
-	 tocFzhuAXv/Cyl5FpD6N94uQOVyyKYGjIOYFGrCbv7rCzxxP+Gr2TDST2Zd/IYUfA6ccr
-	 0ucXdlcmjLNnGVv4ZgLL/5Stx9Pl4E0xmrgQDxs9yzg7vS9ciFJd3/2cLaJ2bDorOsA==
+	t=1796214347;
+	b=AAc+0rLyueGe/TDF/8+yWNrMEFXt8NqIKRiTXUzNNGtdO8z5KwQeg0LNFYAoCoOCjTgC
+	 usT74ig3NGZut0oq8MkjcJeIsGiwpJBnT4WC8GsEoITdItQ4iN1rsN5UOUKUlXrXcLeyP
+	 6XuHkvygSKh0dr71qNJQ1CvJmU2/J9T5DdNl2G11e0Wnv7cD0EqWhD2tiHDSEtauhjatZ
+	 9kmdoDYGLgeA8nMqYCxSx/h2XV2qeTpP7P2/5Xv8vhZ8S5iL+ukspDtC7pmC45yLFPfkr
+	 qkNFqPCSR99Xnioqm6AnPiJwlpRi6E+FKvky9PNcLee0QgIFb7UDloqAvN8rY9k2QlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214347;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5Bbc00x/tVhs4jy2c2X2Qn6Y/l1ZtZ+Z/aeomh1M37g=;
-	b=a2+6hlJDxV9+mV+FiMnMhB+hMFkuzX9DMxxqr7AItPWaYlVzAZGxgDdPsV2A3Kai4xLJ
-	 XvSi4pes7sxhh2xFFfVVsIh9ePgOVUb+pUdIzgz+6CKw2HO+N5sB213um+0I7md1kktuR
-	 T9b8uHBjFgCEUiJ5Qb1xIfwYUtswoWuvzYNw/Y4dIeOk82Aj9kwe9b/N8SNXDDOzSsD5M
-	 wzZPzoD3sRAHv7FQ3tpOnnCVJTZH4d9E8TjhpN2mtci+TMR+GkR9byFXXtHEm3MdwInsb
-	 3esKXQ2A6PwB8OewZ2m3foxu405FOcG91FxZrF7/n7QnR5Oc/gHYhm9uS2jdiDZW4LA==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=skV42g1XrOMIV4r4kUgaf3CUu01or/cbYTtIh6nqTrs=;
+	b=wXUULRxF1TD8G/7dWylyMqQD9Ay/RgJ1ROw92z7ISUex1UHstsk1FVuZwwkFGF6KEqtf
+	 VENjmQ4BXPGxskMMjYh4xlpGTAl1dLp5mY59ZvmtdMBOJdXc50aOgdTjOOKERaLwyqGBQ
+	 R6H162vvJ01q+fFLQEL8acNoXchjmDYD3jHWYrgQZ0RFVh9tl27JjLEnPbkWZY2mrFUK8
+	 7NabqjrIf+sytcQoi0w0zPEPGR907nXryYtFDx8uVuMAZtqqV0nJbihd8gn2fEhCdChEd
+	 +3Zk2P74T8ydmVJDcJ24xdb1v2Gb6CuOmOpPEIdDuVHOPvYB41pLSOZzGsPGmdTnkZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BTskXLXQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26641606A325;
-	Wed,  2 Dec 2026 12:25:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26641606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38747606A31A;
+	Wed,  2 Dec 2026 12:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38747606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BTskXLXQ
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMBKu237728;
-	Wed, 2 Dec 2026 12:25:27 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM38m3160433;
+	Wed, 2 Dec 2026 12:25:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=5Bbc00x/tVhs4jy2c
-	2X2Qn6Y/l1ZtZ+Z/aeomh1M37g=; b=BTskXLXQL3cW6QJcK8zImwIoYAqxdH0o3
-	LRUr4En4lvvMauALoKdM/JXKLirf5gGOginE1K30DBz9VsGno5xSczWPxwoHZ8l0
-	bA3OJTuTmgtcx8xz5PXpl+p5CzCOkQNX40e9lZlEIqoNgu6pYNR+eBa6LqKTfjTW
-	E0gvEc8Ss4PQyb/12p3zLRXq8LaZAKJ2TIYPaP8oVq28NitdoBD32lCKLSgPvWra
-	6PSNHXufjlhRjo7eJnU9r5nySODiMo324qvDsp3VGNraQLxEv6pclIdg0auK2wAp
-	lo9zJsWASiVClKi39UH/SMC/sNRaK55xCrb7opmtSF2wYLaOUf42g==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp61pf8-1
+	:mime-version:references:subject:to; s=pp1; bh=skV42g1XrOMIV4r4k
+	Ugaf3CUu01or/cbYTtIh6nqTrs=; b=Ofs9RFKzR6NnKJxUlNxWzt4QXbJRGTkw/
+	JS/iLMZLNb9T2a9utm25azzKacHOtB/UqfZByencf0Zbq2xta8JZe6J5Fja10r5+
+	W6MCyfKLpSxn9mJPyz4hzaZFPV+HsQnA8Ms26jKLXmHJBgkwEbnystMdXm5hkMe1
+	fPp1ykzBkDEdjLTF4qsH/atGsNSB6O8vPMe3V8/hyzCe7K1jdFQwygX1wfCOJFsW
+	jr2oeK3eSWTHwvwFP03Kv6UsWrFwS0zZu/DF1efvWDfWUiAq8U3jP0UbUNTW5Szc
+	Su05WOEYyATHzsTB/VXN/B6dE0zTjpdCVJnEm7HSZo5Px8p5HNDRw==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchsjty-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:27 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BdT9s3858579;
-	Wed, 2 Dec 2026 12:25:26 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3dx5-1
+	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BUuv42046259;
+	Wed, 2 Dec 2026 12:25:24 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs9r0h-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:26 +0000 (GMT)
+	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPPtY41157260
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPN9N23200426
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:25:25 GMT
+	Wed, 2 Dec 2026 12:25:23 GMT
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5242558055;
-	Wed,  2 Dec 2026 12:25:25 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8D37A58054;
+	by IMSVA (Postfix) with ESMTP id 2F0725803F;
 	Wed,  2 Dec 2026 12:25:23 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 98C0F58055;
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
 Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
 	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:25:23 +0000 (GMT)
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
 From: Janosch Frank <frankja@linux.ibm.com>
 To: pbonzini@redhat.com
 Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
         borntraeger@linux.ibm.com, cohuck@redhat.com,
-        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com
-Subject: [GIT PULL 4/4] KVM: s390: Don't kick vcpus for floating IRQs that are no longer pending
-Date: Wed,  2 Dec 2026 13:14:10 +0100
-Message-ID: <20261202122437.289764-5-frankja@linux.ibm.com>
+        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
+        Yvan Janssens <yvanj@cyber.gent>, stable@vger.kernel.org
+Subject: [GIT PULL 3/4] KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
+Date: Wed,  2 Dec 2026 13:14:09 +0100
+Message-ID: <20261202122437.289764-4-frankja@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
 References: <20261202122437.289764-1-frankja@linux.ibm.com>
@@ -95,104 +96,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: gL4P1E_axfIF0zKwjZk3Fy4LU0GG6uHr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX/U3o8N8mbfr/
- IMG52PDvn8en1k67shmk6RrSfAXH40qgqtWQjmjWVbbVJrAD8lvPtumIv2mBddZ2mI9Kq1zAr7V
- 0Z9JK7tU2vbmV7ipVi2rM+GOsoPe6lo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX5CWzjQo/PKve
- 1QfAdtUiO/HRmjBDczUZPS24pflq45X4xQ//cqhwmfgvXRU+0ZZjmKWNP6FKlRMaq0TW2a9qjx7
- 44gvPA7QgqYhTDuDNuEdeowfv2mx3BHoOnWsaNsz1wT9dsBrHkGikJEDknTJWNHPRj1VduYj5KQ
- aAPiZjeMAXaFkju3DaopA48gvo4xRYi26roSsrIy+Mou8NQPGvOFM/RuXSeOkV7seAo+hSx0J6o
- /JbVAgW1MxbRg7iI14MgTH/gsOR+EP2ntWaBOw4fwLSkaTcPFxJDlVfWtmzZ6/Pr/L/XEYOXSZN
- vKM1NyXLzvDrTtWnHnb0F70kdFIsfW8W5iW7jnXRlGRnWeVEDj+o7/c9eg9TvCu5WGtsYMxp5Qk
- dy3NRW6lMmCjCYhkfmrKH9G14sFBaosEKxyXJbyZemQ7LjyiGJvKt/umrzIF3ANVOBxgoSnf87O
- gIaOlCCD9a7SAnk/twg==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b100e37 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=ZW_JrdWL-FowU0s9wrAA:9
-X-Proofpoint-ORIG-GUID: gL4P1E_axfIF0zKwjZk3Fy4LU0GG6uHr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXzLafLsIehfkB
+ yOFphHrQHCihwYWdRApJj9XFx2rn+EDMCxg/PX8Stq5Z5r9zmoUJOBwuIhb+z+oKalS1uOSS1fr
+ SUDYg2elH6eu9HMAOZR5NFHdp++vGwHCYFo23Q38ZUBqT/BrmdrBTR61lXMMEX+t+tcuIzJiVW4
+ 5gMJEwhepndJsHAr4fEiNtGzOpuqc2hJj4ZxoO1t5Xn48EMbhUU+8dXv6KaPCSQfnpWMG23yonn
+ Tj2uWpvytkF8Te7ajQO5duNQnA2nAxDsrEHrazePltQjctK2IiwQknl80xwGCCwL7dBnsgMS+SY
+ Vl9XGWrYefiGYJOkFiXe7/cffl3hKqobSKDtfzG5Xy74vZA1aYrZJ7ReSkI3Y6A/iVB18S4q/6s
+ NeZ0wUZZvrpuRPqMZ39YevoIzqkH7HoJ0ZV91LG1cDXlQjAaXzOI+droJiV5VlFMoFwa6deaOwX
+ 4wdOicWte7wE+wkovlA==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b100e34 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=l9r1cnm4-fEY1RtK:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=z1rVN1QIY2vfavnEKDcA:9
+X-Proofpoint-ORIG-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
+X-Proofpoint-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX1qlp8mBQ8Zqi
+ GwrQqvHLiImj/NkLZ4s8zPD8eEPNBqqS7sfWC/5ABKav7vp+OZcLVor++0IHxNH4SFxv67tnbiT
+ +R4cH4MiklB2dGVTzqFcu5PP+EKYQ6I=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020048
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020048
 
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
+From: Yvan Janssens <yvanj@cyber.gent>
 
-kick_cpu_irq() searches for a vcpu that can take the injected floating
-IRQ, starting with last_sleep_cpu, and, if it does not find one that
-is suitable it wakes up all vcpus to avoid starvation.
+ESA-mode guests in vsie have existed since commit b0ad874d9852 ("KVM:
+s390: vsie: Allow non-zarch guests"); they use the 8-byte short PSW -
+the mask and instruction address share one doubleword.
 
-For GISA interrupts, __inject_io() only sets the IPM bit and the
-hardware may deliver the interrupt to a vcpu running in SIE before
-kick_cpu_irq() looks at it. The IPM bit is then already clear, so
-deliverable_irqs() returns 0 for every vcpu and all vcpus are woken up
-for an interrupt that has already been delivered.
+vsie's PSW rewind originally still changed the second doubleword, which
+is unused in ESA mode, so the instruction is skipped instead of
+repeated. One visible effect is that the first STFLE after entering SIE
+does nothing in a nested guest.
 
-Whenever a candidate vcpu cannot take the IRQ, check whether the IRQ is
-still pending for the VM at all and skip the kick if it is not. The
-common case, where the last_sleep_cpu guess works, is not affected:
-deliverable_irqs() has already looked at the pending IRQs then.
+This patch adds a vsie-specific rewind function that handles both
+formats; no short-PSW type is introduced - for ESA guests mask and
+address are written into the mask field.
 
-Measured with a 12 vcpu guest doing 4k random reads (4 jobs, iodepth
-32) on a host NVMe attached as virtio-blk with 4 queues mapped to 2
-iothreads, all QEMU threads pinned to vertical high/medium CPUs of a
-shared LPAR (function profile via ftrace, so absolute times include
-tracing overhead):
-
-                                   before          after
-  vcpu wakeups per kick            9.05            1.40
-  kick_cpu_irq() avg               4.77us          0.41us
-  eventfd_write() avg (irqfd)      3.67us          0.70us
-  IOPS                             773k - 774k     806k - 809k
-  host CPU per I/O                 7.7us           7.1 - 7.3us
-
-virtio-net also shows benefit.
-
-Fixes: 370b3a89cbd9 ("KVM: s390: Improve floating IRQ injection behavior")
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Fixes: b0ad874d9852 ("KVM: s390: vsie: Allow non-zarch guests")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Yvan Janssens <yvanj@cyber.gent>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+[frankja@de.ibm.com: Changed commit message as suggested by Christian]
 Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
 ---
- arch/s390/kvm/s390/interrupt.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ arch/s390/kvm/s390/vsie.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrupt.c
-index 31a6074feffc..df0f89b33147 100644
---- a/arch/s390/kvm/s390/interrupt.c
-+++ b/arch/s390/kvm/s390/interrupt.c
-@@ -1963,6 +1963,17 @@ static void vcpu_intervention_kick(struct kvm_vcpu *vcpu, u64 type)
- 	kvm_s390_vcpu_wakeup(vcpu);
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index e2cb9bd411fd..426724830c58 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -958,6 +958,20 @@ static inline void clear_vsie_icpt(struct vsie_page *vsie_page)
+ 	vsie_page->scb_s.icptcode = 0;
  }
  
-+/* Floating IRQs (including GISA IPM) pending for the VM */
-+static unsigned long pending_float_irqs(struct kvm *kvm)
++static void vsie_rewind_psw(struct kvm_s390_sie_block *scb, int ilen)
 +{
-+	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
-+	unsigned long pending = kvm->arch.float_int.pending_irqs;
++	u64 addr_mask;
 +
-+	if (gi->origin)
-+		pending |= (unsigned long)gisa_get_ipm(gi->origin) << IRQ_PEND_IO_ISC_7;
-+	return pending & ~kvm->arch.float_int.masked_irqs;
++	if (atomic_read(&scb->cpuflags) & CPUSTAT_ZARCH) {
++		scb->gpsw.addr = __rewind_psw(scb->gpsw, ilen);
++		return;
++	}
++	/* ESA short PSW: mask and address both live in gpsw.mask */
++	addr_mask = scb->gpsw.mask & PSW32_ADDR_AMODE ? PSW32_ADDR_INSN : 0x00ffffffUL;
++	scb->gpsw.mask = (scb->gpsw.mask & ~PSW32_ADDR_INSN) |
++			 ((scb->gpsw.mask - ilen) & addr_mask);
 +}
 +
- static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
+ /* rewind the psw and clear the vsie icpt, so we can retry execution */
+ static void retry_vsie_icpt(struct vsie_page *vsie_page)
  {
- 	struct kvm_vcpu *dst_vcpu;
-@@ -1981,6 +1992,9 @@ static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
- 		if (!is_vcpu_stopped(dst_vcpu) &&
- 		    deliverable_irqs(dst_vcpu) & irq_pend_mask)
- 			break;
-+		/* IRQ already delivered (e.g. via GISA), nobody to kick */
-+		if (!(pending_float_irqs(kvm) & irq_pend_mask))
-+			return;
- 		/* avoid endless loops if all vcpus are stopped */
- 		if (nr_tries++ >= online_vcpus) {
- 			dst_vcpu = NULL;
+@@ -970,7 +984,7 @@ static void retry_vsie_icpt(struct vsie_page *vsie_page)
+ 		if (!ilen)
+ 			ilen = 4;
+ 	}
+-	scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, ilen);
++	vsie_rewind_psw(scb_s, ilen);
+ 	clear_vsie_icpt(vsie_page);
+ }
+ 
+@@ -1423,7 +1437,7 @@ static int vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 		scb_s->icptcode = ICPT_PROGI;
+ 		scb_s->iprcc = PGM_ADDRESSING;
+ 		scb_s->pgmilc = 4;
+-		scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, 4);
++		vsie_rewind_psw(scb_s, 4);
+ 		rc = 1;
+ 	}
+ 	return rc;
 -- 
 2.56.1
 
