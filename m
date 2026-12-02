@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220766;
-	b=ZNRJjKGyLHXnjhQwc4G1PknMdDP6k4BDX5L6kdXo1T0Tw2qzvKXbSesQvAm/dCL7jtbq
-	 cGUys4NtjZG3nDUbeD1jYU3Sytt5pl0vXMfm9zVHzvYpxvg0d+k0yhbCBtyj/ajwrygrl
-	 ljS1JdljdsR5LRU1ELcHHAOtOt7GPOQHLv1x6k27oSoboXy8GYhPjX8sBUxvuiOEfHJpZ
-	 nq7v9a3CR9rGjnkG4fKmCPYWGLy4DqHhRRBSiYDjK7Rf21AgHnCL5w2brfQWfvQRWUKpa
-	 2tLv44p3XOtf/VRHElS4RiuTXl7ToA2y/fJ8WLphtEhpe1UmuJjA6hD2C0ijnzTuPGA==
+	t=1796220768;
+	b=VEeQ2ivKRus4BxT7ddbebsiibFUO/+8UF4CzQYzUgRRzgM4+xu28Bwq1GL/0OZZHRDhv
+	 WLqWJxe7tAG8/yRGTaTJkAukIbeDRyBZHM2dBmgwb1/VYr6o6Sik7RuP29GAFlX1EHRsN
+	 b8mOF/KSVF0HZjTrH8dm80/yJ5TIRdWXLQtgq8mlzprPGA0l9x/Vwz2obv3vTRmO6sX8J
+	 IlixOltOVBDIR8kY6poC3F8qwcHnOoq5lo6yfXkUoF4S8DWD572UR2YR1HNswh90LBTRp
+	 KEXiiRMO/Jk+uC7a2iZk0PINkk7Z9TawcpAgYbWFpHtOuxLPF7DpOUq9TcuTy4M2nPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220768;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
@@ -15,69 +15,68 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=OTg60P+D2JESbwxLpLZp6lUhmI1IZFMmqglWJuqc0UI=;
-	b=XwyFkAANo4tWjaKeakQDkgDPBZqZGuZMxpxnrvw8cUGSGK8zZpdFYyJnnDZbB2gv4IMW
-	 dytguCTTCdMrI5N8Ex1L0A0fUJSaf0KEpGFYL2O2fJSLBQR8h/Yzx1SnIs3rBaUd2sMma
-	 K2hA+hAZD8NbsFpk2jVmBEA0boL4rk+wz1qCIEr3LtngLhauYgMeqWpz7w1cTkQPJbOfZ
-	 lB7mTBSiVXpbWyhtoPWIKjH1pcdkfwlEzE+AvY0jdR2p9mp7Ona2Qlul6/GNivvvha1Ba
-	 SB6Sr98yuLiX5WigewD1+8zdpyhKlLAc8J2UGm6x4QUDrQFn2Vi6LL4DFaz8A9aiRTA==
+	bh=+tUmEmYlfmeT0sEHspt5R1hnaGGW8BZJNsKalKzJvjI=;
+	b=GIwF7bxuBsslFsIlSAJaDAsn2xgn3o+wdWd+xQh6INgiEt2doeyF1BFXxKaQL2RsDm/2
+	 /CQVuOytWwn3OCvN4rtBwA+LWH4r5qud8rt/qvtaWVnYxtHxZmqGoDA/Afg7I+jXfLU/W
+	 RHVtC+fk04kVkjPvoV3NO8g51rhpVs7JXXycwVAhc590kmhzpDn8LI7lFvTUvvXwpdz2X
+	 RvIAS2JO8ENMQ574c//G2wsUpyPaNIxIdz4OqeI+0GtnMCzgyDrgTLmD+Li1JCds4Bb+H
+	 q35tOt5ZRdyyVNesCsxhP+QLXhC71/4Xg+cIj7jtjd0i+7QeK/nxNvx3M/YDrEnmI2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=r0eeg6cz;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OoEaYu2N;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CAA606A33D;
-	Wed,  2 Dec 2026 14:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CAA606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9FC606A682;
+	Wed,  2 Dec 2026 14:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9FC606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=r0eeg6cz
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OoEaYu2N
 Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM6gN233329;
-	Wed, 2 Dec 2026 14:12:09 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMZ0v234691;
+	Wed, 2 Dec 2026 14:12:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=OTg60P
-	+D2JESbwxLpLZp6lUhmI1IZFMmqglWJuqc0UI=; b=r0eeg6czvWqfSFe8jzut1H
-	KkuZFUFtSVNUEEZ5Qw9HXT3xNmODo4XZKfmt+rdRbxhfB3PVRvuXOxxT8zmxVzCL
-	otxpB3cVyb9FXNBtfuaPD1Ln0Jj0eXYbwsb9QRaUaMhAe2sYM/pNBhz42u/1FnLP
-	yVO2dkzdTt2SKFskAQSRuz22T71a3bjDTqgESLjz6bDA6w3hjiter817WZA+DXlv
-	93aDlzMwVvQ8qLNeyOn12Mc2W7RBVjvGbgpIRwX5K5iFzT2Qng9hbmHs0eb6906h
-	qJVLFlz42I0MGcnBG3CDqkZjujPK7skBoaDgQuOSmlNnKpflCjGslc+OuYNH0XsA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+tUmEm
+	YlfmeT0sEHspt5R1hnaGGW8BZJNsKalKzJvjI=; b=OoEaYu2N3ZYCkvjC2UQ5FS
+	YUISRLpAuBhGUHJnZowv2LFVGRldVtemeulHfrIVY5yNdSZNZrTwccMt9I1CMvzl
+	sI3xHdLrFab+9HvCDxNff1cRe0ToJr/nCqppHIwyLOjoWfHAAmGLzviBykneR1Ko
+	5Zp8KHjW3F/iI/k5TwBwT5CfMJ9XlftxoJiJSOsSuCuS4OrOoQIzhwxvrDXSdkXt
+	SUHiP4fbwpfeuDGzZZYBzb2MpY1ZA/40imyGpi8+f6FX9Fio4VwZTrnd83hl0xAf
+	jdYuCV/3PYsrfsQaaPE6b5KHUWrJbr24PmB1DjelgkOIu0gu+9GzaLdVbnMb2jjw
 	==
 Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9x9x-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9xa3-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:09 +0000 (GMT)
+	Wed, 02 Dec 2026 14:12:10 +0000 (GMT)
 Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BXDFv3858151;
-	Wed, 2 Dec 2026 14:12:08 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwj-1
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BZLCa3858181;
+	Wed, 2 Dec 2026 14:12:09 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwp-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:08 +0000 (GMT)
+	Wed, 02 Dec 2026 14:12:09 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC4tv42860856
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC51m52363530
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:12:04 GMT
+	Wed, 2 Dec 2026 14:12:05 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8EF7B20040;
-	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 9704F20040;
+	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4572F2004B;
-	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4D4442004B;
+	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
 Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
+	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
 From: Steffen Eiden <seiden@linux.ibm.com>
-Date: Wed, 02 Dec 2026 15:11:43 +0100
-Subject: [PATCH 05/12] KVM: s390: arm64: Shadow the guest timer CVAL
- registers
+Date: Wed, 02 Dec 2026 15:11:46 +0100
+Subject: [PATCH 08/12] KVM: s390: arm64: Report fwregs to userspace
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -89,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smccc-v1-5-48340e2737b6@linux.ibm.com>
+Message-Id: <20261202-smccc-v1-8-48340e2737b6@linux.ibm.com>
 References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
@@ -118,24 +117,24 @@ Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
         linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
 X-Mailer: b4 0.14.3
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b102739 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b10273a cx=c_pps
  a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=rHhbmdNvPfzbTZ1wL8AA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXy8Svbz79aCPq
- TyTmmdCmF52da+tMTCY1v97SEniD6XynbKQ2jMTRUxGDMY4QiomH0XqMeU0dj0/Ecfub77jmOb9
- qb2asyQxWcOWh2G2aQfsC37OoNSw+C8zv6HCIf0E3Qk517yvygNja1Tet8I5Wm1fuYS7nj86h9h
- cVlR95pM35wvodsQFSPy/yH7CsrgrVibcfaTg1Wyjjt3dPqJvdtl3W3KBj/HPkhXuuLOdky1BAr
- fJWlHtwpjJISOAGH8TC+0UFHf4i7aaVZfiCo6z1N2Vz8ypMzh4JHXsOqhGNyMucl8Ro6UeyYnhy
- i58VSN1+MFmtAe+hBqnZJnXFwz3RUPhkblgpICbWzsY2BOAFqB1iUCLZvbyWqtNIbc5eINYhsRA
- baXixhAj/KxP5pwgmMiR/Ezi088avk6fVb33jVPnSEOBxrrxwDFruvVyCdEXypv0pL3VwAglZBA
- m7w5sAT5isEsTHS+8Gg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXzBh2/sajyt7t
- AtU6dwo3BWiSG6FbPDacVXcltHfq6p14naP/S+neTHk9QvKUl58qK6FhIdqrQ2ylOQE7+vDkIqp
- o9uzoGN+HE5M32DVw3nAu0bOr/cTscw=
-X-Proofpoint-ORIG-GUID: GLvvxJUim4ZPe23FYMn1aaDaMPFl0B08
-X-Proofpoint-GUID: GLvvxJUim4ZPe23FYMn1aaDaMPFl0B08
+ a=UNoOYAkqjGl997_6_L8A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX3SV1U4ahEv7a
+ a2FmQzqeu1W4b/vOi8yBdBumiSzmsnYCUBdgbeTpoPPBZSPh63nY7ba0XM7rGHvpjtnTi8ogSEL
+ l00sGxpM2hUAB2tezUzw8ZTM0YGaZctHYPiTrbXY8XxL4VnSFOQ9SoxSF/dt3t3eqPw2e3Klg/0
+ oKMO/ZcE6zvOPZc4ZXqOZTJvhKUn+lowAZkW8IVx7vN1mpPNjd2v3y7GjOGz3fYIErzyQEJ+qe9
+ 7cN1dD0VK9/+8b+h8cNQD4/yWYh0me/dm5aEfpnZJZws9FTf6r/t0tolS/bAfO4rXrm5bgxL99o
+ n8QMuknqTP8D9KaxvcgWUkw3Liw7TppNH6ytQd0/95eJ5t0I7mWCwxMuIwsLACCZ1Y9S2THMbUK
+ qiCefwwxK53zrGCXOg9H+rEOxdMYccjwUPaCPUGdWLEyAGbZePF+BZNGbMffn9XH07wbbJMz1Uk
+ ZUmurk6lLr+Hmca0Iew==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXzKSey0qw9Nez
+ U3ByZICbwmA4NIfn80WjaLAerZ8jp2uhz6jP4tZ5OonqSHe3QEUouMO1ykox4Uwvd0O2UVgidUV
+ k2RBm7iVRQmPZGTz2L1P2zmsyRYN+6w=
+X-Proofpoint-ORIG-GUID: V7UE3lLpxkQooUvY4iCL7MrNk9rVW9Wi
+X-Proofpoint-GUID: V7UE3lLpxkQooUvY4iCL7MrNk9rVW9Wi
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
@@ -146,119 +145,67 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612020056
 
-The timer registers {CNTP,CNTV}_CVAL_EL0 so far live solely in the save
-area and are only accessible through EASR/SASR, which is valid only from
-the vCPU thread while it owns the guest state. The accessors assert that
-a loaded vCPU is the currently running one, and an EASR read issued from
-any other CPU returns that CPU's registers instead of the guest's.
-
-The timer emulation added later in this series reads CVAL from a hard
-hrtimer callback that can fire on any CPU, concurrently with the vCPU
-being loaded or put elsewhere. Give both registers plain memory shadows
-in struct kvm_cpu_context so that guest timer state is readable from any
-context.
+Now that we have the firmware registers implemented provide the UAPI for
+managing them.
 
 Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
 ---
- arch/s390/include/asm/kvm_host_arm64.h | 8 ++++++--
- arch/s390/kvm/arm64/arm.c              | 4 ++++
- arch/s390/kvm/arm64/sys_regs.c         | 8 ++++----
- 3 files changed, 14 insertions(+), 6 deletions(-)
+ arch/s390/kvm/arm64/guest.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/asm/kvm_host_arm64.h
-index a76e1bfc64bb..3d9284e1c511 100644
---- a/arch/s390/include/asm/kvm_host_arm64.h
-+++ b/arch/s390/include/asm/kvm_host_arm64.h
-@@ -68,6 +68,10 @@ struct kvm_cpu_context {
- 	/* shadowed sysregs to comply with arm64 infrastructure */
- 	u64 elr_el1;
- 	u64 spsr_el1;
+diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
+index bdc489a7c7e9..611ba625f1e2 100644
+--- a/arch/s390/kvm/arm64/guest.c
++++ b/arch/s390/kvm/arm64/guest.c
+@@ -9,6 +9,8 @@
+ 
+ #include "feature.h"
+ 
++#include <kvm/arm_hypercalls.h>
 +
-+	/* shadowed timer sysregs */
-+	u64 cntp_cval_el0;
-+	u64 cntv_cval_el0;
- };
+ #define SVE_VQ_MIN	__SVE_VQ_MIN
+ #define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
+ #define SVE_NUM_PREGS	KVM_ARM64_SVE_NUM_PREGS
+@@ -306,6 +308,11 @@ int kvm_arm_copy_reg_indices(struct kvm_vcpu *vcpu, u64 __user *uindices)
+ 		return ret;
+ 	uindices += ret;
  
- struct kvm_vcpu_arch {
-@@ -329,6 +333,8 @@ enum vcpu_sysreg {
- 	MPIDR_EL1,
- 	ELR_EL1,
- 	SPSR_EL1,
-+	CNTP_CVAL_EL0,
-+	CNTV_CVAL_EL0,
- 	),
- 
- 	/* EL 0,1 register from save area in order of appearance */
-@@ -337,8 +343,6 @@ enum vcpu_sysreg {
- 	AFSR0_EL1,
- 	AFSR1_EL1,
- 	CNTFRQ_EL0,
--	CNTP_CVAL_EL0,
--	CNTV_CVAL_EL0,
- 	DISR_EL1,
- 	MIDR_EL1,
- 	OSLSR_EL1,
-diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
-index 2ca2d7e18032..61f0078e82d1 100644
---- a/arch/s390/kvm/arm64/arm.c
-+++ b/arch/s390/kvm/arm64/arm.c
-@@ -454,12 +454,16 @@ static void kvm_arm_restore_shadowed_regs(struct kvm_vcpu *vcpu)
- 	vcpu_write_host_sys_reg(vcpu, vcpu->arch.mpidr, SYS_VMPIDR_EL2);
- 	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.elr_el1, SYS_ELR_EL1);
- 	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.spsr_el1, SYS_SPSR_EL1);
-+	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.cntp_cval_el0, SYS_CNTP_CVAL_EL0);
-+	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.cntv_cval_el0, SYS_CNTV_CVAL_EL0);
++	ret = kvm_arm_copy_fw_reg_indices(vcpu, uindices);
++	if (ret < 0)
++		return ret;
++	uindices += kvm_arm_get_fw_num_regs(vcpu);
++
+ 	return kvm_arm_copy_sys_reg_indices(vcpu, uindices);
  }
  
- static void kvm_arm_save_shadowed_regs(struct kvm_vcpu *vcpu)
- {
- 	vcpu->arch.ctxt.elr_el1 = _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
- 	vcpu->arch.ctxt.spsr_el1 = _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
-+	vcpu->arch.ctxt.cntp_cval_el0 = _vcpu_read_sys_reg(vcpu, SYS_CNTP_CVAL_EL0);
-+	vcpu->arch.ctxt.cntv_cval_el0 = _vcpu_read_sys_reg(vcpu, SYS_CNTV_CVAL_EL0);
+@@ -315,6 +322,7 @@ unsigned long kvm_arm_num_regs(struct kvm_vcpu *vcpu)
+ 
+ 	num += num_sve_regs(vcpu);
+ 	num += kvm_arm_num_sys_reg_descs(vcpu);
++	num += kvm_arm_get_fw_num_regs(vcpu);
+ 	return num;
  }
  
- /** kvm_arch_vcpu_ioctl_run() - run arm64 vCPU
-diff --git a/arch/s390/kvm/arm64/sys_regs.c b/arch/s390/kvm/arm64/sys_regs.c
-index 50979e29fec4..11a60a74f90f 100644
---- a/arch/s390/kvm/arm64/sys_regs.c
-+++ b/arch/s390/kvm/arm64/sys_regs.c
-@@ -77,6 +77,8 @@ static __always_inline u64 read_special_sr(const struct kvm_vcpu *vcpu,
- 	case CNTV_CTL_EL0:	return vcpu->arch.sae_block.cntv_ctl;
- 	case CONTEXTIDR_EL1:	return vcpu->arch.sae_block.contextidr_el1;
- 	case SP_EL1:		return vcpu->arch.sae_block.sp_el1;
-+	case CNTP_CVAL_EL0:	return vcpu->arch.ctxt.cntp_cval_el0;
-+	case CNTV_CVAL_EL0:	return vcpu->arch.ctxt.cntv_cval_el0;
+@@ -327,6 +335,9 @@ int kvm_arm_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+ 	switch (reg->id & KVM_REG_ARM_COPROC_MASK) {
+ 	case KVM_REG_ARM_CORE:
+ 		return get_core_reg(vcpu, reg);
++	case KVM_REG_ARM_FW:
++	case KVM_REG_ARM_FW_FEAT_BMAP:
++		return kvm_arm_get_fw_reg(vcpu, reg);
+ 	case KVM_REG_ARM64_SVE:
+ 		return get_sve_reg(vcpu, reg);
  	default:
- 		WARN(true, "%s wants to read non-special register %x", __func__, reg);
- 		return SR_INVALID;
-@@ -91,8 +93,6 @@ static __always_inline u64 read_sr_from_vcpu(const struct kvm_vcpu *vcpu,
- 	case AFSR0_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_AFSR0_EL1);
- 	case AFSR1_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_AFSR1_EL1);
- 	case CNTFRQ_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_CNTFRQ_EL0);
--	case CNTP_CVAL_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_CNTP_CVAL_EL0);
--	case CNTV_CVAL_EL0:	return _vcpu_read_sys_reg(vcpu, SYS_CNTV_CVAL_EL0);
- 	case DISR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_DISR_EL1);
- 	case MIDR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_MIDR_EL1);
- 	case OSLSR_EL1:		return _vcpu_read_sys_reg(vcpu, SYS_OSLSR_EL1);
-@@ -160,6 +160,8 @@ static __always_inline void write_special_sr(struct kvm_vcpu *vcpu, u64 val,
- 	case SP_EL1:		vcpu->arch.sae_block.sp_el1 = val;		break;
- 	case ELR_EL1:		vcpu->arch.ctxt.elr_el1 = val;			break;
- 	case SPSR_EL1:		vcpu->arch.ctxt.spsr_el1 = val;			break;
-+	case CNTP_CVAL_EL0:	vcpu->arch.ctxt.cntp_cval_el0 = val;		break;
-+	case CNTV_CVAL_EL0:	vcpu->arch.ctxt.cntv_cval_el0 = val;		break;
+@@ -343,6 +354,9 @@ int kvm_arm_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+ 	switch (reg->id & KVM_REG_ARM_COPROC_MASK) {
+ 	case KVM_REG_ARM_CORE:
+ 		return set_core_reg(vcpu, reg);
++	case KVM_REG_ARM_FW:
++	case KVM_REG_ARM_FW_FEAT_BMAP:
++		return kvm_arm_set_fw_reg(vcpu, reg);
+ 	case KVM_REG_ARM64_SVE:
+ 		return set_sve_reg(vcpu, reg);
  	default:
- 		WARN(true, "%s wants to write non-special register %x", __func__, reg);
- 	}
-@@ -173,8 +175,6 @@ static __always_inline void write_sr_to_vcpu(struct kvm_vcpu *vcpu, u64 val,
- 	case AFSR0_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_AFSR0_EL1);		break;
- 	case AFSR1_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_AFSR1_EL1);		break;
- 	case CNTFRQ_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTFRQ_EL0);		break;
--	case CNTP_CVAL_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTP_CVAL_EL0);	break;
--	case CNTV_CVAL_EL0:	_vcpu_write_sys_reg(vcpu, val, SYS_CNTV_CVAL_EL0);	break;
- 	case DISR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_DISR_EL1);		break;
- 	case MIDR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_MIDR_EL1);		break;
- 	case PAR_EL1:		_vcpu_write_sys_reg(vcpu, val, SYS_PAR_EL1);		break;
 
 -- 
 2.56.1
