@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218813;
-	b=zrjN5FrFczok4bK+xxn+donqZzPR8hUvtSzFPAqpYbrWwefJ2ncd+ajb4NC/8VqU5xmD
-	 5Wg8FxaIJFeeU1rCI7xNuIkqjvCTRFoRUnM6D+Q44QO1m6XhRG/n1gHjcYQK3Teg0lJ1I
-	 Pi/OeUTDmEBHyK7X8VWlLe9DVNT6wyr0WsKe1Evm9NjUfc65EeiY0GoJzFYXAPkqxQsF7
-	 ysOfaedm4DxgcMu+suIfSNXr+YBVv74dK5QVwX6BTVQEQ6pUpqMfFXcLCxWZswo3hR4Tr
-	 Kh6W6R3wTGJ3LdX2BVGhUorHco+oh5h08i/nSaNVaityhIVnSZsKkoS+PMWRGejv48w==
+	t=1796220751;
+	b=2H6eYMyLlGScGs7h2pTkrfzphzC74Av4ZTb9WbptT3wvY8JuxIOkpRi4oX0vkZW3DCYj
+	 Q9tJ90OVYukJQ/HVdUrheRiw+myWr5DdX1UqNJIEEUHznuUwkhNX+/6c+kISirk9KKr7G
+	 06byDzjssoWYg/3fdkeKQIkEYpvK0KP0VIPhGZsBr9lKs2lrLfgtJE12Um64Fh4RpBsUl
+	 NAr0Eb8FsPjdreoQOvgKZG73AlnB3rjY5jgdwEx7xfMpmj6Gwh7LXV+2EyEDOIV3/uFdI
+	 ElvQUeqeuD4qeqGzlu0yHjNrUOGbiTiZZRfvrzq+lYoyL7IGUocErOl7VWpCEaWPTRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218813;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=cxJpce60PjdhDWgRgXNVg0sXSbcghS/Uw5zsfob+wuE=;
-	b=aUdXSzkc8UaQe71sKcIBng0d9IZ+17SN+ikDomPrmrGTAW4a4rOjpvw74xankcqj9MW/
-	 QeFFKl2GKg1od8/qaGy1LWfg5vtj1Kwv8wYYjA0ZV80mVHmS8Yc4WtU1Q4qjaXGVilpWr
-	 Uw1AuqoQDdvBYTCiMIogCY+7n0TXxIdWWIbzCaJXghRl0CgAXDPNDvU1XAdhUmBPKt/MO
-	 yjmZeXpSMMgQZkZwzH+qnHmOCnrukRmAPD7SMyUxuxk4htyZ7KiwzgjFTcWIJnGDKrfxZ
-	 FTXkaQbyVnlxsJj2dAqW/WEBeTHm6CfZatlAqpzejGhOwFZUiXqg9gtHxMGCQevZueA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220751;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=l6ZPeSCnfQuTlzP2D7gQrowkntu+peNHUpA5H8OVSHQ=;
+	b=iEKoD5K+kps8l4E6DLKrq5FHNufzPbIlXCzilMbEE/YmzjHeb2RuKgyqNGpKwzBirh76
+	 yEyGzj17emTa3t9mvZa1Y1NotAIOCKw1lzGtauRqKwtELfdizxG+6xD5o8DICU6tIXp2P
+	 slLIY7AiZiwuB2iGqliMRpyAgfHyPfYaP9eWsY1IjUAv+ehLn71qvr7ElWzL+ycdvphAn
+	 I5iaTYbvkmd9QPCY4oznPXin07CDABlPfN3KPsLME5qkrEtxGrWKlFMQrVgy8onBIesk+
+	 ifDajd17+jn9gV783HRAEPv0uKTCxjju0pZ7paCXjrW5Mzc0UAHEugHz0+BHeNxtxVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nc4AGryx;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ng6UNBVN;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC20606A322
-	for <linux-s390@vger.kernel.org>; Wed,  2 Dec 2026 13:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC20606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763B7606A323;
+	Wed,  2 Dec 2026 14:12:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763B7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nc4AGryx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796218812; x=1827754812;
-  h=date:from:to:cc:subject:message-id;
-  bh=cxJpce60PjdhDWgRgXNVg0sXSbcghS/Uw5zsfob+wuE=;
-  b=Nc4AGryxUngcwPqwGaInAFxCSy+lbd9ELkuvCLsSadZ9ncp6M3rV9pP3
-   vZcIuNoGh3M5bfjGj3i00h2Jqocu+vjH9ithEVwifonm+m/l34kGMHjFo
-   17/l1nCbpebEIBsh/l8I2hD3qVv2g00NT0cRqWiRuQc4oirWUhW0nC5SA
-   TKa7Z890cWtZoGynuoLT5+ueDH7r9b8uAB9kiDQA8jM3bue0WYP1cYKni
-   u4Wu/bzcXoJa9ir3LdqY/pWJEiHsX49CTA0Cji2IVGT8IfKLgWuHKqggi
-   A46ff8JwaxP482NJbBpUvtieRcWPJC5tUXTvq/7HzjGHYaNMkehgexPo6
-   A==;
-X-CSE-ConnectionGUID: IG5nd6/gT6qs9dSSbiEfgA==
-X-CSE-MsgGUID: GHritwwwTtmc+eqw07XivQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5025187"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5025187"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:40:11 -0800
-X-CSE-ConnectionGUID: yytO0CpWRaGsbuV5LYruZg==
-X-CSE-MsgGUID: UKuL9nFfSjG97EbFQCh2Pw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13543153"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 02 Dec 2026 05:40:10 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYkZ5-0000000030g-17Db;
-	Wed, 02 Dec 2026 13:40:07 +0000
-Date: Wed, 02 Dec 2026 14:39:46 +0100
-From: kernel test robot <lkp@intel.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-s390@vger.kernel.org,
- Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [s390:features 4/4] arch/s390/mm/pageattr.c:83
- is_identity_range() warn: always true condition '(addr >= 0) => (0-u64max >=
- 0)'
-Message-ID: <20261202143822.9sF0Cc69-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ng6UNBVN
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMau7381819;
+	Wed, 2 Dec 2026 14:12:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=l6ZPeS
+	CnfQuTlzP2D7gQrowkntu+peNHUpA5H8OVSHQ=; b=Ng6UNBVNbu+PzLOActOCg0
+	LhlEf2K8QoBN8OkX+Z9Rg7xF72ftS2OkOVrSjYaRwKQMcs5H7TouIQcXZPgOVa7q
+	8rkYzj9kVJ+mxLlRlQOkG9eeolMumRkaGGCI+pAa15/xY+evhwr7z5ZUK+tMCNk1
+	tSSimaNKHfa1RChPxgUnANk8yJEyQ1/Itw6+9fNeu0x/3KNxdxVA45xws4cup8y2
+	4Bkk5QWcbLv+6VpFSkuoXB/K2QnGF2tLGjln4ZeLBzUaBhLLHWfHtZV5vK7KrHVU
+	eJAXV9XWTPChdbZmv95GaZ1pA/yeSfUKFZTA8cCwb/0otS4h9NjxZmc6ED7vqxTA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf4276a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:08 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BXiMM2683022;
+	Wed, 2 Dec 2026 14:12:08 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnndt2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:07 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC46842860854
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 14:12:04 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 41D8D20040;
+	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EC0DA20043;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+Date: Wed, 02 Dec 2026 15:11:42 +0100
+Subject: [PATCH 04/12] KVM: s390: arm64: Use register shadow helper
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -81,33 +85,122 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-smccc-v1-4-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX3B39/eiM7a+7
+ gkmVXUqAfZ5kN3Ng2b8pn6kw/jlDGESsriG7b17hdiaQw8yzgLdKN8uLTwCdxgHFcbd41xSL7T4
+ Izo97MqBaGx793dyiApItL9NgsSwHtA=
+X-Proofpoint-ORIG-GUID: wKXgpa_tXXjvwAjTj0HqwU17qqUr9pWc
+X-Proofpoint-GUID: wKXgpa_tXXjvwAjTj0HqwU17qqUr9pWc
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b102738 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=0FyHC-Wo9qrCbBAOYGoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX0AWR4E4FymKY
+ Romr6g1U0IiNvj6sFrkl06TI6nJ63N/9BofNqSlLEWnIm1Nl48j0rze4OsGkUrkJ6TzUb9xqQde
+ Xe5wjdI35a203UtApWD2W5Tk9VyT7u4n1vUGpCfmwzf6kvh/6RbudEWxAjWBGKyG7k7o9BPRX8/
+ FF/qt/exJbrmk1QPfsPiEkcajQ++f63q8e2uIeaekGq0T5i7B40N93vQbU8e/VOfFAoyvPEEF+m
+ btyoQ/DRzzBXcWXLQ1Q2y/pBPrR6aGdCvJMNHxhzxSH/1nQA8z+FrEv83PtPoJlSxa/Ei16mYZH
+ aRT7ZfYjnFIxyyiOd87GsYVuBsr6rBJGx0cc1SDQGwBTL/I7dv8PvYFO0CKCzhA1ACjBWA1Gsbn
+ nD/FE51eFbY2+T5sKTbuaTHK8uEh7h+/PX1lrRIbbsQeM7KBSbpOXPvFwtUdXOW6IJrqb66mp2k
+ MRHpnA6fY27OJVoW1pQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020056
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git features
-head:   df9683a9667bfe3baed50f146baa3ba06feecba0
-commit: df9683a9667bfe3baed50f146baa3ba06feecba0 [4/4] s390/mm: Skip holes in identity mapping in set_memory()
-config: s390-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202143822.9sF0Cc69-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 10.5.0
-smatch: v0.5.0-9187-g5189e3fb
+To clearly mark the intention of the save/restore around SAE and to give
+a single point for the shadowing process add and use hepler functions to
+save and restore the shadow copy of the shadowed registers. For EL 0/1
+this process is symmetrical. For EL2 registers the registers only need
+to be restored as the EL0/1 guest could not have modified those.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202143822.9sF0Cc69-lkp@intel.com/
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
+ arch/s390/kvm/arm64/arm.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-smatch warnings:
-arch/s390/mm/pageattr.c:83 is_identity_range() warn: always true condition '(addr >= 0) => (0-u64max >= 0)'
-
-vim +83 arch/s390/mm/pageattr.c
-
-    78	
-    79	static bool is_identity_range(unsigned long addr, unsigned long end)
-    80	{
-    81		unsigned long identity_end = __identity_base + ident_map_size;
-    82	
-  > 83		return addr >= __identity_base && end <= identity_end;
-    84	}
-    85	
+diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+index cd59a382a70c..2ca2d7e18032 100644
+--- a/arch/s390/kvm/arm64/arm.c
++++ b/arch/s390/kvm/arm64/arm.c
+@@ -447,6 +447,21 @@ static noinstr void arm_vcpu_enter_exit(phys_addr_t sae_block)
+ 	guest_timing_exit_irqoff();
+ }
+ 
++static void kvm_arm_restore_shadowed_regs(struct kvm_vcpu *vcpu)
++{
++	vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcr_el2, SYS_HCR_EL2);
++	vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcrx_el2, SYS_HCRX_EL2);
++	vcpu_write_host_sys_reg(vcpu, vcpu->arch.mpidr, SYS_VMPIDR_EL2);
++	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.elr_el1, SYS_ELR_EL1);
++	_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.spsr_el1, SYS_SPSR_EL1);
++}
++
++static void kvm_arm_save_shadowed_regs(struct kvm_vcpu *vcpu)
++{
++	vcpu->arch.ctxt.elr_el1 = _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
++	vcpu->arch.ctxt.spsr_el1 = _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
++}
++
+ /** kvm_arch_vcpu_ioctl_run() - run arm64 vCPU
+  *
+  * Execute arm64 guest instructions using SAE.
+@@ -516,16 +531,10 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 		trace_kvm_entry(*vcpu_pc(vcpu));
+ 
+ 		kvm_adjust_pc(vcpu);
+-		vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcr_el2, SYS_HCR_EL2);
+-		vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcrx_el2, SYS_HCRX_EL2);
+-		vcpu_write_host_sys_reg(vcpu, vcpu->arch.mpidr, SYS_VMPIDR_EL2);
+-		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.elr_el1, SYS_ELR_EL1);
+-		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.spsr_el1, SYS_SPSR_EL1);
+ 
++		kvm_arm_restore_shadowed_regs(vcpu);
+ 		arm_vcpu_enter_exit(virt_to_phys(&vcpu->arch.sae_block));
+-
+-		vcpu->arch.ctxt.elr_el1 = _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
+-		vcpu->arch.ctxt.spsr_el1 = _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
++		kvm_arm_save_shadowed_regs(vcpu);
+ 
+ 		vcpu->mode = OUTSIDE_GUEST_MODE;
+ 		vcpu->stat.exits++;
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
