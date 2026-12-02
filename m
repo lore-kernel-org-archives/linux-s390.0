@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223140;
-	b=gQziBU989PD+bTrEKK1ayT86gzIRtYA3gmP8gXenj1wIZwKJ7wr3bRGzEpPRR699PEl6
-	 f18QJDY2NeaRaSJaPRe4eZLnXj1AO68ZnK3R5+vjKaXR7Z8+oBB4JabkafmbaLt4cF0h2
-	 piaR6X8m9Hezl7O7lGCYMQw1GJesBGdJVEMvJOe3NpdsvMSBIiBP6m96NT4gm7B2gqh2h
-	 OM1a5wHiXO5DNuor83VngwmQniCUrpaZnmaMYkA85GWsGtkqerMMqYrbFpjp8QPhBq7iM
-	 ERFABrnhnMrphFR78L5UtN1ApkQITalChtJZEHaLpYWVhXQR9gjvcqONG0ReyIqxOJA==
+	t=1796223289;
+	b=a82vvWMBLhxY1F9qd2Uv4BFnZuQf3zZTsDAIhcxLWi9MrjA83mVRBZ0pk6+mqjTXNHJQ
+	 CTXdlFzJtq7KJrBs1PuwvJ5NBm9Q+zcJNmQABIv1ty/x9SDs6dDeDVSDzBypqBQR5qOlu
+	 sDl0hfos4mpOiiOmmXL3w6JHPmCTEwTLxYrYx/Ckqtx+gufIHsGsCEzr+Jx4VPBUyiJM7
+	 OyBFVG1EmENfj/9k9HX4kE7y1GjZ2r/gIVHfRV8cWeQBVkkc+FKcbvOinZIn6F54T8KID
+	 FL8YYHzOphp2dG2UZz1LZJQY7ymQqn81+OKNg1s5WkVFPvJp2dnXqfR7NcNbkugAcfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223140;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TywTpMAcSwdcknzdk7wyyNkQRfGmaR7NBnGTykjFdcE=;
-	b=ZQ+za+RuqWcx1MUg6E6eFsz3wDNZ0nk9uaE3bRvp2X91u9ltxNEj1IVoOQU4QcI34wLz
-	 +dLt5vdIvOe90GYkwZEAKXpN3WETEU9X7RL5M4XCq/3XyHya0Egt144XApOmtgaw9NkxV
-	 KB9w32h8k5kqGWh4k6+T9f+2XeZtork6U7RGnq9+2GyY4jqm6NgouSUpxX1mWSWYraJ7y
-	 LGaKhaVZG547IKzh/GcAPPjPTKkHRAQSlJ7jcFRJh9+WFbzawHSu6HCyCG8wnSDV6mCgR
-	 VfXyxkleHtUw0gB4Uhot8zd2WuYCgJ6w8DYT1xda0i3qU50gf2ujM5BPcmgtMhrPN0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223289;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=dYlo2TLg39758rOtea4dhPrLLrnqmEad64GY3iSh0yM=;
+	b=K2xnnvfRoQBN7OUqxv3lrhmaOvNiiqw4tgFp11hyDTIqtdj0BrFh4PazZikQYRN1BWFB
+	 GHCkiJ+qDf34TWzGstAx6gMSvLgIoTTVlHkgj+r2TFC+5HPAIedZrFYf2Jr3ICm7SDRZM
+	 tPdSbzijRsaJzrBeCxUFj6mMJvH5S+ZLnT/QdM0x2TRdzR+tz/pggj0dRDkZWkLsZ+D6p
+	 kTYH2ls7bI5Ck98CND6u6KBp1i9Hohwd206HSPeyIJvRLjJcSxMPxfBhuGiAHH8T+8BXe
+	 4fS9LLe3pRnE4J5+8OC3UANHCHihwt9boQvLT5khlxluBTuAuDM4Cp2pobZdExsJsrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Jm2b03oE;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui+F5eKT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3565B606A31A;
-	Wed,  2 Dec 2026 14:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3565B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B05606A697;
+	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Jm2b03oE
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EZGrq749336;
-	Wed, 2 Dec 2026 14:52:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=TywTpMAcSwdcknzdk7wyyNkQRfGmaR
-	7NBnGTykjFdcE=; b=Jm2b03oEQGN0YWSFS+8rsU2nn822bX1uX4vxGCeeB/oQoU
-	N+CH4MTSlQC1otIFzCz4yqOMDtTptFVKs1o1zsGO8PNtVdlQ9emKtS3TmVhi0w2q
-	1dRALNhWNj0q9olP/yYcJwfBKDdDRrMiyNfnpCX3vC+VSJFbiK3QsFN1f+ssAI51
-	vt7Ys+95hTgLaMYhDluK0DnP6XV73/vh5O9frUVn/Rqusg0cIzoan5AfF4NfudVV
-	Usr+I6tFTTyJ+d7yq2EZaamIjCP93Mufo/ou71LMN/UUFFu8xLc3uBAC8JiCr6TG
-	IyQcQMOpWzxsH31ABEQg/XQaKhgjHoeWqsr/rCbQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkua3hw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:52:07 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EYMxt2138650;
-	Wed, 2 Dec 2026 14:52:07 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq4dw0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:52:07 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2Eq35Q40698308
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:52:03 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 49B662004B;
-	Wed,  2 Dec 2026 14:52:03 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2AC0320043;
-	Wed,  2 Dec 2026 14:52:03 +0000 (GMT)
-Received: from localhost (unknown [9.111.22.44])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:52:03 +0000 (GMT)
-Date: Wed, 2 Dec 2026 15:52:02 +0100
-From: Andreas Grapentin <gra@linux.ibm.com>
-To: Steffen Eiden <seiden@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
-Subject: Re: [PATCH] KVM: s390: arm64: Drop an incomplete MMIO access when
- resetting a vcpu
-Message-ID: <axAweWQknl75oOQT@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
-References: <20261202-reset-v1-1-7a0cd3726655@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui+F5eKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAC2C1F00A21;
+	Wed,  2 Dec 2026 14:54:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223288;
+	bh=dYlo2TLg39758rOtea4dhPrLLrnqmEad64GY3iSh0yM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ui+F5eKTBc6ESnT2NpEtc5XhZytpM3kFSEw30/IGFLlW5mOle2zZXv/8V4KZeANqg
+	 VjvdcOTrFTx+3zGTFVgsrE0bJbs3DBsvCorfH2LHo08uTMXd/wIySvyvQpq0e51bBu
+	 i6DRx29Fs5W/Zyan9+5aDObYty5e08dqNhQQ8eJXbW8k1MgGOPHiIzd3e5ES4VO8Qd
+	 AUVgshFdRYnppbNPDdHGMAFj71ClBRPRQssI2IivXnJuw/FmiqIW2mIP/jxNiqEd8V
+	 BZUMCiguFeIHmEjDs+2LqzvvQjo9HPOlHj6QWqdba/iBB1Q0+liKi2BuLe5NTAlmqn
+	 s8vPkosEzWHFA==
+Message-ID: <sashiko-outbox-246014@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/12] KVM: s390: arm64: Add IRQ line
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Steffen Eiden" <seiden@linux.ibm.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261202-smccc-v1-12-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+ <20261202-smccc-v1-12-48340e2737b6@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:54:47 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -97,81 +62,74 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-reset-v1-1-7a0cd3726655@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b103097 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=9LhL3ESmbPmpKSU2rpUA:9 a=CjuIK1q_8ugA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX8MbQUgxAMaV4
- DTi6eqFppr9cEyqPQzDv8tomdidRQmuCd1chsWVR7UE2vKiCVVg+GY35HqnlrNCVUCSg6Y5WZI+
- qMu7qwBNpVlZRe6IreAzvM1/I+8TgMyca/eN7IY72yxa04KAvzh8cNARBqLkfHQYP4Xwho3Ttzj
- hMGQtP6YjMyMeB3ptwh/hNLpTVyHk5AEVk5a/62lRTJCmKDtXsBHnwJyIgQEjwW/MGYn/orc2w/
- /OA5Dw5eXzFzBFAl1jaiXK1MpwiiR7vswcTycWD3jw8CujSsea/XVW5Gu8B7zZ3+2RuLtRR7Zz0
- BCG4+2T1v+o4hpemF9JC+TqYVCkLgBbZ0P76QFS7g+p22tq3Ctqslrz/KeqbkZsJ2lL2b2s7ppY
- eYdlCUMjpoPd0jKRgeaLNzTas3QjywRECQhVYp0baJnKEPVUcKEhHDhkt1uEDweX+kAellVKrJe
- ctUl5Ks3jVVuAHDHBJw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfXxK41UAt1ZQch
- 3BUHGLZEVMPmwBTQPlVy2Ux3MOFCKT8dzL4tMRO89FO2VMTGjFEvj4zF3Muu6j7JB29crXKV7xn
- BGBkHhWrYXYC9WTEjyWcdmcJXfT4K/w=
-X-Proofpoint-ORIG-GUID: d89FNFwi7Cm3V6fGkxGR8J78AUc79VD6
-X-Proofpoint-GUID: d89FNFwi7Cm3V6fGkxGR8J78AUc79VD6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020058
 
-On Dec 02 26, Steffen Eiden wrote:
-> This fix is a port from Dan's fix to KVM/arm64. See Link.
-> 
-> When a vcpu exits to userspace for an MMIO access, the next KVM_RUN
-> completes it.  So for a read, the next run increments the PC counter
-> and copies data from userspace to the destination vcpu register.
-> 
-> A reset should cancel the MMIO read/write access.  Otherwise the next
-> run will copy memory from userspace to the vcpu and increment the PC
-> which skips the first instruction.
-> 
-> Clear vcpu->mmio_needed in kvm_reset_vcpu()
-> 
-> Fixes: 0630ce34a00d ("KVM: s390: arm64: Implement vCPU IOCTLs")
-> Reported-by: Dan Carpenter <dan@pereq.eu>
-> Link: https://lore.kernel.org/all/20261130-double_exception_v3-v3-2-864856664b26@pereq.eu
-> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> ---
-> @Dan: I copied the commit message word by word and the fix on our side
-> is very similar to the one on KVM/arm64. I hope this is OK for you.
-> 
-> 	Steffen
-> ---
->  arch/s390/kvm/arm64/reset.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: s390: arm64: non-atomic hcr_el2 RMW races with
+  vcpu_interrupt_line()
+--
+
+commit d464d208b63e74e278a80c66b1b80eba93db96f6
+Author: Andreas Grapentin <gra@linux.ibm.com>
+
+KVM: s390: arm64: Add IRQ line
+
+This commit implements KVM_IRQ_LINE support for arm64 guests on s390
+with a userspace interrupt controller, exposing KVM_CAP_ARM_USER_IRQ,
+updating kvm_arch_vcpu_runnable(), and preserving HCR_EL2 interrupt lines
+across vCPU resets.
+
 > diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
-> index e4cdce1dbf9d..45785da3396a 100644
+> index feec5009d2cbc..891fe4b4fc168 100644
 > --- a/arch/s390/kvm/arm64/reset.c
 > +++ b/arch/s390/kvm/arm64/reset.c
-> @@ -59,6 +59,8 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
->  	if (current->thread.kfpu_flags)
->  		load_vx_regs(vcpu->arch.ctxt.vregs);
->  
-> +	vcpu->mmio_needed = false;
-> +
->  	if (loaded)
->  		vcpu_load(vcpu);
->  
-> 
-> 
-> 
+[ ... ]
+> @@ -105,12 +105,14 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+>  	kvm_timer_vcpu_reset(vcpu);
+> =20
+>  	/* Reset special registers */
+> -	vcpu_reset_hcr(vcpu);
+>  	vcpu_reset_hcrx(vcpu);
+>  	vcpu_reset_cptr(vcpu);
+>  	vcpu_reset_cnthctl(vcpu);
+>  	vcpu_reset_icc(vcpu);
+> =20
+> +	/* Discard a pending SError */
+> +	vcpu->arch.hcr_el2 &=3D ~HCR_EL2_VSE;
 
-Reviewed-by: Andreas Grapentin <gra@linux.ibm.com>
+[Severity: Medium]
+Can this non-atomic read-modify-write on vcpu->arch.hcr_el2 race with
+vcpu_interrupt_line() and drop a concurrent HCR_EL2_VI or HCR_EL2_VF
+update?
+
+KVM_IRQ_LINE is a VM ioctl that runs without vcpu->mutex and updates
+HCR_EL2_VI and HCR_EL2_VF in vcpu->arch.hcr_el2 via test_and_set_bit()
+and test_and_clear_bit().  Both kvm_reset_vcpu() here and
+kvm_arch_vcpu_load() -> vcpu_set_pauth_traps() modify vcpu->arch.hcr_el2
+with plain bitwise operations:
+
+arch/s390/kvm/arm64/arm.c:vcpu_set_pauth_traps() {
+	if (vcpu_has_ptrauth(vcpu))
+		vcpu->arch.hcr_el2 |=3D (HCR_EL2_API | HCR_EL2_APK);
+}
+
+CPU0                              CPU1
+kvm_arch_vcpu_load()
+  vcpu_set_pauth_traps()
+    tmp =3D vcpu->arch.hcr_el2
+                                  kvm_vm_ioctl_irq_line()
+                                    vcpu_interrupt_line()
+                                      test_and_set_bit(..., hcr)
+    vcpu->arch.hcr_el2 =3D
+      tmp | HCR_EL2_API | ...  <-- overwrites HCR_EL2_VI/VF
+
+When CPU0 writes back the stale value during vcpu_load() or a PSCI
+CPU_ON reset, the guest can miss an asserted interrupt (for example when
+waking from WFI) or keep a deasserted line asserted.  Using atomic bit
+operations on vcpu_hcr(vcpu) (or setting static trap bits such as
+HCR_EL2_API | HCR_EL2_APK in vcpu_reset_hcr()) would avoid clobbering
+concurrent VI/VF updates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-smccc-v1-0=
+-48340e2737b6@linux.ibm.com?part=3D12
