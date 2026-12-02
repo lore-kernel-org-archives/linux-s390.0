@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237446;
-	b=h+0qkPrfC4tcK4KbEduE/qcH5Ex51L7C2XCGSKyY7yoHQjjgSspyCQGcozkGs3LOIwGg
-	 quduTm7QvWgozFZowUT88B8Y6StY+kYIG8bmWB5fTgkn15PTNVJ67SENDzKWLfjsdoyJt
-	 XrFqNh3/Y2L/zhxMX2XPqomwyXoAXtduW43V5RTIfpJ25C4/Sri0SLNaC6pb51b48VvhL
-	 R6yt+XCjA5o6C53tEL9SsgTOoZZKSAflNdzGbwRwtXnVZU2JGAzgCREGj+QFeikKKV3Z2
-	 gnG4Ish9kIIzEdlV5jJKvDoLrvZ1aS9sCj6N3SdcyN26/xMlU1DqNchzPI+D6SGn6nQ==
+	t=1796237447;
+	b=yUSvhAAuHfnbkvI2WjfX/fUA8EIrRBwLQzUKwPFGmDKL+mSEpHMTrtM3vrb81CsMcsSl
+	 JKh6pMtj8Ew+KyE96nKA7F48hZsCb3hfteP57ug5f0gT2p5xhMiejdCC7XQ1l3zRXIIKf
+	 F1nFncDUqeiDyaUjOscmlGRBEvYqi4d9hAz5BH00KdAkVfsKxhBMQ/XvxP5pKtNreTp4Q
+	 AwwyjoVv9+k4p0MIcx7bEkuO6s7dCEY7g8CJSUnRzVdQxKmuGgcm486CY7Jbj8GRCq2gJ
+	 q3nyXmKsVCuttiow1acw3fh508klew8Hl6KIfvoPfGU0hRvPjNCEcBM2UgQDD2yixUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237447;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c4v3JnNeBONSDcpYzf90FgoN7NQ43OTJYdlMzmZyt+U=;
-	b=LIf1rclD+8w+W2EC8u+jjZR7P2osfR6r03tvhl8rW8aWOrgcbwXGu/u78weMozGS3XIA
-	 ueTiPZ/TmrInkXJx0XCejDLCr/QzwN/3hLS8rnohjVant6ICo0SJwpRUGbtO930wrNCAF
-	 h6KjDdfGnQjEZzntVWymI/idfJXGLe82A+1p93Fgn5/n1S4hzXnAlsI7V+182GFHwdU4x
-	 kH0B+BHLPEbAFYKppr/FLFAsGOCeDqNY999R5TiUA+0PS11IAA8/hfNfD08nxjrVsDZ/D
-	 dzdjANgFP1kQ1CKvhdayWzEbYM79Hdx3bk3xaXGi74COf5rILEk8Dc+JtMULzwqYs8g==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=liJ3eDWr+kCUIPAUlI/OpICDSCLLRi0dYrHXxCxQGV8=;
+	b=CkXQDTy9ONga2RFME9tiz4+D63GPVx7XuBOtVwzBvYS3f/KYK52blLKmtM+BNXcC/nQv
+	 bCizWGDBECFW1a5CKdpuEIYxiBSur2VE41AlE8wV0pQeIzj4YiEIlYwd/9OJlTdbuHFHX
+	 KwXsP4ZRJMHFeLRIFQ6hXNtivRc4gnbTdwd37G86JcUDVggz0mxcbTYBCjCP0UMBsGlGs
+	 kObZFwYJsu6MFGR/zorGwOGgrO9eIx2GzEG8xfIcjOtjwNjTNnBM6+hJUbvR8BCkFebjx
+	 hedD58/dO+mlrjOtQxU5dMtQw6VODiU2uLFga4kv6dDPtfpqXTXr80HLe6BDWL1O6TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QAB+sUqZ;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R8auFPMC;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A14E606A6A5;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A58606A6A3;
 	Wed,  2 Dec 2026 18:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A14E606A6A5
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A58606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QAB+sUqZ
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I5Ss74115015;
-	Wed, 2 Dec 2026 18:50:26 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R8auFPMC
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I4qeh1195538;
+	Wed, 2 Dec 2026 18:50:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=c4v3JnNeBONSDcpYz
-	f90FgoN7NQ43OTJYdlMzmZyt+U=; b=QAB+sUqZsHalk1fsIlpUc8Th2yqWMMHhM
-	Si+OoOD+GadTmaB0HEw0UnEteSld+Jynh2Ja6Y4X8FYRMxfxSKiwoGs5Ox095cn5
-	EH+lmG3TaVKZw6+oZ18/RgRpTPhav/4RaMN2XvYuwj/Fpb/M+/dKO6XN8+brO8On
-	iM2jJ8Wnq6UJP4hmUIGXPKp/s5mlwTPChqMfXKYsKlGZCCbp5C11c1ZKQc57HO2B
-	eLfHQD752x8hpLjaAPN3XbvRHod0CbBABacQwsntT9zoZpaE3LUI03yHW1SzWjSi
-	ljnWTTY/WszqnS5ldLTCb4iEnMWAp/LVeIjct7HSjsYhn956AR7nQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchu97e-1
+	:mime-version:references:subject:to; s=pp1; bh=liJ3eDWr+kCUIPAUl
+	I/OpICDSCLLRi0dYrHXxCxQGV8=; b=R8auFPMCZZX8CvnDHrOaSXpa4ytnFu4WI
+	hGhLdV6XxpHjhP4wrgmjxtVUEH4vlH35yspdETDiFjHo61sRKAa8FU/7Afwqpkws
+	DaP15Ab5F9FGfX+pXKghBlg0jDtjP5IS7P7Qnrib7ZNC7qF9H5C+M6KTErxLXyxB
+	kbHXGZYec3xu7jiAmkicZVVSt720d9F2sYsClyCnyi4q6Da6RMjzZRsRy9PXfRpi
+	VuIO0u22Fp3g02Pj0HQ61O1YydmbiXKeqJFV7PplIGG4UgISJzAVNK85jckX85Rx
+	vUKl1brL7y2SfVvw/8lOfHXv8ANYW35wQFPRmmEbcYejiyPWUHzlA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp63ety-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:50:26 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7ShY2383278;
-	Wed, 2 Dec 2026 18:50:25 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq5avb-1
+	Wed, 02 Dec 2026 18:50:27 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7PLO416881;
+	Wed, 2 Dec 2026 18:50:26 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv4sfp-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:50:25 +0000 (GMT)
+	Wed, 02 Dec 2026 18:50:26 +0000 (GMT)
 Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IoLwE46006640
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IoMbD27918802
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
 	Wed, 2 Dec 2026 18:50:22 GMT
 Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D5F8B2004D;
-	Wed,  2 Dec 2026 18:50:21 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 2C37320040;
+	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
 Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B540E2004B;
-	Wed,  2 Dec 2026 18:50:21 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 0B1502004B;
+	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
 Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
 	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
 	Wed,  2 Dec 2026 18:50:21 +0000 (GMT)
@@ -78,9 +78,9 @@ To: kvm@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, frankja@linux.ibm.com,
         david@kernel.org, nrb@linux.ibm.com, schlameuss@linux.ibm.com,
         gra@linux.ibm.com, seiden@linux.ibm.com
-Subject: [PATCH v2 04/12] KVM: s390: Fix dat_entry_walk() with DAT_WALK_CONTINUE
-Date: Wed,  2 Dec 2026 19:50:12 +0100
-Message-ID: <20261202185020.241132-5-imbrenda@linux.ibm.com>
+Subject: [PATCH v2 06/12] KVM: s390: Fix race in gmap_clear_young_pte()
+Date: Wed,  2 Dec 2026 19:50:14 +0100
+Message-ID: <20261202185020.241132-7-imbrenda@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202185020.241132-1-imbrenda@linux.ibm.com>
 References: <20261202185020.241132-1-imbrenda@linux.ibm.com>
@@ -95,64 +95,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX5Scw5yhtcg35
- QX1UxcUaVRyuWpKvOHPhXoXZcjcO+4l6BMEaf6OMqbCSFlxGBLy7ghMEFGNOwzgRq/M1Ccwd60u
- kP+AyGiqk0c41Msb0RY0Gl3qWLZWrLfxEsd5jHc24FYQlqVh+bwZiUlSMF/BwDo48Bu5ky2jpp2
- Siq3VIfduEnAQppmprcX3f6KVtFTgKv+flRiHdgpuFnXK3T1l8E2HbYOLVN1X/Mrpu8B+6NugtF
- gLVgnGlNdNrVgh0dTeTIr7oi6e1Np/lIQnhZKGndABhHebesRmxf5e+r14tsNv9dG1oWv+FLClT
- qEysZNuxvRhuA6ij1ajvTG6OdNB8UyIwqeg3sX13cXpkQvlJ6cBdDTPA7x58DeUIRCJ1Sd+heSM
- z2u91apOPiy5Okh1uxgf/+xUQh5S3t5GYfWHVavsISePoMAVYhj46iPNq4NOnA/TtsRlfIgbdWs
- i/80nPIXlM5zglF9Rug==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b106872 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-GUID: uD2Tjq6l5NLJgZ5wauyEDGsZhPVA3bnD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX62EJnvvyrSvu
+ i2vMyoTgGlclTfujyZymqnWWwh9ayxeHN3g5i5GfJlAumjUr8gtRRpRSLMbzWc6L/wc0RA3whd+
+ xcPktbt+K4piG/Kmlh10iuqULPAWuco=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX9XWpwW1V3HEH
+ QkoggcC5ck35wfG9VHBMfDWWg3Lfj2ZMZf4gDir0WImkUj0XL5esyMM2q5dZbmcHmRFD7iBY0tS
+ 7i/N82DXRl+JzePztyP68/mv3BvUo+Q5mJ/6frscIcZE9stcwjnza50e8BcvAfaTsTUUlU1OYcJ
+ h1pB5UyqjGKPHSuAjGacnlZ9Kr6vYIBTrLOJGkr8W618Lj77oechXLNw23K7ewP+b5mK3T1c451
+ EI9topKPV25RNW7XyNpf71dAdOGmK9sD+3B2ZxQ4VidYRCM2kQFa61ANSqxQqiGL5IcrqgUyCGz
+ I1LtyquhAwnr/sWwcUAJyE6xsb7QrfT8Qg7f+hFaB6gxWSlqXChE1S076UuOANxhfXOMPBb7sYa
+ hNe3vcqzCC9m4wGakoHbrJrDAIpr1A5FsO3YOW0+gtqE8MwfXKHCEF5O9KrLApYd3+m6KkPFaZp
+ vxiwVcmJpjssKhE5WHQ==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b106873 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=ZB-jMgGvMHF0BiKFYkIA:9
-X-Proofpoint-ORIG-GUID: CxastGS6kH-O2TUuHiEPKxX5dW0nnvtC
-X-Proofpoint-GUID: CxastGS6kH-O2TUuHiEPKxX5dW0nnvtC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfXyF/xBqy6pV/+
- EPC0n9n/B91EIXfN1p+ULNIS+IpIyerork0XwDKWLGZbZg/baiLWri2Go0O+wtwMrcr4ZutOEx3
- VKY8M/qmX3zbqwp+nREEiwbmb0Q3tg4=
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=nOR91-uie9e_eXNfdBwA:9
+X-Proofpoint-ORIG-GUID: uD2Tjq6l5NLJgZ5wauyEDGsZhPVA3bnD
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020074
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020074
 
-When dat_entry_walk() is called specifying the DAT_WALK_CONTINUE flag,
-the page table walk continues past the specified level, towards ptes.
+In gmap_clear_young_pte(), pte is being READ_ONCE() outside of the lock
+for an opportunistic check, and then the same value is reused inside
+the lock without checking again.
 
-If TABLE_TYPE_REGION3 (pud) was specified together with
-DAT_WALK_CONTINUE, but the segment table entry (pmd) is invalid or a
-large entry, the current code will return a failure, instead of the pmd.
+If the actual value of the pte has changed between the opportunistic
+check and the lock, a stale value for pte is used and written to the
+pte.
 
-Fix by overriding walk_level with TABLE_TYPE_SEGMENT instead of
-TABLE_TYPE_PAGE_TABLE. The code handling segment table entries (pmd)
-will correctly handle the situation and continue to ptes if needed.
+Fix by reading the value of the pte again inside the lock, and
+performing the check again.
 
-Fixes: 2db149a0a6c5 ("KVM: s390: KVM page table management functions: walks")
+Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
 Cc: stable@vger.kernel.org
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
 ---
- arch/s390/kvm/gmap/dat.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/s390/kvm/gmap/gmap.c | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
-index 7a25e41a1423..aee22867309c 100644
---- a/arch/s390/kvm/gmap/dat.c
-+++ b/arch/s390/kvm/gmap/dat.c
-@@ -425,7 +425,7 @@ int dat_entry_walk(struct kvm_s390_mmu_cache *mc, gfn_t gfn, union asce asce, in
- 			return entry.tok.type == _DAT_TOKEN_PIC ? entry.tok.par : -EFAULT;
- 		if (walk_level == TABLE_TYPE_REGION3 &&
- 		    continue_anyway && !entry.pud.h.fc && !entry.h.i) {
--			walk_level = TABLE_TYPE_PAGE_TABLE;
-+			walk_level = TABLE_TYPE_SEGMENT;
- 			allocate = false;
- 		}
- 		if (walk_level == TABLE_TYPE_REGION3 || ((leaf || any) && entry.pud.h.fc))
+diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
+index 790f44a4c803..5e6db36b6b0d 100644
+--- a/arch/s390/kvm/gmap/gmap.c
++++ b/arch/s390/kvm/gmap/gmap.c
+@@ -302,19 +302,23 @@ static long gmap_clear_young_pte(union pte *ptep, gfn_t gfn, gfn_t end, struct d
+ 		return 0;
+ 
+ 	pgste = pgste_get_lock(ptep);
+-	if (!pgste.prefix_notif || gmap_mkold_prefix(p->gmap, gfn, end)) {
+-		new = pte;
+-		new.h.i = 1;
+-		new.s.y = 0;
+-		if ((new.s.d || !new.h.p) && !new.s.s)
+-			folio_set_dirty(pfn_folio(pte.h.pfra));
+-		new.s.d = 0;
+-		new.h.p = 1;
+-
+-		pgste.prefix_notif = 0;
+-		pgste = __dat_ptep_xchg(ptep, pgste, new, gfn, walk->asce, uses_skeys(p->gmap));
++	pte = READ_ONCE(*ptep);
++	if (pte.s.pr && (pte.s.y || !pte.h.i)) {
++		if (!pgste.prefix_notif || gmap_mkold_prefix(p->gmap, gfn, end)) {
++			new = pte;
++			new.h.i = 1;
++			new.s.y = 0;
++			if ((new.s.d || !new.h.p) && !new.s.s)
++				folio_set_dirty(pfn_folio(pte.h.pfra));
++			new.s.d = 0;
++			new.h.p = 1;
++
++			pgste.prefix_notif = 0;
++			pgste = __dat_ptep_xchg(ptep, pgste, new, gfn, walk->asce,
++						uses_skeys(p->gmap));
++		}
++		p->young = 1;
+ 	}
+-	p->young = 1;
+ 	pgste_set_unlock(ptep, pgste);
+ 	return 0;
+ }
 -- 
 2.56.1
 
