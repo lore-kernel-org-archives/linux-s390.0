@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214334;
-	b=01sn9EHYBdg+ya1cxaxbpx255ZcqBs+a/yVrmXxMvA0TXr8wukVQBc/GMOMkmXuJNnRT
-	 luD9jnbnmf8vph5XG9HBKNi3Fcqk8OeekH7I8Yn2r2iux4PNcRIdUgcvf19AVt1Vugl4X
-	 itbzgH2UM/uA+aHZBHcTwfNEAO2ktA2rJjgz/zEm6dsY1LZ97jfLqJZztG1Zp4sCmayf6
-	 v+bPmI3SUbbMxGgUFHaVsonH6iuLzmi0vEVB+dB3QBbMLPiOFpZb9cwGBNL/At3Yq9kfC
-	 R1xALH0AUu67zTM+dip5ZeKWGy6pNOY7DcOT4CsxPaG8BsP3l0jQc0LQ14joEb2gCqg==
+	t=1796214339;
+	b=UzF2AEifMYsBtjD0/oGKxKajGrFN4Rzhu4Kqqsr+EYBm7ezlPPqsN5pPlwSpBOdl5XLJ
+	 nQUE5n3yRYXsIxoGP0xBJ+JaO3hJgQTQosQAf95n1Bp8KVGDoUIY3mpmtFtqKN21TR+HS
+	 EdS0Z8fEQHT8c0A1rJhZ2cihyDNLybiWVf9A0vO9A1YFUggry0VlNT6cEqvxHkEsUYEJ3
+	 KBx27Y/06vaV7Fe/U1SbTyCoDtGxdg8Jf9xFlNpTYJJeCZaMkFLng29GEu1l54kQyt/mJ
+	 RKB2BDMgZ9hRhUCPws0UXTFcW/seDk67AeqnhjQpJiAV/7k1DqcbQPKAPeLpz0MtF0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214339;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=zyeiUEwA1bFs6rRywAaHsnKGrBFkT9Rxogz08gkrh5A=;
-	b=sSWC/tcvyaWgcDeIiRueIESrROsw0T4Gk3B770z26Xn4R9cP9icUovpQDs50z6YQb5ii
-	 fLavVouhSAuYEPi+KzKd7X0BDuREEPQUULplS6uIVon+kwzzet6219JvRxX+AepsWQXQX
-	 ZjpbWq1a7glCJoasakXUTSIfRgzZnvZ7Vemb8vxFWbECU61Agg2Xj7q+ekdAOcaf/Gu/Z
-	 sAOb7DBZZDw2mVDsNHEtF33ygQSj1HcCCBwyTcVZMRVRvMC/1nlBr06GJ8wkxvBwZkeHi
-	 9zCyG01mu0UheNSCML3X/Aje8UdNJ6I7+r3Mni0gB4fcnBeF2Q5LQJs0Nx4T+Oy5egg==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=gWFu8KEjjJDvs7QrureyFnca67UFr/J5qbg/rrmQRLo=;
+	b=v+aj8uL7PPu7C+ymsBn+3s4T6RolIANjMBNnYHujbVXzLSPe4Tr971URzdQv5L8vWq+G
+	 nZGpVtItlPhRAHQx2F5kb4xQKScbQpGyPl8NBQQdl8calzaPgJV6eZeRVZ8b4y0jqAWeI
+	 6Tx+53igbynluBHDTmTlZ3BF2NJ0fDu3UHQCvC7SOCvy/BHoykh4Fea0Fx0i34voxiRFr
+	 SZC9vA3SnDZEuquSFp0qFtklD28+p/cYL3MFKLerhsnIeIFnwZk6vDy8hAEgkeLRnRR0j
+	 JUT5yvc7JtsrBb5aqaF94Qy5tLS21FJ8u3sG5vWvRL60nghV+VK1yPr0QEV9FwnpZeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PvKvY9es;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dYKUx2eK;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F589606A333;
-	Wed,  2 Dec 2026 12:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F589606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC0F606A329;
+	Wed,  2 Dec 2026 12:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC0F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PvKvY9es
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM61S233328;
-	Wed, 2 Dec 2026 12:25:20 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dYKUx2eK
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMKkj2795343;
+	Wed, 2 Dec 2026 12:25:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=zyeiUEwA1bFs6rRyw
-	AaHsnKGrBFkT9Rxogz08gkrh5A=; b=PvKvY9esKxKFjHuXGVSbfTtVQFqmGLf2/
-	l0sngW/fN1etLhzpXoG17RZVtxMSkeHCIkcDiuMTFftmji6jSvqC1waqi7Nl8C4r
-	IFRkvwUZTZrim5gSeQdbHfCKzcoaMpBtRkHr2eiTyx88AlRhihkwmqAStN+AL20q
-	ZtIjduSb+YxCyb8SiKz1FIQsB4dcAO2TZF6PQO4O+8u9uOdLM3bIcklAuM3Fh/T/
-	gy7K8YNDTVa8VnhZuK+D5JmtoALXmJ3Er0avvf9yBjtkzguSWWGnnFhNFh9ges0N
-	OwsLNpIDE/JS819ozW90CjQqmJnkfo9Umqo/XszfO4lu9XvKIG5HA==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9gpd-1
+	:mime-version:references:subject:to; s=pp1; bh=gWFu8KEjjJDvs7Qru
+	reyFnca67UFr/J5qbg/rrmQRLo=; b=dYKUx2eKVCxBwLusFUkVsXbke63Aq5WFf
+	GOYD3oM37Jit+BDo3t7/hk//eCCIgv6lwt3GTo4nXesqbRy6Fl1qlNrDoY6uhCA7
+	qTWTvy+siQbwWwWc61WS+fk+57M27gYhH1yEC+CVEd3QKycGtusPkGCdsTVk45Ox
+	5aRHpfpkuP4ybok/6QlxHFuLg3vwUoVWZcRIi7EuNOkCxt7HrSMaZfnBbG91RJ71
+	c50t0ogLStaMQ2QS2EVrmhFZd79QQrGOQ867Si7AAu0bg+ERKNl3gF7u9dFL6xOC
+	UyAqcjI5IlIRoV9kI/+d8lx3xl0cVb4oLYEPPRf0eSkOc9EWg6qhg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt9pan-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:20 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Be1uN4173534;
-	Wed, 2 Dec 2026 12:25:19 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fw664-1
+	Wed, 02 Dec 2026 12:25:22 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Bb27d1627082;
+	Wed, 2 Dec 2026 12:25:21 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq3y1f-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:19 +0000 (GMT)
+	Wed, 02 Dec 2026 12:25:21 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPIF15898958
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPKuk18612854
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:25:18 GMT
+	Wed, 2 Dec 2026 12:25:20 GMT
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1194A5804E;
+	by IMSVA (Postfix) with ESMTP id 42FEF5803F;
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7434658054;
 	Wed,  2 Dec 2026 12:25:18 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11BC95803F;
-	Wed,  2 Dec 2026 12:25:16 +0000 (GMT)
 Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
 	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:25:15 +0000 (GMT)
+	Wed,  2 Dec 2026 12:25:18 +0000 (GMT)
 From: Janosch Frank <frankja@linux.ibm.com>
 To: pbonzini@redhat.com
 Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
         borntraeger@linux.ibm.com, cohuck@redhat.com,
         linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
         Gautam Gala <ggala@linux.ibm.com>
-Subject: [GIT PULL 1/4] KVM: s390: reserve mmu cache before stopping migration mode
-Date: Wed,  2 Dec 2026 13:14:07 +0100
-Message-ID: <20261202122437.289764-2-frankja@linux.ibm.com>
+Subject: [GIT PULL 2/4] KVM: s390: vsie: Do not overwrite guest 3 state on early validity icpt
+Date: Wed,  2 Dec 2026 13:14:08 +0100
+Message-ID: <20261202122437.289764-3-frankja@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
 References: <20261202122437.289764-1-frankja@linux.ibm.com>
@@ -96,89 +96,147 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b100e30 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-ORIG-GUID: IKb2kKHMa3iKFT7J7ppUCLpXCOWh6jWY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX62VQGKatQfQj
+ Tv1IFureh5TeS67AzCaNNKPG65U1ePRVuX3MSQ7ayJwGGDAAZWeKp34Z5LBPEBkoTjN1PV3h0iu
+ yCaqq5VgVXOBmWUBSGoZznDIQOOLRp3Yua5BT3rFTC8nbOIDNRVSfpZI7su+xQ12n7YDq/gqTca
+ VR8vhFg2qXmXSPkD4jpxg6ID9wpE2nH5MIUnfj9amqe+4hELwOTUM5k0Brrr82aVgXvlRB5epgB
+ JdWn8aPVOzoEnzuIb2uVQV0QBm3Ccd8054HVvdq0EcGxMdRuDtp3Hyz/O9KVlRgfW2codjJhFjs
+ 5XGCeHtvnIMWYtrfY4cn79LvfQKiPCw3M43thcJ9FqJv1EF2NNr2IOVY79lSY3RIXCNXqwi4Kdr
+ EGfjo9VwVzEj8FOguB9GCs02c2Lap5LQd164vH1ZumJGK2OLxIC0V/+iGnPaS2LKq9snOGddXNQ
+ IuaDMzkFQBS2Rpwu1+A==
+X-Proofpoint-GUID: IKb2kKHMa3iKFT7J7ppUCLpXCOWh6jWY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXyButyVsErz+D
+ 6h1RxfoPmnU3wsnR9u2JLD9H38F1kXC8WDi7NV3Z2w+qSTuQmY8L2xAf2djy8/1+vjxlrqwoq8f
+ aCWqff2J1VzdLZrNQZd3eB/X7HzQJ/A=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b100e32 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=AlrIGapwclO0HmhTc2IA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX6yI5s1HOxcRi
- HrwmSJ9wc7baPfBS4Q/vSt652n0O6huFmy0BplLf8uI0WfjenuPf3H94QC6FCDHW+m8F8G+kFXQ
- w2q8UqCuaJcCDSHngCDI/X8990uepoGlNOVAUu8FamgVzgM/+ug9o+wiDeqJsObBLDAUbYCf4X6
- PZeHROdt4ogmwRgvl/SNpHBTgB9CeL8dFHG5B6jPIizN1qBxLvrgaSeY42gLqB+wwR/3VtbbINE
- Vk8eB990XIBG/4mG+TX0ZdYm65EkbopPyONjHETODICNxQ+JzD11k2X2u+ECpf3gG/OL8sEYEd+
- EIfxoV5QC+VWUbbimrLIeemzmFk2NPfGCEhDrFVphWqgz4r7lKHKtzOdGDSYzvmtgz6hAP80DOc
- XPDlIwZd59hdgcdgT253uiLuhePqB8U3UwGrOTGQQ2HT33AwRumtZx3v+Kf1zcJ7ClJRYQsFTDY
- G4dzyiVD+p9673ucXTQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXzUGwlTL6m0kL
- o820pfk078EX4biAVhK82kQIJmw3XIsZk8AvZuIJ63xLOhecSONzbwbKR998hzQGIXwp8V81Qn3
- xmqWF4wPkQGjwPS4J1Am8PvxlOt/awk=
-X-Proofpoint-ORIG-GUID: CYb22nQcHeEj-06R8wpn8vm_HPitSc7z
-X-Proofpoint-GUID: CYb22nQcHeEj-06R8wpn8vm_HPitSc7z
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=HnRTBInXDna0ns452sMA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020048
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020048
 
 From: Gautam Gala <ggala@linux.ibm.com>
 
-Creating or moving a memslot without KVM_MEM_LOG_DIRTY_PAGES stops
-migration mode in s390_kvm_mmu_prepare_memory_region(). If the mmu
-cache reservation fails afterwards, the ioctl returns -ENOMEM with
-the memslots unchanged, but migration mode stays stopped: the CMMA
-state cleared by kvm_s390_vm_stop_migration() cannot be restored,
-so an in-flight migration aborts over an unrelated allocation
-failure.
+shadow_scb() calls prepare_cpuflags() first, which can reject the SCB
+provided by guest 2 with a validity interception. This happens before
+the guest state (gpsw, gg14, gg15, gcr, cputm, ckc, todpr, pp) and the
+control fields (gbea, fpf) are copied from the original SCB into the
+shadow SCB.
 
-Reserve the mmu cache before tearing down migration mode so the
-error path leaves both memslots and migration state untouched.
+The error path still calls unshadow_scb(), which copies that state from
+the shadow SCB back into the original one. The shadow SCB does not hold
+guest 3 state at this point:
 
-Fixes: 19192a404327 ("KVM: s390: Move all code into s390_kvm_mmu_prepare_memory_region()")
+ - For a new or recycled vsie page, get_vsie_page() has cleared the
+   shadow SCB, so the guest 3 state in the guest 2 SCB is overwritten
+   with zeroes.
+ - For a cached vsie page that is looked up again by SCB address, the
+   shadow SCB still holds the state from the end of the previous run,
+   so the current guest 3 state is replaced by the old one.
+
+No guest 3 instruction ran, yet guest 2 sees its guest 3 state (PSW,
+GRs, CRs, timers) modified. unshadow_scb() also clears FPF_BPBC if
+facility 82 is available, because fpf was cleared in the shadow SCB
+just before, and copies back a stale ihcpu.
+
+The SCB and the validity condition are controlled by guest 2, so this
+is a correctness problem for guest 2 only and does not cross a guest or
+host boundary.
+
+Only the interception data needs to be passed on in this case. Add
+unshadow_icpt() for that and use it from unshadow_scb() and from the
+prepare_cpuflags() failure path, which now returns directly. The other
+failure paths of shadow_scb() are reached after the guest state has
+been copied and keep using unshadow_scb().
+
+On a cached vsie page, the interception data in the shadow SCB still
+holds the values of the previous run. set_validity_icpt() writes ipa,
+ipb and icptcode, but not icptstatus, so a stale icptstatus would be
+passed on together with the new validity interception. Also, it is not
+defined what SIE stores in icptstatus, ipa and ipb when it exits without
+an interception, so they must not be relied upon to be zero or unchanged.
+Clear them together with icptcode when the shadow SCB is reused,
+so that no stale interception data is passed on to guest 2.
+
+Fixes: a3508fbe9dc6 ("KVM: s390: vsie: initial support for nested virtualization")
 Reported-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Gautam Gala <ggala@linux.ibm.com>
 Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Reviewed-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 ---
- arch/s390/kvm/gmap/kvm_mmu.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ arch/s390/kvm/s390/vsie.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
-index 4e2da60b9859..b9b56390ae6d 100644
---- a/arch/s390/kvm/gmap/kvm_mmu.c
-+++ b/arch/s390/kvm/gmap/kvm_mmu.c
-@@ -78,6 +78,14 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
- 			return -EINVAL;
- 		if (!asce_contains_gfn(kvm->arch.gmap->asce, new->base_gfn + new->npages - 1))
- 			return -EINVAL;
-+
-+		/*
-+		 * Must be allocated before migration mode is stopped below:
-+		 * kvm_s390_vm_stop_migration() is not rolled back on failure.
-+		 */
-+		mc = kvm_s390_new_mmu_cache();
-+		if (!mc)
-+			return -ENOMEM;
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index 3ce133f20fa2..e2cb9bd411fd 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -425,6 +425,15 @@ static void prepare_ibc(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
  	}
+ }
  
- 	if (kvm_s390_is_migration_mode(kvm)) {
-@@ -97,12 +105,7 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
- 
- 	if (change == KVM_MR_FLAGS_ONLY)
- 		return 0;
--	if (change != KVM_MR_DELETE) {
--		/* Enough capacity to add a new memslot */
--		mc = kvm_s390_new_mmu_cache();
--		if (!mc)
--			return -ENOMEM;
--	}
++static void unshadow_icpt(struct kvm_s390_sie_block *scb_o,
++			  struct kvm_s390_sie_block *scb_s)
++{
++	scb_o->icptcode = scb_s->icptcode;
++	scb_o->icptstatus = scb_s->icptstatus;
++	scb_o->ipa = scb_s->ipa;
++	scb_o->ipb = scb_s->ipb;
++}
 +
- 	scoped_guard(write_lock, &kvm->mmu_lock) {
- 		kvm_s390_update_cmma_dirty(kvm, old);
- 		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE)
+ /* unshadow the scb, copying parameters back to the real scb */
+ static void unshadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ {
+@@ -432,10 +441,7 @@ static void unshadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	struct kvm_s390_sie_block *scb_o = vsie_page->scb_o;
+ 
+ 	/* interception */
+-	scb_o->icptcode = scb_s->icptcode;
+-	scb_o->icptstatus = scb_s->icptstatus;
+-	scb_o->ipa = scb_s->ipa;
+-	scb_o->ipb = scb_s->ipb;
++	unshadow_icpt(scb_o, scb_s);
+ 	scb_o->gbea = scb_s->gbea;
+ 
+ 	/* timer */
+@@ -491,6 +497,9 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 
+ 	/* make sure we don't have any leftovers when reusing the scb */
+ 	scb_s->icptcode = 0;
++	scb_s->icptstatus = 0;
++	scb_s->ipa = 0;
++	scb_s->ipb = 0;
+ 	scb_s->eca = 0;
+ 	scb_s->ecb = 0;
+ 	scb_s->ecb2 = 0;
+@@ -500,8 +509,10 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	scb_s->fpf = 0;
+ 
+ 	rc = prepare_cpuflags(vcpu, vsie_page);
+-	if (rc)
+-		goto out;
++	if (rc) {
++		unshadow_icpt(scb_o, scb_s);
++		return rc;
++	}
+ 
+ 	/* timer */
+ 	scb_s->cputm = scb_o->cputm;
+@@ -615,7 +626,6 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 
+ 	prepare_ibc(vcpu, vsie_page);
+ 	rc = shadow_crycb(vcpu, vsie_page);
+-out:
+ 	if (rc)
+ 		unshadow_scb(vcpu, vsie_page);
+ 	return rc;
 -- 
 2.56.1
 
