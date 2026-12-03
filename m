@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323015;
-	b=Kvctg+RL0zo7ca/RABobdBJpi4WycPb0Eiksay9UCJ4tn5wzve/5phuooqOOukneAU09
-	 nhyRwxm1Ch+LIJXUkxVykFx4RA+eo9m+DhLSHdQoa8bRFiENSoIgENo1ly9BojhrRu0Zl
-	 ONA0hGXsZvef3W4jClbMzFbYbh1MVvXK2fpM8fKTMa2iShsONLAmAiTJZz0QsvgpUn2Tm
-	 R3SCRmZYBq/f6fObVw8kvR3LVdCPde0R24kAx6CnelhWUOxZz61kC/tW4MTpY5PhIv9xe
-	 1Tax5I7vsMzHR0d3fZ4jDE5xEIsLtZIRlX449SaJ5SIgW25qNAbdGj9XNwyCHStR5ow==
+	t=1796325443;
+	b=oaaQbfeG8/tZBvDZflHoPPmR/d3cEE/IJTZApggefzWyIvu/uxutdwit4JSTu5TcHZrW
+	 jYUmtdFzy2KxqnALuICEM7xNgnVgRyHGjK0sC3SoPMdGxcNlKWxHRRJ1irRPDIUCqXdT1
+	 KFIG3V1H7DX/Ypu4qv4QQCzYWH8MeBY72GAGt5TfaaSjJVRwhC4mWgE69sbOsaZI282mQ
+	 Hrk57ylRHZn7h+7gr6tSbVJVTOLgldiL09/xDC8KgsabFCsmnVfY2Yltsi40kJDNOmPG+
+	 w/Skv6Pb9nIlxTEjOk0LYlwHlat+8zvL88RweNePkTVugGUvqTdqRQvhtPg4456w3ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323015;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5H1vu1Qb3wzxCvOT99f3QS6S2S21Phj5WsMbmI9K0CA=;
-	b=RXROjBMOrIx66l7DWS38Q+nP/vYX/gR0QVZMU4QlmPhBuRNl4QFtL/LnYAXlx2Z94GE/
-	 U4yNyAOeFQqzC8+zsSf073ZIcjmz+98sNiy1vlTZhOiuEpJtZM88JwCj4Nm2KL7k/wVYv
-	 1cYgCnvNPCoVWQgtC4E1CgO/SCrDjkFiHPzTgr4VwA1GcN/xRk/PUNMmofYOAWIuIJAGH
-	 oHCGMQGAd95Bqm4JEeOv5IwS2EpjngvUMoYgS1DqG2M94roeybxInXHyBn7/c4HbXvHVK
-	 abhLbN3paT1+B35SaJFMvJfT35klIFzNH3uz1PSyF0XVknBL/tVMJf27NcwH4lNVVnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325443;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=8JF5+c5/oqYg6pPvufuYihbbXZjh7XQ35v+Fc1oYMfw=;
+	b=2it2+VdatO2vqXb/VhZGDH+v1d6A10ruLmhG0J7dwEpdzwb0WqEoeppxW+Pb99cccHXd
+	 nWaC7DsbIWXUOuZRT/jiwbTw17PE3EoGivIMQ8iSRcjjL7mXXDqe+ygk+vQifRvEIdvXE
+	 rTsFxKDoLsYFuPZ8+Fnoj/So2OaK942GjHou874Wh2BycMjD3cNQ/Mx4XppMKrjwnVVMs
+	 miMZ3Ik31FndvCYyp2yPVq3V3bI8FQH3jgZz3gUaHhMui3rpGjAPqn8c8XPhn5m09OdJf
+	 g52bLI8bwk7m1C8j30+K7G826HlicPOAwScEn9PmdMpGex3f3hJddqCSK8G5zoaMX4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LubV5cpo;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=WUUITJB+;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F07606A32F;
-	Thu,  3 Dec 2026 18:36:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F07606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B10606A68C;
+	Thu,  3 Dec 2026 19:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B10606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LubV5cpo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796323016; x=1827859016;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5H1vu1Qb3wzxCvOT99f3QS6S2S21Phj5WsMbmI9K0CA=;
-  b=LubV5cpoi9dPfHa/G68pXTL9g6T9UFcpR2FNa1yqhMDyux7V8EutpIYG
-   vdJH6N+FFoqB3sSQOKM7La0qo3lQp58uaHknwOhdDVFhBnCAyvRjDLzM/
-   mYiInO9S+0dk6zPuaTGoceY+BFy/ar0AByxZFzgw004jfr1ee1RfZ5iTP
-   Mw+b+LqsrlvM5oUvkK307WmD7ClgTxhIoRAjFli+Ju0SK2uC/FRCCJrow
-   olGoRELW49fK9cPq7XMk3cso/3PotIf2MVSeahMkhBC2hW3ArPewac8WZ
-   otBfhbzQ3xxRI1U2InqrH4vkLlk+UgLH7Qbf3a8+21f7boOc+ima4lbN0
-   Q==;
-X-CSE-ConnectionGUID: Vd3J8YspTdymHqcRL+HEUw==
-X-CSE-MsgGUID: /Vfh8gbySzqI89D4Twdt8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5214941"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5214941"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:36:54 -0800
-X-CSE-ConnectionGUID: XSmogpaCTy2kGFMrB0wqfw==
-X-CSE-MsgGUID: 3X0tov6AQ9+koNwmlNQnoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15641579"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 03 Dec 2026 10:36:51 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZBfl-00000001iQ7-1Gev;
-	Thu, 03 Dec 2026 18:36:49 +0000
-Date: Fri, 4 Dec 2026 02:36:13 +0800
-From: kernel test robot <lkp@intel.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH 04/17] s390/vmem: Use generic page table allocators for
- vmem page tables
-Message-ID: <20261204022410.JRnLDpP1-lkp@intel.com>
-References: <20261203103345.1206548-5-hca@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=WUUITJB+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8JF5+c5/oqYg6pPvufuYihbbXZjh7XQ35v+Fc1oYMfw=; t=1796325442; x=1797189442; 
+	b=WUUITJB+B2iNu+RTCfSZUKEPL3TnewKhJPADMMLPHV0xr3edT1QLg966gXvXZGB6mBYhxlLSUTu
+	0DJAwAVdXdvLMd6GZPAHVLn4+qTMeJ/c0V/uPSV+lN/CrYp16dNwiB/Tr6JLFU2nap8X7i+9IBJjo
+	Kkh29hEwOoAgEjtntTU1w5QZ0TmIt8FGVqu6Oi0tJ+X8XQzrZLR4UTEgVbv5yNdu62wo8wND+BImb
+	MIPpT5a0krvGVD5aBRPl6Fw5kj202NmotNTYtdNyzn1Rh8Een6lXpZtOiS7jniVWOUftJZw3dQ01b
+	ix3sSwLnVYxRCxS9oQRzzYA5kVO0io554Okg==;
+Received: from [49.207.236.52] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZCIf-0028Iw-Ex;
+	Thu, 03 Dec 2026 14:17:01 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Subject: [PATCH 00/14] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Fri, 04 Dec 2026 00:46:32 +0530
+Message-Id: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -89,33 +65,135 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203103345.1206548-5-hca@linux.ibm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABHAEWsC/x2MSwqAMAwFryJZG6jFD3gVcdHWqFlYS6MiFO9uK
+ cxmYN5LIBSZBMYqQaSHhU+fpakrcLvxGyEv2UEr3Tdatbjyiy7ce0C5zEXozUGCnbVGFwYLeRs
+ i5bD8TvP3/SFNKuJnAAAA
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-Hi Heiko,
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-kernel test robot noticed the following build warnings:
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
-[auto build test WARNING on 799dd936553182df5770dde7f38d94c8337df75a]
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Heiko-Carstens/s390-boot-Initialize-asce_limit-for-init_mm-properly/20261203-113329
-base:   799dd936553182df5770dde7f38d94c8337df75a
-patch link:    https://lore.kernel.org/r/20261203103345.1206548-5-hca%40linux.ibm.com
-patch subject: [PATCH 04/17] s390/vmem: Use generic page table allocators for vmem page tables
-config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261204/20261204022410.JRnLDpP1-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204022410.JRnLDpP1-lkp@intel.com/reproduce)
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204022410.JRnLDpP1-lkp@intel.com/
+Thank you very much!
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+---
+Srivatsa S. Bhat (Microsoft) (14):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
 
->> WARNING: modpost: vmlinux: section mismatch in reference: vmem_pte_free+0x4a (section: .text) -> memblock_free (section: .init.text)
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+Srivatsa
+
