@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326819;
-	b=zrfcorqhM0ZfMkuCNikjmaSZpuwU8Le96vPyuAIN9XnhYvcl1F8MtZIeaXs6Tfid2qxl
-	 TNHvk+zpRpenIeV0dFM2ED4jhojc2dRKVR0MbVgpySllSxilUG+hlrZRi80jvglnWN7oG
-	 p2RDRQH8RPpg7J3k96NsK9Ji9HXUFgsZjQY+gU8bcGj+4ZRcoHWx+rQJsbLBFj+v4ASni
-	 CK3qbuLUdEz4xABte3nyVBG35iPP1xM790Ht5zUC3SKyy5uWoAc89/ET/yn5Jpw1ubpDB
-	 P1xMD3u7nyl98An8OgSH6L+FNa3ZT8ChAT4NRrJZch1TeNmqyL2l/wW3G7D9Kho4pjQ==
+	t=1796326902;
+	b=jo8IFWerhxwsnSpywM7myfbDX2G+PpNanuKJOF64VskYgoCAoWVN+NW2DXOnGKhZFF13
+	 +FI11geYmfz4if6S3mBPpVIk/7LgU0UF7jel1miZ4pnALZbydTFuSzH/VnpNAp7hJkOaH
+	 WfWcx9mN+CQTRB4dIVyK1jAqHGOLoVcZivpiPK5mJh6/lSsD8LwwHX4+ZxWVWFJioHQSY
+	 cN8T5mGTANBWe7VVDzytzHz3oBzl2YXnibUsdPhg2Q+UjJnJ3k45UxnHRqoBUuVZcTjQH
+	 vSC7DB2CEM4MPXBX/nvsT3Yf78ojA2qtdZRCX6YjCbJZQah34FfaVIhR4rFko6Ykk2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326902;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lEGWu3oWLekdyNv8IqIwhUfsCiB82i8ZbWGf/zHLChU=;
-	b=Ri4E65HPvHwg1WuLS2W48tNQET+G5lOAcDfeW0ciY1cog64UcHnpHUDLkTLszekrEZtJ
-	 FMyJr8ZSWPNo5Zo9YVFf3aoGcSVEZpKy/bhSD6AbXkdirlqK6Pu6bpM2YGueeghodrQsm
-	 4WHwZAptto7vOFx1lGVDIsD8PcT5/OVCmY8hLF/WAo7Fk7kR8UktV/ta79DjFZD23GyaQ
-	 7WbE7M3r96Kby+P38tbIBTu1ClQ2KKS7u9orj5IaCsdZMSqjLbBeGQ4mS30otD3drEV8d
-	 7Ez7feSYNug4CS+mWlmPgW1pJdt9u1naufOIoZUyaQxbX8T/QsiZ5JgluiBo4nCewTw==
+	bh=teyPTqsSXryMDIv88JgwOSfOFEafJf2LMsHW0HrPwog=;
+	b=Ie3vBFOiknKxJOKdM+NO2uDAwKua1jR1AteDAR1y/wJKA8brKsqhI0r9fwCl43xf53pL
+	 A8ih4VSWHDZSqKqyl93afWjXxsSIu3MdJRGOGmLxlFLYKJeIcM72xEAaSV9aX7Ap51pHV
+	 otSUotfqYATxEGQaLDmyqRbePlLcdl5mRDtweL4M0XBJGRa6ZMD/DEqc2sWhWSGsTYmgG
+	 wr3LXPFDQLiE0I3x+i/b6Z76LEjT0wNIowmpDUOAgVioqbZ5kwm3VO0mrNiJscPp0Ufsh
+	 ju5PzSAKzb6S3eZJGhzvU2ABxRIJ5pwX4xpu7aO7IDg2K1uAmI3XEBSgkncX4X1Z0UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e60J1FoL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTUuVdZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C78360A3808;
-	Thu,  3 Dec 2026 19:40:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F9D60A382B;
+	Thu,  3 Dec 2026 19:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e60J1FoL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 050E41F000C2;
-	Thu,  3 Dec 2026 19:40:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTUuVdZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A011F00934;
+	Thu,  3 Dec 2026 19:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326819;
-	bh=lEGWu3oWLekdyNv8IqIwhUfsCiB82i8ZbWGf/zHLChU=;
+	s=k20260515; t=1796326902;
+	bh=teyPTqsSXryMDIv88JgwOSfOFEafJf2LMsHW0HrPwog=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e60J1FoLSZkv7i9UC53P7YJjoWwaJ+Gdel0+WZwYKuXo453q0Ikp+51fsatj6VkpI
-	 UaSsXyAv8riUGah40BDaOZf5NBhoEGxnJmQhqXJitLNxyY/xi4F7Gbx0uHRkCSth0a
-	 2A/hnzkCWfwnrkcAA/LOwX2Xd9WTIhC/bGpuwdlYqqrYjKPO9f6g5ZiSKU7WHtkcIu
-	 d8kAc4tRKgWJMZ9+HOTZ6CW/QrVJ3BR8L0e43S1zqWHM7MC1uFxlRLSveIab4ipsSY
-	 dHM650sDvNoh9GyUlouksEmvrSzjKHXA1dvmUUhnIdn6YgvqN6KX35dt9+lwGafMCz
-	 XWVBYr8bZuFEA==
-Message-ID: <sashiko-outbox-248532@kernel.org>
+	b=KTUuVdZWW4NByj/yEfCq7vgRjiLosvCTD/JZBhjcWfww758xLu3mEWT/mnQyZUUPW
+	 v4nCj6nd9Vp3jEJ0fuhx1l/h4loCRnrKsueOz+JNH8ls3eNERordpvC+yPwaeEEeDh
+	 G5P/mZfhcSYRGAx3IMRQviNTksoqDteyhyhcSAkke+LSLtGYTLCMJZUq6EcizWEKob
+	 w6reBsIk0YUl/o5KeAb10mV/23mdpctXxr4D1X2WTpLGbd6V3TsGbARbiMqLocvt5x
+	 R+LbPiLVgV+mh/9/IPGPI2V5O1BzMB1pKqHwZev6SKWi1MxmishR3m2hVNSxG37AXK
+	 +c3oIlqB4ofYw==
+Message-ID: <sashiko-outbox-248534@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
  callbacks to match their hotplug states
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?U3JpdmF0c2EgUy4gQmhhdCAoTWljcm9zb2Z0KQ==?= <srivatsa@csail.mit.edu>
 Cc: linux-leds@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-s390@vger.kernel.org, lee@kernel.org, wsa+renesas@sang-engineering.com, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:40:18 +0000
+Date: Thu, 03 Dec 2026 19:41:41 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,54 +63,78 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] clocksource/timer-econet-en751221: ignored cpuhp result in
-  cevt_init() [1]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] irqchip/riscv-aplic: wrong-direction fix retains
+  CPUHP_AP_ONLINE_DYN
 --
 
-commit 18ae82e54708e9062467e26a7f153381b8d80f67
+commit 84983784b738af0974edc8b4024cb97a57bc84bd
 Author: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 
-clocksource/drivers, hotplug: Update name & callbacks to match their hotplu=
+irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplu=
 g states
 
-This commit updates CPU hotplug state names and callback function names
-across five clocksource drivers so they match the hotplug sections they
-register in.
+This commit renames the RISC-V APLIC direct-mode CPU hotplug state and
+callbacks to match their current registration at CPUHP_AP_ONLINE_DYN.
 
-> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocks=
-ource/timer-econet-en751221.c
-> index 1859335345b59..9faa54becba2c 100644
-> --- a/drivers/clocksource/timer-econet-en751221.c
-> +++ b/drivers/clocksource/timer-econet-en751221.c
-
-[ ... ]
-
-> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
->  	}
+> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/i=
+rq-riscv-aplic-direct.c
+> index bfd11a8843164..2b58db452824e 100644
+> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
+> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *p=
+riv)
+>  		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
+>  }
 > =20
->  	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -			  "clockevents/econet/timer:starting",
-> -			  cevt_init_cpu, NULL);
-> +			  "clockevents/econet/timer:online",
-> +			  cevt_cpu_online, NULL);
+> -static int aplic_direct_dying_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_offline(unsigned int cpu)
+>  {
+>  	if (aplic_direct_parent_irq)
+>  		disable_percpu_irq(aplic_direct_parent_irq);
+> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
 >  	return 0;
+>  }
 > =20
->  err_unmap_irq:
+> -static int aplic_direct_starting_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_online(unsigned int cpu)
+>  {
+>  	if (aplic_direct_parent_irq) {
+>  		enable_percpu_irq(aplic_direct_parent_irq,
+> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iom=
+em *regs)
+>  			 * interrupt on all CPUs
+>  			 */
+>  			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -					  "irqchip/riscv/aplic:starting",
+> -					  aplic_direct_starting_cpu,
+> -					  aplic_direct_dying_cpu);
+> +					  "irqchip/riscv/aplic:online",
+> +					  aplic_direct_cpu_online,
+> +					  aplic_direct_cpu_offline);
+>  		}
+>  	}
 
 [Severity: High]
-This problem wasn't introduced by this patch, but shouldn't cevt_init()
-check the return value of cpuhp_setup_state() [1] instead of
-unconditionally returning 0?
+Should the state/name mismatch from 2333df5ae51e ("irqchip: Add RISC-V
+advanced PLIC driver for direct-mode") be fixed by moving registration to
+a static starting state instead of keeping CPUHP_AP_ONLINE_DYN?
 
-If dynamic hotplug state allocation fails (for example with -ENOSPC),
-timer_init() treats setup as successful while the per-CPU clock event
-devices remain unregistered, leaving the system without timer interrupts.
+On CPU offline, aplic_direct_cpu_offline() masks RV_IRQ_EXT at
+CPUHP_AP_ONLINE_DYN while wired APLIC interrupts still target the CPU.
+Migration only runs later at CPUHP_TEARDOWN_CPU (__cpu_disable() ->
+irq_migrate_all_off_this_cpu()), risking I/O stalls or hotplug deadlocks.
 
-[1] https://sashiko.dev/#/bug/linux-177c0c89-c176-4f16-b096-f118bb8fca1c
+Symmetrically, on CPU online, smp_callin() marks the CPU online and
+CPUHP_AP_IRQ_AFFINITY_ONLINE can route APLIC interrupts to it before
+aplic_direct_cpu_online() unmasks RV_IRQ_EXT at CPUHP_AP_ONLINE_DYN.
+
+Adding a static CPUHP_AP_IRQ_RISCV_APLIC_STARTING state (as in
+irq-sifive-plic.c, irq-riscv-imsic-early.c, and irq-aclint-sswi.c) would
+fix the ordering and avoid consuming a CPUHP_AP_ONLINE_DYN slot whose
+return value is ignored.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-fix-cpuhp-=
-state-names-v1-0-32e62361ce1d@csail.mit.edu?part=3D4
+state-names-v1-0-32e62361ce1d@csail.mit.edu?part=3D8
