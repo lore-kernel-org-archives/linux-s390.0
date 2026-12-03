@@ -1,91 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294042;
-	b=atBJBz3+XvK/dSN6hHaCvMmv3t2brshgGdwa4Utynl6+ZigDtFGqb44QEGm97/OtR42p
-	 bnm4gu9o/EGPGxTQp2hThMIonmjO1nJgeBx0BJUes/IBQn+FgjQawxyYSky8LWdAePYK/
-	 86p5nxt1jL45AxAe4SJfmib3WCbddx2+phSVvYDyAMawqSsUA9XKgbJfDo1DhPPpmzi6Q
-	 EjiRRRUDbyEBGVMdWKIVYkXSS99QA5897gPX8L2KFenc6XroJ0GjbtsXXRPukN9vaqm7t
-	 veyI81OpLPn013NGxKz5+Ry9zesbXidvfvzikjnLLQ5ZzwSONRSO+CEKLey2w5ruiAw==
+	t=1796295022;
+	b=YnsldXu9WVcWGnU/o8ob95lDbXhv18JMpn0vj3tXh9usfpHccb950yddM5lWsoL7mRZ5
+	 VKo3LGzkJE3Sr6rdsWTIQerC3AgHjQBEY+LOxQivDxoXKKmZU34Zc7JrWczvBZl6hapsH
+	 ZGyYVFHYzACB5vYFOrg2q01zHmK9z7Ra3IQ8CsFku3j84fD4M0T9t3VR4uvq8F6/G3DYv
+	 x7WMHCVNNQsUGp5N/DvrNPO5+bq1L817gli7LnpIU7XGqsW8adoYfFb4iQ/Ay5F52eVQ1
+	 j+z5SvwHJtT3876n6rHxl7RKwo0BCcs+TBzl/8EjbYYuVIxhu8kzrblAitn5gf8/b4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295022;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6Fkk2wNuhYhpaJp0pzgkz11v3D4cXfxUNJO/jkuyLB8=;
-	b=kO91CV1373tYxJ5TD2Ibwm2/feSFjdKSEXEldEnhzwREUOr1Jsb6CSNUc3iYoUopBbgV
-	 wLUa4KvCN9Oh+3Qft5W/tAKSp0U18sq+C5dcEezdHyoRdSP1Ks/dkQKD2Cbu6gNo8jMqg
-	 RFCpnzXdoM/DU+4/A1K5+SF8ENlgSCLnP98PUozQ3ShhRb97ERpJK2QtZ2VdHRvc7KT+9
-	 ntrW19+Ozfvu5RcIEp8WqjjeUUXMPlWPkxhgBs6AMqmKh4zw7MeSbH5R3hEq6XWC7AKyY
-	 ub+VoHS8ZT5W/bfriHHOC4sIn3xS+R8K72NFwnf5wh0e04mr+U7E3cxS6GAX+ZNG7lg==
+	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=;
+	b=lBR8RIQqr7VkP1qfQCDejDRhPeZd9YiS8OanB45GN37pt7x0bE25nCrVLCFJTN20ENfA
+	 DAvAZluwpTxuxH9I3DaZzIfCJ49g/PtEiHpUaCJuZL0+wsEeBHzfW5lNFm27863JanVnT
+	 RJUkLaR6L65SelLwjhFbQZ53oW8TzgBJrbOnDCYzOWUn17OaGIVWQE0jn9C2L5AsZ8sKr
+	 eddcI2Y3oVEoj6falKW0Z61AilL7oHamj/uTIA6tQAlw6yn8IltYvSYJ5Y/RRz4duJH5o
+	 qTe7m9Yd8+nEJkTxfXDxVHundYnZEhf9d31lEgIPd5+TYWhEKDQq0CfgX2o+mf4KPNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QU+Eb81L;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0C360A261E;
-	Thu,  3 Dec 2026 10:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E0C360A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ADA606A32C;
+	Thu,  3 Dec 2026 10:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2ADA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QU+Eb81L
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3751GR2700086;
-	Thu, 3 Dec 2026 10:33:52 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYTPe3167680;
+	Thu, 3 Dec 2026 10:49:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=6Fkk2wNuhYhpaJp0p
-	zgkz11v3D4cXfxUNJO/jkuyLB8=; b=QU+Eb81LIY2Uquo9MVRJ0MnyW3WtOJ1X7
-	HMINTGQfpqoc/qs8N59k2Ht9tQbGVwahFVcHkbfo8nEcJ+Z7FQgDpoLT2eP/9UN4
-	lZClseHT+sfuh6TojEJ/d5RIsZ1njM+HdMvAjZBHsOa0vmlckv/kCKsKokSAA2lq
-	tSo4nBNEp2JCtakvRuBY+x/I9d4Df29nR0gwBfUer2DXwKq0Cy8u0UYEukPi2YTw
-	cvuYm/wtGFeevPtSZAwHoh3euuDAZDUoajbzqxspEVxqx6J942dwVoPdv8nmz9Ir
-	4GNAJ8AeBFn5qCxdQM6CjP3O9fWZ8C6OAXXAGUBWhrShpDW6i1jXg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uveau-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp
+	9ikj7djOihGEk=; b=IEQ+GkPmWQjFjEgTpJzfVaa6TCN6D9tDUMJzIGiUni9/cx
+	uwjyPBBW5TDTjJ3ENcQ7bKN679uGkGyd5/6a9JgpoA814tiUtreinJArUa5ZrWTq
+	UdxJDDaCsOPyPjjOtAXzvaoAtxpZlU7FCuRJ7oFb0QNOrWHdjW1bQ1fqKuuD5Ifo
+	AuJTZE8QyY53ULwIjvNIQycpzgQq4nOefwcnOkq4gxNNtq2fql0bnzdZeH5VzUrs
+	QzmHwMcToNU7gliuQ+9vov+sfl93dw59GG6nKbob6vxn/9J3yDGOZBJqaqmAz3zz
+	k91zHEwYLfqkHSQIKrTQNBti7fB8CHkixHD8wqHg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66fnk-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:52 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJG7Y3433151;
-	Thu, 3 Dec 2026 10:33:51 GMT
+	Thu, 03 Dec 2026 10:49:33 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJMTS1784747;
+	Thu, 3 Dec 2026 10:49:32 GMT
 Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq8188-1
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0wba-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:51 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXm3L47972640
+	Thu, 03 Dec 2026 10:49:32 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AnS2f49480068
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 10:33:48 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E184C2005A;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C2B842004E;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
+	Thu, 3 Dec 2026 10:49:28 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 758D72004D;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C2D620043;
+	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
+Received: from osiris (unknown [9.68.31.201])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 10:49:27 +0000 (GMT)
+Date: Thu, 3 Dec 2026 11:49:25 +0100
 From: Heiko Carstens <hca@linux.ibm.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Mike Rapoport <rppt@kernel.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH 11/17] s390/pageattr: Avoid splitting mappings if permissions do not change
-Date: Thu,  3 Dec 2026 11:33:39 +0100
-Message-ID: <20261203103345.1206548-12-hca@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203103345.1206548-1-hca@linux.ibm.com>
-References: <20261203103345.1206548-1-hca@linux.ibm.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Borislav Petkov <bp@alien8.de>,
+        Brendan Jackman <brendan.jackman@linux.dev>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        David Hildenbrand <david@kernel.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Suren Baghdasaryan <surenb@google.com>,
+        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <20261203104925.77590A0b-hca@linux.ibm.com>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,119 +114,122 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b114590 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=iuxj_QcxVdRGy6IOoPEA:9
-X-Proofpoint-GUID: iTYH92MXK7YXDch89gY_S8-sWyUgtDFf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfXwPwwsXAyAU6h
- 4eeNFZqIJlL4bn+gvUAtoNFT4jzqIv5yTUszvCSrfV32ZhZe3eNLRYOT3tVwmoS8Np87rSWV3BK
- xChl8bqcr5Yyaalr7xBiAToAJZPhkO4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX8K9Xwi+Audtb
- Xt9FX40bJ8pp+jbr+0B+9sW5CU9PuUMAP4HTFmrhYDUY76ekv3dtjJ6F6eHTumA58qRZOZP90+y
- uv8ezAu5ADqEDIGMfmHPZBV/uvTke8uOvlYgKqB4kdUT7B0NWqzs3aM4HhhJWFIHJFDhfsoPWbv
- 7ATFFzbIXEj+x9Y8dRis+zjPTfMBBsyg1rBgcwmtWcReDfzH9MB6+vI2uDlHfj6uWQoH7+2VJDo
- jn9Fy33dM97YjzoP881YXhZWyf9dJj635OqqEj7j2Zimi33g9Xf/lAJOQwPqms2prVVGrnCKbjY
- +wu6yOlQya1PgUFoKVo5c7J1em7ZMcM0OPIU8VPvLDo9K6uH1EEUwaK4YptPPb4DYGJfaKB9hC+
- 23g2U6vKbK95l9PfM/2e/LMY6yrkWCGQxTHtnhVSs7OBtqG1Cd7uTS0savaqX6xiiu+jYeXV25o
- ZsoLkmBdC1zKBCR/8+w==
-X-Proofpoint-ORIG-GUID: iTYH92MXK7YXDch89gY_S8-sWyUgtDFf
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: vt1KbqcP_-wWRcRbmHSaQPwmSCeOhlht
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX10QVg05Jce2n
+ v8Q89xdeslW8LRxw8BcREEijpiL11QbNUq/B9gMOcigVdOSOSCkLmodRuMjS8yvduA3C3TJ3vCw
+ I89tAQhrx17qUHozmyqS/cYepkOm448=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX38rlyWE5i+/d
+ vQuNWgnvAvLFsmMZfvE8MleT3cyVFLC4sQfvK9SVmdJbb9bWXxxVxhEaqvzq78ufPN2FXBsjwKU
+ bFnviAMwZ5c/W18iBn5A8YiQq5xxP0dP2GIjNAXLnYxE3LbmwzG8JsOwXrikHwapBjydZc1GHqA
+ 1pvckxorxLu3RSPqkOKl7E6q2mnqZGukz+yfG/908YV7E5voJmXUz6XsWCNnSB3anmLq4ESaos1
+ rs7HFhEtvPbaSwBLGT4LNhALI+VVxnCGNT4JKZoFfSbDUbHJWgjCjP0WUSqOfjD9qfTwiGDvEmq
+ evqtUD0DSe5eZoiaFwmhhAbX49EHgW9YRa7Pl+9sJPZHpFyiQaIeTeBuyEb6RKQrL9z3jQ3C2Y+
+ 7OEtoijUKV7qw3inCQGQZfPj6yLJfmfvUuGStH1I8ElnRGwm0X84v3MEVFkxDXorAYhU6ARdAxK
+ 9QLGTUvG5BPnq2BmZog==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11493e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=J2XX09t26SrUNmF2IVYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DjOG5fNf1JHKpWnyPRBCUhqIJ_T83M0P
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030040
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
 
-Follow x86 and avoid splitting large mappings if the resulting entry is
-identical to the existing one, regardless of range alignment.
-SET_MEMORY_4K still always splits.
+On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> inittext section writable").
+> 
+> Remove it.
+> 
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+>  arch/s390/include/asm/set_memory.h | 1 -
+>  1 file changed, 1 deletion(-)
 
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
----
- arch/s390/mm/pageattr.c | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+I'd rather keep it, since it would be useful for execmem_force_rw(), which
+is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+set_memory_rwnx().
 
-diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
-index 980f32bea83a..2b4c574da474 100644
---- a/arch/s390/mm/pageattr.c
-+++ b/arch/s390/mm/pageattr.c
-@@ -225,9 +225,9 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
- static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
- 			  unsigned long flags)
- {
-+	pmd_t *pmdp, pmd, new;
- 	unsigned long next;
--	pmd_t *pmdp, pmd;
--	int need_split;
-+	bool need_split;
- 	int rc = 0;
+set_memory*() calls are quite expensive on s390 (I guess that's true for all
+architectures). Collapsing calls doesn't seem to be the worst idea.
+
+Something like the below maybe?
+
+diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+index b453dd2d6a8e..580d81324e82 100644
+--- a/arch/s390/include/asm/set_memory.h
++++ b/arch/s390/include/asm/set_memory.h
+@@ -23,6 +23,7 @@ enum {
+ int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
  
- 	pmdp = pmd_offset(pudp, addr);
-@@ -240,16 +240,19 @@ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
- 			goto skip;
- 		}
- 		if (pmd_leaf(pmd)) {
--			need_split  = !!(flags & SET_MEMORY_4K);
--			need_split |= !!(addr & ~PMD_MASK);
--			need_split |= !!(addr + PMD_SIZE > next);
-+			new = pmd_apply_flags(pmd, flags);
-+			need_split = flags & SET_MEMORY_4K;
-+			if (pmd_val(new) != pmd_val(pmd)) {
-+				need_split |= addr & ~PMD_MASK;
-+				need_split |= addr + PMD_SIZE > next;
-+			}
- 			if (need_split) {
- 				rc = split_pmd_page(pmdp, addr);
- 				if (rc)
- 					return rc;
- 				continue;
- 			}
--			pmdp_replace_kernel(pmdp, pmd_apply_flags(pmd, flags), addr);
-+			pmdp_replace_kernel(pmdp, new, addr);
- 		} else {
- 			rc = walk_pte_level(pmdp, addr, next, flags);
- 			if (rc)
-@@ -295,9 +298,9 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
- static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
- 			  unsigned long flags)
- {
-+	pud_t *pudp, pud, new;
- 	unsigned long next;
--	pud_t *pudp, pud;
--	int need_split;
-+	bool need_split;
- 	int rc = 0;
+ #define set_memory_rox set_memory_rox
++#define set_memory_rwnx set_memory_rwnx
  
- 	pudp = pud_offset(p4d, addr);
-@@ -310,16 +313,19 @@ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
- 			goto skip;
- 		}
- 		if (pud_leaf(pud)) {
--			need_split  = !!(flags & SET_MEMORY_4K);
--			need_split |= !!(addr & ~PUD_MASK);
--			need_split |= !!(addr + PUD_SIZE > next);
-+			new = pud_apply_flags(pud, flags);
-+			need_split = flags & SET_MEMORY_4K;
-+			if (pud_val(new) != pud_val(pud)) {
-+				need_split |= addr & ~PUD_MASK;
-+				need_split |= addr + PUD_SIZE > next;
-+			}
- 			if (need_split) {
- 				rc = split_pud_page(pudp, addr);
- 				if (rc)
- 					break;
- 				continue;
- 			}
--			pudp_replace_kernel(pudp, pud_apply_flags(pud, flags), addr);
-+			pudp_replace_kernel(pudp, new, addr);
- 		} else {
- 			rc = walk_pmd_level(pudp, addr, next, flags);
- 		}
--- 
-2.53.0
-
+ /*
+  * Generate two variants of each set_memory() function:
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..0bbdb63a406d 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+ }
+ #endif
+ 
++#ifndef set_memory_rwnx
++/**
++ * set_memory_rwnx - make a kernel mapping writable and non-executable
++ * @addr: page aligned start of the kernel virtual address range
++ * @numpages: number of pages in the range
++ *
++ * The mapping is made non-executable before it is made writable so that it is
++ * never writable and executable at the same time. A failure may leave the range
++ * non-executable but not writable.
++ *
++ * Flushes the TLB for the range.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static inline int set_memory_rwnx(unsigned long addr, int numpages)
++{
++	int ret = set_memory_nx(addr, numpages);
++
++	if (ret)
++		return ret;
++	return set_memory_rw(addr, numpages);
++}
++#endif
++
+ #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+ /**
+  * set_direct_map_invalid_noflush - remove pages from the direct map
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 349cadd87486..16d795097878 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+ {
+ 	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+ 	unsigned long addr = (unsigned long)ptr;
+-	int ret;
+ 
+-	ret = set_memory_nx(addr, nr);
+-	if (ret)
+-		return ret;
+-
+-	return set_memory_rw(addr, nr);
++	return set_memory_rwnx(addr, nr);
+ }
+ 
+ int execmem_restore_rox(void *ptr, size_t size)
