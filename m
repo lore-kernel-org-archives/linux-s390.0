@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294035;
-	b=2xebkMZYmLLNx/rSiu540qME29bdNRyEUHlscMhkE2pQshm4vPlAne1KWBxHqBSiDG2q
-	 TEOA88i8HWDcvn34Atr/AT8jdT7YhUipJuje2K04Nij6Nzm5lQdrrLtq+EaXMU/1s2iTp
-	 PRDfYmeJ2EvbTujEwrKvRnv4vhvJg9rGaE66phYkDptEPQLFpLnumYt7DhPOZ1gvo5C31
-	 Pz7dWbBGoZ4yua/j7ZMmLv8aZknTW7+saIDDZBL0TSQJhouUTR6KRdDecRxjrXhaSyu/L
-	 2Ft5jYyvPwbYx+lmdUw4m/p6rFLw6AJVCOvCYCnoKaczljdyUVfqSOu0TNqIjqpXNhg==
+	t=1796294036;
+	b=F09h1udpwkIKOToPHC9baJo1WEzpi7LzG4M/guFnrJ5DSSZHdwuzDyoyupxnKnhPTjvL
+	 2UrZBH8WC4aiIyIUm7S8+l4QqeKxLeUWTcGeyj8lxtgXcZSdL2Md1j6Z0lsQ+S/lCrNWZ
+	 Xs6yUnKXuE2Q9p8bot1ZohTNWbN3fxXv/VPT8rJGFAEJG1WhkNgplgBaokF+3Prb5K4ST
+	 ZIHO/lbpfPhfbyFhNZ48EXwe5GFpL3VgroS3lbIgXlxaDxnNBPReHMq8BcEmXhyiY8t1h
+	 OhpCg3VjaHc33g3JWqzU2ARVofBFYanUj4ndPSnrrv6NJGVReKsSny9uBFV/75UU1Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294036;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aGs54IyMKPD6TPxFK9YE44HCX5EKzgemKt9y0TF/2nI=;
-	b=JUvEPPipCMZ5E9+p2+oua5hUSYFj9CjQih0uJOspI8wkmhjldA7j91kygsdyOh6zwo1o
-	 EkevpmrmTgrixLp7ishAczyyWPSnfc5L1k7+RUNUePXOH31ffLTJZt0A5dUO4qUTcCTnK
-	 I6NjeYXnSIQ2RTiNyzcSINQcfAWw0R/8TJgQWwNLl96cAorXJSyfb6fh9WK2Ult3212Df
-	 PWXFUqN1EIhFv/VrSU6bccPkG4yeUyCWRuPpoEj0FpUNL11plCL4gaWHRyzzcJ14uKh//
-	 KuBnEyZd76ZaHbiVcgS3F3vyjrJunAg2/t/Qp9nh8779Iau2PcTO4kkc7CifPMxfwtg==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=g6+O/TuWywkPdUszTUb+8JxRyIOIn10fLtuME7uQAAU=;
+	b=csb05MYOY91qNEypzVdcrl10EopSP7l0EJDZIe7CjxS8ZSnD+79ZKnFRDyRPmSVPFV5y
+	 Nl/7kdNBJJM8a0vG1FC+sq1T22BafczQjb+75F1DTdj9XBazUS3CxnyLZvM4+JZZqvthM
+	 zoH9JB5jHuscvKVrXLPyykTM19Qv+x726We+BjEwIgKlA7hMw0dTXvTQA8hFWotWEptOH
+	 hxiof5trO8nrdzqQVqfEipmH9wFoelJZ4rb8BvV07DjJi6/MJ1s7NmfG+/QnHj6Cq4/6w
+	 sKmk6zEG2knZ3+OZ8M4hOwiwRquwbX0gV0IoeaQYMkWSOkHq5LH/dOyb6WaETFG1psw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nQpeUNC5;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ex1Wqy0Z;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB71F606A68F;
-	Thu,  3 Dec 2026 10:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB71F606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4737606A334;
+	Thu,  3 Dec 2026 10:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4737606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nQpeUNC5
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374iAe1098715;
-	Thu, 3 Dec 2026 10:33:52 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ex1Wqy0Z
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3752OA2873333;
+	Thu, 3 Dec 2026 10:33:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=aGs54IyMKPD6TPxFK
-	9YE44HCX5EKzgemKt9y0TF/2nI=; b=nQpeUNC55f1JkfHugBPSSGrOPqztkyQ3m
-	hOaBwbJVTcDoF03xJGfuvS5QtkoXHfxoAI7xPY5XFw4nZ6IHOKtNhJaeLbiUAgal
-	fnddCwkVqT7MdEhTbcO8ZsJfZfhjFXxTOJpv924xQLrhAFbFfPzXxvARSlAB641p
-	VkqwaIlzXG/nzzpPLVrBjA6JIQar+Z8CYqUhbqnAYxZx+YFhK7EnoOCfUiC0imFE
-	Uw3bcGQchYT9Z60JVthrjHYF8WuauBKct3fmHItI4YkAHj3/AYoEeu35WHQCp0Fr
-	DsygZBDANo98w7I/k0NfyRl2YQZrv3rGDZK4eOESnIAUSx7FSJM8g==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtee9s-1
+	:mime-version:references:subject:to; s=pp1; bh=g6+O/TuWywkPdUszT
+	Ub+8JxRyIOIn10fLtuME7uQAAU=; b=Ex1Wqy0ZM9elhF7Wl7jfTzqaxb6fgCpAQ
+	QirOPbgXsl7MwL404YHWkcM5jB5f54r0CM99EJiSNoSwITEKWdpxACuLsSWH11Yo
+	+DMKDHOGFIANjFrunOhh2F3cLGobhg7/w9JVjy3H4vOsyR9brtvl9s5ZIoTshD58
+	23aRndkMNs6XhanjKMXzBSpA6lszU3eLJ4KGBoAJZUt6H9JT/rJbqXGSScThplfT
+	da+myR8NGyRAJ07FYvJzOoiL17SJmabaD1gqjhR8yg6Dio+yGZ9O8vBhTdwm3qWk
+	LIQqbNF0zL0RE+wlIV4SFGFnE6bppl7C1RBb/UFvJITeb5NGVMAZQ==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf46g1h-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:52 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJND8406255;
-	Thu, 3 Dec 2026 10:33:51 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w90tu-1
+	Thu, 03 Dec 2026 10:33:53 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJCDU1784673;
+	Thu, 3 Dec 2026 10:33:52 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0v3r-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:33:51 +0000 (GMT)
+	Thu, 03 Dec 2026 10:33:52 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXlxZ50397678
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AXmto32047640
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 10:33:47 GMT
+	Thu, 3 Dec 2026 10:33:48 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BE00D2004B;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 99D502004D;
+	Thu,  3 Dec 2026 10:33:48 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9FF5B20063;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7AE562005A;
+	Thu,  3 Dec 2026 10:33:48 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 10:33:47 +0000 (GMT)
+	Thu,  3 Dec 2026 10:33:48 +0000 (GMT)
 From: Heiko Carstens <hca@linux.ibm.com>
 To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
@@ -80,9 +80,9 @@ To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Mike Rapoport <rppt@kernel.org>,
         Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH 10/17] s390/pageattr: Use common helper to change kernel page table permissions
-Date: Thu,  3 Dec 2026 11:33:38 +0100
-Message-ID: <20261203103345.1206548-11-hca@linux.ibm.com>
+Subject: [PATCH 16/17] s390/execmem: Add EXECMEM_FTRACE range
+Date: Thu,  3 Dec 2026 11:33:44 +0100
+Message-ID: <20261203103345.1206548-17-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203103345.1206548-1-hca@linux.ibm.com>
 References: <20261203103345.1206548-1-hca@linux.ibm.com>
@@ -97,214 +97,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: dpesmbsrSJBrkqWwKkEeDm0cwP-FatZn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfXyi/YFm/DZLjZ
- DhBdCjNcqoOut/CTbKOBL29l0zVPdSh2NGwj8m/LNBfkI8VAyPLOGfP3+DKdTyQ9Gwy9TcUIDCa
- 9JdxC2HBXAGKEVTPztLb8DDM9I8sYMg2D9Caa/qTUFArJn9eyZ16RcLtQTjZdWncVsn3iSAnTfK
- wtt2lT2mWIZF7I20vZ6N5b2O4kSbNAEevWettbpTnCbHg4j64gXPZb0i+yLnw9suvAlZNtcGWiT
- TTYiN7Fl4bvU3ZAi3+kS7QnFqJnzRVU2jyKeY3gk0OABhHv6yzTIKpKHExMQ+hN3W0pkp/JEKwt
- PRUbcfeB9iOdO1QPfuACped2gqrjoivabD4NXsvtDw1lLLZWA7ubMAtajJhuF4MGIxu1HYjbuGe
- 4rPc/Vh05dNwj8PSjync3Fx9pL/GReBt1suttRAD14WCM5odd9MVFJoshRGE5bkhZPI/XXKRUAD
- BGm6pIDSd0ieGb2Ro4A==
-X-Proofpoint-GUID: dpesmbsrSJBrkqWwKkEeDm0cwP-FatZn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX2fXWM7A8QsEF
- nmT01nGfWvT1+BYQf+gJ1I3v717CqtCKUR+EvjEHARYgblHivmEOtzJf2c2d46EZrrA/Z+pFIhY
- oOtG9pHMYUSjD9KNlwGox/1sGDpsLUE=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b114590 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX1nKodal79rdn
+ cAFMosHB840dlWE5/ga0mlK5bYzmq2ijIbZ4HXoghlESWS88Mif6LMhbYscWQ4oOlgo7KAEwNB8
+ jvGKGoiRSbue4ENS4VdyTdZfamR8NV4=
+X-Proofpoint-ORIG-GUID: iuWex-aipl7TXCWzvY2mKmbChDEvLBIM
+X-Proofpoint-GUID: iuWex-aipl7TXCWzvY2mKmbChDEvLBIM
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b114591 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=59mswOMwS_pIX94Q7D0A:9
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=r-NJmaRy0a8vJH7Q9vUA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MCBTYWx0ZWRfX96j/6podyV2g
+ f+pokZRnyGg8Gs82ritx67qhLLwvX1suuDEIu66rEcGox8iy9KlLeBE6VhJvp3ncEPu9pAm32/Z
+ 0HroqzwaD94GNytvaj9/Nl7YeyuKGsmkXGDM9MYjKFwrT9VXG3cFbFRjIp3B7fxKAZhXpTmpVL7
+ zyCjLH19yY2pDxydnG7zezEma0T3x0wAhF2vPiV+1Yn37orfPFl7aWSNAsFty1GefYq1qIhkwM0
+ g5ks6C3C377GNI+Vlv1nMbcQcLDl3xdtW/xQn6dRmmo8yqxboPD+QEnbjlkzAfstX64TSukW5ZV
+ 0g7zVUcPXdzmPB+1ECmgeR6+wCNdXU7MAFuZLGnJmhLRQvDxSzIXHqJov50cw6PeX0yIUdJoHXI
+ b5HVmXPZWgGVWcOE/TJG9KA4iV08COAqil4yn0R+UIfp2GSUQM50bvQsxA0fYIYQ51BsD9VjXs6
+ SQ8uecp73vxO3hWib4w==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030040
 
-Introduce a common pgt_apply_perm() helper across all page table levels
-to modify hardware bits directly, instead of using user space helpers
-like pte_wrprotect(). Make sure software bits match PAGE_KERNEL and
-PAGE_KERNEL_RO.
+Add an EXECMEM_FTRACE range with PAGE_KERNEL_ROX protection, so that
+execmem_alloc(EXECMEM_FTRACE, ...) returns ROX memory. This makes the
+explicit set_memory_rox() call for the module ftrace hotpatch
+trampolines obsolete. Remove it.
 
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/mm/pageattr.c | 126 +++++++++++++++++++++-------------------
- 1 file changed, 66 insertions(+), 60 deletions(-)
+ arch/s390/kernel/module.c | 11 +----------
+ arch/s390/mm/init.c       |  7 +++++++
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
-index ae9171d9259a..980f32bea83a 100644
---- a/arch/s390/mm/pageattr.c
-+++ b/arch/s390/mm/pageattr.c
-@@ -93,6 +93,69 @@ static bool is_identity_range(unsigned long addr, unsigned long end)
- 	return addr >= __identity_base && end <= identity_end;
- }
+diff --git a/arch/s390/kernel/module.c b/arch/s390/kernel/module.c
+index 8538d8b53a32..5ad84066aa11 100644
+--- a/arch/s390/kernel/module.c
++++ b/arch/s390/kernel/module.c
+@@ -28,7 +28,6 @@
+ #include <asm/nospec-branch.h>
+ #include <asm/facility.h>
+ #include <asm/ftrace.lds.h>
+-#include <asm/set_memory.h>
+ #include <asm/setup.h>
+ #include <asm/asm-offsets.h>
  
-+/* Page tables have no table type bits, use a fake type */
-+#define _PAGE_ENTRY_TYPE	-1
-+
-+static unsigned long pgt_apply_perm(unsigned long val, unsigned long flags, int type)
-+{
-+	unsigned long protect, write, noexec, invalid, mask, def;
-+
-+	switch (type) {
-+	case _PAGE_ENTRY_TYPE:
-+		protect = _PAGE_PROTECT;
-+		write = _PAGE_WRITE | _PAGE_DIRTY;
-+		noexec = _PAGE_NOEXEC;
-+		invalid = _PAGE_INVALID;
-+		mask = PAGE_MASK;
-+		def = pgprot_val(PAGE_KERNEL);
-+		break;
-+	case _SEGMENT_ENTRY_TYPE:
-+		protect = _SEGMENT_ENTRY_PROTECT;
-+		write = _SEGMENT_ENTRY_WRITE | _SEGMENT_ENTRY_DIRTY;
-+		noexec = _SEGMENT_ENTRY_NOEXEC;
-+		invalid = _SEGMENT_ENTRY_INVALID;
-+		mask = PMD_MASK;
-+		def = pgprot_val(SEGMENT_KERNEL);
-+		break;
-+	case _REGION_ENTRY_TYPE_R3:
-+		protect = _REGION_ENTRY_PROTECT;
-+		write = _REGION3_ENTRY_WRITE | _REGION3_ENTRY_DIRTY;
-+		noexec = _REGION_ENTRY_NOEXEC;
-+		invalid = _REGION_ENTRY_INVALID;
-+		mask = PUD_MASK;
-+		def = pgprot_val(REGION3_KERNEL);
-+		break;
-+	}
-+	if (flags & SET_MEMORY_RO)
-+		val = (val & ~write) | protect;
-+	else if (flags & SET_MEMORY_RW)
-+		val = (val | write) & ~protect;
-+	if (flags & SET_MEMORY_NX)
-+		val |= noexec;
-+	else if (flags & SET_MEMORY_X)
-+		val &= ~noexec;
-+	if (flags & SET_MEMORY_INV)
-+		val |= invalid;
-+	else if (flags & SET_MEMORY_DEF)
-+		val = (val & mask) | def;
-+	return val;
-+}
-+
-+static pte_t pte_apply_flags(pte_t pte, unsigned long flags)
-+{
-+	return __pte(pgt_apply_perm(pte_val(pte), flags, _PAGE_ENTRY_TYPE));
-+}
-+
-+static pmd_t pmd_apply_flags(pmd_t pmd, unsigned long flags)
-+{
-+	return __pmd(pgt_apply_perm(pmd_val(pmd), flags, _SEGMENT_ENTRY_TYPE));
-+}
-+
-+static pud_t pud_apply_flags(pud_t pud, unsigned long flags)
-+{
-+	return __pud(pgt_apply_perm(pud_val(pud), flags, _REGION_ENTRY_TYPE_R3));
-+}
-+
- static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
- 			  unsigned long flags)
+@@ -473,20 +472,12 @@ static int module_alloc_ftrace_hotpatch_trampolines(struct module *me,
+ 						    const Elf_Shdr *s)
  {
-@@ -108,20 +171,7 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
- 				return -EINVAL;
- 			goto skip;
- 		}
--		if (flags & SET_MEMORY_RO)
--			new = pte_wrprotect(new);
--		else if (flags & SET_MEMORY_RW)
--			new = pte_mkwrite_novma(pte_mkdirty(new));
--		if (flags & SET_MEMORY_NX)
--			new = set_pte_bit(new, __pgprot(_PAGE_NOEXEC));
--		else if (flags & SET_MEMORY_X)
--			new = clear_pte_bit(new, __pgprot(_PAGE_NOEXEC));
--		if (flags & SET_MEMORY_INV) {
--			new = set_pte_bit(new, __pgprot(_PAGE_INVALID));
--		} else if (flags & SET_MEMORY_DEF) {
--			new = __pte(pte_val(new) & PAGE_MASK);
--			new = set_pte_bit(new, PAGE_KERNEL);
--		}
-+		new = pte_apply_flags(new, flags);
- 		ptep_replace_kernel(ptep, new, addr);
- skip:
- 		ptep++;
-@@ -172,28 +222,6 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
- 	return 0;
- }
+ 	char *start, *end;
+-	int numpages;
+ 	size_t size;
+-	int rc;
  
--static void modify_pmd_page(pmd_t *pmdp, unsigned long addr,
--			    unsigned long flags)
--{
--	pmd_t new = pmdp_get(pmdp);
--
--	if (flags & SET_MEMORY_RO)
--		new = pmd_wrprotect(new);
--	else if (flags & SET_MEMORY_RW)
--		new = pmd_mkwrite_novma(pmd_mkdirty(new));
--	if (flags & SET_MEMORY_NX)
--		new = set_pmd_bit(new, __pgprot(_SEGMENT_ENTRY_NOEXEC));
--	else if (flags & SET_MEMORY_X)
--		new = clear_pmd_bit(new, __pgprot(_SEGMENT_ENTRY_NOEXEC));
--	if (flags & SET_MEMORY_INV) {
--		new = set_pmd_bit(new, __pgprot(_SEGMENT_ENTRY_INVALID));
--	} else if (flags & SET_MEMORY_DEF) {
--		new = __pmd(pmd_val(new) & PMD_MASK);
--		new = set_pmd_bit(new, SEGMENT_KERNEL);
+ 	size = FTRACE_HOTPATCH_TRAMPOLINES_SIZE(s->sh_size);
+-	numpages = DIV_ROUND_UP(size, PAGE_SIZE);
+-	start = execmem_alloc(EXECMEM_FTRACE, numpages * PAGE_SIZE);
++	start = execmem_alloc(EXECMEM_FTRACE, PAGE_ALIGN(size));
+ 	if (!start)
+ 		return -ENOMEM;
+-	rc = set_memory_rox((unsigned long)start, numpages);
+-	if (rc) {
+-		execmem_free(start);
+-		return rc;
 -	}
--	pmdp_replace_kernel(pmdp, new, addr);
--}
--
- static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
- 			  unsigned long flags)
- {
-@@ -221,7 +249,7 @@ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
- 					return rc;
- 				continue;
- 			}
--			modify_pmd_page(pmdp, addr, flags);
-+			pmdp_replace_kernel(pmdp, pmd_apply_flags(pmd, flags), addr);
- 		} else {
- 			rc = walk_pte_level(pmdp, addr, next, flags);
- 			if (rc)
-@@ -264,28 +292,6 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
- 	return 0;
- }
+ 	end = start + size;
  
--static void modify_pud_page(pud_t *pudp, unsigned long addr,
--			    unsigned long flags)
--{
--	pud_t new = pudp_get(pudp);
--
--	if (flags & SET_MEMORY_RO)
--		new = pud_wrprotect(new);
--	else if (flags & SET_MEMORY_RW)
--		new = pud_mkwrite(pud_mkdirty(new));
--	if (flags & SET_MEMORY_NX)
--		new = set_pud_bit(new, __pgprot(_REGION_ENTRY_NOEXEC));
--	else if (flags & SET_MEMORY_X)
--		new = clear_pud_bit(new, __pgprot(_REGION_ENTRY_NOEXEC));
--	if (flags & SET_MEMORY_INV) {
--		new = set_pud_bit(new, __pgprot(_REGION_ENTRY_INVALID));
--	} else if (flags & SET_MEMORY_DEF) {
--		new = __pud(pud_val(new) & PUD_MASK);
--		new = set_pud_bit(new, REGION3_KERNEL);
--	}
--	pudp_replace_kernel(pudp, new, addr);
--}
--
- static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
- 			  unsigned long flags)
- {
-@@ -313,7 +319,7 @@ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
- 					break;
- 				continue;
- 			}
--			modify_pud_page(pudp, addr, flags);
-+			pudp_replace_kernel(pudp, pud_apply_flags(pud, flags), addr);
- 		} else {
- 			rc = walk_pmd_level(pudp, addr, next, flags);
- 		}
+ 	me->arch.trampolines_start = (struct ftrace_hotpatch_trampoline *)start;
+diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+index 062b2b5325af..0cac76ddb700 100644
+--- a/arch/s390/mm/init.c
++++ b/arch/s390/mm/init.c
+@@ -338,6 +338,13 @@ struct execmem_info __init *execmem_arch_setup(void)
+ 				.pgprot	= PAGE_KERNEL_ROX,
+ 				.alignment = MODULE_ALIGN,
+ 			},
++			[EXECMEM_FTRACE] = {
++				.flags	= EXECMEM_KASAN_SHADOW,
++				.start	= start,
++				.end	= MODULES_END,
++				.pgprot	= PAGE_KERNEL_ROX,
++				.alignment = MODULE_ALIGN,
++			},
+ 		},
+ 	};
+ 
 -- 
 2.53.0
 
