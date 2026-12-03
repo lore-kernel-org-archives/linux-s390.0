@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325573;
-	b=kekFhEyoLCg9/N3VHqZvai3gZDFFdofYId7/7DttHm0uhGoC2lHrPH4DQNhc/hFJxlGQ
-	 ShaMX1dZSz86SuXwrfoVCcuZbuGAj2MXCrILaXijt3r9eJkQ0SuSdGYUhgMRdh2WgtG23
-	 SYbIHbb8m0nNdpTn4VyTZqrUKJwBuXfWX0lekRbN6CDlflvBrrwhDdy9a5ZmRXT3g13dZ
-	 5adkwRRa0H/uqVL2E7oat3JS1zVwrRkCmcc03SKAXHFm92WCub0ukoce9aufwB7HnkXFj
-	 qP/BmouGbVn4/yVMQSQVr8eo7EIiAM5A/dyA9Tx49np1vCfwN/2OJLlPLufGBny3Z7Q==
+	t=1796325595;
+	b=rRIul7dLAxiliAzqNuVzqtjb4xWlJqySIH9jc95rpybbzydbxe5Yc6Hv0IchuW4zlqpF
+	 mCw8zkToFhwHF2/1fWXNMm8lW+E2juK9kj59/xJMlDWHOXahi6mcJGLLsQPnjRa67g1Hs
+	 u9u1A0+gh6TFQ0GJWvWZc2UoxRCER/LKkbBAGLcyGVy8bhTjob/Bv8mNEvhJX98YxqOC5
+	 3g77YoSavEzxN5k32aJcsZoUXSzQhEFD5UrDE0BJ9766drpzgT4TaO3Dl4WnWEFK9g1uf
+	 mm5r1q0NZIjRnOY/5c7Y12OEeQfzYM8gjEtwmSBV1bVaobbF2Rg71wiSfuOpCsKgn8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325595;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=+1BaYi3pBy+bU4syX7UW0KCuBK1S1qaIE0BC0JDfSBQ=;
-	b=sI1wuzQAznHKxLkKw38YfZvfC/2CQpuqtub17c0iROn0vsDvVuKv5FgsRfBdPpn0uEeh
-	 BFC+T1YQQdObeioJFqtiiP5sXyqggX3qCVyw2s1wLinz3YRFMwuC9pnrjWvkefpiOjysJ
-	 z0kkCg0hb0eYJsb5HMvEwl5rah67ZoeElRG9R1Em7DWfjr1ifuLqvqWR5Eyqp7blvj1QW
-	 BBs3klIzc1SIbSTPawLGUxJ0H8tkAUuRJ2PKPxg5asULrJ3ZRVI5wS09ALREc97kLlnUZ
-	 3MifiXGtSFpsf+nlJAqRUlRWo12Hg0rtNMhMWpA9VMlbgk7xHA2z5MHg3Av0PGQAMeg==
+	bh=uvsFbzGRzDM3GLJpkObiCbgWyuJPq+uO9W4Akfor47o=;
+	b=dNRKzmVCe3AvAhKdrliYoxhFMaqW2Q6K0T48uccub0Tr0osOu+5qJtSFDJ1wCqsK3cQ9
+	 J5EsA7q7uydKb9uVCmVMs6JtFogZAi55raJ40Kk5abc8P8IYzRR4LpFo7XKapS7xhc9OH
+	 mB7UcnhPTeOLAkVZTAuBF+CYOby2PidUSJ5oUzW3f33pcVO5gK//pDD+CxC8Cwf+3sCkj
+	 gee/T6wN0OVsu5ue0GD/T2nZ7voUEglUvmVxZ1q3vFF0GCXp8VXubpp5iQNt10tmkXP5n
+	 mqZhvjDClCIyJctg6IMbcKKxy/x30Wk3fGAIp6pPZ0l/41IfwB6GHn6Hz4+lFzYo5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=HNUtC1cR;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="O/fsNtrU";
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7840606A68F;
-	Thu,  3 Dec 2026 19:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7840606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFD3606A33F;
+	Thu,  3 Dec 2026 19:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFD3606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=HNUtC1cR
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=O/fsNtrU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+1BaYi3pBy+bU4syX7UW0KCuBK1S1qaIE0BC0JDfSBQ=; t=1796325571; x=1797189571; 
-	b=HNUtC1cRv8b57Ad33shEPU+gGuV8VHSYEuSgxq5zB+2Jnc2q14h36YIrwfxKYXyaSO8mT43qVGd
-	tSc/ILTvu7n2kvK4i7YxbWDdthOAMwP6jdF+roVKz5yzPdzEkRpL6Qq9nbfzovST9vXKmB40uVRMX
-	Mq67mEZTpBx3MjCKIzmlSuyha8S3U7EbfAdz+szSGCwXSTQa1SZddJLwCFAjfFTz3QL5/G/eXYDMO
-	gkCXwQYyM+B966SX+Uu8hFg9eC+u2sWKpFIZky3jCNBP5Sms0k3vyrssGV0NVscpz3daS7+J7p2sg
-	yVLTOyGTCInDelSNVhrj6bHty9SFwAX/fFkw==;
+	bh=uvsFbzGRzDM3GLJpkObiCbgWyuJPq+uO9W4Akfor47o=; t=1796325589; x=1797189589; 
+	b=O/fsNtrUFvalBJ4KB2G0qrrUvq24yd9Y654YCrxs5BW9z7YGREdgedkIfMmKnxux7JXCqgCH84x
+	QAibmtomBjLTxo8hSm9E9Arn2LdqFqqTeHefhVD/Pk7Mgij4EbAgzX7XlF68678u40JWULadXXQiT
+	/L3MjCOp2bKa84Cev9zSknj7whspmclu0MK/T1YBN0zvkdJoX/vj2IbMmHEbIi/JnGjpxChTIlxLB
+	Lvrudyrk1ZBrhugZ0PCh0BU2YvUWe1fG2te9av8SnEymntt0ETG+yDOsl2ZcXdfJLuI8Urx/eGDpi
+	yi/7x+ZkkHfnXhMk+k+m5GPI+MitkGxph3Bg==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCL0-0028Iw-U9;
-	Thu, 03 Dec 2026 14:19:27 -0500
+	id 1xZCLJ-0028Iw-3t;
+	Thu, 03 Dec 2026 14:19:45 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:40 +0530
-Subject: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
+Date: Fri, 04 Dec 2026 00:46:41 +0530
+Subject: [PATCH 09/14] leds/trigger/cpu, hotplug: Update name & callbacks
+ to match their hotplug states
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -128,13 +128,13 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 
-The APLIC direct-mode driver registers its CPU hotplug callbacks at
-CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+The CPU LED trigger registers its CPU hotplug callbacks at
+CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
 This is misleading because the 'starting' suffix denotes the earlier,
 interrupts-disabled STARTING section, and not the ONLINE section.
 
-Rename it to "irqchip/riscv/aplic:online", following the naming
-convention documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "leds/trigger:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
 Also, rename the registered CPU hotplug startup and teardown callbacks
 to match the states that they are associated with.
@@ -142,47 +142,43 @@ to match the states that they are associated with.
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
+Fixes: 73c1b41e63f0 ("cpu/hotplug: Cleanup state names")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
-index bfd11a884316..2b58db452824 100644
---- a/drivers/irqchip/irq-riscv-aplic-direct.c
-+++ b/drivers/irqchip/irq-riscv-aplic-direct.c
-@@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
- 		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
- }
+diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
+index 679323c2ccda..5e3cb6c98843 100644
+--- a/drivers/leds/trigger/ledtrig-cpu.c
++++ b/drivers/leds/trigger/ledtrig-cpu.c
+@@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
+ 	.ops = &ledtrig_cpu_syscore_ops,
+ };
  
--static int aplic_direct_dying_cpu(unsigned int cpu)
-+static int aplic_direct_cpu_offline(unsigned int cpu)
+-static int ledtrig_online_cpu(unsigned int cpu)
++static int ledtrig_cpu_online(unsigned int cpu)
  {
- 	if (aplic_direct_parent_irq)
- 		disable_percpu_irq(aplic_direct_parent_irq);
-@@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+ 	ledtrig_cpu(CPU_LED_START);
  	return 0;
  }
  
--static int aplic_direct_starting_cpu(unsigned int cpu)
-+static int aplic_direct_cpu_online(unsigned int cpu)
+-static int ledtrig_prepare_down_cpu(unsigned int cpu)
++static int ledtrig_cpu_offline(unsigned int cpu)
  {
- 	if (aplic_direct_parent_irq) {
- 		enable_percpu_irq(aplic_direct_parent_irq,
-@@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
- 			 * interrupt on all CPUs
- 			 */
- 			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
--					  "irqchip/riscv/aplic:starting",
--					  aplic_direct_starting_cpu,
--					  aplic_direct_dying_cpu);
-+					  "irqchip/riscv/aplic:online",
-+					  aplic_direct_cpu_online,
-+					  aplic_direct_cpu_offline);
- 		}
- 	}
+ 	ledtrig_cpu(CPU_LED_STOP);
+ 	return 0;
+@@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
  
+ 	register_syscore(&ledtrig_cpu_syscore);
+ 
+-	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
+-				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
++	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
++				ledtrig_cpu_online, ledtrig_cpu_offline);
+ 	if (ret < 0)
+ 		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
+ 		       ret);
 
 -- 
 2.43.0
