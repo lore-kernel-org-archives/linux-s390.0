@@ -1,109 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312621;
-	b=u2u8HhbIeo1ZEycMiSJdI5juNvm4DCOcr8aQmRs1KbY2x5FDHpKocxB5HDQYIK+jXRRJ
-	 C63lfGTBLVY5SvPBXEkithDTlE3q74Icg4a5i+osPfdygE6OVQSg5CG7G4p03LRwrgr+g
-	 WTn5rmh3KZLntCYTN+IU8Mp/vZYynubK2LNRvqmsjahOjytvrMnR66Gnom0BOPyapg08g
-	 6EKr1O3k5RZtbJXjBvnw4MCLCw1POhLRKhwr9KQeg0Q/+UUM/FsH+W7KkcqQpqqr26mYh
-	 dSKUNaqvIV4B6ePK0uh8yXpAmfNNEFggTH1MKGZd5pDWiyME1OXgzbDViP+dQznMCeQ==
+	t=1796312793;
+	b=heakNM5mr3P2aI053WwtYnM/1M0JPUTcN8KShRGigNYHe1hr/v3R7DOM7V+p+TOMNT3v
+	 JCDQWEjlbsSriWVM47iGr9DgLrljv3EG3rW1Ns3RIDh+JmqT4h3vJPR3bmVRFObhKm7uQ
+	 aQTdWkNVRpJb575wQyWHHImqWsua26ikGWhztnxNaU5oPyAmVU19uQF4IpVk0wIkVU9ac
+	 Sk+wVrJi7MszAioQbO39+c71ErUkg7xQoXyPhG0ECra38Jhhfp48z7wDOlRwTHIUoqmLh
+	 NQaEI4VrJT0Psnu/R69HdL216Ez2iimhx/M3wNFHKn57poj3AXVDKG9JNQmZquI6itQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312621;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
-	b=OUsVNpbk14S9gdmbD4NemLElbPRcBuy8ILNvIAWAA+0cd44SIrZKfHAFwQRjGZXiiAbb
-	 Qs+YndYXhdvOJXdHFeaqk1uiIGNUHLHgB9uI5QvNM31C9OQegrLQv4QBQx6btkQQQLtkg
-	 ubE2grN7fy42ay9DymvWDpzGe7IDeqmFxkoZviK6lHUS//8JbcTnJQ6A7G2UY3R7MnWm+
-	 nr3e4GEQICugzpIU6z78CRLbfn+cCxBmK/Kr0VWqIWl182MhodROv9DKAACLI9EKlGEai
-	 U23BSaeDJ3mpCW3yGK2duQL+MzDH94Oug1k9bmqD1OJS7I2P8ZJwkqbNjx23f1y5tRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312793;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
+	b=SDdFoRYiVCXq3BIf61AxGWbTPUqOxs8c/YdD3UDkQ1O7Q0Neg6YfkvP4DYVwJQEFn/Dc
+	 v94yMRcbbNhb4bnqc2ACzQYJ3QLF5khze3j4tvbj0eRADxMuofl+5M2CKLudanmOmuUcw
+	 kJS982IGsCvZZo9lgC1oRdihuZJ/t7xtv1U/Qtb1M51JMdBSfjPMZJQ7P0KsGWzwbMkwR
+	 y9l+ip4EZ0nhxLlX3pSs1WYJMjoju0BD58hLbuZ4Lr80J8rAFh1F98hh7IrDKaBfHkAcg
+	 3RTSwdCkUlQeIUcCNFP8hhmMYWdYywER7GDz6UVPnmaycmomtGZCl8JoqS8gyPc3q/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvuqyuE4;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B8D606A322;
-	Thu,  3 Dec 2026 15:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B8D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 191C5606A32D
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 15:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 191C5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
-	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
-	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
-	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
-	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
-	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZ8xd-00000002DVm-3LRG;
-	Thu, 03 Dec 2026 15:43:05 +0000
-Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
- WARN() in __cpa_process_fault()
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:43:05 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvuqyuE4
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b589050416so8128948c88.0
+        for <linux-s390@vger.kernel.org>; Thu, 03 Dec 2026 07:46:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796312792; x=1796917592; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
+        b=BvuqyuE4ULQKBw3kZWhe3yTbHb6aknS6n/PiSr4AYCjXIovT3+wh0VinGAZ3nNJ62o
+         UAfQEpNJkOd5TA+ZOTCt+tZI2V2fJNwUvmCr2B3Wt2c3qvqCHO850uNTPPsgztNx9XDd
+         Y6ESHg6pTL9yc12KpFD04pj1CF46YWJVYGHKZqHFg/zK+PN1XG/bmyXuIZYAh+1r5VSS
+         fDgIGFWMW91y0O5Ncx4tnsv3HQW58mo4jYxy/zIi73WCZueNh1gLbD4Z+x+VFQk+jXYq
+         ZxdQeFGH2rhdgTckWQ2LxGfnNrqqgmmKNjiNxMkFsp5g96C12VjHhrgOO1zY4QZ6c7Fw
+         Bf2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312792; x=1796917592;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
+        b=uKhbKpukplODwKzKWrDwN+O9iLgf+v8Xh605s2vrPxpjHmr7XvFbGbtZfQ/rydC0X5
+         tH5t5uMYUVJyzhl0CkL3tIA+cmg0iGR3UIzwOsMRAeiAX3MqS48OXHBD2FXPgk8LpPFg
+         cklJpkdA9v79bkX6/vYGuIicf7UipInWoMRTzZ92t/2WwhmY67yzT/DsRwyQ73b6JJJ8
+         RPO5co8Z/fHcjrBOLapumZjJG6TkVCGl+GK4e2QzZK2gzEeghhxI93RJ7jhIKjS1DtzP
+         3V5Gfs4CBWRIBjaVhyRiN14mXc37jF35dsk82HtoRK+RBPONDD4TFvBq4ln9ZK0a1nDS
+         JcuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMev6kmGjG7gQIbU4F5JOittSf2EZD/gGJrtW/3/9NCun9PVb9pzR2zQi2D6OVm2+f5FrbxVp/M7ku@vger.kernel.org
+X-Gm-Message-State: APuU4Z8L/tH+7pRcEnKJrgv07zalUZUnlthn1UUx0/HC5hMr9bhjaLuV
+	XXK0vzWHXpm6EKMGbuDTyuyCPbQIiQ2SS49PRcK0lcJ7qQE2OuTWp/tw
+X-Gm-Gg: AZFdTZd+qu5pboKNdZR5yFNg+K5AtLzgcH4cZIJcgy41YJEazDWnJdfljWmaRiU8PJo
+	NnF4GrQKsQOYAmSk+lyIwJXZosBEBpuLMX6l1/RFyhzilFRZP6VOkIYBqtq2M/vUIHKtHuvAT1r
+	TkorAtx/Pc+iDfncaioqe18632SnLjbbpgHqx1mq0x9u7RvFlzaBLToAlfako0g+PAGOZmLleVS
+	hOn/BFRzthK5pn2u7ZmMdwbwYqlY0emQdOwZSkViA0TJ5TUPTKE0LUI1iEhLDR0nWv+UUUcnPhE
+	EJoIvGpnW76E1QyOYF3uAxvbkfQPyDWosUiNgHdKPqD2boYzv4sqBn1YnCqyc9e1H7LsSv+tNYS
+	aOfCZslM8KOe7cPIP0HHhmSFx9WBzgt6RqNvK66ZYrES0rC95w2Co4bRa62KeAoB3Njsa4QHGO3
+	KTsQPLIgSxN280QT3dZTSEn8xn5nkZcukP/jT1f58EdoybtPgr7457mVTJU0ej9oiTevMQSYbqC
+	/RTgjMoYjO8jlEauWmxAh/tPEHyWr9Bhllq7FPXfkc6iZhUhciJddvzutE+ftrLCepVSkOqvG2S
+	DlSdXx/OqXgLTnkmwkvLuN+TILz6JlWfcDGmI5ioAX5FuTwHxGLabTbjZ0UtL2awolL6Kc9L2iU
+	ZA/t6Tl36I4xPz44v4w==
+X-Received: by 2002:a05:701b:4555:20b0:1b5:2988:eba7 with SMTP id a92af1059eb24-1b556947286mr44177913c88.41.1796312791969;
+        Thu, 03 Dec 2026 07:46:31 -0800 (PST)
+Received: from zorinLS.. ([2804:19c:2591:7000:8394:f950:9202:6c9b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm100649483c88.2.2026.12.03.07.46.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:46:31 -0800 (PST)
+From: Ermenson Junior <ermenson.sec@gmail.com>
+To: mjambigi@linux.ibm.com,
+	alibuda@linux.alibaba.com,
+	dust.li@linux.alibaba.com,
+	sidraya@linux.ibm.com
+Cc: tonylu@linux.alibaba.com,
+	guwen@linux.alibaba.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH net-next] net/smc: serialize the server establishment phase per peer, not globally
+Date: Thu,  3 Dec 2026 12:46:23 -0300
+Message-ID: <20261203154623.1442206-1-ermenson.sec@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <d2e182df-d48a-4835-83e7-080d211d634e@linux.ibm.com>
+References: <20261202131243.664308-1-ermenson.sec@gmail.com> <d2e182df-d48a-4835-83e7-080d211d634e@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -113,17 +112,61 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> WARN() prints its message at the warning level, so the KERN_WARNING
-> in the
-> format string is redundant.
->=20
-> Drop it.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Hi Mahanta,
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+A duplicate link group is harmless for correctness and not free in
+resources, so I took your preferred route. v2 drops the hash.
 
---=20
-All Rights Reversed.
+Correctness: the ACCEPT carries ini->first_contact_local, and the client
+side of smc_conn_create() then takes its "create new link group as well"
+path, so both ends stay symmetric and no decline is sent. The
+SMC_CLC_DECL_SYNCERR case below it is the mirror, server reuses and client
+wanted new. Several groups per peer is already reachable too, since for
+SMC_SERV the reuse condition refuses a group at max_conns or with a full
+rtoken bitmap. And smcr_lgr_match() already compares the link's peer_gid,
+so a peer varying its GID gets a fresh group with or without my patch.
+
+Resources: lgr_cnt is a counter and not a cap, and an idle server side
+group is held SMC_LGR_FREE_DELAY_SERV, 600 seconds, before
+smc_lgr_free_work reclaims it. A multi-port peer falling back to v1 pays
+double for ten minutes of idleness. Small, not nothing, and a behaviour
+change nobody asked for.
+
+The Sashiko bot's finding on this thread is also correct, and v2 removes the
+function it was about. For the archive: smcr_indicated() is true for
+SMC_TYPE_R, which is 0, so it is true for the reserved zero typev2 of a v1
+proposal, and smc_get_clc_msg_smcd() then returns prop + 1 unchecked
+because its guard only fires for smcd_indicated(typev1). The key mixed in
+IP prefix bytes. It is a wrong-field read and not out of bounds, since
+max_offset is computed inside struct smc_clc_msg_proposal_area.
+
+v2 makes a link group that is still establishing findable, so a second
+connection of the same peer defers to it, and the mutex no longer spans the
+CONFIRM wait. It still covers smc_lgr_create(), which is needed: until the
+list_add_tail() there the group is not on smc_lgr_list. Deferrals are
+bounded by a window of two CLC_WAIT_TIME, which is wider than the longest a
+link stays in SMC_LNK_ACTIVATING, so the create-anyway fallback is not
+reachable at today's constants. One second of margin.
+
+One thing v2 does not fix, since I claimed otherwise in v1: after the retry
+joins, smcr_lgr_reg_rmbs() runs under the mutex and starts with
+smc_llc_flow_initiate(), which sleeps while the first peer's ADD_LINK flow
+is active. Unchanged by this series.
+
+It grew to four patches. Taking the whole of smc_listen_rdma_finish() out
+from under the mutex lets a joining connection of this peer block on
+rmbs_lock or llc_conf_mutex with no timeout while holding it, waiting on
+the first contact's add-link flow. The Sashiko bot raised that loop on v1
+as pre-existing and it is unbounded, so patches 1 and 2 bound it and come
+first. Patch 3 fills the peer gid and mac at creation, which patch 4 needs.
+
+Unrelated peer's connect during a silent peer's handshake went 4397.8 ms to
+1.5 ms. Your v1 control does not work here and the series notes say why.
+
+v2: <20261203153514.1440337-1-ermenson.sec@gmail.com>
+
+Thanks for the review.
+
+Ermenson
