@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295887;
-	b=wcRCMVviKRlQc/KvB+z0nEMy2WuG+3AjbMrv908+LrsQKd/WEEg4uU5BB6bdhqbZ08Yk
-	 gHUOzUSRS10Jb59RErYyF8xrGmHeLg9aUeMbCp01lIJ3S3kA2cAFgwBLB3iTKrCSzr/xu
-	 kvDSkbrv4h2PvqODUZjFV4Wz5dxrIVdjXhYWg2cUzvwCdsy1xYpnP4wBDGNa/ifk1Xoca
-	 xCnvl0lcEIP3H5D5R77xlR1HFeGdSUevZ/IvyFV9vah+nAUqssTQwOfTPvbWJv78Y9ZMY
-	 6mlEmGX9qfGxO2DivuKYsiE1yiPJA/gmm1Vql+PkcaENRu4ZYMmgAG8ioFJ6Xbj5c9A==
+	t=1796296150;
+	b=QsRoMECcHamDo9Q+qYxoFPidY9YLIF6KIvYv4VD3a/G2TA9ci3ulVgJuygvMEDbtXf0W
+	 kaMKLv1K/kEnNV4UPOn9nPI3IRKr/TCSSc05Z56F8FBDtDdmY4zcKI0eHerAIIb1b5PcT
+	 1d9KHIzdaDl75Ncd3rk23dbo3IkfStMz7tceUvPAnoosGAXy2f4DW45tA3nkORFnldypp
+	 V48n7lVcvFxLEosJSxrFxjlf8MwRHPhrgFeXiHU1Ynk1qLlHbY/eCwWdvIB5Jwl36h7DT
+	 iLWMzFoarGVZGJxCmTil4Dilm7P3sjkSqr1dVIj6+ANalJ1YO9wSjcELHHlzW3pt4qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296150;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SKUdENSrPrcnkrgS63bkt4t32R97zQHWiZQpxCuJ4F4=;
-	b=uDP6pKNYo5XfvcKSvguwrPqZUa0STK18czs2yHKor1Jak38l0C0zcjt1ebbCIr9v2pJo
-	 xSwYjdYweSe7ix31QW9COP/ZKM8Rsi8I6bPeh7K0N0aM8Zug8hcD6N7YenbrlQlfv8NK/
-	 6p7iPAm8CinQ0XMz8qP3bSKQUYDKUvKmPSmfYngVg6ut6KSKV0uZzdD+QpxHuMDGAup+z
-	 wN8VgTyq/rZpHw04kRcsFIQ9mTregJpYGLCc8dOz6ntUHjAvR8VwZiwlSldXb3g/t3GWN
-	 OwM78ZpHe50wGbNxsBAPxOdZQnn/X5fqzBpdxeq7tPdoDxDQ4rveTn+LKxuZsH0Eodg==
+	bh=Hnfny1ZqdRXraUBH4qoc0zJ6Ha7h+M+dSgUi8+x+ygs=;
+	b=1MxqxNqDNORvs/NH9UmjKh0Crnyd+q71oC1fyrCycASphd5KlyJ306D/LilktHNN74JP
+	 meuSIoogkUx4ZVuG3TI1Fk3CopePlHwnEGKG+46LPpHMCsBWkeqcpqxf12JmwbifyNKzQ
+	 UdzpIhTRCgD7qHvrOIqbHcYADlkaKAFpTINDpRMmcQX+LsHNcz70O5Hhrl5b8hare7zn/
+	 ZNmkso/hGFS2nkBZCy0Xc/sUha/ntHgJXk9hQlso9DLBuDAlWkla2gt0o158DoxDwRsaU
+	 GKqAUpt4Z0/0+olpDuHRXeXezb2Me6yH4SuWCr46BslUe59TJfR5dewIzgOdcqa2CiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3iYqpxQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBR6zNkg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E873606A32C
-	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 11:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD58D606A322
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 11:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3iYqpxQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000741F00893;
-	Thu,  3 Dec 2026 11:04:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBR6zNkg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0E151F000C1;
+	Thu,  3 Dec 2026 11:09:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295887;
-	bh=SKUdENSrPrcnkrgS63bkt4t32R97zQHWiZQpxCuJ4F4=;
+	s=k20260515; t=1796296150;
+	bh=Hnfny1ZqdRXraUBH4qoc0zJ6Ha7h+M+dSgUi8+x+ygs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D3iYqpxQ4spMwnF1NKkREeapC3czlTFDyzQsWL+1U3WR8lS+/P5fTqey8TaPstSlL
-	 yTR9PdqHaH+hrYfd8P78TsH4wE5YxzCrhE2DAQBG0HsTpoBLNQln3k9PeGCPMxV/MK
-	 P288ye91jKZ4cpb1BBixihmmn3q9VCdPo3RyF+1CUSPPtr0My21zHGnjgfMzJtEfIv
-	 hT2TBizTTHKahQUdk1GKbODaE+KyvWy8dTrs74C5RBMciUMWVa93gzyr99ruZvdGZJ
-	 besNEm9iHnyCQKKmBTV900GHwyBjd4jZ5cc4rNj6kRu9ElFWafM9fF0Qam3vm/dxLf
-	 LOA7y5qAoHTyg==
-Message-ID: <sashiko-outbox-247642@kernel.org>
+	b=KBR6zNkgEGiHHHO+Hbmy4eFVsrOwoLLhpEk5JfAoaW5/igtqKcJ0HVzav5hDHa2J4
+	 Ze5IIqgC3iRuTzy8eK712T5Iqg1fBVW/2shcwEgLwIhSvB+UO+wNOwxAdYMFkprBkA
+	 yEDd/mdiyu3X2ayXD5Zu8QNtAFZuBLD3MAGPrhYqtAfnxmE+Y13Re3ZKmDM2qrPgkE
+	 zcsQcICV7zsxgL96wDPsjUedtIbO+K6BeHVmXKGtcHgLTa1JlhWT9Mx616ocPysHW8
+	 VWJMmOWpSmxVLzjmSSxhaEyC5Q0uExZtqSChatCxYNghpt966zy/ZmboO7qIQffzhu
+	 etOO45OwLft/Q==
+Message-ID: <sashiko-outbox-247646@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/17] s390/execmem: Add EXECMEM_FTRACE range
+Subject: Re: [PATCH 17/17] s390/execmem: Enable EXECMEM_ARCH_ROX
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Heiko Carstens" <hca@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203103345.1206548-17-hca@linux.ibm.com>
+In-Reply-To: <20261203103345.1206548-18-hca@linux.ibm.com>
 References: <20261203103345.1206548-1-hca@linux.ibm.com>
- <20261203103345.1206548-17-hca@linux.ibm.com>
+ <20261203103345.1206548-18-hca@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:04:46 +0000
+Date: Thu, 03 Dec 2026 11:09:09 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,92 +61,99 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] s390/execmem: EXECMEM_FTRACE skips set_memory_rox()
-  direct-map alias update
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] s390/execmem: zero-sized EXECMEM_FTRACE alloc corrupts ROX
+  cache maple trees
+- [Medium] s390/mm: change_page_attr_alias() shatters direct-map PMDs on
+  ROX cache refill
+- [Low] s390/execmem: commit subject references nonexistent
+  EXECMEM_ARCH_ROX
 --
 
-commit a1342c4b90743d50be481c2d40f949a00ca93131
+commit 6a59e81aa86e998734bf155ab53f0430bb991904
 Author: Heiko Carstens <hca@linux.ibm.com>
 
-s390/execmem: Add EXECMEM_FTRACE range
+s390/execmem: Enable EXECMEM_ARCH_ROX
 
-This commit adds an EXECMEM_FTRACE range with PAGE_KERNEL_ROX protection in
-execmem_arch_setup() and removes the explicit set_memory_rox() call from
-module_alloc_ftrace_hotpatch_trampolines().
+This commit selects ARCH_HAS_EXECMEM_ROX on s390, adds
+execmem_fill_trapping_insns(), and enables EXECMEM_ROX_CACHE for
+EXECMEM_DEFAULT, EXECMEM_KPROBES, and EXECMEM_FTRACE when EDAT1 is
+available, while defining EXECMEM_BPF and EXECMEM_MODULE_DATA as writable.
 
-> diff --git a/arch/s390/kernel/module.c b/arch/s390/kernel/module.c
-> index 8538d8b53a322..5ad84066aa11c 100644
-> --- a/arch/s390/kernel/module.c
-> +++ b/arch/s390/kernel/module.c
+> s390/execmem: Enable EXECMEM_ARCH_ROX
+
+[Severity: Low]
+This isn't a bug, but the subject names EXECMEM_ARCH_ROX instead of
+ARCH_HAS_EXECMEM_ROX.
+
+> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+> index 0cac76ddb700b..139ca6461fc81 100644
+> --- a/arch/s390/mm/init.c
+> +++ b/arch/s390/mm/init.c
+> @@ -312,39 +312,70 @@ void arch_remove_memory(u64 start, u64 size, struct=
+ vmem_altmap *altmap)
 
 [ ... ]
 
-> @@ -473,20 +472,12 @@ static int module_alloc_ftrace_hotpatch_trampolines=
-(struct module *me,
->  						    const Elf_Shdr *s)
->  {
->  	char *start, *end;
-> -	int numpages;
->  	size_t size;
-> -	int rc;
-> =20
->  	size =3D FTRACE_HOTPATCH_TRAMPOLINES_SIZE(s->sh_size);
-> -	numpages =3D DIV_ROUND_UP(size, PAGE_SIZE);
-> -	start =3D execmem_alloc(EXECMEM_FTRACE, numpages * PAGE_SIZE);
-> +	start =3D execmem_alloc(EXECMEM_FTRACE, PAGE_ALIGN(size));
->  	if (!start)
->  		return -ENOMEM;
-> -	rc =3D set_memory_rox((unsigned long)start, numpages);
-> -	if (rc) {
-> -		execmem_free(start);
-> -		return rc;
-> -	}
->  	end =3D start + size;
-> =20
->  	me->arch.trampolines_start =3D (struct ftrace_hotpatch_trampoline *)sta=
-rt;
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index 062b2b5325aff..0cac76ddb700b 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -338,6 +338,13 @@ struct execmem_info __init *execmem_arch_setup(void)
+> +	if (IS_ENABLED(CONFIG_ARCH_HAS_EXECMEM_ROX) && cpu_has_edat1()) {
+> +		pgprot =3D PAGE_KERNEL_ROX;
+> +		flags =3D EXECMEM_KASAN_SHADOW | EXECMEM_ROX_CACHE;
+> +	} else {
+> +		pgprot =3D PAGE_KERNEL;
+> +		flags =3D EXECMEM_KASAN_SHADOW;
+> +	}
+
+[Severity: Medium]
+Does enabling EXECMEM_ROX_CACHE shatter 1MB direct-map PMDs on every cache
+refill?
+
+Each refill in execmem_vmalloc_rox() allocates a 1MB huge vmalloc block and
+calls set_memory_rox() on the 256-page range.  change_page_attr_alias()
+ignores vm_area_page_order(area) and updates the direct-map alias one 4KB
+page at a time.
+
+On the first page, walk_pmd_level() splits the 1MB direct-map PMD into 256
+4KB PTEs, causing 256 global crdte/cspg shootdowns under
+mmap_write_lock(&init_mm).  The PMD is never collapsed back, so a later
+vfree() in execmem_cache_clean() triggers another 512 per-page shootdowns.
+
+Updating contiguous direct-map spans at PMD granularity in
+change_page_attr_alias() would avoid both the split and the shootdowns.
+
+[ ... ]
+
+>  			[EXECMEM_FTRACE] =3D {
+> -				.flags	=3D EXECMEM_KASAN_SHADOW,
+> +				.flags	=3D flags,
+>  				.start	=3D start,
+>  				.end	=3D MODULES_END,
 >  				.pgprot	=3D PAGE_KERNEL_ROX,
 >  				.alignment =3D MODULE_ALIGN,
 >  			},
-> +			[EXECMEM_FTRACE] =3D {
-> +				.flags	=3D EXECMEM_KASAN_SHADOW,
-> +				.start	=3D start,
-> +				.end	=3D MODULES_END,
-> +				.pgprot	=3D PAGE_KERNEL_ROX,
-> +				.alignment =3D MODULE_ALIGN,
-> +			},
->  		},
->  	};
 
-[Severity: Medium]
-Does removing set_memory_rox() leave the direct-map aliases of module
-ftrace hotpatch trampoline pages writable?
+[Severity: High]
+Can a zero-sized EXECMEM_FTRACE allocation corrupt the ROX cache maple trees
+and cause a use-after-free?
 
-When EXECMEM_ROX_CACHE is not set, execmem_alloc() calls execmem_vmalloc()
--> __vmalloc_node_range() directly with PAGE_KERNEL_ROX and never invokes
-set_memory_rox().  On s390, direct-map aliases are only marked read-only
-in __set_memory() -> change_page_attr_alias(), so they remain writable.
+When loading a module with an empty __mcount_loc section (s->sh_size =3D=3D=
+ 0),
+module_finalize() -> module_alloc_ftrace_hotpatch_trampolines() calls
+execmem_alloc(EXECMEM_FTRACE, 0).  Previously __vmalloc_node_range()
+rejected size 0 and returned NULL.
 
-Commit "s390/execmem: Enable EXECMEM_ARCH_ROX" later enables
-EXECMEM_ROX_CACHE when cpu_has_edat1() is true, but systems without EDAT1
-still omit EXECMEM_ROX_CACHE while keeping PAGE_KERNEL_ROX and retain this
-regression.
+With EXECMEM_ROX_CACHE enabled, execmem_alloc() passes size 0 into
+execmem_cache_alloc_locked(), where addr + size - 1 underflows to addr - 1.
+That stores an inverted [addr, addr - 1] range in busy_areas while
+re-inserting [addr, last] into free_areas and returning addr.
 
-At this commit, skipping set_memory_rox() also defers splitting 1M/2G
-direct-map mappings until module teardown in vfree() -> vm_reset_perms()
--> set_area_direct_map(), where a page-table allocation failure can only
-trigger WARN_ON_ONCE() instead of failing module load cleanly.
+A subsequent allocation then reuses addr, and unloading the first module
+calls execmem_free(mod->arch.trampolines_start), overwriting live code with
+trapping zeroes via execmem_fill_trapping_insns().
 
-Calling set_memory_rox() when !execmem_is_rox(EXECMEM_FTRACE) would keep
-the direct-map aliases read-only when EXECMEM_ROX_CACHE is disabled.
+Rejecting size =3D=3D 0 in execmem_alloc() or skipping empty sections in
+module_alloc_ftrace_hotpatch_trampolines() would prevent this regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203103345.1206=
-548-1-hca@linux.ibm.com?part=3D16
+548-1-hca@linux.ibm.com?part=3D17
