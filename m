@@ -1,113 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332880;
-	b=XnyU+MeUXVfeKB2ZBfwNJ8U6NYz6LqTLzgIbT7yzIFKlJvEIfvuH8ChoitsyAwZTd3Dh
-	 K12hLgID3TL2akp5TyICmHe40sfuo7IcS97qeWbq8s/gfRY3QPm/uZoSK6RmI2qZuOaPv
-	 EHws8kG7rkSwtGorpiKgERHegCWBgPi5fgEoAz8eEbOPawHFbNKgDq3+b0JX9IsVq3lt4
-	 9HDcSiN2HmnZyLd7LKsl/TUNQVvaTD1tx4IxrHnVUWPml58bvt81phPBD7w+imgmTQ8fI
-	 CUuXyVc/6I5PjVJFCFeqQXqsWc5wlvy10ZPvhvh9ZkiIdLsGLOq5xlzxzAdl+dGjVlQ==
+	t=1796334335;
+	b=487wWw65jS5MxbUoStEySQfh4d/F7qiHhPkS7y2h1kcerP+d7S0myzJaNSNOEeN9EwD+
+	 XDeZ0WaxskKMgNm2U5h0ujfTkcIvg2YqwpzQZAYU8MAHAprgYIpmJrY8lEO8e/n2GU/vr
+	 q1p04ssG956bys+QFqx6OkbVrx1Ng4rRFMlk1keqvDq3w8hy5aKszTywcKuIo3z2Nq5xf
+	 y8dKEE98WILs3+hd6tL4qKL9E7Lcqed5LxerKxxW3UqvxekisFo00PAr+pqAVxQksrWTd
+	 b3Xzsfe8sK3RFglC27vkLqKKsfIaIVYAVnKmXGq/NIVMAZn3Aq/iXakwpLljekv2How==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332880;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=F/pYjD+JqyHzJtYpfhVriY1bJ22fhWs/I5l/8nK+CBvcYpXXRKg0dYsRKLt5ifPQOGxo
-	 rUvDwPnjomAlX++Bqg/jG5A2SriXrt0OoyNJL4aaOtFoDWhidZp3bTKS0oQeTKccOEwIy
-	 8oTkX2+AivnlGEMbr4q2/CfkdVZjOcI4tC70u4PW31fuN4wJMWGpcFaX4CjxWAynLJtN9
-	 10/nrcZMwhcrj03gmpqA/DlZjmRBfO331+hxOcEp01ty0IIjDU9uef7kilqD38sLQTuXU
-	 0tTZcJ9Qq/CAOfpm9CwXINWmkZOPvmiOkUFX4O17az2Efz5l0y3GcbWTj/qX1JhsjJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334335;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=BUyX4NqJMCU+xvF9WabAkhixzYRFf7KfF+aG9codYvY=;
+	b=r9v7D/Kn6Ik499flom4p2zKXglXZlU8tPD5bus1nxCkMMD3aYW9eIjLe/jEWL7/BnWWR
+	 B7YLHa4EOmFecn/7+hZ/f4oSMmCoFP+nU2PpV3mS5aJLoi8hHCPJQhbGAAXqratMJWy/d
+	 Mrbjf2W3sDeO6/h9BDhe+kt2SjjYWy1ZM4gUQHrfrM07kG2FvGyLZHwohP9vHXajpeheF
+	 UbbuJK+msioUn+AcCLoMjBukpli9H+wzbe42IXLjXt84ZCEXJDftcVqlJDIcdwv7tXLku
+	 DCxEynux+Ccx8niPblvK8PNyhzzzH2UvTFsWlh8kZ2P95JcheMLT1s1GctG6UTihTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S42PQ9Ba;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525D8606A337;
-	Thu,  3 Dec 2026 21:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525D8606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCBE606A322;
+	Thu,  3 Dec 2026 21:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCBE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E8CD9C026C3;
-	Thu,  3 Dec 2026 21:21:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
-	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
-	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
-	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
-	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
-	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
-	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
-Date: Thu, 3 Dec 2026 22:20:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
- <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
- Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
- Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Abhyuday Godhasara
- <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
- <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
- Torgue <alexandre.torgue@foss.st.com>, Chris Packham
- <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
- <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
- <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
- K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
- Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
- <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
- =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
- <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
- Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
- <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger
- <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
- Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
- M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261203222027.2f964fe6@bootlin.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S42PQ9Ba
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LZA2h342092;
+	Thu, 3 Dec 2026 21:45:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=BUyX4NqJMCU+xvF9WabAkhixzYRFf7KfF+aG9codY
+	vY=; b=S42PQ9Bak66hos2GKDLzBwQ7T/5ptSrQMFXWew+y4Uig2lDaUnAHewBo4
+	N6ZK2l6tmzvvHXxc0oBDs+1ZPDD2UDE17YD8RC8UULPMNkUGm3m6yN90v0mlp0He
+	qX6s6aSQ/jivpOUXsYLpRGOft6YVO1WhZXVj4Z4VT7YUjWTPRuSD/9So6ThqeF4Z
+	JoRcl1mW8Y+aW5PG9tvO3u+dSj05ujSDmKQOENaGBlkLFPbC7ZE8cICGnXTEmqI5
+	AvFhaMpXMSm0bXK0VWc/RaqIAIfRkAVdlqSOUw+eA91WVJsfqk323CJJ2v/kl17G
+	WkcoY3HPuH363WDJBtNBrire5pbRA==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbgfd00ua-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 21:45:33 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKvQa3973013;
+	Thu, 3 Dec 2026 21:45:33 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pqab7a-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 21:45:33 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3LjWP331916496
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 21:45:32 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4706A58052;
+	Thu,  3 Dec 2026 21:45:32 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8874958056;
+	Thu,  3 Dec 2026 21:45:31 +0000 (GMT)
+Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.13.210])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 21:45:31 +0000 (GMT)
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, jrossi@linux.ibm.com
+Subject: [PATCH 0/5] s390/vfio-ap: Fixes for queue reset and AQIC handling
+Date: Thu,  3 Dec 2026 16:45:26 -0500
+Message-ID: <20261203214531.1395796-1-jjherne@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -117,49 +91,62 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX56/6+LJZYYXP
+ Yh0yP+7VYEjumOnX5UxY+fiJPRAXtb/KybjknjntDmLrIUMkhnPchSv+LXwYEyWFP9lGpsegydF
+ Xb/+XFHNKdITRLVdDn8WZEbbczv6Q2Q1wOfgIYx/ukUehs+OxxCJtCy2N0OGCPol/SvpFrSelde
+ +sQsgl6wQ5SOSMffxRo2ca+NhS6pXvmODAH3qxUu9Y1BhsWwGN4JhgVsugAlYlupSVUA/ZEiCT+
+ ZLHWl3xdsy8Y1XTcUPhKJ9fI572s26DqYakvpU+Dr2kTtC1U5Sx5GbN/jqU3iXhH6N2ri7BXAeI
+ Vh3iT7FFQQXRsrxIJ0SDBwYBOaL79ovnSYPkiG6+lV0wJvuxbgFYY8fqVaj66azSYf+kg1xkk5Z
+ /vqWUv4+rmhX/WuNkrGCKA1Ba55MdQ+KoJ/63BsvQdxy5AigX2mqgD2dDwJeC6FsBU0YC63oOdr
+ deR+jbS8kEykSFnY2LA==
+X-Proofpoint-GUID: 3Pl8Bd-xmZ0vJx74XryOCo7vL_lKT8Yt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX9RK2fmGC+Ygj
+ tswpQ2ZyD9pZ0KbnSV/l21WFbtfk1OIM+j++6Ta0JNtJsdrZmkBeboUAKggSqd3I87ovrLgkIHF
+ ZrWEnCjYpRTP94JJj1OAG5PwDHLiUWk=
+X-Proofpoint-ORIG-GUID: 3Pl8Bd-xmZ0vJx74XryOCo7vL_lKT8Yt
+X-Authority-Analysis: v=2.4 cv=I9zw19gg c=1 sm=1 tr=0 ts=6b11e2fd cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=f44fCA68msKHZpmEulYA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030086
 
-Hi Srivatsa,
+This is a bugfix series to address problems found during ai lead code review.
+Its focus is primarily reset & data security related.
 
-On Fri, 04 Dec 2026 00:46:36 +0530
-"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu> wrote:
+Summary of changes:
+- Patch 1: Prevent passing unreset, checkstopped, or deconfigured queues
+  through to guests so we don't risk leaking sensitive leftover data.
+- Patch 2: Bound the queue reset verification loop (2s timeout) to avoid
+  infinite hangs if resets fail to complete (rare or impossible).
+- Patch 3: Hold a private page reference on unconfirmed resets to satisfy
+  VFIO DMA unmapping while preventing page reuse/corruption by hardware.
+- Patch 4: Clear dangling matrix_mdev references and clean up AQIC resources
+  for filtered queues during adapter/domain unassignment.
+- Patch 5: Fix resource handling and state tracking for rejected or
+  non-NORMAL AQIC enable requests.
+ 
 
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
-> 
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
-> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
-> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
-> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
-> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/clocksource/timer-econet-en751221.c |  6 +++---
->  drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->  drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->  drivers/clocksource/timer-rtl-otto.c        |  2 +-
->  drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->  5 files changed, 15 insertions(+), 15 deletions(-)
-> 
+Jason J. Herne (5):
+  s390/vfio-ap: Prevent passing unreset queues
+  s390/vfio-ap: bound the wait for queue reset verification
+  s390/vfio-ap: Hold a private NIB page reference when a reset is
+    unconfirmed
+  s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+  s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
 
-Mainly for timer-rz1 but also for others:
+ drivers/s390/crypto/vfio_ap_ops.c     | 140 +++++++++++++++++++++-----
+ drivers/s390/crypto/vfio_ap_private.h |   2 +
+ 2 files changed, 119 insertions(+), 23 deletions(-)
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+-- 
+2.56.1
 
-Best regards,
-Hervé
