@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796289307;
-	b=hYqku3ncFiZVe8VKJSRsnqkK/3ddnbYbL/ZUAmtF6HufYXyYWsjGinQDs0Ys89boKbos
-	 Ajh2sbkd1bIUu3Q6hne4MqrlzASn9EhTUXcrc7m23F4IZl2TV8EembRhYWk+kn701ULBY
-	 ugfh2oCyOizcrRW9UBncA9CWrSSUesE2h7mJ7vM4psvngO/y+31eYyEBZE8Z6ziDAeGVq
-	 x+aZNGIpCAUne1l4ggvKnbXfn9kWR8xzc+Sqvi9bfBgFSQYySHd7DN15/EpprKeiErVen
-	 91Lpp5MIsTePN7Uf+XJwiCjYrdQdv5qsujPo40bEeAlo9uVTQZXfwO1euy5FsK8N77A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289307;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	b=qcQNq8tgW5er1+m/JpGBepXwByBwMRWnphdE/bOgbC5J8ny0bP8/XKQuQ6y2vRGeeGlk
-	 QrMOwG5JRRQ2o2H4lPTwebSsVRuU6tF4GTNyRplTG2YUg6IvKqaamwSM4WUy4ati3E19g
-	 NTjFmqxr4Z0Bz1a2CW2JtXUUCX6JPQ43PM7LgdhEfBxhsq7kIzu9jDLuJopHHy4A4QVsb
-	 jnJFTdEbMwhey7vQXqxhzhduYjLCtAOFG6gtrfFIgSE6vIvOzsfynEcd7s6YH4Ni60ZK9
-	 MFRm5WVpSrb+ofVbR8PIBmJ3oWRFNl/Fy/pjtKA35Qkm6m6WxK2ADW56bnfvN3m7HXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIpWWG0w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7C0606A689;
-	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIpWWG0w
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796289306;
-	b=rFhr3yldgzFtja77ccVaN0IvlfB7BNyrvc0VeLYaeZy5E69qsqGC9E4kVcfWtb/DRw31
-	 /XOtT0Jjy5kTEPMbn8M/5mCaJV26t0olAd0gQfTIm6asulVhnRIVsPJ0S8INuoCkB18sM
-	 TNFUgTBd0+igZ6at8XynOoSsif3ptfxzTfDCZi6oaI3SiGxFPLPg7lz6VX95dHxc+soFp
-	 UMz/Xs9zYVsMuZJtei3CZORkXW+hvY8J7R3Hl1zxH5vzCNHuULku58qRgt8yBPx4eatDP
-	 zo8WyJCkalbfSS/Pgjwq4LBNJEij+tpH+W1YLNpjiwNU771BgxyYvroItSzd+In7Xrw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796289306;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	b=1SVbQeZ5yq0ku2NJxuOmMwF46vvAiYDv5mXvD5qxFWkXzEQyGyN9mFVH9GM7ImgYMFa1
-	 4AEjhMko9gB0qrM4SXtq0IhfGNMC50YQWd7KK5zc1A6bx4cThycdtcVtllt4wI9NfdHAG
-	 ipD2uBXeYzCgI2Rnrt3j+3NY/5KVaAevnIJE+64T7vWi01VzNC8+CWDSbMw5xTwdmE8oG
-	 3WfAYxcYj/nmRpgRg/Rh2W+iM5VRovBsK8gcGiU8YdGGrC2ZzP4f72FUrNEC1R513Xqdo
-	 Ud2NC81+aE+fJaRRuVDnfU+lnngMW7sLa2jFswiyDIRQR27mu6EWWFh0G0i13O27PoQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796289462;
+	b=3A2hcu0L2uCrvsfzhGhwKWP+eOmzPlc2az7YVPdQU4yEJCCt+mDh2YSXFACUiim70d2w
+	 DtFdFOegj8i+O5r43VEhjNnItA5Qq5nPRquqBd8xUdCKaSQBNVf/0DWYmrdGqXnkCghSd
+	 BcnZleXPCCXKDnEOeidZW/HIqj3nATHsA2zedY9uGAv09eoIKkEvIbf2zFx4Witw7/aMA
+	 hZm8003KVTyP1hxRtxB/0onTYDkWq50lXFiUAvBlsDyJT754Df3gOc4Dkdoy+CufLXmSy
+	 yFev8r5yjliKANELtIwVdcpzYlo2/YSQc2VhRsjTUcAYe1JtUvnuAdmjS4iVe+T3bZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289462;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yZDyFeYsKtJJ4rgbkAxCNwEqcKNkKdHbdp1xgoprQG8=;
+	b=NP03hpPOMu5CFQps7Uq3ceNshT2elyaMahbQaPbW+yEs7YZVa5kJ74HU5wKx/X5Vv3sv
+	 2RIXPzHsY0WU090RmFQryINY3WXZOKD1Ethz+cJa3S4JJ+pz0RVo+1ZXL1KX1NrbsWcR1
+	 4+nuLGWEVZKe6uz12iqiZjSYZJ6V+jzO/UYNijs4wkH+3/JakGuT63AHEUXzqSrORWK9M
+	 nxa0Y5OoJalH19K14wCR69+glCM8pkvBAmids2VlOb63Gx0/aTz2JvzjtuuvClUClzTec
+	 KTQnKniI3rsEA+mT9jIh9N41BeORGcmeSp5W5mKGTcagAm9yTC5XOURGWyHweXK3f8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HbHO22F2;
+	arc=none smtp.remote-ip=185.70.43.103
+Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 093061F0089A;
-	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289306;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WIpWWG0wHzk2h8fVDMqwhoh9zPxzJ8mKe0WffloSJf8E5EjLvtNO2ufICHiyVPYHg
-	 ff+TiYNdzTbcadgS2JgKTy5N/yHhDofRAl5f2a6zM215MEwrj42YbzxO8m+Fdb9SWz
-	 wSqt0PnNYKJLUNZu2LsbSqYXdtU7aThBXq3ajrCtW+t9cNXUOq3L9IEYx/zBAc5c6q
-	 p+BcY7ibvzdjdeuWrbBrUkK6CN2dekVvXAMAZcFpMdbWKMbVSZWf6Z28UMcgxpLeXd
-	 RMoOd6esTpmt0EFYSclVv1eEr4hICOoW3z3LgttnlzOlPRdbam696eDmATN8vC4xbQ
-	 0hTISa3Mk1b8w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B5F14F8C3;
-	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 03 Dec 2026 04:15:09 -0500
-Subject: [PATCH net v3 7/7] net/smc: skip the urgent byte when it is the
- next unread byte
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8B2606A33C;
+	Thu,  3 Dec 2026 09:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E8B2606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HbHO22F2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796289455; x=1796548655;
+	bh=yZDyFeYsKtJJ4rgbkAxCNwEqcKNkKdHbdp1xgoprQG8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=HbHO22F22XCpgP2IzWfBRB0zIVJa2a6bwTNiJRpvHlBqqRFmd7KMURuKSzgCUWn/8
+	 /eOpaKoOCXrPrdwp5Lu2UFm3P1kS1DlFt1bXdK12XNQDGxs2mZnCC2fNqH9Mzmhwgl
+	 glnxOHIKlAzLr8hOR0LGO/ex6Oua1D12R4Lsae/LOPP2FakaV7dGKw4Zzay3rMdN3Q
+	 d9zg8hf3RLQFg1S0WANwIjMSkLv2qzhBZ/0MPITo/68c7kUxopg4KxGbYkzgP5YV1A
+	 DKxk+6sleH9hOxHyeY1p641vSvaqlM2tYDVJGejsfKl/Ptw2pq6fmM6j9Tq4vp0YmD
+	 FoAycc77JuZqA==
+Date: Thu, 03 Dec 2026 09:17:28 +0000
+To: Sidraya Jayagond <sidraya@linux.ibm.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>
+Subject: Re: [PATCH net v2 5/6] net/smc: order the urgent mark across the cursor wrap rollover
+Message-ID: <20261203091718.486262-1-hexlabsecurity@proton.me>
+In-Reply-To: <9de0921d-d01c-4cae-8ec2-7d86a3c3f438@linux.ibm.com>
+References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me> <20261128-b4-disp-360e65c5-v2-5-d9c05004d430@proton.me> <9de0921d-d01c-4cae-8ec2-7d86a3c3f438@linux.ibm.com>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: 9a1a2518fa10eabebed0442b1edfe0c9a1a17465
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -83,108 +64,57 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
-To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Mahanta Jambigi <mjambigi@linux.ibm.com>, 
- Sidraya Jayagond <sidraya@linux.ibm.com>, 
- "D. Wythe" <alibuda@linux.alibaba.com>, 
- Willem de Bruijn <willemb@google.com>, Dust Li <dust.li@linux.alibaba.com>
-Cc: Wen Gu <guwen@linux.alibaba.com>, 
- Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
- Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- Wenjia Zhang <wenjia@linux.ibm.com>, linux-kernel@vger.kernel.org, 
- Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=2679;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=Ig6S9hD/OxH7CBPfPSVhol4mmZdvB2DPfR8traa6on8=;
- b=e/WdW4WKmaV8NBX/jCispwaD9yNybYgKsTbt2r9CjGJO6R/gJJN8Qc4JDO8Z2739P1Zu4twzx
- rSnMVVksY9aCCPlMIcrrkFACT8x8lZfwMbYt2AzdOUewzXzVhIqPZ34
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On 01/12/26 1:48 pm, Sidraya Jayagond wrote:
+> With a 16 KiB RMB, urg =3D {0, 0} and cons =3D {1, 16383}, this returns 1
+> although the reader is 32767 bytes past the mark. It also ignores
+> urg_state, so a connection that never got urgent data (urg_curs is
+> zeroed) or has a stale mark can report at-mark.
+[...]
+> Could you fold this into v3?
 
-recv(MSG_OOB) returns the urgent byte and relies on
-smc_rx_update_consumer() to skip the byte's place in the RMB.
-recv(MSG_OOB) asks for that skip by setting urg_rx_skip_pend, but only
-when there is unread data in front of the byte. When the urgent byte is
-the next unread byte, e.g. after a one-byte send(MSG_OOB) to a reader
-that has read everything else, no skip is pending and urg_state is
-SMC_URG_READ: the byte is never skipped, and the sender, which waits
-for its urgent data to be consumed, stalls on its next send(). A
-zero-length recv(MSG_OOB) consumes the byte as well, but neither sets
-urg_rx_skip_pend nor calls smc_rx_update_consumer().
+Folded into 5/7 as you wrote it:
+https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-5-6834ff90c5d0@pro=
+ton.me/
 
-Set urg_rx_skip_pend whenever the reader has not passed the urgent
-byte, and call smc_rx_update_consumer() for any length.
+I ran your case, no urgent data and 32767 bytes read: net and v2
+return 1, v3 returns 0. A valid mark 32767 bytes behind the reader
+gives the same. Both halves of the check are needed. Without the state
+check, the 1 is back once the reader is on wrap 65535, and with
+smc_curs_diff() kept, it is back for the mark behind the reader.
 
-Fixes: de8474eb9d50 ("net/smc: urgent data support")
-Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
- net/smc/smc_rx.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+The urg_rx_skip_pend operand changes the result in one case I could
+find: recv(MSG_OOB) with data in front of the urgent byte, then
+SO_OOBINLINE switched on, then a read up to the byte. The state is
+SMC_URG_READ, the skip is pending and the reader is one byte before
+the mark. v3 returns 1 there, as net and TCP do; without that operand
+it returns 0.
 
-diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 2680b91e882b..579ee008900c 100644
---- a/net/smc/smc_rx.c
-+++ b/net/smc/smc_rx.c
-@@ -342,12 +342,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
- 	valid = conn->urg_state == SMC_URG_VALID;
- 	if (valid) {
- 		byte = conn->urg_rx_byte;
--		if (len > 0) {
--			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
--			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
--					   &conn->urg_curs) > 1)
--				conn->urg_rx_skip_pend = true;
--		}
-+		/* The reader has not passed the urgent byte: have
-+		 * smc_rx_update_consumer() skip it once it is the next
-+		 * unread byte.
-+		 */
-+		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-+		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-+				   &conn->urg_curs) > 0)
-+			conn->urg_rx_skip_pend = true;
- 		if (!(flags & MSG_PEEK))
- 			conn->urg_state = SMC_URG_READ;
- 	}
-@@ -362,14 +364,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
- 		if (!(flags & MSG_TRUNC))
- 			rc = memcpy_to_msg(msg, &byte, 1);
- 		len = 1;
--		/* Urgent Byte was already accounted for, but trigger
--		 * skipping the urgent byte in non-inline case
--		 */
--		if (!(flags & MSG_PEEK))
--			smc_rx_update_consumer(smc, cons, 0);
- 	} else {
- 		msg->msg_flags |= MSG_TRUNC;
- 	}
-+	/* Urgent Byte was already accounted for, but trigger
-+	 * skipping the urgent byte in non-inline case
-+	 */
-+	if (!(flags & MSG_PEEK))
-+		smc_rx_update_consumer(smc, cons, 0);
- 
- 	return rc ? -EFAULT : len;
- }
+One answer changes, and I want you to see it. After recv(MSG_OOB) of
+an urgent byte with nothing in front of it, SIOCATMARK now returns 0.
+net returns 1 there, and so does TCP. Without 7/7 the state is
+SMC_URG_READ and no skip is pending, so the check is false. With 7/7
+the reader has skipped the byte and the distance is 0. If a reader
+calls recv(MSG_OOB) first and then reads until SIOCATMARK returns 1,
+it keeps reading. On net that reader stops, and the sender's next
+send() stalls, which is the case 7/7 fixes.
 
--- 
-2.56.1
+SMC already returns 0 after a read that reaches the mark: it skips the
+urgent byte at that read, TCP at the next one. Returning 1 after
+recv(MSG_OOB) needs one more state. After that call the state is
+SMC_URG_READ and the reader is at the mark, and a new connection,
+SMC_URG_READ with both cursors zero, looks the same. I left that out
+of v3; it is under "Not fixed here". Is 0 fine with you there, or do
+you want it handled in this series?
 
+> Cc: stable@vger.kernel.org # depends on 2/6 and 4/6
+
+Added, as 2/7 and 4/7.
+
+Thanks,
+Bryam
+
+pw-bot: cr
 
