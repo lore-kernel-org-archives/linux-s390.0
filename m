@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335698;
-	b=0/BXmj4PRTFg1gj0mL272Vme7SHSPm+i2r+dFizuQsZ4hUtHOVJRh7mkm6RknBc/Q0Jx
-	 deK6lHVDpdNzVRV7IHF1wlD2fyQD778ii2txiwr82tx0Eazb1WdQS9clF8WEObaxT8SjZ
-	 PW2n7u4Do5CgSdvfvHN8b/mFiyDGIv/74EzCbRKdKulO++jaM0RqUP3gEs9+xRzlzR9Ek
-	 ZDFxBiXrdll8c7D+fwz74veVN0GQ/7fcevK39J7K4hJGRIkqb2y+0RcR3SeWke9/p3fqz
-	 jV1Ty7U83e0tSKDo9LqZ/NKIMPuRMTmjEGJP4aJaYJIxBWaNFeV5O/uiWbr1cLQW2ig==
+	t=1796335714;
+	b=ZIfFE7DMBtX/BTA0CTY7AxktVYwRSmnGfZUn5Hf2+oKbvOmrxcJQew2a20cOZSMhvb1O
+	 WwxO3x69h2B5Cqtxn6N0hZ712bV374HMVRR1YeHNbM1vUpKTZ9K7VC6yAKcWoI6q1d7/y
+	 g99B/tmhIX+NTihMDHqaksynegDlpux6whvYAsRFB8FmYlQC0bvA9lgXN4WQCnSuZuvM7
+	 GHaL2VPofzSSuL/cwppsr7lLD8+dJY4uythXASozBtEdDlG2FSp0x6KRbVnzw60KB5343
+	 wDUM7/8VQ0vvE83P8tBvR5jpuRC3hVJoaoGi+Vp1y9ayh/8/Fum/WVhPnMGYKHxEtmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335714;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jRRNUvbby0TP7MTdMITNmOuUK4fopBDNO2OJIjRe+PQ=;
-	b=C8wYTNGB9BgU7QqxxGk39cmfP4Nz3xWzjt/2Vxu27YKfMocGLkSXVB2od+SugEGbg//S
-	 3HD/7W5/A+bL4jZaVPEGo/NsKHui4FuElBJk36Nfw/arPcs7jfV/3pZy2Qh/6phtXOVsh
-	 AKW6G5YquU+JNvMe/PsP9/XIj4OyfiU8+B0Fz2ACOzet42qp2/8+SfYzJtYie1DCm9qxP
-	 moRkNLYPEjPl2kjg974IGLgC0l7wiIq2Rq7Uy1+Xd8B12L9/D41jwKRedPFBUUetCuAsD
-	 B/1gWY/72I7iw7ZLb729fV2Er2xGRFHkoHCkVksdNMeuHAOljBZXWtc5RiXWTnC7oNg==
+	bh=MFMwaK9zqZbrKTxIhjNRAFbhP+TJn+EIfucz4K1+CGI=;
+	b=zqv9fbpSYR/7eGTF2WT/ZEu/UbhmMmiWezT/QxJE7590hxkgEiliL160TG6uawIgrVye
+	 4r0lsUkVrnncWqPXoBgu7Nx3XOfpefaorzxoAMNKGEVXSZry+D7qqYN2cVcWuIB4hwaL5
+	 ixlEhdfhVpzV54nZ/PEjx+9WmKbjvAFFbwG3GuYdIdp5VW9ah4Qw1BErcxZ/tIkU0N+vz
+	 /TXp1xH3KNRTzRkJzZReFU5/5FLIUh3cBx6nQwokskaBAFmf7M/QwQH6lvN8w4axdyjhy
+	 K0KctNfgIuRmGc+5hxFrB5oI7Eds38ExtTlPTmM6v2ODVon7HnYAWHz7w+D+OXPCEDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nDt/4eSG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jN8K7et1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CEA606A322
-	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 22:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10856606A322
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 22:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDt/4eSG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53351F000C2;
-	Thu,  3 Dec 2026 22:08:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jN8K7et1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A61F0092C;
+	Thu,  3 Dec 2026 22:08:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335697;
-	bh=jRRNUvbby0TP7MTdMITNmOuUK4fopBDNO2OJIjRe+PQ=;
+	s=k20260515; t=1796335713;
+	bh=MFMwaK9zqZbrKTxIhjNRAFbhP+TJn+EIfucz4K1+CGI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nDt/4eSGC2YUikydtmeytxLAL5T/tYJODMEEpp1llWxXq1AjtvNP7WMAJy/HbW9F8
-	 H7CpSdzgW9QbBmRQPzy6M5DXZsg99/IfOBLPKg2cwTNyJsY2XJ5nhFq1fJGcNA7VIQ
-	 CH1yzAU8kBId4mpCcEqPg+fg8WZgi8anJI+H94o4p/xs9shXAPs2zdK4g/angSP+tK
-	 Cx/WMlRoMCVyS++YZ90ZN40XkekcL8E6J64ZrHG8Yvx0aG7BAQcrfjKBYWANAQBguU
-	 aAddnFdLW+bsdK36biiwWPEw5C/JsIjomh9XZqnwIU8tKM91APBkIE7gh8Mwr+E9ch
-	 NOZMJonjzKvJw==
-Message-ID: <sashiko-outbox-248730@kernel.org>
+	b=jN8K7et1WVk58RYvSj7MCmr/hAguSvJ93yWXyBEo9YEckqTzHXJBpj2xhkpnpvxVF
+	 mOi/uzNuTMk3c0av5txUX8TqdX3w3TilcHuc62PuPFpYdh7G/Flc7K/MYPd9FSOpL0
+	 rhFnXLoNT/PtNfE9pr7wuQS4HZeFnRUeuvoeFVw3wslLFKamY1KyZfPsFZ+aC8LmgI
+	 mC4WinWSHkcX6dtlL+G0oxciFcxQlNx4qo57ViAeJwkDXbcoHOFuR0d5rh3cEa5J+c
+	 94dKjFkDfTsy63QXS8nuWD+OIjlsyi/V029f5Mq4OFPvW4NdTLCybXqoNhoO7DOJwg
+	 hW9qpXhEw0H4w==
+Message-ID: <sashiko-outbox-248731@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] s390/vfio-ap: Prevent passing unreset queues
+Subject: Re: [PATCH 2/5] s390/vfio-ap: bound the wait for queue reset
+ verification
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
 Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203214531.1395796-2-jjherne@linux.ibm.com>
+In-Reply-To: <20261203214531.1395796-3-jjherne@linux.ibm.com>
 References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
- <20261203214531.1395796-2-jjherne@linux.ibm.com>
+ <20261203214531.1395796-3-jjherne@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:08:17 +0000
+Date: Thu, 03 Dec 2026 22:08:33 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,95 +62,97 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] s390/vfio-ap: _queue_passable() permanently blocks recovered
-  adapters
-- [Low] s390/vfio-ap: missing Fixes tag for commit 65e05ec252a9
+- [High] s390/vfio-ap: timed-out unreset queue still passed to next
+  guest
+- [High] s390/vfio-ap: sie_page2 GISA freed while unreset queue still
+  references it
+- [Low] s390/vfio-ap: final ap_zapq() retry leaks NIB on non-operational
+  status
 --
 
-commit cac07ffe34091f7a1854821a6b6958aa7fdc8799
+commit b0dd58c5d0782ca7241d08c5695985f4c6e563d9
 Author: Jason J. Herne <jjherne@linux.ibm.com>
 
-> s390/vfio-ap: Prevent passing unreset queues
->
-> vfio_ap_mdev_reset_queues() and _queue_passable() use q->reset_status
-> to decide whether a queue was reset and may be passed to a guest.
-> apq_reset_check() can leave the status from the initial ZAPQ (usually
-> AP_RESPONSE_NORMAL) in place when the reset is not confirmed, so an
-> unreset queue looks reset. Fix the cases where this happens:
->
->  - TAPQ returns an invalid response code (-EIO), or
->    AP_RESPONSE_Q_NOT_AVAIL (-ENODEV, e.g. ZAPQ rc 00 then TAPQ rc 01):
->    the worker returns without saving the TAPQ status. Save it. In the
->    -EIO case the AQIC resources are still intentionally leaked, since
->    it is unknown whether the queue can still write to the NIB. Not
->    saving the status on -EIO predates the DECONFIGURED and
->    CHECKSTOPPED handling below.
->
->  - AP_RESPONSE_DECONFIGURED and AP_RESPONSE_CHECKSTOPPED are treated
->    as success by apq_status_check(), but neither confirms a zeroize:
->    all status bits are zero for these codes and a checkstop resets the
->    queue rather than zeroizing it. Return -ENODEV for them so the
->    worker frees the AQIC resources (the queue can no longer write to
->    the NIB) and saves the status.
->
-> Make _queue_passable() accept only AP_RESPONSE_NORMAL, so deconfigured
-> and checkstopped queues are no longer passed to a guest. This drops
-> the earlier policy of passing such queues through to avoid possible
-> data leaks.
->
-> Fixes: c51f8c6bb5c8 ("s390/vfio-ap: allow deconfigured queue to be passed=
- through to a guest")
-> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue =
-reset to complete")
-> Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on qu=
-eue reset operation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+s390/vfio-ap: bound the wait for queue reset verification
 
-[Severity: Low]
-Since this also fixes the -ENODEV path in apq_reset_check() returning
-without saving the TAPQ status for AP_RESPONSE_Q_NOT_AVAIL, should this
-include:
-
-  Fixes: 65e05ec252a9 ("s390/vfio-ap: fix KVM GISC and page leak when queue=
- removed from host config")
+This commit adds a 2-second timeout to apq_reset_check() so that
+verification of an AP queue reset does not loop indefinitely, leaking
+AQIC resources and recording a non-zero reset_status on timeout.
 
 > diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio=
 _ap_ops.c
-> index 373ce574c4319..10430b9446dbb 100644
+> index 10430b9446dbb..fba6f256ce77a 100644
 > --- a/drivers/s390/crypto/vfio_ap_ops.c
 > +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -694,8 +694,6 @@ static bool _queue_passable(struct vfio_ap_queue *q)
-> =20
->  	switch (q->reset_status.response_code) {
->  	case AP_RESPONSE_NORMAL:
-> -	case AP_RESPONSE_DECONFIGURED:
-> -	case AP_RESPONSE_CHECKSTOPPED:
->  		return true;
->  	default:
->  		return false;
+
+[ ... ]
+
+> @@ -1974,6 +1975,20 @@ static void apq_reset_check(struct work_struct *re=
+set_work)
+>  	q =3D container_of(reset_work, struct vfio_ap_queue, reset_work);
+>  	memcpy(&status, &q->reset_status, sizeof(status));
+>  	while (true) {
+> +		if (elapsed >=3D VFIOAP_RESET_TIMEOUT) {
+
+[Severity: Low]
+Can this timeout check leak the NIB page if the final ap_zapq() retry
+returns a non-operational status?
+
+When elapsed reaches VFIOAP_RESET_TIMEOUT, the ap_zapq() retry path
+continues straight into this check without inspecting
+status.response_code.
+
+If that ap_zapq() returned AP_RESPONSE_DECONFIGURED,
+AP_RESPONSE_CHECKSTOPPED, or AP_RESPONSE_Q_NOT_AVAIL, this logs a
+spurious timeout warning and leaks the NIB page instead of freeing AQIC
+resources via the -ENODEV path.
+
+> +			/*
+> +			 * Reset timed out. The queue could still be active so
+> +			 * leak AQIC resources rather than risk wild DMA write.
+> +			 */
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB =
+page to prevent host crash\n",
+> +					    AP_QID_CARD(q->apqn),
+> +					    AP_QID_QUEUE(q->apqn));
 
 [Severity: High]
-Can rejecting AP_RESPONSE_DECONFIGURED and AP_RESPONSE_CHECKSTOPPED here
-permanently block a recovered adapter from being passed to a guest?
+What prevents the unreset AP queue from writing to a freed GISA page
+after VM teardown?
 
-If a queue reset runs while an adapter is deconfigured (for example in
-vfio_ap_mdev_unset_kvm()), q->reset_status records AP_RESPONSE_DECONFIGURED.
-When the adapter comes back online, ap_scan_domains() updates the ap_queue
-in place without re-probing it or triggering vfio_ap_on_cfg_changed().
+vfio_ap_irq_enable() programs the queue hardware with both h_nib and the
+physical address of kvm->arch.sie_page2->gisa via ap_aqic().  When this
+timeout lets vfio_ap_mdev_unset_kvm() return, KVM proceeds to
+kvm_arch_destroy_vm() and calls kfree(kvm->arch.sie_page2).
 
-Later assigning the adapter via assign_adapter_store() links the existing
-vfio_ap_queue without retrying a reset, so vfio_ap_mdev_filter_matrix() sees
-the stale status and clears the APID from shadow_apcb.apm.  Unassigning also
-skips the reset because the APID is already clear in shadow_apcb.apm.
+If the still-active queue later raises an interrupt, hardware can write
+to the freed and reused host kernel page, causing host memory
+corruption.  (Because saved_isc is not unregistered here, this also
+triggers WARN(gi->alert.mask !=3D 0x00) in kvm_s390_gisa_destroy().)
 
-The same happens after checkstop recovery, leaving a healthy adapter
-unusable for guests until the queue is manually unbound and rebound from
-vfio_ap.  Should vfio_ap retry resetting queues with a non-normal
-reset_status when linking or filtering them?
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (!q->reset_status.response_code)
+> +				/* Record BUSY status so queue is not passable. */
+> +				q->reset_status.response_code =3D AP_RESPONSE_BUSY;
+> +			return;
+> +		}
+
+[Severity: High]
+Does recording a non-zero reset_status actually prevent the unreset
+queue from being passed to the next guest?
+
+_queue_passable() is only checked inside vfio_ap_mdev_filter_matrix(),
+which is not called when detaching or attaching a guest.  During VM
+teardown, vfio_ap_mdev_unset_kvm() ignores the -EIO return from
+vfio_ap_mdev_reset_queues() and leaves matrix_mdev->shadow_apcb intact.
+
+When another guest later opens the same mdev, vfio_ap_mdev_set_kvm()
+calls vfio_ap_mdev_update_guest_apcb() directly with that stale
+shadow_apcb.  The new guest then gets access to the unreset, unzeroized
+queue, breaking guest-to-guest isolation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203214531.1395=
-796-1-jjherne@linux.ibm.com?part=3D1
+796-1-jjherne@linux.ibm.com?part=3D2
