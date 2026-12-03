@@ -1,57 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336055;
-	b=xUf7HmIvCD/iQ+wqpyspu041BZtW8ovg/P1N92LErP9xiSvbwmS+Rgoet1/xkg0Z+YQx
-	 KLqlYN5caw3ZJcPrdBLn27/BOiI71MJYKmJFO9AWurIpFj1gwbNrZbl1y7kbgfsq9nR48
-	 9oLOKZ0vW/E5wRmXNqZT0Vb4Y9mgJmxT156G5fiK+euz7CCF9v+LuljiPcQgDvvbYS97G
-	 No06h383OSC24n2EnhyuVh4BtLYZuxMnoBGdnKJFxKJEcBre6P+sov5NZDNIeWHWOly2I
-	 2mEqjBMtUVYHpIYQTxdd8wuGmyc9dGS1/LlDtrCF+TsOVIaup3dIsLc9F5w3qgAbjaQ==
+	t=1796339156;
+	b=AJDuD33McNCTGZ/AmOJ+KCVHa+jC5xdYWpNAD1ZM2lEkYgSisD6S3tkyfmrFSDR0TE5C
+	 BIvOqnP1LpM/7uIJ30HbzPaO61wifWVXKl3KZXTUQODXXn2v7k+p+woyB/4ZrXzn/C19x
+	 0YdfZqKYB3sC+e2kbjJIcnHKWHpHA4H7w3zsR9u6qN2Gek2Y0rCJ7D7JxokwHIO8AWue6
+	 kOjlulXyGS2C2YFQXUf5Q/4oQ3qsNFtc1qAEKQFddzKMkG4mKAQ0IODDiDbpTdW79JbFA
+	 FNJ4jfQlK58jR7fL4BHx0qtc3tmK+81XjAwNKF69vgLjrZjA7HWCdKA5uoZ9gwkPvAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336055;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2eXrYovLUQb/gVkAZrQ1gwcQ+To3ncg8LVJs80tWmwE=;
-	b=nm/0Ow5xu9XWmtmC5yErL6jbIweTN3L/891L2zklZ2KNIP/joL4j1VipyVFIZcCaeLB+
-	 sNFzV522IoS8eHIfyjMFQjZd/xpomMvHHzmh2SwHmwYbawtmrtvt3fL9Li4jI8nV34O3N
-	 aclc6Dcsf98YYLx0cUIaucygziJDLNy+uDskB5i3y2nHXPJAbhjUkQPpOyx3Fu1a+6fgy
-	 H3kPSa94Rmgoc7fD+7m+2unUm8AAnlNeJUkfZAqUJP0qDDMivOAyA6zXhyqYh7BFhCpjh
-	 qCSfMNk/kGR7IvK7FCVdFPWC7kTvhM5OeqJPEuhjD78glGK1R5VKfTLnJdBEbm4VJVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339156;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=;
+	b=Lch7CUoKRBvrr1Khf0lNpDYj+YZYwUn9hnyeVZfLMdQmz5NJQXXbw0QxugTbndHO/314
+	 quxm1Mu5+Zk+spR2fvqFjpnk3Sy5q9bTZk8r5O+O9vUiQXQ0gaq2S0E8J9d72appF8hqJ
+	 nrgkbiejWySkN7OTs3Yae97shzN7lm+kkYygpDv0sEI3kkNniOAXYIiDMJKhAAIbQPYBp
+	 fHE0OuSuVtZwsHjv9WTGhhzTHrpJcE3UM3iPOjlFJsgJyv8cbRw+NvP/16adcZQynhjsm
+	 SFcXOvONwZLQDRVgUzIXpjpsoJmp0l71XCWjCMnUeYPxREu8Y8iOl1M2125Ef5cKTFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ew9D/V5Q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqBBma0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CF2606A322
-	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 22:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3CF606A322;
+	Thu,  3 Dec 2026 23:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ew9D/V5Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E805F1F000CE;
-	Thu,  3 Dec 2026 22:14:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqBBma0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C9F1F000C2;
+	Thu,  3 Dec 2026 23:05:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336055;
-	bh=2eXrYovLUQb/gVkAZrQ1gwcQ+To3ncg8LVJs80tWmwE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ew9D/V5QUfxLffNJ38j5t1wgbYsv0KIpNy/Or6usSlr8h/CNsOdm8fSIiqphdeZeu
-	 Ajl5D64KC4IbIeXLEbV75Wso2ePMHob+454+aiyl8fd6BK6eoEZYSlbF2+nLIzDY3X
-	 iLauaVbvWSB070fc7lVZDhneEml3coBacUmuvGS5nUXKx+t5v3GC7Pxwlo/+jfM8zE
-	 mlSdPTa0vOUHy3yh4o3udJQv0r+iZ40qkBSXtvWRdEI8cgIpyT4lc+mQCOJeDe8oxT
-	 6343JO+5aJCk1hCdRhMLYCf3iLZkiKMMfvnXa6GOT7X8Gh48G5GUqYwTPE4Ts/tBxN
-	 RDTULEMESGuVg==
-Message-ID: <sashiko-outbox-248734@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/5] s390/vfio-ap: Fixes for queue reset and AQIC
- handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203214531.1395796-1-jjherne@linux.ibm.com>
-References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:14:14 +0000
+	s=k20260515; t=1796339156;
+	bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XqBBma0CRZbSxpc5VAZiIyIoJe9kT4RiXSGMMJOO2sY8ng2uheelaEIngv/yvayJ2
+	 PRYlRQ2GHpJm+jWsWtBf2VqsNgZy3doi+IAD4Y8dy4TIFB2cg8qe9w21zPOkN5kdnU
+	 miLIQD5cXBI0TklQzB1HAvKX4iz4cKadjhEapcmxpa8Ou+it85RvTSWiw61cKRoB8w
+	 As8cwWEeKoV8D8JxGWtI08hcGDF0i9GflGutipomhXtCjX0XBzReEr4LcSrrShBSMb
+	 RF4puQdDS9Yn06zj+kCTfdi4mOj5/jN665gLVE9+QIKzK8j6ofkIBE3oXD855HwTBn
+	 WgL+7MtRBAc9A==
+From: Oliver Upton <oupton@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Date: Thu,  3 Dec 2026 15:05:53 -0800
+Message-ID: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -60,21 +89,55 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 5-patch series:
+On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> code, introduce ARM guest management functions for s390 hosts, and
+> implement host system register & exception handling.
+> 
+> This is the second series on the way to arm64 guests on s390. The first
+> series laid the KVM foundation (basic module, vCPU run, simple page
+> faults) and is included in v7.4. This series builds the system register
+> layer on top and closes the biggest of the remaining gaps towards a
+> functional guest support.
+> 
+> [...]
 
-- Patch 5: no issues found.
-- Patch 1 ("s390/vfio-ap: Prevent passing unreset queues"): 2 potential
-  issues (1 High, 1 Low)
-- Patch 2 ("s390/vfio-ap: bound the wait for queue reset verific..."): 3
-  potential issues (2 High, 1 Low)
-- Patch 3 ("s390/vfio-ap: Hold a private NIB page reference when..."): 2
-  potential issues (1 High, 1 Medium)
-- Patch 4 ("s390/vfio-ap: clear matrix_mdev link for queues not..."): 1
-  potential issue (1 High)
+Next time around, can you please base your patches an rc tag? That's
+usually how we handle patches in the kvmarm tree.
 
-Detailed reviews have been sent as separate replies to patches 1-4.
+Christian, I've pushed a topic branch out for everything going
+through kvmarm for you to take into s390. Let me know if you need
+anything else from my end.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203214531.1395=
-796-1-jjherne@linux.ibm.com
+git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+
+Applied to next, thanks!
+
+[01/25] KVM: arm64: Route VM ID register accesses through helpers
+        https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+[02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+        https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+[03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+        https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+[04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+        https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+[05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+        https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+[06/25] arm64: Prepare headers for sysreg sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
+[07/25] arm64: Share system register related headers and functions with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
+[08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+        https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
+[09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
+[10/25] KVM: arm64: Share system register code with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
+
+--
+Best,
+Oliver
