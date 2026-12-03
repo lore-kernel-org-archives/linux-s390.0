@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295831;
-	b=pdvwPwZwl5qnC/24TrPBRzj7LN0u1/dbkwficFeI3xvlD5RtiUgU0OccQMsrsvKmal33
-	 kbo+1junjhpzQIAPGZdmQKPgts02bP8ayJU0J5Fxf7UEFEjF7tF/JK/qOMQN1xZ+BXz+0
-	 qmWmJmieh31eBj/DxxliTE3BIzi91wt5gyuXQKAkK1Zb5hQbcHqK09cwcQSRcXqegigkC
-	 z9D1qihbbR8OHTQzePh9fervgD+ssFaCIfbYoQdDU44bSctyZ4JfMwEGPLkFhVDY//uhd
-	 9IWMhiodrtkegTnrmGGLIxl2eRJf25dxxvx7dkloSuMe3XwBWiAbTqBxruJ4pMVPo9A==
+	t=1796295887;
+	b=wcRCMVviKRlQc/KvB+z0nEMy2WuG+3AjbMrv908+LrsQKd/WEEg4uU5BB6bdhqbZ08Yk
+	 gHUOzUSRS10Jb59RErYyF8xrGmHeLg9aUeMbCp01lIJ3S3kA2cAFgwBLB3iTKrCSzr/xu
+	 kvDSkbrv4h2PvqODUZjFV4Wz5dxrIVdjXhYWg2cUzvwCdsy1xYpnP4wBDGNa/ifk1Xoca
+	 xCnvl0lcEIP3H5D5R77xlR1HFeGdSUevZ/IvyFV9vah+nAUqssTQwOfTPvbWJv78Y9ZMY
+	 6mlEmGX9qfGxO2DivuKYsiE1yiPJA/gmm1Vql+PkcaENRu4ZYMmgAG8ioFJ6Xbj5c9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295887;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/WNRiYNBMADFjkfexzcGfsn/dZzkCcL7sZ0dnk53jqA=;
-	b=eHAVxamYvf+xAOb4t9sKv5fudPmgi+bNnJ8/h4bMy+BBa5o3m09TmD+jQtVgNzJTxqmy
-	 5kKGBoIF2wxKez29Duv1twR9eF57v9XGejAek/8GhzZlloFiM2OeDhDCTNIs5jSJ+5LvA
-	 RVBsjwEgzG8vV4luk0y1ukeycH/4SlRzY6ocgI1/vdJYsObVnyFnDkB5ZWsMh/oEfiIUc
-	 QriMhtsbgZJR4k/+LO9K7urZXrkDHKPS7mcbL5LEMFvul5yBxy6ef1g0JUyqS7oaN5TUR
-	 PoT2lT3FPJKZ/SmG1mRBhiqTHGhFay5nCb1qVtykE95Mrz6yGXxyO6VI6A+/pXlFJ0w==
+	bh=SKUdENSrPrcnkrgS63bkt4t32R97zQHWiZQpxCuJ4F4=;
+	b=uDP6pKNYo5XfvcKSvguwrPqZUa0STK18czs2yHKor1Jak38l0C0zcjt1ebbCIr9v2pJo
+	 xSwYjdYweSe7ix31QW9COP/ZKM8Rsi8I6bPeh7K0N0aM8Zug8hcD6N7YenbrlQlfv8NK/
+	 6p7iPAm8CinQ0XMz8qP3bSKQUYDKUvKmPSmfYngVg6ut6KSKV0uZzdD+QpxHuMDGAup+z
+	 wN8VgTyq/rZpHw04kRcsFIQ9mTregJpYGLCc8dOz6ntUHjAvR8VwZiwlSldXb3g/t3GWN
+	 OwM78ZpHe50wGbNxsBAPxOdZQnn/X5fqzBpdxeq7tPdoDxDQ4rveTn+LKxuZsH0Eodg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHCgsRBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3iYqpxQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26249606A322
-	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 11:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E873606A32C
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 11:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHCgsRBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B5C21F000C1;
-	Thu,  3 Dec 2026 11:03:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3iYqpxQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000741F00893;
+	Thu,  3 Dec 2026 11:04:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295830;
-	bh=/WNRiYNBMADFjkfexzcGfsn/dZzkCcL7sZ0dnk53jqA=;
+	s=k20260515; t=1796295887;
+	bh=SKUdENSrPrcnkrgS63bkt4t32R97zQHWiZQpxCuJ4F4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MHCgsRBpREwumOpWG/QGHYwGJdYBHjT3WOunZcpu0FZZmFCzDtRjcCmMBwWlImNPo
-	 zvOT5SNNqhQoc2M03aZgxDG7nrj8Ed/dtMH/wRXcQV/Dsdl28U58QPuAV8Or9PYyeE
-	 lo2pFfV4ETvYvzdqQKOOeDL39p9LgFHZ/XmJPYQkISo82R+lqnq+tWaMCG6ZqmYmJ7
-	 QKUXDBi08e8cCmeJ8i+wxWnVckMTm/D9OmwH8VEdLF8JYpt1NBgYBBCYrL/qEiRZGh
-	 1trtmqpTugZKkajhgT+0l5YG2syzsXxaDX8R75z5MRiIbTPExqjLttKRFlK82ge0fq
-	 ejbfvIr0QuehA==
-Message-ID: <sashiko-outbox-247640@kernel.org>
+	b=D3iYqpxQ4spMwnF1NKkREeapC3czlTFDyzQsWL+1U3WR8lS+/P5fTqey8TaPstSlL
+	 yTR9PdqHaH+hrYfd8P78TsH4wE5YxzCrhE2DAQBG0HsTpoBLNQln3k9PeGCPMxV/MK
+	 P288ye91jKZ4cpb1BBixihmmn3q9VCdPo3RyF+1CUSPPtr0My21zHGnjgfMzJtEfIv
+	 hT2TBizTTHKahQUdk1GKbODaE+KyvWy8dTrs74C5RBMciUMWVa93gzyr99ruZvdGZJ
+	 besNEm9iHnyCQKKmBTV900GHwyBjd4jZ5cc4rNj6kRu9ElFWafM9fF0Qam3vm/dxLf
+	 LOA7y5qAoHTyg==
+Message-ID: <sashiko-outbox-247642@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/17] s390/mm: Implement HAVE_ARCH_HUGE_VMAP
+Subject: Re: [PATCH 16/17] s390/execmem: Add EXECMEM_FTRACE range
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Heiko Carstens" <hca@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203103345.1206548-7-hca@linux.ibm.com>
+In-Reply-To: <20261203103345.1206548-17-hca@linux.ibm.com>
 References: <20261203103345.1206548-1-hca@linux.ibm.com>
- <20261203103345.1206548-7-hca@linux.ibm.com>
+ <20261203103345.1206548-17-hca@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:03:50 +0000
+Date: Thu, 03 Dec 2026 11:04:46 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,76 +63,90 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] s390/mm: pmd_pfn() and pud_pfn() corrupt huge PCI MIO
-  physical addresses
+- [Medium] s390/execmem: EXECMEM_FTRACE skips set_memory_rox()
+  direct-map alias update
 --
 
-commit b614d2b3a4e7719aa09a492c3e0cd3673b3dea6f
+commit a1342c4b90743d50be481c2d40f949a00ca93131
 Author: Heiko Carstens <hca@linux.ibm.com>
 
-s390/mm: Implement HAVE_ARCH_HUGE_VMAP
+s390/execmem: Add EXECMEM_FTRACE range
 
-This commit selects HAVE_ARCH_HUGE_VMAP on s390 and implements the huge
-P4D, PUD, and PMD set, clear, and page-table-free helpers for vmap() and
-ioremap().
+This commit adds an EXECMEM_FTRACE range with PAGE_KERNEL_ROX protection in
+execmem_arch_setup() and removes the explicit set_memory_rox() call from
+module_alloc_ftrace_hotpatch_trampolines().
 
-> diff --git a/arch/s390/mm/pgtable.c b/arch/s390/mm/pgtable.c
-> index da076928b63ba..0cb65f1475ce6 100644
-> --- a/arch/s390/mm/pgtable.c
-> +++ b/arch/s390/mm/pgtable.c
-> @@ -353,3 +353,84 @@ pgtable_t pgtable_trans_huge_withdraw(struct mm_stru=
-ct *mm, pmd_t *pmdp)
+> diff --git a/arch/s390/kernel/module.c b/arch/s390/kernel/module.c
+> index 8538d8b53a322..5ad84066aa11c 100644
+> --- a/arch/s390/kernel/module.c
+> +++ b/arch/s390/kernel/module.c
+
 [ ... ]
-> +int pud_set_huge(pud_t *pudp, phys_addr_t addr, pgprot_t prot)
-> +{
-> +	unsigned long val, pte_prot;
-> +
-> +	pte_prot =3D pgprot_val(prot);
-> +	val =3D pgprot_val((pte_prot & _PAGE_PROTECT) ? REGION3_KERNEL_RO : REG=
-ION3_KERNEL);
-> +	if (!(pte_prot & _PAGE_NOEXEC))
-> +		val &=3D ~_REGION_ENTRY_NOEXEC;
-> +	val |=3D pte_prot & mio_wb_bit_mask;
-> +	set_pud(pudp, __pud(addr | val));
-> +	return 1;
-> +}
-[ ... ]
-> +int pmd_set_huge(pmd_t *pmdp, phys_addr_t addr, pgprot_t prot)
-> +{
-> +	unsigned long val, pte_prot;
-> +
-> +	pte_prot =3D pgprot_val(prot);
-> +	val =3D pgprot_val((pte_prot & _PAGE_PROTECT) ? SEGMENT_KERNEL_RO : SEG=
-MENT_KERNEL);
-> +	if (!(pte_prot & _PAGE_NOEXEC))
-> +		val &=3D ~_SEGMENT_ENTRY_NOEXEC;
-> +	val |=3D pte_prot & mio_wb_bit_mask;
-> +	set_pmd(pmdp, __pmd(addr | val));
-> +	return 1;
-> +}
+
+> @@ -473,20 +472,12 @@ static int module_alloc_ftrace_hotpatch_trampolines=
+(struct module *me,
+>  						    const Elf_Shdr *s)
+>  {
+>  	char *start, *end;
+> -	int numpages;
+>  	size_t size;
+> -	int rc;
+> =20
+>  	size =3D FTRACE_HOTPATCH_TRAMPOLINES_SIZE(s->sh_size);
+> -	numpages =3D DIV_ROUND_UP(size, PAGE_SIZE);
+> -	start =3D execmem_alloc(EXECMEM_FTRACE, numpages * PAGE_SIZE);
+> +	start =3D execmem_alloc(EXECMEM_FTRACE, PAGE_ALIGN(size));
+>  	if (!start)
+>  		return -ENOMEM;
+> -	rc =3D set_memory_rox((unsigned long)start, numpages);
+> -	if (rc) {
+> -		execmem_free(start);
+> -		return rc;
+> -	}
+>  	end =3D start + size;
+> =20
+>  	me->arch.trampolines_start =3D (struct ftrace_hotpatch_trampoline *)sta=
+rt;
+> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+> index 062b2b5325aff..0cac76ddb700b 100644
+> --- a/arch/s390/mm/init.c
+> +++ b/arch/s390/mm/init.c
+> @@ -338,6 +338,13 @@ struct execmem_info __init *execmem_arch_setup(void)
+>  				.pgprot	=3D PAGE_KERNEL_ROX,
+>  				.alignment =3D MODULE_ALIGN,
+>  			},
+> +			[EXECMEM_FTRACE] =3D {
+> +				.flags	=3D EXECMEM_KASAN_SHADOW,
+> +				.start	=3D start,
+> +				.end	=3D MODULES_END,
+> +				.pgprot	=3D PAGE_KERNEL_ROX,
+> +				.alignment =3D MODULE_ALIGN,
+> +			},
+>  		},
+>  	};
 
 [Severity: Medium]
-Can installing PCI MIO addresses here cause pmd_pfn() and pud_pfn() to
-return corrupted PFNs?
+Does removing set_memory_rox() leave the direct-map aliases of module
+ftrace hotpatch trampoline pages writable?
 
-pud_set_huge() and pmd_set_huge() let ioremap_wc() and pci_iomap_wc() map
-huge leaf entries with PCI MIO addresses and mio_wb_bit_mask, which can
-reach or exceed __kaslr_offset.  In arch/s390/include/asm/pgtable.h,
-pmd_pfn() and pud_pfn() round-trip the address through __va() and __pa().
+When EXECMEM_ROX_CACHE is not set, execmem_alloc() calls execmem_vmalloc()
+-> __vmalloc_node_range() directly with PAGE_KERNEL_ROX and never invokes
+set_memory_rox().  On s390, direct-map aliases are only marked read-only
+in __set_memory() -> change_page_attr_alias(), so they remain writable.
 
-For any x >=3D __kaslr_offset, __pa_nodebug() takes the kernel-image branch
-(x - __kaslr_offset + __kaslr_offset_phys) instead of subtracting
-__identity_base.  When set_memory_*() splits a huge MIO mapping,
-split_pmd_page() and split_pud_page() then install wrong physical addresses.
+Commit "s390/execmem: Enable EXECMEM_ARCH_ROX" later enables
+EXECMEM_ROX_CACHE when cpu_has_edat1() is true, but systems without EDAT1
+still omit EXECMEM_ROX_CACHE while keeping PAGE_KERNEL_ROX and retain this
+regression.
 
-Under CONFIG_KASAN and CONFIG_DEBUG_VIRTUAL, ptdump_pud_entry() and
-ptdump_pmd_entry() also call pud_page()/pmd_page() before pud_leaf()/
-pmd_leaf(), risking a VIRTUAL_BUG_ON() panic in __phys_addr() if __va(phys)
-falls in [VMALLOC_START, MODULES_END).
+At this commit, skipping set_memory_rox() also defers splitting 1M/2G
+direct-map mappings until module teardown in vfree() -> vm_reset_perms()
+-> set_area_direct_map(), where a page-table allocation failure can only
+trigger WARN_ON_ONCE() instead of failing module load cleanly.
 
-Masking and shifting the entry value directly in pmd_pfn() and pud_pfn(),
-matching pgd_pfn(), p4d_pfn(), and pte_pfn(), avoids the round-trip.
+Calling set_memory_rox() when !execmem_is_rox(EXECMEM_FTRACE) would keep
+the direct-map aliases read-only when EXECMEM_ROX_CACHE is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203103345.1206=
-548-1-hca@linux.ibm.com?part=3D6
+548-1-hca@linux.ibm.com?part=3D16
