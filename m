@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325535;
-	b=XPTYoujYkQm3ZidA7cWyUeBgoKovPh2Q/QmRltRrIH695xkklYRUpPjH00HJr7Ys3iGJ
-	 oKrSxFxgHpCcz72O67zvpgjMzQGDH/F53bDyJIwjGw8dxbtk3H2OCcSwQru4ckmwwYKKr
-	 6/2P0Z6S1HVxZ1grmIZ78uj88hsXT0M9v87nqK1cwOwVoBGSmMHvhdJutevCYAk+9ktgt
-	 ToE3Gha2feuBEbhEW8PLTmX2QgdknMhzpjkOOX6jwRw14j2GK5iOzPLyB8/cfQkaE4ndt
-	 SCkOecrnGs8qD+P4kdFkRJEeZHMfa9dqqU1yDtfrzcpmrUDLwj1ZysqEPKC1wb8m+AA==
+	t=1796325555;
+	b=qrqau2l6eQpWGcKpLJogaG959L8XzWLyXFzrZ2CQHiSoEHdS20qUupMSemUZYPpYC7ib
+	 MSssSiCfyIhSNYCwwRtdEMLTx5PdcA2b8bm01bM41qk/yYaBusK6XA1KEtJV6HNNbxWEv
+	 tJ+o60WXJieru9mKProfrSNn+F6oZM2aNLWta7QcHQxCpmwN1fLq8YBk/nHK3i7Uiu4c9
+	 Y9tKXp3JcIY2kdKhSM6pRnWD8+MD8G5oYgn0aD8s03DfYwOuco1GJj98MirLZ0XiLOnKo
+	 m5SnzJ0JtkC8jR6FaiUHB4UR2zJdztRTo+Vhw+7evWs1GYX4JKkaWFVi4pqA8d1ntVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325555;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=xyaSRZBJh16krzh90IwJXYHfnDPGzt5gtk7qo59Nxog=;
-	b=pl4eEWLY6qhDAfSNzHFDFpbxAHEF7rkpygro3La9ra5XiRWtcddFNJpP/JUQeReIA02n
-	 m2p5KzweaoQPDgITdM5ctF8fkRMdEAnbku5DxS18lUFYF9jD7ZtyCVH1nwPJ3cc8chUTj
-	 YmeZB/xU0IdxE0nvC3TLrjpNbQOqBaYLj9ox+ZpGoy+Y1e63D/1YsmGIAqTj5IpRgH7my
-	 /mwEwlUR1ItIe4i3s/JeL3i6NntxF6NKEWF+KDsLBcFm03mLQFCq244pFC4uC/BUT79vq
-	 1mBv7sc3iNsMrfC8nTXcN6msw8HvF/FSYWsnDjpNR9FJ4BgZORnOg4Z6ixFhw22zhhQ==
+	bh=uytXcLn+/j5r1vuVSpxg0HYGQ2oRSq6pLH26vgwfcN4=;
+	b=JGjTMJkY6eMRc297EOgILR+qzIm0V/47zKp+StfdxZcTgviBvlw18pNsHWeSs1ox9pdt
+	 /mwhrimmKzOT2j/1g1Rn4aarUTa5qGcdZEpoq9z1MCYEtqHG+4DRH9/b+id6Ukmz+AnD1
+	 JLoVzd+wGmad2+XZve99T0rcAds5AMbIE2Z2rCr/pMHRdeP+sGSnhqFjn2vBDQwXY02lP
+	 FXhgTp3QYU2d9ZZu1gof/qSUlIsn7Ne2/uuTghTk0haBF9UbMLnm4SGnnp4XtvJaInsCB
+	 BZkwJE0xa3CjyrP9qhTJtvbejxXJCFVC9LOZU+D+P+7s7tW6vL714u3Q3Iv/NNITrDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Af59SVIj;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=nC7wda5G;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E490C606A696;
-	Thu,  3 Dec 2026 19:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E490C606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6621606A689;
+	Thu,  3 Dec 2026 19:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6621606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Af59SVIj
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=nC7wda5G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=xyaSRZBJh16krzh90IwJXYHfnDPGzt5gtk7qo59Nxog=; t=1796325534; x=1797189534; 
-	b=Af59SVIjig+wwnnYFMPimbyslMEu6TFrsELlBAzYSAPaBkbBDNAUS3dcRoz4jFBKAqS3nnEFNBa
-	+QW0tRNslp4hL9rUuKqZHnf7SBVjQpD3EAdWaZoR0T5hhssVd/p4wfGnoaNshQsXR+yM0vZjaJfDt
-	tW3JlXaMmacL+FH74cttSqjSerhsW+HIc4QE5BhYTXG3x3oCX2j1I3UrWbuS3Vpgp93hMTmOX8Ta/
-	KCx8w9ZOJadtdrs0tJbKZzRriFOvq28xisKwMn0AQ4FZ9i534KDSaxfh1jKVxGAQm9qP8HMwZAoJK
-	SsDwW+kGmSw7Xjf7idYFTx5MQgtBxBuiJ3iw==;
+	bh=uytXcLn+/j5r1vuVSpxg0HYGQ2oRSq6pLH26vgwfcN4=; t=1796325552; x=1797189552; 
+	b=nC7wda5G8Z05tvMvAq1VqGrwIA55g0hsNoqa9KlmA2vjRnQUDafNpEFOy1CXwUi3E8O2U8hLTJ9
+	UsgPtjkVE4L1KkIiYGHiYAfNL+MWxD3yyIiWirlF9BEEO5e4hVULTznZeAx0hDqhFpo0JXZMJmTKa
+	bgh2BOG8q/5rMbJQltzFE6gz2NKXPVkN2S6phCuNFTcLbTA+vDyJlkCyH11k8+ExwejrCITmhupaf
+	7259BLA02g9UGbjywYxYyCAGlUNUyeMwJmy368VMPHJput+HiD28QQMCniWBMjSC2eGUEGXp8SMpO
+	D7ISmNznJBNZatbHhodEjFm9bdYVEjr0lV4Q==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCKQ-0028Iw-Ik;
-	Thu, 03 Dec 2026 14:18:50 -0500
+	id 1xZCKi-0028Iw-OT;
+	Thu, 03 Dec 2026 14:19:09 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:38 +0530
-Subject: [PATCH 06/14] firmware/arm_ffa, cpu/hotplug: Update name to match
- the hotplug state
+Date: Fri, 04 Dec 2026 00:46:39 +0530
+Subject: [PATCH 07/14] coresight, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-6-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-7-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -128,35 +128,51 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 
-The per-CPU interrupt callbacks are registered at CPUHP_AP_ONLINE_DYN,
-but the state is named "ffa/pcpu-irq:starting". This is misleading
-because the 'starting' suffix denotes the earlier, interrupts-disabled
-STARTING section, and not the ONLINE section.
+CPUHP_AP_ARM_CORESIGHT_ONLINE belongs to the ONLINE section, but the
+CoreSight state is named "arm/coresight-core:dying". This is misleading
+because the 'dying' suffix denotes the teardown-only states in the
+earlier, interrupts-disabled STARTING section, and not the ONLINE
+section.
 
-Rename it to "ffa/pcpu-irq:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "arm/coresight-core:offline" (since it only registers a
+teardown callback), following the naming convention documented in
+Documentation/core-api/cpu_hotplug.rst.
+
+Also, rename the registered CPU hotplug teardown callback to match the
+state that it is associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 897e9e60c016 ("firmware: arm_ffa: Initial support for scheduler receiver interrupt")
+Fixes: 7105d2aa76d8 ("coresight: Move CPU hotplug callbacks to core layer")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/firmware/arm_ffa/driver.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwtracing/coresight/coresight-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
-index ae8cc3a2ba2e..47429830afa3 100644
---- a/drivers/firmware/arm_ffa/driver.c
-+++ b/drivers/firmware/arm_ffa/driver.c
-@@ -2048,7 +2048,7 @@ static int ffa_init_pcpu_irq(void)
- 	if (!drv_info->notif_pcpu_wq)
- 		return -EINVAL;
+diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
+index d2f9c1fb77d9..cfddf21e29d8 100644
+--- a/drivers/hwtracing/coresight/coresight-core.c
++++ b/drivers/hwtracing/coresight/coresight-core.c
+@@ -2014,7 +2014,7 @@ static struct notifier_block coresight_cpu_pm_nb = {
+ 	.notifier_call = coresight_cpu_pm_notify,
+ };
  
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:starting",
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:online",
- 				ffa_cpuhp_pcpu_irq_enable,
- 				ffa_cpuhp_pcpu_irq_disable);
+-static int coresight_dying_cpu(unsigned int cpu)
++static int coresight_cpu_offline(unsigned int cpu)
+ {
+ 	struct coresight_path *path;
+ 
+@@ -2039,8 +2039,8 @@ static int __init coresight_pm_setup(void)
+ 		return ret;
+ 
+ 	ret = cpuhp_setup_state_nocalls(CPUHP_AP_ARM_CORESIGHT_ONLINE,
+-					"arm/coresight-core:dying",
+-					NULL, coresight_dying_cpu);
++					"arm/coresight-core:offline",
++					NULL, coresight_cpu_offline);
+ 	if (ret)
+ 		cpu_pm_unregister_notifier(&coresight_cpu_pm_nb);
  
 
 -- 
