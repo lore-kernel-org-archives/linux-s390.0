@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310515;
-	b=hiCZd+SiBFqIrgsRmp5A/TLmSEWDPdmYPOh1xjAjrc98bZJtYxrujwIQVj0A2YgJgr0v
-	 jNav/ODIQyzsKphYK6yVVpLq64aZXCk90FFG28N+QhzZei40h5MA2yj5z2i0Czz5XJK7O
-	 2e91a6PI3aw2EFarcEpnIZFjxQ+eGq+X/oc9O/n3yqhWjvinNGk4EviNbhLjSS2ES6C30
-	 MHxCAz0mh6j2O0mBJJkpBMhKMSkMcHzKvSYqfHGaH4Y9H2f6gYHkKWDKtm7pRYSmD0Bca
-	 at3DliHqZ53JLzrkCWC1SxF7xRs/6BayQsmQ6sXMPBVtG15UeAD7oyeK1bhSVy2EEZg==
+	t=1796312165;
+	b=Frt0jVEci2vnF4ZR5YnSxweRIVZZzRhCd452Br17R7HzvyKhgc/Aulo88jynlkXX3WlV
+	 C75eL1j22X5KNd5g73JtWFECGayv/lT1mZIAk0mP+HVgOBtwAcc6dZj6RAPtOyc5hFeWq
+	 F0LYnPFlZPDLTI9Zkpmu1jzLkpS/OhvKYDSlM+tRwyMCiQvgrQS1kRW+pPChhYQSKXXLJ
+	 MSj3xv5P5TCUBWc1rKRNgE8Rg9YznGWDGUZuJfO/ipjJhpbYNbgoGrmPYZt3tUW2INLmy
+	 YWXxqOg4Rsi7hxyir+E2uK/F1u0EHZjjLBrFdISo0GRFaVq9Xey34zOouxbe5JTxQLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310515;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	b=uoyGecYBG0mhmjpnF7jw5ncMY8KC1WkR4MXFKEF8QhOVRMeHXZiIhkq/oZANcKK7kvhI
-	 xXjt9xtIDM1jjidg/K2axMX7TvAwBVe7HDTC/V6BFRWZsTlnc9sJaGud1LyVXWMQaJ/u1
-	 mEAmkkyBsAM662nlXmtLdE/hB9i6ue5AxUC0KgmjFCmcZWAq/JIH2rJ3VxDNEAGcb5zM1
-	 itt8iM7dQIps475Ze279vaxeF4i3h5XR4qNV0els8CuvMDhGxS3R4WhDcXzxg8Ta+TjDN
-	 Go0YE207EbcksR/5FWdMqJn/sexLu5dN6DjB10gZ4UHjwr4H5jCsLlTsK0Eb1OoODWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312165;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=dL+4cijlt7CWh8h/EemuneJx266VRykZmXAmzYNDBWA=;
+	b=ON8recQgc1T6V6JJONnFe9M4yWe9hL2DlofDtwNlaxj5ITheO0oyynSojqKhieTrlDcO
+	 WFNxjG7Zi3SrWby+pJmHi8/lgQHrjw6625i9ziNlABMy0lAXKPxX83U4rBFZenW6nzEuC
+	 zwZGK0fnidjCdXsiSp1uaO7n5OdsphmsTXDHtuM04kjykbHS5A6IG4drz3f9NXUQ0hRtn
+	 s3xKo/VoFd/u7xKqInqt/yAMxTqo9Tq8CFD8EosnaOoPyOf2K/d5qmuMYGyu119pLZuNe
+	 wSe0G5OeNqOgxkKvWYr7xHyBeapFRaWTVGoUSppS/UFBGi621h7BXm8lYOg8oCjLLnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dZLUw08t;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0139606A32D;
-	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49ECE606A322
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 15:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49ECE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
-	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310515;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
-	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
-	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
-	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
-	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
-	 gEBx8Y/zncZzg==
-Date: Thu, 3 Dec 2026 15:08:33 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axGErSYXcGHW7dTh@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dZLUw08t
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3F4Xpu3856689
+	for <linux-s390@vger.kernel.org>; Thu, 3 Dec 2026 15:36:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=dL+4cijlt7CWh8h/EemuneJx266VRy
+	kZmXAmzYNDBWA=; b=dZLUw08tTYJl6iIQVExcnw89zwLR2mbvom5+NVZAnYUBIz
+	EScbOqd/v/h9oQ1yW3IOvQA0QyVsQ3fDY8/mXxAgtGKSeClBGrnPHUs0gWD8+bP8
+	LEUiBKJjPPJmIx3re8O8zBaf+jKJH2us8G8xa0XFqg+Fr65LL8UnpAKu5VrKrBQy
+	PSbpttSl6CjHu84vydB5NyV9LnW2rAnmTRJ2dh2O6Bq9U6AjTEnxLxKdaVkyjhCJ
+	gp5LNxPX5bPyO6IhttcH7u6uyS2Zec/vmBPsnldUnI/zPPqGzUaVZbBGYcJ+7a81
+	kTfWrMu6TWW1MCRR/saClvbCQsbzrpWYgwWlP3ZA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf47qab-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Thu, 03 Dec 2026 15:36:04 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3F4RP5604189
+	for <linux-s390@vger.kernel.org>; Thu, 3 Dec 2026 15:36:03 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1hbrn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Thu, 03 Dec 2026 15:36:03 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3FZxcU49676760
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 15:35:59 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ABB652005A;
+	Thu,  3 Dec 2026 15:35:59 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F4112004E;
+	Thu,  3 Dec 2026 15:35:59 +0000 (GMT)
+Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.68.17.117])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 15:35:59 +0000 (GMT)
+Date: Thu, 3 Dec 2026 16:35:58 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Alexander Egorenkov <egorenar@linux.ibm.com>
+Cc: oberpar@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        borntraeger@linux.ibm.com, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v8 0/5] s390/sclp: Misc fixes
+Message-ID: <07b0ad04-2b3e-4860-aef3-ea200bbbbda7-agordeev@linux.ibm.com>
+References: <20261110113047.238367-1-egorenar@linux.ibm.com>
+ <20261130073628.446638Abe-agordeev@linux.ibm.com>
+ <87pkvivdjh.fsf@li-0ccc18cc-2c67-11b2-a85c-a193851e4c5d.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,112 +94,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+In-Reply-To: <87pkvivdjh.fsf@li-0ccc18cc-2c67-11b2-a85c-a193851e4c5d.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfXyttNqiZ2aBGC
+ 6HkiGXOsICAoLcxzYIuTG17m/xU/cpcqenZTQNbAJ4ZSr6lJTaQuSZhKDpSgH8bbXs4gbyJFhf6
+ q9WX5REJU+g+ruFHaX9/6o3JPpEvOoo=
+X-Proofpoint-ORIG-GUID: O5iB9WFxegRs1RY21n_zE-7QGo95t9Go
+X-Proofpoint-GUID: O5iB9WFxegRs1RY21n_zE-7QGo95t9Go
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b118c64 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=sH93Mn1r2oY1in1qDvYA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfXwsdH0A1r0q6J
+ bsRpk/Ot2HZRib/qHSGeOwjaGik/TCgBElsEVbgdkcA3Wx6PBxMc0gXPD3K1JlZjMTR6p5JEWpc
+ RYY10sMEPO8uD/ifrCA5fUFJ+MINjYVPM6MX3MzXnqR9fDN13bVQNF5Ehgy8IzdcAXzYSKn6wVG
+ rsEzM2Ykk9vcnbG6qgy3ZCJjdbwN1+L5IQxgUTlMbsrXuPVz+RAGQsO8gACc4Xjw+cwBoqG4YyS
+ jQ6ULIaKY4fu/Zz1CImEkIfRfArke01atgKZ+M3pWyGZlD4J99L49d4kV2SeEI7WuF8ep3AkNEY
+ T+sIHnhDNEzE7siOB/FWQ3xxaf2zk3j8QeT9/t6JJIkvajUGmX47HBbvdBwP4zubfQeyxcCYqNQ
+ yM5KBISeKGppo1YNr5lL+DeLj1GGatU2OYgT4d2fIKSPf0inGdg6UB66xzTwGKJOgKgs6FfuQH2
+ 6q1LR66iwdho97Laoyg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030062
 
-Thank you for the all ACKs and reviews, folks!
+On Thu, Dec 03, 2026 at 11:55:46AM +0100, Alexander Egorenkov wrote:
+> > Could you please fix checkpatch CHECKs in patches 2 and 4
+> > and also align backslashes '\' similarily to other macros
+> > in patch 2?
+> 
+> I fixed backslash alignments and most CHECKS findings
+> but these ones are hard/impossible to fix like the ones in include/linux/list.h
+> 
+> ----------------------------------------------------------------------
+> Commit bfa5867f5f93 ("s390/sclp: Introduce macro sclp_gds_for_each()")
+> ----------------------------------------------------------------------
+> CHECK: Macro argument reuse 'v' - possible side-effects?
+> #38: FILE: drivers/s390/char/sclp.h:363:
+> +#define sclp_gds_for_each(v, n, start, end)						\
+> +	for ((n) = (void *)(end) - (void *)(start), (v) = (typeof(v))(start);		\
+> +	     (n) >= sizeof(*(v)) && (v)->length >= sizeof(*(v)) && (v)->length <= (n);	\
+> +	     (n) -= (v)->length, (v) = (void *)(v) + (v)->length)
+> 
+> 
+> Here the side-effect of updating v is intentional because it is the loop
+> variable and its change must be visible to the loop instructions. Please
+> see where the macro is used.
+> 
+> 
+> 
+> 
+> CHECK: Macro argument reuse 'n' - possible side-effects?
+> #38: FILE: drivers/s390/char/sclp.h:363:
+> +#define sclp_gds_for_each(v, n, start, end)						\
+> +	for ((n) = (void *)(end) - (void *)(start), (v) = (typeof(v))(start);		\
+> +	     (n) >= sizeof(*(v)) && (v)->length >= sizeof(*(v)) && (v)->length <= (n);	\
+> +	     (n) -= (v)->length, (v) = (void *)(v) + (v)->length)
+> 
+> Here is the side-effect also intentional, n is used to track number of
+> bytes left to read. Unfortunately, it is not possible to use a loop-local
+> variable here because v is of different type. 
+> 
+> 
+> 
+> CHECK: Macro argument reuse 'start' - possible side-effects?
+> #38: FILE: drivers/s390/char/sclp.h:363:
+> +#define sclp_gds_for_each(v, n, start, end)						\
+> +	for ((n) = (void *)(end) - (void *)(start), (v) = (typeof(v))(start);		\
+> +	     (n) >= sizeof(*(v)) && (v)->length >= sizeof(*(v)) && (v)->length <= (n);	\
+> +	     (n) -= (v)->length, (v) = (void *)(v) + (v)->length)
+> 
+> 
+> Here i'm confused because start is used only to initialize the
+> variables n and v.
 
-I feel this is almost ready for mainline but given that we're already
-reaching -rc6 soon I guess it should target v7.6. I will give it a
-couple of weeks and post v3.
+But it occurs twice, so I think that is the reason.
+Thanks for the clarifications, Alexander!
 
--- 
-Cheers,
-Harry / Hyeonggon
-
-On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
-> TL;DR
-> -----
-> 
-> The purpose of this series is to convert existing slab users that
-> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
-> cache creation, to reduce memory waste for slab metadata with
-> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
-> 
-> Longer version of the cover letter
-> ----------------------------------
-> 
-> Currently, there are two ways to charge slab objects to memory
-> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
-> __GFP_ACCOUNT on allocation. The latter method made it impossible to
-> assume that certain slab caches are never charged to memory cgroups.
-> 
-> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
-> unnecessary"), slabobj_ext allocates the space for the objcg pointer
-> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
-> the flag on every cache, because any cache may be used with
-> __GFP_ACCOUNT.
-> 
-> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
-> unaccounted slab object when both memalloc profiling and memcg are
-> enabled. This is suboptimal when memalloc profiling is used to
-> profile memory allocations on production.
-> 
-> So, let's make memcg charging opt-in and stop wasting memory!
-> 
-> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
-> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
-> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
-> debug kernels (CONFIG_DEBUG_VM=y).
-> 
-> The approach is quite straightforward, but converting all caches that
-> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
-> As a best-effort approach, I swept the whole tree (with help of an
-> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
-> directly or indirectly.
-> 
-> While I tried to make sure the sweep is exhaustive, there can be a
-> missing conversion. However that is not a correctness problem:
-> the objects are just no longer charged to memcgs. Patch 13 adds
-> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> missing conversion.
-> 
-> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
-> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
-> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
-> 
-> Memory savings and testing
-> --------------------------
-> 
-> On an idle x86 VM with both memalloc profiling and memcg enabled,
-> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
-> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
-> to be larger on real workloads, which allocate far more unaccounted slab
-> objects (8 bytes per unaccounted slab object).
-> 
-> Each tested cache was verified with the warning in patch 13:
-> I confirmed that 1) the warning is triggered without the conversion,
-> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
-> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
-> hardware and emulation support. So they are compile-tested only.
-> 
->   cache                  tested  environment
->   ---------------------  ------  -----------------------
->   radix_tree_node        yes     x86
->   maple_node             yes     x86
->   buffer_head            yes     x86
->   skbuff_head_cache      yes     x86
->   fanotify_*_event       yes     x86
->   smack_rule             yes     x86
->   io-pgtable_armv7s_l2   no      compile-tested only
->   thread_stack           yes     ppc64le (64K pages)
->   pgd_cache (arm64)      yes     arm64 (64K pages)
->   PGT_CACHE (powerpc)    yes     ppc64le
->   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
->   hostfs_inode_cache     yes     UML
->   sun50i pt_pool         no      compile-tested only
-> 
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> Changes in v2:
-> - Rebased onto the latest slab/for-next.
-> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
-> - Patch 1
->   - Resolve "sysfs: cannot create duplicate filename" warning by
->     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
->     Sashiko).
->   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
->     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
-> - Swept the tree again on the new base. No new cache needs
->   SLAB_MAY_ACCOUNT.
-> - Re-tested all the conversions on the new base.
-> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
+The CHECKs are fixed and the seires is applied.
