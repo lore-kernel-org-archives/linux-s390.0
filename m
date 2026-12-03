@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796289305;
-	b=qwgDo9S62umBljbIGjrwjL5oWeZm+w+m5H/+wExudZQcGYVeommDuCYvVEo7CuhJdVw3
-	 9KEGwNPetSaceHbbTpzj/jDf3IipLNhiyHd6pxXE8kYnmGOhTrUXXVotu964CIOkApx9K
-	 q9ndQ0tIbv6dE2hiAQgi51pTZjOCwc4arBL8+oiOS1vF9wNqQdiMT7zbLru0Hoy3diQbx
-	 wVw4wqDbos5tJcfGhTsGT3t/BHoErU68nQOPwq6CfV5KGqrTZ5Lq3nCRUnx04b/y/8v5X
-	 e0CMyTyhSpNpIs331SXVhVNl1bXypXwqVAfPaMy2KgyGd1sCH9gjjtLYblN9Kg/aOLQ==
+	b=QtDy2KsA4C09BF2evGU8O1BdDaSFCR0wMW1H+AXudt6zHpF211aOnx1wDLmfhnkfzFMI
+	 9QVuUw0ukc3ZQQHvdSe3yxdpi6W6PLNPHKicvOWwQ2IpMrwiMjGhuR5KgB0jHw0Fa0Sym
+	 SLM6pj7NrrcsG4MnN6z/E/V8zr+oFgvQwZL8tanuuCxja3mrU0pvoOOJUC1KFPr3wIRiz
+	 wwLGtwc1rQ7jdUGjmqjWd7TqpHinGBEKKe/X4JSuHmywFq/cUm8DfPCemRMTiXWOSBkC9
+	 KceIq1gwMqrkqGQVnsfsqNRQ58EbaNbfhYVct8a+Ah2zAXMH53JtX9gYplbjRk8H8Bw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796289305;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zcBo/cyCx46rjhHBAmJbCHOZuyfIc1hufTRF3uvo7aw=;
-	b=nqIg1GE/1zc0sqoI4YgTfOqnEprFbWQ+0dbQN9hSlPPByNT1OQEdHZYCqRTMKcvtZOb+
-	 B3gyrHf3lJx+RmwQsG7MJ7iMLblBEf4mOldeZ2W5DImHQwI6EdSTC2OEG9tF1ADZOsDe6
-	 /EzNK5A+4hUyj9CTKAJDtVzkTA06+HvD/QNDQgSz3ITsOtQkdfUbRoyq44TpBpoWgvP5x
-	 7A/O2R2cuVw6wWpEwdnGB6K7N/ZMXOgDtgSZWujeYnBbm+1Rhq0X9IlaKCUQSCIBTLrF9
-	 HBH2NmZ8tqwVVPq99Lwfk+MT/T2fj8R28n/9KjCtbbe4ksaQkl6nEn0r/BfbWugmx/w==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gaTyx3FKN9X7skxqruwKuF3JaAnv+7Y7tVOA2uj8uOI=;
+	b=nj7H8Sab19feN5ERdIi1LlMTaukc2pLNKvxGcbJHLIpQEVVSr0frMnm47O/jLwDLpjfX
+	 bpDGZmGwDL2FCmbEVeCUK/DvutezNggQumgMPO966092/quzhkHwxk7Z0X7PQoGBsxXpK
+	 Ndl74XTx3Rh4q7hdoWPhwufvfi27soqoeWM9POy3SJHYhqH/c5mpFJX1M4vWXE2oI0Dko
+	 Sd9xTH2L6KPh3ULiiB7jDZnSdcVtEwQin4i7pYPSuvfDTodQpbY9NmMWgzi8xToT4Oc2j
+	 aiLTMP6Q5pToeYAoHjM1FprefrCB9Bu5ugCxUzHcuCX6/9jj0JWYhUPtpB5PyBivnhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI5pz2is;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu8v4iEN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD6B606A336;
-	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9F2606A33A;
+	Thu,  3 Dec 2026 09:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI5pz2is
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu8v4iEN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796289304;
-	b=evZklUPTWYNcORBqed8K/MR5pCnJiJ75lz2rDBBtRlud2SZptQGRpbJNTR8rxhatFttx
-	 xqCdd5pIWgCiPRh+j7CfstBC1ZmC1Z9VnbxiP9fc2g8wi32da7zBHwDirxNxa+aIYkWxo
-	 ZBhWi32IRS8A6FvY4gtXUQFC/GQZsjze1gWqPyFrO0oEm6/FDSPpeMfycR1iecb4Xqx2z
-	 yjLv/tyB1TqsoXwB6Yvvr+J/mxaq0CIq5mBjB5ByuGN6IZQFqIJvdQ8vZvLsd3ZYJQDIP
-	 a7noZZbi0Z2hg9xbjRSXePv4bcSap0fJZE3AQjxcRZSgSVhxi/3kETUiW/DtUBJgkgw==
+	t=1796289305;
+	b=NzJq4h1Ll07PXSHmKei6xA1MjDEx7bvAGykhK8X0Fm47xH+kkuI6WrDKb+gh6fzjGOiV
+	 0JKyQxg+R/EGTO4P2JEGZAfpreUZG5HTWCSG/htbmYR7t7NaNER4VrdYHMJUct6Gm/fT3
+	 0b1JWBbSGxg9iXle9HoVMEjtkRQYhNONAltszF/Tm1oYWUdYduKqNnlO5aNn1BfI076hm
+	 h2SdZRIQ8HU64n5SkHsSJpafwbhL63qhl7Naryk+laEV+tel8o9ZWb2CpPh2o7HVfF0OR
+	 H0v6+t3uQ8rXw1XyuKJBf2JFNLsxF4E4Y2GTxFGYjlj0bjONmNsmiQInBUs8xnjXO7A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796289304;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zcBo/cyCx46rjhHBAmJbCHOZuyfIc1hufTRF3uvo7aw=;
-	b=RnXBoxz48WKI3l2laBL/IszE6n7cSIhe38TSb+bSJI8HtEfLU+jir4N/DDlG1QRagpge
-	 wKCBkEukTC+gGUi7fyouDATfB0obtyGkhbrmqNdV7eGIt6YH5Tisji7L/2yhuhIsHJRaA
-	 h4sZRqMMC9BDfz6/uPIGKIsH/LoFVRdFp+uckd99S7vFZMy9VjLH/inGNNWQGL45kW2Kr
-	 1GtMIwGdZGQiETQ3LxvzfgKVbky12Ef9PFzViCJLAYnxLf870Z6XJX5+w1+p4rwiRA5bg
-	 t+qr/roMfLvlxkBtAW6EylGQAOOtr9/nIPNffX5nf+LVtJ4owUUu927zS5DPtJlcpuA==
+	c=relaxed/relaxed; t=1796289305;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gaTyx3FKN9X7skxqruwKuF3JaAnv+7Y7tVOA2uj8uOI=;
+	b=iAR4LOksUKmhMnzBe4vBSAQ8j8kM9U1+D0Iz/1Z/eBUOL9dS1qcZAecTtg3BVULysWuk
+	 9CpXvkoT9VYggs+icLonRmVu6O0HHBIAsQ2hkvaJfScz5OtNQqJRmYk2Wd8TpD0Zcbmuk
+	 sOVvlAFggCBKs7pRIpDqPZfTG63oPguOHkhCtfAKWhm+LvgUFJOpbIK2UKI0m9a9mnbqJ
+	 r+4bOgwivGi2wDIxyqWyn9S9vXQAltR53ws7I2RjObJyNR6K6WCGzvkonaWbHdRcaPiHf
+	 LBXA2ZMO3WtfPQSRq3gL/cndf8W0Q9bXcGQ71iKN56FKWfd9hS/zwFaTnwNFLYdBWGA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A60E1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A6DD1F00896;
 	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289304;
-	bh=zcBo/cyCx46rjhHBAmJbCHOZuyfIc1hufTRF3uvo7aw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DI5pz2is42nqti62VUBsSm6mlQi8hIT3a6qb6W/LhKqYI6DeTXekxg5B9MiiCwh76
-	 ALGQc2Dcza+x6Lko/xZreS+dprZ8nD8c2Jy2IMtEKqjVO8ebwrTS7XU8H+K/Z457B/
-	 e6HXGWSm+afypjUc+2sL0pwd8YRzTxC1PK/s8bfQcjyhK00KJSNUcN2uHMFotqdrYO
-	 avj1TmmbgbOC3BfevsqRxRDnP+wrvjddfMPhXlV2ZfINzpBFeIrfr3lkOLCmJDxo7V
-	 r27+n0aEAHkTI2mGGBR6wvE9orArIXZWKxJkgq+hwuK3GfSTaMoiWu3dUy7c91Qbau
-	 J01abJYs5wAQw==
+	s=k20260515; t=1796289305;
+	bh=gaTyx3FKN9X7skxqruwKuF3JaAnv+7Y7tVOA2uj8uOI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Qu8v4iENIqjNpls0g67DlirccLsopI68mWDaStSjrNETBkSXOedeuoC8+CkdkVIOn
+	 Lou8RBMmVa4Q34wozJ+s1UDlw2TOHIQguaBsXCYW2fzoJiUZuuXGix8+ksrQcTg980
+	 sCQscxoOfaxmukBWhh7NszvWi6J5LknSQO9dbOf9WEvVZTQGayxVQwFbWVSIHC2czr
+	 Nr8KtsFcDnJxpqHoQxI7YNUP1gKpRS5Dk9BbuTZxc7nevOq8N/zwX8E0S8IK33mcel
+	 Qv/FjYlzhmPpAnyz8myPeoNqSPTCJcDEmPO0KpyryyoE+VLP3bsLBefF51atIsTN3Y
+	 +06z0kWhMRFdQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 888804F8AB;
+	by lkml.kernel.org (Postfix) with ESMTP id 5F8E34F8A7;
 	Thu,  3 Dec 2026 09:15:03 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 03 Dec 2026 04:15:03 -0500
-Subject: [PATCH net v3 1/7] net/smc: take the socket spinlock across the
- failover cursor switch
+Subject: [PATCH net v3 0/7] net/smc: fix the failover cursor switch and
+ wrap rollover
+Date: Thu, 03 Dec 2026 04:15:02 -0500
+Message-Id: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-disp-ba1ad55e-v3-1-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2YUmbQT9FfGQTZ66HmLJVimU/
+ nujHmdgZiVDVRidu5UqPmr6Kg2GQ0fpEcsdrLkx+d4fne8HlpGz2sQSXcwhgCHZQU5jcD5Ry6a
+ Kmy6/5YUKZrr+pb3liTR/Z7RtO67Gmvh5AAAA
+X-Change-ID: 20261203-b4-disp-ba1ad55e-ebd1eb94512c
 To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
  Mahanta Jambigi <mjambigi@linux.ibm.com>, 
@@ -101,73 +104,196 @@ Cc: Wen Gu <guwen@linux.alibaba.com>,
  Wenjia Zhang <wenjia@linux.ibm.com>, linux-kernel@vger.kernel.org, 
  Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=2240;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=10139;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=veFWe5+QvKiyxi5kZ016yIOUwcv6Zpb5UPiwu1VffiY=;
- b=s37TMVMDxuXg3CqU4+0ZyItC1FvKerPfL6HG+aVT/fp4rbHbWrooyVT1Yvd1nkx352h3rigjU
- cqAENdX4nIXA3vn+sfhEKb2O4QTn85A02tvBonhJS0O+lDpI2emSERD
+ bh=B/2RFc0o3WVDFGYpQZZnHnKj603ekYbqA7CzkNnpiLA=;
+ b=/O7bQg8YTeyhcV7r+TCRnEhXDPoDd1A9qQmXAOeB8FPXhvcG6Vjo6o0UfrnWqbYjDi+I2GOXw
+ wi6ozPcIqJlATWJDKM1dtBEX+FoxGoPcfN3skNkslztdEb8BLDUwmXU
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+smc_switch_cursor() runs at SMC-R link failover under send_lock only,
+while smc_cdc_tx_handler() and the CDC receive handler update the same
+cursors under the socket spinlock. Its catch-up orders the peer's
+consumer cursor against local_tx_ctrl_fin with smc_curs_comp(), which
+misorders two cursors across the u16 wrap rollover. A successful
+old-link completion still credits bytes that are being resent if it is
+handled after the switch. The urgent mark has the same rollover problem,
+in recv() and in SIOCATMARK. recv() also tests and sets the urgent state
+under the socket lock only, while the CDC receive handler sets it under
+the socket spinlock. recv(MSG_OOB) does not skip an urgent byte that is
+the next unread byte, and the sender then stalls.
 
-smc_switch_cursor() rewrites the send cursors, sndbuf_space and
-peer_rmbe_space under send_lock only. smc_cdc_tx_handler() updates
-tx_curs_fin, local_tx_ctrl_fin and sndbuf_space, and
-smc_cdc_msg_recv_action() updates the peer's consumer cursor and
-peer_rmbe_space, under bh_lock_sock(). A CDC completion handled during a
-link switch can credit its bytes twice and leave tx_curs_fin ahead of
-tx_curs_sent, or leave tx_curs_sent and the producer cursor out of step,
-so the resend writes at the wrong RMB offset. A CDC received at the same
-time can be counted twice in peer_rmbe_space.
+1/7 takes the socket spinlock around the switch. 2/7 tags each CDC pend
+with a switch generation and credits a completion only from the current
+generation and never backwards; both checks rely on 1/7's lock. 3/7
+makes the switch work on copies of the cursors and store each one once.
+4/7 computes the catch-up from the signed cursor distance, bounds it by
+tx_curs_prep and advances the RMB cursors across wraps. 5/7 uses the
+signed distance for the urgent mark, in SIOCATMARK too, where it also
+tests the urgent state. 6/7 takes the socket spinlock around the
+reader's two test-and-set sequences on the urgent state. 7/7 lets
+recv(MSG_OOB) skip the urgent byte when it is the next unread byte.
+From 2/7 on, each patch needs the ones before it.
 
-Take bh_lock_sock() around the link change and the cursor switch, in
-the order the receive path already uses (the socket spinlock, then
-send_lock).
+Sidraya's review of v2 had four points. SIOCATMARK [2] is in 5/7 with
+the check he wrote, and 5/7 has the stable note he asked for. The fix he
+asked for after 6/6 [3] is 7/7. A failover in SMC_APPCLOSEWAIT1 [4] is
+not changed here (last item of "Not fixed here"). 1/7 to 4/7 and 6/7
+are v2's patches.
 
-Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
-Cc: stable@vger.kernel.org
-Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Tested the same way as v2 [5], now on a v7.4-rc5 KASAN kernel: x86 KVM
+guest, net/smc from the base below built as a module, soft-RoCE on veth
+between two network namespaces, RMB 16 KiB, sndbuf 64 KiB. No KASAN
+report or WARN in any run.
+
+New in v3:
+
+- SIOCATMARK on a connection that never had urgent data. With 32767
+  bytes read, net and v2 return 1; v3 returns 0. With 32766, all
+  return 0. After 2^30 - 1 bytes, with the reader on wrap 65535, net
+  and v2 return 1 and v3 returns 0; with the signed distance but
+  without the state check, it is 1 again.
+- SIOCATMARK with a valid mark 32767 bytes behind the reader (the
+  reader kept reading past the mark with SO_OOBINLINE set): net and v2
+  return 1, v3 returns 0; with the state check but with
+  smc_curs_diff() kept, it is 1 again.
+- SIOCATMARK with a skip pending and the state SMC_URG_READ:
+  recv(MSG_OOB) with 1000 bytes in front of the urgent byte, then
+  SO_OOBINLINE switched on, then one recv() of the 1000 bytes. net, v2,
+  v3 and TCP return 1; v3 without the urg_rx_skip_pend operand returns
+  0. With 999 bytes read, all return 0.
+- recv(MSG_OOB) after a one-byte send(MSG_OOB) to a reader that has
+  read everything. On net and with v2 it returns the byte and the
+  sender's next send() of 4096 bytes times out. With v3 the 4096 bytes
+  arrive. The same with a zero-length recv(MSG_OOB), which returns 0
+  and MSG_TRUNC. With "> 0" in 7/7 but the call to
+  smc_rx_update_consumer() left inside the len > 0 check, the
+  zero-length case still times out; with "> 1" kept, both do.
+- SIOCATMARK around that recv(MSG_OOB). Before it: 1 on net, with v2,
+  with v3 and on TCP. After it: 1 on net and with v2, 0 with 1/7 to
+  6/7 and with v3, 1 on TCP (third item of "Not fixed here").
+
+Run again on this kernel with v3, with the same results as v2: the
+three forged cursor tests and their control, the two tests with a peer
+that reads between the switch and the resend and their control, the
+failover with local_tx_ctrl_fin on wrap 65535 and its control, the held
+CDC and its control, and recv(MSG_OOB) with the consumer cursor past
+the mark on the RMB's next wrap and its control. net and v2 were not
+run again in these tests. Not run again on this kernel: v1's tests, the
+two-failover test and 6/7's first test with a second urgent byte (it
+ran under lockdep, below, with the same result as v2). 6/7's second
+test ran without the recv() between the held recv() and the
+recv(MSG_OOB): with v3, recv(MSG_OOB) returns the byte and the data
+that follows it arrives.
+
+On a PROVE_LOCKING build of the same kernel there is no lockdep report
+with v3 in three of the SIOCATMARK tests above (the mark behind the
+reader, the pending skip, around recv(MSG_OOB)), in the recv(MSG_OOB)
+test after a one-byte send(MSG_OOB) and in 6/7's test with a second
+urgent byte arriving during recv(MSG_OOB). Without the BH disable in
+smc_rx_update_consumer(), lockdep reports an inconsistent lock state.
+The failover tests were not run again under lockdep.
+
+With 6/7, smc_rx_update_consumer() takes the socket spinlock only while
+an urgent mark is valid or its skip is pending; a first check without
+the lock keeps every other read as it is. SIOCATMARK copies urg_curs
+and then tests the urgent state under the socket lock, not under the
+spinlock. A mark that arrives between the two is paired with the old
+cursor. That gives a wrong 1 only if the old cursor is one byte ahead
+of the reader, IOW the reader is 65536 RMB sizes minus one byte past
+it: e.g. a connection with no urgent data so far and the reader on the
+last byte of wrap 65535. By inspection. tcp_ioctl() reads urg_data and
+urg_seq with no lock at all.
+
+The series is on net and does not depend on the CDC cursor bounds
+series [1], which is marked changes requested. 1/7, 2/7 and 5/7 to 7/7
+apply on top of [1] as they are. 3/7 and 4/7 rewrite the block that
+[1] 6/6 changes in smc_switch_cursor() and replace it, with the same
+bound, tx_curs_prep.
+
+Not fixed here:
+
+- A peer whose consumer cursor is past tx_curs_prep, IOW past every
+  byte queued for it. The catch-up stops at tx_curs_prep and leaves the
+  producer cursor behind the consumer cursor, so peer_rmbe_space is
+  wrong. In the forged cursor test, 1000 bytes past: the next write
+  covers bytes the peer has not read and its reader gets wrong data,
+  as on net. One wrap ahead: tx stops. A count beyond the RMB: the next
+  RDMA write ends past the RMB and is refused, and the link group is
+  terminated, as on net. It is the forging peer's own link group.
+- A conforming peer that keeps reading between the switch and the
+  resend. Its consumer cursor passes the rewound producer cursor, as on
+  net; if it crosses the end of the RMB the resend's write ends past it
+  and is refused, and the link group is terminated ([1] 5/6 keeps that
+  write inside the RMB; not run with this series). Run with a knob
+  holding the resend, on net and with v2 (both on v7.4-rc4) and with
+  v3 (on v7.4-rc5): same result.
+- SIOCATMARK once the reader has read up to the urgent byte. SMC skips
+  the byte at the read that reaches it, TCP at the read that goes past
+  it. After a read up to the mark, SIOCATMARK returns 0 on net and
+  with the series, 1 on TCP. With 5/7's check it also returns 0 after
+  recv(MSG_OOB) of a byte with nothing in front of it (run with 1/7 to
+  6/7 and with v3); net returns 1 there and stalls the sender. If a
+  reader calls recv(MSG_OOB) and then reads until SIOCATMARK returns
+  1, with the series it keeps reading. Returning 1 there needs one
+  more state: that case looks the same as a new connection, which is
+  in SMC_URG_READ with both cursors zero.
+- SO_OOBINLINE switched on between recv(MSG_OOB) and the read that
+  reaches the urgent byte (the pending-skip test above). The byte is
+  never skipped and the sender's next send() times out, on net and
+  with v3. Over TCP the data arrives.
+- A failover with the socket in SMC_APPCLOSEWAIT1 [4]. The connection
+  is moved to the new link without smc_switch_cursor(), and
+  smc_sendmsg() still takes data in that state, so writes flushed on
+  the old link are not sent again. By inspection, not run.
+
+Test patch and logs on request.
+
+v3:
+ - 5/7: SIOCATMARK uses the signed distance and tests the urgent
+   state [2]; a note for stable that it needs 2/7 and 4/7.
+ - 7/7: new. Lets recv(MSG_OOB) skip the urgent byte when it is the
+   next unread byte, and when the length is zero [3].
+ - 1/7 to 4/7, 6/7: unchanged. Reviewed-by added to 1/7, 3/7, 4/7 and
+   6/7.
+ - On net c1c39137dcc3; net/smc has not changed since v2's base.
+v2: https://lore.kernel.org/all/20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me/
+v1: https://lore.kernel.org/all/20261113-b4-disp-1a9ab9b0-v1-0-4a7c8d85d849@proton.me/
+
+[1] https://lore.kernel.org/all/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me/
+[2] https://lore.kernel.org/all/9de0921d-d01c-4cae-8ec2-7d86a3c3f438@linux.ibm.com/
+[3] https://lore.kernel.org/all/cba71de0-4d7e-4bb2-8e08-ed7ecf0883f4@linux.ibm.com/
+[4] https://lore.kernel.org/all/9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com/
+[5] https://lore.kernel.org/all/20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me/
+
 ---
- net/smc/smc_core.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Bryam Vargas (7):
+      net/smc: take the socket spinlock across the failover cursor switch
+      net/smc: do not credit stale CDC completions after a link switch
+      net/smc: store each cursor once in smc_switch_cursor()
+      net/smc: fix the failover catch-up across the cursor wrap rollover
+      net/smc: order the urgent mark across the cursor wrap rollover
+      net/smc: update the urgent state under the socket spinlock
+      net/smc: skip the urgent byte when it is the next unread byte
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..73e86100e6db 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1171,11 +1171,18 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
- 		/* pre-fetch buffer outside of send_lock, might sleep */
- 		rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
- 		if (!rc) {
--			/* avoid race with smcr_tx_sndbuf_nonempty() */
--			spin_lock_bh(&conn->send_lock);
-+			/* the CDC completion handler and the receive path
-+			 * update the same cursors under the socket's spinlock,
-+			 * smcr_tx_sndbuf_nonempty() under send_lock
-+			 */
-+			local_bh_disable();
-+			bh_lock_sock(&smc->sk);
-+			spin_lock(&conn->send_lock);
- 			smc_switch_link_and_count(conn, to_lnk);
- 			rc = smc_switch_cursor(smc, pend, wr_buf);
--			spin_unlock_bh(&conn->send_lock);
-+			spin_unlock(&conn->send_lock);
-+			bh_unlock_sock(&smc->sk);
-+			local_bh_enable();
- 		}
- 		sock_put(&smc->sk);
- 		if (rc)
+ net/smc/af_smc.c   |   6 ++-
+ net/smc/smc.h      |   3 ++
+ net/smc/smc_cdc.c  |  11 ++++-
+ net/smc/smc_cdc.h  |  28 ++++++++-----
+ net/smc/smc_core.c |  59 +++++++++++++++++----------
+ net/smc/smc_rx.c   | 117 ++++++++++++++++++++++++++++++++---------------------
+ 6 files changed, 144 insertions(+), 80 deletions(-)
+---
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+change-id: 20261203-b4-disp-ba1ad55e-ebd1eb94512c
 
--- 
-2.56.1
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
