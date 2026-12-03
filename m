@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264817;
-	b=Ojbnp9jkyJnafrDCo86h25sXaHj6mqcBUfCt2PIzvvhgemlG1XyLpX9NobCqZrdFKlze
-	 4V6nn/I1OIjDTXRGEvkXMsAZsfgU8h/q9NTOZL9E3W6kAz0ceea1C6GxlWbkhGKmqw1T5
-	 yLXkKOJfYPWVCpqoJoxRdtW+TeQjsKZGdAmkQ3flpb2TLJN8ZToDlxYsqMoxMPAsJpULc
-	 JHyK9LDBRweU6ewubUsJ/Ky+pmVFcNvdnwcOowis8tJcVTl1Ta7XfsgFG8lIJJwNgVMIS
-	 jOogfIeDJNica5OMqm6Yy97TX39bBGkpqF9plwTkMc6fSpEKaRHurq8MPYrqVtHC58w==
+	t=1796265679;
+	b=hiBg6so20uPcVSHZ2ua+/XoWUwfhzEIyQJv9eyIZyX9Eh7GtN0ukzUqZYBSRoubRFYoA
+	 c+3SVeGrUSGFl9b/3efhfSckTXqc9nT+PzON3EmhO4zpiOsVqUr5pEekePpOE3l7pa41L
+	 KCw57pdOUwePVCLks6UuBDLC/gMsJtlteXrVybcJeuTGMUkZzjNyikI5ThIV0IwUFtIPp
+	 /FSfdOJt3HMdGEvPUfHF5FW+0yLkbXMotqPRt8w36RDR/d6+mbycpv2mKqPVPQ0vzOb17
+	 vmPz49s2MvFEWQDa4gBQDCes1xULEF4om32cFDnyIBUtSUcKtEKRBLdPipOqOfaR2xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-	b=vVePNVRZ+acsZgrkPH/AclmueW9dRZvRM7WoFMdqFFQQ0GIz9I7vvRYNSOTpbU05fumw
-	 UoNlPD7mImGq8gJIyW63OIM09eVy/h5FpQB1SJdp7CgpF0tAI0pr5fbR4ALL3Z/7b+4JC
-	 b2R6eDlf4DqNYBfztrwj4NWG8yZ9DBqMpDRrEhCC7oTl22OsoQSXQFS72um8Y3+C5y+RW
-	 2euo8F1nuzz1BuEjrVYX9TRur41K5RWOWNJLOBOBDfCF5jth+LUle52tIaaqsqCF5oXL6
-	 G55wpbhItbNJEdKLCcxBkwH7biKUQA3Y5dS4ZI7fMq6kUo1G5BKfF/CNCZHqSlBcOJA==
+	bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+	b=ZKgcsYgBrZ5SgAt9cv/ohH4lIpe6+I91hUBSpgey24vEzR1oP/PJZKn1Jt/Zp+0WsjaW
+	 pmrNqxGyXKjpKPxmjUiO3vizDzjZNfEnFJC8+YGqhAeqo2m73ZCAaaKG/z//CiNUyR1hc
+	 xc4txEqpBuz0m30sGZ+8HxTkcBC7FtpqFNkgA1/spqRf5bObjTnhdq+5l14Tlh1VKJZ3y
+	 yW80UPCeYpMdhVfEZJE6skJJLl5N5uRNWtTAjho4BG/7ApgUoL2J/D8QjPFqY+2YRqkKE
+	 MNj9qCB+FeJqQI6E5k6Bcm7jA/SOdEfuMzoyXsiKISk521Ai7fNu25RNgMmT4aEkWww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WIlzO4tH;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18711606A32F
-	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 02:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18711606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9128606A322
+	for <linux-s390@vger.kernel.org>; Thu,  3 Dec 2026 02:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9128606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WIlzO4tH
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a05b210703so6542161b3a.0
-        for <linux-s390@vger.kernel.org>; Wed, 02 Dec 2026 18:26:56 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386c71feeeaso11826630eec.0
+        for <linux-s390@vger.kernel.org>; Wed, 02 Dec 2026 18:41:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796264816; x=1796869616; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796265678; x=1796870478; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-        b=WIlzO4tHKIUWC4bUQ3VSLTRzOy2sWBDPupyMKY/n+y4wuPoRs89MMbGqpSbP50BRSA
-         DtSWLR8s3CGaKxSjRN4XoUg70o9sOnjiGqkayrUiEHfATPWjNFgaKjp+UifpQoeGkp93
-         gDXL/6EE2K9VYbzKyTRoKLvgLNWL5i9vf3I2k=
+        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+        b=CheIBSiYEzGHXgAklL1J2Lh1hd9EwOZ3lKXDO7xlBVfQu3r4e79EzTkPAfLc1Jywpx
+         wPQKbsd1l3bY6l9OMxNdq+Pcqzya5155KYmeuhqxYkcE7/hx+QsgO+vu67vEJ6xH/2ET
+         imjdxp/ZPktaXMwp6j2bd6CBYLKE3hTG4IWQ4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264816; x=1796869616;
+        d=1e100.net; s=20260707; t=1796265678; x=1796870478;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
-        b=Q5rUv6lW3ed7jpCHgSnUYqBDucKf5JKXNg/tob3V1+I046JsGGVb7q3p7XOggTNmGe
-         ODS/jytVXA8cwLuvdzKL6h8JIQu6+OIu4VVpffPDm0J64jz9sh1bJ8bwo1mzB2vNYRKu
-         nXR57ct0e3BTCdg2huJmLZN8X04X5k2C/dAEWkNjK4AlgdaG95CSSbdNaQWS9LGzIxbt
-         hHYZOpuoMxip9AzrQpVKe731KGGTL6N0ZApzYgqqlBWKlJWdSSgjZx481b6g/7PDARCa
-         eCcc9e5aimxzQmU1N+ZS9z2NpT5U+j2XcR94cTJl4ud+poGx6EFLTq1TotytVpA03pcd
-         yGpg==
-X-Forwarded-Encrypted: i=1; AL+hErGAN5ul2MxYxL2c5eId9aoaDGChW8Ts3DqolpcyO+ywD49jSp5hZmzQP8oMSC2b2yW28H5GS6LPhcIm@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+iHdbZsdC5+sJBZtODADZsV1Id0+YS+HDGVNmCgUNzgiJ24Zp
-	Yu+WwwMg3Ffe4peszJXwmHTc9dTAA3HxB4iAjyDRouHckbbphNjMSky0ZNPDO0GSuA==
-X-Gm-Gg: AZFdTZca9nI3GdnfYqPgPo2wUjqeAdkkOpw+GwU0YCsUTj0cj6BYb2Lwln4ouw6G+bJ
-	Ok4X6M2vPo862QaezJNxbnx32aOKlVP1HY679K7AyFrcHa8rPj4JYqvNb+oCq+2EPSm8oTz+//f
-	6OpXNTu88ZfwWgunTD0ILBcoy2GdSVI8VlLsVPC/chgRcBzaZOvECSwfb9r6S9ZHX0ilvCjDiMB
-	itkSxnAhM4fXKrUtEyg1MNK6UBw4xcOtYz/QhcfP1u/253KuERAuOi9uF6wll6KAyzJafdG+vwq
-	0rz+rxL+NjFCsbZLYY+a7X1+zb5EyhJJSTo4Tp4HMZCsYg601MDJKz1Y1NndYVQjD9d9z92sTeD
-	pkz1rJUx4qOJUd6ymybeqca9Llv9wLmZkkadvvAi/hIECHugbO08Nak8RPe6r7nHZYJRzfZ2WX0
-	K9n8dlKzzIUUy7fWYHi1jnWsBsda7T+SUlDNysrH9uTMD9nDIEqwyXNkoSJD4NJR/2tHhDDxuGz
-	45ZOa6ATjWeC8uh+IfHOJQYpqluv6Yo/Iioxek52h4+Bnjmh66xAoa70cxG5N51Bq7ZQzehOebM
-	cw7sgE7DBhNyQmHmQOmhYmtJdozcGdyORgcWvWNqEPhQw0xaSYy57JnjGlO7mlM7jkzMUg==
-X-Received: by 2002:a05:6a00:1ca7:b0:880:4b56:dc28 with SMTP id d2e1a72fcca58-8c87b9cfac2mr43595284b3a.15.1796264816319;
-        Wed, 02 Dec 2026 18:26:56 -0800 (PST)
+        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
+        b=lmhBLGMPN7KvADfrvUe84KCWSSpv1MrO8TwUCeoxJQ7siAP4jIUO4Ozurk89YL78Kn
+         aO2RLqNLA4wE6SoNusMopo6lK+z8o8apbqWZyLGjZz5Nju2MgR7LLZMj/fsh0hNLcrBl
+         bzimLHuUerjGj9UNhPVjk09HMEWpc1C4l9NulbuzRVO5u5zS/c0fXL7WgjZaQN6yiziN
+         9BK2xff2Ob8phRE5TypDrBHcNF544GMt3UL2k/NPdAQH1mcQaDzGUzpnNrGtlgUrHj0C
+         zcrA86KX+SE57cGemKiKL59uFzunDlxaJcmSbl8qyCFo9FxIQJHDtMW+RzVZRzwEkUGB
+         YgnA==
+X-Forwarded-Encrypted: i=1; AL+hErEdomKAJ5VWmHJzbxuIfe2m/w6QzSrFXt0rl5qSmb0qVr/SVI4yOhN0G7NzvdLsXC8N+OYmZ49GpEiq@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Wnz5an92kJ7VfdWlGBslvQwTon+2pyS24Nh2ZNT1ZNu7g+kt2
+	nXb+lqfQ1aZiHHlq/SbDO1nIZRLJFhB7oXtc0KIYNxFQ1fhPrE4K3rgMjS5c6twj4Q==
+X-Gm-Gg: AZFdTZfPW5F8hsmai0YiE/nP3z5Z4Pu7mxaVVPizLLEVyUU+cSxHc/YaNyYCfFzU203
+	NZgIpR57jjYJRVcHR/tl7CKo2MOWUoswrHLVksPzMuMh+HyVNvPFXQLajoH0Oof9VcQbRfSmDkM
+	3XU4spPOgSl58dNdd8LnZTJiTXSAhTVtZ0zeRGmEH5bIJOC2PrlVVAOLrqLFiV4JJwnffQi1PTJ
+	SkUoB4MM9qXagCiWnRZCSSHaEUVBvZKcapdLpsKik52PjL2uyhGJe7YP4tKpGvSGySJ/htPEJIe
+	FMI2hpvQePt8EFhw4RbH1oFXeoA4uwLA5iAtALMqSBgqpFrlhNEkV8RGoMwUqKr1wqn/UkUo2X8
+	QJ5/QDJMEE9kC433rLEKL4obknDWlfpBCvR5L1JfXi4SUX52BQcMJL3AveZ4+NQzVjdyuzpI6Xh
+	qrNDCaXZ5z42GlgLJijU9HPzOgNw9nCHcO93MDEjbCl3pc07dCUD8hlpotrAU+O864JKfw9nFnB
+	vTbCKC9Mjv+dClAuBzOx3RxKSqtjzh5/1j7OV1gYCOBRyN78JPAw4vv5qa0YQWvTQ6ySkAvwk8Q
+	TrhZ1MFuHwlZ30vsMTZZAFDLUFlufNjrQjceGgxKpe9OWzcNkCBLlTbp0Wj1GXWjmmEN7eMN72t
+	ud45DdanZf6EJsw==
+X-Received: by 2002:a05:693c:65c5:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-386b5ce496bmr29584568eec.30.1796265677994;
+        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
 Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm19327408b3a.16.2026.12.02.18.26.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm89953363eec.9.2026.12.02.18.41.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:26:55 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:26:46 +0900
+        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:41:08 +0900
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
 Cc: Nathan Chancellor <nathan@kernel.org>, 
@@ -102,11 +103,12 @@ Cc: Nathan Chancellor <nathan@kernel.org>,
 	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
 	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
 	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
-Message-ID: <axDTLreo7yRoRPrp@google.com>
+Subject: Re: [PATCH v3 04/18] zram: lz4/lz4hc: size the streams by the
+ library's constants
+Message-ID: <axDWqh9eKrEwPl26@google.com>
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
- <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+ <CGME20261202173352eucas1p2d976742de8a458d459de6650e3771c89@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -118,26 +120,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
 
 On (26/12/02 18:32), Michal Wilczynski wrote:
-[..]
-> +++ b/drivers/block/zram/backend_lz4hc.c
-> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
->  		 */
->  		pr_err("invalid compression level %d\n", params->level);
->  		return -EINVAL;
-> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
-> +		/*
-> +		 * These levels select LZ4's optimal parser, which on a page
-> +		 * compresses 2-5 times slower than level 9 for well under
-> +		 * 1% smaller output.  It suits data compressed once and
-> +		 * read many times, not swap.
-> +		 */
-> +		pr_info("level %d compresses as level %d\n", params->level,
-> +			LZ4HC_OPT_MIN_CLEVEL - 1);
-> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
->  	}
+> <linux/lz4.h> gives the size of a compression stream as
+> LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
+> lz4hc_create() allocate by them. The dictionary streams and the per-page
+> memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
+> 
+> Use the constants throughout. The vendored library that replaces the
+> fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
+> incomplete types, as upstream does, so sizeof() stops compiling; the
+> library asserts the constants against upstream's layout at build time
+> instead.
+> 
+> lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
+> the vendored library, levels 10 and up need a workspace after the state.
+> The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
+> alone, since the workspace holds nothing between calls.
+> 
+> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-My preference would be to just return an error.  We should not correct
-"bad" user input.
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
