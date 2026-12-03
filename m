@@ -1,59 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316548;
-	b=opbUY6j7nO9826jtaKzPXKfCnqK2QQStZoDKHmqs9M8BcoEgaBF/nbZRr+jglciLo1CZ
-	 QKpQtttztqdXUSa1cKYFdzpYObnV9AVeHSmIFEm88A2XI9fJ0vv8A6ZymXhUgIdG/GgWN
-	 VV3+m5La3xHFzlHyK5Zu2kwbKS4n7MX5OFGKrcIzGoWu661TRpLw1WD0ctJmY+k9tp3Gy
-	 0E3OFuR+JdELw+ipDEsZjGaL/0ttUrI1VnGNd2UuOHy4G9tRQf15iD/KPVHz6vsbWsrok
-	 njcpom9mcQC8mrH5sw4fsvm69KLJwqIq57iRhFbIg7miF2qUs+AF5e/LYZ40PEjbXDg==
+	t=1796317485;
+	b=rKGf2iYe8Tpl9izoktwK8t3KyOCvx79ZEh/775KdcQZW5FVLFzA9qUvCpWkcmeSooVY0
+	 73bRUUusVeoxY0/uJpYYh2ZpiVIiTTVbEQ/GWWF66atm//oymN+w+bDqR8A4r5zoZa6QI
+	 PDUc/z0J8OIKGeabiGETx6/H2IAS3s+3FhvxLMESRVyZ20ivAR/Linrc4y7AFFM/T5O7o
+	 Gh2yRMoLZR7jBGSL4EqNdamc0P0ZyVuKuF0gLgHyrBM06HTh8vMDv6d62OQQ1gQVqiemj
+	 KXaet/bDwUQP+lQbKlTjUh9LfNKc9RW/ia3WiVjCmmRUO/qIwh9mkI+kttSZk+o4OjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316548;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3b3oSKfWV2aUAQEIVb2Skh6e3O5YVJOoeJt/19Ridhc=;
-	b=ozYUSpZz7LpTc0QkkDcvpjNfFmTZv0vTETGyswy4Y6gKQbsmCjjhTRF/lNjBunEMnhTC
-	 3jaDlo7TGpfVOasN9tcL76/s0QyknXrU956yw46O8PnP+2ED7XcW8o7nbD0Rg5OLT9Xbv
-	 s8Liy6YHLiCtpzvc04H2Rux49c1+jN2rbNB9KeG23Qr+z6EQoJmFmP/137QF8Xc1KZVBP
-	 X1cUYXqXw7g8uTU9n6ICHk3NiZh9ta2RtSBntpF/AWE5u95NdcIgbNaPIkjeGpKmwqfy+
-	 JBFm67ZEWph1I8i3uUmNJl1N6ZrTxlWf2yzykxe7+C2YC0r7/mr0tOfGr6R2DkMzilw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317485;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=;
+	b=WMeehGV3lcIV1Gp/k651KK8FThxrtn9420yitDYb3su0XAueo5lgT/7a1wwZPwF+hw/t
+	 yMBahal0+WU49HeckJLTR5fd9QTbfrV9kzad2pSh66FlKEF96ueYMDxPdAH6iCFwdfGf/
+	 Aoiu+OHI0h2WaZ1JXNIsnE8muI2RTmB+z+Ctbz3iM5rBOgAoDG2/7QQFTSY/MsT2dYNWW
+	 sEQiimu+NUb4ADPIkeB74/ywWhfg5e9RrIO352TyRHQZXEbLWPD+sQHNGzOEyp2WKtv14
+	 zEik4YngNErr/4AkiY6dz+ktlllLvvQIjWfPO3JxmC1iD/AVE53tVnbyK8mHYDTm8WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bgIjOk/1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2451C606A32D;
-	Thu,  3 Dec 2026 16:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8321F606A322;
+	Thu,  3 Dec 2026 17:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8321F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bgIjOk/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6891F00893;
-	Thu,  3 Dec 2026 16:49:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316548;
-	bh=3b3oSKfWV2aUAQEIVb2Skh6e3O5YVJOoeJt/19Ridhc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bgIjOk/1mRn0Vs2xk8qY8HHKpt+9BCsxs05ZKNK5OL3cUTiMk9QXs4eR3ZDCKcia3
-	 UAFx7dzBQ/XIRzTLCs3OyadV2ZWicMJvznG5aZNdyGPkFLbU9W+rVhJ3HlTzQHJtFt
-	 wQfXrR4UjAOasLEKghVZrCOtZyiuhBaf8hQlbS3ptt7Ti4Px4HBiCK06JI2jlY5E7G
-	 PaI0wVyV7w9OV5h6ldp9ZUClTVZhFAtKhqqBgkT6DZmXuaRmlqrBKCoKTkbT5A79xP
-	 BgGS5WpO4X09wVYTkoLFyh6lQQg1M+aMfBZlyhHaK5fxsKmdppiqcQkc5WA6hOktAF
-	 353s0KSYC+GvA==
-Message-ID: <sashiko-outbox-248219@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/12] KVM: s390: Fix potential leak in
- kvm_s390_get_io_int()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203161527.188235-3-imbrenda@linux.ibm.com>
-References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
- <20261203161527.188235-3-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=; b=oEePbr
+	HdesqTMZiCPUeTTN1VAFQ58rLZ2ucB9zQuZh5/eJgnspi1+9l0XHPpdmIxMp4hY7IX1ri5BRswFL/
+	iAgw3R3ofOtmvmbejLzfPJQHuBvWiYWPJpgPVczp0IbMnu0XWI91RAdANpzTdWazWWSjMN1lLA7dl
+	0+VndIBWPlslsVOkszcphck7nOB2jFPX1qEEjwlxLUHbrGN9J/plyr4L5kl+nGVpXFKzMFBHDfJJD
+	W4M0ZJzJeo1xIUSgz0pQ4FFaXYfxQYiSTR+b7YVZ6zJBROR0YlD19MNFHAl4alN5LWHc0aHDjlepc
+	PJCkJ5LZxZpgq5XfYARJbl80BwfQ==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZADg-00000002G5m-1hSZ;
+	Thu, 03 Dec 2026 17:03:44 +0000
+Message-ID: <6e556f9cf8227ecc7b3243fee6e2975299ba991d.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 08/54] x86/mm/pat: fail a split at an unexpected
+ level with -EINVAL
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 12:03:44 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 16:49:07 +0000
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,84 +112,28 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: s390: missing vCPU wakeup after gisa_set_ipm_gisc()
-  rollback
---
-
-commit f5328eb608a4958f3ba6e17facc3c8bfabc5afa0
-Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
-
-KVM: s390: Fix potential leak in kvm_s390_get_io_int()
-
-This commit handles kvm_s390_reinject_io_int() failure in
-kvm_s390_get_io_int() by freeing tmp_inti, restoring the GISA IPM bit,
-and returning the lower-priority classic interrupt instead of leaking it.
-
-> diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrup=
-t.c
-> index 31a6074feffcb..8612d2e96205d 100644
-> --- a/arch/s390/kvm/s390/interrupt.c
-> +++ b/arch/s390/kvm/s390/interrupt.c
-> @@ -1775,8 +1775,21 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_in=
-t(struct kvm *kvm,
->  	if (tmp_inti) {
->  		tmp_inti->type =3D KVM_S390_INT_IO(1, 0, 0, 0);
->  		tmp_inti->io.io_int_word =3D isc_to_int_word(isc);
-> -		if (inti)
-> -			kvm_s390_reinject_io_int(kvm, inti);
-> +		if (inti && kvm_s390_reinject_io_int(kvm, inti)) {
-> +			/*
-> +			 * The maximum number of pending interrupts is so
-> +			 * high that this is impossible in practice during
-> +			 * normal guest operation.
-> +			 * If this happens anyway, deliver the lower
-> +			 * priority interrupt, instead of discarding it. It
-> +			 * is still technically a violation of the
-> +			 * architecture, but it's not as bad as dropping an
-> +			 * interrupt entirely.
-> +			 */
-> +			kfree(tmp_inti);
-> +			gisa_set_ipm_gisc(gi->origin, isc);
-> +			goto out;
-> +		}
-
-[Severity: Medium]
-Can this rollback strand the GISA adapter interrupt without waking an
-idle vCPU?
-
-get_top_gisa_isc() clears bit isc in gisa->ipm before the sleepable
-kzalloc_obj() and kvm_s390_reinject_io_int() calls.  While that bit is
-cleared, another vCPU can enter enabled wait and halt:
-
-CPU0                                  CPU1
-kvm_s390_get_io_int()
-  get_top_gisa_isc()
-    gisa_tac_ipm_gisc(..., isc)
-  kzalloc_obj(...)
-                                      kvm_s390_handle_wait()
-                                        gisa_get_ipm_or_restore_iam()
-                                          /* observes IPM =3D=3D 0 */
-                                        kvm_vcpu_halt()
-  kvm_s390_reinject_io_int() -> -EBUSY
-  gisa_set_ipm_gisc(..., isc)         <-- no wakeup or timer restart
-
-A software set_bit_inv() to gisa->ipm does not place the GISA on the GIB
-alert list or raise a host GAL interrupt.  Unlike __inject_io(), which
-pairs gisa_set_ipm_gisc() with __floating_irq_kick() in __inject_vm(),
-this rollback neither kicks idle vCPUs nor restarts gi->timer.
-
-If gisa_vcpu_kicker() also fired during the cleared window and stopped
-gi->timer, the restored interrupt stays pending while eligible vCPUs
-remain halted until an unrelated wakeup or new hardware GIB alert
-arrives.
-
-The existing gisa_set_ipm_gisc() rollback paths in kvm_s390_get_io_int()
-have the same gap.  Calling __floating_irq_kick() or restarting
-gi->timer after restoring the IPM bit would prevent the lost wakeup.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> __split_large_page() returns 1 when it encounters an unexpected
+> level, or
+> when another CPU split the large page first.
+>=20
+> split_large_page() frees the page table and returns 0 in both cases,
+> and
+> __change_page_attr() looks the address up and tries again. For an
+> unexpected level it tries forever.
+>=20
+> Getting there would be a bug, because no mappings ever use P4D
+> leaves.
+> Still, a level CPA cannot split should fail the request rather than
+> loop.
+>=20
+> Return -EINVAL for an unexpected level and pass it up to the caller.
+>=20
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>=20
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203161527.1882=
-35-1-imbrenda@linux.ibm.com?part=3D2
+All Rights Reversed.
