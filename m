@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388802;
-	b=cLjJkL8GvbQrrUbcbdFqLK4WOzITmNfTt7wYZDU0ETMjjIfsv4vkianca6gp4n7Nd/10
-	 bQ1a9Gj6E732LeUDTW3i56kokK66Halz1a1SV77iuyd+Y0vgNUBsBT67/CYnlpgGCwn7p
-	 jFwb/MkRvS8S8jNy6qdNonuk1gxRDJy1sTkYR38KzLZcaDNIgyOCt6sAwQqU14levvWao
-	 xCMEevT5da6BJEeS/R3p+D+YERmUd7msmMlm910ij36dvyK7j5cDPZLB52P9vOKbzzQgf
-	 dol0UtFsILjsoLiSB+wxDQG5VMuf25oG3ZH6HQkCyV8St+6bKDRQHhbkLx5KvJ+jIgw==
+	t=1796389261;
+	b=tVIBiYM3ltjyOoxk31xAs5ExO0NR0qw6lcKkd9/BYoqpIl7g4LbVGcSx2V5UuRTpswdT
+	 zleSG2fxk3jhUfZs6lbeEPhmbVBk/7CGR1bxLQs6FEoj3bCJWdWTt6UclquqOmIY/C++H
+	 NXdkX5O7T3ni2QczvuVbFCdbU6CM33NvvCug3A0uDxLGuH8q8eGoXxvhXsaxDTvwIKfwo
+	 7H46Go7BhJcRKQeT91E82jcambCYS9/T98FWzL3d8nTz36SMM6uE7AkEHRoS36Xd1CYIt
+	 mtZtjvfigiNPl8JJQlaJP9l81amdd9CP4VIiUNHayRF4A31+n5AoHl/bq1SyOQSdKZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388802;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5Xuy5vUCNuZ6PM1hXGmYLheGYbQEZc12YtX8+Q9k7ps=;
-	b=Mo+KB6eY1EG3Cm/MIIePgEBiyRCjZKU3YPEc4uUlimEddBWAZJsMMkfafDz0ZsrMiOcF
-	 pn/7OG+IQInPllc4uCnYj5mVCiLmFh1aFCHt1HXQI1RDJEtdL9XoQYBKRkKPUtKKg/Onb
-	 lc5wpVbfBSz/HFxcBNysWkcVvvi9D+HhdLa/AUQ3d/wGcGli4jdfLXHLW5zq963CH8I3Y
-	 J4yo7oS6DbaExHrV067tu1L69cMut4nnh17sZlRuDQoZluyshWl/NHRVYOP9zyqzWtakz
-	 aCwtG4aNYgZfoR79WQOT/xCxvKnfSTqiRbIjkt4ZyOxsuClqbeXlqOIYJWWbt3ezd2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389261;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=;
+	b=STHt0QGE1UIF8iYWvEJHeuN2xHGSaFDUL7m/v1oaWdiXGjhCTpI3hDfMpRdX1Se2je+8
+	 8k2itPWNyorOCeopIWyL3aNziSCQnZxEYqBu+tVtfyUUaCiyLiW9V1y9wcAjOtKrtbJuo
+	 E3v/WE2z2eTxHKSslb3xH9NDToSrWZGlK6lhjgwg++1Pg5jaPwbBaXkSCGhcp5dXPzXB5
+	 jbPe8KQlvXU547SCMmhfqgxNfuyFCAGg++XvzA5LmRs70dhb08A7nOOKqZ7cRvcsd2AAg
+	 vArXNypxd09kB56tM1PhFUM35af6Ui9/RhlUvjPX/MYw0t16SDIE7IY3SJRmJLjPc7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBbBYwjV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75A8606A330;
-	Fri,  4 Dec 2026 12:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB3A606A32D;
+	Fri,  4 Dec 2026 13:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB3A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBbBYwjV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876CB1F00897;
-	Fri,  4 Dec 2026 12:53:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388801;
-	bh=5Xuy5vUCNuZ6PM1hXGmYLheGYbQEZc12YtX8+Q9k7ps=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBbBYwjVkuNFrJQxOd902zfymicRW3diXevtX799mvPcuPOfWnIC1VLur0AGVJnbe
-	 uL1SEh8M4Nn+l47zzmNjyVQ8IJlxiVsiW2oUK58P84ODQKYimyFlI4I3D/wGM7JtIT
-	 drpTZgseDUD5LdLvQ1PtXcvke/98WoP08iYkl+ArcH5/6SYrbGXICgEjgH3RmMok/W
-	 eUcsmnMpsM61f1+8GyTaRK5fdC0BIEgJw1DpNOiYcxiYxIkcTwjmI1WrPtAYFiCDoT
-	 HW7YQUDDmMGHbVcIkDcegaRuhrHT3h5iKkBzl/1RlpRwTGt+vSgZQMhENg1qTWTT4P
-	 AicQMjxgUnaiQ==
-Message-ID: <sashiko-outbox-249835@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map
- coalesces entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mahanta Jambigi" <mjambigi@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
-References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:53:21 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
+	Fri, 4 Dec 2026 12:59:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
+	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
+	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
+	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
+	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
+	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
+	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
+	Fri, 4 Dec 2026 12:59:51 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:59:47 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 11DA020043;
+	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 965EB20040;
+	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
+        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
+        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
+        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
+        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
+        arnd@arndb.de, pbonzini@redhat.com
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+Subject: [PATCH] arm64: Remove unused gicv5 include
+Date: Fri,  4 Dec 2026 13:59:45 +0100
+Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,61 +100,70 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
+ ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
+ lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
+ w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
+ VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
+ +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
+ 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
+ Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
+ kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
+ H4Qlt7SoSJElJTOPDxg==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=00yBYZWjQOwLG7g3P7QA:9
+X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040050
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net/smc: smcr_buf_map_link() unmaps sg table on DMA mapping
-  failure
-- [Medium] net/smc: unused free_table label in smcr_buf_map_link()
-  breaks build
---
+The removed include was not used anyways and hinders s390 to include
+this header.
 
-commit 9210b3d201b780d3ddbcb843ac69fe3f41a1f09e
-Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
 
-net/smc: unmap the sg table when a DMA map coalesces entries
+Fixing up the picked patch [1] as per Marcs suggestion.
 
-This commit changes the rc !=3D nents error path in smcr_buf_map_link() to
-jump to buf_unmap instead of free_table so that coalesced sg mappings
-are unmapped before freeing the sg table.
+based on kvm-arm64/sysregs-s390
 
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index a3164201c1420..0561ef81102d9 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -2226,7 +2226,7 @@ static int smcr_buf_map_link(struct smc_buf_desc *b=
-uf_desc, bool is_rmb,
->  	/* SMC protocol depends on mapping to one DMA address only */
->  	if (rc !=3D nents) {
->  		rc =3D -EAGAIN;
-> -		goto free_table;
-> +		goto buf_unmap;
->  	}
-> =20
->  	buf_desc->is_dma_need_sync |=3D
+	Steffen
+[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
+---
+ include/kvm/arm_arch_timer.h | 5 -----
+ 1 file changed, 5 deletions(-)
 
-[Severity: High]
-Does this call smc_ib_buf_unmap_sg() on an unmapped scatterlist when
-ib_dma_map_sg() fails?
+diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+index dcffad87b88f..6d8aa34ba78e 100644
+--- a/include/kvm/arm_arch_timer.h
++++ b/include/kvm/arm_arch_timer.h
+@@ -10,11 +10,6 @@
+ #include <linux/clocksource.h>
+ #include <linux/hrtimer.h>
+ 
+-/* no GICv5 for s390 */
+-#ifndef __s390__
+-#include <linux/irqchip/arm-gic-v5.h>
+-#endif /* !__s390__ */
+-
+ enum kvm_arch_timers {
+ 	TIMER_PTIMER,
+ 	TIMER_VTIMER,
+-- 
+2.56.1
 
-smc_ib_buf_map_sg() returns -ENOMEM when ib_dma_map_sg() fails, which
-also takes the rc !=3D nents branch.  smc_ib_buf_unmap_sg() only skips
-unmapping when sgl->dma_address is 0, but iommu_dma_map_sg() and
-dma_direct_map_sg() leave DMA_MAPPING_ERROR or rolled-back addresses.
-
-Calling ib_dma_unmap_sg() on that scatterlist violates the DMA API,
-triggering CONFIG_DMA_API_DEBUG errors and double-unmapping SWIOTLB
-slots or IOVAs.  Jumping to free_table when rc < 0 and only to buf_unmap
-when rc > 0 avoids unmapping a failed mapping.
-
-[Severity: Medium]
-Will removing the only jump to free_table leave an unused label in
-smcr_buf_map_link()?
-
-With -Wall enabled in kernel builds, this triggers a -Wunused-label
-warning and fails compilation under CONFIG_WERROR=3Dy.  Keeping the
-free_table target for the rc < 0 path above resolves this as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203125008.2061=
-833-1-mjambigi@linux.ibm.com?part=3D1
