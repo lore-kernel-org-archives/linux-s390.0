@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369187;
-	b=Q+yp41W5Xas0A/72n14mmCfNoQzYXuk7nnTHFG5MnE2DOybfPjmPP/7lDBcI0OJ9THTF
-	 Kz+nB5pqdVgzdCNfDLwZdJ3YbgFC8Z8atJ4t3bHYNCV9NMbaS+XRxlvJcnOWhfVTFF9Xx
-	 2t/NgfmlfRf42RaKtCLCfOCYe8abLPwfr4npGtP/+AUUsd3ctIY5Wn+Gz2FzsicIMh04c
-	 RgTUhe5pw7X+Kb+st/7pSO5MqHQsFbS/pLisqQsNchZzKSVNAxKX5yiom0AedQSKjncve
-	 oAiTJVqYfiCRKM/V4B4L2F8f9sCSxUE8uhPqlF8Q1vv/lxGSyVEn+gN7zY97RSa1LxA==
+	t=1796369188;
+	b=zureW1+rsbgCZnqZ8YynODJYcBjodbQ0t0UxtKXrt2pCnEGTtjH+RnRUIf4oYiVKk/1K
+	 HULNIA/HqTfLrj1vImLeUNX2LyCQJylqCtWeEq0aYqCZIpm4WSU5rHcprCicPBsBIqY0b
+	 rYxr5MKj0lOL/EmEN6D/bs44Hy8eKmCaDFX0HJ+dryKcOs9xUnhqP1DYxEzuaMDg91/xm
+	 8g2PrLM3V+oLZnKmCocN2ZU8UINw/EuMAmgvperwE38/B91J/kslMx/EyCuT64I0knCwY
+	 HjWanHthVdRaYDyw5PgvQx4UGIDPVp3yZ5NQiXh3RDVLjaHICMFHI3IPHHhhN7FMr1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369187;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=;
-	b=LbwFfqLLtiFmIrNdRvvpnaUDH3W8i9tW9b6espFyyjcWigVxES1xhPCpkREtNcPUYvFR
-	 DQuF6YbpY6Wd3YRxS/8Pc44aKo1k3gJujGk08BETMlw2IAjR7FcKkGbXGd0AhQ1Qu3J1f
-	 mwGbI1+Ei5uDkvmbSon4mo+q1F3ycKaFMOOhdowd9N8QD+wFKSQ0vCsYPCNO/sTxR6ty8
-	 MSMyPlOa/rUgJwDAoWuT2H/ouPjWxES5BxgErdX6tDCpmM96O9bZbdNDDuNKJdeE2VQOi
-	 HTtYteCp4ZXiEMNnJ59OOKSNZBoyeWPdG1MQ77UMYm0pSKMGpif5GEC5nxlgmrU+xvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369188;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=YyFA7fnjrVEp1z6qtqDG20aDZfDeFf4ySYCEtgX+9Dg=;
+	b=b2YzTkWuF5CHgakjSFFZ/FSnbqNqF4s15xpysGHaHy7XjsfTv8CAUcHrHLn+aRjs/040
+	 RDKw2u/AURhzfUAJGxw9Mf7mwmno/PvQJxzIATGMZtDDWbqCon6BU/cv8/sPnUyuCx6Cu
+	 s3Xyn+vjbFb93H5qNW4yQEqzMy1O8NNp98w3Ul3ZcZb9t6DSYfSHci8OH9s5wPEjHgSOJ
+	 F9gaQ+eOQJp93gVmbPO5WZlEaZE9uw9NMUtc22xrSdtLmXwAIyD7q/OEcwfCbmheDUohr
+	 ckTM44be3ruZVZ4Fk1f4ThuMOIBi9jI8S1ve+5pNlg86bLKEC8qRVljovBJgIFBWZXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ll0HqO8q;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="b3o/jYFF";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=IbnXwTgr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tRfluqQ4;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9C5606A688;
-	Fri,  4 Dec 2026 07:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9C5606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BB1606A338;
+	Fri,  4 Dec 2026 07:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40BB1606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ll0HqO8q;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b3o/jYFF
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=IbnXwTgr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tRfluqQ4
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369182;
+	s=2020; t=1796369185;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=;
-	b=ll0HqO8qQ9fxCVX/diYfUt8nUwIcD5trztRyfVmdbKkiUBW2uXBnk6Pj6bXHmGC196VnBr
-	/hfV61jn2J9q2Vzom/g6CUQK+KD9nwH+i7JlLNZvmqPcYb2ZsGybg6jnIJG5BcpYUaHd+T
-	V6PXW+8UL01qpXmn1hSgBywfn2lNtQ08Y/ZHiBNBjZY+zL3Vp1oRMnI4+F9PkLNmIQlrtU
-	RTXlGJOFxmyH25c4eZvVOtG0SmIWnB3FwfvH9ehK3K3mW4wgTuTP1jPWufMdPVAcywgv0L
-	xjLqYDt/R6ptkyweb3npN+RCVpUwm+Oxc9nFt6nPUOYrulYbDcNLeKKzlIxSSA==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YyFA7fnjrVEp1z6qtqDG20aDZfDeFf4ySYCEtgX+9Dg=;
+	b=IbnXwTgrjIf6huwGG/iyv9hcmc+zXmtg/kd5AkMWehU9iUi9cTgTjtz4gem++3uL10+aHa
+	3MmLgnlF8irMPlDV8E+vgkT8iEOp9ORx9d1bYvPPKh3S9mU11ta2yR+dcKpz7hnt8LxdY7
+	7PGiLQ2lhp3keOTRU/9hyN8uVl63BkSMRYJfyNmn9BOpEgu22Tcbr3AMNntvsnxSIDdfiX
+	t6ZL56wlyoZ9dzzgwPtq1SDD6mSNo5+A77QDDvMsfXQjltLAGcwflXuegUhoTFIV5c7nC3
+	qAqHOca447Qy6qGWeYNNbHdcXbEi7n6dd/id3mbkriroOMYaDg4dZ3lYICdlIQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369182;
+	s=2020e; t=1796369185;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=;
-	b=b3o/jYFFYGqzPCHis8E/hNFKATGhYUTXWqKz/9qs3NK7YYNQeiuzjS6Z+uOxJJuhpqym1S
-	twtLDPHAVbD8shCw==
-Subject: [PATCH 0/3] clocksource: Drop the inclusion of asm/clocksource.h
-Date: Fri, 04 Dec 2026 08:26:06 +0100
-Message-Id: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YyFA7fnjrVEp1z6qtqDG20aDZfDeFf4ySYCEtgX+9Dg=;
+	b=tRfluqQ4D/1fTveGylFyA0fpnrnbstwlWnz2OXuA74u0VpgfXrBA/JaHCmygWurmqxoo0U
+	S+t1STlsQvl034AQ==
+Date: Fri, 04 Dec 2026 08:26:08 +0100
+Subject: [PATCH 2/3] x86/vdso: Drop the include of asm/vdso/clocksource.h
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -70,10 +70,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQqDMAyA4VcpOS/QZlCYryI7SJpqmNrRsCKI7
- 27Z8Tv8/wkmVcVgcCdUaWpa9o7wcMDLtM+CmrqBPMVA/oktWcHJNuS18MfKr7KgjzG/OFAin6C
- n3ypZj/92fF/XDWtzK1JmAAAA
-X-Change-ID: 20261203-vdso-asm-clocksource-066f9c12d20d
+Message-Id: <20261204-vdso-asm-clocksource-v1-2-6fae836f286b@linutronix.de>
+References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
 To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
  Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -82,48 +81,35 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
  sparclinux@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=1589;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=626;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=UN8saOYIdccXe5JDbV2Nc/exupgJ4bqmYkC1E7FVvdI=;
- b=DJLoe9y2QL82vYYlnrkT7rF71wnMe1mZQFshHrL6wfh+64gzGa96kCZmfPbBpdgaYMYwehYq1
- ubx4dWtxi1SC+1N3DDnqn6aAZYg50CRAIIKVz5u3sFyGWsr4hlBqDrB
+ bh=tWqHvujf/eSmKDUhUIVHH9CHCj0pm51250vWUOWWIj0=;
+ b=3sMONXsRh/v5k5OxmdDGshy2l6X37OE2x9ps4udXptSoMManO4AnK8mPDUiU/kIFMi87vqQZh
+ LuYOw78xmwtCX8jwHwoo1CJatYJrFogNtqGJuBqEa1UwghDrSdOgGyt
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
-
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
-
-Also remove all the now unused architecture-specific files.
+The inclusion is not necessary.
 
 Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
-Thomas Weißschuh (3):
-      MIPS: vdso: Drop the include of asm/clocksource.h
-      x86/vdso: Drop the include of asm/vdso/clocksource.h
-      clocksource: Drop the inclusion of asm/clocksource.h
+ arch/x86/include/asm/clocksource.h | 2 --
+ 1 file changed, 2 deletions(-)
 
- arch/arm/include/asm/clocksource.h        |  7 -------
- arch/arm64/include/asm/clocksource.h      |  7 -------
- arch/csky/include/asm/clocksource.h       |  8 --------
- arch/loongarch/include/asm/clocksource.h  | 12 ------------
- arch/mips/include/asm/clocksource.h       | 11 -----------
- arch/mips/include/asm/vdso/gettimeofday.h |  1 -
- arch/powerpc/include/asm/clocksource.h    |  7 -------
- arch/riscv/include/asm/clocksource.h      |  7 -------
- arch/s390/include/asm/clocksource.h       |  7 -------
- arch/sparc/include/asm/clocksource.h      |  8 --------
- arch/x86/include/asm/clocksource.h        |  2 --
- include/linux/clocksource.h               |  4 ----
- 12 files changed, 81 deletions(-)
----
-base-commit: 13ce64b722d15fc70ba54dd5d4bafc99f2a1bc11
-change-id: 20261203-vdso-asm-clocksource-066f9c12d20d
+diff --git a/arch/x86/include/asm/clocksource.h b/arch/x86/include/asm/clocksource.h
+index dc9dc7b3911a..70f0981d212c 100644
+--- a/arch/x86/include/asm/clocksource.h
++++ b/arch/x86/include/asm/clocksource.h
+@@ -4,8 +4,6 @@
+ #ifndef _ASM_X86_CLOCKSOURCE_H
+ #define _ASM_X86_CLOCKSOURCE_H
+ 
+-#include <asm/vdso/clocksource.h>
+-
+ extern unsigned int vclocks_used;
+ 
+ static inline bool vclock_was_used(int vclock)
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+-- 
+2.56.1
 
