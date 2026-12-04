@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397137;
-	b=SXVJKuZttE5lSBb+IpaeQiuYxwAjWfWfRy8hA07QEQl4gfoeogIP0mvY7emfz9myY2t1
-	 ghiHbAOwKKigdehCn/SBuZsIF/zanUHavRL1S6ydu4c/ZJRS31FINWbazwx/HnUL32QMF
-	 4xa2wadFAsVPvHFHB8qV/aMTbITlyRgCJu+9sSh6FReund1+CZPJefPQBv1CXC6RYEET9
-	 b29GQBuGlfsLc7TbhS8Jcjdqdo6RY/RygRJdoRw2j2Aqos+rhUpvGhNZ/rH6LPjgBhjb0
-	 Qf6Rd0VvQYuMRdi2nnMWKlx4Y3G7/rt4fppQ3DPQkzItzLM7so12zCTzGQ6IMI/BsaQ==
+	t=1796397744;
+	b=Az4ddfKZ3j2XGXlmilDFfIdXCfXyZRclhraT/GtpKN5TOPfSIXnMLLLqGGureOo+5vfP
+	 s4LDhmTIAubRnrPhNyxdwOL1NI8KW3qYYtfqvDqf+i5YXpTF2NQBvZPID06+0IGdSygi4
+	 OpXYZEqQ9Q4pe1XmMNhnIVGODAaSEbn17xfWEBfSy9M8danuXhyFnqDBObCY3nh9upwU4
+	 F1FzKaN0MW+Ooccc2/NYYskRBvDdAhsqdabV2/i6TWnaKZrEfruaOklN75PRyuNHbm+88
+	 S+0pyl36I+4jIeJO3MAQQ8BFTkLrsl+6qwp8pzxX2jK/ZMsds4bclw/eyeoOV5YJ+PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397744;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=70PWd0J3nT7s54tBPC7TWXKbU89kGLxTVt7hQ3aAJbY=;
-	b=MpCeZmAA2ecOYaZhUhOweAqDl3jmjUZORbXrpWjm4hUnBWPE3azsIUShsyMdNkgHOUW8
-	 L5GwqjzRRLgGBfeNYRItXF7M+e+a8vw99nAUzkaYxHwyYlXYwHmeywYd87fzTOmL4G/OY
-	 YTuvoLyY3Hm5qLvp+AWhGs+wq7U8fwBoKxlmYFp1m8XNZCgIhcgrhOi0tEpTr3sitkcxE
-	 MU9ppXdboQ79uncPXzLeqxLmyPngPjbMtvJaz7wycEnNv9J9cVjG470AC+tPn3UuxjdBs
-	 NLbggVuaoj7nBaq6p2vunRwz07ryLowGAKiENx5q8levitjuNwedhnQBiMWlEo1pLgA==
+	bh=XrkOrGvmGp41S85b/f/7QFDtJG3JYVU8H15KBSaGgMc=;
+	b=yGOJ+bc1qls8Ljx3yIXGQGmM5/Fvo4oZZQLw+6cJv/Tna3NhgfIQp3rXKmIXPj6+IA/7
+	 PHMObH7kYJ1sqlJ1KhkwOc+RKINA26WVojVMLBaTaMu4ZMuCQ66sr0iK1DphIlq4C+QYF
+	 O/W4m7U1y2HEW7zt12eBNHuXzoOsYib6oyO9v71ATeXavHEGs4OWoeAgXUjibcSFTjfWI
+	 +QH/KuOuQxE4zMJrcviud2JGfmtuKGABXgxegy04pPYBncHgB5aSBTscXDSETY4FxiA+t
+	 1d/RnckeKPSUCzFFj77Smy9ZrB5J1bSt6uWKtwlzn7PQo9slhbgQsYRjZuSk9T8QHFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GAHO/cFK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HMcp/R7p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FD5606A32C
-	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 15:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A0A606A322
+	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 15:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAHO/cFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFCF1F00934;
-	Fri,  4 Dec 2026 15:12:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMcp/R7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3B21F000C2;
+	Fri,  4 Dec 2026 15:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397136;
-	bh=70PWd0J3nT7s54tBPC7TWXKbU89kGLxTVt7hQ3aAJbY=;
+	s=k20260515; t=1796397744;
+	bh=XrkOrGvmGp41S85b/f/7QFDtJG3JYVU8H15KBSaGgMc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GAHO/cFKDAnmq5/CGvKMBOtJ5mg0C7HWbgdKlnF6QcLYot5y0X1Y8UfwlMnMEy4YC
-	 pcrY0Z67HxM697h5DdJAvmmXbrB3qu8Qr9Phg+e25COyf6fOX6huCOLjcyQcTW0fZn
-	 B2CF6d5Apu3ammoWem0YXdUkWHrCUcLUZsa9Wx4LFuh8X7TSbi9yRIGXFyadbnayFb
-	 l6+rn402X3Skr5u37BgNo6i1i/xLAHf+xvBWjX461N1Se6TPiUA9rzqmvPeRTlkH2U
-	 wT70EG6VxvrVFWQoR1S0aoIOxH9R7VbV4kyEI15ehnRBnfUS0uKzgkIrdbGLY8t++h
-	 CLdU5OcfrYU1g==
-Message-ID: <sashiko-outbox-250066@kernel.org>
+	b=HMcp/R7p67lR1v2l8FjfftmZXrayeAV8jvQSbKUMiTXwAEvTgVHD4L1E1ek2TicM9
+	 C2gy2Ae/xJ21Yx1oiOZSy2HMTKoKuDnRBjUhuzlyrLuQmZBeJiLGOUOFVFCG4vZBIG
+	 j9eNIm1IiDNKHOURdJYUMKBE6DOhVR5tjLTp1vfxy8e1qFkbU4o6ul7S/q94XK6OXw
+	 eTxbgaKVfgJBhbHrD9pRR4ZzoR6CKuGKm/t3KSP2repC9TplQcSlFkdvCtNLSzL7/j
+	 zj5aSe9l+uzIi9NqIp+L/5+deObK2LYY/f0LlSAfHtFbE6oTOL/J9IrHgi3zZCHJMo
+	 U/nxj15/5GzYw==
+Message-ID: <sashiko-outbox-250086@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] iommu: sva: allow SVA without PASID
+Subject: Re: [PATCH 2/3] dt-bindings: firmware: platform-accel: add yaml
+ documentation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sven Schnelle" <svens@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204144529.960326-2-svens@linux.ibm.com>
+In-Reply-To: <20261204144529.960326-3-svens@linux.ibm.com>
 References: <20261204144529.960326-1-svens@linux.ibm.com>
- <20261204144529.960326-2-svens@linux.ibm.com>
+ <20261204144529.960326-3-svens@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:12:16 +0000
+Date: Fri, 04 Dec 2026 15:22:24 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,157 +63,64 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] iommu: unlocked dev->iommu dereference races with
-  iommu_init_device()
-- [Medium] iommu/sva: IOMMU_SVA stays under IOMMU_SUPPORT without
-  selecting IOMMU_API
-- [Low] iommu/sva: misleading kernel-doc in
-  iommu_sva_bind_device_no_iommu()
+- [Low] dt-bindings: firmware: platform-accel.yaml omits ibm, vendor
+  prefix
+- [Low] dt-bindings: firmware: redundant subject wording and sparse
+  commit message
 --
 
-commit 8cca46e12185238c9aeda86bc1c45d0a7bb8e5f9
-Author: Arnd Bergmann <arnd@arndb.de>
+commit 96caa6c7ae9ea1cedd3eb34736d8972af96b5d88
+Author: Sven Schnelle <svens@linux.ibm.com>
 
-iommu: sva: allow SVA without PASID
-
-This commit adds iommu_sva_bind_device_no_iommu() so devices without an
-IOMMU can install an iommu_mm_data object and allocate a global PASID on
-an mm_struct, and updates iommu_alloc_mm_data() and
-iommu_alloc_global_pasid() to handle a NULL dev->iommu.
-
-> diff --git a/drivers/iommu/iommu-sva.c b/drivers/iommu/iommu-sva.c
-> index 9827cb8043635..b444f3483f6df 100644
-> --- a/drivers/iommu/iommu-sva.c
-> +++ b/drivers/iommu/iommu-sva.c
-
-[ ... ]
-
-> @@ -156,6 +156,35 @@ struct iommu_sva *iommu_sva_bind_device(struct devic=
-e *dev, struct mm_struct *mm
->  }
->  EXPORT_SYMBOL_GPL(iommu_sva_bind_device);
-> =20
-> +/**
-> + * iommu_sva_bind_device_no_iommu() - Bind a process address space to a =
-device without iommu
-> + * @dev: the device
-> + * @mm: the mm to bind, caller must hold a reference to mm_users
-> + *
-> + * Allow the use of shared virtual addressing on devices that transparen=
-tly
-> + * use the CPU's page table instead of an IOMMU. A global PASID is alloc=
-ated
-> + * in case the same process uses another device with an IOMMU later.
-> + *
-> + * The reference is held until the mm_struct is destroyed.
+> dt-bindings: firmware: platform-accel: add yaml documentation
+>
+> Add the yaml file describing platform-accel. Also add the file to
+> MAINTAINERS.
+>
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 
 [Severity: Low]
-Is "The reference is held until the mm_struct is destroyed" accurate?
-iommu_sva_bind_device_no_iommu() takes no reference on mm or dev and
-allocates no iommu_sva handle; only mm->iommu_mm and its global PASID
-remain allocated until mm_pasid_drop() runs in __mmdrop().  Describing
-the lifetime of mm->iommu_mm and that no explicit unbind is needed would
-avoid misleading callers.
+Can the subject and commit message be expanded to follow dt-bindings
+conventions and match the diff?
 
-[ ... ]
+Documentation/devicetree/bindings/submitting-patches.rst recommends omitting
+words like "yaml" and "documentation" from dt-bindings subjects since the
+prefix already implies them, e.g. "dt-bindings: firmware: Add IBM platform
+acceleration for ARM guests".
 
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index b486b8bbd1fcd..1470bb9c1ca89 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -3827,17 +3827,24 @@ EXPORT_SYMBOL_GPL(iommu_detach_device_pasid);
->  ioasid_t iommu_alloc_global_pasid(struct device *dev)
->  {
->  	int ret;
-> +	unsigned int max_pasid;
-> =20
-> -	/* max_pasids =3D=3D 0 means that the device does not support PASID */
-> -	if (!dev->iommu->max_pasids)
-> +	if (!dev->iommu) {
-> +		/* no IOMMU but capable of enqcmd/st64bv0: pick any PASID */
-> +		max_pasid =3D IOMMU_PASID_INVALID - 1;
-> +	} else if (dev->iommu->max_pasids) {
-> +		/*
-> +		 * max_pasids is set up by vendor driver based on number of
-> +		 * PASID bits supported but the IDA allocation is inclusive.
-> +		 */
-> +		max_pasid =3D dev->iommu->max_pasids - 1;
-> +	} else {
-> +		/* max_pasids =3D=3D 0 means that the device does not support PASID */
->  		return IOMMU_PASID_INVALID;
-> +	}
+The body only states which files are touched without explaining the s390 ARM
+guest acceleration mechanism, what cpacf and dfltcc represent, or why two
+compatibles with identical properties are defined without a fallback.
 
-[Severity: Medium]
-Can reading and dereferencing dev->iommu here without
-iommu_probe_device_lock race with iommu_init_device()?
+It also says "add the file to MAINTAINERS", whereas the diff adds a new
+section listing both the binding and drivers/firmware/platform-accel.c.
 
-Previously, iommu_alloc_mm_data() and iommu_alloc_global_pasid() were
-only reached when dev->iommu_group was non-NULL, so
-__iommu_probe_device() returned early without touching dev->iommu.  When
-iommu_sva_bind_device_no_iommu() runs with dev->iommu_group =3D=3D NULL, a
-concurrent iommu_device_register() scan via bus_iommu_probe() calls
-iommu_init_device(dev), which transiently allocates dev->iommu with
-max_pasids =3D=3D 0 and then frees it with kfree() in dev_iommu_free() under
-iommu_probe_device_lock:
+> diff --git a/Documentation/devicetree/bindings/firmware/platform-accel.ya=
+ml b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> new file mode 100644
+> index 0000000000000..056a62b05a7cb
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> @@ -0,0 +1,37 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/firmware/platform-accel.yaml#
 
-CPU0                                    CPU1
-iommu_sva_bind_device_no_iommu()        iommu_device_register()
-  mutex_lock(&iommu_sva_lock)             ... -> __iommu_probe_device()
-  iommu_alloc_mm_data()                     lock(&iommu_probe_device_lock)
-    iommu_alloc_global_pasid()              iommu_init_device()
-                                              dev_iommu_get(dev)
-                                                dev->iommu =3D param
-      if (!dev->iommu) /* non-NULL */
-                                              dev_iommu_free(dev)
-                                                dev->iommu =3D NULL
-                                                kfree(param)
-      else if (dev->iommu->max_pasids)
-               <-- use-after-free
+[Severity: Low]
+Should this binding file and its $id carry the ibm, vendor prefix?
 
-Depending on whether the compiler caches or reloads dev->iommu, this can
-cause a slab use-after-free read, a NULL pointer dereference, or a
-spurious -ENOSPC/-EOVERFLOW if transient max_pasids =3D=3D 0 is observed
-before kfree().  iommu_alloc_mm_data() has the same unlocked dev->iommu
-dereference, and iommu_sva_bind_device_no_iommu() also checks
-dev->iommu_group without iommu_probe_device_lock.
+Documentation/devicetree/bindings/writing-bindings.rst calls for naming
+schemas like compatible strings (vendor,device.yaml), matching all other
+files under Documentation/devicetree/bindings/firmware/.
 
-[ ... ]
-
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a365..131595da295f7 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -1663,6 +1663,8 @@ static inline u32 mm_get_enqcmd_pasid(struct mm_str=
-uct *mm)
->  void mm_pasid_drop(struct mm_struct *mm);
->  struct iommu_sva *iommu_sva_bind_device(struct device *dev,
->  					struct mm_struct *mm);
-> +int iommu_sva_bind_device_no_iommu(struct device *dev,
-> +				   struct mm_struct *mm);
-
-[Severity: Medium]
-Does selecting IOMMU_SVA from a no-IOMMU driver break the build when
-CONFIG_IOMMU_SUPPORT=3Dn?
-
-In drivers/iommu/Kconfig, config IOMMU_SVA stays nested inside
-if IOMMU_SUPPORT and selects IOMMU_MM_DATA without selecting IOMMU_API.
-When a no-IOMMU driver (such as commit "drivers: firmware: add ARM on
-s390 accelerator driver") selects IOMMU_SVA with CONFIG_IOMMU_SUPPORT=3Dn
-and nothing else enabling CONFIG_IOMMU_API, Kconfig warns about the
-unmet IOMMU_SUPPORT dependency and enables CONFIG_IOMMU_SVA and
-CONFIG_IOMMU_MM_DATA while CONFIG_IOMMU_API stays disabled.
-
-In that configuration, drivers/iommu/Makefile builds iommu-sva.o without
-iommu.o, while struct iommu_mm_data, struct dev_iommu, and the real
-iommu_alloc_global_pasid() remain inside #ifdef CONFIG_IOMMU_API in
-include/linux/iommu.h, causing compilation failures in
-mm_get_enqcmd_pasid() and iommu-sva.c.  Moving config IOMMU_SVA outside
-if IOMMU_SUPPORT and adding select IOMMU_API (or factoring global PASID
-and iommu_mm_data out of CONFIG_IOMMU_API) would prevent both the
-warning and the build failure.
+Since this schema only describes IBM-specific compatibles
+(ibm,platform-accel-v1.0-cpacf and ibm,platform-accel-v1.0-dfltcc),
+consider renaming it to ibm,platform-accel.yaml and updating $id and the
+MAINTAINERS F: entry.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144529.9603=
-26-1-svens@linux.ibm.com?part=3D1
+26-1-svens@linux.ibm.com?part=3D2
