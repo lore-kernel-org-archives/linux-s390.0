@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396566;
-	b=G0+/QvispW60C4fPCAiZZMkhkC4Pbw1JmRq42+wNXGaO2J37n9zTMmFrSj3pX2+acez0
-	 Wd4BSe7bMG4bdiJdQLp1oCYZKAGH8qgvqHNw2m1YoJkfer1rfqHwcPLBtkI8bCY1HKwXS
-	 zPgdpQOtwzrhVS154Nsy2+O9iFhwyAG8/5WSu0w8CV9i27UoQH/hXPsmwCYS1EDPLqtQW
-	 zg2DJ8pOXlDIBpxm33DheaFXn96JDY30/1uTG+CGAYsU2UEpCyiaph0igsj0+WLYOE+3h
-	 aIhf5KLO+pxyW2ymMlptHE/eAeF2vVD1HI4bIdU4f4Or5KZjADU4cW045s8G5dIICrQ==
+	t=1796397137;
+	b=SXVJKuZttE5lSBb+IpaeQiuYxwAjWfWfRy8hA07QEQl4gfoeogIP0mvY7emfz9myY2t1
+	 ghiHbAOwKKigdehCn/SBuZsIF/zanUHavRL1S6ydu4c/ZJRS31FINWbazwx/HnUL32QMF
+	 4xa2wadFAsVPvHFHB8qV/aMTbITlyRgCJu+9sSh6FReund1+CZPJefPQBv1CXC6RYEET9
+	 b29GQBuGlfsLc7TbhS8Jcjdqdo6RY/RygRJdoRw2j2Aqos+rhUpvGhNZ/rH6LPjgBhjb0
+	 Qf6Rd0VvQYuMRdi2nnMWKlx4Y3G7/rt4fppQ3DPQkzItzLM7so12zCTzGQ6IMI/BsaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397137;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YqtD4iK4WXF5nboJQqNFCIuUByGuQV2l+bM7JPDv6zI=;
-	b=c2L4CqlN6wiGYfsH0WRaLp/8/81hP9A//AyhJMwHDZoNdPVdGYGB5LzXJRSNsf218kmr
-	 G/NfPO+40b8345jwcXA27B3oFX2A/NCgI6+huMiLKLofheFhFZ00aCFGQDEfx5AN1FMaB
-	 ttliig2eC1FKr9oEQiuzwxGh5F/Ervm0srv0+pGn3HrUzT/bAM0rF3oMffdBhXRK3Sts7
-	 5m1zsiIP0XlQCEjzHKt8QLICciHeAFkOllcQ8v5j0ZcVSLB9AByc0R4QD3If0uskMBIcc
-	 vq2+ngZFYBp2AwqA8hPNTT3Np583bjFxFt4qYl2R5QGLd2pEGBgAULHExw/0ok6CJxA==
+	bh=70PWd0J3nT7s54tBPC7TWXKbU89kGLxTVt7hQ3aAJbY=;
+	b=MpCeZmAA2ecOYaZhUhOweAqDl3jmjUZORbXrpWjm4hUnBWPE3azsIUShsyMdNkgHOUW8
+	 L5GwqjzRRLgGBfeNYRItXF7M+e+a8vw99nAUzkaYxHwyYlXYwHmeywYd87fzTOmL4G/OY
+	 YTuvoLyY3Hm5qLvp+AWhGs+wq7U8fwBoKxlmYFp1m8XNZCgIhcgrhOi0tEpTr3sitkcxE
+	 MU9ppXdboQ79uncPXzLeqxLmyPngPjbMtvJaz7wycEnNv9J9cVjG470AC+tPn3UuxjdBs
+	 NLbggVuaoj7nBaq6p2vunRwz07ryLowGAKiENx5q8levitjuNwedhnQBiMWlEo1pLgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjHDoaPx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GAHO/cFK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0826E606A322;
-	Fri,  4 Dec 2026 15:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FD5606A32C
+	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 15:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjHDoaPx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817A01F000C2;
-	Fri,  4 Dec 2026 15:02:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAHO/cFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFCF1F00934;
+	Fri,  4 Dec 2026 15:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796396565;
-	bh=YqtD4iK4WXF5nboJQqNFCIuUByGuQV2l+bM7JPDv6zI=;
+	s=k20260515; t=1796397136;
+	bh=70PWd0J3nT7s54tBPC7TWXKbU89kGLxTVt7hQ3aAJbY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EjHDoaPxMjuprWg5TM5ywe5HRs3JwDpnKddRs8HX3GFUpzxN82rYmP7xS8ATtJGCo
-	 ot9LbsprcdO+0x9gF+8F70j6FTTzIVIcgBUIGK1xuHP/HJA6OTK6IBuKizam4vPDs2
-	 m2vE0G0kB4DUlx6zRLcCpBR0zzNHA+3QOygSpB4/j4NmxhSijG5+uEQUGGXNCDOiBP
-	 nT6HT1Van3I0V+gGggZRj38Xq+o1j5gB4C41hO+AJ8j3fIdkqumAzLpPqpjk2aub92
-	 kP5UYcEq7Y2+pAqaeF3P8CUUe0cxtv+hYLY69B2l91VEDXEzKZzuGTvALxZ8BbFiqn
-	 u8amuiz7VUVNg==
-Message-ID: <sashiko-outbox-250050@kernel.org>
+	b=GAHO/cFKDAnmq5/CGvKMBOtJ5mg0C7HWbgdKlnF6QcLYot5y0X1Y8UfwlMnMEy4YC
+	 pcrY0Z67HxM697h5DdJAvmmXbrB3qu8Qr9Phg+e25COyf6fOX6huCOLjcyQcTW0fZn
+	 B2CF6d5Apu3ammoWem0YXdUkWHrCUcLUZsa9Wx4LFuh8X7TSbi9yRIGXFyadbnayFb
+	 l6+rn402X3Skr5u37BgNo6i1i/xLAHf+xvBWjX461N1Se6TPiUA9rzqmvPeRTlkH2U
+	 wT70EG6VxvrVFWQoR1S0aoIOxH9R7VbV4kyEI15ehnRBnfUS0uKzgkIrdbGLY8t++h
+	 CLdU5OcfrYU1g==
+Message-ID: <sashiko-outbox-250066@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/4] PCI: Fix isolated PCI function probing with ARI
- and SR-IOV
+Subject: Re: [PATCH 1/3] iommu: sva: allow SVA without PASID
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Niklas Schnelle" <schnelle@linux.ibm.com>
-Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org, virtualization@lists.linux.dev, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-3-855e75237600@linux.ibm.com>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
- <20261204-ari_no_bus_dev-v6-3-855e75237600@linux.ibm.com>
+To: "Sven Schnelle" <svens@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261204144529.960326-2-svens@linux.ibm.com>
+References: <20261204144529.960326-1-svens@linux.ibm.com>
+ <20261204144529.960326-2-svens@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:02:45 +0000
+Date: Fri, 04 Dec 2026 15:12:16 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -64,106 +62,157 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] pci: next_fn() skips ARI functions 8..255 on downstream ports
-- [Medium] PCI: unconditional hypervisor_isolated_pci_functions() adds
-  scan overhead
+- [Medium] iommu: unlocked dev->iommu dereference races with
+  iommu_init_device()
+- [Medium] iommu/sva: IOMMU_SVA stays under IOMMU_SUPPORT without
+  selecting IOMMU_API
+- [Low] iommu/sva: misleading kernel-doc in
+  iommu_sva_bind_device_no_iommu()
 --
 
-commit ae63abdc9ce8242a0676132ebc8d8a1f2843aa23
-Author: Niklas Schnelle <schnelle@linux.ibm.com>
+commit 8cca46e12185238c9aeda86bc1c45d0a7bb8e5f9
+Author: Arnd Bergmann <arnd@arndb.de>
 
-PCI: Fix isolated PCI function probing with ARI and SR-IOV
+iommu: sva: allow SVA without PASID
 
-This commit updates pci_scan_slot() and next_fn() to probe all functions
-sequentially when hypervisor_isolated_pci_functions() is true, bypassing
-the ARI next-function chain and multifunction checks.
+This commit adds iommu_sva_bind_device_no_iommu() so devices without an
+IOMMU can install an iommu_mm_data object and allocate a global PASID on
+an mm_struct, and updates iommu_alloc_mm_data() and
+iommu_alloc_global_pasid() to handle a NULL dev->iommu.
 
-Link: https://lore.kernel.org/linux-pci/d3f11e8562f589ddb2c1c83e74161bd8948=
-084c3.camel@linux.ibm.com/
-
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index bbce3756f8f8a..404dce0a4f80f 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -2825,16 +2825,19 @@ static int next_ari_fn(struct pci_bus *bus, struc=
-t pci_dev *dev, int fn)
->  	return next_fn;
->  }
-> =20
-> -static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn)
-> +static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn,
-> +		   bool probe_all_fns)
->  {
-> -	if (pci_ari_enabled(bus))
-> -		return next_ari_fn(bus, dev, fn);
-> +	if (!probe_all_fns) {
-> +		if (pci_ari_enabled(bus))
-> +			return next_ari_fn(bus, dev, fn);
-> =20
-> +		/* only multifunction devices may have more functions */
-> +		if (dev && !dev->multifunction)
-> +			return -ENODEV;
-> +	}
->  	if (fn >=3D 7)
->  		return -ENODEV;
-> -	/* only multifunction devices may have more functions */
-> -	if (dev && !dev->multifunction)
-> -		return -ENODEV;
-> =20
->  	return fn + 1;
->  }
-
-[Severity: High]
-Does capping fn at 7 when probe_all_fns is true break enumeration of ARI
-functions 8..255 behind a PCIe Downstream Port?
-
-For a PCIe Downstream Port, only_one_child(bus) returns 1 unless
-PCI_SCAN_ALL_PCIE_DEVS is set.  During bus enumeration, devfn 0 now stops
-at fn 7 and pci_scan_slot() immediately returns 0 for devfn 8..248,
-assuming devfn 0 already scanned all 256 ARI functions.
-
-Similarly, pciehp_configure_device() only calls
-pci_scan_slot(parent, PCI_DEVFN(0, 0)) once.  This is a regression for
-intact ARI chains when hypervisor_isolated_pci_functions() is true, and it
-leaves isolated ARI or SR-IOV functions at devfn >=3D 8 undiscovered.
-
-When function 0 is missing behind a Downstream Port, pci_configure_ari()
-also skips setting ari_enabled while only_one_child(bus) still skips
-devfn > 0.
+> diff --git a/drivers/iommu/iommu-sva.c b/drivers/iommu/iommu-sva.c
+> index 9827cb8043635..b444f3483f6df 100644
+> --- a/drivers/iommu/iommu-sva.c
+> +++ b/drivers/iommu/iommu-sva.c
 
 [ ... ]
 
-> @@ -2887,11 +2888,12 @@ static bool pci_stop_at_missing_fn0(struct pci_bu=
-s *bus)
->  int pci_scan_slot(struct pci_bus *bus, int devfn)
->  {
->  	struct pci_dev *dev;
-> +	bool probe_all_fns;
->  	int fn =3D 0, nr =3D 0;
+> @@ -156,6 +156,35 @@ struct iommu_sva *iommu_sva_bind_device(struct devic=
+e *dev, struct mm_struct *mm
+>  }
+>  EXPORT_SYMBOL_GPL(iommu_sva_bind_device);
 > =20
->  	if (only_one_child(bus) && (devfn > 0))
->  		return 0; /* Already scanned the entire slot */
-> -
-> +	probe_all_fns =3D hypervisor_isolated_pci_functions();
+> +/**
+> + * iommu_sva_bind_device_no_iommu() - Bind a process address space to a =
+device without iommu
+> + * @dev: the device
+> + * @mm: the mm to bind, caller must hold a reference to mm_users
+> + *
+> + * Allow the use of shared virtual addressing on devices that transparen=
+tly
+> + * use the CPU's page table instead of an IOMMU. A global PASID is alloc=
+ated
+> + * in case the same process uses another device with an IOMMU later.
+> + *
+> + * The reference is held until the mm_struct is destroyed.
+
+[Severity: Low]
+Is "The reference is held until the mm_struct is destroyed" accurate?
+iommu_sva_bind_device_no_iommu() takes no reference on mm or dev and
+allocates no iommu_sva handle; only mm->iommu_mm and its global PASID
+remain allocated until mm_pasid_drop() runs in __mmdrop().  Describing
+the lifetime of mm->iommu_mm and that no explicit unbind is needed would
+avoid misleading callers.
+
+[ ... ]
+
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fcd..1470bb9c1ca89 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -3827,17 +3827,24 @@ EXPORT_SYMBOL_GPL(iommu_detach_device_pasid);
+>  ioasid_t iommu_alloc_global_pasid(struct device *dev)
+>  {
+>  	int ret;
+> +	unsigned int max_pasid;
+> =20
+> -	/* max_pasids =3D=3D 0 means that the device does not support PASID */
+> -	if (!dev->iommu->max_pasids)
+> +	if (!dev->iommu) {
+> +		/* no IOMMU but capable of enqcmd/st64bv0: pick any PASID */
+> +		max_pasid =3D IOMMU_PASID_INVALID - 1;
+> +	} else if (dev->iommu->max_pasids) {
+> +		/*
+> +		 * max_pasids is set up by vendor driver based on number of
+> +		 * PASID bits supported but the IDA allocation is inclusive.
+> +		 */
+> +		max_pasid =3D dev->iommu->max_pasids - 1;
+> +	} else {
+> +		/* max_pasids =3D=3D 0 means that the device does not support PASID */
+>  		return IOMMU_PASID_INVALID;
+> +	}
 
 [Severity: Medium]
-Can calling hypervisor_isolated_pci_functions() unconditionally here add
-noticeable scan and hotplug overhead on non-s390 platforms?
+Can reading and dereferencing dev->iommu here without
+iommu_probe_device_lock race with iommu_init_device()?
 
-Previously it only ran when function 0 was missing, so populated PCI
-slots, PCIe Downstream Ports, and pciehp_configure_device() skipped it.
-Now every call invokes jailhouse_paravirt(), which is uncached.
+Previously, iommu_alloc_mm_data() and iommu_alloc_global_pasid() were
+only reached when dev->iommu_group was non-NULL, so
+__iommu_probe_device() returned early without touching dev->iommu.  When
+iommu_sva_bind_device_no_iommu() runs with dev->iommu_group =3D=3D NULL, a
+concurrent iommu_device_register() scan via bus_iommu_probe() calls
+iommu_init_device(dev), which transiently allocates dev->iommu with
+max_pasids =3D=3D 0 and then frees it with kfree() in dev_iommu_free() under
+iommu_probe_device_lock:
 
-On non-x86 CONFIG_OF systems, jailhouse_paravirt() calls
-of_find_compatible_node(), taking devtree_lock with IRQs disabled to walk
-the full device tree and causing IRQ latency spikes during hotplug.
+CPU0                                    CPU1
+iommu_sva_bind_device_no_iommu()        iommu_device_register()
+  mutex_lock(&iommu_sva_lock)             ... -> __iommu_probe_device()
+  iommu_alloc_mm_data()                     lock(&iommu_probe_device_lock)
+    iommu_alloc_global_pasid()              iommu_init_device()
+                                              dev_iommu_get(dev)
+                                                dev->iommu =3D param
+      if (!dev->iommu) /* non-NULL */
+                                              dev_iommu_free(dev)
+                                                dev->iommu =3D NULL
+                                                kfree(param)
+      else if (dev->iommu->max_pasids)
+               <-- use-after-free
 
-On x86 guests with CONFIG_JAILHOUSE_GUEST under other hypervisors such as
-KVM, jailhouse_paravirt() executes 256 CPUID VM-exits per call.  Caching
-the result at boot would avoid this overhead.
+Depending on whether the compiler caches or reloads dev->iommu, this can
+cause a slab use-after-free read, a NULL pointer dereference, or a
+spurious -ENOSPC/-EOVERFLOW if transient max_pasids =3D=3D 0 is observed
+before kfree().  iommu_alloc_mm_data() has the same unlocked dev->iommu
+dereference, and iommu_sva_bind_device_no_iommu() also checks
+dev->iommu_group without iommu_probe_device_lock.
+
+[ ... ]
+
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a365..131595da295f7 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -1663,6 +1663,8 @@ static inline u32 mm_get_enqcmd_pasid(struct mm_str=
+uct *mm)
+>  void mm_pasid_drop(struct mm_struct *mm);
+>  struct iommu_sva *iommu_sva_bind_device(struct device *dev,
+>  					struct mm_struct *mm);
+> +int iommu_sva_bind_device_no_iommu(struct device *dev,
+> +				   struct mm_struct *mm);
+
+[Severity: Medium]
+Does selecting IOMMU_SVA from a no-IOMMU driver break the build when
+CONFIG_IOMMU_SUPPORT=3Dn?
+
+In drivers/iommu/Kconfig, config IOMMU_SVA stays nested inside
+if IOMMU_SUPPORT and selects IOMMU_MM_DATA without selecting IOMMU_API.
+When a no-IOMMU driver (such as commit "drivers: firmware: add ARM on
+s390 accelerator driver") selects IOMMU_SVA with CONFIG_IOMMU_SUPPORT=3Dn
+and nothing else enabling CONFIG_IOMMU_API, Kconfig warns about the
+unmet IOMMU_SUPPORT dependency and enables CONFIG_IOMMU_SVA and
+CONFIG_IOMMU_MM_DATA while CONFIG_IOMMU_API stays disabled.
+
+In that configuration, drivers/iommu/Makefile builds iommu-sva.o without
+iommu.o, while struct iommu_mm_data, struct dev_iommu, and the real
+iommu_alloc_global_pasid() remain inside #ifdef CONFIG_IOMMU_API in
+include/linux/iommu.h, causing compilation failures in
+mm_get_enqcmd_pasid() and iommu-sva.c.  Moving config IOMMU_SVA outside
+if IOMMU_SUPPORT and adding select IOMMU_API (or factoring global PASID
+and iommu_mm_data out of CONFIG_IOMMU_API) would prevent both the
+warning and the build failure.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ari_no_bus=
-_dev-v6-0-855e75237600@linux.ibm.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144529.9603=
+26-1-svens@linux.ibm.com?part=3D1
