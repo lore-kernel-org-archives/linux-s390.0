@@ -1,84 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393713;
-	b=4VxEogSti2P57QKsofsOgjXlrDLPk1Wenv4KEiBY+g3Bf7IOwUnSudxWsxA0tVnRV+0o
-	 IuRcPo7Ty47ie2kkT3kzdL9Yzhsy3NuqfqaZaf9POgAp1Q3oBtD65xDHWYI0+fNt8Vlot
-	 OJsp5FoCgRcD2YaXBd6RXhnwHZLDfykzTO6KXlgR9QED8xFW4PynS8F/NNnh7DBue3pHz
-	 /xBHu4O0L3ROgsacCo2K6sBtjB0aYGJkwWxti7620Lw1YbHLhWHPODRd90qNNeySHgSzb
-	 KNNiaUxgfeQGH8ObIpbwezaqI1Wc0hxTtwNDt6G22bxDq4vDIIEXYdvIc3fQEAgL7Ng==
+	t=1796393786;
+	b=PQ9E1udLtzz51+h69OjHgGD8dYNbE/ez+dxFkqHhT7vAKgK4G+YV7nu0j0xkJ4OlOyL4
+	 2yFiJes+O7odTfnrDmmeG+25pwE4RltwVjUfWzKXHMd2Zyad3sxZHx3TdmYrHbOz6xt30
+	 ns/ddIaZ/s16ObJwq4LxAbvkU7DCZRsMwuxJ3PQLNFad53gw25MPYM9wd9P5Yih3lGy9E
+	 W3YNA3ro7NwzJuFWB0K+6p3xT5RdX9FK82h+XNu1jkYRW7vBHCubgfdY/aguuRgiX5N0L
+	 IDBcrMqROxSjaFsC82fzzfgiBY9nO7aFk3CrQB73KYyJAKCpSIEouy1nGb94j+moHIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393786;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HewR9ntDC0G5j9EhtbVSdfGk4Py+em7jl7N53/rjeB4=;
-	b=xNVebikOehZ3h9KfNQLGQPbs+l5EX7Bhl5WKJGypTbEubTCp4jEs51IQUmaYdHzj/kKw
-	 cnos3CvfMZrvLyvkCReFx6BmKqugmcd/CMt/oZ6Fn8emc1xJ9eNWvCx2YFhMdtClka13n
-	 93IKz1YtOzh7hHyvPonsLZ0q/7J/ywTbD8VAP7Qk30ElEfMtM1vglhx3/2ocxw5NSaf6G
-	 z26XIVzSGyw5wv5ME16vp76Rz9h6kzSKbfAMzv/2lA2ZyKzr4srELG/RwQI3xiSJ3bZtr
-	 wgeLcqWRFtiBGNmaKjfV1n49urKkNkCPC1jX7hkc2j3Tk4IaqcLLKUygJlXOJTnbIBg==
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MoskJ3/3xZ0vElvlqAb6PUYNsYoFoPFCZG5BYBP+nFY=;
+	b=ZkZmLW4VF19XbUje0M0kw2VMhCKLCS88GIbdOhtR+DHvLJ8O4rf39ZgB4bYxTtR/ROdi
+	 WntUa4JzWds37CPZ2yomcdeyXyz8Bfw/s+/xmMgVroeO4JKAteotYYf3RgJ/j5gNq7EHa
+	 3tcAyi+tD6ZdOaABQlrBPkGxWXffemkzKtX/tdpJ19rBKrBljhSYFgmcUDnKsTYwTWHHQ
+	 i8ZeOZb84rk4Yp0i+1mfjgep5FEjChg8n4c3qQuSwoFNzsVacudci6ex68xBRmp4LKqg0
+	 9pXJDbvEypQcdSTSCjONmALSD72pTwa4mTbAh/0QSlDN+ZXTHdnCaOrhYqEUiEs17Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y0OOzfHM;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UImCzTh9;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9EF606A322;
-	Fri,  4 Dec 2026 14:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A9EF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AFD606A32D;
+	Fri,  4 Dec 2026 14:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90AFD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y0OOzfHM
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ8Wh2003373;
-	Fri, 4 Dec 2026 14:14:44 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UImCzTh9
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYaAf2008461;
+	Fri, 4 Dec 2026 14:16:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HewR9n
-	tDC0G5j9EhtbVSdfGk4Py+em7jl7N53/rjeB4=; b=Y0OOzfHMnUYQHyXew9Ebl/
-	GtCKcZ/t0aDF0IiRy4bKCkYEJV78BZvETgWE+8Jb2aOCVRhSqgll74DLDJQg4Lcz
-	zVwLLy3077Vzov7r41ovyo2j7tW9Y9OQw3qEWLXztsMyFjR15JGCbEfds6GH8TcN
-	PrQSvnZEyXWv2stUdYUhVs3VtHIYnHt/W5q2HJUrOKJm2UROoB1LAPzUJlCRqVTr
-	GMeDyc6iy07xXxPh5rrVqalbOQWi3Psh/rc1mJbpqBlR4UUR58PFoX/n8tHypVaT
-	Wohk/KGZuwsXt0H1vfh+icUI82r41T4IEZFZpzN5wlAFfGodQBZ0mUHHbgvluKxg
+	:message-id:mime-version:references:subject:to; s=pp1; bh=MoskJ3
+	/3xZ0vElvlqAb6PUYNsYoFoPFCZG5BYBP+nFY=; b=UImCzTh9r0m58giaHDjCfh
+	frsTw85GhqtCH6m44MZWcCDr8WnRZWCunLlrqlv7xLtRVbApp8TnSHbyydresJbG
+	oC/yIiQzi+U0eCiL+9LA1wv6iRMn4uDHWoE7HnpdRhXJiZZr7RyiySigO2HECjgw
+	LUemO9T+Xu2k1UyiGfMK1hMTmkCb+CHhz6Bl/FBUS6o3f53it22LaqYUeIJGMpiI
+	rjAtLqS+jK/p+6BTN8040SYgRaVb3FXBWgfqESv3zPlMd1uFe/Oc5hZiqzAfQgFK
+	rq2JdyBQ2hoTZXMMR3rLjG1SEnarYPwF6s1YFp0YWZLiA1vu4svAnpyl6Njaq77Q
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg242r-1
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqget7js-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:43 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJNIf3120332;
-	Fri, 4 Dec 2026 14:14:43 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggjbb9-1
+	Fri, 04 Dec 2026 14:16:23 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJeN1936692;
+	Fri, 4 Dec 2026 14:16:22 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1nwnc-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:43 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EEfrm23855822
+	Fri, 04 Dec 2026 14:16:22 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EGLnp29032986
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 14:14:42 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D65BD58060;
-	Fri,  4 Dec 2026 14:14:41 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C81F658061;
-	Fri,  4 Dec 2026 14:14:37 +0000 (GMT)
-Received: from [127.0.1.1] (unknown [9.87.85.9])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 14:14:37 +0000 (GMT)
-From: Niklas Schnelle <schnelle@linux.ibm.com>
-Date: Fri, 04 Dec 2026 15:14:05 +0100
-Subject: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
- struct pci_dev
+	Fri, 4 Dec 2026 14:16:22 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D392558051;
+	Fri,  4 Dec 2026 14:16:21 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 476A95805C;
+	Fri,  4 Dec 2026 14:16:19 +0000 (GMT)
+Received: from p-imbrenda (unknown [9.68.31.243])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 14:16:19 +0000 (GMT)
+Date: Fri, 4 Dec 2026 15:16:16 +0100
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: Janosch Frank <frankja@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger
+ <borntraeger@linux.ibm.com>,
+        KVM <kvm@vger.kernel.org>, linux-s390
+ <linux-s390@vger.kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
+Message-ID: <20261204151616.609e3fb7@p-imbrenda>
+In-Reply-To: <83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
+References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+	<20261204134927.06e4013f@p-imbrenda>
+	<6a2f1a6b-2b4b-401d-8f1e-83ca6341da81@linux.ibm.com>
+	<axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+	<83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -88,183 +107,97 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen <chenhuacai@kernel.org>,
-        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring <robh@kernel.org>
-Cc: Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>,
-        Alexey Makhalov <alexey.makhalov@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bibo Mao <maobibo@loongson.cn>,
-        linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
-        Farhan Ali <alifm@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tianrui Zhao <zhaotianrui@loongson.cn>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Gerd Bayer <gbayer@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
-        x86@kernel.org, Niklas Schnelle <schnelle@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4332;
- i=schnelle@linux.ibm.com; h=from:subject:message-id;
- bh=9dIwIfDR49g4oDwu3mJuoleuNpV9anwbUNERiqW6ZGc=;
- b=owGbwMvMwCX2Wz534YHOJ2GMp9WSGLKFTu3WiqqQbGS6Fbx51sMLPx/JzfC2U9q11+RMwY9tj
- B8PrhN931HKwiDGxSArpsiyqMvZb13BFNM9Qf0dMHNYmUCGMHBxCsBEym0YGc4KzjqowRRer7in
- s0rxju2hr8r34rdmz29ptp6+yKBkTRAjw8bfPpf2yDrPVjj5vc/9nqx7fKK01aJF819XzXU+JiP
- +hwEA
-X-Developer-Key: i=schnelle@linux.ibm.com; a=openpgp;
- fpr=9DB000B2D2752030A5F72DDCAFE43F15E8C26090
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: tjUJeGqYbTjrHK_t8m7assf1qowj9zAB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfXxuyqKmkGnEsi
- dHXEqUeiqEFDCK22modeVX0JCQN8dbY+vCII+LP0JTHwXPp0ZJMSZo1Mve85ndeU9bkZjr//4QN
- YJSFUXuiMlpqSUWXbdFDIJbo7jSjxg4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX8K4OMD2aiirL
- 5OZSkI+GzdnrfwA0rmhSn7szW5d6hOOgyiuor1P82q1NZ7zO7QG/zBvEFV1BZtPbs3YdB7HKYCh
- 5h3gwjXeHuGkAcEcOj5loA/F0VO7wi8PF9xIp5re//5tvSxiHOMPZZhDWHo5izaK/WR+1Kkd9GM
- aVTAjjj3F6/S3w0ZBvu58Vo1NpUoWSCS+DDMHn+jAS4BqDvO+KTERhnckJFQGIgEE178n4Tr0l3
- q1pO4rcqY7Ic3qcSLcokcZJa0uU4U5fU4g6H9tUAXohwrG/OiJ5yoRp1QBtPYqqHeUXbM7lgkO0
- KCxpPtMl2D+iaKzjHx6x8MNNOpSxstyGzuvzZB/YydlBM4va9V2AnUNL+tCj0HuPZ6AiRL/JTt8
- otU1VpIzlAYzYUYqoizMAopkNh3xZWqNgsn6oXF12K1Xgy8QBjEmg5oE+zIzy7amn2qKABpjk5w
- x5snWJJyyrNJ4tu4w6g==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12cad4 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=eWnx4U2jtIa7uR6ULugA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: xyVWGH53dWgWJ8uQosBf-EqZ_eLXGejc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX31JeTtLzG9BN
+ IXUI1UyEp3sfx9DW7XCnL3IfixMdFaHSnUhHwJGulzjR5Bg2EmBhexe7uosaHjzdSZEe1ASQTRZ
+ Jk9Rhm1AvAw6ILAH0nfEaHXWguguwYLoAoMWyn05I/F/dFrGyYg2XIsZbqryeTOLXPOZIqVX6nl
+ PQXviPos37YBDclDoFLoMFMjS2Ht2a8tIJ+IBm3cn9S27xAlC02Uh6UmRb6Oq/YEy6TVq8dyWL4
+ M6Bp6A5vp3SOdAv5okKIohHYsgOv67N8OIg7VgATcH+AAAlCxBHsSd7K/nYKB1I812CGZd62S+l
+ 1Jsm6is2B2YPKLXjfhcgrCbONDEuDS74QfuOQHKRM119k1oPlk/k9H+2FPO/Dz1TdmBrO3V509k
+ wDGHbCL7vTxBAUagzcqGScXaGSy1bz8fE50lEd/OdhvNedbVUNGPd2XNJ3g/k+3d/xqRw+NNzWI
+ PR7TQdx9FN9O0g1sW6w==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12cb37 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=h6yyfECXyu_KQ17qSXYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: 7Ig2csEl745Hiw47Gr6TOPh8M1V9B0Bl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfXz5wCddXY5m+Y
+ MgfgY8Am7UjMRzdK20gsEb+63vjgPaYFklz2gHQC59UhA/JpBDyJwT1Uuo2By5yedZcjgtAxSpl
+ aztBxaPzQCTLRpByeop1Tkz/W+IWqKY=
+X-Proofpoint-ORIG-GUID: 7Ig2csEl745Hiw47Gr6TOPh8M1V9B0Bl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612040056
 
-On s390 PCI buses are virtualized and the downstream ports are
-invisible to the OS and self in struct pci_bus is NULL. This associated
-struct pci_dev is however relied upon in pci_ari_enabled() to check
-whether ARI is enabled for the bus. ARI is therefore always detected as
-disabled. At the same time, firmware on s390 always enables and relies
-upon ARI thus causing a mismatch.
+On Fri, 4 Dec 2026 14:50:51 +0100
+Janosch Frank <frankja@linux.ibm.com> wrote:
 
-Despite simply being a mismatch this causes problems as some PCI devices
-present a different SR-IOV topology depending on PCI_SRIOV_CTRL_ARI.
+> On 12/4/26 2:22 PM, Andreas Grapentin wrote:
+> > On Dec 04 26, Christian Borntraeger wrote:  
+> >>
+> >>
+> >> Am 04.12.26 um 13:49 schrieb Claudio Imbrenda:  
+> >>> On Fri,  4 Dec 2026 10:11:29 +0100
+> >>> Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
+> >>>  
+> >>>> There is a longstanding bug in s390 kvm that was already fixed by
+> >>>> the arm on s390 variant.
+> >>>>
+> >>>> If a process creates 2 VMs the s390 debug feature does not work:
+> >>>> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
+> >>>> Fix this for s390 and change the arm64 variant to match the numbering.
+> >>>>
+> >>>> Christian Borntraeger (2):
+> >>>>     KVM: s390: Use a unique s390dbf name per VM
+> >>>>     KVM: s390: arm64: Use a sequence number in the s390dbf name
+> >>>>
+> >>>>    arch/s390/kvm/arm64/arm.c | 3 ++-
+> >>>>    arch/s390/kvm/s390/s390.c | 6 ++++--
+> >>>>    2 files changed, 6 insertions(+), 3 deletions(-)
+> >>>>  
+> >>>
+> >>> I don't like that the counters are global, and not per-pid. Apart from
+> >>> the fact that it doesn't look nice, it also means that it can overflow
+> >>> "easily" (think of a system that spawns lots of very short lived
+> >>> micro-vms all the time).
+> >>>
+> >>> can you make it an atomic64_t? (and then also increase the size of the
+> >>> buffer). That way still won't look nice, but at least we can
+> >>> exclude overflows.
+> >>>
+> >>> otherwise make the counter per-pid, but that sounds unnecessarily
+> >>> complicated.  
+> >>
+> >> agreed. Lets improve that.
+> >> I also dont think the s390/arm variant (getrandom) is ideal.
+> >> The fd number would be ideal but not available. Let me have a look.  
+> > 
+> > Two ideas that come to mind:
+> > 
+> > Assuming the case that a process spawns multiple VMs that attempt to
+> > create colliding debugfs endpoints is a rare exception, then you could
+> > add a slow path that queries existing entries in the debugfs and
+> > increments until it finds a "free" spot.
+> > 
+> > Alternatively, you could encode (a hash of) the address of struct kvm
+> > into the node name. The tuple of pid and struct kvm address should avoid
+> > virtually all of the possible collisions.
+> >   
+> If they try to do that then they deserve the error return code that we 
+> send them back when the names collide... This is not about safety.
+> 
+> We need to make sure that a legitimate user won't receive the error.
+> Not sure why anyone would need 64 bits worth of VMs in a single pid though.
 
-A similar mismatch may occur with SR-IOV when virtfn_add_bus() creates new
-buses with no associated struct pci_dev. Here too pci_ari_enabled()
-on these buses returns false even if ARI is actually used.
+the problem is that the counters are not per-pid, they are global
 
-Prevent both mismatches by moving the ari_enabled flag from struct
-pci_dev to struct pci_bus making it independent from self in struct
-pci_bus. Let the bus inherit the ari_enabled state from its parent bus
-when there is no bridge device such that buses added by virtfn_add_bus()
-match their parent. For s390 set ari_enabled unconditionally on all
-buses in the awareness that all PCIe ports on s390 systems are ARI
-capable.
-
-Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
----
- arch/s390/pci/pci_bus.c | 9 ++++++++-
- drivers/pci/pci.c       | 4 ++--
- drivers/pci/probe.c     | 1 +
- include/linux/pci.h     | 4 ++--
- 4 files changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-index 36a4807285fa..df2fa3de3e78 100644
---- a/arch/s390/pci/pci_bus.c
-+++ b/arch/s390/pci/pci_bus.c
-@@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *zbus, struct zpci_dev *fr, s
- 	bus = pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->resources);
- 	if (!bus)
- 		goto out_remove_msi_domain;
--
-+	/*
-+	 * On s390 PCI buses are virtualized and the bridge
-+	 * devices are invisible to the OS.  Thus the normal
-+	 * ARI detection does not work. At the same time firmware
-+	 * has always enabled ARI. Reflect the actual state by
-+	 * setting ari_enabled unconditionally on the bus.
-+	 */
-+	bus->ari_enabled = 1;
- 	zbus->bus = bus;
- 	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
- 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..5b095a4ecbee 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3603,11 +3603,11 @@ void pci_configure_ari(struct pci_dev *dev)
- 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ARI)) {
- 		pcie_capability_set_word(bridge, PCI_EXP_DEVCTL2,
- 					 PCI_EXP_DEVCTL2_ARI);
--		bridge->ari_enabled = 1;
-+		dev->bus->ari_enabled = 1;
- 	} else {
- 		pcie_capability_clear_word(bridge, PCI_EXP_DEVCTL2,
- 					   PCI_EXP_DEVCTL2_ARI);
--		bridge->ari_enabled = 0;
-+		dev->bus->ari_enabled = 0;
- 	}
- }
- 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 404dce0a4f80..fca0344957c8 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct pci_bus *parent,
- 
- 	if (!bridge) {
- 		child->dev.parent = parent->bridge;
-+		child->ari_enabled = parent->ari_enabled;
- 		goto add_dev;
- 	}
- 
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 5cac6b6d4094..f1e66205d21b 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -474,7 +474,6 @@ struct pci_dev {
- 	unsigned int	irq_reroute_variant:2;	/* Needs IRQ rerouting variant */
- 	unsigned int	msi_enabled:1;
- 	unsigned int	msix_enabled:1;
--	unsigned int	ari_enabled:1;		/* ARI forwarding */
- 	unsigned int	ats_enabled:1;		/* Address Translation Svc */
- 	unsigned int	pasid_enabled:1;	/* Process Address Space ID */
- 	unsigned int	pri_enabled:1;		/* Page Request Interface */
-@@ -744,6 +743,7 @@ struct pci_bus {
- 	unsigned int		is_added:1;
- 	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
- 	unsigned int		flit_mode:1;	/* Link in Flit mode */
-+	unsigned int		ari_enabled:1;   /* ARI forwarding */
- };
- 
- #define to_pci_bus(n)	container_of(n, struct pci_bus, dev)
-@@ -2899,7 +2899,7 @@ static inline bool pci_is_dev_assigned(struct pci_dev *pdev)
-  */
- static inline bool pci_ari_enabled(struct pci_bus *bus)
- {
--	return bus->self && bus->self->ari_enabled;
-+	return bus->ari_enabled;
- }
- 
- /**
-
--- 
-2.53.0
-
+if they were per-pid I would agree with you
