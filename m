@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398913;
-	b=UXJJMIawrEIlqEsRX8L9Sgh5shUHUjlVHL2vspM95B4z6BI9lYAUeS9TPLfXmWc0ST9j
-	 KotT2Rf8jODHrSQNqeHodQ3F28OIYy1+3mqvhHdjCJDjHhWizv3aB05KtiiJj8cXQheIg
-	 otDrdeKnkNuJ3vfXO276AHEDeIf6GiEuzSzH+C10YfF5mo0msvUWm4InaH+FYTx8b8M/K
-	 JCanDLvKp3NStljVgGHH1MlrvRqW0yNymfvykg+3llz2yRlLCXz37rSlr3LLZVliYB2JC
-	 Pj3u/uCexhieqx1wkAdvWCQdYMgGjynyXaJkIoGHPqGuzKaAFio5ytPnqhRSPLTO9CA==
+	t=1796398914;
+	b=NtLDReToVOW4vizrZayV+3+ETDk6ox9+PqlZHE2dSIB2+BOU8x5g0PpgBY+cuY17hdl8
+	 lAeiWGdx3OcJZTE+hgVMshrkV8h3qZ4V16HGyJYwpghxPOH3pKZZUXN0GYh62KdSkyHQR
+	 r9ZfJzWI73YXq82a2YFQEPw40vjYyr0g5HumLV8bUkq21orJqpLQPjuREUBK/VeeaBpgZ
+	 igta4tKtxLbWWIiw5usMMH8Eytfcd07FguJdrLWpJcysABbDZWw4DRI0zf0DgXJWQB+r0
+	 WoJxbozpjAZOViJ9moqHnWBptyJjjuJhIlzd5DKa9Y5u6iRBYd7+d9+350zK6UMg0vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398914;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5ZfYAzI/8NNtNhSmrbh/BTQX1w/4JxeAkhM6+SAyisk=;
-	b=qypeo7xzC6vD7jpc8+lha05h3bucXvUmORYN4vIzd8C9uemOBpCjDGAAvTak9Rrj3wPI
-	 tTBWIDRuMS+LVXWaziLZuA+ENdU2Loo/4BvcgPO38/aoUO9Hhe4b9A3LmuFfJCmMwM4a9
-	 iGwOj57/lqO+Tu8YZe0qiJZ5Ccbr5jwkb+J4G3edfLuAGy9udOi37fG2Urd1K+y7KYM0/
-	 HW94XJ2FPEds2HbGSK5ob5DzjPfyqoY7ip0s5EverWcmCSjXW7CPg5AtovW0HVxHoidW9
-	 2LJz+Ms4j6sz00qEaPJohzeslJHUbrGjdLnp7PKOmO0zwpLDQeJ/1KxCbvRC9S3VG0g==
+	bh=4O2nTA4WZ4kYXmLt5KF3Bn56pFxI8XrFB2t5EvxcwFw=;
+	b=udbF5v3IVNnh6uRF87dLpeUUJu7PT59M6VJREj8+1eHC4wgMGKPwyI/6vs9uEPqqrnv7
+	 lVky5daVyTNAql3Q3szemh/txhUaHZ7y3sqM8I9w3FxiSZRb1eSlY1My48RB5XTA8iyMR
+	 8l1iyDoudm2zldzr9olkb06+ZJQftYFbm/5SUIAFvM1pGfbsdPw1bdKUDAhs9CwLaAH5w
+	 Mh3B6+cxoTpOOE5nn+35xP0aGc1vXHlNCq7xfMSMUcG4+5iO8gNoAPsLofEnoBXrEgHxs
+	 +3dBRgVRvnUtoV9PYcV6rU1O7Z8l7l3D9/aLnHlHZVP8T2uwC+ijAEq5n4ZecowJwtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKjrz6Vj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWW3XHma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9D7606A322;
-	Fri,  4 Dec 2026 15:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CBD606A33C;
+	Fri,  4 Dec 2026 15:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKjrz6Vj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47161F000C2;
-	Fri,  4 Dec 2026 15:41:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWW3XHma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341B71F000C2;
+	Fri,  4 Dec 2026 15:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398912;
-	bh=5ZfYAzI/8NNtNhSmrbh/BTQX1w/4JxeAkhM6+SAyisk=;
+	s=k20260515; t=1796398914;
+	bh=4O2nTA4WZ4kYXmLt5KF3Bn56pFxI8XrFB2t5EvxcwFw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PKjrz6Vj9q7drhhaSqtFitTBYR5lBqWjSQfKpXNINwPKYV2BJXm70NmRvQDDTyRSt
-	 1OrxNqdmQFMJ2mj9S7nMTpnSyytLzSgJqBsmaZAO5lNGG4PjBM5YtzuTYxl4qerpae
-	 jiYhzyf9r40dhuELUkgi69qvJJ1NwzggMfr9GZqTqAzIwQdfgI4oMBh+eLMbgQDJFO
-	 I3YmUjRDAzRKzW0GK/SXj7m0LU2gMyPL+M5dYSSHu2hu3Dj+mvkvfSZrGSk33P3lEZ
-	 8K7FPd1bxcjOndVft3wQbeGBrza1mL0WdQ6hXzqB0VbtB/l/Wv1PGUDvAISWg03Y+0
-	 cbLmtu0Y/y4NQ==
-Subject:
- Re: [PATCH net-next v2 1/4] net/smc: bound the SMC-Rv1 add-link rkey exchange
+	b=UWW3XHmaukhowzHPP19f9yls75oGu+Vkx7MrGYeDs2++hfkUbkb0hEoUp9vbbS5Q+
+	 Jir2GTOWcVVcnF3R4CLTxtJ9hdUK+7zdyCWGySNKcAH9Beq9TZjuIgdrmE8RcsXSdl
+	 C7qHHRsGX2T/ncv4Klq/Of47ndwb1mm5mVLsiyeS+YtZTj5ZNdYFjxWcocAAxIqbN5
+	 M6eYOZzFZfjf6gAXko3+df3BhCFAN0AOcjLjQ0wREe+yxnuOZFZYHRA7NJJCWobU3P
+	 d6O0hVjsQF77kOLOzUkFaqtFEDmqqGY4zt95lPgdWqzKdlQLr3tUYUHmAeYdjTr3zr
+	 z+t4K8TYscGKA==
+Subject: Re: [PATCH net-next v2 2/4] net/smc: check the ADD_LINK_CONT send
+ result in the server rkey exchange
 From: netdev-bot+sashiko@kernel.org
 To: ermenson.sec@gmail.com
 Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
@@ -50,10 +50,10 @@ Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-s390@vger.kernel.org
-Date: Fri, 04 Dec 2026 15:41:51 +0000
-Message-ID: <179639891135.3146.7633707286604525482@kernel.org>
-In-Reply-To: <20261203153514.1440337-2-ermenson.sec@gmail.com>
-References: <20261203153514.1440337-2-ermenson.sec@gmail.com>
+Date: Fri, 04 Dec 2026 15:41:52 +0000
+Message-ID: <179639891276.3146.3933202468528297356@kernel.org>
+In-Reply-To: <20261203153514.1440337-3-ermenson.sec@gmail.com>
+References: <20261203153514.1440337-3-ermenson.sec@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,147 +73,78 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message says "Neither check rejects a message a
-  conforming peer can send." That holds for the round cap but not for…
-- [Low] The new overall deadline (SMC_LLC_RKEY_EXCHG_TIME) is only
-  checked at the top of each round.
+- [Low] The commit message for "net/smc: check the ADD_LINK_CONT send
+  result in the server rkey exchange" overstates the bug.
 
 --
 
-net/smc: bound the SMC-Rv1 add-link rkey exchange
+net/smc: check the ADD_LINK_CONT send result in the server rkey exchange
 
-This commit limits the SMC-Rv1 ADD_LINK_CONT rkey exchange loops in
-smc_llc_cli_rkey_exchange() and smc_llc_srv_rkey_exchange() to
-SMC_LLC_RKEY_CONT_MSG_MAX (128) rounds. It also adds an overall deadline,
-SMC_LLC_RKEY_EXCHG_TIME. A peer that keeps reporting num_rkeys=255 can no
-longer keep the loop running forever.
+This patch makes smc_llc_srv_rkey_exchange() check the return value of
+smc_llc_add_link_cont() and leave the loop when the send fails, which
+matches smc_llc_cli_rkey_exchange(). Before the patch, the server side
+ignored the send result and called smc_llc_wait() anyway.
 
-> Cap the rounds at that derived limit and give
-> the exchange as a whole a deadline: the round cap on its own would
-> still allow 128 * SMC_LLC_WAIT_TIME of held mutex, and a deadline on
-> its own would still allow an unbounded number of instant rounds under
-> it. Neither check rejects a message a conforming peer can send.
+> smc_llc_srv_rkey_exchange() discards it and goes on to wait for a reply
+> to a message that was never transmitted, so the round can only end in
+> the wait timing out. Make the server side behave like the client side.
 
 [Severity: Low]
-Is the last sentence accurate for the deadline? The round cap comes from
-the protocol. SMC_LLC_RKEY_EXCHG_TIME is a fixed (SMC_LLC_WAIT_TIME * 10),
-which is 20 seconds no matter how many rkeys need to be exchanged.
+Is "can only end in the wait timing out" accurate for most send failures?
 
-Before this patch, a peer only had to answer each ADD_LINK_CONT within
-SMC_LLC_WAIT_TIME. A full 128 round exchange could therefore legitimately
-take up to about 256 seconds.
+smc_llc_wait() is called with a non-NULL link. wait_event_timeout()
+checks its wake condition before it sleeps:
 
-Both smc_llc_cli_rkey_exchange() and smc_llc_srv_rkey_exchange() now run
-this check at the top of each round:
+net/smc/smc_llc.c:smc_llc_wait() {
+	wait_event_timeout(lgr->llc_msg_waiter,
+			   (flow->qentry ||
+			    (lnk && !smc_link_usable(lnk)) ||
+			    list_empty(&lgr->list)),
+			   time_out);
+	...
+}
 
-	timeo = (long)(expire - jiffies);
-	if (timeo <= 0) {
-		rc = -ETIMEDOUT;
-		...
-	}
+If smc_wr_tx_link_hold() fails, smc_llc_add_link_cont() returns -ENOLINK.
+In that case the link is not sendable (INACTIVE or UNUSED), so
+smc_link_usable() is already false and the wait returns immediately.
 
-A peer can answer every message within 2 seconds and still be aborted, if
-its replies average more than about 156 ms per round over 128 rounds.
+There are two other failure paths: ib_post_send() failing in
+smc_wr_tx_send(), and the free slot wait in smc_wr_tx_get_free_slot()
+timing out with -EPIPE. Both call smcr_link_down_cond_sched()
+synchronously:
 
-Slow rounds can have several causes:
+net/smc/smc_core.c:smcr_link_down_cond_sched() {
+	if (smc_link_downing(&lnk->state)) {
+	...
+}
 
-  - the peer blocks in smc_wr_tx_get_free_slot(), for up to
-    SMC_WR_TX_WAIT_FREE_SLOT_TIME
-  - workqueue latency
-  - a non-Linux SMC-Rv1 implementation
+smc_link_downing() does cmpxchg(state, SMC_LNK_ACTIVE, SMC_LNK_INACTIVE).
+The link is therefore already INACTIVE when smc_llc_wait() is entered,
+so the wait again returns without sleeping.
 
-Nothing is logged when this happens. smc_llc_cli_add_link() sets rc = 0
-and goes to out_clear_lnk. smc_llc_srv_add_link() goes to out_err. In both
-cases the link group quietly runs without its second link.
+A full SMC_LLC_WAIT_TIME wait seems to happen only in narrower cases:
 
-Could the commit message say that the deadline can reject a slow but
-conforming peer? Or could the deadline be derived from the number of
-rounds instead?
+- the link is still ACTIVE but its QP is not in RTS (-ENOLINK or
+  -EPIPE)
+- the lgr is terminating but still on the list (-EBUSY)
 
-> diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
-> index c9ccd8480369c..818dd84e720fc 100644
-> --- a/net/smc/smc_llc.c
-> +++ b/net/smc/smc_llc.c
+The only caller, smc_llc_srv_add_link(), handles every non-zero rc the
+same way:
 
-[ ... ]
+	rc = smc_llc_srv_rkey_exchange(link, link_new);
+	if (rc)
+		goto out_err;
 
-> @@ -1359,11 +1384,25 @@ static int smc_llc_srv_rkey_exchange(struct smc_link *link,
->  	down_write(&lgr->rmbs_lock);
->  	num_rkeys_send = lgr->conns_num;
->  	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
-> +	expire = jiffies + SMC_LLC_RKEY_EXCHG_TIME;
->  	do {
-> +		long timeo;
-> +
-> +		if (rounds++ >= SMC_LLC_RKEY_CONT_MSG_MAX) {
-> +			rc = -EPROTO;
-> +			goto out;
-> +		}
-> +		timeo = (long)(expire - jiffies);
-> +		if (timeo <= 0) {
-> +			rc = -ETIMEDOUT;
-> +			goto out;
-> +		}
-> +		if (timeo > SMC_LLC_WAIT_TIME)
-> +			timeo = SMC_LLC_WAIT_TIME;
-> +
->  		smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
->  				      &buf_lst, &buf_pos);
-> -		qentry = smc_llc_wait(lgr, link, SMC_LLC_WAIT_TIME,
-> -				      SMC_LLC_ADD_LINK_CONT);
-> +		qentry = smc_llc_wait(lgr, link, timeo, SMC_LLC_ADD_LINK_CONT);
+So the patch seems to have two visible effects. The errno changes from
+-ETIMEDOUT to the send error, and the narrow cases above fail sooner.
 
-[Severity: Low]
-Can the exchange run past SMC_LLC_RKEY_EXCHG_TIME here? timeo is
-computed and capped before smc_llc_add_link_cont(), then passed unchanged
-to smc_llc_wait().
+No exchange that used to succeed now fails, and none that used to fail
+now succeeds. The code change looks correct and matches
+smc_llc_cli_rkey_exchange().
 
-smc_llc_add_link_cont() can sleep:
-
-smc_llc_add_link_cont()
-  smc_llc_add_pending_send()
-    smc_wr_tx_get_free_slot()
-      wait_event_interruptible_timeout(link->wr_tx_wait, ...,
-                                       SMC_WR_TX_WAIT_FREE_SLOT_TIME);
-
-SMC_WR_TX_WAIT_FREE_SLOT_TIME is 10 * HZ. This wait can happen when all TX
-slots are busy, for example when the peer delays completions.
-
-Say a round starts with R jiffies left. It can block for up to 10 seconds
-in the send, then still wait up to min(R, SMC_LLC_WAIT_TIME) for the
-reply. The exchange can therefore end about 10 seconds past the deadline.
-That is also how much longer rmbs_lock, llc_conf_mutex and
-smc_server_lgr_pending can stay held.
-
-The later patch in this series, "net/smc: check the ADD_LINK_CONT send
-result in the server rkey exchange", only adds a return value check after
-the send. It does not recompute timeo, so the overrun is still there at
-the end of the series.
-
-The client loop has a similar but smaller overrun. In
-smc_llc_cli_rkey_exchange(), the send is the last step of a round, after
-the deadline-checked wait:
-
-		smc_llc_flow_qentry_del(&lgr->llc_flow_lcl);
-		rc = smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
-					   &buf_lst, &buf_pos);
-		if (rc)
-			break;
-	} while (num_rkeys_send || num_rkeys_recv);
-
-A send that blocks after the last wait can also run up to 10 seconds past
-the deadline.
-
-Would it work to compute timeo after smc_llc_add_link_cont() returns,
-just before smc_llc_wait(), and abort if it is <= 0? Otherwise, the
-comment on SMC_LLC_RKEY_EXCHG_TIME and the commit message could call the
-deadline approximate.
-
->  		if (!qentry) {
->  			rc = -ETIMEDOUT;
->  			goto out;
-
-[ ... ]
+Since the patch carries a Fixes: tag, could the commit message say that
+the effect is limited to the errno and the shorter failure time in those
+cases?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203153514.1440337-1-ermenson.sec%40gmail.com
