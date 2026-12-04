@@ -1,108 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796357907;
-	b=zpTST+REW0lo6DQuHtfe+q2ewTTtAyy6+f1C0dj6kzSASvhRThl1kx+d09762dkGk6TI
-	 QiwUaWODxYYnnk8vMXcXOYPkae+fYD2XjOxSPLUB5/2d4vBk7NUPpnfEkCl0qWTfaxZO3
-	 ZzP4WN1AJW7w7NIj27/6YMz+YEsObfVPkRkCKB6WJNFBvJLQxcAc72shOiEIYZ5K7Ux9k
-	 bNZY0DMS7iNdNDt7xNMv6S1l4ikLOXQ2JCv2Vdksx/rNoe+G2w4xzTJLfsfPAkC0LTIcz
-	 RmECpt/Le9sqQMeytJDA9kMGrXI0X6npBgAK+lM+Sm/n+esNuG+3OpIXR0iKkTrHifA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357907;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FzpDX88miWT+4EA3ilJdv05T9gaBbBs3ud26/kUMrL8=;
-	b=c3lZYbdiuyonYl81K3dV0ISHJh4LPhl9yMPVgNKjFhwnoRb51Q/PuYfLzSL408YjIR5i
-	 7gMH8fOj9xPj8gf2IkCVY37jhTv7M4H/9jb3Yvdo71f/5vBS3NVQuMpYgT4vlwnOT7/AB
-	 mu9rTGJstuaj5Cy25rjnRTcXm6GSH2skD9jvWpYQGblxcKJnm4tkFoA/enRA6xgyvv8yq
-	 1cbNIuQaqHdfr/MELQvUn69IRiSGtDZjflEm+IP+2o+JHMhoqctwZaQVZxj/9+o89uZOl
-	 nAR30rx2KIAC0yw3Ehv6ftkQ4LBpc7AcYhjqWDqGAgT9BJFTiYCUuwtHH7yBkFXVFdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FDy1xtDI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010015.outbound.protection.outlook.com [52.101.46.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796360803;
+	b=jzk2pVTlctbw5qjhCs5yWKY9m2FZGn+J+1MNAsmLPYNSincqaUyqgrMQgIi8c4c2Y6ZA
+	 FqXq4pLhSSwhL4URH9jRF4EFeqevEM7mi96IoCHKO3/Nb/Uo8Xt55qHTCNJK5Gf1tVaxB
+	 I9ReYO4sfd3ommq2O3/umS9F0uNfpGo4EkkHZ4SMONSOktZP8Vq9JMKOkJjx+knNLTj/4
+	 4ve5MXQX8ahlkn8yNct9zS1+V3SPYJ/vkRr7UtvqAHPVJ+mkqMOiIjRmh8TVfoVIkMGBS
+	 pqUcJX/aTcpwxsAOPLHC/0j7zQUrrk7o4VmXs2ZtPmnEJCWzsGYmd6yvzYBKeZ9iZOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360803;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+7i0NSFHErTtVhqVWjx/dax1EBOOLYapP/KmIoiI2bw=;
+	b=a+jD27yqJgvI9n44jV2chl4VhBCtQRWccKSoYhMx99ztLm6X6G3ntJJdTxicDBeglXpl
+	 tghHPnDnjE8zc5Xr3aKAgn6AR9Kgzall5YVh/k8s0scVnwuQHsatnVBBaYCZXEdSNDKqy
+	 tOv4v9X52Tyu34qMxx7JL5lhUq6PKlhBOAgmQFH6N0pp9S/9XdM9oQ2/vpSsluCa4NpHT
+	 TXLhse9PWkkXrcTIJNGdizCsbmnanWOOHPFIKbM4UNetfNQL5gWZyrKBPVSm2Kb1l4YIp
+	 WnhCScsMUT2994zraKaLpHSnCzpKsJe+T0xQd6gGx/6YNwN5wlCFuuF2ZVPanw/5qMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J2O5pwZX;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983C860A261C;
-	Fri,  4 Dec 2026 04:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 983C860A261C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F00606A32C;
+	Fri,  4 Dec 2026 05:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F00606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FDy1xtDI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oCyMtghCLijSo59LSSV9MHgJFCi3rMbzM9tS7FcCySY1vmSLpqWYViBPI77uHP0DTPBtRI2vzqRBU7YUyiQC6UC0sxFGia57uE4qlWbtBd3BS7qDFxXBCgHWVP2oiKO35zT2c5YvZ7HuOZbOC6kKtL0Ib6M1yMIcEv+4rFWVqQX9PGLEBEM7jFkSbdrWNaFp8frIyO/uUvQ26jSXN3SmfuKYQBuEZkncDL7FV5tAnrp67TlbHh/ClL5NmkJauenM7SJj5iUXvzoxxJXIPBP4QztY0+Yw6F110jb+E9GQiuyjd19C4FJVscpSPuCX8IPPseF/ZoP3JzJyOxnQJX7aig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FzpDX88miWT+4EA3ilJdv05T9gaBbBs3ud26/kUMrL8=;
- b=AxciSjcvuIPxmi9jJbY2hU6SSomqG0mCtQ8JYYoG3/wNXyYwcY8XiGwM3w6f8QzoGtwVOIg7dgRPNId6pVKn5iouXdFCZaxs/wvJI0jbPP+8TfJgo+yu+W7lUg+fP7qN6umkRQGOo1bSvIjMQkXXgEtvUl7lgf3valqNiAevOwrigoljznqQW47It1627jyJRLdgsOYQ+CIFv+fq1ygmbPg99FQF0FLEiPy+UuLXd1BCl3wGsLB7CLu1VSxDtLyjSQMAt1ovtg4Z4xXJ2AkPmF0spHZlnv2muF9JI5kWmCjdrOKt6JHrlqHNzPzpztV100y0sAk8acGGIN8cGI2XWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FzpDX88miWT+4EA3ilJdv05T9gaBbBs3ud26/kUMrL8=;
- b=FDy1xtDIrPc4yTnLexuL+aWShmTcmD3+p5G4rsfFRuFT2JWitkfzE+Ww0XTH1uxy5HvB6joUSQFxak7fTL3NFQn/8aJ8hLPt4ppMGJKKfjr9iPJo5Ic23PEmeIiBVUOwG0hsh9U4fv+dnSVZySe5spOLyXWawhUO4/AwXuiCOIH/ztOVQWspV0IXDl8LFTigBpgQ8CHJgdt+K7rdreKgBbbGBbWAfItyhOST3bzwi+Y20KofQ8hwSfjBgzaqplfVieVQF5gm03ud3hzcFOxQ0BdCmXrlnpTDevhllW7F9Y0z0ebKYpsaQO4+iUpB61GpGnCD/3N8Xa8wSnYwq43xBw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by SJ5PPF0AEDE5C3D.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::989) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 04:18:20 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:18:20 +0000
-From: Zi Yan <ziy@nvidia.com>
-Date: Thu, 03 Dec 2026 23:17:53 -0500
-Subject: [PATCH v2 5/9] s390/mm: always clear _SEGMENT_ENTRY_READ in
- pmdp_invalidate()
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-anon_vma_uaf_fix-v2-5-3d4c746e8839@nvidia.com>
-References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
-To: David Hildenbrand <david@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, linux-s390@vger.kernel.org, 
- Jason Gunthorpe <jgg@ziepe.ca>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: CH0PR03CA0422.namprd03.prod.outlook.com
- (2603:10b6:610:10e::19) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J2O5pwZX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796360804; x=1827896804;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+7i0NSFHErTtVhqVWjx/dax1EBOOLYapP/KmIoiI2bw=;
+  b=J2O5pwZXamnyXPEKijE5M22VYggY51udb12ap7k+MUsTotYaPc9XM2ZN
+   4PoWr3WlBiHytFSkAdtRY8cAMe32KmagSU/KRAOsGG2tvT+C2l7E6Vx9U
+   i4NEXpBVoXv7K8eZT+xzqzkSVzcBqkjZt5XP4WoZNoeuDs58QkQe/odFO
+   O0Vprf8eMR5wLx3Na65qHSvJ0O8XWnozTZ3tMLCD/VOHIi61mNv3xgnUL
+   5U6sFQ6JhQiDg7gDUL1o6cTTRwxD0Rjwnex+J6B6Y9pT4rJIyvaBLr1PH
+   eN+6qbScnW0fJaGF/C80hOPcBdZ+i/G9HKvvTgLe/lqZn1jXHBDbVPhAG
+   w==;
+X-CSE-ConnectionGUID: 5UYZinBtQ4S7PkoATGEiFQ==
+X-CSE-MsgGUID: aF8a+wSaR6mHoUc0EIClcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5222653"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5222653"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:06:43 -0800
+X-CSE-ConnectionGUID: 6RDvnV+/RBSZjIBNflddQA==
+X-CSE-MsgGUID: nlRoVU4STkioIrVleSbyIA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14488795"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa001.fm.intel.com with ESMTP; 03 Dec 2026 21:06:38 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZLVD-00000001jCH-28UV;
+	Fri, 04 Dec 2026 05:06:35 +0000
+Date: Fri, 4 Dec 2026 13:06:34 +0800
+From: kernel test robot <lkp@intel.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com,
+	dust.li@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: oe-kbuild-all@lists.linux.dev, hidayath@linux.ibm.com,
+	pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
+	guwen@linux.alibaba.com, netdev@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>
+Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces
+ entries
+Message-ID: <20261204130347.gF7vPNHv-lkp@intel.com>
+References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -112,128 +89,116 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SJ5PPF0AEDE5C3D:EE_
-X-MS-Office365-Filtering-Correlation-Id: cfde9982-0a7e-4ebb-7678-08df51bda11c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|22082099003|18002099003|921020|261026140227099003|56012099006|10067099003|261028144727099003|261009223027099003|11063799006|261021123027099003|261102123227099003|261022105027099003|261021121427099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	Pfs+YhLMMRjcWkaL9OYIqSr6U+cPyOLhlpYxUZpqfb/ekk78u/9/JzBOCU48naEdav5W6Sa7fnLUzHgK2rxpDmcRZ91IY987MrBGGXOlIDMvnFbebqTwWhVLIq22ZF5TW/q7FcjoxJ2GFZOj9Hr+54n7DU0TyzLQftETAnn3WOjgOp43RVMY5jPT9ULdE+dri2/BZC5s2ZPPxv5I49A7G7SpMbYVcJQfcito/lWqu4mTanmiQFZuxufeCVseVKbO5rGBgnIZ1rbst91WXjy25LM40WALOnuWUPUs8vK59vKtkFXRRa+7zqruCL2PojXdSMio4NwMjAimIoLUW7+m46VhKCw5LPcR30JmWiMD+CmjBx0Ez3KNrEXKU8XBtiUbPBitPFJec5Pz9ZreRmQpbtdf9WDnq0xRm1I2x7+zS6U+icZCmo3T0Bol3NlUMzvU5xU7gHhdQpyiCCHyCslyor/4U24TFIKyLoPxF+DUt/NYql4cKabqQTIAuYGTRYgq+PBNEhy390ZpI7csdAuUKuesajA8ipJ/wUgNm1eE/u1kjj2jnVPjbqMKZr1QBPlfiGnZWeBrFvMVNzkd872DMC52NoOuwWzAA6oKIG9iX/h8E2u+g1bybxqX18Y1oxRoZI34/EL2i7Nv2ztOm8Z3zmHYVNgw5DPTIaOxEDKi3Kj31aVwqXdNo3aOhCuxYIVP7NXPI6hj98o6LhysgcvmpQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(921020)(261026140227099003)(56012099006)(10067099003)(261028144727099003)(261009223027099003)(11063799006)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a3hJU0drMktDU2ZkRHAvMUJMRWxnTXZtQnVwd2dybkdLSCtYYXBQZkRuTVRs?=
- =?utf-8?B?WDNLVjNadlN3dzd1SkdlYm9oWVhHTTMrRzd6T3lDNjV6Tm5EMGFlRzlDaW9y?=
- =?utf-8?B?NkNBU0lpcmMvZ215T2pnd2crKzNxdDBvR0FSdDhLeDErSUlnTVBOWHRiSlBM?=
- =?utf-8?B?OUhUcnhla3I2Q0ZSSW1HVThjZHNnUlU3UWJ5VmE5NlhlaHpDMmluWmpMNkZp?=
- =?utf-8?B?NE9ZVE44RWcvQTdjQ0lOQ0xESG0xL1A1akNHanI0OFV4QmRJckZFcU42Z3Mr?=
- =?utf-8?B?SllEeXNlbyswYkR0OFdrbXZ5TTdYSTJ1ZFg0ckx2a3JEZCs4cGF1N0ZNeDhj?=
- =?utf-8?B?dFNhbHIrdTVWeTk5WGpmd2t5KzR4Uy9vYjA4eW11Q1ZQSWpXb2dPN1pRSTZ4?=
- =?utf-8?B?d2JOeVlSRVhjdVc0Q0hxOHJuVm1RSEdHZHVQcURPTGRwY1RXbHFWRWlRUi9t?=
- =?utf-8?B?cldsOTdaZk1kM2pXQ0VJeEd0RzBmRE9ob3RuQ24vY1QzdXFGUUNuM2xNV0RI?=
- =?utf-8?B?MGphcnNxbmQ5YkNPdDRsbGRoSndwQUw0N2JzV1NrOVhJb2ZjTFc4dTFVUkpI?=
- =?utf-8?B?anNwcXlCUkVTWVdEeVlQQ1NCbXQzSTZrTnBIcGErM3dOMXpuM3Z0cXhoTnor?=
- =?utf-8?B?bUh0aUtRTmRwTC9LRkdGYStmOUk5OGgwTFRwK0U4dWNwVysrU0t1L3pIQjdJ?=
- =?utf-8?B?Y003Y2hPWVdTMU1aOWJqNG1GaENUeWR6RGNHaDY1cnEyNXZRL01EODZTdTBG?=
- =?utf-8?B?S3Vqb3kxbEZOdEtRV2lHL3BJSnFaR1ByUFNSSzMzaG9FU0tpUXB3UjJZYlA0?=
- =?utf-8?B?d2hiaGxadmhwMmpoR2d2MnRYRTlKdHhRTkRLSUZRY0lCdFY5UDU3TitYdWhT?=
- =?utf-8?B?cTBPZ2VvUkxNN2RhZmwwRERZMHQyMHB4cUVZOGROdHdDb2RJVm9NSEJTTlA3?=
- =?utf-8?B?NTQ0K0E2Y1BrV2VtdmVkcHZuYnU4ZHBodVIxcVM3cVJXWGtNZXJNOEtkTjFO?=
- =?utf-8?B?L2xCMTh3QUltaXUreE9zem9aa2JqSkhSZUt5YVZwYjRYNi9UVjZZOVc4RDBz?=
- =?utf-8?B?NE5IQ1kxSjkrZ0QybzcwVmFxRUJIZnMyczBKdjlHVWx5Q2RYc0FKOXQ0Y2Ny?=
- =?utf-8?B?R0R4MUdiTTk1dmhySSt5eFkwSnZZVzRqQ1l1eVVZM1pxcGNoRFlUMDFWYzFW?=
- =?utf-8?B?WGM2T2g4NGI1dkpuRFU5c3R1Vnh4WHBDaUVpcEtBQmN0VjJkYytjSDQwOE4z?=
- =?utf-8?B?Vy9DOTBEenVMdVFVdC9GTllVNEc2czNZSGlYWXcvemhGYlVaNC9zblZZVEsr?=
- =?utf-8?B?U25NbzFHeDdKN3o4Q1R4WmZlNFhmOWhYYTV3WG03THk5bW1EWUw4YUd5ajNI?=
- =?utf-8?B?WDZLZ3NKTnVKaXRkQVNMcEU3RHNXWFZ5ZThYN1J0bWRPNFRBSUJubFFERFJS?=
- =?utf-8?B?OXROMzU0empIaXZTOWcyL1NjcHJPVDZGNTlUM1lQMXZOZ1h0aURXWWdOMWZs?=
- =?utf-8?B?WE1GZ053ZzkzakFyRFRZZUp0ZU1FTTkzL1gxMEdTVE5NLzV6S2dFczJRV3Rx?=
- =?utf-8?B?QmUvMUxXbXA1NkZwRC9QOWMrQlBsakp3NjNwbHVpb291bmVBVExGUUhTUkFZ?=
- =?utf-8?B?VzBhbmJkZURrZmhVcHYxK203Vyt2WU9FN1QxT2I2cHJybUFIK1plY0E4RlJW?=
- =?utf-8?B?TjFNSjdvYWJIMHpvamNhM2l6YnlXRHZwdFExaFZadHMvN1BYZ3FjTGdKSHho?=
- =?utf-8?B?bjZVNzVzWUtqdWtXbGJKdnhLbXlnQ3FqZkM3T29XM0lvNXJtdW9JRklXVVQy?=
- =?utf-8?B?bVFOZjhmMElnM1dhSytGN1FKWCtHOFZQeGd2cGwrNlZwZUt6R0lJakpDUzVS?=
- =?utf-8?B?WmVNeCt1cllwZStGd0tpL253ZE1EODRqK3dTckVZMDVQS0NoRCtza2wvanZS?=
- =?utf-8?B?ZFRtVVdrMVRqOURDV2w0Qk5pUGdYcnk3RGZJMW5vWnJ5OUJQV2lhdHEzUENK?=
- =?utf-8?B?Q1FPL2J5UVcwTEFHdU9OWkJMUmM3YVNpb29pSDY4SXRnOW1qdkE1MHpYMDRW?=
- =?utf-8?B?SDhEM0VOMHFtME9rbnBQVHlvSTY1NnZ6Qzkra3M4Y2ppbkpnVDJvWDJPTXJt?=
- =?utf-8?B?cnFaQVR5djkxZ1V6Ym5LeHgxb3hBZHVyQkRvYkNvZ3Y4U05NVlhIK2UvbmlM?=
- =?utf-8?B?K012b0lmT29GdDVraTJwV1dLeDhFOHlSTTdZdm1jc014dUo0UzRJVHRRb0ty?=
- =?utf-8?B?SGNSWHdBbDNCclZtM3BlQTlrSWpBZlB2SElXOUd3TGZuTGpUQUtURXEyZHRB?=
- =?utf-8?Q?cVbrpoqeXKkJA2b0w9?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cfde9982-0a7e-4ebb-7678-08df51bda11c
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:18:20.6030
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WGPYvza03SNDBnx8DPHXptNbeOGh5z81p4RZFyiTGDy8CQ4KyW56yLrkCmMxi22T
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF0AEDE5C3D
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
 
-pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does
-not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
-bit to achieve it, so that GUP-fast can no longer grab a reference on the
-folio mapped by the invalidated pmd.
+Hi Mahanta,
 
-Code can invalidate a PMD and then based on folio refcount decides
-whether it may drop the mapping. That relies on GUP-fast backing off
-from an invalidated PMD, as it does on x86, arm64, and powerpc.
-For example, lazyfree THP discard is about to use pmdp_invalidate() to
-prevent GUP-fast before dropping a lazyfree folio.
+kernel test robot noticed the following build warnings:
 
-With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
-_SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fast
-does not follow it. Do that unconditionally. As noted in commit
-7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"),
-an invalidated PMD that is pmd_protnone() is fine for the remaining
-pmd_protnone() users, which run under the page table lock or are
-lockless walkers that should not follow it anyway.
+[auto build test WARNING on net/main]
 
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-To: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Reviewed-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Signed-off-by: Zi Yan <ziy@nvidia.com>
----
- arch/s390/include/asm/pgtable.h | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Mahanta-Jambigi/net-smc-unmap-the-sg-table-when-a-DMA-map-coalesces-entries/20261203-135008
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261203125008.2061833-1-mjambigi%40linux.ibm.com
+patch subject: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces entries
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261204/20261204130347.gF7vPNHv-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204130347.gF7vPNHv-lkp@intel.com/reproduce)
 
-diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-index 2d5c2ab06de98..fe1ba746203ab 100644
---- a/arch/s390/include/asm/pgtable.h
-+++ b/arch/s390/include/asm/pgtable.h
-@@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct vm_area_struct *vma,
- 	pmd_t pmd = *pmdp;
- 
- 	VM_WARN_ON_ONCE(!pmd_present(pmd));
-+	/*
-+	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entry,
-+	 * which lockless walkers like GUP-fast may follow. Clear
-+	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protnone()
-+	 * and is not followed, and page table check does not count it.
-+	 */
- 	pmd = set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
--#ifdef CONFIG_PAGE_TABLE_CHECK
- 	pmd = clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
--#endif
- 	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
- 	pmd = pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
- 	return pmd;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204130347.gF7vPNHv-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   net/smc/smc_core.c: In function 'smcr_buf_map_link':
+>> net/smc/smc_core.c:2254:1: warning: label 'free_table' defined but not used [-Wunused-label]
+    2254 | free_table:
+         | ^~~~~~~~~~
+
+
+vim +/free_table +2254 net/smc/smc_core.c
+
+952310ccf2d8619 Ursula Braun    2017-01-09  2183  
+b8d199451c99b37 Wen Gu          2022-07-14  2184  /* map an buf to a link */
+b9247544c1bccfe Karsten Graul   2020-04-29  2185  static int smcr_buf_map_link(struct smc_buf_desc *buf_desc, bool is_rmb,
+b9247544c1bccfe Karsten Graul   2020-04-29  2186  			     struct smc_link *lnk)
+cd6851f30386e5e Ursula Braun    2017-01-09  2187  {
+b8d199451c99b37 Wen Gu          2022-07-14  2188  	int rc, i, nents, offset, buf_size, size, access_flags;
+b8d199451c99b37 Wen Gu          2022-07-14  2189  	struct scatterlist *sg;
+b8d199451c99b37 Wen Gu          2022-07-14  2190  	void *buf;
+cd6851f30386e5e Ursula Braun    2017-01-09  2191  
+b9247544c1bccfe Karsten Graul   2020-04-29  2192  	if (buf_desc->is_map_ib[lnk->link_idx])
+b9247544c1bccfe Karsten Graul   2020-04-29  2193  		return 0;
+a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2194  
+b8d199451c99b37 Wen Gu          2022-07-14  2195  	if (buf_desc->is_vm) {
+b8d199451c99b37 Wen Gu          2022-07-14  2196  		buf = buf_desc->cpu_addr;
+b8d199451c99b37 Wen Gu          2022-07-14  2197  		buf_size = buf_desc->len;
+b8d199451c99b37 Wen Gu          2022-07-14  2198  		offset = offset_in_page(buf_desc->cpu_addr);
+b8d199451c99b37 Wen Gu          2022-07-14  2199  		nents = PAGE_ALIGN(buf_size + offset) / PAGE_SIZE;
+b8d199451c99b37 Wen Gu          2022-07-14  2200  	} else {
+b8d199451c99b37 Wen Gu          2022-07-14  2201  		nents = 1;
+b8d199451c99b37 Wen Gu          2022-07-14  2202  	}
+b8d199451c99b37 Wen Gu          2022-07-14  2203  
+b8d199451c99b37 Wen Gu          2022-07-14  2204  	rc = sg_alloc_table(&buf_desc->sgt[lnk->link_idx], nents, GFP_KERNEL);
+b9247544c1bccfe Karsten Graul   2020-04-29  2205  	if (rc)
+b9247544c1bccfe Karsten Graul   2020-04-29  2206  		return rc;
+b8d199451c99b37 Wen Gu          2022-07-14  2207  
+b8d199451c99b37 Wen Gu          2022-07-14  2208  	if (buf_desc->is_vm) {
+b8d199451c99b37 Wen Gu          2022-07-14  2209  		/* virtually contiguous buffer */
+b8d199451c99b37 Wen Gu          2022-07-14  2210  		for_each_sg(buf_desc->sgt[lnk->link_idx].sgl, sg, nents, i) {
+b8d199451c99b37 Wen Gu          2022-07-14  2211  			size = min_t(int, PAGE_SIZE - offset, buf_size);
+b8d199451c99b37 Wen Gu          2022-07-14  2212  			sg_set_page(sg, vmalloc_to_page(buf), size, offset);
+10bc9761d12e440 Dan Carpenter   2025-01-08  2213  			buf += size;
+b8d199451c99b37 Wen Gu          2022-07-14  2214  			buf_size -= size;
+b8d199451c99b37 Wen Gu          2022-07-14  2215  			offset = 0;
+b8d199451c99b37 Wen Gu          2022-07-14  2216  		}
+b8d199451c99b37 Wen Gu          2022-07-14  2217  	} else {
+b8d199451c99b37 Wen Gu          2022-07-14  2218  		/* physically contiguous buffer */
+387707fdf48697c Karsten Graul   2020-04-29  2219  		sg_set_buf(buf_desc->sgt[lnk->link_idx].sgl,
+b9247544c1bccfe Karsten Graul   2020-04-29  2220  			   buf_desc->cpu_addr, buf_desc->len);
+b8d199451c99b37 Wen Gu          2022-07-14  2221  	}
+a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2222  
+3e034725c0d8143 Ursula Braun    2017-07-28  2223  	/* map sg table to DMA address */
+387707fdf48697c Karsten Graul   2020-04-29  2224  	rc = smc_ib_buf_map_sg(lnk, buf_desc,
+b33982c3a6838d1 Ursula Braun    2017-07-28  2225  			       is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
+3e034725c0d8143 Ursula Braun    2017-07-28  2226  	/* SMC protocol depends on mapping to one DMA address only */
+b8d199451c99b37 Wen Gu          2022-07-14  2227  	if (rc != nents) {
+b9247544c1bccfe Karsten Graul   2020-04-29  2228  		rc = -EAGAIN;
+489cce6c25f0fab Mahanta Jambigi 2026-12-03  2229  		goto buf_unmap;
+cd6851f30386e5e Ursula Braun    2017-01-09  2230  	}
+3e034725c0d8143 Ursula Braun    2017-07-28  2231  
+0ef69e788411cba Guangguan Wang  2022-07-14  2232  	buf_desc->is_dma_need_sync |=
+0ef69e788411cba Guangguan Wang  2022-07-14  2233  		smc_ib_is_sg_need_sync(lnk, buf_desc) << lnk->link_idx;
+0ef69e788411cba Guangguan Wang  2022-07-14  2234  
+b8d199451c99b37 Wen Gu          2022-07-14  2235  	if (is_rmb || buf_desc->is_vm) {
+b8d199451c99b37 Wen Gu          2022-07-14  2236  		/* create a new memory region for the RMB or vzalloced sndbuf */
+b8d199451c99b37 Wen Gu          2022-07-14  2237  		access_flags = is_rmb ?
+b8d199451c99b37 Wen Gu          2022-07-14  2238  			       IB_ACCESS_REMOTE_WRITE | IB_ACCESS_LOCAL_WRITE :
+b8d199451c99b37 Wen Gu          2022-07-14  2239  			       IB_ACCESS_LOCAL_WRITE;
+b8d199451c99b37 Wen Gu          2022-07-14  2240  
+b8d199451c99b37 Wen Gu          2022-07-14  2241  		rc = smc_ib_get_memory_region(lnk->roce_pd, access_flags,
+387707fdf48697c Karsten Graul   2020-04-29  2242  					      buf_desc, lnk->link_idx);
+b9247544c1bccfe Karsten Graul   2020-04-29  2243  		if (rc)
+b9247544c1bccfe Karsten Graul   2020-04-29  2244  			goto buf_unmap;
+b8d199451c99b37 Wen Gu          2022-07-14  2245  		smc_ib_sync_sg_for_device(lnk, buf_desc,
+b8d199451c99b37 Wen Gu          2022-07-14  2246  					  is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
+b33982c3a6838d1 Ursula Braun    2017-07-28  2247  	}
+b9247544c1bccfe Karsten Graul   2020-04-29  2248  	buf_desc->is_map_ib[lnk->link_idx] = true;
+b9247544c1bccfe Karsten Graul   2020-04-29  2249  	return 0;
+b9247544c1bccfe Karsten Graul   2020-04-29  2250  
+b9247544c1bccfe Karsten Graul   2020-04-29  2251  buf_unmap:
+b9247544c1bccfe Karsten Graul   2020-04-29  2252  	smc_ib_buf_unmap_sg(lnk, buf_desc,
+b9247544c1bccfe Karsten Graul   2020-04-29  2253  			    is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
+b9247544c1bccfe Karsten Graul   2020-04-29 @2254  free_table:
+b9247544c1bccfe Karsten Graul   2020-04-29  2255  	sg_free_table(&buf_desc->sgt[lnk->link_idx]);
+b9247544c1bccfe Karsten Graul   2020-04-29  2256  	return rc;
+897e1c245773d93 Ursula Braun    2017-07-28  2257  }
+b33982c3a6838d1 Ursula Braun    2017-07-28  2258  
 
 -- 
-2.53.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
