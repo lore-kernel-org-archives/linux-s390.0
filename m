@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407563;
-	b=43qXXckV7RimhyTH7ZloDAITOuMeWNOftfwyFtYo8YblOwYMf8dd0k8PNCXh8RaVJxtR
-	 tuix084PY562OLt7ajuwhoz5xPsJS0y7Hpvh3Dz50aN/XX4OdWeuLEOEFv7W5F59USHIe
-	 VA0NqQKsSsgsiQHhDJJnFdxOZ2kLNGDIeFFOh5LsDDfF4/ci2afbf36TkJLocxEvNC+qr
-	 2ItLUpN7ikHYMzJChhF37xDG7rbo+lUdTxjLoKMICI6yGBUj8lsaP85BYen2ANtkuNwrC
-	 HDv5w3820CgJh3Q5Rt1/8NMxKf3hsMs4yMlRlz6ud+1eBcD+zswVNAL/zhxIfxsGKmQ==
+	t=1796407836;
+	b=yfjQD//iQP5zvLvBDYAVyZ2lYiNzyJDhoG5BtXW49OZsIs9shi61bF9/PkZQwYKasJZd
+	 HhCPNTyHplM9e19pkP0lRhTG1a+BF7iKpwVH8W+wb8eypHuXTEhCKatvOfBz6AyeZn+Wz
+	 LpfAVAPYXoXj/qN9klyvEhMEwyFoU9nXhmcSl3tENDHziRxnB/K44ZSdJ6qvqA4WgTeNL
+	 qnYUCcs6+SeqyhDZbLp1gOSjhOT1OUE7JHvtrjzUilBvx4MvIfQDYOiMBFV50Mq7IcWte
+	 S39ZaY1Ir5NkR+RQ2Zlz4eqKMu5VhWSOrIV3HssEGa7FX2E53ihM5uslnel5JLXCWIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407836;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4J6kqaFQRAHDLxgBiDcQdHmxyz2IOS7NwYtIbrW4dmE=;
-	b=4Ea3zcSotnmYoMWfpmBTfPPBbYpbXOOSl7uVCJSBOXkAFgBil8mJS6Q1TBALM4q+z9oa
-	 s/VaDyIAKP4KcR7pB7dCaS6NwuAwXQyN3XwHeToEpTZmF6xpwoUL3hz6OQGPqJBGj0DWB
-	 og3RrMbwILgKSFkRQrBWYSFboGfO3ZX7/Gkx4idj+eb4iGbzNoljY2Eh8TH7oTy4wGnkd
-	 9ohRMMQ6aYa4rMRyfVqYqWBibWx5JX7VjX9JzU6GgRIQkt4igHry1oo3bG4rAH54l4w66
-	 UBr3Eu8F1ASwztEar1EeeRjdF0KHGmQS6klQn0s6HQEsY9d9s+1c5/Me9OFZnWIuLtQ==
+	 In-Reply-To;
+	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=;
+	b=DvT0vtuigqHG1lDazRJQURC2PHg5O+qV8xDUfEXTvud0QcFb+M86eXPstyqFzUd1vydU
+	 NOryCXSVVGiLNXp+6Znbf77JAku74uj6p2OxiJCx2RHu9zhn4CPMRRpDd0r202AZ+ufG/
+	 4pm7S4owKWXPALS3Ft1LKrmSq4OH0PRkJ2+G+mNHAPWiG5fmI/zX7TxgF6dC+uurJTblj
+	 hEnGhMl8gZshtKLvgw8AoUYBNIgN4F09cJ8AxR4LGViUWQeNPImdQIUXPj8ubgOu9Hk+h
+	 LNqMr256BtQnCbpGbBYLYJS+pVUPYrZ14Ubqx5Ovy+OkuGsydd/FgyLFwHaZkR31/lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="EO/Bbp8t";
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FDE606A68D;
-	Fri,  4 Dec 2026 18:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FDE606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18EF606A691;
+	Fri,  4 Dec 2026 18:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18EF606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=EO/Bbp8t
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=4J6kqaFQRAHDLxgBiDcQdHmxyz2IOS7NwYtIbrW4dmE=; t=1796407562;
-	x=1797271562; b=EO/Bbp8tTNEr3TjasIIHMDK+chNbV7wuQ80Nc2UseJB9YOjLeL/hLC+XcwOhU
-	5N3J2lYKQlEplxoEMxBp3paj3hbmxf9TM47du1H22JiGkW/7YK3QneIYWjCacos8KPpzNupTr6AyF
-	PeEfpRS5xzlUiSUAoYnWKxydMS4r33cYLbyCP4tyZljKzIGkHR2wXUaUF/y2Gc1sF+p8nx6HVE3aI
-	zuXLghbUdwRFcjvtdXmPoxHDADdgCWdnrHPtgMVhHI8XQip50RJ4civJgDzwURFn1WcAzuhWNszig
-	D/lHq/OdiGtY24K9vVp1uQHAeM2ftIVy8xq1pvnf0pddiRSPhw==;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=; t=1796407835; x=1797271835; 
+	b=RZbjOyCenY4fKD/vA83sjTG0T/mdrZxbo6VN9/D1n5jbxbpK6i3Eg0F71mdkjqrVxGyXs2o49Xw
+	AU7FDOzpSNhIT63be0jGFG/8rlKmAc6K6MzDdz0VA+O2K4bCULwoVgI13lIbBgqBopq9fxLhDUVvb
+	caupNQ31WMrlHiarzDQ9QbEdUzT3U8VmsfYMAMByKY0keNnwKm9S1bO/r+SDKjQXp9nC7HVziQqDO
+	igdIGKFCMxMswi52AVo4bJmnugz0U52jclX8mfI62q85ptG87oTp8DexYkqBBduuQbB2Lk4hltZYv
+	d5kJXJ2KiJBGP5TpPXyk43P9eWeBUzCn7SIw==;
 Received: from [49.207.236.45] (helo=csail.mit.edu)
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZXew-006eMe-Q6;
-	Fri, 04 Dec 2026 13:05:27 -0500
-Date: Fri, 4 Dec 2026 23:35:05 +0530
+	id 1xZXjJ-006fLB-GH;
+	Fri, 04 Dec 2026 13:09:57 -0500
+Date: Fri, 4 Dec 2026 23:39:36 +0530
 From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Michal Simek <michal.simek@amd.com>,
 	Saeed Nowshadi <saeed.nowshadi@amd.com>,
@@ -79,6 +79,7 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Christian Loehle <christian.loehle@arm.com>,
 	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
@@ -117,15 +118,14 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
 	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
 	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
 	Saurabh Sengar <ssengar@linux.microsoft.com>,
 	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
- match their hotplug states
-Message-ID: <axMA0VpAjG0kCQnl@csail.mit.edu>
+Subject: Re: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <axMB4AifGmzm7tpG@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
- <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+ <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+ <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -135,53 +135,38 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+In-Reply-To: <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
 
-On Fri, Dec 04, 2026 at 01:39:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Thu, Dec 3, 2026 at 8:18 PM Srivatsa S. Bhat (Microsoft)
-> <srivatsa@csail.mit.edu> wrote:
-> >
-> > The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
-> > CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
-> > This state belongs to the STARTING section, whose callbacks run with
-> > interrupts disabled, not to the ONLINE section.
-> >
-> > Change both suffixes to ':starting', following the naming convention
+On Fri, Dec 04, 2026 at 11:24:45AM +0530, Prasanna Kumar T S M wrote:
+> 
+> 
+> On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> > The SGI setup registers its CPU hotplug callbacks at
+> > CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
+> > This is misleading because the 'starting' suffix denotes the earlier,
+> > interrupts-disabled STARTING section, and not the ONLINE section.
+> > 
+> > Rename it to "mailbox/sgi:online", following the naming convention
 > > documented in Documentation/core-api/cpu_hotplug.rst.
-> >
+> > 
 > > Also, rename the registered CPU hotplug startup and teardown callbacks
 > > to match the states that they are associated with.
-> >
+> > 
 > > No functional change intended, except for the update to the name string,
 > > which gets reflected in sysfs output and instrumentation.
-> >
-> > Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarchical model")
-> > Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
+> > 
+> > Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
 > 
-> These two drivers are maintained by different people, so it would be
-> good to send separate patches for them unless you want the series to
-> be routed together.
+> This change doesn't introduce any functional change and doesn't fix a bug.
+> Why "Fixes: " is added here, is it intentional? I have same question for all
+> changes in this series.
 > 
 
-I see, thank you for the heads-up! I'll split them into separate patches for v2.
+I agree, Fixes tag is not needed for this series; I'll drop it in v2.
 
-As for routing the patches, I don't have any preference as such -- all the patches
-are independent, so they can go through different trees without introducing any
-dependencies, if that's convenient.
-
-Or, @Thomas, if you would like to take the entire series through the tip tree
-considering these are changes related to CPU hotplug callsites, that would be
-great too (i.e., if you are ok with the changes proposed, of course! :-)).
-
-> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> > ---
-> >  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
-> >  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
-> >  2 files changed, 10 insertions(+), 10 deletions(-)
-> >
+Thank you!
 
 Regards,
 Srivatsa
