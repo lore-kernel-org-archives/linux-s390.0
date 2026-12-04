@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399101;
-	b=BIh9Uq9dDiA2I5nN5g19R6ymyylxxPgwS0E17Wxy1EMUQDfv9cvLq+OzLjBhluJgxdbF
-	 y9hJYddtKgs62dmkFIgJiP8JTF5qAK2xN1PMKFrwo8owye37YQf9sHae92cbJRTWIyZEf
-	 ReSxvTcvXJHMhERXrL1zoJ7ukjKE8miXVxURvme91p3qoXnPamn/ALRWmQv43n6tD9F5X
-	 8HkzHBb+pV0x6plgq5WZDekYEqMjHdxoaQE4Zh0blK5KZ2ney52yKRL3z12Mf0Iis5IC5
-	 zUc4ple5HYCpwLyjnlYf5d+gq/JQBxXNonpg+C29HVBg1UOrzWhMCir3bZG3iOVZ+RA==
+	t=1796399216;
+	b=FjPt7nuvahOFBqf/PBO84IMWqMynKRfWbKoaP9YmJmEi/8E8E/OjujOknUTolsMcAVrw
+	 6EOLNKLEgxCNlUfUhOfO6oHFJnK0/PHSLcSksStCGPHG8Ek4v7Gpzm4AxzRzmvXCM4TAV
+	 IIfhWMQ4N1Ag3YJOQDbakto8wvQBhVOvabXG738hxpagaLQc5lmPRyIpxiYmpq8MU0MGO
+	 MhFTE5LXh0UItIn2l7eGVVw1WGIA8TkSpy8Jt7g06k6a2X/++DQOjtmpPXoL74rsRbOs3
+	 EPy35+NX/sIHlZbZ5WAwmoDNqQtPmNy+QH73A/rXbcxu3ushFcxkKhG4+shlZHufUwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=g5toDgkUv1SgbVqWlnnT903Uwk1frd5ksnvSwBSwLug=;
-	b=FT9qBqTrwP2Em7rl98CFGBqYCZZUWFIDIedvfkkdo2NW8BPYRIxiKNjpFfFSVXc8bF4h
-	 S6ifaAShpMgt5W8FRp5I0QljioR6XpgjMBoj0uEufWjdSlqt6hH4n0BrOnou59loalK7r
-	 YVwPCceV96qUXwSAvNMhVThn7r6S1O/n8jB54CSiVASLhokeg/+B+krcjXVuEEe+137OK
-	 Nh4QD7RTip31XetOP5rZQxzkpDVbGW38BDwySXHauTy9dh2EhKrF2+bYo0s+1Rn3bjTIg
-	 T3BSLqIop5hlQ1cuCwRCypQoTbDSf3JHnGl0CevmZpQ2yi3sTqclUNDzNHZ9F+GIHCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399216;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=L4gKUuhHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=;
+	b=RsWp/CUR7J89W9r1xGnsatvtEoJR1yaj5v7ztcPq3f4iudrROLemj2kdkYVPBBHQu4LJ
+	 VijbLgzMjFsafByCkqgBU86NonQC5qikJoVV80LKREchcB8NGfAVIiVxwdNa9dRMymPs1
+	 v2DyeZji4EiCyQTfFYJYjQoi+hfpI+nfJ18vyZ6ocqjeC5YnSAdfuj3jlOMl0XxenBbNl
+	 WHT1ljXjNd8Mg/46I0VN+FuU+wZqp0lU3/LOoo54nlQlf7vn5/DDaN81YDBvfKW1O9MoL
+	 E9nJGVjFE0VixVwNBLwJP/lwzKnAFbut228yUnkPnr5PU0A28XccRnfBY/+XJ/9vxOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ir0PPCQ7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="MIp/Aar9";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5358606A322
-	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 15:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11CC606A32C;
+	Fri,  4 Dec 2026 15:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11CC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ir0PPCQ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316241F00A09;
-	Fri,  4 Dec 2026 15:45:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399101;
-	bh=g5toDgkUv1SgbVqWlnnT903Uwk1frd5ksnvSwBSwLug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ir0PPCQ7GLAL6PikLkNNRmDqVMGcz/kLACJGwPjpcU/YKdNASSCbZ5KCfCyNjp16L
-	 y59VYjSK65SHFzgbwzZXkjvP8YVVhD5plpIzUp5Xkw2hoy8IpUAOpV+XiuaPdBD17P
-	 KYFmXOQxay5XgUPAsjxdyyAco3am2CT7UZsrWiULldq5eFUrXeZdMd59d5KikejNJJ
-	 En6suzMqqvSla7HV0BMEiRYM0UUtrKS6WSB6FgRGY1390+TzJbYbb/+P6hiVw+/8c0
-	 vQlfrZihsDCs7ROeoB41C9s5frZzLE0jEaPNL/kbeAXUSvfrHO7HJMhtQ4tY9DffgB
-	 W7wX1ZeZFCBWw==
-Message-ID: <sashiko-outbox-250126@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sven Schnelle" <svens@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204144529.960326-4-svens@linux.ibm.com>
-References: <20261204144529.960326-1-svens@linux.ibm.com>
- <20261204144529.960326-4-svens@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:45:00 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MIp/Aar9
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYpUu2385447;
+	Fri, 4 Dec 2026 15:46:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=L4gKUu
+	hHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=; b=MIp/Aar9RgJo2SFe59D6Nb
+	zHLPuIRPoxHPIvMV5gY2HuprN7ZMpQs9961HBy5nwhoOa4m+izfd3qbFfRUX2jGG
+	aarUOz/f1wOukqKeKXB4EmJEvQRi++uVN1ZpUuI2+pVRKBpFa+alwvlE5CKQGAv9
+	CEUMLZk12cbPt/BPFv7M/NqNyDTyVKwLcZhL5KWV48UVKxQaIGVziaccj0C4b1kB
+	tnETm0Kg+MWEntiJvnadt7CbaBBSCJqC2EtWHurUxo4hWCXwEsY+vwvoPW2eZhTN
+	zrIeml79BpXjexkXwVzEjZSpkjX2qA2t7uk1DRF5mgXsePu0EAWdDwLm+zvhM0gw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgetmet-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 15:46:53 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYVgT3669981;
+	Fri, 4 Dec 2026 15:46:52 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa6q88-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 15:46:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4FkpP954657534
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 15:46:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 481E55805B;
+	Fri,  4 Dec 2026 15:46:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 875E158058;
+	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
+Message-ID: <1c04321a-1aa9-44dc-9172-3c6fd33d38bd@de.ibm.com>
+Date: Fri, 4 Dec 2026 16:46:48 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,224 +84,94 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/12] KVM: s390: More fixes
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261203161527.188235-1-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfXwvNFmH8SIhY+
+ cXij32DntBjJBCEEGTkI6iJN2j/ct16vk3PpgWx8GveGzMpLtuz8E8yDSddhFuvqPaFNursOZY1
+ xTvkl8TudfCZ/pNAMEwqzrjDY1O8M2QSzh9+Zek822kbfla4MnFuZKAHIjmGiBzcydBjx2BaKLq
+ wFU9yqtrkH5YLwjGYO+CouwSCZD3qULRIveHbaf1cS2kEZKvMifQuZWDdrZ8/X8DFQUHLRM+dUg
+ USwM2uHGQ+MhvYQbf3pogDmm+fZ8Jf7H9Jw4IonLOft7wTHGjz1yX/7R39dHJ/lWisQ1qP6vjgW
+ mxodjNmiq7e7pTk1nv3yPCuaFZoM71wKh+m0T1QXPMJd086jTVmaf84B+nOYsHWyUhPdGE6rOuO
+ 094JIaJLdP9i9kUDFxm3RCpfHMMxkjl5diqphrr5HXwDLw/JtmJgNEcnavk3yLReWb73sJJVvIt
+ ajZGILF7wg86n++XEVQ==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12e06d cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=vrYgqepHZn6Xc8yZMmgA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX2rIGwt4BfBRf
+ bUFfWAyMg4HQMBiiw6VaxNph4OFugpDT66/8GNkMRsmFNSOSC3qOrYxM4K1Cnq74aHTcqXlqnkH
+ Lxv4q7RQoAYFMpUan5fzpVtfj6e9ig4=
+X-Proofpoint-ORIG-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040062
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] firmware: platform-accel: AB-BA deadlock in
-  platform_accel_mmap()
-- [High] firmware: platform-accel: missing VM_SHARED check allows
-  MAP_PRIVATE MMIO COW
-- [Medium] firmware: platform-accel: missing IOMMU_SUPPORT dependency in
-  Kconfig
-- [Medium] firmware: platform-accel: missing CONFIG_ARM64_LS64_ACCDATA
-  check
-- [Medium] firmware: platform-accel: missing PAGE_SIZE alignment check
-  on MMIO resource
-- [Medium] firmware: platform-accel: missing VMA revocation in
-  platform_accel_remove()
-- [Medium] firmware: platform-accel: missing VM_DONTCOPY leaks unbound
-  MMIO across fork()
-- [Low] firmware: platform-accel: unused kernel ioremap in probe
---
+Am 03.12.26 um 17:15 schrieb Claudio Imbrenda:
+> Fix a bunch of gmap bugs. Several patches concern proper handling of
+> the soft-dirty bit for migration.
+> 
+> v2->v3:
+> * Fix comment in patch 3
+> * Do not skip marking dirty an unused page in patch 8
+> * Use WRITE_ONCE instad of normal assignments in patch 9
+> * Minor fixes in the patch descriptions
+> 
+> v1->v2:
+> * Inject interrupts in the wrong order instead of dropping them
+>    altogether if the queue is full
+> * Remove the handling of cmma page faults; will be dealt with in the
+>    next series
+> * Do not drop the zero bit from PGSTEs when testing for soft-dirty
+> * Fix some typos
+> * Destroy shadow gmaps when removing memslots (thanks Christian)
+> 
+> 
+> Christian Borntraeger (1):
+>    KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+> 
+> Claudio Imbrenda (11):
+>    KVM: s390: ucontrol: Do not mask -ENOMEM when translating
+>    KVM: s390: Fix potential leak in kvm_s390_get_io_int()
+>    KVM: s390: Small miscellaneous CMMA fixes
+>    KVM: s390: Fix dat_entry_walk() with DAT_WALK_CONTINUE
+>    KVM: s390: Fix soft-dirty handling in _gmap_link()
+>    KVM: s390: Fix race in gmap_clear_young_pte()
+>    KVM: s390: Properly adjust page size before calling _gmap_link()
+>    KVM: s390: Fix *_test_and_clear_softdirty() functions
+>    KVM: s390: Do not unnecessarily drop the soft-dirty bit
+>    KVM: s390: Disallow 2G pages for guests up to 2G
+>    KVM: s390: vsie: Fix improper shadowing of non-present host ptes
+> 
+>   arch/s390/kvm/gmap/dat.c       |   2 +-
+>   arch/s390/kvm/gmap/gmap.c      | 203 ++++++++++++++++++++++++++-------
+>   arch/s390/kvm/gmap/gmap.h      |   1 +
+>   arch/s390/kvm/gmap/kvm_mmu.c   |  10 +-
+>   arch/s390/kvm/s390/gaccess.c   |   3 +-
+>   arch/s390/kvm/s390/interrupt.c |  17 ++-
+>   arch/s390/kvm/s390/priv.c      |  14 +--
+>   arch/s390/kvm/s390/s390.c      |  18 ++-
+>   8 files changed, 208 insertions(+), 60 deletions(-)
+> 
 
-commit 7b5f761f498fd31a0537f5d7386952caeaaf03c4
-Author: Sven Schnelle <svens@linux.ibm.com>
 
-drivers: firmware: add ARM on s390 accelerator driver
-
-This commit adds a platform driver for arm64 s390 KVM guests that exposes
-accelerator MMIO regions via misc devices so userspace can mmap() them and
-use st64bv0.
-
-> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-> index 43e2e2a645945..bc90aa19b5d38 100644
-> --- a/drivers/firmware/Kconfig
-> +++ b/drivers/firmware/Kconfig
-> @@ -299,6 +299,16 @@ config TURRIS_MOX_RWTM_KEYCTL
-> =20
->  endif # TURRIS_MOX_RWTM
-> =20
-> +config PLATFORM_ACCEL
-> +	tristate "Acceleration driver for arm64"
-> +	depends on ARM64
-> +	select IOMMU_SVA
-
-[Severity: Medium]
-Can selecting IOMMU_SVA without depending on IOMMU_SUPPORT break the build
-when CONFIG_IOMMU_SUPPORT is disabled?
-
-IOMMU_SVA lives inside "if IOMMU_SUPPORT" in drivers/iommu/Kconfig.  When
-CONFIG_IOMMU_SUPPORT=3Dn, selecting IOMMU_SVA emits an unmet dependency
-warning and compiles drivers/iommu/iommu-sva.c without CONFIG_IOMMU_API,
-failing on undefined struct dev_iommu fields and missing
-iommu_attach_handle_get().
-
-Adding "depends on IOMMU_SUPPORT" ensures IOMMU_API is enabled alongside
-IOMMU_SVA.
-
-[ ... ]
-
-> diff --git a/drivers/firmware/platform-accel.c b/drivers/firmware/platfor=
-m-accel.c
-> new file mode 100644
-> index 0000000000000..0e77a8243d038
-> --- /dev/null
-> +++ b/drivers/firmware/platform-accel.c
-
-[ ... ]
-
-> +static int platform_accel_mmap(struct file *filep, struct vm_area_struct=
- *vma)
-> +{
-> +	struct miscdevice *misc =3D filep->private_data;
-> +	struct platform_accel *dev =3D container_of(misc, struct platform_accel=
-, misc);
-> +	int ret =3D -ENODEV;
-> +
-> +	mutex_lock(&dev->lock);
-> +	if (!dev->present)
-> +		goto out;
-> +
-> +	ret =3D iommu_sva_bind_device_no_iommu(&dev->pdev->dev, current->mm);
-> +	if (ret)
-> +		goto out;
-
-[Severity: High]
-Can calling iommu_sva_bind_device_no_iommu() from platform_accel_mmap()
-cause an ABBA deadlock between mm->mmap_lock and iommu_sva_lock?
-
-vm_mmap_pgoff() holds current->mm->mmap_lock for writing across
-f_op->mmap(), so platform_accel_mmap() acquires iommu_sva_lock inside
-mm->mmap_lock.  Meanwhile, iommu_sva_bind_device() acquires iommu_sva_lock
-before calling arm_smmu_sva_domain_alloc() -> mmu_notifier_register(),
-which takes mmap_write_lock(mm):
-
-CPU0                              CPU1
-----                              ----
-lock(&mm->mmap_lock)
-                                  lock(&iommu_sva_lock)
-lock(&iommu_sva_lock)
-                                  lock(&mm->mmap_lock)
-
- *** DEADLOCK ***
-
-CPU0: vm_mmap_pgoff() -> ... -> platform_accel_mmap()
-      -> iommu_sva_bind_device_no_iommu()
-CPU1: iommu_sva_bind_device() -> iommu_sva_domain_alloc()
-      -> arm_smmu_sva_domain_alloc() -> mmu_notifier_register()
-
-Binding SVA before vm_iomap_memory() also permanently allocates a global
-PASID on current->mm even if vm_iomap_memory() fails with -EINVAL.
-Performing SVA binding outside mmap_lock (for example in f_op->open(),
-without nesting dev->lock across misc_mtx) avoids both problems.
-
-> +	vma->vm_page_prot =3D pgprot_device(vma->vm_page_prot);
-> +	ret =3D vm_iomap_memory(vma, dev->phys_base, dev->phys_size);
-
-[Severity: High]
-Should platform_accel_mmap() reject MAP_PRIVATE mappings by checking
-VM_SHARED?
-
-Because the device is mode 0666, any unprivileged user can mmap it with
-MAP_PRIVATE and write to it.  do_wp_page() -> wp_page_copy() then executes
-kernel reads directly from the Device-nGnRE MMIO window in
-__wp_page_copy_user(), hitting WARN_ON_ONCE(1) if normal loads fail.
-
-wp_page_copy() also maps the newly allocated normal RAM folio with
-vma->vm_page_prot (MT_DEVICE_nGnRE), creating a mismatched memory-attribute
-alias with the MT_NORMAL kernel linear map on arm64.
-
-[Severity: Medium]
-Should platform_accel_mmap() set VM_DONTCOPY on vma?
-
-Without VM_DONTCOPY, fork() copies the Device-nGnRE MMIO PTEs into the
-child even though mm_pasid_init() clears child->mm->iommu_mm and
-copy_thread_ls64_accdata() clears SCTLR_EL1_EnAS0.  Executing st64bv0 in
-the child then traps with SIGBUS, while regular accesses still reach MMIO.
-
-[ ... ]
-
-> +static int platform_accel_do_platform_probe(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev =3D platform_get_drvdata(pdev);
-> +	struct resource *r;
-> +	void __iomem *ret;
-> +
-> +	ret =3D devm_platform_get_and_ioremap_resource(pdev, 0, &r);
-> +	if (IS_ERR(ret))
-> +		return PTR_ERR(ret);
-
-[Severity: Low]
-Is the kernel ioremap mapping created by
-devm_platform_get_and_ioremap_resource() needed here?
-
-The returned pointer is never used because the driver only exposes the
-physical range to userspace via vm_iomap_memory().  Using
-platform_get_resource() with devm_request_mem_region() avoids allocating
-unused kernel virtual address space and page-table entries.
-
-> +	dev_info(&pdev->dev, "mmio at %pR\n", r);
-> +	dev->phys_base =3D r->start;
-> +	dev->phys_size =3D resource_size(r);
-
-[Severity: Medium]
-Should r->start and resource_size(r) be checked for PAGE_SIZE alignment?
-
-If firmware provides a 4 KiB-aligned resource on a 16 KiB or 64 KiB page
-arm64 kernel, __simple_ioremap_prep() silently rounds the base down and
-size up to PAGE_SIZE boundaries.  That exposes adjacent physical address
-space to unprivileged userspace and shifts offset 0 of the mapping.
-
-[ ... ]
-
-> +static int platform_accel_probe(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev;
-> +	int err;
-> +
-> +	if (!system_supports_ls64_accdata())
-> +		return -ENODEV;
-
-[Severity: Medium]
-Does platform_accel_probe() still succeed when CONFIG_ARM64_LS64_ACCDATA
-is disabled?
-
-system_supports_ls64_accdata() only checks the hardware CPU capability, so
-the driver still creates the misc devices when CONFIG_ARM64_LS64_ACCDATA=3D=
-n.
-Userspace executing st64bv0 then hits try_enable_st64bv0(), which returns
-false and delivers SIGBUS.
-
-Checking IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) here, or depending on
-ARM64_LS64_ACCDATA in Kconfig, prevents exposing unusable devices.
-
-[ ... ]
-
-> +static void platform_accel_remove(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev =3D platform_get_drvdata(pdev);
-> +
-> +	mutex_lock(&dev->lock);
-> +	misc_deregister(&dev->misc);
-> +	dev->present =3D false;
-> +	platform_set_drvdata(pdev, NULL);
-> +	dev->pdev =3D NULL;
-> +	mutex_unlock(&dev->lock);
-> +}
-
-[Severity: Medium]
-Can userspace retain live MMIO PTEs after platform_accel_remove() releases
-the memory region?
-
-misc_deregister() does not zap existing userspace VMAs, so after devres
-releases the IORESOURCE_MEM region on unbind or hot-remove, processes with
-an active mmap() keep writable VM_IO | VM_PFNMAP mappings pointing to the
-released physical range.
-
-Recording the inode mapping and calling unmap_mapping_range() during
-removal (as uacce_remove() does) would revoke active mappings before
-releasing the resource.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144529.9603=
-26-1-svens@linux.ibm.com?part=3D3
+So I added that to kvms390/master to get it some coverage.
