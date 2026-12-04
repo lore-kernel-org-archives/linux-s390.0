@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369794;
-	b=AWOnfEvMrmok+TeB26CTrGlV2z30y1ZHMwidbY+jAWTYxYMsIKsRfIOyQlCmeLHuAjgj
-	 +y4/tULs2rq2kTPwLHZvLd2OtbOYGRkft8DRZXpWCF9hIowzCdDWupIeqpifiQJMmOedK
-	 OVwF5PEiBnnr8CCvBrc3gtEvkVUJV4rHSSEw7Ekfb8FmPtIVK5h48H8w4cgiFa/+m0zWE
-	 Gxe+8ZTQb7/czPj2nan74dJaSosesAG1Fi2XuJzex14VvbuB+72MFqRoqz3yjgwupR4I7
-	 nlNXXcLBwDFucmn352IXk9bf8VCToTNfKkA1BPJJmzwHSO7PiE68CCozczm4N3Od1dg==
+	t=1796369903;
+	b=ELAkZmxgC+X52iWhwSjbTQIrzrOxn7/aHXfEDJaSXQNAbtQbaruOXhLTO4eU+XdRnZ0N
+	 oACIbANccqpRV1kp+jICQu5nkbeIzBx4w2hV9HFn2Bp1CiIVUo+V3VLauQ4yCOLCLTdQL
+	 kHeChUgbrSGGCgcLI+ZpsJstWtlzlGCSJ4fNKZTiaZrImqUF6zGM9wwHY1VAKJ6KjCRmq
+	 af5CkG3i6Ao3ZkwXqC3Hy0LecVTKHpO8XKBP5DUJ5ciWd5aVl2H+q5JzwXkocbUpsnum/
+	 ukV519hPSSlxXvHBPO9L2UfyipRcyOL8sazgM8lbjArbKRY4SMiDyV57+/hu5amSakQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369903;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9oMq3gfzV47TfT7CM9uRbSRycRyEppItJxOv6zCB7uc=;
-	b=JrxcITrkGmmRYahfjMJJSlOTVjOiRoN1ZhZmZ+OWJagvCzjXoZ3+Zx8ozP39anIiA41Y
-	 70SGZE4ILrcIOZKsqM3+cYjcOgePCFngmBjw+2KZpK1zIXla6TBUKPyZS4e18p+iyjNGh
-	 5+YzyU5TFw34m55KclBLXEBrq2i1E8p9CfdRJLHtRV2elZZzJoKzGTF+UR3F3tMmC9ugY
-	 HbPWjl4lj4xdmjQE+ezdbIURq/0+/I8yeXBjlMuKR/nTEK2hMtxEcsz23rVp0AW+fzbF/
-	 YZk85ZFslTRLuWCujq8sRAnkwxfbqfARXjyDMulFNUVAfquTtN1PRp8PaCmr9QMvKUg==
+	bh=skFtBnKCVtEOgqxDMibHGO6PNt711aS6fsaBCSNEsrs=;
+	b=KzQTosUns8aPuBLbzv0/zhPgJXSLgSV9PU+OlsVKzNax6Z2iA73WQoJUWLlFCYpJFhNX
+	 w4Yd0iXWUJBc62b6MQlQ1LaN3dg8yCQ2kpZFSYkjN2UI/m0a2/ALNKg7teCbNjpCOH81x
+	 cUYPVmRQNW4YxyZd0dMI/bUUncGKs7e4UdZIc9TnoxhgaiXWZFehRFmnqhA51MfiiAaBa
+	 RM8AzXO4rj3ar+Do065EtfRVa3NHndxg0P9PiR5l9DDg63uj8SR5jsrVxRkVu9kyJ02BF
+	 COilhcsSUr6f07tLb1N2fLkFFHj9W1TX5H35LxHrQBB69dOnRuSBdpT5d434acYTqKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cL6KrbCg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7evzjPj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0AF606A322
-	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 07:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3BC606A322
+	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 07:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cL6KrbCg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91E31F000C2;
-	Fri,  4 Dec 2026 07:36:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7evzjPj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D0BA1F000C2;
+	Fri,  4 Dec 2026 07:38:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369794;
-	bh=9oMq3gfzV47TfT7CM9uRbSRycRyEppItJxOv6zCB7uc=;
+	s=k20260515; t=1796369903;
+	bh=skFtBnKCVtEOgqxDMibHGO6PNt711aS6fsaBCSNEsrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cL6KrbCgZmlxMKTxRP82WQJX5XtjBRaWfyLMHMmKzoOneiA6zDM2MHynhZNabZNSN
-	 tYHbt2csWlrAVBMPtXljj66Zk7YeJ9JJMJ8RZzdbtWHpqPlK60ZLDhcnScjV4bMW0b
-	 m441bm4lkl1LVuFmNY2KkTViKdkzQdfsSOE003gsC5rwrav8o+UBupRuxtJJMxkxQD
-	 ewkqroOaeM2ZpRX+bXG5tmP0CSkwm2Q71+0vYotW0Balyk1oG8z1BO6QhUSDCdz3aJ
-	 DtESel8fFUk/yUrh7ebI60MCcuuuQiahro9uFpPzZrb5hG/QHO2yXbfJy+xgw9eCVq
-	 VwpHNSWhKDLxg==
-Message-ID: <sashiko-outbox-249327@kernel.org>
+	b=N7evzjPj3c61rddnq7U1EVMV3L/AAdMeR7zyYeyCsEFCBgFyntsuqCT7xRc/BBUGV
+	 jKv70xpqENZJ36EL2WmW6bxgcMWmkVrh8NGwM7BiuTGxCciU6K6pmapRMFWjQnN3ak
+	 2GJ89Ijt0uneA85WxSUsz3y7o+J0M5EpY+dh/PbmBw/mMI2K37wuS/XBcX3BIJ9XW9
+	 EFt5d8CSOEFbr72SUnBR6QCLoJ/g43qvfj/rYZo9wFb3Clxxv60+QlvHbOznWV9nXu
+	 b8Nb63KiAtfXFUVdU0+Z1dLhSuX2jEUoGmzSkDazf4aCfJDDH9KfGKg4DbWajCX0Kp
+	 hlpmLZdwJnw/g==
+Message-ID: <sashiko-outbox-249330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] clocksource: Drop the inclusion of
- asm/clocksource.h
+Subject: Re: [PATCH 2/9] arm64/vdso: Directly include the generic vDSO
+ implementations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <thomas.weissschuh@linutronix.de>
 Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
-References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+In-Reply-To: <20261204-vdso-generic-include-v1-2-8f4ed31bfbbd@linutronix.de>
+References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
+ <20261204-vdso-generic-include-v1-2-8f4ed31bfbbd@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 07:36:33 +0000
+Date: Fri, 04 Dec 2026 07:38:22 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,14 +63,45 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 3-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64/vdso: dangling VDSO_CFLAGS_gettimeofday_o and dead vdso32
+  rule
+--
 
-- Patches 1 and 2: no issues found.
-- Patch 3 ("clocksource: Drop the inclusion of asm/clocksource.h"): 1
-  potential issue (1 High)
+commit 7c017d5e800bf0df985cc1885c862ee263cbf241
+Author: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
 
-A detailed review has been sent as a separate reply to patch 3.
+arm64/vdso: Directly include the generic vDSO implementations
+
+This commit replaces the compiler -include flags in the arm64 vDSO and
+compat vDSO Makefiles with direct #include directives for
+lib/vdso/gettimeofday.c and lib/vdso/getrandom.c.
+
+> diff --git a/arch/arm64/kernel/vdso32/Makefile b/arch/arm64/kernel/vdso32=
+/Makefile
+> index 00efdc5d23543..f521d5e4b5cdf 100644
+> --- a/arch/arm64/kernel/vdso32/Makefile
+> +++ b/arch/arm64/kernel/vdso32/Makefile
+> @@ -95,10 +95,6 @@ hostprogs :=3D $(munge)
+>  c-obj-vdso :=3D note.o
+>  c-obj-vdso-gettimeofday :=3D vgettimeofday.o
+> =20
+> -ifneq ($(c-gettimeofday-y),)
+> -VDSO_CFLAGS_gettimeofday_o +=3D -include $(c-gettimeofday-y)
+> -endif
+> -
+>  VDSO_CFLAGS_REMOVE_vgettimeofday.o =3D $(CC_FLAGS_FTRACE) -Os
+> =20
+>  # Build rules
+
+[Severity: Low]
+Now that the only assignment to VDSO_CFLAGS_gettimeofday_o is removed,
+cmd_vdsocc_gettimeofday references an undefined variable and becomes
+identical to cmd_vdsocc.  Could vgettimeofday.o be folded into c-obj-vdso
+and the separate c-obj-vdso-gettimeofday list, pattern rule, and
+cmd_vdsocc_gettimeofday definitions be dropped?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-vdso-asm-c=
-locksource-v1-0-6fae836f286b@linutronix.de
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-vdso-gener=
+ic-include-v1-0-8f4ed31bfbbd@linutronix.de?part=3D2
