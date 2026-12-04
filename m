@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350856;
-	b=Ysb3EyK/J1KzFwb/Gg6UFD4Yll/Q9lwHvhaKIP3YEZjappAAe+/Jb95MKyAGfrbedlNT
-	 bxEfFoqs975abw2akPw2/TwBt3hpA8ZTVKPDoze2+s6Ku2eZcQPivgHzG57pFxYuJxCmz
-	 QsaSkRLSMQK7uxfCf3Xg/eoh4YkSX/QFaLoCugwDLCu1V1yQiEUSDVOulqFEGZ/Qg3pQk
-	 dsRmb0vJmvvwjo3f9tnacLo50Fe8S3FG0+fQtgw9/L8qGqQVylldEyeEbBMttK7V3xRw3
-	 FeK/UBksU84M9ZRmyA8JdxXXACrKMJyNbXNAtPDDmP48B6xDxP4KwAxeuqZvJjYSKOw==
+	t=1796352147;
+	b=zw685puS8hYjoNVkT7oDdHbNkF98UsGwIEL6OIDRpd1loOuNw77dCra72asbVVcKTTZD
+	 2famPUn9dSrsG2x6BxW90U52wEoxB8isvUAN6SApcDRg2nr4zzTpCjrGL+3CVVaXJ8q9g
+	 uk8FCo8Tc/zU8gV31OVVzdKH3dM1MvnLssIdQmLwG5dIHilwkIw7bK9EcyhOUcItSOgSt
+	 L1rLIKUEHyZUpnhXKFa7t79vd3l/43e3DLPP2bhicxeOt6AOGfk9OxhGtqnEaahDTybE2
+	 /t5d17Jg9cnWFEwCMFWKFQv+a4z33kbNGw0Pm4HCu3HFwKChCtto7qpAFVa4FGDRVKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350856;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
-	b=oLv3AtsdPGYjJ2y/TTUfhgl9kCigxz9MLcFMU+YcMaySJpK6ekulzhhSUnw0RYx5hloz
-	 corjiPDhqylRUxP8vr9nEzW8vyrjIOIt0pENWcgcl77xJOjvmUqRhkbyAqeqrtdM2k7XI
-	 6lDvUjVT0H1xfz0Hi4tYTXzyzPxFvjN7Ff0qgk2rFMWGhMQoRy6aMb7S3rf75YBPNxTaC
-	 ZeY+xKIKuTDyOe4hcWfwhuZNDcdS8SsFbjNWRS+6wqUHNYHMUSWPS3SrVNK8PstUITnC1
-	 lIM45hiszt6UBkVGyJ47pU70ktrqTm2eZUNmkRSvjTy8mxu3OxqqsUoftjnUFtgiw5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352147;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TWBca5qSCsKrGVSfJM3ibyV16Z/Tl+H6wf4UdrJWICE=;
+	b=Srv11xHO7r7BHJy5us4oJaJL6gvAsRkQIsVgRD8ZIv7e1YTVlT4FL0PX88iktreu5O/w
+	 HlXcB0DtDWCj3Tfs3FmlWgOxPcDQELxwrisVQf6ohlFWb8kQIsUlptQeLSKX4sHELWWcU
+	 ChjfdgKdE/owB8IbOIgvSdPUEIYAlb3LyYAQyRcacEsPlfNlInxiBDhB08jlKCsrT4PQ/
+	 yMmGWtb9sIuTl4T+7M7qlONa4xwNTE1grMUuwGx/ib9R534LNm9krfiws0bRaoZ0u9wtS
+	 3j+JEt9iavPPFGxZlukCrfba5JkejF9v4dlwhquGYbCMfmqMFGVXoR9lUm5LsLkBHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMnBMbev;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="i1PIEu6/";
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555F4606A68F
-	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 02:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555F4606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AD0606A322;
+	Fri,  4 Dec 2026 02:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94AD0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMnBMbev
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso194668a12.1
-        for <linux-s390@vger.kernel.org>; Thu, 03 Dec 2026 18:20:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796350855; x=1796955655; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
-        b=GMnBMbevdKi4P8vrwScLz0hvjmcUSR1kE1UCHgSQYxdIMmraHnXNID3lcx+o3rz/RI
-         dJghQvceTMTY8ea58idGuQnEJZbL61yMQmQceAKGa82RjyyPhFhXglHK5xk3o8fMPmL1
-         Fz8WJHbQPMryJ52JpLMimBAzLNpXsnkUw7AoLbMgE7yBX3fIguC7YqCnVCC4JGKom8Y0
-         rK/dktTYFV9n/6tQ4paDHTJWyDrJ+yUZKcl9/SLKceBn/Jaq1Edwk+CTkgtsPx8TjiV0
-         YMxHfTFWPNahbYxrRslAdJN12GYlpYE18Xx3ajyWb6PuQlt1w1ursnZSA0SOtNRZtj1j
-         H1ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350855; x=1796955655;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
-        b=dmPDoqq4FMY8tRd38VY4p1EXEt6r19kxIKVy9jjS8Mc8q3KxuToE4AdTNSGKECawLR
-         nwqQdZHP5R0ndR6zfocwmFh/Lhbkhewtiv6k7SDz7Opo+ZKyzSRNq9nZqtX/hNo4kPct
-         vSE2kQWpO6WZiyeXPQ4bYpChB8mVDvQ2dDNzI4bMlCkzW4eVuP435UXhLDtfIkofxI1o
-         3eFZuqefQRBNt4ZVhx64OS+yZr80hPXkt2FR+/nq+m4dT9XHmAG+sV7Z/VvyOsvB4Tip
-         KU9jKty8ormondKdTpEFfdKDWvrhAjVBe7EsMYIaUCHlKSlhQZZh1/SYiB7dXwTwK9ij
-         HV/w==
-X-Forwarded-Encrypted: i=1; AL+hErEnuyhioV0ni+RYMNvJRbVIzeb9egAeCm/7pzgEOffViJk3SqTjkODw0bo2IUydoyg2j6Zla6W84n0M@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9lSt0mT66KeqmsE65+7sE7wkzyTlwMHr+eY2CQCu21PsDhnll
-	i+B5gf5PJyzjbi0nLSR3PW1KrMVGFCuwvXVa7BhZ7qrx4naQJ4yYaNBh
-X-Gm-Gg: AZFdTZeMjcCxmV5j9M83rsFkiGe6gzAOazHttB5L6o0FpYJjktCCb34sDQ9Pz57yUaj
-	Nbd4xD1+3aURiiSyNNFhdc/aTx/FQFSQ4a64RC4V0nRcs80G5cLXXtQPY0fS5MsRklp8oY/spwF
-	8tgkvRwv+tvY04Clqkf6bOkzbCCcdseh5ajUD5ouzhCCfvOvOB/vVelP616wpaqp0cKNE57pkMb
-	ig8cgdvZM63kacIfsPCPA4CFGaYLRTiMowGIkC2JA9BpNOE6Y6dtwPuou2vsT2A6tWyC5mXv3zH
-	gfnxF6HkkDwYXtmeHGwDcl/r5tlwuBLyUcakbF54FLJa3OamNqufbFJS3tLnI/mDH54/Tnep9dN
-	kSID8X3khlYzhfaIBa+a+CPV5Zf9V9CmWLs8gUZcOkm6quSpuAmYCy6A7tWDqLlosQuG9PLp1S7
-	i4T+vXgq25yOzGdoFky5jlDNmwclYnZRD52ez8woL8mCzsSHi053MRaJ6PAbvw+4ZBYq8wLCJUD
-	iaJlLscDGnFPhdUU5q1OkjOILUx1REwOiPBCNPpcZSei7liHVNKL/6kSp/X3/UhoTiCMvrfIPMT
-	4nLxYDkpgEfS8MNWzG+HL1oDuDHvMB9yT/nLB8vFnSTTlocmarhkL9WKIQLDelu7GHq0B66yP62
-	ncPeMyTiG2e/Ba90=
-X-Received: by 2002:a05:6a21:9182:b0:3e2:8e5b:2a8a with SMTP id adf61e73a8af0-41561939c27mr642229637.31.1796350855299;
-        Thu, 03 Dec 2026 18:20:55 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2001:df6:11c0:e720::1])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237dd9c1sm375442a12.22.2026.12.03.18.20.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:20:54 -0800 (PST)
-From: Qican Ma <goonsomeway@gmail.com>
-To: mjambigi@linux.ibm.com
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net v3] net/smc: serialize clcsock release against CDC
- receive path
-Date: Fri, 04 Dec 2026 10:20:46 +0800
-Message-ID: <179635084661.26810.15769092303917006209@gmail.com>
-In-Reply-To: <1bd7af43-7043-4263-9d2f-15c6d6318c9e@linux.ibm.com>
-References: <179610581608.84222.8603821461741221796@gmail.com>
- <1bd7af43-7043-4263-9d2f-15c6d6318c9e@linux.ibm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i1PIEu6/
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796352142; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=TWBca5qSCsKrGVSfJM3ibyV16Z/Tl+H6wf4UdrJWICE=;
+	b=i1PIEu6/Y60cyI2vYDlnKNvkfeP9DtgGlLMuH3+vPeBZTY9ftrt/3G77W2J/ZbsmSxSO9ruqW4eSQVOOn7R4EH29i8+dOsL5dc+Ek01HYtlJ8/+qaFXatUamXKRbX4Ch3lcgz7JYO5/gFv5xAe5APVKbQ9rXlvxMdM7SC9+PklI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGFo1-8_1796352140;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGFo1-8_1796352140 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 10:42:21 +0800
+Date: Fri, 4 Dec 2026 10:42:20 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces
+ entries
+Message-ID: <axIojJfevGEol4BB@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -105,28 +65,41 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
 
-Hi Mahanta,
+On 2026-12-03 13:50:08, Mahanta Jambigi wrote:
+>When a device coalesces the entries of a virtually contiguous buffer,
+>ib_dma_map_sg() maps fewer entries than requested and
+>smcr_buf_map_link() gives up with -EAGAIN. The error path frees the sg
+>table without unmapping it, so the DMA mapping is leaked.
+>
+>Take the existing buf_unmap path, which unmaps the sg table before
+>freeing it.
+>
+>Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
+>Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+>---
+> net/smc/smc_core.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+>
+>diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+>index a3164201c142..0561ef81102d 100644
+>--- a/net/smc/smc_core.c
+>+++ b/net/smc/smc_core.c
+>@@ -2226,7 +2226,7 @@ static int smcr_buf_map_link(struct smc_buf_desc *buf_desc, bool is_rmb,
+> 	/* SMC protocol depends on mapping to one DMA address only */
+> 	if (rc != nents) {
+> 		rc = -EAGAIN;
+>-		goto free_table;
+>+		goto buf_unmap;
+> 	}
 
-Thanks for the detailed review.
+Good catch! I think we should handle the error inside
+smc_ib_buf_map_sg() and clean up on failure so callers don't have to
+worry about those details.
 
-You are right on both counts. I verified that 46c28dbd4c23 introduced
-the clcsock->sk->sk_shutdown write into the tasklet-context receive
-path, while b38d732477e4 predates both halves of the race.
+Best regards,
+Dust
 
-I have sent v4 with both issues addressed:
-
-1. The Fixes: tag now points at 46c28dbd4c23.
-
-2. The patch now closes the class rather than only the CDC site:
-   smc_tx_is_corked() guards on conn->freed (and a NULL clcsock check)
-   before dereferencing. Since both the writer in smc_conn_free() and
-   this reader run under lock_sock(), the access is race-free; a dying
-   connection is reported as corked so that no further RDMA writes are
-   triggered while teardown is in progress.
-
-I will also review your clcsock lifetime series; as you say it is
-net-next hardening and complementary to this targeted stable fix.
-
-Thanks,
-Qican Ma
