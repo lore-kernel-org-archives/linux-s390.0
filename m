@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373076;
-	b=uLp1pQBIYHpdW7rmIlflUw7M7rPvHMTmnwKc3jY8Zy4W9y3BzAIdmSOJFTmhnsGXYjO6
-	 yuSPrb3XSXLnYsgxrxrNCUojTWpoDTxK/1UDGaWCkSBnn1t6QiYpC+O4ZWTkJad9OtV++
-	 OMZopLhOQ0qy0YC1rYsJlSGZqYpxs3cuNAXkBg8u8x6zdDQ0tCVgrCajIOKoTBj2MQKMp
-	 TjiR5GC7PS7NElFnDCGxF7uRtBDWxgyACaDMhhKfI9UgCBD5jho0HK1mKWxRCcbY8IyJb
-	 vSu5byG85DqW3EOc30GAt9QWEg7bmNt5oed0pAI/9USYzDCPt0Us84mCAzT6ZlwieXA==
+	t=1796374875;
+	b=FBp2hsm+HK88vHHBD559dndHW0pFOuFpqs7b94A6xl2ImkNwTObHYG7hSyEgFNrFoMZL
+	 MmIIvvdreWTM6lm6Fdf+mYdGb5XH8JDrK839IA5RpvFJ+cUQJhbCZOrVFILt9KODQzr54
+	 St1HO2jms96J9HJhXkDDjH3owha+lmWbwTy+8e9+e8jX1w+UNPtUBldCftR2/4Wrksl48
+	 IQ64B2/cexfvElSaTOURgt0zV6ACMVnh1kNKvTENk3fv2XX0ZMfsBqeVF2p5DnOI83ALo
+	 STrYAZ9BmNEqzGm5/Nyr6LsSqouWYLVfTUsghFe6DM+ev5PpVboMn104JtQfix0lA2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373076;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZAfarVvUSWYtioqP3IlswdbCouAicv32HVTYmrDFgr4=;
-	b=oA2iD78QhNlLtC37tfdnqsVGcyOICbpNlEVFqlwS+zlIt3V+hHIt4D+I4OapJobTTKt7
-	 P18UPiSD57vSt9g37mMeP3XLans/RjbH9uWaHmfeDC246IFdjgdcCAqTpQbbOOEP6fAYP
-	 2MdxkUwW0uDGbRVvxFKxPWLlxDgwrAdh6VJjt9unvSg+K0ZUepGZrMblGA7X1WQH95O/3
-	 8yTEiIsVP5EGOFmnFaARgYodQ3w+VhSn+mrBlDy8Ne4g11+mTp5Qhx5OrxLhju0kyUDgn
-	 x0OSFJw3av9KdBfbExOoP4Nu2ij6ct/NkCpbGw8ErWQqkQC9KWHrQ6Qf1OOJFKZmzxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374875;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
+	b=lpSTnL47nRA4Rk1jDLcT06Jg9sphlmuRAWQWbP1OhVTMWK9r7YChnA9FGgH4Fl9CKfji
+	 ClXPu5QxiSDte8vvc0FsEioAZA3K6orLq/0FgLGhWs++Z4qCzA2fH+x4GTQ+YHV9NZz5J
+	 bgD5MQ5Y6JKTBf3KXoBxbKGo1iImph2QPcDq6lGWzlBXxNN/cQ91eM6wCBdOpeuX9qOnm
+	 0wl4Xw56paGb67RCjbDExYIXoL/GD4qvuY/IeYs1H6Kj1sxKJelAZmlGutB2J2lTorBlg
+	 e11v3kBk7t5BJom7/Ndtp5l7AUjBtGZ8Loo38oYuoWrRgkIp04sM7C+clF7cONguUkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RKyjiSka;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3448E606A322;
-	Fri,  4 Dec 2026 08:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3448E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B025606A334;
+	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RKyjiSka
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YrR93834101;
-	Fri, 4 Dec 2026 08:30:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ZAfarV
-	vUSWYtioqP3IlswdbCouAicv32HVTYmrDFgr4=; b=RKyjiSka+Yu362rB1CfMG9
-	g9VydK/h+nRZM1fD1Tm6UCMeEoic+hj0INnS/l9Ib8FTnmw5A0HZ4IC12wfEs9Dl
-	lLPw/YR/iQeS2tK3edOiqb5MoUdQd8+pgQ9Scu+N7+T7RuuBjukE2eOWi/+oyMkt
-	yDHIWDUDdP5PWcePclvFyiHSdrkhV+W2l3GJ+dp1ZoCxvEjBwq1mlNRex+IgZWZF
-	MKDFbaWReddQA1opaiZcdCMnxK/ou0zqnG/p/DGLr3fQHPX8Heoti/Lzx9a5kP99
-	2ChaEfNre2ghdPl0biI9xw7TPsUSNHYwMpVFlGQff7WCuj2/JVxSQioNfihcHFLw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgcrh9g-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:30:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46Froh1249738;
-	Fri, 4 Dec 2026 08:30:35 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1mdpu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:30:35 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B48UYSJ27722242
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 08:30:34 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5846958060;
-	Fri,  4 Dec 2026 08:30:34 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ABE6758055;
-	Fri,  4 Dec 2026 08:30:19 +0000 (GMT)
-Received: from [9.111.20.126] (unknown [9.111.20.126])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 08:30:19 +0000 (GMT)
-Message-ID: <e971a0ed-1012-4bc8-bb21-360a6c5a5e4a@linux.ibm.com>
-Date: Fri, 4 Dec 2026 09:30:18 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muxRBshz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF9D1F00897;
+	Fri,  4 Dec 2026 09:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374875;
+	bh=3vKV4NEjVh+xc9Vx2vfePXZYrQmicSwBmZwmQUVYbjw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=muxRBshzf0bYrFOsGr9i3mVUBtaqvOfVRJ5bcSBlaQLVNU3wJHtyxr//NpXWpEi7Y
+	 Hmnl6AaOF5W0gWZRzYpfYEaiM8HV2TQLrHwzEBp2+kbhtatYZRdZTQlwCQNs8Os8Db
+	 nK0wDooVytXIQLkamuDW8SwNpQwZNuSUyxngcvwoDXlqbMeDpQxsK3qD9d5zw4ZtGh
+	 XFgUuU1EUde/KDx6UlsyuQK68y3z7SQEhqburNcNPfW0SgxXFN70juRTK4Pbtfy3e0
+	 Wp2NNbN3Hmkgw06HsXBKl3x0KiGwnF564hwL8eFPZC/PdInoPz+5rbyygQh50w94yj
+	 dcZ7m92APAm7g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZPAG-000000070mL-2aFM;
+	Fri, 04 Dec 2026 09:01:12 +0000
+Date: Fri, 04 Dec 2026 09:01:12 +0000
+Message-ID: <8633sdxvvr.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH v4 06/25] arm64: Prepare headers for sysreg sharing with s390
+In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+	<20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -84,127 +96,69 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Michal Simek <michal.simek@amd.com>,
-        Saeed Nowshadi <saeed.nowshadi@amd.com>,
-        Tanmay Shah <tanmay.shah@amd.com>,
-        Tejas Patel <tejas.patel@xilinx.com>,
-        Rajan Vaja <rajan.vaja@xilinx.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
-        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-        Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-        Anup Patel <apatel@ventanamicro.com>,
-        Conor Dooley <conor.dooley@microchip.com>,
-        Caleb James DeLisle
- <cjd@cjdns.fr>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Herve Codina <herve.codina@bootlin.com>,
-        Chris Packham <chris.packham@alliedtelesis.co.nz>,
-        Markus Stockhausen <markus.stockhausen@gmx.de>,
-        Sander Vanheule <sander@svanheule.net>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>,
-        Leo Yan <leo.yan@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-        =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-        Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
-        Sumit Garg <sumit.garg@kernel.org>,
-        Etienne Carriere <etienne.carriere@linaro.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Zqiang
- <qiang.zhang@windriver.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-        Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
-        Mao Han <han_mao@c-sky.com>, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
-        linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-        linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-        coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-        op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-        linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-        Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-        Saurabh Sengar <ssengar@linux.microsoft.com>,
-        Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: F-QW53u-jaUglxpHLNgYsi78MsCLM4aO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMiBTYWx0ZWRfX+B7UIYXl+8cY
- 07LPTGS3qxRxOHTMVS8X4bFLMlvXyOyyIn0lGZahulqyHdhHhKvhrwMZkna09ii1f6rINkI6JwV
- 3CbKkQiooCVOHjh6PCPvBTr0bSlMhov9OE7WeACA4CNQyF/JfzQo0I7F3poSAtwOmDuNNEoA0op
- hFQS3dvbh2ArvMzWQybLURcqmLXOTheyc7tf3AEDY4P81i4LmMvL4Z+cQGixRYDvCfAFbEfgRlT
- NCky0mQ056zRPLW+DGZpd79VUNWOfhN6j5kHIRCO8GSKVYIa+BviUOB2klwQ/97UTUCJH4iVc9J
- +6du1zmKvFr8kzrqUhmyHQwpQmlj/JXE1tJng7NE4v4tf/CXp3SVp8bfDsjMYgMBZbBAFaasyPx
- DWknifOvAdTvBuNjvhqwgmGNzG7NsM1WX+8mF/9dBUFoS9pNqMsv4xaBPPK+E4JPtVKZAjlf4De
- 88EHz2fom/j5NiqQ9Gw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMiBTYWx0ZWRfX6/YpSlsXO00d
- MNDJnMQ0GCObr3vhzsJGyTe4P1BUqHRMG69D+0r2Z5Hl0ZiXu8UeROpOcFL6aKwZlqbJD2qwbnJ
- q2QveHfQgEL5TS/HmyzJ8NnNd/uCqRM=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b127a2c cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=Q-ArD5_JQ_jLdoKUl0kA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: F-QW53u-jaUglxpHLNgYsi78MsCLM4aO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040032
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 03/12/2026 20:16, Srivatsa S. Bhat (Microsoft) wrote:
-> The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-> which belongs to the ONLINE section. However, its dead suffix suggests
-> that it runs in the PREPARE section on a control CPU, rather than in the
-> ONLINE section on the hotplugged CPU.
+On Fri, 27 Nov 2026 14:22:09 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
 > 
-> Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-> the section where it runs.
+> Move the get-spectre-state functions to a convenient location. Guard
+> GICv5 headers away from s390 for arm_arch_timer.h.
 > 
-> No functional change intended.
-> 
-> Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
 > ---
-Thank you for the patch, feel free to pick my r-b.
+>  arch/arm64/include/asm/spectre.h | 10 +++++-----
+>  include/kvm/arm_arch_timer.h     |  3 +++
+>  2 files changed, 8 insertions(+), 5 deletions(-)
 
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+[...]
+
+> diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+> index 80f96ea59f1a..dcffad87b88f 100644
+> --- a/include/kvm/arm_arch_timer.h
+> +++ b/include/kvm/arm_arch_timer.h
+> @@ -10,7 +10,10 @@
+>  #include <linux/clocksource.h>
+>  #include <linux/hrtimer.h>
+>  
+> +/* no GICv5 for s390 */
+> +#ifndef __s390__
+>  #include <linux/irqchip/arm-gic-v5.h>
+> +#endif /* !__s390__ */
+
+This really is the wrong way to do that. There is nothing in this file
+that remotely requires GICv5 knowledge. If s390 can avoid it, so can
+arm64.
+
+So just get rid of it altogether, as this really looks like a leftover
+from a reworked patch, and KVM/arm64 still compiles with the hack
+below.
+
+If in the future you face similar issues, do not add this sort of
+ifdefs. Instead, figure out whether the include is actually necessary,
+and if it really is, find a way to abstract it away.
+
+	M.
+
+diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
+index 80f96ea59f1ae..6d8aa34ba78e7 100644
+--- a/include/kvm/arm_arch_timer.h
++++ b/include/kvm/arm_arch_timer.h
+@@ -10,8 +10,6 @@
+ #include <linux/clocksource.h>
+ #include <linux/hrtimer.h>
+ 
+-#include <linux/irqchip/arm-gic-v5.h>
+-
+ enum kvm_arch_timers {
+ 	TIMER_PTIMER,
+ 	TIMER_VTIMER,
+
+-- 
+Without deviation from the norm, progress is not possible.
