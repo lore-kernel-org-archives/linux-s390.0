@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368737;
-	b=QalJ7AO3fmyFrs+mcs3qbXuFC4LOEBXPoiBSIwhDp2D7PE2Z1p6021eXxsSd6rzvIsBS
-	 pH8vfYlyxxuhoUGb90ZOokrQ0YVPOWBJLlEUgP6QtHq8xbEPD2RmdU25afiNsrbqp52V9
-	 bl0QQKHFKCV7OLwmkmEcP/kXdZc/aE+Dz9wtzKiZqKa4KIBpXb77WZU4VQN3vcCv+X8Gb
-	 GtnaE61V3/QQ754A5bITbV4hqnKkIwBvHzmZ0pcFoelEe9Tk/5Vq2r3ENZ9qE+1aBZCxQ
-	 PVOJ/Z2JlAekxtbxD0vK0QHUeEc0t3GWBXVpaQbRkzSbD/Ywg6UAQASn370c/+ElaVw==
+	t=1796368815;
+	b=xfjeeQFWs7PY9d7aN7Ru9455iH615TyaWdSn9lAe4o2wbSxVcQd+MGy8usAI7Jv0ow19
+	 m7QsGy4b664pZYx+dfDCmxLmg3mtr9RpzTa5J7+Hh7AD3F7bA7fg9Xe6UujDA5PzFY56H
+	 icO8mj9bhCNKVQCNo2FnEBMKtXF53cR+iSUHmAXuZzKUmmGNXyTpcORyevJ0n0Hs+zPbM
+	 YuXy2t7dgcD0H7SpTbQvU6oPf7e6zkdRR9ksvdhEAXj3bo242ox53kg+SGtNAUKqYOGj6
+	 wla1LBOcLneCdbAjGQer32qeTTuE1VM6rqlYWwAwnZmKCnIaRRiihyeYPA5bA8/CwQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368815;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=JpmQ8DmH6gWIgqKEB0l70XawBh6Y3iH1UZ5OWLF8UZA=;
-	b=YWzidZMCqXmiAIoXe1Oc6ObThZsH+6JTmWpsqvDflE+Whs/4zYbiAUoLYV8Vy1ZTSaGT
-	 dTe2KBlw955b3U+YxUNP8vJhnB5u4tqgRhCIO8PMQnOECrzJmlv7Jzd9djtAwLjPibFXR
-	 DDsSnDdR0r26/UVneC7VkoskurHf6j8TmCBgUC54970U6WQ4JSvQhFZvySkgVrjPaE1Cm
-	 v1+JHszJgD64aoW6D7O928wP5OVuzFXZ1UtaSyorlzMXcBUxUw/Xe55Yjc1FMDnjeiBoc
-	 f/lvCV6XWsI27kvH0UE4SJnEnfPsuF0rx9QAIhlScCzK1/GemmaQYiySneRdvXqVX2A==
+	bh=z72DBFXMi7FxVWe3OgZW3QW1oyxYXevDOfmc/WO+Ko4=;
+	b=FkDEWVDsZGhLwAw+Cxt1Zbd3CoSihCxFGHUCgmNl5cNqbSsiCT9DvGHj3NXha8wXHFb9
+	 bgVQp6Vf6YAJrVPpSggTs4ZSPEtxE089cZhMrgJtltxeZqACibZYMFK4+zvG2Ccecc8mW
+	 bbwvSSy22rohv+h6HjvoC8O3ER8nHX5QgmMcPztFo9bKhK3PCpNQlghQPG5tFh/DBoiGm
+	 nfg25YI1uwnRVUN1pcF1nTZzIziSn1ZT4DwRUPmC07w07T/396Fbkz6a8I8Om/1CWMQXq
+	 0rCmJvU/oW1QRcnLWJx2fKMiSw+fVxL/FQGkbFFC9vfEcWW6PQ1b65gKoKqMRYFdDXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=M93VUaFX;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EFB3606A335;
-	Fri,  4 Dec 2026 07:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFB3606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC3E6606A330;
+	Fri,  4 Dec 2026 07:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3E6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=M93VUaFX
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 32CD420B716B;
-	Thu,  3 Dec 2026 23:18:35 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 32CD420B716B
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw
+Received: from [10.94.176.68] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 4614520B716C;
+	Thu,  3 Dec 2026 23:19:53 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4614520B716C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796368736;
-	bh=JpmQ8DmH6gWIgqKEB0l70XawBh6Y3iH1UZ5OWLF8UZA=;
+	s=default; t=1796368813;
+	bh=z72DBFXMi7FxVWe3OgZW3QW1oyxYXevDOfmc/WO+Ko4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=M93VUaFX8U+sS9AYnlEl+bsShQDdzndNiE2ORdnR5pj/Rp2WGbFeW1phD8TCNXaBt
-	 Hdg/4GENepROFYpShPGeqlV2Cg484use2RJ24ak3cHT8lmqVwZL63ZFbTkEqgDCh2B
-	 goFCMLfPh+qUpxSkIF9mGQmX+X0jDZmu8u3wYp0Y=
-Message-ID: <307390ec-a326-482e-8d62-ff8f264ae4c4@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:48:33 +0530
+	b=UEjUpHnwQlC/GTNSR88tOuoF3Lh+jMacgR9E73IyxNBL+DO3zrQv1rsjt/BdzafAV
+	 zGpfq3/t1Ez1s5+ACRSYW/nNDKjVXXbqbvdrXvjxUeloTOWlWFPb/2UW3dvKz68I1X
+	 tv/j3afQKiwVUo4iTbya4zAw+WgaDyseWCFTR/xs=
+Message-ID: <d2989325-1709-4226-b2ad-5cfcf116d808@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:49:51 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/14] firmware/arm_ffa, cpu/hotplug: Update name to match
- the hotplug state
+Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
+ callbacks to match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -111,45 +111,70 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Saurabh Sengar <ssengar@linux.microsoft.com>,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-6-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-6-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The per-CPU interrupt callbacks are registered at CPUHP_AP_ONLINE_DYN,
-> but the state is named "ffa/pcpu-irq:starting". This is misleading
-> because the 'starting' suffix denotes the earlier, interrupts-disabled
-> STARTING section, and not the ONLINE section.
+> The APLIC direct-mode driver registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+> This is misleading because the 'starting' suffix denotes the earlier,
+> interrupts-disabled STARTING section, and not the ONLINE section.
 > 
-> Rename it to "ffa/pcpu-irq:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "irqchip/riscv/aplic:online", following the naming
+> convention documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
 > 
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 897e9e60c016 ("firmware: arm_ffa: Initial support for scheduler receiver interrupt")
+> Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/firmware/arm_ffa/driver.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
+>   1 file changed, 5 insertions(+), 5 deletions(-)
 > 
-> diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
-> index ae8cc3a2ba2e..47429830afa3 100644
-> --- a/drivers/firmware/arm_ffa/driver.c
-> +++ b/drivers/firmware/arm_ffa/driver.c
-> @@ -2048,7 +2048,7 @@ static int ffa_init_pcpu_irq(void)
->   	if (!drv_info->notif_pcpu_wq)
->   		return -EINVAL;
+> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
+> index bfd11a884316..2b58db452824 100644
+> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
+> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
+>   		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
+>   }
 >   
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:starting",
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:online",
->   				ffa_cpuhp_pcpu_irq_enable,
->   				ffa_cpuhp_pcpu_irq_disable);
+> -static int aplic_direct_dying_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_offline(unsigned int cpu)
+>   {
+>   	if (aplic_direct_parent_irq)
+>   		disable_percpu_irq(aplic_direct_parent_irq);
+> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+>   	return 0;
+>   }
+>   
+> -static int aplic_direct_starting_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_online(unsigned int cpu)
+>   {
+>   	if (aplic_direct_parent_irq) {
+>   		enable_percpu_irq(aplic_direct_parent_irq,
+> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
+>   			 * interrupt on all CPUs
+>   			 */
+>   			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -					  "irqchip/riscv/aplic:starting",
+> -					  aplic_direct_starting_cpu,
+> -					  aplic_direct_dying_cpu);
+> +					  "irqchip/riscv/aplic:online",
+> +					  aplic_direct_cpu_online,
+> +					  aplic_direct_cpu_offline);
+>   		}
+>   	}
 >   
 > 
 
