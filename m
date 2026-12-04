@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386224;
-	b=NPfRiE5ZoPzS18P/TBYdFxAjnKhzNFkSyRScC2/H0ltApez8gA9vaHav53tznt75wfdB
-	 4/OmlnJv5AoC3JrRjWbcJPsB1D+OXNyPbKzEh5IHpTgo+6miAfoBQmOzfMVc/xXbcFpYF
-	 9+5Sgx7FDcj1tQR66GHJ3VLn5fm2/UfZi5jyp4HVpgOUywKBHX/ji2KZqxYJQ3MBoTA7o
-	 heF3gNJBYtSk9QSO7XuZjRklYS+lEYcpVn2Q8hULHbAA8v0mvSZuSCl2Eyd7OmVAX2kxd
-	 BOPkLe160cdaCqAxIYX2EwwMo/4PiqZEJxZ4dNiH3tTVlKz4I1wbc8Y4fKRgiHAlgMg==
+	t=1796386231;
+	b=FGRxyOZrDPkr738P0+Ev/rPgBq29CuL7OT+Dvu29hZssiibAyVi54xO9/oEjJzZVJEH4
+	 YAgXwtIM2b6BNE/lYZXfC2OUiVtpNK541HG+tLYBu3jDLkQRNaR3+EeVCgvLVsBWUXY6K
+	 9nqLRyk5pbA8ZrrS0ll0ZhUUNyadtSvTLM2dMm0uHS2ceOsQb/8CLzhDJp1w9bTuOrbx2
+	 RzH+kUk2Y6Ln3BpuFQosdJUvi7vLLyrbJ5lOJsS99ssemBqS10esly2ywrltRsQwZxX6n
+	 kLsmjgHUo8Hd+OzFDR+Ani4CgRZeX/+nwPfZyrl0FYVDENciBh128W6q8Ncrc6kO2xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386231;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
@@ -16,69 +16,68 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=0HDVxhFrfPs4Gy4VxkKRasBRmxYXU/0XV/mTpXIex6w=;
-	b=rOnJJcd1zp1TsHHNPW8W18NpPYooUaskAzEO7S+er6YA6S0ES2/WqUJ1GrqfGfqYA//r
-	 TbSYLzNSyG+m9B1q2XE4LwmEIwizxVxB0SJz+oalabgjmn1rHn/T5/O56cwTOQYhiQf3V
-	 SCOl15MBEETYhy+CrABu5Z5LKkqywoR6eDguXwOO2+CFuqmt/EnM2AWaiP6q/IDd9d2ND
-	 QVk/yYCvWs5qiFLUP6SM6/YGEGDWqNTWnDEElB2HQwA9GuveGVls7SgBsxZyHe7ud0nIK
-	 b+6afgGoON2a1PT1Vh/c0z+PQa8W+AGb9Q2jaZAyxN+wOWOUDGElGroLVfMe7kEcnDA==
+	bh=7jsYKODr8fdUbZEBiSoLJJ7iUI03YEPXtxoXd9c8AQo=;
+	b=xS4+vBqjXUyH4uVcv7LGNSdGqXJDDko6aJehRJOxjRnSeTmNKVe/NJVmCajyyVsztlKT
+	 pMh0otm6UL9DbgyBZkYTujR0VjeAguYpEBoA42wuEc5U/LYRXHHpwTtt7iv9gCDdWIG5U
+	 aljovxbPJF/Oqo7H+Qqx5LRhs9lRH9VW9kSq7EDV/47kRBA/ZRFdUBKqIcuFO+98m6B20
+	 1/OyFmO5cd776krOcelBIxVM1+IyRnGwF6cCUaMUISxnj1zv4a8n7vrNtsSxv1dRYUW0Y
+	 ZvKL1O16CI0LSkdX9Uo47XwpssEoKPgpR76DrIbbJdNGAAeDDj6C0Ir2UPEFZWM7sFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PV9dGBG0;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PkGtTLzQ;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A17606A336;
-	Fri,  4 Dec 2026 12:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A17606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A8C606A332;
+	Fri,  4 Dec 2026 12:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A8C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PV9dGBG0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PkGtTLzQ
 Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ8vx2141380;
-	Fri, 4 Dec 2026 12:10:03 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ89j2141341;
+	Fri, 4 Dec 2026 12:10:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=0HDVxh
-	FrfPs4Gy4VxkKRasBRmxYXU/0XV/mTpXIex6w=; b=PV9dGBG0iA2Qp5W0hmIKG/
-	EJWAuEjPwgVIlZeklLFRZZoTd/ZH6VlKHXCZgM7ojJWF+hF7yjAP9P3di81BOdGe
-	98jrlXl4d2Zn0r46Fn0BSsDPoQndBc3vx1u7vwXnQNlJj+qizMkCly6ggiZRH6f3
-	CGezn81o9OOM+Pu2PG7vYDMzR1NfuHN4vPBxFKiVpqRmJul2yaSNBdz7LexQbDQS
-	sL2pQZXx1fzFocKktJunOFXJDIgQQ9yM/mrzRnyLw4Q3giVHkUAcKWzToYbLJP4s
-	Qpb3JR3IGMA0a30dtHqh6E8z+uz3j0jlUnkF922xOX8rp7dCW2e8vIINQazfZcCA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=7jsYKO
+	Dr8fdUbZEBiSoLJJ7iUI03YEPXtxoXd9c8AQo=; b=PkGtTLzQUQeSJ3HjVDsJ3T
+	M7yZwMov+QnaqqmQNwA9waCFQlzGw1bVQrslnYYiZ8YraBPbskGt9UsQz2lgHLxC
+	rDg/sjXUZueBEsCwxXGxjm3H1PLqKPzowGD1bdLFmm7b0g3Uri23SiyBhSuoZzlv
+	1fon54K77VeWXDE9dxo9vkRVdjjODuOZMK4/yFd1L0jDnHnPodmKbfh1yqBRtMku
+	DrPb5wBe7l/FjSCn/RP4S5ST869nQkSyMPDus7HNmWeqyYLA9byiYqac7I6GSIHd
+	mtkE9reUFasojEjJ9M7I8z42qkeLDklR52xAPPKZGgfpQZKVUN37bGRj5d27h7pg
 	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgc1g7d-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgc1g8a-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:10:02 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJV5w890276;
-	Fri, 4 Dec 2026 12:10:01 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9t7c3-1
+	Fri, 04 Dec 2026 12:10:06 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJF7O2050922;
+	Fri, 4 Dec 2026 12:10:05 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cr2m-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:10:01 +0000 (GMT)
+	Fri, 04 Dec 2026 12:10:05 +0000 (GMT)
 Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4C9xej28574338
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CA4tq64422174
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:09:59 GMT
+	Fri, 4 Dec 2026 12:10:04 GMT
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A8F8B58050;
-	Fri,  4 Dec 2026 12:09:59 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7555058054;
+	Fri,  4 Dec 2026 12:10:04 +0000 (GMT)
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2D7FA58045;
-	Fri,  4 Dec 2026 12:09:55 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 04ABC58050;
+	Fri,  4 Dec 2026 12:10:00 +0000 (GMT)
 Received: from a46lp21.lnxne.boe (unknown [9.87.84.240])
 	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 12:09:54 +0000 (GMT)
+	Fri,  4 Dec 2026 12:09:59 +0000 (GMT)
 From: Andreas Grapentin <gra@linux.ibm.com>
-Date: Fri, 04 Dec 2026 13:09:13 +0100
-Subject: [PATCH 01/10] s390/sae: Prepare handling host interrupts during
- SAE execution
+Date: Fri, 04 Dec 2026 13:09:14 +0100
+Subject: [PATCH 02/10] s390/sae: Add sae_entry and sae_exit symbols
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -90,7 +89,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-host-irq-v1-1-a8387ee8a380@linux.ibm.com>
+Message-Id: <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
 References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
 In-Reply-To: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
 To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
@@ -113,186 +112,119 @@ Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
         linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
         Andreas Grapentin <gra@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5551; i=gra@linux.ibm.com;
- h=from:subject:message-id; bh=ouLEJSCE7jfCIoKAeNr0ncIztn20UJQ6CRGoC8aq5yA=;
- b=owEBbQKS/ZANAwAKAXUg1t0k8konAcsmYgBrEq16Zg0q9IF8PjrIz5dIKwiDEMGahyKB/wiGq
- DsHcbGGB6mJAjMEAAEKAB0WIQRrKkreGscL2VvlPix1INbdJPJKJwUCaxKtegAKCRB1INbdJPJK
- JzyzEACTdY5ZIPw8Kbi8AHCGRo3oat1sGwSre5I8823mAwR9znT+2ixO8kxAha3qaXpJl3IxEWB
- 9h/UdLxdjWedjuQW1sRLcrRdAo4taVKMt9W5VZ8WweZWlklhE3RO8ulcrBHeVxIbZEWu+cFqdAM
- nCmgSE7A4csLqgvnr56+Sg9HQbnnCNigNDpmfwIHw8UtQ3fNqdGQ6ENaVM1xs9/mj0mvGt4nPeP
- Ngihc93aTV1nbYurSUFKM0BgHqXQG+/9/DiwryMH7idRLkEaIRqWZ0xEmJVrOuMuTh4EUJt2HeH
- B0p0RBjdy8HFe3drY53JVIYcX/xL/7eXvzjvix8Fxr+QWc39krCT9lnnkTFU9iL0FQK/lmzcKUo
- 5ppCzmXwmg+Hb98r4am3okhXmbrC41MaMsv7MFGId8geACA6A7QNs/Iiulw9bxyBlSA4wYTT7dS
- Ub7SRNlw2XHDquZg6u8oxTL4YxHuJqfGrL14OD2TQeDYxD5LiBwLD1wDJxi2qve32IA9prk/ezL
- klLrf24LYUmtXIXnEww7K+V3ivRRRBjMjEb5Q0hZJFDtmz+uNkfG56Q3Oonnk2tnZIxZMTrZlcd
- TBDBOoB6b8by9DYD1qOnM7ELV2kjkLUPpXr3IXpLsx7It3uZlDZy//ZF2dkvS3fZJxdCeG+S13Z
- Y3XLl1hZnIpD11A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2563; i=gra@linux.ibm.com;
+ h=from:subject:message-id; bh=ia9wFO8uoyOeSgjVu2HjiScCViqKGPxSF2pUM91NBR8=;
+ b=owEBbQKS/ZANAwAKAXUg1t0k8konAcsmYgBrEq18AZrxD6B/WtedqCDACso2iYWDvOvtVI3rC
+ WhTnbbRG76JAjMEAAEKAB0WIQRrKkreGscL2VvlPix1INbdJPJKJwUCaxKtfAAKCRB1INbdJPJK
+ J0vrD/481qi0QPVrvumc9LayJij5lCy6CrzvBBFR1+DHW2r+3Hl3tXSx2oFjNK3pS9a7o/6qfWn
+ IVDR5v22PKqgJvVXWhw2JWXp2ZDRSZBETBR690dylPnLJ0NEhlu6YzNitNzheFcy8I4QTyVXvKp
+ tNbrMx/yYCfVLG7ywE+4pdDEfOCijn7FJOMnLUVyPRSRSsbsugaq8OK/v/aVIKl69Q7BtY6YQt5
+ safJwJS8+tdVwl9dHq+4bsAuIAWCWMCaKKtC1hcdRtctM3wrbqsmTD1Ym7eh83o0L2hWoluEv6Z
+ po3uypaI3kzBP8P77Hi1DisJlC93Rl9SdcZM5UEuItdrqugNC0H0Ey9h0WPMxO5OTQh/MXZGnMB
+ XuYhpAPWLlFlfajnixx3lSulYf6MAtUJiIlBekRBM5kPt+NUdcbqIim6FUJySORdFQmHE6dUhW5
+ FNq3oX9rB0DbGqWlaljzfuPDkEP2GKc0koytGr6LhTEQQ5go24mCQms9Rp03BN1f4n9oYfB/irA
+ AZJxwHcumvNTOH6BZwSgUmRun3G5mqXRT94I9bkXACGri6UpLfQAf0rVEH9I1He660qM4lwN46z
+ /cExxkDNAVpu+vJ7xpXu/zW6gxfovaEJ18JVl8AsKtri5/TiymOEmZ0Qh0NfAfZ5muWIApF/Blc
+ jAYr5UsFh+tMNEA==
 X-Developer-Key: i=gra@linux.ibm.com; a=openpgp;
  fpr=3B910193D094AA78FD974A04D8BFC37DD553D93F
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: Pcvex8Ssh6cLOFLUZEPpdHqb3fRXvASU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX+UpfiC+JXCpV
- +Ue2L2RZRAn6xaXOPgVy+YP8sjxqnNALQnWduKuidZ5pzkHn2/hU/HLRELJ9AmFe/ODepvb6ihd
- 9TJr8+2fPna8BuaFbMNdPM4W0/LEJR9m0PgEpVXbCRLAqQSWIxkYgBW7alq+Jn/GNb1rkxiUvXn
- zEWoilAQv3DHm2vViFixrVE3uevTLoo+dE3AlMQ+uKYRQLP3AtM4/MI7ihaiJ79wWXaRfS4Iv3D
- aL5gWTNx5KD7QW2lLSKVNGDusLabPmzdVUN9QZZn8HvEspiA9legGUqmwXqSQ10e7/pkD2mi5ch
- 4tMWrSzmQmz+yc9fOfwSSbiTInB0avwYrdr429idkG9KpqMLzWVCtmL0ijag7ztaxn9nF/Yxtp0
- Jo+vwsr1nPH3wG8QCPf6o3XoaQmeC/RxWCouLDtj9J2bJHIf/huyMnLRD/PObUJ+fnGrdApgMH3
- Z9IZ95XJ7lkUFCIe9UQ==
-X-Authority-Analysis: v=2.4 cv=A435rKWG c=1 sm=1 tr=0 ts=6b12ad9a cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-ORIG-GUID: cQq3mzRfDd0Foo-fES2cG8BBAtNZxkXT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfXxetovBG1trcy
+ wt8dA8l3mCR9EiJNuaQN+Uthqlj6M+JWCePWC9LjOTqA1K3fjo2LVpsU/vOEaPbsRceCGuy2zcF
+ Q46DxF6ZpZPbyhD/HKO4S/YQoktHEA49Sxq7tQY6SxuRXkHpFsGreqqsUg7NFfUMOcRIr05QU3G
+ /R2xWWFbdXuSf+YRCRR56RGJWjCArKtrAUkygAXK0ffFh/ckKswFU8bqZMiRbH/f4ISe6MWbKlv
+ qwzIX1Sr9Ik/PNILpDJb/cJqjigfKBLNRrO5fkxDv0NTJ5aC6Eo7YdQxmnSRF/MHtxYn7Be3i2d
+ GdNldtBMUJMdZHvpHiqzfeM/xn6DzndJYpz9WfphJgDHJdtF+qSZTdMghi2H9PEBn3wrpuFhtUt
+ cs7ns1vkM0hwRUGjdqPQ2tNx+9xSCEwfJ73Sm8wx9VfWm8TxT7uyosEZ0w+iwxzSu5jHRbb1pOJ
+ QLkplopeWMnp3TXL3jA==
+X-Authority-Analysis: v=2.4 cv=A435rKWG c=1 sm=1 tr=0 ts=6b12ad9f cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=57bo6DEqMof5Mg4YWsIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: c4QWIbDwqmMGPswb4h7A35878bRSDl7x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX97vg5pnM5Jib
- gd9dksRm8Hg5+Ta9aDUc2bWwRnXFuttDEejYnNLOwoxHiSDwtDO+an4/Ngdx59OMEvBowqmmv/K
- ud4HQPrTocV3zAUlo9vSly/CwRcvP9k=
+ a=JpPu0luzR_DOlGsMEdEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: Y1Pv39W-UAafch-3RVxI0or6zSt2X_dD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX3IMs7UxqWIGt
+ acxTUTMDD9T7op8NJElTvdKB2W0b6TVE7hKNX4qiqvQhOr2fxmmadf8AlzFJJCUUJkQ79BVnsaF
+ LI5UCwFBDwi6NZ6lQqJQ5FDCPS6U/LI=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
- suspectscore=0 clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0
+ suspectscore=0 clxscore=1011 priorityscore=1501 phishscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040048
 
 From: Steffen Eiden <seiden@linux.ibm.com>
 
-Manage the host interrupt mask directly in assembly. Remove the
-temporary raw_local_irq enable/ disable workaround from C code to
-prepare to eliminate entry/exit races later.
+Define sae_entry and sae_exit boundary labels in entry.S around the SAE
+instruction and declare sae_exit in asm/kvm_host.h alongside sie_exit.
+This allows interrupt handlers, machine checks, and perf to identify
+when the CPU was interrupted during SAE guest execution.
 
-Add a pointer to the current vCPU, SAE control block, and an IRQ state
-slot to the SAE stack frame. The vCPU pointer can be used by s390 kernel
-handlers to forward work to the arm on s390 module. The control block
-can be used for correctly handling perf events for SAE guests. The IRQ
-stack slot is used by the stosm/stnsm instructions to enable and disable
-interrupts around SAE execution like SIE does.
-
-Co-developed-by: Sven Schnelle <svens@linux.ibm.com>
-Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
 Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
 Acked-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/include/asm/sae.h        |  2 +-
- arch/s390/include/asm/stacktrace.h |  3 +++
- arch/s390/kernel/asm-offsets.c     |  3 +++
- arch/s390/kernel/entry.S           | 11 ++++++++++-
- arch/s390/kvm/arm64/arm.c          | 18 ++++--------------
- 5 files changed, 21 insertions(+), 16 deletions(-)
+ arch/s390/include/asm/kvm_host.h      | 3 +++
+ arch/s390/include/asm/kvm_host_s390.h | 2 --
+ arch/s390/kernel/entry.S              | 3 +++
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/arch/s390/include/asm/sae.h b/arch/s390/include/asm/sae.h
-index d1b9af770108..fd3f042fb497 100644
---- a/arch/s390/include/asm/sae.h
-+++ b/arch/s390/include/asm/sae.h
-@@ -9,7 +9,7 @@
- #ifndef __ASSEMBLER__
+diff --git a/arch/s390/include/asm/kvm_host.h b/arch/s390/include/asm/kvm_host.h
+index ac3440a617c1..e689abac5b32 100644
+--- a/arch/s390/include/asm/kvm_host.h
++++ b/arch/s390/include/asm/kvm_host.h
+@@ -9,6 +9,9 @@
+ #include <asm/kvm_host_s390.h>
+ #endif
  
- /* defined in arch/s390/kernel/entry.S */
--asmlinkage void sae(phys_addr_t sae_block_phys);
-+asmlinkage void sae(phys_addr_t sae_block_phys, void *sae_block, void *vcpu);
- 
- #include <linux/io.h>
- #include <asm/extable.h>
-diff --git a/arch/s390/include/asm/stacktrace.h b/arch/s390/include/asm/stacktrace.h
-index 2d332d7c8145..d0cc948444d6 100644
---- a/arch/s390/include/asm/stacktrace.h
-+++ b/arch/s390/include/asm/stacktrace.h
-@@ -72,6 +72,9 @@ struct stack_frame {
- 		/* SAE stack frame */
- 		struct {
- 			unsigned long sae_bear;
-+			unsigned long sae_block;
-+			unsigned long sae_vcpu;
-+			unsigned long sae_irq;
- 		};
- 	};
- 	unsigned long gprs[10];
-diff --git a/arch/s390/kernel/asm-offsets.c b/arch/s390/kernel/asm-offsets.c
-index f9f9c2246074..e09158248248 100644
---- a/arch/s390/kernel/asm-offsets.c
-+++ b/arch/s390/kernel/asm-offsets.c
-@@ -71,6 +71,9 @@ int main(void)
- 	OFFSET(__SF_SIE_GUEST_ASCE, stack_frame, sie_guest_asce);
- 	OFFSET(__SF_SIE_IRQ, stack_frame, sie_irq);
- 	OFFSET(__SF_SAE_BEAR, stack_frame, sae_bear);
-+	OFFSET(__SF_SAE_BLOCK, stack_frame, sae_block);
-+	OFFSET(__SF_SAE_VCPU, stack_frame, sae_vcpu);
-+	OFFSET(__SF_SAE_IRQ, stack_frame, sae_irq);
- 	DEFINE(STACK_FRAME_OVERHEAD, sizeof(struct stack_frame));
- 	BLANK();
- 	OFFSET(__SFUSER_BACKCHAIN, stack_frame_user, back_chain);
-diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
-index 999dc7d0c637..14dea207b30e 100644
---- a/arch/s390/kernel/entry.S
-+++ b/arch/s390/kernel/entry.S
-@@ -248,12 +248,21 @@ EXPORT_SYMBOL(sie_exit)
- #if IS_ENABLED(CONFIG_KVM)
- /*
-  * SAE calling convention:
-- * %r2 physical address of the SAE control block
-+ * %r2 pointer to sae control block phys
-+ * %r3 pointer to sae control block virt
-+ * %r4 vcpu pointer
-  */
- SYM_FUNC_START(sae)
- 	stmg	%r6,%r14,__SF_GPRS(%r15)	# store kernel registers
- 	STBEAR	__SF_SAE_BEAR(%r15)		# save breaking event address register
-+	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
-+	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
-+	stosm	__SF_SAE_IRQ(%r15),0x03
- 	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
-+# Let the next instruction be NOP to avoid triggering a machine check
-+# and handling it in a guest as result of the instruction execution.
-+	nopr	7
-+	stnsm	__SF_SAE_IRQ(%r15),0xfc
- 	LBEAR	__SF_SAE_BEAR(%r15)		# restore breaking event address register
- 	lmg	%r6,%r14,__SF_GPRS(%r15)	# restore kernel registers
- 	xgr	%r0,%r0				# clear guest registers to
-diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
-index cd59a382a70c..547f77be7e3c 100644
---- a/arch/s390/kvm/arm64/arm.c
-+++ b/arch/s390/kvm/arm64/arm.c
-@@ -425,23 +425,13 @@ int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irq_level,
- 	return -EINVAL;
++extern char sie_exit;
++extern char sae_exit;
++
+ #define PGM_OPERATION			0x01
+ #define PGM_PRIVILEGED_OP		0x02
+ #define PGM_EXECUTE			0x03
+diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
+index f7802600b3fb..6fc38813bac5 100644
+--- a/arch/s390/include/asm/kvm_host_s390.h
++++ b/arch/s390/include/asm/kvm_host_s390.h
+@@ -701,8 +701,6 @@ static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigne
+ 	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
  }
  
--static noinstr void arm_vcpu_enter_exit(phys_addr_t sae_block)
-+static noinstr void arm_vcpu_enter_exit(struct kvm_sae_block *sae_block,
-+					struct kvm_vcpu *vcpu)
- {
- 	guest_timing_enter_irqoff();
- 	guest_state_enter_irqoff();
+-extern char sie_exit;
+-
+ bool kvm_s390_pv_is_protected(struct kvm *kvm);
+ bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
  
--	/*
--	 * External interrupts may occur while the SAE instruction is executing
--	 * and must preempt guest execution to maintain responsiveness of the
--	 * host.
--	 *
--	 * As a temporary workaround, run SAE with interrupts enabled so that any
--	 * interrupt is taken via the normal host interrupt path rather than
--	 * being subsumed inside the SAE window.
--	 */
--	raw_local_irq_enable();
--	sae(sae_block);
--	raw_local_irq_disable();
-+	sae(virt_to_phys(sae_block), sae_block, vcpu);
+diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
+index 14dea207b30e..8ef6fc13fc08 100644
+--- a/arch/s390/kernel/entry.S
++++ b/arch/s390/kernel/entry.S
+@@ -258,10 +258,12 @@ SYM_FUNC_START(sae)
+ 	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
+ 	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
+ 	stosm	__SF_SAE_IRQ(%r15),0x03
++SYM_INNER_LABEL(sae_entry, SYM_L_LOCAL)
+ 	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
+ # Let the next instruction be NOP to avoid triggering a machine check
+ # and handling it in a guest as result of the instruction execution.
+ 	nopr	7
++SYM_INNER_LABEL(sae_exit, SYM_L_GLOBAL)
+ 	stnsm	__SF_SAE_IRQ(%r15),0xfc
+ 	LBEAR	__SF_SAE_BEAR(%r15)		# restore breaking event address register
+ 	lmg	%r6,%r14,__SF_GPRS(%r15)	# restore kernel registers
+@@ -274,6 +276,7 @@ SYM_FUNC_START(sae)
+ 	BR_EX	%r14
+ SYM_FUNC_END(sae)
+ EXPORT_SYMBOL(sae)
++EXPORT_SYMBOL(sae_exit)
+ #endif
  
- 	guest_state_exit_irqoff();
- 	guest_timing_exit_irqoff();
-@@ -522,7 +512,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
- 		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.elr_el1, SYS_ELR_EL1);
- 		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.spsr_el1, SYS_SPSR_EL1);
- 
--		arm_vcpu_enter_exit(virt_to_phys(&vcpu->arch.sae_block));
-+		arm_vcpu_enter_exit(&vcpu->arch.sae_block, vcpu);
- 
- 		vcpu->arch.ctxt.elr_el1 = _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
- 		vcpu->arch.ctxt.spsr_el1 = _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
+ /*
 
 -- 
 2.55.0
