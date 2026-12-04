@@ -1,90 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380875;
-	b=iR9QvCHSSr9XGoTbvIAP4RpeMpjo20HxAFIXO7Iimc8KPe/hEX5JvWsmSdgWzJUSIwrU
-	 YY+RH8GDVpxUvsYg0gOGot8gq/ruaFfWR+JQ8vdurWpQ4M7AiuVYNvCNFuTfRV/2vPP4J
-	 2HayUwEdhRnr95h66vk20wXM4I34cpMH6uJxCBcpS+hmOubk2Jsx6SDZ0H94jli0OuCWt
-	 mllUrNRgyXOAshx0DBEmi4kFxw5fWrxG9p2WmTa8nxzbKqsrXw1xVz5IqnZz7FH9OOD91
-	 mTdoffjWS8xiN20I0unXEUZQBidBfsbtXs43c7HYMXGFhGkEkvSestAVDhc+E2s48KA==
+	t=1796381272;
+	b=qOz3n7fnaGKzAzUNBxMdY8aC64WwiL02MXhwKtGjfTopBIX7p06HfM/uMPIWqcJxtrA2
+	 O9xDzOoYvhGqOD/Hh19qWg9MiefQlTmlabGzHLrdVXRuUVY//M8p0wT7gTX3zrp3lKKIS
+	 DyAWfkjOmPcGrCI8RGzJNex+ErRvjLVVhKkSOSQomHsZ5ctbAnZabDb6FaFbs9TgwoYHR
+	 LtgWwrZrGTZDMlu0ssnUHNzAknfNbbEr1O3oc7QcbiMgBPMIRGuWMd+dvpvzW9Ae8C7bn
+	 frXd169RZGtS8Pj2Lo2+07okcnoYq5f95I1jt/2tX5f7XfFHWjV5gsGtwLtuHMbqO/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380875;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tfGktH3uxemJDOkmokGWZrqi86S8oEkkCEeqVjrWDOw=;
-	b=SdXdTcSZLIr+wpN568201RCxyMS1hhaA+p34vXHhJ/NembejceVVYNm1TAZxNKdR6ze2
-	 G9QTKnVheqBoCadfqUW1eauTiptRg/2XCbsw9Ff86JT116d6W/gQH67PnQMdwOqKqJ2nR
-	 tzncBjfZFQ+8VwMx2PIo9V61VJxsIEs6zZWBr6lfQDmV+HQs14aJwf5NogN/URUJXbC5e
-	 EQstPQVgT3d5gZ/xI0jPhmghzwT+m92BCCbAiaAD7UmMNn1jH64pGUbOp1yfR+aekkhyr
-	 zz9Ip5tsObk52c1cNoRFgFl0qFJVfeiGKMopODAdpDnoQdqMkutRfLLq5WLMfpCWnfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=KnXbto2Xt2eWzPBXIX9GbH4Y/km2PV3l0BhMqyRyjJhVtoFxHLJVTlj+c1Yvb5AIYbZU
+	 fBmOifvBAABgDAghnqVXfKh594UsgtuKUCJ3wEicpxfQajcekMr7KeC0mNPj58yEoXxtb
+	 Mjjd62ybdvsV7MZAhjR9cdllOETJUlKEvwgfQSZ8X0MEtLx9K64AMtvoTh7ZElw0b7Rnh
+	 J0rGkhYlEXTKjv72HcnWWl4MhP/jZemrLc0M4UvmnKItVuKYYIkUFyV1XF6UaK+TF4GAP
+	 A3GNVb3e+QUeZ5K5XkyXE2etx0LMzyRLmHhE1DR79ckbjgswnpQ464sWYHUywiSkpQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=moatawSx;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7779606A322;
-	Fri,  4 Dec 2026 10:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7779606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE66F606A32C
+	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE66F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=moatawSx
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YpLY1413301;
-	Fri, 4 Dec 2026 10:41:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=tfGktH3uxemJDOkmokGWZrqi86S8oEkkCEeqVjrWD
-	Ow=; b=moatawSx8eAMrG8C60evyGI7KDPHYJ5Dk+3RXeoEhLN0kMw1Q3/ONxC2o
-	s1Km5lrjNjQN/swwOArj12Gud8FuT1r8KfGIh41spB1iDT80zseYhLM1U2IWxd/N
-	+OHzcVyqrPNzzPH9FAYXvh9Vv7plwJgYSoZkDO2b7g6soWnqLLAUWIWAgfEw+7dK
-	Tx5cWJ5tLMW7XHATebQxOfjJSqLARkDdnPYBdXTqoG/quskwkObT97+EMRTKAaro
-	Q2c91CqPOgbNcrwVLUhT8LUGl9WqropsV2BU9ddfKNzoD5q795wQYLXEjTyknKOc
-	TgExLaOCy4bV/HXulndmB4LfEH8/w==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgc11vg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 10:41:09 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4698xv2746326;
-	Fri, 4 Dec 2026 10:41:08 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa5cwy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 10:41:08 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4Af6S527722402
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 10:41:06 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C68C558055;
-	Fri,  4 Dec 2026 10:41:06 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6F9D258043;
-	Fri,  4 Dec 2026 10:41:06 +0000 (GMT)
-Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 10:41:06 +0000 (GMT)
-Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 56341)
-	id 3CE7E1610D7; Fri, 04 Dec 2026 11:41:05 +0100 (CET)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-        samitolvanen@google.com, atomlin@atomlin.com
-Cc: linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-s390@vger.kernel.org, pasic@linux.ibm.com, wintera@linux.ibm.com,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>
-Subject: [PATCH v3] module: drain external refs before freeing a failed-init module
-Date: Fri,  4 Dec 2026 11:41:03 +0100
-Message-ID: <20261204104104.1711861-1-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso7414795e9.3
+        for <linux-s390@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=rkwDL9JMO63zucPbCw27Nj9tAhjOl8bopRcGjX4Ihk7ducra6hrpWqeO4Y9GAQAuHF
+         BPSZ3Xh8D1xcaghXMCaAacQJoFtyCwOT0BM1d1eGtHz8/eEw4uWXAOVAIGz6jZIpXbFb
+         NdehiSSJT4GdUNNUTdu4Cuwfwv7TwnVHw/kkcLQewtwND1XQgNN6C02Zm9loTFafS/eZ
+         ldDVl5S3dWbv1nuexoWQlC1yVtqC9HONjqZrkNdYpTz7L5K4BOQcs6vlvuwoAUkiu/Eb
+         svzapMtS/fe8sOQ6zaUDG3ApwmsD7JT7wrxEps+xI/XUFBpDJEcVzJ9nVtTyXhjatLAq
+         SMaw==
+X-Forwarded-Encrypted: i=1; AL+hErH6SUyH70pNfxrhLN+2m7UY4ltFJbuFdul8wmjEQfwcPcSI2lGQw+GNf9iyT6eh0Rc3i0enTmDv+Ma4@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hyL0Um/Lr7nRj/MFQ2pTCdcf7QpvxsJaJ845L29S4Wbmuh7+D
+	K8BSOWd5Gr+pCLPXEAnSff3KF3Lwz39bHJhz/cMDVApzVW+kwl4FPAtpdkiDmbd5X5o=
+X-Gm-Gg: AZFdTZfoPwH4T8FaPbe9U85z2q2ar2OaWYjNCGO1BzfUQGTnINo+v9Bh64Z1C1KqGXR
+	i7MAKF9Kt/6NKOfJDte4mnFHS9iwiXfEWFLFFk0QRZfO6TTBxGmC6dmL1okh0zpz2oZHL32gpQM
+	J+0uJDnBp7hU+j/NzFYq+ON7zOaSxqVRwexU+kn+g+ebvm7rO287MpojstskeL+9pk1NMKTpdcm
+	BSNVXwQ0d+tfuG62v9CETwH6R0hk3jh609qG/L6+lK5fKzJ/VWffbxoHeJsznfFxG/A7SzsQHb3
+	rKrGhTM3+nZcY+6L+42VtFijABjBXh8Vxk40Z3RAY5y2kCjaRDQpzrMl4x5TbQeLQeImiSMoIkG
+	hCqRQU61tOLUURJPXHZqzRFnqKu8/avZm38K06gXyhkqQgr97qzILpPf0w4PD4dLCcJ5EAsX51f
+	mOGmLgbmf8TTiHXtr6peUrywb0YMAUvyF6Tjf9eFK4670s/ItQgc7e84czUwDuITt+7qQ+JQyQb
+	F3J6sURoBSGM+iW1XECtJMp5lUic2CJ5ptUpMi9cm1u5Ch15khtQjcvbNj+0sNttWGxzUDXdWbP
+	n4qc0MqfoOV+uUWQemOn7OMjvE2B2Q1lzXVBdOY0eHsttuYGQphsWvG7WXhm1eThV9qnv9w4EzQ
+	dMg7fIBtL1B/8lblV
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -94,306 +171,138 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: wyH2sWnlDdTA5pXu_RagmM6IbF3RDALL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MiBTYWx0ZWRfX9W1Z8Bms0ZaG
- 3BFbIZli2vSoYHFwsQtSFuPM+nEqXPYNI4qUZgZ6Sl+QGnrSQJAjBRdWDKxsM5Y4FfV0w+sDZy9
- PuS/yhIsy8nWS4EuZVvrhV6BS9jYP5MPEs3Kt/GvWGOHMyN0wcZv9gqmieGKx5+0TavsWRCvens
- DSuQcTrMF5lpUzJA+Jq5u1FJX33rKG9R6A6WbAoTBgPeSZ6EJKnT88xFCQb9cPMoicZKa5WiTSV
- E8+UeNKQgE3jeBrg5lx/NwuLuxAIskhDJkPIkaGduYMhiahfdIDyvV33opw2NViqF8413nlsRrX
- 6VrQqVGaC6yVl1iWlMLSw+T2gws5WGY2PqFcCWjzMnsWTqY3ey7DEMamEUkjiINyoRqZZN7/i/j
- scFt7l8iiJrqTQJ5T3hLXlccg6v0DH14eb1U96FZkzV8p43CWbBnOgBSgS1c2ED13vj9dbfRNEg
- 9SqKTr5vi9UPVGIsWJw==
-X-Authority-Analysis: v=2.4 cv=A435rKWG c=1 sm=1 tr=0 ts=6b1298c5 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=s6otq49xmRZiOtYbJIsA:9
-X-Proofpoint-GUID: wp6RZE_W7z98VqseouHu9KGkcQPiCaN_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MiBTYWx0ZWRfX1ztGcwhbsOlb
- +JBUQeKOL3qqdc7bstM99nHoaJrRyPLzoZ7RhqTEi5DJs+RBb47/zpG0c1dkdRGnwx6zBy1KItV
- q8aWCm4FubRphE5040/7ihqacs7FmRs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
- suspectscore=0 clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040042
 
-When a module's __init makes it externally reachable and a later __init
-step fails, do_init_module() frees the module while callers that entered
-through that interface and called try_module_get() may still be running
-module code. The normal unload path in try_stop_module() refuses to
-proceed while references are held; the init-failure path has no such
-check.
+Hello,
 
-Drop the base reference and wait for the remaining ones to be put before
-the GOING teardown and free_module() run, as the unload path does; a
-getter that raced the state change is either counted and waited for, or
-finds a zero count. Idempotent loads of the failed module are released
-before the wait.
+here comes v3 of this series, compared to v2[1] the following things
+changed:
 
-The wait is not interruptible and has no timeout. A reference that is
-never put keeps the module in MODULE_STATE_GOING and the loading task
-waiting; after 10 seconds the loader warns once with the remaining count
-and keeps waiting. A module that loads successfully and then leaks a
-reference like this cannot be unloaded either, where rmmod returns
--EWOULDBLOCK. A dependent load waiting for a symbol from the failed
-module does not wait indefinitely: resolve_symbol_wait() gives up after
-30 seconds, so a long drain shows up as that error.
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
 
-The missing check predates the git history, so there is no Fixes: tag.
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
 
-Link: https://lore.kernel.org/linux-modules/85cb4573-32dd-44fd-a034-12372a362aa0@linux.ibm.com/
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
----
-Changes in v3:
-- Drain the references before the GOING notifier chain, klp_module_going()
-  and ftrace_release_mod(), the order try_stop_module() establishes on the
-  unload path. kprobes, SRCU, livepatch and ftrace teardown run there and
-  assume no task is still executing module code. v2 drained after the
-  notifiers so that a consumer torn down there could drop its reference
-  first, but such a consumer would already hold up try_stop_module() and
-  make rmmod fail with -EWOULDBLOCK before the notifiers run.
-- Poll the count instead of waking it from module_put(). module_put() runs
-  with interrupts disabled under a raw spinlock from the clockevents
-  path, where a regular wait queue cannot be used, and the rare failure
-  path adds no wake-up cost to that hot path; a reference still held
-  after 10 seconds is reported once.
-- Log when a reference held past the 10 second warning finally drains,
-  so a slow but legitimate holder is distinguishable from a leak.
-- Drop the early module_wq wake. Waking while the module is still listed
-  in MODULE_STATE_GOING makes resolve_symbol_wait() return -ENOENT for a
-  symbol it found, which bypasses the weak-symbol fallback in
-  simplify_symbols(). A duplicate load that was already waiting on
-  module_wq now sleeps until the trailing wake-up; one that arrives
-  during the drain sees MODULE_STATE_GOING and returns -EBUSY through
-  module_patient_check_exists().
-- Keep the idempotent completion before the drain.
-- Follows the reply to Petr's review of v1 (Link). The three answers still
-  stand: struct module is unchanged, module_put() takes no part in the
-  drain, and duplicate finit_module() loads are completed before the wait.
-  Only the wait queue named in that reply is replaced by the poll above.
-- Note that the trace_module_put() window between the decrement and its
-  use of mod->name is unchanged and also present on the unload path.
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
 
-Changes in v2:
-- Use a global wait queue instead of a completion in struct module. The
-  new wake-up path in module_put() touches no module memory, so it
-  cannot race with free_module() reached through delete_module().
-- Drop the base reference and wait on the raw count. try_module_get()
-  then fails once the count reaches zero, so a racing getter cannot
-  resurrect the module, and module_put() wakes only on the last
-  reference. module_refcount() reports one less than the held
-  references until the module is freed.
-- Release duplicate and idempotent loads before the wait, and keep the
-  trailing module_wq wake-up so a loader that finds the module UNFORMED
-  during free_module() is not left asleep.
-- Make idempotent_complete() a no-op on the second call for the same
-  request, so entries from a newer finit_module() during the wait are
-  left alone.
-- A load of the same name that starts during the wait now fails with
-  -EBUSY instead of blocking; callers retry it.
-- No change to ref_module(): strong_try_module_get() already refuses
-  MODULE_STATE_COMING, so a failed init cannot be pinned through a
-  module dependency.
-- Without CONFIG_MODULE_UNLOAD there are no reference counts and nothing
-  to drain; the wait is compiled out. The wait is not interruptible,
-  since after the base reference is gone nothing else can free the
-  module.
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
 
- kernel/module/main.c |   77 +++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 70 insertions(+), 7 deletions(-)
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..92f84d9965b1 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -29,6 +29,8 @@
- #include <linux/rcupdate.h>
- #include <linux/capability.h>
- #include <linux/cpu.h>
-+#include <linux/delay.h>
-+#include <linux/jiffies.h>
- #include <linux/moduleparam.h>
- #include <linux/errno.h>
- #include <linux/err.h>
-@@ -3095,13 +3097,17 @@ void flush_module_init_free_work(void)
- static bool async_probe;
- module_param(async_probe, bool, 0644);
- 
-+struct idempotent;
-+
-+static int idempotent_complete(struct idempotent *u, int ret);
-+
- /*
-  * This is where the real work happens.
-  *
-  * Keep it uninlined to provide a reliable breakpoint target, e.g. for the gdb
-  * helper command 'lx-symbols'.
-  */
--static noinline int do_init_module(struct module *mod)
-+static noinline int do_init_module(struct module *mod, struct idempotent *idem)
- {
- 	int ret = 0;
- 	struct mod_initfree *freeinit;
-@@ -3229,6 +3235,52 @@ static noinline int do_init_module(struct module *mod)
- 	mod->state = MODULE_STATE_GOING;
- 	synchronize_rcu();
- 	module_put(mod);
-+
-+	/*
-+	 * Release idempotent loads before waiting below, so a failed init
-+	 * delays only the task that ran it.
-+	 */
-+	if (idem)
-+		idempotent_complete(idem, ret);
-+
-+#ifdef CONFIG_MODULE_UNLOAD
-+	/*
-+	 * The state change refuses new references. Dropping the base
-+	 * reference lets the count reach zero, so a getter that raced the
-+	 * state change is either counted and waited for here, or finds
-+	 * zero. Wait for the remaining references to go before the GOING
-+	 * teardown, which assumes that no reference is held, as
-+	 * try_stop_module() guarantees on the unload path. Until then
-+	 * module_refcount() reports one less than the references held.
-+	 *
-+	 * module_put() can run under a raw spinlock with interrupts
-+	 * disabled, so a regular wait queue cannot be used and the rare
-+	 * failure path should not add a wake-up to that hot path. Poll the
-+	 * count instead, and warn once if a reference is still held after
-+	 * 10 seconds.
-+	 *
-+	 * A negative count means the module dropped a reference it never
-+	 * took; puts are no-ops on it, so waiting for it would never end.
-+	 */
-+	if (atomic_sub_return(MODULE_REF_BASE, &mod->refcnt) > 0) {
-+		unsigned long start = jiffies;
-+		unsigned long warn_at = start + msecs_to_jiffies(10 * 1000);
-+		bool warned = false;
-+		int refs;
-+
-+		while ((refs = atomic_read(&mod->refcnt)) > 0) {
-+			if (!warned && time_after(jiffies, warn_at)) {
-+				pr_warn("%s: init failed but %d reference(s) are still held after 10s\n",
-+					mod->name, refs);
-+				warned = true;
-+			}
-+			msleep(20);
-+		}
-+		if (warned)
-+			pr_info("%s: init failed, references drained after %lu s\n",
-+				mod->name, (jiffies - start) / HZ);
-+	}
-+#endif
- 	blocking_notifier_call_chain(&module_notify_list,
- 				     MODULE_STATE_GOING, mod);
- 	klp_module_going(mod);
-@@ -3450,7 +3498,7 @@ static int early_mod_check(struct load_info *info, int flags)
-  * zero, and we rely on this for optional sections.
-  */
- static int load_module(struct load_info *info, const char __user *uargs,
--		       int flags)
-+		       int flags, struct idempotent *idem)
- {
- 	struct module *mod;
- 	bool module_allocated = false;
-@@ -3610,7 +3658,7 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	/* Done! */
- 	trace_module_load(mod);
- 
--	return do_init_module(mod);
-+	return do_init_module(mod, idem);
- 
-  livepatch_cleanup:
- 	if (is_livepatch_module(mod))
-@@ -3687,7 +3735,7 @@ SYSCALL_DEFINE3(init_module, void __user *, umod,
- 		return err;
- 	}
- 
--	return load_module(&info, uargs, 0);
-+	return load_module(&info, uargs, 0, NULL);
- }
- 
- struct idempotent {
-@@ -3695,6 +3743,7 @@ struct idempotent {
- 	struct hlist_node entry;
- 	struct completion complete;
- 	int ret;
-+	bool completed;
- };
- 
- #define IDEM_HASH_BITS 8
-@@ -3710,6 +3759,7 @@ static bool idempotent(struct idempotent *u, const void *cookie)
- 
- 	u->ret = -EINTR;
- 	u->cookie = cookie;
-+	u->completed = false;
- 	init_completion(&u->complete);
- 
- 	spin_lock(&idem_lock);
-@@ -3731,6 +3781,9 @@ static bool idempotent(struct idempotent *u, const void *cookie)
-  * up completing the operation. We now need to walk the list,
-  * remove everybody - which includes ourselves - fill in the return
-  * value, and then complete the operation.
-+ *
-+ * Only the first call for a request walks the list, so entries of a
-+ * newer request for the same file are left alone.
-  */
- static int idempotent_complete(struct idempotent *u, int ret)
- {
-@@ -3741,6 +3794,10 @@ static int idempotent_complete(struct idempotent *u, int ret)
- 	struct idempotent *pos;
- 
- 	spin_lock(&idem_lock);
-+	if (u->completed)
-+		goto out;
-+	u->completed = true;
-+
- 	hlist_for_each_entry_safe(pos, next, head, entry) {
- 		if (pos->cookie != cookie)
- 			continue;
-@@ -3748,6 +3805,7 @@ static int idempotent_complete(struct idempotent *u, int ret)
- 		pos->ret = ret;
- 		complete(&pos->complete);
- 	}
-+out:
- 	spin_unlock(&idem_lock);
- 	return ret;
- }
-@@ -3774,7 +3832,8 @@ static int idempotent_wait_for_completion(struct idempotent *u)
- 	return u->ret;
- }
- 
--static int init_module_from_file(struct file *f, const char __user * uargs, int flags)
-+static int init_module_from_file(struct file *f, const char __user *uargs, int flags,
-+				 struct idempotent *idem)
- {
- 	bool compressed = !!(flags & MODULE_INIT_COMPRESSED_FILE);
- 	struct load_info info = { };
-@@ -3810,7 +3869,7 @@ static int init_module_from_file(struct file *f, const char __user * uargs, int
- 		info.len = len;
- 	}
- 
--	return load_module(&info, uargs, flags);
-+	return load_module(&info, uargs, flags, idem);
- }
- 
- static int idempotent_init_module(struct file *f, const char __user * uargs, int flags)
-@@ -3822,7 +3881,7 @@ static int idempotent_init_module(struct file *f, const char __user * uargs, int
- 
- 	/* Are we the winners of the race and get to do this? */
- 	if (!idempotent(&idem, file_inode(f))) {
--		int ret = init_module_from_file(f, uargs, flags);
-+		int ret = init_module_from_file(f, uargs, flags, &idem);
- 		return idempotent_complete(&idem, ret);
- 	}
- 
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
+
+
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
+
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
+
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
+
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 -- 
-2.50.1 (Apple Git-155)
-
+2.47.3
