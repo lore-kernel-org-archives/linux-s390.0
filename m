@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388053;
-	b=VZ1Lj9DtWd3ikvn/hoiOzQA5XuY6UoCyTIpgKRjnya38WtxB24VpkfWxZY/KDlh534xy
-	 i403m6Ol9IUyRQvRwinsUVjOU4CzmT2xefAWiNPYm0HEaU3Lsm6VeslyjGBgUDfCeAerm
-	 NUCVV+jSK9DoxlvprafAD6SN7KO/2KH/NIn/xB547BwJW4jmlzzW7r0PEDtmg7USEDmDm
-	 6luZjbjJ1c/cYcw+F5L4PR8V8eMQ4gdpCjwl/U2ZD5V5ylUgssxi+CCb/wy1fOKSDKqFm
-	 0biVy9boHTvORdAxfrP7K2LXHnLSzPR0GcKNnHXpcxHuaE/jITl15NwUJnB1qXELM7Q==
+	t=1796388052;
+	b=sHV3JwNoh3eggNDDm8cD/+vEY0TgNqCNZAknIcbG2ABZ61nliphuxtWvDhjqAvv3uwiz
+	 Z9IZDfrnM+XmXKN8L00Y6IUvnEdLMPS5HbP40mjNScyu0tmICjUged0MNsQ3h2BpqE7o9
+	 m5ZDOr2rx9wDwHfgz8oQ1fZZYdqgLd77NOJop0MJ2Ge3sSBHSE4pw+8H8WqAK3KOqwwaR
+	 ZefLaLO929+2pQnkwmVlVt3aqtqNYoddZ+uCQkmHg+8k3yiI1gkuW5mZL9hGCv7a9NmBf
+	 rA4JFOCe6SXD9r7I2iR3dfY67nwlylgpZuS3L/o98kX5XrGE2piMIbSklsdpMRmPm+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388052;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kEiWuLk27XD8hqbaEFmoaL7SAQqplDn0wLw8I3cs8YU=;
-	b=d2WqZ8QZRz3PMWoCC+JdX9mHGXSFAnLMoF5ukkDIOaqdl/wN/JeV4CDj79Bqe82FH2DO
-	 1xs7jL20g/WvCcoT2v2tbsletbPQnTHkr6MlQOqgXJwn43n7fjZD/aA+SF6bg+f4jUNwB
-	 7SroeFHB5qpAMg00gHzhvxsH/kwBZyNVN9rcc/cmY+r3BZEz8xbJ4H1jGgb1pH1ZvpM4Q
-	 3/8b+eCinm443Z6wS94UfVhYr5+brF94XXkv9kbYlCroIVDkQaiOEytdrMiTIw8DpukSY
-	 1mPs2hH3yyjjga9/nJ2siWyf3T2271JjULtgh4QqzjNsxiduSR9r6PdDsLPejEh9VKA==
+	bh=PoUzVEKrZxUzftdV5r8wtHIcXzt4P/bPv3pfYLBU84A=;
+	b=StfyHawhlvrGSniBsEY2ZnrQNaUQLJlcPsuP7e+IX6H93y2Zq/6D3wLz3CD8A0HX0jJ8
+	 GCNYsd5cO62CvsVI8VWZ98aRkTWcVWFLltwnfqHVqrBiGyX0D2GZw5yKU4tUpU88SJwJg
+	 cxzo4nJFJnqxwQ7FbdS9CmNKO4VIKEoA4keaWAhA1VFlX+qM663DybBG8GREKyMXH+ilQ
+	 ZdPf7aabPXeKm3Z6VqYoQNgx9yCN/5jpS50JsOBGCMDoltNQJCr7jeaIDsuCYd0QaDi8N
+	 fGuNzqjYrfmdSQQl79V7CO6glKm+xJOM48JXF9zHyi3nnps6vulWQJ8WwJSjQdYpEuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btfJBArj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSoe13JF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37528606A32C;
-	Fri,  4 Dec 2026 12:40:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btfJBArj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DDD1F00897;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242C5606A322;
 	Fri,  4 Dec 2026 12:40:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSoe13JF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48DBF1F00934;
+	Fri,  4 Dec 2026 12:40:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388052;
-	bh=kEiWuLk27XD8hqbaEFmoaL7SAQqplDn0wLw8I3cs8YU=;
+	s=k20260515; t=1796388051;
+	bh=PoUzVEKrZxUzftdV5r8wtHIcXzt4P/bPv3pfYLBU84A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=btfJBArjy7TKd/KwsstgQuWpLii4yiaIQUOAuJbppdsGa2DXIXhYSZyYRHKMOKG5D
-	 qcqDnfeqi8eyARXKqbdTTfeqEBTupji8UwR0o4cuPVz7NMNmM31Eh5jgoyety76S8i
-	 u5FmIxS9ALO9F1UPW21C6HlG7oYiocgDvTBgfy1WuAW1CVkPLXXOcg+tBmrC6c5CEo
-	 mVOett0aOMg3/ERywgD291BC15L7few0XqIzvqc6vB7y2yAm8qJRr3Ygk8b1tFy53W
-	 a7lq1GatE3/uZmBwV+O4U6+1fiZNzcUGhkVLAATFFBZk4CroLNah/ptZeEidDJzCDK
-	 i9ll7rMY++3ag==
-Message-ID: <sashiko-outbox-249825@kernel.org>
+	b=SSoe13JFxdgInrdpxrf1Q9httmUuWYJavHgTOCiEwFLnLBlugPLiewt7+wfiEaS9p
+	 YKA9tgLflvVyWW8GMoFy2HXd6Qm13dnK+alSVjsk7c2Uz9oVJvie7SsBBcjCnNP+ik
+	 xyycRRNVWm7JsNVuGGStPqpuw6wcNXZrH6tNV6RlrtPIuRSaHP/nq7ImJd3zRqhNbJ
+	 1QVkCqTJZl/0v6Hz3Ab+cSMp6wUa+t1qj/ejYiwmK4WZV2p4Atlmeye9t5dRft60mo
+	 vqegTSPgFelbE/D4fvlWNUSUHUiMEYAN3KKsh+HZ0HWJ0WXCasAghPjVUPcJ4a3/nz
+	 nLAy78PCtCccg==
+Message-ID: <sashiko-outbox-249824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 00/10] s390: Host interrupt handling for SAE guests
+Subject: Re: [PATCH 04/10] s390/irq: Add kvm_exit callback for arm-on-s390
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Grapentin" <gra@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
 References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:40:52 +0000
+Date: Fri, 04 Dec 2026 12:40:49 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,29 +62,69 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 10-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] s390/irq: unchecked NULL callback call in do_io_irq() and
+  do_ext_irq()
+--
 
-- Patches 3 and 6: no issues found.
-- Patch 1 ("s390/sae: Prepare handling host interrupts during SA..."): 1
-  potential issue (1 Medium)
-- Patch 2 ("s390/sae: Add sae_entry and sae_exit symbols"): 1 potential
-  issue (1 Low)
-- Patch 4 ("s390/irq: Add kvm_exit callback for arm-on-s390"): 1
-  potential issue (1 Medium)
-- Patch 5 ("KVM: s390: arm64: Enable host irq"): 1 potential issue (1
-  Low)
-- Patch 7 ("s390/nmi: Handle MCCKs for SAE guests"): 1 potential issue
-  (1 Low)
-- Patch 8 ("KVM: s390: arm64: Enable SError injection"): 1 potential
-  issue (1 Low)
-- Patch 9 ("KVM: s390: arm64: Enable mcck forwarding"): 2 potential
-  issues (1 Medium, 1 Low)
-- Patch 10 ("s390/perf: Recognize SAE guests"): 1 potential issue (1
-  High)
+commit e528519193b93752293d4af6e726617d00f21faf
+Author: Sven Schnelle <svens@linux.ibm.com>
 
-Detailed reviews have been sent as separate replies to patches 1, 2, 4,
-5, and 7-10.
+s390/irq: Add kvm_exit callback for arm-on-s390
+
+This commit tracks SAE guest execution in thread_info.guest, redirects
+host external and I/O interrupts during SAE to sae_exit, and invokes a
+new kvm_s390_arm64_vcpu_exit callback from do_io_irq() and do_ext_irq().
+
+> diff --git a/arch/s390/kernel/irq.c b/arch/s390/kernel/irq.c
+> index 8f21bea349a65..4cc30ae637943 100644
+> --- a/arch/s390/kernel/irq.c
+> +++ b/arch/s390/kernel/irq.c
+> @@ -142,6 +142,9 @@ static int irq_pending(struct pt_regs *regs)
+>  	return CC_TRANSFORM(cc);
+>  }
+> =20
+> +void (*kvm_s390_arm64_vcpu_exit)(unsigned long vcpu);
+> +EXPORT_SYMBOL_FOR_MODULES(kvm_s390_arm64_vcpu_exit, "kvm_arm64");
+> +
+>  void noinstr do_io_irq(struct pt_regs *regs)
+>  {
+>  	struct pt_regs *old_regs;
+> @@ -163,6 +166,9 @@ void noinstr do_io_irq(struct pt_regs *regs)
+>  			current->thread.last_break =3D regs->last_break;
+>  	}
+> =20
+> +	if (test_pt_regs_flag(regs, PIF_GUEST_SAE))
+> +		kvm_s390_arm64_vcpu_exit(regs->sae_vcpu);
+> +
+>  	if (from_idle)
+>  		account_idle_time_irq();
+> =20
+> @@ -204,6 +210,9 @@ void noinstr do_ext_irq(struct pt_regs *regs)
+>  			current->thread.last_break =3D regs->last_break;
+>  	}
+> =20
+> +	if (test_pt_regs_flag(regs, PIF_GUEST_SAE))
+> +		kvm_s390_arm64_vcpu_exit(regs->sae_vcpu);
+> +
+>  	regs->int_code =3D get_lowcore()->ext_int_code_addr;
+>  	regs->int_parm =3D get_lowcore()->ext_params;
+>  	regs->int_parm_long =3D get_lowcore()->ext_params2;
+
+[Severity: Medium]
+Can do_io_irq() and do_ext_irq() call kvm_s390_arm64_vcpu_exit while it
+is still NULL at this commit?
+
+arm_vcpu_enter_exit() already invokes sae(), and this patch sets
+TI_GUEST_SAE and _PIF_GUEST_SAE before anything assigns
+kvm_s390_arm64_vcpu_exit.  A host timer or I/O interrupt during SAE
+execution will dereference NULL in hardirq context and break git bisect.
+
+Commit "KVM: s390: arm64: Enable host irq" registers the callback later
+in the series, so checking kvm_s390_arm64_vcpu_exit for NULL here would
+keep this commit bisectable.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-host-irq-v=
-1-0-a8387ee8a380@linux.ibm.com
+1-0-a8387ee8a380@linux.ibm.com?part=3D4
