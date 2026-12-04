@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387657;
-	b=v8WSkiHhednPqL8pITYBiDqbhAe6A7tKdF9CPT62zwboKeAllqz/AtdYpBaiz8gDFjZZ
-	 yzA88utcduVpKp+XcFEvGOXcj5Y+0+RbsuCVZnJb34Bjwb0Km2lIjLQSA6lMMWYh4GnP/
-	 O23mfhFsB1jpMqe2gyyZNNa/WtytHRDbvs31VUZ3sTe0+3Z1DPhSht6hB7Pl3v7e8TLFn
-	 9ZXqK0AwrWcWROfy1NYRXgnPVM3sRuj03gAqjXzHXfr4RZUtNB6f8agOWHq+Hoy8KLY0S
-	 os15VhU98zN9dqUJPAopvhA4EzGWZnutV79TQWTzJBFQcMT2C1+aDW+h5wKpSCdx1Jg==
+	t=1796387702;
+	b=LqPpvLtrlK4Fuhi+pzM3symHHqONuFDgz0uVrF7I4iopt4792hj/7/pzPjP1AIvZFziJ
+	 H8LA3PE+21Oc3oGYBlCsll2ttIvHXlMQbmKAT2qWwJ++Fm4Buqz7FX96+lXUCHEqp6iuF
+	 7Z59jwLTmjES7Iw41dZx6Tq/mbmydqzKMxQSTNChTyzc4NYc5QVPCCwxLgY2iMI5GqS9D
+	 yjmg9Ct0jOofpwxzkpvsq+o2YUAtoHUSrB1klE2eqU0MQvPYCYLnoEAzEu1/n7SlmsEiF
+	 WQrRZHxntqhHkUwVoTKmLZcwLRZjGMrRnOXJXBulIOAHPx9Pzn6RcYAiBVDQfLnxrWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387702;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tADwtZqEApPmFuJaE/YfeH4b637M5xzSzvmAImXoQlc=;
-	b=A6X3SHmNH+GD7nuhqzjnuwCx+48BGLm3rzN6RjcKQD05z+2k+C3AvG5sWLjpco7ewYbe
-	 dRxxvxfVVvBnhRWWXnQprtWpfngEF4MtnwRj2mS2FT49FF9L4I/eMP/wliUmhjY2UjCLd
-	 mziHh4+hhdfQuD7tB3oYJpMcNLK+zynKlTD34gsA4axBB3KOrzIog8jUKnRLvfUCz4RM1
-	 HPmGNF7bCqKJ6nnEk9K3An6oxyu0EBXcqdvFMM+QUSdrxfITdas9JVXzx3Ih+BJXTPV41
-	 6hVsHSc+D+K4+hos3e8MohNThMjb2Aq+6WumH9ER8wgb8NvIirJe5hxEBO9tKxbhBJw==
+	bh=+aO18kfzEO58ru4bcRe7FRndxv35Aun1/fIP9TWdof0=;
+	b=c9jepP7JzsKUJ6u14Eg50Km+31Z0eEfLag+19KQlYBdu4p5L59L+cJrhuXDtsvGbie5R
+	 omdySPFbAsHaCN2uJfkTP+6Qj4FL+Br7WGiIueVW2p8/JZ8ViJXzemHq3BFJcx/MQ6Lsw
+	 UKvY87Uzn3UEg6B3rEntC/Fy9ABXMyXHF8UAGXk0MZ7vkICOHW0fsoATZSZ/TcC0R88Bm
+	 DCNVXCGBrj5CWpA/K8EBF9rLnwefmJCu8S+SfzYELhP4wbghoQbJt7Rzzq3vUBhpGWMkc
+	 H8szEH2w3SxaOtgOKOnOk3OPf6PSfE0D8G6R2HyFM2OJx3VcSldajc/eyHOTfxJ+Arg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHi2d50D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8s33MkA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18AD606A32C;
-	Fri,  4 Dec 2026 12:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3738C606A322;
+	Fri,  4 Dec 2026 12:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHi2d50D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8251F000C2;
-	Fri,  4 Dec 2026 12:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8s33MkA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E651F000C2;
+	Fri,  4 Dec 2026 12:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387657;
-	bh=tADwtZqEApPmFuJaE/YfeH4b637M5xzSzvmAImXoQlc=;
+	s=k20260515; t=1796387702;
+	bh=+aO18kfzEO58ru4bcRe7FRndxv35Aun1/fIP9TWdof0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eHi2d50DGpbnfImAdzDI4UCIW1PhMJi3JthwlQTSWezroVCwqz5eQGz9/atT42TVx
-	 UqhVD2DIt6Rtxm/Qe8aj2jgUVH7qv2Vnr7R9jQaOKaz5CL7rYNtx6Bkodz5TkhzD+u
-	 oqDZH6yU1xdstCcMFwUyvJ1OIilOcLZGhC05yDXIVsdnBIlbfjbjAPm5Zz2A2ZR1X6
-	 n5QWRHbys6hSc4bwZsqy56s9ufpZecwYNc79GpJ5v/m+sXRbpEVvlVvPxUSIVcncNd
-	 u5wiQT9UfCTxPDkpjAGbEPRS20CjNkkOspdNwz94sSqCLLr6R1e72P0PgThxNrsdlq
-	 5peX13AiYRk1A==
-Message-ID: <sashiko-outbox-249807@kernel.org>
+	b=K8s33MkAipIzazwReq9qYxe7NhBJnwvWa+7wq6WUCC7lbkjjwQ1sxzWAcXMrhD8MS
+	 NZWhFyU/UOMlcZQzAeq0GfVzvLUyD7v6krJKiYfeinlMxQep4BMG76sltbpJK/jEww
+	 BV2JtUJc2Bqjp/Tj1y7C5ktKGGUetNHLTwJinI6nYEK2vulxfdY2ekl7ar/Kfn7DB1
+	 eFKsxCiNd7ZSMeD8ym2DNFSADWGEk3cl0SezPZIS53ssUZqdARVdMolVEfDePayDQA
+	 TzGzRNLf3ytY0W0IZoL3Iq8HWuL+ycuNDJJA8SfIE/L3PP04vIENrFIeDWKz1FL/QP
+	 gHJPE/wlwXuEA==
+Message-ID: <sashiko-outbox-249811@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/10] KVM: s390: arm64: Enable SError injection
+Subject: Re: [PATCH 05/10] KVM: s390: arm64: Enable host irq
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Grapentin" <gra@linux.ibm.com>
 Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-8-a8387ee8a380@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-5-a8387ee8a380@linux.ibm.com>
 References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-8-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-5-a8387ee8a380@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:34:16 +0000
+Date: Fri, 04 Dec 2026 12:35:01 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -64,50 +64,51 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: s390: arm64: missing Return doc in kvm_inject_serror_esr()
+- [Low] KVM: s390: arm64: unmarked read of vcpu->mode in
+  kvm_arch_vcpu_ioctl_run()
 --
 
-commit 6ed9dfe85ab1085bc1d412968b2749877826595b
-Author: Steffen Eiden <seiden@linux.ibm.com>
+commit cd099a1f6eb2106dc6e363b5d88e5f2fb9f40c3e
+Author: Sven Schnelle <svens@linux.ibm.com>
 
-KVM: s390: arm64: Enable SError injection
+KVM: s390: arm64: Enable host irq
 
-This commit adds kvm_inject_serror_esr() to inject a virtual SError into
-an arm64 guest on s390 and re-syncs HCR_EL2.VSE on SAE exit.
+This commit registers a KVM callback to set vcpu->mode to OUTSIDE_GUEST_MODE
+when a host interrupt exits a guest, and updates kvm_arch_vcpu_ioctl_run() =
+to
+call it if the vCPU is not already in OUTSIDE_GUEST_MODE.
 
-> diff --git a/arch/s390/kvm/arm64/inject_fault.c b/arch/s390/kvm/arm64/inj=
-ect_fault.c
-> index 33f40c5188c98..82c924c45a816 100644
-> --- a/arch/s390/kvm/arm64/inject_fault.c
-> +++ b/arch/s390/kvm/arm64/inject_fault.c
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index 547f77be7e3cb..cc8453bd820c6 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
 
 [ ... ]
 
-> @@ -80,3 +81,17 @@ void kvm_inject_sync(struct kvm_vcpu *vcpu, u64 esr)
->  	pend_sync_exception(vcpu);
->  	vcpu_write_sys_reg(vcpu, esr, ESR_EL1);
->  }
-> +
-> +/**
-> + * kvm_inject_serror_esr() - inject a virtual SError into the guest
-> + * @vcpu: The vCPU in which to inject the SError
-> + * @esr: The ESR ISS value describing the SError
-> + */
-> +int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
-> +{
-> +	lockdep_assert_held(&vcpu->mutex);
-> +
-> +	vcpu_write_host_sys_reg(vcpu, esr & ESR_ELx_ISS_MASK, SYS_VSESR_EL2);
-> +	vcpu->arch.hcr_el2 |=3D HCR_EL2_VSE;
-> +	return 1;
-> +}
+> @@ -517,7 +525,8 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+>  		vcpu->arch.ctxt.elr_el1 =3D _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
+>  		vcpu->arch.ctxt.spsr_el1 =3D _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
+> =20
+> -		vcpu->mode =3D OUTSIDE_GUEST_MODE;
+> +		if (vcpu->mode !=3D OUTSIDE_GUEST_MODE)
+> +			kvm_sae_exit_handler((unsigned long)vcpu);
+>  		vcpu->stat.exits++;
+> =20
+>  		local_irq_enable();
 
 [Severity: Low]
-Should this kernel-doc comment include a Return: section?  Since
-kvm_inject_serror_esr() returns int (always 1), omitting it triggers a
-kernel-doc warning under make W=3D2 (kernel-doc -Wall) and leaves the
-return value convention undocumented.
+Can this unmarked read of vcpu->mode trigger a KCSAN data-race report?
+
+After a synchronous guest exit without a host interrupt, vcpu->mode is still
+IN_GUEST_MODE.  Concurrently, another CPU can run kvm_flush_remote_tlbs() ->
+kvm_make_all_cpus_request() -> kvm_vcpu_exiting_guest_mode(), updating
+vcpu->mode from IN_GUEST_MODE to EXITING_GUEST_MODE via cmpxchg().
+
+On s390 kernels built with CONFIG_KCSAN, racing this plain load against that
+cmpxchg() produces a data-race splat.  Using READ_ONCE(vcpu->mode) or calli=
+ng
+kvm_sae_exit_handler() unconditionally avoids the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-host-irq-v=
-1-0-a8387ee8a380@linux.ibm.com?part=3D8
+1-0-a8387ee8a380@linux.ibm.com?part=3D5
