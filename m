@@ -1,109 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381277;
-	b=vKatQxwWhfEFDopYQdToqGJ7TWG6h94RyKKFGMqYyN6xMn6sqpaV5egAs35HTDPZJOXH
-	 GHAmDDMC7LUsl5lDfrTSmzWG1SwcTA878V7J4dzx9hSKEF54BnskeSlolUFwTLPfs/O2f
-	 v8rjnb3PlYSL06KgxiemVHjAZVNDNUcZvqLsz27TDr8gHRLeBi13vzVcpUnP4/uJu/MWt
-	 KbJJ+OeTxb6XmUCSQiPouA6Qc+eiSGhTVJy5IvBJjAjqagyMnKrGnJ+c6hbvlA0dlYDzY
-	 1ZunX/nroZZ3T2RFh2/8rIdR/SjiHbCZplHQ7s3YLGipqoYO7i+j5KTJbwDer8egNbA==
+	t=1796381279;
+	b=CwVVXjhp3ig2FOVMoeXy1x8sOPYgeEN+W49csD5fiRde6m77cCyIpXiTx+v9tDgQsSJU
+	 3UM029sWUN84zf27RImgi0gf+WhKs8JXwE9yEPjra9qgby75ybB141zUVn00aJMTkQfUL
+	 W2wtk3QZjb5Df5265N+Ku3scyq+A+nasDJKm2tRXhwr7Q1tsH9Q/NKMVVvGS56KX3qt61
+	 Nxi7RX5tYUnW5PNQwYVtOT12lcL0Jqjrn77XRNOUwLRYJQ2i0+y9ullh+0RtQW1tNqSn7
+	 aeuxSggra8ZmdUJEn0pMmTY22k+zYQFbBbnrlIxgwx1CvRhhxPYkBavjL3ScEjsHmEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=qqMQCszeOfkWPKi78pyniFZ65t+nZ7WZJGxs0Vm7QeI=;
-	b=Q/gy3fwNXeWKfpqPwekjGYWLVbn5W54UfkuVepl5wbWW3hOtVBcJF0RYzRMWHsPEJw0M
-	 mEZnsmbO9dDb6wMyxZFklXfGt8xYZkPv7RB9i3qpGVdSnuTqTP3td7f8axNcmEQBegavR
-	 0BVN+XtzFbHZwp4mSFpoFqfkt5WX8UU/cogRO/EQx5+MUOnGdEg7CResC8J82M0fqTleG
-	 +t2UAS2cu11lsBwBhH8OfAvBPVdeF0bzVb42uIYiMf9FwgtxuuJtXoM8oA5a69qGoC3yl
-	 DGyW89d5av1g8eusfX/zRIkWHdDYMaDBLk/MIpvSGVienMRPAeToQufp3N6tjQuDXsw==
+	bh=IKNnHWMLDNxJ1nvg2uHHEWoK9mM4Jp01+31pF4btJYg=;
+	b=Ro2JSZjK0gPS4ZOIKbZPAK0nGRJSpWrYOPRuyyXb2o/8Ha1U54ZCyOfTiVOlQp7MInIY
+	 RC66rDjDuLmWfVpr4iYAcuzGsaLaAYfLLRBw4lGZkOxDUyk2UY4SJvPD6l+ZIXZN57MSl
+	 DXwqrVZXFnxtQQJUDISZF57SWw/aRgi0Ky9QWu6A+8d6VQsq8Dmi9xv162v0D6ycEfv/x
+	 5ufdCdcUgziylJ9Q4CMX67O1fqt3VX3hhUT0+80gHTlkrKKgy3ZM/dmGNKHMgaebccMZV
+	 hMoUqvk+MFnrqYAEjZg0yqEfVvEuNCOq8NlMrHUqdVVZvpkMvdzED+/RnV+I4uJfedQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GvwOIm64;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nEBRLAqi;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E6F606A687
-	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 10:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E6F606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF827606A334
+	for <linux-s390@vger.kernel.org>; Fri,  4 Dec 2026 10:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF827606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GvwOIm64
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a9be758734so677833f8f.1
-        for <linux-s390@vger.kernel.org>; Fri, 04 Dec 2026 02:47:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nEBRLAqi
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a358881793so348272f8f.0
+        for <linux-s390@vger.kernel.org>; Fri, 04 Dec 2026 02:47:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381276; x=1796986076; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796381277; x=1796986077; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qqMQCszeOfkWPKi78pyniFZ65t+nZ7WZJGxs0Vm7QeI=;
-        b=GvwOIm64W9XX+72CCEmJ7ynE1qkorm4PlE63+YdETGypdFFVe9CS+M0Sq9in5jhkdG
-         +qr39yCdsa+8Yle1iJjQZSo7a54RE4Iflzxdwlrj99jdvSyVkf4O8MvI59C1Z//5My57
-         YUacp/EQAP9SBAFhMjJse6QwdLbzC+4xu0UhTwhDUUNKJ1ThmjHc962aQMrf16N1Riqx
-         Zx+Pxdkw0CkdPQiDAwMTQDcZ4s6zMRCisGrybedxiQg67++GzyJ2sXtgfV912q7G3RtF
-         2FLg06LkJWMxOXs0kEp9nJ4Jsg399bfAE3xiarNTLYM2AXvMc50LzDzssV5yTZ6PHovm
-         vvfw==
+        bh=IKNnHWMLDNxJ1nvg2uHHEWoK9mM4Jp01+31pF4btJYg=;
+        b=nEBRLAqiCFWWHoDdiW6nSg4tiwU5LclrrpDVITfoeerjz0ibTKy9h5Y5fM5xTI24ii
+         Plg6wUQMBevDHk+TD8vyKwiro8t/4yezQKb2wEuCe3e/5y/CUPeNQAsdEj4uA+aM+aFJ
+         PwmZPJM+21KvvX7RMYw/tKYF9pvsTNFqAHzQx/ej/rCOj51oJiy6zzfSh6AAnpD4LwGP
+         +be6wZikT1B0zGoVcskghTZ6T83RoSMw512AN7JVPLuzE6gokFjP4paoq//eXSPMlzkP
+         6rFiT/A2a1/I2jvAfY9Od4dLpXVaRc69fJCH18WFZrzUvWuGpagJVdm+grli9RE3P9AL
+         KYbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381276; x=1796986076;
+        d=1e100.net; s=20260707; t=1796381277; x=1796986077;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qqMQCszeOfkWPKi78pyniFZ65t+nZ7WZJGxs0Vm7QeI=;
-        b=dlYg6Epgv9A7eOyt5ugLoN61DnZY9HqOHUl+T/NIdxnDmqFd7bTiJtlfytQoB2/eNM
-         R82i4XIwva/UddQmFYbCriZfQUTqdCo+Gpd+n2sHUHcrBMwMD+6AJBKNCC0qeDSZVPep
-         SlOlrvrU3wjjhuITgaN7s7kU+BFWqG0gHYNlO6PoQFO14ViY9JqOPAkSHobOq0G5BA6k
-         Kjh+hn+FeVSng4GkUpZfG/fTW+4d1ATuVQ+yCsKw4hNm3T4LnvVhuzQ/qWJE4NI5+bXV
-         AUgGlLm7DFQ5bXcLE9kklX/UZDS3dmtvC7NyE6pEXdupyxFGGNVuNaNCm6SRGLd2XgTW
-         9arA==
-X-Forwarded-Encrypted: i=1; AL+hErGJ2AQkAFR0pQH4Xa0yiD1vu5ngDy9yg25ksAVS+/E5rcKKa7J3nQwqqKrSXC+EZKzdagA6qmJSOHnh@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hpoCGQorsFeq/LyjVLdG+uGbTZgHagk548vbQ1Qnzdxy6gEqw
-	QV7HEMREiWiFYV4M1zsp4U4p77e4u5i6v+/5tdiS6uNQq/BVtfEUM5eTbPc/GEj3mM0=
-X-Gm-Gg: AZFdTZdpG3toP2AAMajBn7Ujvy2+AXyGLW6nqsrEhW74GsbD4aRcqK3+SPzxcKjaLNj
-	4z0f9RcXYNpgJNMrVcJPJtwPsCCQuMGyPiJsLVy/wVwdVhRARUAkJI0m1yQ9DcsRNpCUMIiNjXW
-	rZ4PkX67s7f8kBRdIUk/auuwtLLKRgpcGax6vLxOCUp26akpNkbKWolGMs2dp7paYFAt+R9+aPU
-	LgaRFzaabYoozEtkjkPkJI2owC3zUaLX2EOY+V24U9uvUqt0gdiLjtArqltDrayIJthDHz9BnKY
-	J+2KsCiZiHOMeYTwwZ7kfcT7IYGwZ28zOkvnNL2rfULXw1NIqb51h1B77qUpNgN0auDTJaSnY/X
-	GlMgpgjYS9EBnOPmKels1al0hf2MjdcAzZ4240Fd1D0BYmdSFHKniFVHfzgB7/p2gYYaIm3fOJ8
-	Y8VYLIQwi5TpMKudJU+E6dUxbKhVe9iAThxWk0A16kZqJqLSySLyS21lp7xc9Y2svRtOVytdjda
-	tzp87EplFkwhH3b0fokwZkqMt+OvV0tQ1vqwdL3pefI4MbJL9JJPsVFYVTdTOyoEw7M2x8hFd04
-	h/0eE8xExSyOdilWj0A80YqJYBT5qliw0Vv5Lum6FJzBRWFxIL0VthiGRdisrmJW4FLlAxTfu7l
-	0CbqiapOYwW8LQ1yN
-X-Received: by 2002:a05:6000:2083:b0:4a7:557:f96 with SMTP id ffacd0b85a97d-4d1e974df9dmr3141523f8f.21.1796381275968;
-        Fri, 04 Dec 2026 02:47:55 -0800 (PST)
+        bh=IKNnHWMLDNxJ1nvg2uHHEWoK9mM4Jp01+31pF4btJYg=;
+        b=he9c3FQrdL5PCiZJbq8Bk/hTf6mYs1/pxYh7u3SV92tusaZsDeGfKAKHHwBMS4A2dt
+         vRk0yJ9/frGysytHHyV+rntq5ttQNWARmiSE+Tm8OAAPIgM3OVm5OYREOSRwVoF5k0R5
+         3cj9MglVtHbZ+/RIWzCX7sRk0hrAca4VWgn4jzNSXwcw+KynpBbSdtDS8qct8RHg3lHr
+         aqQWBFMr6n2Gc/bFeKO7RlpOQkbmGKwILl8pdJKOnqcFSMXHlYiKCGMEdlPpbS+/swin
+         oX4Hwz5pL/dP2LJe1+Rd5ku2VOFKU7+6x6ocZm6VijravF31opcKmfIuLwyt1lmIdsOg
+         oRBw==
+X-Forwarded-Encrypted: i=1; AL+hErFeBYQkWzFOUNs0l/So4G5AskszPF/75oXGA6SuErkGXbhL7ocDBTkn102bLIO9uNhhCi0ilurX3sKx@vger.kernel.org
+X-Gm-Message-State: APuU4Z/o0kzErH47zYcNJJS0G07xhtIo2YtyolROFNCb0I5IyHW8pb7+
+	MoIR2ZofP6tF1Iz/RHoPrbfMjXxzzwaubGo2O3zwjqP+HNX94V9IoyHn49mm+a6MxoY=
+X-Gm-Gg: AZFdTZfyN/Hmhlm4+3iEA/y1IsV8/nXwuvNCXuitYt8HxsEUT/zrC9Y0e3OPK9xXlis
+	9gfGXXG3aSmJQLFnKn0UD2O0g4zLyIIFXYPhgdV4GqIaD3adyFzw3zWIe4t20FBnXsjkcZw2ALE
+	MuclAOPPvZXIza9J0eRz7FtvpZj/8f/SL9f1g92Kmp+k3mBZrLAXJJx/88m7ODcqr302Yzy6m1Q
+	wXJb9vvJtkmKP53TOzWjiqzd6ZQ9W+zIJw1bHXqitHS0jPIRP4IethySNQCyjwAKjewF671wTH5
+	936FQn8MkdKAwcX7KAuLDaPmokL1BW+j1BTLlAFvYd9oDvtGfWHmp/o+8lJwrneQPLcFj2fSF2x
+	XuiK2oQu6zASnI3R9rSds2JdP/zL92BPthTjA+rzXHSu4IAmJvlaaRRiK26My8yAJCzytJUyRLB
+	6cXT90jyT4iUh5rPPi88ZdWL7ve++fxl5Q6rsyohQFlzN4bA+l6nXQUFOTbGzG6QIYuJ90sBagb
+	L5UnVlN2DEoX5prnXIHC8u3dJSAGrpwVvmHblqVoXvhE1XvnCcPQXNzPncPzoIkPnALHi9T7Rnd
+	KVPVYBRGXd86CLZOh8BMA6/r3+Px7WVcsMitP1SQwgMuULj+gSGkJvIqPoCW0381Xxo83jtnRpS
+	yss8OBPZ5nNjU1LLuyw==
+X-Received: by 2002:adf:e014:0:20b0:4a7:790c:4a34 with SMTP id ffacd0b85a97d-4d1e8dbcf78mr2296833f8f.20.1796381277415;
+        Fri, 04 Dec 2026 02:47:57 -0800 (PST)
 Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d173ab8e3fsm4891524f8f.42.2026.12.04.02.47.55
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d173e9514csm4465973f8f.43.2026.12.04.02.47.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:47:55 -0800 (PST)
+        Fri, 04 Dec 2026 02:47:57 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alex Williamson <alex@shazbot.org>,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
+Cc: Peter Oberparleiter <oberpar@linux.ibm.com>,
 	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>,
 	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org
-Subject: [PATCH v3 04/11] s390/vfio: Allow untainted use of driver_override
-Date: Fri,  4 Dec 2026 11:47:22 +0100
-Message-ID:  <f6fb038f12e6177b2442814738995ac83a9e7fc5.1796376468.git.u.kleine-koenig@baylibre.com>
+	linux-s390@vger.kernel.org
+Subject: [PATCH v3 05/11] s390/cio: Allow untainted use of driver_override
+Date: Fri,  4 Dec 2026 11:47:23 +0100
+Message-ID:  <582773e9d136efed89479fbe1d3833ef013f31ac.1796376468.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
@@ -117,55 +108,49 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1781; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=R0EdrKeVOFH2gmF3l3/XwEITKEmFoaCdfiLQ5/MivCg=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppAS9VouxjKaXKnkkS97l7FH6ZlHkoxO7h+4 Zgy7efkNRSJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaQAAKCRCPgPtYfRL+ ToXyB/9Lt+Lg+M6h2+wIvAuM42A3lMPp3fIu56hhXtgM7n5KYoZ2naEVXzvFbt4yCxBKVAQrlFA NFeGAVD9cZAwqVjBws/325q1aRZwCUauObcRdhAWfgYyza1a5weVYh8Z8SfxInCl1axDJ968h+0 Pb49Ul4TWTaM1EALyT9Q1ZWWZ1Um3467v8ANtfOglPJINjarZgv7lB1bPIrdFeCh+ngEPYWPKZt 2/a4pzS0DDVfNSPCycS1XWinEk1LlOD+7ZEgi00EvhW0/ud90nfDhEN9f/Cd//o5v/NYEvteakP UVIRFp+ITBesNcvm6C+I33tibERUi8QeV4JeY6ywt2pXIPbd
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1377; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=dvWD5WhAbJJGJqblIPA8lPaL37nzhGtmJt1jiiE8L1g=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppCLfumBUuybjOnLZrO1rCqveyCZHSCGzJk6 oK56KQpZ8+JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaQgAKCRCPgPtYfRL+ TonkCACj8KYdNPH3Oqqv/DfXbsieW2wm7LHTeaJB8hiqEW2fzS38Iz23/+0a3QUaudwBlsLA0qY IeRPvI1V8YfBvBJMNnXz8EHF7+ZMNTqn+fT7mnhCc3uJ/eQeYRQx/j7DKGNRFwd6jzaGE6XXwm1 VCl4I3egXIXIf7j8Jte075WsC6w78wDrzE9nNPaKe5RVKqozuEMjv10nl7vGv2QZMMCwsoa/vc5 WLCUXZ+82z9qCdBVgK2HPxKbVqsR3/w6YiwuETZvsobGNf4Lxioe/P70BIRJC9hfl3b1uN1/hC3 ETvMaSdtNtPMNrRUhkYxni5sNU9oc9tet9ZC9fCSw5btxlYK
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-From: Alex Williamson <alex@shazbot.org>
+From: Peter Oberparleiter <oberpar@linux.ibm.com>
 
-The vfio_ap and vfio_ccw drivers bind devices through driver_override.
-With the introduction of the support_driver_override flag in the core
-driver struct, it's now required for drivers to declare themselves as
-driver_override compatible, otherwise driver_override bindings will be
-denied or generate a kernel taint.
+I/O subchannel devices on the CSS bus can be bound to either of two
+drivers:
 
-Set the support_driver_override flag on the vfio_ap and vfio_ccw driver
-structs.
+  1. io_subchannel: the default driver
+  2. vfio_ccw: used for KVM guest pass-through
 
-Signed-off-by: Alex Williamson <alex@shazbot.org>
-Acked-by: Harald Freudenberger <freude@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Although the CSS bus also hosts devices that are not I/O subchannels,
+css_bus_match() ensures that only compatible drivers can be bound, even
+when driver_override is used.
+
+A previous change marked vfio_ccw as compatible with driver_override as
+part of the logic that disables driver_override by default. This created
+an asymmetry between vfio_ccw and io_subchannel: users can switch a
+subchannel device from io_subchannel to vfio_ccw, but not back to
+io_subchannel.
+
+Restore symmetry by marking io_subchannel as compatible with
+driver_override as well.
+
 Signed-off-by: Peter Oberparleiter <oberpar@linux.ibm.com>
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/s390/cio/vfio_ccw_drv.c   | 1 +
- drivers/s390/crypto/vfio_ap_drv.c | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/s390/cio/device.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
-index 7546bd137e4e..77765cde87f7 100644
---- a/drivers/s390/cio/vfio_ccw_drv.c
-+++ b/drivers/s390/cio/vfio_ccw_drv.c
-@@ -375,6 +375,7 @@ static struct css_driver vfio_ccw_sch_driver = {
+diff --git a/drivers/s390/cio/device.c b/drivers/s390/cio/device.c
+index 68dd4a62975d..bfb0a18c395a 100644
+--- a/drivers/s390/cio/device.c
++++ b/drivers/s390/cio/device.c
+@@ -164,6 +164,7 @@ static struct css_driver io_subchannel_driver = {
  	.drv = {
- 		.name = "vfio_ccw",
  		.owner = THIS_MODULE,
+ 		.name = "io_subchannel",
 +		.support_driver_override = true,
  	},
- 	.subchannel_type = vfio_ccw_sch_ids,
- 	.irq = vfio_ccw_sch_irq,
-diff --git a/drivers/s390/crypto/vfio_ap_drv.c b/drivers/s390/crypto/vfio_ap_drv.c
-index 8e69ed286bb9..2d47dc643269 100644
---- a/drivers/s390/crypto/vfio_ap_drv.c
-+++ b/drivers/s390/crypto/vfio_ap_drv.c
-@@ -62,6 +62,7 @@ static struct ap_driver vfio_ap_drv = {
- 	.on_config_changed = vfio_ap_on_cfg_changed,
- 	.on_scan_complete = vfio_ap_on_scan_complete,
- 	.ids = ap_queue_ids,
-+	.driver.support_driver_override = true,
- };
- 
- static void vfio_ap_matrix_dev_release(struct device *dev)
+ 	.subchannel_type = io_subchannel_ids,
+ 	.irq = io_subchannel_irq,
 -- 
 2.47.3
 
