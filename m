@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369236;
-	b=nYyT6fvX3fGAOtQAJNJdD0WLnH39LxJ9pK/zI8+wzQeenVeGTH35tubG38cLY+kZpWwM
-	 wPjSCzdbxLMJqg2ZdY3T5MJcaVUEY3xeGn6dkPq7MpBMCsBJ2y1Ux4FxGkM+niEMjN2G4
-	 fUAZCWYTI1Sblh2F3u5yic3PWSNpzKBWTTwLpGR8JNsHOWaUNCpmPc+TezxkGJUbjhgSa
-	 653FRUCI2iHggGRPNMlE37g5P2X5PjH6f8tbtp2E953+qHDPo9c2gwPtNmlqqRAyWaS+q
-	 2fpRL/WqCyrwSuBHdpf2tpLtvVo/3XBEZO0Nd0OkZtdhc8hIEq7kMn+8JsyWfi0g/0Q==
+	t=1796369308;
+	b=iVlIPEnLxNet8v6G4olZvPjjCMcMzP8dOQyIvPVpQChrqJBV8y2pRA864f8k2hKRBpLR
+	 F8QQ3F8fUc8kMLU66JyCYF1K5qkgTBjKLxZffy3h1G1iWvh15U9toLX/Cc73CsK+0VbSp
+	 Sm8H0YnLhy2DONhNz2VmZP9ySpCwPB8ryCVqb8i+DctFF3A7XtFb+TIkHPRioSTT8kO8n
+	 6YAFX6BXWn0wRZhNEbac8czhZE11lMAiH7tZ3Ohd1k4UEglH7VokrsYHAmOc/G/C/WGdD
+	 K1E3iHpXqyFKMKXMgQGvVkC7WMd9wjtjYPZvdWM3z5Kxly6OiKGxtml/GRvTNX/3xhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369308;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=8HsgHqRTZ5R7tgyO1UswN9jA22EJSd4ZbAf5FBSshu4=;
-	b=jDeCBe6HgZBo2/PcoyjNpaxSClLT3fw3Uc8EgZ6AE//zXV8xw4IjuHsAEX7rJqLje2vH
-	 PFwqdPPuLZSFEoKRaeEJW8aHdRAsDz36ERRezx6qatyIeJNk0fkyCKQNAF7k2kl1ZJKaO
-	 ySAPS1JRzjWesYPz1dQNOuKg+8Ph1QfwXkhnOiyglnvojVub1xZ42bVXp048vHhNZni94
-	 ++sCBwWy6CqDpJTal54C+8OmprNezQOFwKF8Dduv3vk5Zfl19HC7UWXdThIHkz4X5kpXS
-	 j/EfsYkx5hPx/a3j/VkpLfsiXV+clKCpfwdd0SRL3bP5dku3USlulNlJ4/O4e3PxE2A==
+	bh=BJh/rWzP0axZN8fKMjYyuv1UY2sAbnNMKFEDJg/qcB8=;
+	b=Qvcp4KVQuqbveuXEHhYsim51n6IfRnKgyUposs0590IkKUxXa0kzy68SOev/v+2Od4Z+
+	 +yWuLWoEEqe4n/vnSp3zsbYl987oAAi5gnbRbwPD4Lc+n13n25tomAx7OfyxGasX1Yxq3
+	 +XfIaF3sYsLyZU5CPewqccWtDgo3XJOC5Y6Vkutj98gWrlx3tsqU2G/XRFmQhCBaKzlmg
+	 +oG1W77NiKDT4uCELO7DyNTAhoRXRDoO18Z72ATylw7M3wu7XNT6d86FZJyrTxhUbJ0uA
+	 mSlOzGUbn2TwOBUx3ajamVJMy4Y1TLQ2czGAyJpMdOs/1y9NkGGSf8sUnlkVSYILJhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cyVzLKTL;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qGl++TfN;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E34B606A322;
-	Fri,  4 Dec 2026 07:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E34B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54EE2606A32C;
+	Fri,  4 Dec 2026 07:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EE2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cyVzLKTL
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qGl++TfN
 Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 00E3F20B7170;
-	Thu,  3 Dec 2026 23:26:54 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 00E3F20B7170
+	by linux.microsoft.com (Postfix) with ESMTPSA id 8240C20B7171;
+	Thu,  3 Dec 2026 23:28:07 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8240C20B7171
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796369235;
-	bh=8HsgHqRTZ5R7tgyO1UswN9jA22EJSd4ZbAf5FBSshu4=;
+	s=default; t=1796369307;
+	bh=BJh/rWzP0axZN8fKMjYyuv1UY2sAbnNMKFEDJg/qcB8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cyVzLKTLaPQBth449LYCeUS0bNj4klGxGExsY4pngxBmZ5j7rODazTfrf1+saoBd8
-	 YzUplIcKV9OvscX5JzdD4tQwvrTnHr+fkWufOCmPyt367lXVITTq5i1lBFWUXYfgol
-	 XGi137FeN/QP8iyctfBamOFx8cJKVH4VbSChRX5k=
-Message-ID: <decba29c-3934-4e50-926b-568c0de937fb@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:56:52 +0530
+	b=qGl++TfNDadeE8yCnhed38m+QqUrDVimhfsx6nAYrWkOFLWYNj96X4JqDyVqW8Un2
+	 jysaDiizEjfVhjskUlGF9z7bG3TMAIkrGxzzkmYgb3U0Okr13T/ztgHNIAmxEb9Iwb
+	 etY9venelBiIdfUra0J7XnnRcahZdzuolt+xQZo4=
+Message-ID: <767a0c08-03dd-4f28-8a12-5bb54f915395@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:58:05 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/14] debugobjects, cpu/hotplug: Update name & callback
- to match the hotplug state
+Subject: Re: [PATCH 13/14] csky, cpu/hotplug: Update name & callbacks to match
+ their hotplug state
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -111,60 +111,74 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Saurabh Sengar <ssengar@linux.microsoft.com>,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-12-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-13-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-12-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-13-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The debugobjects teardown callback is registered at CPUHP_DEBUG_OBJ_DEAD,
-> but its state name is "object:offline". This is misleading because the
-> 'offline' suffix denotes a teardown-only state in the ONLINE section,
-> and not the PREPARE section where this callback actually runs.
+> The C-SKY PMU callbacks are registered at CPUHP_AP_PERF_CSKY_ONLINE, but
+> their callback function names include "starting" and "dying". This is
+> misleading because they suggest the earlier, interrupts-disabled
+> STARTING section, and not the ONLINE section where these callbacks
+> actually run.
 > 
-> Rename it to "object:dead", following the naming convention documented
-> in Documentation/core-api/cpu_hotplug.rst.
+> Rename csky_pmu_starting_cpu() to csky_pmu_cpu_online() and
+> csky_pmu_dying_cpu() to csky_pmu_cpu_offline(), to match the states that
+> they are associated with.
 > 
-> Also, rename the registered CPU hotplug teardown callback to match the
-> state that it is associated with.
+> Also, the state is named "AP_PERF_ONLINE", which is confusing, because
+> there is another state that is actually CPUHP_AP_PERF_ONLINE, which maps
+> to "perf:online". So, rename the C-SKY PMU state to "perf/csky:online"
+> following the naming convention documented in
+> Documentation/core-api/cpu_hotplug.rst.
 > 
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 88451f2cd3ce ("debugobjects: Free per CPU pool after CPU unplug")
+> Fixes: f622fbf20596 ("csky: Add pmu interrupt support")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   lib/debugobjects.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
+>   arch/csky/kernel/perf_event.c | 10 +++++-----
+>   1 file changed, 5 insertions(+), 5 deletions(-)
 > 
-> diff --git a/lib/debugobjects.c b/lib/debugobjects.c
-> index 877f7675ba26..723fe9e42b31 100644
-> --- a/lib/debugobjects.c
-> +++ b/lib/debugobjects.c
-> @@ -569,7 +569,7 @@ static void put_objects(struct hlist_head *list)
+> diff --git a/arch/csky/kernel/perf_event.c b/arch/csky/kernel/perf_event.c
+> index e0a36acd265b..1f786534832a 100644
+> --- a/arch/csky/kernel/perf_event.c
+> +++ b/arch/csky/kernel/perf_event.c
+> @@ -1277,13 +1277,13 @@ int init_hw_perf_events(void)
+>   	return 0;
 >   }
 >   
->   #ifdef CONFIG_HOTPLUG_CPU
-> -static int object_cpu_offline(unsigned int cpu)
-> +static int object_cpu_dead(unsigned int cpu)
+> -static int csky_pmu_starting_cpu(unsigned int cpu)
+> +static int csky_pmu_cpu_online(unsigned int cpu)
 >   {
->   	/* Remote access is safe as the CPU is dead already */
->   	struct obj_pool *pcp = per_cpu_ptr(&pool_pcpu, cpu);
-> @@ -1578,8 +1578,8 @@ void __init debug_objects_mem_init(void)
->   	static_branch_enable(&obj_cache_enabled);
->   
->   #ifdef CONFIG_HOTPLUG_CPU
-> -	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:offline", NULL,
-> -				  object_cpu_offline);
-> +	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:dead", NULL,
-> +				  object_cpu_dead);
->   #endif
->   	return;
+>   	enable_percpu_irq(csky_pmu_irq, 0);
+>   	return 0;
 >   }
+>   
+> -static int csky_pmu_dying_cpu(unsigned int cpu)
+> +static int csky_pmu_cpu_offline(unsigned int cpu)
+>   {
+>   	disable_percpu_irq(csky_pmu_irq);
+>   	return 0;
+> @@ -1318,9 +1318,9 @@ int csky_pmu_device_probe(struct platform_device *pdev,
+>   		pr_notice("[perf] PMU request irq fail!\n");
+>   	}
+>   
+> -	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "AP_PERF_ONLINE",
+> -				csky_pmu_starting_cpu,
+> -				csky_pmu_dying_cpu);
+> +	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "perf/csky:online",
+> +				csky_pmu_cpu_online,
+> +				csky_pmu_cpu_offline);
+>   	if (ret) {
+>   		csky_pmu_free_irq();
+>   		free_percpu(csky_pmu.hw_events);
 > 
 
 Looks good to me.
