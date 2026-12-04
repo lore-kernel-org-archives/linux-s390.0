@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407103;
-	b=aLhYNWn9hJC6p93vBhhfXaa/ZQvn8fuuyaDu8lU9ydxqCNBQ4lIRwMWgRJ5FM3CN55EN
-	 koRupvyw1rRQK98lrJTwwdoG5UkAlCho3ah/sfWIFJhyZv5JnJ0kDlWp1JoK9KJ6M/Pqd
-	 TcJEHsxm4fLfhzfizMN8OPvPDH4YMoHXnKmBmC0Rd7Z4SZV618Y1hL0nL5DsGrP/9twC3
-	 TRFms8FutNmuGY/7GPByLlo2pFEVpsGsw5dDUOER2uFoYbyZkD3uo+8XLAcLJehLMOptR
-	 bfP80SD+OFUqXeazU9LJvovdNuyhaARwQwOMVf/wK2dRbwb0+q8/5/K0Ez8nHAb9QuA==
+	t=1796407183;
+	b=wcsi3Z1vSR+g65dKxvkv7BLavqKtAJyqHHHVunqlYthxNP3bhOgZKN/PMySqp3ob2nHd
+	 K+oUNB/p92U/jd0JxWyVDWj+ajCBr3icF8zagwVtewZ2kYRhY+BIZ6iR1LtpYuvmLDmFw
+	 feM6aBR+6kmSekBIOUAHtQ12cwgYoH4sfmAP/obFiK5doPsNNWFHvaBcrwgfrg4z7P9n0
+	 PqJZO7dZSk7IucrWjBFH94pBd9cG0VdmM4GU5yCOwlmD7NXXebRGhkVSYkieTCAw6D/t4
+	 z0J2qc78fOPMasuE54elOdVuRJK5inqbiqJdMANqSSmspL7wdyvHcCgOiSsE7tTMtJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407183;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=WEz6He6c4SyGFIIfTT3qkPHMIz7ujBfr9oYtu1usKUI=;
-	b=oaP1iABJk7OAQiUW+0A+bsn37dcaWbvBQJkZZNfw91NlrOSwP47Ygqmm6GM1bZ/rv8lw
-	 ObY3fDEUaWD2PAYS5dlOqh5W+5YjwAKSQGt7YJ5Lz5FQK/u8JhQtnhDibmNNkLG4d75WN
-	 NVU/XCB3W0vPaE1G34VwT/Vo+epsph9aoGe9JIVwn49k01LyF/sMZyyRWF/ShEc34joig
-	 uxmOz0Pd5jP+HevhK48xSNtmRtVku19HfkEAiHMNZ7vCM81tLjHOi+20ZLQ/mM+cS07GK
-	 vxXjhdBjLnq/KI8Kad09LuJHIKTHKX+7aAeGpdpam6yjnABnq4vpMpozHiz6MGp8eKA==
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=g7fyY6dBsU1D4XLjXhb9UGuM1jJhlLR6h/xxXIcYCwA=;
+	b=ZABkcFKgLhx1RNDIQdzzCdnuW9BrGwltO0GDJ1FMpyAKEiroctcvjqI0CRJZxfJzZoo2
+	 S8hCCHeale3tD3LBGB7uNvqFXfdvCp4yibB6LgfMdSLCp0uPHgGSjr00XZnWeXewz8f4f
+	 j6ecgPJynXxqy6OZ6E6cYbSxUfmd1jyFK6gtdVS++D5LSuH8YeAyV+GXumL22rZqTxDwq
+	 m18BrGW2WmCiVJ6sz2k6ouhdHDtr9XcSABCwhwc0QYxqPEa2MRE8oNPJ31eQqXrHLpM2r
+	 FesPjwT6rAjDTk+Yp2UJkU7MBmlP0czcVnOsD002f/VXWRKu15jgN832tf/r3f8COlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=IBOsL97m;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=CzjPjiFK;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD06606A322;
-	Fri,  4 Dec 2026 17:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD06606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBFB606A695;
+	Fri,  4 Dec 2026 17:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECBFB606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=IBOsL97m
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=CzjPjiFK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=WEz6He6c4SyGFIIfTT3qkPHMIz7ujBfr9oYtu1usKUI=; t=1796407102; x=1797271102; 
-	b=IBOsL97mCE+d18yU9tu993FF/ZO9mRxUpAkNSSK0TUdtAVlFkKkPyilBdfqKEQAEmO41Gac2nvA
-	+WSZN8JqY0FybXm9Hy+DLGP0PNo31J2K4MW09Nhv2NgkbYUIGbG0TFFRKsqFu4yP5uVNUcqy58V0x
-	0ti2LufplrCYzld9I54rLyGueGOvfR0HPS6gRA2UbA7IbQHooSh1Z9NOTa1lVhgJAZFbBBILq10tV
-	xjQV6bop8Qjk0NBOrd3RnogRytxqW8564IUnEPFW6m+Zs4uIJEC7kpfgaE8R/peNVo7U1IwtpCtZr
-	ZPlyIVq1sPbHQqIEewOMwOZDrRbDt5nVUQ/w==;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=g7fyY6dBsU1D4XLjXhb9UGuM1jJhlLR6h/xxXIcYCwA=; t=1796407182;
+	x=1797271182; b=CzjPjiFK4hdTeGJ6hSqXnfA6sK5IOuA+npuizgcVVLeHqoBOmynRrKH8Opf9Y
+	jCCG3cpKXE5neilXsu8dWVfkHx4Uy8fmcloO9S/4qkO7IhY/u78frvUWH5JkLv+8JYAKsUnIAH4or
+	HHJh9Jb28r/QPLneGZu9o4RI0jOd4IxJFLTbmgA4Rxe2eycVaFpyFucj83gNcbj5PQrDxlSnhgqAd
+	CXpaOOt3pSqddiMHK4Dt1kuat6Hd6OIbgmZL4z2TnxEp+ED6lmKYVePonjoySfmjx2v0tVlQ7HH8b
+	OJvRS6JFraLZUxhcf7dIYQ7txmbsWr42RAU4C4vpF012/I4BJw==;
 Received: from [49.207.236.45] (helo=csail.mit.edu)
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZXXP-006cvL-Jc;
-	Fri, 04 Dec 2026 12:57:40 -0500
-Date: Fri, 4 Dec 2026 23:27:18 +0530
+	id 1xZXYt-006czi-R5;
+	Fri, 04 Dec 2026 12:59:12 -0500
+Date: Fri, 4 Dec 2026 23:28:50 +0530
 From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Thomas Gleixner <tglx@kernel.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Michal Simek <michal.simek@amd.com>,
 	Saeed Nowshadi <saeed.nowshadi@amd.com>,
@@ -69,6 +69,7 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Conor Dooley <conor.dooley@microchip.com>,
 	Caleb James DeLisle <cjd@cjdns.fr>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Herve Codina <herve.codina@bootlin.com>,
@@ -78,7 +79,6 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Christian Loehle <christian.loehle@arm.com>,
 	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
@@ -120,12 +120,12 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
 	Saurabh Sengar <ssengar@linux.microsoft.com>,
 	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <axL-_nMyh8DfiOTG@csail.mit.edu>
+Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
+ to match the hotplug state
+Message-ID: <axL_WkYPXoJCgg6e@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
- <87ik19m1rp.ffs@fw13>
+ <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
+ <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -135,38 +135,40 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <87ik19m1rp.ffs@fw13>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
 
-Hi Thomas,
+On Fri, Dec 04, 2026 at 01:40:54PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Thu, Dec 3, 2026 at 8:20 PM Srivatsa S. Bhat (Microsoft)
+> <srivatsa@csail.mit.edu> wrote:
+> >
+> > The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+> > at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+> > is misleading because the 'offline' suffix denotes the (teardown-only
+> > state within the) ONLINE section, and not the PREPARE section where this
+> > callback actually runs.
+> >
+> > Rename it to "dtpm_cpu:dead", following the naming convention documented
+> > in Documentation/core-api/cpu_hotplug.rst.
+> >
+> > Also, rename the registered CPU hotplug teardown callback to match the
+> > state that it is associated with.
+> >
+> > No functional change intended,
+> 
+> So Fixes: is not applicable AFAICS.
+> 
 
-On Fri, Dec 04, 2026 at 05:47:06PM +0100, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 00:46, Srivatsa S. Bhat wrote:
-> > The APLIC direct-mode driver registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> >
-> > Rename it to "irqchip/riscv/aplic:online", following the naming
-> > convention documented in Documentation/core-api/cpu_hotplug.rst.
-> >
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> >
-> > No functional change intended, except for the update to the name string,
+Got it, thank you! I'll drop the fixes tag throughout this series in v2.
+
+> > except for the update to the name string,
 > > which gets reflected in sysfs output and instrumentation.
 > >
-> > Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
-> 
-> That's a function name change. What is this actually fixing?
-
-Agreed, this change doesn't need a Fixes tag. I got the same feedback from
-Prasanna and Rafael as well for a few other patches in this series. I'm planning
-to drop all the Fixes tags from this series in v2 (I'll wait a few days before
-posting v2 to see if there is any other feedback to incorporate).
-
-Thank you!
+> > Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the code")
+> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> > ---
 
 Regards,
 Srivatsa
