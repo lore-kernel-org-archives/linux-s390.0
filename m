@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397781;
-	b=T6jXwiw7naAYl1i+MQzhUguVvD/jZ/NrsJrEUtQmQxE2ryQTVIeiVFIvosaN/zep1Hho
-	 Zs1G0s08vfD/qNlIvcRyHoDKqSJloS2ps2EoX+0cUs1SyhPzSE5FtJtXe3E69rjVX0PUh
-	 AUdAVN//egH7jBZXrslGy5JnHdibDwrcK0YoCl2Vuq3HOk9tSyK/TA5Va0O1h+8rGhJGu
-	 XLbQ7y/RI6yaNiIa7lsqPV//s62SblgDMW2A2eYWWJ+fhTZ32iHnLPx4qA2TuvBNpWlUK
-	 uBFvr35Ea4MOFjkuZGAtl2pNMmoo++LKn3iICSaA8Wv2tag8ZP3U+hIcWUIhggKEAVg==
+	t=1796397942;
+	b=Z4FkK9qDFJxjaMyaT5Gz5JgOhmmK45jxWdR2yVs78IcMfCPQ5yLPSq+UKi297iQMcewx
+	 Z26RNEQ/S94sIanA55aWuG90VmVgT+Jy6iwmg5mMidKCyDa3ukcMsraa+XCTXswpozass
+	 UbzRO5bmN17PBGwH5CHqGnjpJ26eI/a7P3qhgJiRHiArdePIKDKpdKC1o9ZpU1NZ+PMEC
+	 Rs+hhCXVCUOYPEPFblEE5tr9w7WcyFu3EJ0Do7zzh57lzo3idEFEPx80swiBiebIqoZx0
+	 afXlYS3+ltZLHKYkIZ2gLA2xPcs6fS+39v555PMJBozvmn3tS77uN/GXgevxx/GUh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397781;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MFRr/DWl30utLUOxdey1zaeiAbufIuVih1pFpOWnJ4A=;
-	b=uUJA6CvCU9xeq1eqUi9N1NqdwIrj22pebaBOw2ypVEMnEx1fd9GLD2e/awHFQRF+LKb5
-	 rQLFPFrGxy500JG6BHHx9qXUyFW2CWtcBkwv58vnl8ShrFA7/M8RVaonASyD9TG121iam
-	 9islhZiwt6a2xiP31iD6aM41xcrzhdTaxIfRLvKa9bFJiqyWfNHlkT0DrNu1x/hRjjk6H
-	 pKljNU5QkPwmZ6X18T1+b4sYn0ljBaepMM41oulSwOLXb2ikDMTQMd5ChiMQmsaRpvyvb
-	 WQb8QE9fyARw7Dv3a8kDXJZNpzqcGRWdw6MD7d7GzkscegWiRN6LsCYTgYhoNnD51Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397942;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ydXlaY+D5SzAAzaSQRnNKahlp7YIVq1D2rdeEnyJpR4=;
+	b=Ik3RKEcLQTPjtXZrY+wsGNB8SmgHJ4CxIgoQw0axR85dKpQpIk93iCRLjgwPzNlr+idA
+	 AHHryjZNUeN30JwIcHu85MRy1Woa6GzyffKS2rmYMBbG9hW/zoMS2wuE/Leb8z4lPFtT8
+	 MaeveXThsQOFetNPInMeYcfs2iCcUE9ss6PJ4uRYTEoxiVwiLnkJATmlVxkLySqZZQHj1
+	 PR5bYEEozTET+TIO5kOiJcvaZUpXrXI5J0gz1hqqDcXVKm4fUOwsstc1v48yd2LpLUPRl
+	 HaMFalq+pupjx0KyzxrB6eBCW9GL4YltKo/cVjig5FAx2C6Dmwc0KS8Eyg+s+4TsWvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=coW06Gvm;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl89Unp7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1CA606A332;
-	Fri,  4 Dec 2026 15:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1CA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BB2606A322;
+	Fri,  4 Dec 2026 15:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=coW06Gvm
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYqdU2385493;
-	Fri, 4 Dec 2026 15:22:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=MFRr/DWl30utLUOxdey1zaeiAbufIu
-	Vih1pFpOWnJ4A=; b=coW06GvmCZ7SkOAy1wcVwnXlk+6NgnuYTq+HHCzlpNuH2b
-	wN+ChRDr3QZ5KjH1Xe83B6yeoldaXeCPivSwJ4VumK76aBmnkW1WmgwfIbJXHoUY
-	tVleUUSvOQBWxPBApVh7Lk1+JnH0wi0jwLwRYJ537l+ww4iXcE8NC1WXCB/Vrdxm
-	IC16jMSwt2UqeXs/syQ012EP9+l/ypMhgx5DINvhWix9XHwRiLPyG9AqNOwc4PLH
-	v2LOsh/heXiZaYeNLJzeKT3QCkJ85GgeFZX5bkllYf9JW/Xi9BSky9cT/Yp90EBY
-	H0/24KdpFAYc61ZswtseIRoDtFj9QKQaIWPzKWfw==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgethbf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:22:58 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYM2g2283367;
-	Fri, 4 Dec 2026 15:22:57 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9djvt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:22:57 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4FMtjY13501116
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 15:22:55 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 95C0D58051;
-	Fri,  4 Dec 2026 15:22:55 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 059F05805A;
-	Fri,  4 Dec 2026 15:22:52 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.68.17.117])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 15:22:51 +0000 (GMT)
-Date: Fri, 4 Dec 2026 16:22:46 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Omar Elghoul <oelghoul@linux.ibm.com>
-Cc: Alex Williamson <alex@shazbot.org>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, hca@linux.ibm.com,
-        gor@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
-        schnelle@linux.ibm.com, mjrosato@linux.ibm.com, alifm@linux.ibm.com,
-        farman@linux.ibm.com, gbayer@linux.ibm.com, pasic@linux.ibm.com,
-        frankja@linux.ibm.com, imbrenda@linux.ibm.com
-Subject: Re: [PATCH v13 0/5] vfio-pci/zdev: Improved zPCI Function
- Measurement Support
-Message-ID: <74f1980f-5e0c-4e3c-bfc2-031844cfd6d7-agordeev@linux.ibm.com>
-References: <20261111162758.9792-1-oelghoul@linux.ibm.com>
- <05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
- <b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl89Unp7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F811F000C2;
+	Fri,  4 Dec 2026 15:25:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397942;
+	bh=ydXlaY+D5SzAAzaSQRnNKahlp7YIVq1D2rdeEnyJpR4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gl89Unp7SfTpfOQ6G8eFZsgAE70S92YiipQ7tSHrUUKvCfmgfc08alrsCh1me5isb
+	 I6mpa79SczlPYJu/ss/p/XGxXnt1xiRcX5tjSvN0cnujLMgCq6P95mFUun8OsV0rEq
+	 Wha32FTR9fgvHuzPE+N5XeEIA/m2UYoG2t+D0W6ecP70b0ZEiRh/j58lWVPPvOZQ2E
+	 PQqPTdHhyOha/0RTBeXUmB8jua86fSLNnU+rHcqfMsVm+ByaKJHejaeNxbY4R1mu24
+	 KBBqLp+F9wKUmbalnOcoQhnSxWgUtWEIGbxkf0xVogAKZRBylEe2wdiCbzcUjcOWjX
+	 rwr525hZ+63lg==
+Message-ID: <sashiko-outbox-250091@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
+ struct pci_dev
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Niklas Schnelle" <schnelle@linux.ibm.com>
+Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org, virtualization@lists.linux.dev, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+ <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 15:25:41 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -96,47 +63,147 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfX5CMdD1cjlvMc
- yXHZRBDBigyRoIPMfe7XxsjA34ORouj72DT9jqjXX/geTCZIsI0BooRnrSWolPWPvROdnBXWt6D
- dLaItlxkISEdBjOJoWSkLR2PpJ5PUqGNzHuRLEgZ4ZdxjQOK496GMJOVPeGerocE2AlrMJStyRx
- uyt+Bs8trwjanMO4xBhy9YEWi4bfqsPiGTHBiQAdo+1+M0j9uKg7H9amXqC3L/SIunQls5AEtB5
- SwWfYbUSrWl/zs57HbC3V+tiQug2hKJRVkPaSCC1rHw3S18HuLp5Ip5RB6BXHlsORbkQPFFJxR5
- q3O4ZQH9GU8YswyB0+05DA/XbGe2PGw3QHPeYwKMJzlMi4e/3gF78GsTuWgtfWZcKLiSO74ki1b
- zp275qIphDlYEIkUx/NRNSQsNQgN193XxnMRxmkLKmrUNAx/UC5/Ee8etl7DaUARX8PjGhKqIMb
- WO3DKuOm3pD91snanxg==
-X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12dad2 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=q44vy7sB5wR_GMT3v00A:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: pRmm-3VK4ai1Wp47I5fc66kuEX1Ju-UJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MCBTYWx0ZWRfXzi7tp/BqrBss
- Bpu2DRZwtFgq1muAJcL0CjIgw83rCWVq/KTX67IazxrKzMD46pJqFpg0ww2Qgj/o7PnYUIE9Wbs
- 0YX/tz5ehczjdla3PlFraI7UpI+YzWo=
-X-Proofpoint-ORIG-GUID: pRmm-3VK4ai1Wp47I5fc66kuEX1Ju-UJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040060
 
-On Fri, Dec 04, 2026 at 09:54:34AM -0500, Omar Elghoul wrote:
-> Polite ping, seems like this fell off the radar :) Thanks!
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] PCI: non-atomic bitfield RMW race on struct pci_bus
+  ari_enabled
+- [Medium] PCI: s390: bitfield race on bus->ari_enabled in
+  zpci_bus_create_pci_bus()
+- [Low] pci: pci_scan_slot() can overflow devfn on bridge-less ARI
+  virtual buses
+--
 
-The series is on the branch below and in -next starting from
-next-20261119.
+commit 328c80a2ef503c6710f7c3ee7a2cb73d9659c2ec
+Author: Niklas Schnelle <schnelle@linux.ibm.com>
 
-> > Applied and put on a branch, as agreed:
-> > 
-> > git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git zpci-meas-enh
-> > 
-> > Thanks!
+PCI: s390: Handle ARI on bus without associated struct pci_dev
+
+This commit moves the ari_enabled flag from struct pci_dev to struct pci_bus
+so that buses without an associated bridge device can report ARI status.  It
+propagates ari_enabled to bridge-less child buses in pci_alloc_child_bus()
+and sets it unconditionally on s390 root buses.
+
+> diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
+> index 36a4807285fad..df2fa3de3e784 100644
+> --- a/arch/s390/pci/pci_bus.c
+> +++ b/arch/s390/pci/pci_bus.c
+> @@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *=
+zbus, struct zpci_dev *fr, s
+>  	bus =3D pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->resour=
+ces);
+>  	if (!bus)
+>  		goto out_remove_msi_domain;
+> -
+> +	/*
+> +	 * On s390 PCI buses are virtualized and the bridge
+> +	 * devices are invisible to the OS.  Thus the normal
+> +	 * ARI detection does not work. At the same time firmware
+> +	 * has always enabled ARI. Reflect the actual state by
+> +	 * setting ari_enabled unconditionally on the bus.
+> +	 */
+> +	bus->ari_enabled =3D 1;
+>  	zbus->bus =3D bus;
+>  	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
+
+[Severity: Medium]
+Can setting bus->ari_enabled here race with a concurrent sysfs bus rescan?
+
+CPU0                                CPU1
+zpci_bus_create_pci_bus()
+  pci_create_root_bus()
+    device_register(&bus->dev)
+                                    rescan_store()
+                                      pci_scan_child_bus_extend()
+                                        read bitfield (ari_enabled=3D0)
+  bus->ari_enabled =3D 1
+                                        bus->is_added =3D 1  <-- data race
+
+During dynamic zPCI hot-add, zpci_bus_create_pci_bus() holds only
+zpci_add_remove_lock, while rescan_store() holds only
+pci_rescan_remove_lock.  Because pci_create_root_bus() publishes bus->dev
+before returning and ari_enabled shares a 32-bit bitfield word with
+is_added in struct pci_bus, the non-atomic read-modify-write for
+bus->is_added =3D 1 can overwrite bus->ari_enabled back to 0.
+
+Since bus->self is NULL on s390, pci_configure_ari() never restores
+ari_enabled, leaving pci_ari_enabled(bus) false for all subsequent scans
+and SR-IOV setup on that bus.  Setting ari_enabled before bus publication
+(for example in pcibios_root_bridge_prepare()) or holding
+pci_lock_rescan_remove() around root bus setup avoids the race.
+
+[ ... ]
+
+> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> index 404dce0a4f80f..fca0344957c88 100644
+> --- a/drivers/pci/probe.c
+> +++ b/drivers/pci/probe.c
+> @@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct p=
+ci_bus *parent,
+> =20
+>  	if (!bridge) {
+>  		child->dev.parent =3D parent->bridge;
+> +		child->ari_enabled =3D parent->ari_enabled;
+>  		goto add_dev;
+>  	}
+
+[Severity: Low]
+Can setting child->ari_enabled here cause pci_scan_slot() to pass a devfn
+larger than 255 to pci_scan_single_device()?
+
+When virtfn_add_bus() adds a virtual SR-IOV child bus, child->self is NULL
+while child->ari_enabled is now 1.  A sysfs rescan via bus_rescan_store()
+calls pci_scan_slot() for devfn =3D 0x08, 0x10, ..., 0xf8 because
+only_one_child() returns 0 when bus->self is NULL.
+
+If a non-conforming VF at devfn >=3D 8 exposes PCI_EXT_CAP_ID_ARI with a
+non-zero Next Function Number, next_ari_fn() returns an absolute 8-bit
+function number, and pci_scan_slot() passes devfn + fn (up to 503) to
+pci_scan_single_device().  On controllers that shift devfn into
+config-space addresses without masking (such as cfg0_map() in
+drivers/pci/controller/pci-loongson.c), this overflows into the bus number
+bits and scans another bus.
+
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index 5cac6b6d40944..f1e66205d21b4 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+
+[ ... ]
+
+> @@ -744,6 +743,7 @@ struct pci_bus {
+>  	unsigned int		is_added:1;
+>  	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
+>  	unsigned int		flit_mode:1;	/* Link in Flit mode */
+> +	unsigned int		ari_enabled:1;   /* ARI forwarding */
+>  };
+
+[Severity: Medium]
+Can packing ari_enabled into the same bitfield word as flit_mode cause a
+data race between pci_configure_ari() and pcie_bwnotif_irq()?
+
+CPU0                                CPU1
+pci_configure_ari()
+  pcie_capability_set_word(...)
+                                    pcie_bwnotif_irq()
+                                      __pcie_update_link_speed()
+                                        read bitfield (ari_enabled=3D0)
+  dev->bus->ari_enabled =3D 1
+                                        bus->flit_mode =3D ...  <-- data ra=
+ce
+
+pci_configure_ari() writes dev->bus->ari_enabled in process context with
+IRQs enabled while holding only pci_rescan_remove_lock.  Concurrently,
+pcie_bwnotif_irq() updates bus->flit_mode on the same port->subordinate
+bus in hardirq context with no locks held.
+
+Because these flags share a 32-bit storage unit, a non-atomic
+read-modify-write can overwrite bus->ari_enabled back to 0 after
+PCI_EXP_DEVCTL2_ARI is set in hardware, causing sriov_init() to clear
+PCI_SRIOV_CTRL_ARI and next_fn() to miss ARI functions, or silently lose
+updates to bus->flit_mode.  Making ari_enabled a separate bool (or
+synchronizing writes to the shared flags) avoids the bitfield race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ari_no_bus=
+_dev-v6-0-855e75237600@linux.ibm.com?part=3D4
