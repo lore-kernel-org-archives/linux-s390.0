@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368911;
-	b=vQxcJY/Xc6GjuKVgV7ggM6Bu5Lo+ezHjOBsgkXQzWgFi9TA8CsJ8tPVImdqXyXCRh70z
-	 pcuy80uAkyWxWDgU0IRmOq9Ve7dur+IiSEbR5KJaA8VNkFicLADU9qVf2UuPKioUaQK5u
-	 TNA4/oKystx07HJqyeCpk4mdkfzzT6UxMq533TsOwR+fujQ8yiPk65GAOPlpbFdyB10FZ
-	 Q15+UIRdXhDibULxc62P/LxQBA7sC7Z9yp4T85L7Q8uvMhBfSHrkGPr+uasglPnneu6+R
-	 +7HD/6jSO2LZML5cNbhj0Nsr4cIVgzlpwVoeMpfJZ6fqbTZS5aEjcOF77G6Q0AJzvJA==
+	t=1796369141;
+	b=qYrZNNhjcd3jRHv6jp8kX8sN4OYEmd0T+VrWH1+r/gZF/T3sYEfSUtsKoCHPKf7IxGgC
+	 TAiJeM7L775G+GuAq8XupgPNh0Q8pTZJ1XU3r0r5x57l1he2Vkzszj2Qlt4jbDVTrAkdf
+	 vb63CyFezVUauz8yBoDqd3kKRLSnQr7wSRTSas1gnWW9v0okjI3SNTFsChiQGlz9uLCsM
+	 rbAYdcj7+K9STjQc7c22V2G4MAYjToJB7qtXV9ZURxf2ArYVDoXNd8RP71d/Eq8BgXMjf
+	 WdXjnFuMvJmB06oHDnjNRwW/DbrEC778RHZKBiVrhZgNhcC8UVXHlfuAilvNMjdUDbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369141;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=eMVFNzWfHrPJFXGTrVFyxunu4kM5Sj24wD0ih3U6HxU=;
-	b=JLM7mQz0hyKt7MPl5MUfvwdcDIQG7NbdwJROM9EweEjX4mBXZ32ePPBwZyvV0IJ7hmki
-	 oNbdvCWH5ebXgwu1McuaXwERfs6E8MfeKioGkLEsH6gfmV75fkkLuEpSvYfkxbfdnYvgS
-	 rnHVtmcCSBJ22nq46zzeKRKngFzPtptX2w/oWGqisc5DNnYxbMKVJWt82wS6wEYfTGrpT
-	 1pkyzEftNBKnwwxcEjw2cxBIUEaLDaOXSeLfhwLjgYGQFEN+pq1XYP+tsY8bGM8OdRN1j
-	 DyXl+ckZtNmywb3pFDZir2YVkLQMA7XEF1CQegG2P+b3KbCTWzSEciIhdE22Sf+CSJw==
+	bh=ODb8s79WFhoE2+OZ6LkVUHEazbLVMYD6k+J399ZqJJA=;
+	b=UnZkTrQcBWNhMCFxxvJQwRz0mL2ihs77g9ABN0JyY1YZkJCCg/aJFd1FFBbnOzh7Fc5b
+	 QGv9ryc5OObqj+bGcZI7QhktG3cpVKJyCTnad5EWBWxH5DOycRhNqLxijQWVb8pmxs+n9
+	 88R1gHVmYUQMbRu8f25gxn/jyhhseDpWP94MlKZakzAwVd3xfYUAkcWFhvM+FES0XaQ5n
+	 fYCFCzRFEoXHNsEoVdGdfP//Q3S77aAUZBjtkcLxFFIAv3zdkc9OCeLR+LtHLnHNxFG/y
+	 ov3CfSLVnOs4keV+RSqJLCqsmdWqOJNQBCF5d1W1onfcbNmRy6aWR4A4r6RnYwJBbGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BKlb1sQB;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1DFE606A339;
-	Fri,  4 Dec 2026 07:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DFE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC788606A322;
+	Fri,  4 Dec 2026 07:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC788606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 9F92C20B716D;
-	Thu,  3 Dec 2026 23:21:29 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9F92C20B716D
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BKlb1sQB
+Received: from [10.94.176.68] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 5E78D20B716E;
+	Thu,  3 Dec 2026 23:25:19 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5E78D20B716E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796368910;
-	bh=eMVFNzWfHrPJFXGTrVFyxunu4kM5Sj24wD0ih3U6HxU=;
+	s=default; t=1796369139;
+	bh=ODb8s79WFhoE2+OZ6LkVUHEazbLVMYD6k+J399ZqJJA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=A21YUgbK8A3Ij6lNMI+V55W5ZssSsaR8PYlNHutKO48aEoeI8iv/LgmeK5xeisX9u
-	 7F8yuETSsnlKlzvDFUxbcvF1r5ZtKO0o4soCYoZ1+u6vI9ePme4U5BV6BleoHLS/yR
-	 jpOkNvZZWBIhpTwyZpHALok8DNr7BqclCjR2+U+Y=
-Message-ID: <111acb39-eadc-42ab-a74d-7ad95cc232a4@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:51:27 +0530
+	b=BKlb1sQBAYP7/N+o/uZ1fWRZf52kRCsXMTWostmVu2nv60I8hRoHanfSA17rRQRv6
+	 y7S0/pGFjqrrwT9FdudJ8eK02wRzF1TVKDaruQ780z44asMNIf+arx4lHifF5pFGzl
+	 14fwaqJzJDw45enMujYT4MpoM7aqAbvlyNVLpL6w=
+Message-ID: <a3b4a542-df01-4b80-9ae9-a8c91a170626@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:55:15 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/14] leds/trigger/cpu, hotplug: Update name & callbacks
- to match their hotplug states
+Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
+ to match the hotplug state
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -111,67 +111,61 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Saurabh Sengar <ssengar@linux.microsoft.com>,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The CPU LED trigger registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
+> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+> is misleading because the 'offline' suffix denotes the (teardown-only
+> state within the) ONLINE section, and not the PREPARE section where this
+> callback actually runs.
 > 
-> Rename it to "leds/trigger:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "dtpm_cpu:dead", following the naming convention documented
+> in Documentation/core-api/cpu_hotplug.rst.
 > 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
+> Also, rename the registered CPU hotplug teardown callback to match the
+> state that it is associated with.
 > 
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 73c1b41e63f0 ("cpu/hotplug: Cleanup state names")
+> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the code")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
+>   drivers/powercap/dtpm_cpu.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-> index 679323c2ccda..5e3cb6c98843 100644
-> --- a/drivers/leds/trigger/ledtrig-cpu.c
-> +++ b/drivers/leds/trigger/ledtrig-cpu.c
-> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
->   	.ops = &ledtrig_cpu_syscore_ops,
+> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+> index 21355db6419d..39dd07bf0380 100644
+> --- a/drivers/powercap/dtpm_cpu.c
+> +++ b/drivers/powercap/dtpm_cpu.c
+> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops = {
+>   	.release	 = pd_release,
 >   };
 >   
-> -static int ledtrig_online_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_online(unsigned int cpu)
+> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
+> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
 >   {
->   	ledtrig_cpu(CPU_LED_START);
->   	return 0;
->   }
+>   	struct dtpm_cpu *dtpm_cpu;
 >   
-> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_offline(unsigned int cpu)
->   {
->   	ledtrig_cpu(CPU_LED_STOP);
->   	return 0;
-> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
->   
->   	register_syscore(&ledtrig_cpu_syscore);
->   
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
-> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-> +				ledtrig_cpu_online, ledtrig_cpu_offline);
+> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
+>   	 * callbacks at different moments when the CPU online mask is
+>   	 * consistent with the power numbers we want to update.
+>   	 */
+> -	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offline",
+> -				NULL, cpuhp_dtpm_cpu_offline);
+> +	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead",
+> +				NULL, cpuhp_dtpm_cpu_dead);
 >   	if (ret < 0)
->   		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
->   		       ret);
+>   		return ret;
+>   
 > 
 
 Looks good to me.
