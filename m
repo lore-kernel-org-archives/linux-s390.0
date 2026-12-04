@@ -1,81 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392264;
-	b=Oh8bUdhwKE3isMM4ZIRERHt7MAP+ZtrnGg+Wh7XDpzcA2920yamZAbyqsVwdSM9MQGMm
-	 Ey/DNDAYLFkVbZYz07oy+kCITSSuUPuhvQK1aMIYCleAX+sGLVkZpc0aj9E1rGlVrbhHX
-	 wcgrdQ+xclZNK2OJmGjv42VCyvEEQYJPnAt0Jxz2kUpUBHLfD8rSOzsPFaIJysvoLXbuQ
-	 XL9U7nLoJrJyStOdy75aS3g62oQjScc8EoKTPHqmxWRkh3qhUoCu6DyIHlzYBOzD/JgX6
-	 0k2v+jz06QEcvd0TGoZuCZhVGPu0w8Sr/jfObxVDfCmwxGEGFtRmY3YzNAVq8KeDLAg==
+	t=1796393682;
+	b=JkpIVhJxFVdP+0Aoz5bK7WL0r1TiORsXuXI2jsoULYijm8yZHWhucMwoPiDX8dh95P7H
+	 x6turRY8j7F3rQKSC9JaTiBkUNGN+rRTW3Smc3fyPZUehbY6efiJXef71EKce30Whc8cd
+	 J8/Z2xmrvo/0a/64WwvXKge53JiweKq5KeBJGCMg+Gllg11ORr8C3nAWk1HFYtF3WMfLb
+	 zn8TneT3TfLgFbO8OJdwDwgWAE5WfkP7fgZ2mwCmOOzWy7D8L16Xg5i8KtirDlPelF7dO
+	 YGXXTP6POxrFLBzvZQDPcxM7a8CIeMvZ01GtyT/obJUD5NrQz/wDyd3zPwLEWrxU3hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393682;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+cQ/xKintnkDIy8F/okQ3lNQVzl4ivSWueRMSfenuL8=;
-	b=AS58vNDItOERUyz53Wfqhf4vGPISiNlaHbVvkt7wBRHtuElaN+mjU9GsxI2fTBQ/vl6G
-	 +v+G9rgQ5X1H2JmWo0sLddn3JGa4dG31l76xtP9rXqixFpY0oLAcQ4y3PQBXTkEMKsT1u
-	 /saxe7cD8x3Y98qnmF6dXQ7zKuYtkBipSp1qqGb19zEUaf4Zue9riJVfT83tBXyLkA+oS
-	 M+f7Hd28wDmUDi6CyVax78jDRaiT6YMNZe7/w4cw8l+wKZ/Hqkp/ShvCfYZRdNMAPXxF7
-	 0Tjta/i4lPqcXHhwcDI+n4e2Wyt5bCI8cVhSLgbTJT0Gy36HaVxeszKniLJo37yol9Q==
+	 Received:Received:Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WImrbbD+tiCwP90l96WXdR9ayNF0fhlCDdyOKaNSZw8=;
+	b=Rer5ojqzX3WKaDM6od6qyTjN4lKO4x0/z+Dm1F+gQYFH+4ItjD/JthxJGcgP3+pbMwHj
+	 Px3ZVz0M88P6fxQ/xqRbrBUs5MRGNhEImvkRmmr9HV2jg+Iei3ABK92MEmmrXZcRPm2kN
+	 ylQGEwejaJT0WpYdpvKNxcHskJf9kty/xczsYu74jpnDlloT7avVZP25ODnfIZQCBs/tL
+	 sWPPXnw/TXAfrIlX/t7Ew9A1QmknPhAln8ni6CD34feQimFvljivUP576N9v52MQMGrGl
+	 +EssEJumod20K0ppETCOj+O+wMjVds6Zo2vWkhomy+CxKWCHReSls0Kpa/UjmXtWQ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kd9fK4Ac;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08247606A322;
-	Fri,  4 Dec 2026 13:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08247606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF3B606A337;
+	Fri,  4 Dec 2026 14:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF3B606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kd9fK4Ac
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYnaH367059;
-	Fri, 4 Dec 2026 13:50:56 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYow6367118;
+	Fri, 4 Dec 2026 14:14:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+cQ/xK
-	intnkDIy8F/okQ3lNQVzl4ivSWueRMSfenuL8=; b=kd9fK4Ac7KMNhWSUTiykWO
-	jRfogc5P3Jel63sxYubVnkKLu4BEWtlB5DHRNQDvyCK34lqYh2dK/gU/nXEbvlE6
-	LnEnyxE3+arHD18VibfOm6p2Bwo7CuzK2iXQn1icQjPqRsex+g8ooxmaVRhTvCSM
-	yiDp+fAilUwryEtmv49omB0jpCfbo1FZQUu6Pv3eO7Y+LBjAD+dzKJcCL4P/cphG
-	pasdMPyJRC5KpPstTjYMMiOP6byEOuoXfpMoktbi1Q6m340NsZRjD4q7bU8qDUDQ
-	0bomWKlIr9GEOl893rdo5W4D11RVy4Ay7j0l5UTuiuhaKfp2upr4/hVouFt8mfcw
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgct3t4-1
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pp1; bh=WImrbbD+tiCwP90l96WXdR9ayNF0
+	fhlCDdyOKaNSZw8=; b=GIbw93pbhva9W4tQmA01aEX/Mf77oKP7wpy9NBfwv7PH
+	7yTH0IYa25+xNZfoErNYAudaz+czd+oP/lZtYIzPuxAtbHm/Uy4+/02hOmUOlXzM
+	TpstqEPRJWlS9IMWQGOOfI/ZeiPwB7RXWzBi7pvE2QthBmC6t6pC5rqAKNStoH2w
+	wvmzUFpAkZ2N0fLAoNcvxG+cz9H/1IvgbuU/qu6EnMjGVxKQxA1ihuxPZke+TBpP
+	X4yFBn5mzRPh2ga66DqlNtiVGTb0kxBJpyfR91jv5iYrJBiWVvjW05immlmLuCw3
+	/NTqzJuPE/sCNKNuR7A1cSKaIS29MxhA4VWRL8NnZA==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgct754-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:50:56 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJVad890272;
-	Fri, 4 Dec 2026 13:50:55 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9trnx-1
+	Fri, 04 Dec 2026 14:14:26 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJOiG1297671;
+	Fri, 4 Dec 2026 14:14:25 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajskb2w-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:50:55 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4DoqEA48693504
+	Fri, 04 Dec 2026 14:14:25 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EEOFj30802644
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 13:50:52 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E902220043;
-	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 98C2820040;
-	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
-Received: from [9.87.141.67] (unknown [9.87.141.67])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
-Message-ID: <83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
-Date: Fri, 4 Dec 2026 14:50:51 +0100
+	Fri, 4 Dec 2026 14:14:24 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8881F58061;
+	Fri,  4 Dec 2026 14:14:24 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 70DD258060;
+	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
+Received: from [127.0.1.1] (unknown [9.87.85.9])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
+From: Niklas Schnelle <schnelle@linux.ibm.com>
+Subject: [PATCH v6 0/4] PCI: Fix isolated function probing and enable ARI
+ for s390
+Date: Fri, 04 Dec 2026 15:14:01 +0100
+Message-Id: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,151 +88,152 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
-        linux-s390 <linux-s390@vger.kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
-References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
- <20261204134927.06e4013f@p-imbrenda>
- <6a2f1a6b-2b4b-401d-8f1e-83ca6341da81@linux.ibm.com>
- <axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
-Content-Language: en-US
-From: Janosch Frank <frankja@linux.ibm.com>
-Autocrypt: addr=frankja@linux.ibm.com; keydata=
- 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
-In-Reply-To: <axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23P3WoDIRCG4VsJHteg43+Peh+lLLqOjdDsFm0kJ
+ ey914T+kd3D94N5YC6kYslYyePuQgq2XPM89dAPOzIe/PSKNMfeBBhIZkBSX/IwzUM41SFiowo
+ CeDBJSK1JP3ovmPL5Bj6/9D7k+jGXz5vf+HX9pgS7pxqnnJqI3Gijk0v49Jan03mfw3E/zkdy5
+ Rr8EY7bFQGdsGJM3jnOLKQtQvwQikluVoToRPDS9pec99JsEfKX4AzEipCUUSstIGDkLMQtQv0
+ n3IpQnYjOK/RBG4zsnliW5Qt3V/XkvAEAAA==
+X-Change-ID: 20240724-ari_no_bus_dev-52b2a27f3466
+To: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen <chenhuacai@kernel.org>,
+        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring <robh@kernel.org>
+Cc: Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>,
+        Alexey Makhalov <alexey.makhalov@broadcom.com>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bibo Mao <maobibo@loongson.cn>,
+        linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
+        Farhan Ali <alifm@linux.ibm.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>,
+        Tianrui Zhao <zhaotianrui@loongson.cn>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Gerd Bayer <gbayer@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
+        x86@kernel.org, Niklas Schnelle <schnelle@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3385;
+ i=schnelle@linux.ibm.com; h=from:subject:message-id;
+ bh=rYEPKfSWmVJl3r+HM2ky9o+TdK6L8k0A1gj0LhhOyAw=;
+ b=owGbwMvMwCX2Wz534YHOJ2GMp9WSGLKFTu1ij2Ces/NJXpPAj2cO3F9VbhgYrFIvkAzY55iUu
+ D/2gcGZjlIWBjEuBlkxRZZFXc5+6wqmmO4J6u+AmcPKBDKEgYtTACYycyHDP3NxvZD/N+rn3ow+
+ ZZoQHn5K6Zl4/Z2wSffOfPpwscCvrZCR4f3Oz/N55bfdaCgLPah8XP6lTZKSbQ4by3LeF7eq73/
+ VZAIA
+X-Developer-Key: i=schnelle@linux.ibm.com; a=openpgp;
+ fpr=9DB000B2D2752030A5F72DDCAFE43F15E8C26090
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: c5GIyDVLvlsNgjfeTu1CSzPweN3wPsU0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX7NiwkmZiOgem
- C3VwsSoAJXrNe3ksle8mLnUXaPU3tRHOLPls8X6ev7LAXAbJgOG3N2Y5Vm0LtxeZkaxdCrKB9cp
- UoW9JASm31P8vNaPob0wAzDre1LDeXFPsQ/rue+1eA47C8zS2dOr6N/Zo/z8xAHLervhTkxNAFI
- hOqraSwdztovWagDzKUEeqVBIJDyWd1/9aAj6cypTTaAFkueBBCxjqiUYcXg4/yt4Np9V+YSrrJ
- T5D+M3RltBdUOgph/JQS3PZvuOGfR5tRtK4XfPpsExvUkoCfEzR+B0BWX65BFeVZ4KMO8l/jxq+
- 9fn/kLj2t4WTNB6W4TpI9XDTBkK7RhYXTXWKYExM8vn7nM/heJPHzgMT8zhrJOiYpgf8ZLv1M4a
- +wgepwQnUHyEqwS3D1aoTNoiBX6y7PDHscU2KJpdqHsCc4gcAHeWnCNxYvS0IwJiVNLsuABaBAG
- 5vo9x5B2d30MkQvvAIg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfXyYVGda6a99xU
- f/qWQpc9brjhNwm1eRHjSlIqkOnJJv22svA1lcJy5MmF08Fxh/Qkv+cb58ce9xBLQqFcCyFpvUl
- MdYh4cG58pEPrLfCHcf5Y8InkBGL9AE=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12c540 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: x7lBXjzqdxZezphDsDuEbEFbFDh0laxa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5KPS4zBaOhsm
+ 3M0WOp7svUoxmWjRZrAAvimFfTfioikCAllEjG3DD2lk4Z4TQvUvfV56wh5NMhB2lwoXExPQeGB
+ NgIGXbFomBkrNvR1L2z+YqIj3JXx0lVlvk8HcQn6orDAjCFyF4IsgHrHvgcaU6nKmnhoGwWCgkP
+ M69SsSuKlYioDZtkZp3YbHvkXPHAZUMPk9u8Qnqht4SMMBBORTYbo2cIlGB43EzvdObqOikcyhB
+ Z/6S4L3+chhGqmcneSPaY3LI1MeDpJdypINCE0tviAeAQuBSdWm+fYCw405uYBOVPuW9lnaoM5Q
+ R0cav8/JD0YAlubfBZvuAzFZMwMnOzVU4qiTpLdlF0sSukj4lVduQkiUGTk1Ut9rj4fyCFp8bKs
+ wU1vAM36L3sSbLyty2pgp5BM6e/MCjHeCu1Fbmnug89fkIb3nXa+ElcIHBCj4wZ9YryWVRruljx
+ 17UkTZenFflVeJApM+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5aoMukoNPC1t
+ 1aB1krlYVIUcT5JIkhxjd5t7txABHq9l3Y8ApQadzKrs0Pqx16Z23Ye4ycDzxmFBv0EJsKN5I/9
+ fKTjB66fBYIHHRniiIncIZEv8TFkscY=
+X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12cac3 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=eeHnmbCmIF-bEHx9eE4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: c5GIyDVLvlsNgjfeTu1CSzPweN3wPsU0
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=JbK4PTJI6oI6KIPyxQAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: s2hk3yK7eoVmZXwPGc8v6c3Y9B6DUHL0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ suspectscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
  adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040054
+ definitions=main-2612040056
 
-On 12/4/26 2:22 PM, Andreas Grapentin wrote:
-> On Dec 04 26, Christian Borntraeger wrote:
->>
->>
->> Am 04.12.26 um 13:49 schrieb Claudio Imbrenda:
->>> On Fri,  4 Dec 2026 10:11:29 +0100
->>> Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
->>>
->>>> There is a longstanding bug in s390 kvm that was already fixed by
->>>> the arm on s390 variant.
->>>>
->>>> If a process creates 2 VMs the s390 debug feature does not work:
->>>> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
->>>> Fix this for s390 and change the arm64 variant to match the numbering.
->>>>
->>>> Christian Borntraeger (2):
->>>>     KVM: s390: Use a unique s390dbf name per VM
->>>>     KVM: s390: arm64: Use a sequence number in the s390dbf name
->>>>
->>>>    arch/s390/kvm/arm64/arm.c | 3 ++-
->>>>    arch/s390/kvm/s390/s390.c | 6 ++++--
->>>>    2 files changed, 6 insertions(+), 3 deletions(-)
->>>>
->>>
->>> I don't like that the counters are global, and not per-pid. Apart from
->>> the fact that it doesn't look nice, it also means that it can overflow
->>> "easily" (think of a system that spawns lots of very short lived
->>> micro-vms all the time).
->>>
->>> can you make it an atomic64_t? (and then also increase the size of the
->>> buffer). That way still won't look nice, but at least we can
->>> exclude overflows.
->>>
->>> otherwise make the counter per-pid, but that sounds unnecessarily
->>> complicated.
->>
->> agreed. Lets improve that.
->> I also dont think the s390/arm variant (getrandom) is ideal.
->> The fd number would be ideal but not available. Let me have a look.
-> 
-> Two ideas that come to mind:
-> 
-> Assuming the case that a process spawns multiple VMs that attempt to
-> create colliding debugfs endpoints is a rare exception, then you could
-> add a slow path that queries existing entries in the debugfs and
-> increments until it finds a "free" spot.
-> 
-> Alternatively, you could encode (a hash of) the address of struct kvm
-> into the node name. The tuple of pid and struct kvm address should avoid
-> virtually all of the possible collisions.
-> 
-If they try to do that then they deserve the error return code that we 
-send them back when the names collide... This is not about safety.
+Hi Bjorn, Hi Huacai,
 
-We need to make sure that a legitimate user won't receive the error.
-Not sure why anyone would need 64 bits worth of VMs in a single pid though.
+This series originally aimed to correctly detect ARI as being used on
+s390. I had missed however that this breaks the isolated function
+probing because the ARI chain may be broken due to only a subset of the
+chain being passed through. So instead of following ARI chains simply
+probe all possible functions blindly. On platforms with virtualized
+config space accesses this is generally safe and on s390 at least, it is
+also fast as config access for non-existent functions gets
+short-circuited..
+
+Besides the effect on s390 moving ari_enabled to the bus should also
+ensure that VFs on a virtual bus created via virtfn_add_bus() correctly
+present ARI as enabled. Sadly, I don't have access to any affected
+device to test this.
+
+In v5 it turned out however that this breaks Loongson systems with
+hidden functions which must not be touched. So now the first patch
+detangles the LoongArch bare metal use case for handling missing
+function 0 from the hypervisor use case and drop LoongArch's claim
+for the latter.
+
+If LoongArch still requires the hypervisor use-case too we could add
+a virtualization check in hypervisor_isolated_pci_functions() and get
+the existing behavior on bare metal and blind probing in VMs where it is
+safe but so far I could not find evidence that LoongArch actually relies
+on the hypervisor use case.
+
+Note on Testing: 
+- Tested on a Xeon Sapphire Rapids x86_64 system with both as is and
+  with a temporary hack to return true from
+  hypervisor_isolated_pci_functions(). 
+- Tested on s390 as is and with a temporary disable of the special
+  handling of VFs with their parent PF not visible introduced by commit
+  25f39d3dcb48 ("s390/pci: Ignore RID for isolated VFs")
+- I need help testing on Loongson as I don't have the hardware
+
+Thanks,
+Niklas
+
+Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
+---
+Changes in v6:
+- Detangle LoongArch's missing function 0 from the use of
+  hypervisor_isolated_pci_functions()
+- On s390 don't disable ARI on a bus just because one device
+  doesn't have the capability, ARI is always enabled.
+- Add a leak fix for jailhouse_paravirt() on non-x86
+  found by LLM review.
+- Link to v5: https://lore.kernel.org/r/20251029-ari_no_bus_dev-v5-0-d9a5eab67ed0@linux.ibm.com
+
+Changes in v5:
+- Rename variables to match "fn" abbreviation
+- Add Cc stable
+- Rebase on v6.18-rc3
+- Link to v4: https://lore.kernel.org/r/20251023-ari_no_bus_dev-v4-0-8482e2ed10bd@linux.ibm.com
+
+---
+Niklas Schnelle (4):
+      jailhouse: Fix leak of device node in jailhouse_paravirt() on non-x86
+      PCI: loongson: Handle missing function 0 explicitly not via isolated functions
+      PCI: Fix isolated PCI function probing with ARI and SR-IOV
+      PCI: s390: Handle ARI on bus without associated struct pci_dev
+
+ arch/s390/pci/pci_bus.c               |  9 ++++++++-
+ drivers/pci/controller/pci-loongson.c | 16 +++++++++++++++
+ drivers/pci/pci.c                     |  4 ++--
+ drivers/pci/probe.c                   | 38 ++++++++++++++++++++++-------------
+ include/linux/hypervisor.h            |  7 +++----
+ include/linux/pci.h                   |  5 +++--
+ 6 files changed, 56 insertions(+), 23 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20240724-ari_no_bus_dev-52b2a27f3466
+
+Best regards,
+-- 
+Niklas Schnelle
+
