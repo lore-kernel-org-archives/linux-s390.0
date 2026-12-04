@@ -1,40 +1,40 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796369454;
-	b=dfIbY2OysTK66gxrJd5ZO1MojaO+bLXvvUMguEaZuUp+aIMMybfVbkBBr0SaCcoAw6nI
-	 j7aAUY7cpKq12rAQS60/numvK+cMLThGZktk4S3OtY3b/4FfrenAuW69Cx6GMq59V+UxP
-	 GKXif1kZV3VZRFVSia/dQQhcC2/9AY6RIBQxv6kdxjgnbgQwKm4JrZCcQK3aO0OXf5LeE
-	 Kz0UFvDds//63f2K0JwP7bLdO+iLRud3j+6yIWzH6n+McHkQNQI0VMdukSKG2agxKYL+p
-	 44fOqxbscqTtejyiWxGXwSxdmztX3rN2CBcVF1O7xIp6D0k5JkH+PGhJUHHF7bGIa+g==
+	b=bUdgjD57jTjAO9vWCcw+eDIIf9URVw5qwOTrsLBLlbU0slzZ6Ce/gBcWWjmlrfB/oz+S
+	 SBzAjfSFxg6Cnwy5QwDRK/2qUthRjPd0+7OWqwt5HSxT092QlDPpMn0bzyKuah50sYQKG
+	 69KwGaTMj9ifsseeN61ARaDajlCVF7pNbJT6upGmiUMXrnkUBmaDNVvxi0ECMuBm9Z9fY
+	 yZHkWcakbDYBuu/Oml4VgnFLdiv6DWPEwmPE+7jyYfNocGMGbtZSwTEBcLN/v1FFi/M5K
+	 0pSZnbsSosGhGHqWnVZxegvWfjVVTbx8XnJ7TFNXSsFsRVz1Bl9CmwnskcukalMsYXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796369454;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
-	b=q74UCFsTGhUZgdd9hj18RplT/vt66DsRoTNojR1rMoBYppFVX+825v3h5zaz+P79eTec
-	 83lkar1xdQzGxobwBcvPZtbI3m682YR3RhMJU4ghaYe8WFDY4Ro8J2dL1YjFBPGZC/XJH
-	 tGBhREpErArXP38Cv42bWMdvKLiAhe0DhMPA+In8ZXdPNF0KxEf4CB22jhW16iedCx5Ja
-	 Wib3Hh7h8uZXCpT9N6WT4tR4lmXzsMganuosxSy1iCe0IhXhvRAENe9YcV2uALcpqh1VN
-	 L1MrCObBK2NZGbvvFuLBQrNeBEYGSBt/hsss6LArICDUWtL2tEW4B+SPOZu/Ky+i37A==
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
+	b=Ss8IRzq4eB8LcTyCj+VRatBkZ5Lu/H4en4yWnSXuwCxIQ02cUXyLbQ0Db02oRJjNztnI
+	 uT8Dno2QCJZTEcGmx054vBxSLzsHEDqUVN0a9ntLWaLCgcvQ/v7+38M9fhOBdQDdBYm0d
+	 k21kDoVe4IkF7TKiIwjNnNorfAGrXGbnrioc6WRSv0JKtN845G2o1eHqJzdl11KKZusnY
+	 7mGiblrLCkzjRVCU5+DwI+axCKOq/9vtASpRpM4ur6TAsiS6YPvRcLOjmRznBjvhXxo9P
+	 4cAvaDVJFlWybSO8uy3fHBlrb/PkYqZKAizeGlj42NE/6YTp+00uFOcagyfh8OIx+xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=x3eLvFn+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="cz/jm35y";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="I/Zxn/KZ";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF0E60A2607;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F172D60A2613;
 	Fri,  4 Dec 2026 07:30:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF0E60A2607
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F172D60A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=x3eLvFn+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cz/jm35y
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FPmb3o6E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Zxn/KZ
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020; t=1796369452;
@@ -42,24 +42,23 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
-	b=x3eLvFn+dkH9mDWlXPQZBOa/Ta7Uh7zvI2xXk/BuuYBxgrNRuM9kLAVw5UnZgKsYBTgwgU
-	pO33HOLEJr7YCClOLKNyPmjKXEGqAYFfR6uqVOVNzIZQt7ODC7sqjdfrfSorqmnGDOl/q+
-	Mno6APHZMsI9k2RXVcPPwARqoFHuNNEp0BHZQ1KYZRATPCEj9C6Z399uChaoCrbrRiPrke
-	kVgu0GlETqvdrinU8OikqAEqemkYCBIiW2dGf9V6KRLAdTqoo1UdoqcJyyuQHKZTpiqrDx
-	I/PQq91pc4qix6XnW+c8ICsKC5xV2qjZCdSnWi6FBbi22GGe2xB7Fp2jqp1gzA==
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
+	b=FPmb3o6EO8sxfPofGI646mVNhpzjpqnAjGtKyej71uXIrQhwzyt5Cb2S55XTkw1YU6QR31
+	8sodCc7j5ySG68b+H1LsSJh7P+IOy+xRBIq8DcoYiZZlfGoriPLbm+pEZyoG5fe4cR5mzY
+	NMstGT0ofXJBLfHnQlSDtVSMAOm1+0ChrUOAxdZInj2rZ7yyqbGWrtzBtXrn9C2z0JaD5r
+	hbkqy/vemeCsL9/LOzYKpNi690e6iBRxLPxx6Fe9tUganH3Dg8KgoyuVKydVIu/nRR5iN3
+	0+bVmlcdVLArD1+ZsGi9FFNewQtZvw1lruXIAivI3mE3/+wFmJvg4ZuU426jCQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
 	s=2020e; t=1796369452;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MVTXOIHzLTcZXFdF3HvGCxl3S0VskmQrsJPxiFE5y34=;
-	b=cz/jm35yt4DAyfb0DK7txCtDF+ACuMLCfQ/Xvj8fShShAPHjinXk+N9v1nkPHRgJpVaO5/
-	alT63MDHG4qeOCBA==
-Date: Fri, 04 Dec 2026 08:30:35 +0100
-Subject: [PATCH 8/9] s390/vdso: Directly include the generic vDSO
- implementations
+	bh=2zdkSpqYJqAMVYTIQ4ZKQ2AeSNwFaFz5e14AZwa4bYQ=;
+	b=I/Zxn/KZr41/ExQKYDoR8YVGwyssuSm/bFKIrdzJWBECxZ1CLjLjYFXTw3n3UGjU0mF1Mw
+	Z6AE5VtoZwil91DA==
+Date: Fri, 04 Dec 2026 08:30:36 +0100
+Subject: [PATCH 9/9] vdso: Drop the old inclusion machinery
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -71,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vdso-generic-include-v1-8-8f4ed31bfbbd@linutronix.de>
+Message-Id: <20261204-vdso-generic-include-v1-9-8f4ed31bfbbd@linutronix.de>
 References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 In-Reply-To: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 To: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
@@ -81,55 +80,37 @@ Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, 
  linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=1454;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=940;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=JnGOR5wxBu2+iTye6zNKrBN6FfyPJ7tt7LorDpwShBw=;
- b=Gh8oLyHCQBTRV9H8Gfv2Uc+94wl5JgOn/yxA2FXTyL6Zivs2qLn1Buip9+GJjOo0Fi1Ysgji0
- LGDOFl2nXVbA94USXpV0b/VwasIbUZS087PtRFdDG/uFulg5TcpOuXr
+ bh=IfXcrhU1ofRFzs4gxXq+r0Md0wfWBE8lh1+UpnK7xfI=;
+ b=dqQGpccIvixgvbjlHLDVKqWaHFEnMGW3O6QTbl/zh9wEbHIYe8q6lHFtMa9vndqA5bFGx0wQy
+ hbWkGIRoc0yDKUsBM8p7/FgJNX9XZ5K8XJUkCG0dYWTbiK31irLZTk8
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The inclusion of the generic vDSO implementation through compiler
-arguments is complicated and non-obvious.
-
-Directly include the .c files instead.
-
-gettimeofday.c already used this pattern.
+All users have been replaced by direct inclusions.
 
 Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
- arch/s390/kernel/vdso/Makefile     | 4 ----
- arch/s390/kernel/vdso/vgetrandom.c | 2 ++
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ lib/vdso/Makefile.include | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/arch/s390/kernel/vdso/Makefile b/arch/s390/kernel/vdso/Makefile
-index 54bcf2984ca1..8c43fde99151 100644
---- a/arch/s390/kernel/vdso/Makefile
-+++ b/arch/s390/kernel/vdso/Makefile
-@@ -10,10 +10,6 @@ CFLAGS_REMOVE_getcpu.o = $(VDSO_CFLAGS_REMOVE)
- CFLAGS_REMOVE_vgetrandom.o = $(VDSO_CFLAGS_REMOVE)
- CFLAGS_REMOVE_vdso_generic.o = $(VDSO_CFLAGS_REMOVE)
+diff --git a/lib/vdso/Makefile.include b/lib/vdso/Makefile.include
+index cedbf15f8087..25aa53cfdc3b 100644
+--- a/lib/vdso/Makefile.include
++++ b/lib/vdso/Makefile.include
+@@ -1,11 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
  
--ifneq ($(c-getrandom-y),)
--	CFLAGS_vgetrandom.o += -include $(c-getrandom-y)
--endif
+-GENERIC_VDSO_MK_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
+-GENERIC_VDSO_DIR := $(dir $(GENERIC_VDSO_MK_PATH))
 -
- # Build rules
- 
- targets := $(obj-vdso) $(obj-cvdso) vdso.so vdso.so.dbg
-diff --git a/arch/s390/kernel/vdso/vgetrandom.c b/arch/s390/kernel/vdso/vgetrandom.c
-index b5268b507fb5..dd7e0fd50d44 100644
---- a/arch/s390/kernel/vdso/vgetrandom.c
-+++ b/arch/s390/kernel/vdso/vgetrandom.c
-@@ -4,6 +4,8 @@
- #include <uapi/asm-generic/errno.h>
- #include "vdso.h"
- 
-+#include "../../../../lib/vdso/getrandom.c"
-+
- ssize_t __kernel_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
- {
- 	if (test_facility(129))
+-c-gettimeofday-$(CONFIG_GENERIC_GETTIMEOFDAY) := $(addprefix $(GENERIC_VDSO_DIR), gettimeofday.c)
+-c-getrandom-$(CONFIG_VDSO_GETRANDOM) := $(addprefix $(GENERIC_VDSO_DIR), getrandom.c)
+-
+ # This cmd checks that the vdso library does not contain dynamic relocations.
+ # It has to be called after the linking of the vdso library and requires it
+ # as a parameter.
 
 -- 
 2.56.1
