@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464057;
-	b=TIJf3GqEU8yFIJNJw692Xa/5XXh7+OXcPTxXgKzGoGgTsdLlocLhgtjo/Xa5JQPTl93Q
-	 Ahc6TdpypqOscnFKEtWcoXdKk0crN7UlEGotEQf2XUuBipwvjnirwwdFybFSP0/2YTI5v
-	 yDYV45kpLNLdCruzln71+WemGWxmGvWRXc5fBuwM1MKqwUA3iQUhLWWc1ay/PiLYb3dcg
-	 fIZ7XGVp36ZtaelDGwS4a/PE0X+KugfQxYhNOGezohMQ/MpDxL3c88oP/P1Fartqcflim
-	 k4tLAN63RHCcw9ZHv6yKChfr//s0tSDek8tBSnY1csiP43BBiB3WnuSCdZKNr1BhTRA==
+	t=1796476694;
+	b=n63tYItUtwE6fNxZKuf9ttLOVU+Zy2233/l8VPkpMgCnUqqU3X97FMc1XAPtFII59obH
+	 XHIj+uotWmdt+1/fu+2YxUDmnBLZYiz4TfUokKKKS2liX9KROzKPsXLgRN/knwRx6S1E5
+	 GeHJDEoqJ5Va2QXnPIvIRNFsjTHCLA4BLvCQtINoFdWvBFD+L67O02sxAPUiPBLsd1ZPh
+	 8aLxDgGBQRZBMY5WP2hmKIsUzVu4OelQ7zeagn+IR65HSHZflcuwWR7P3i6M6GKiqan+8
+	 ojY4YDM0wKewt6Leysnof9H32Y3yKP8ZiQ7fAgzy8OgmvfcsT6/Hfm/VBr5eXYs1gCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=;
-	b=Usxtj0xIWQffy+HZhI2XiIlLOVNkPEVopw4LpYEOjdHGbQ6NuhyUbdLZjxwSi6LJvBUV
-	 otGG5Q3oUvVvEtgcM2i8O2bCB6ZQ/vTv2IWsCoM7RZM7xyrbg6vKzaLdJY67FKuw2BBGB
-	 NwXg7F3R54cVQQ5/WNSzJgnJ27JnDS9zjCPAXjqfUVb5SWBZu6N5OQJuuOFKJe33HkyAW
-	 sKPg1d2/OtlYJ7P4ktZN08a2h3OmEWOdej8UmCqVPLozg9Iv9pC1PIJ57X4U8PLrzJe4f
-	 HSW2DCgFO2fgdKQk++ZA7VeydCaa/mrNIw0de+nTUazrG4nYPhcCN6bDWyYEEmJF0ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476694;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=;
+	b=DsaeN3Ddez654UVd524rYZdS98+HC2O2ir73ZpmjXkxljJ73KCQ/1OxcWKx6D2JkS/we
+	 XW1xKTscgNV5Ujb3SEcYdAbMPaBWcvx135Tp3/0VzC/iRwjaqYbbimqQ7uKTMoVEIrnL3
+	 hOHwwOcDMm6n+4dhMh8prrOwWYkH++muc/4cV8HtMCPUC8pAHynv+9bR4F2KbEBaxW7D2
+	 VFCAIAWjaqc438WpjweCUB/GiVI4kVGSk1y50naFV626q/hO85L9/ZyhOSxLjpurEPjEu
+	 81DxiKn9CqbL/8Xz/aAon0d4ZQENFH2QW5uMpnh2jGLK4t4hOgMhkCxDf1Kv5tunwxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QhVBJLxR;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCQtc3cS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42303606A332
-	for <linux-s390@vger.kernel.org>; Sat,  5 Dec 2026 09:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42303606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA301606A32F;
+	Sat,  5 Dec 2026 13:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QhVBJLxR
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso13677755e9.1
-        for <linux-s390@vger.kernel.org>; Sat, 05 Dec 2026 01:47:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796464056; x=1797068856; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=;
-        b=QhVBJLxRutf6Sc53QIq5ykh2HLhL1LlddVJrJu2+K5kg9EFwl9lPLZaDw4ASu31bNC
-         +44m12M2oBCfdUN3sYpW7Xmg9dDkvgu2dQkLeMLqO5LP3eKJYuo/ENdUjfneAlB7HBk0
-         udX4hitMGyQi2CUC6miul8PSXd8iAI9wq5RGTOqKg/DpB+LInETSqgEhw4A4TnqG8uV1
-         3y+1n9C1cKxlhK2vw5idIdlkRuvvI7XdAz69eB+oPpHAFZR0DpnxhoCY/VTotPdth0sK
-         na3Sqqe1UzYymNrUg2CnrtIy4AGOo3h1+E1OBkuh8BY7l1SJJECJfHj4QewyF0c9sVzz
-         sM6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796464056; x=1797068856;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=;
-        b=fiQxpzYQmQX2M4UbyuMMxSl8XN+i4bo8B1xAh4a2HLCVKE/d5SG7muz8Z/0aX1hgBC
-         FPlqIMPXKiHm80TdhBfqyNYQW56z5bvXzxAY5nH+6KJutFum/POpT3p5Z06qbRHtnIQh
-         iSHKuaeXayXUJ57jOxguYL5qrJIJDaRQGKE6lORIeozXiEFdQ/7CQPBDoiFVyaGwm8+7
-         g7BhFGYxB7FhfgYvRyAEm6Qbkp9ceLMIsb1bpvJ/Z7e5R1ts1zYrUc1cfNNtnoEIVRC5
-         TgQtoOTElFyqYDNCNyZgFyxEBitnBHK+TistP6SR2eTx4s+gAXHOBkJ1AlBDbq7peBA4
-         ANUA==
-X-Forwarded-Encrypted: i=1; AL+hErHDyC1sCPIyP6BYPj3Ws5YcpraPKbWQ4fGyKj7m6ZUOaz78IPaiSKkuJsCw+d1ltAHPB5FTz7dLmRJj@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DY/OmuUWnBIHWt8Ego/T8UlI8PG97be2A5oJqH/aYtxolBshn
-	PdIWuPPfIP/FsBrolHil49jxQfzp0GzEzLW9AJsoejMN5MBmAYNtu7Sr5w8il1PBw7M=
-X-Gm-Gg: AZFdTZe2Mj8AbGqgx6hJtkqV/AoPBGDHkMAOr7cjjEF71LwMR4NCpnZ/X666EcAAYsj
-	JAeGRcSa65SjusKsPVTpYYgAKG3sLmE3MmbJGZ4R0YaK5ie7099StE/eDtDgaG1cW805REZ8Dee
-	khPPzi1r5xa3tg3Z3s25Mmu9T/mjNIMwHvGezEXIH6GLHlTBSYdRtC+RzW+07jldz5VmazKNgC3
-	ZA0fzl16tsgrpxtuaqe15ajK2lj8aItay9Le+A6FZ9ebMDqmdSj+ilI4QIN31ALm33lMX4bJPwC
-	f8dgwbsuWr5CoVQ9De6M/HRgtC67B7PYkCmeNcjhbOFtrZHxeW3Ms/eqUy0oD30A68cgwQGu4fW
-	KCF4ODk24y5PZLk21upOefpnT8onKBeYIg92eWSNWTB4zdG/9yME4C+nVaToFpAMBJQSFf9zSkN
-	5YHxL/tsOy/LavFeZLmi+T/bcHbawx+HcM/yH0GadlkdPqZoeLht1gffZ+l2WKp2Uvl001x8koo
-	NxCOa8pMedI8mef0LyRkt1PDmpfwUrUWytYMoLAIxrk+gzJGjoYBhQu8XAXk9JtnquGvc0KdW2F
-	BraW4JGbhR8hzwUv+2TP3GLSexgPek9SkA==
-X-Received: by 2002:a05:600c:1d05:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bbeb8d2315mr92040435e9.20.1796464055648;
-        Sat, 05 Dec 2026 01:47:35 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00daf7fsm234548425e9.13.2026.12.05.01.47.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:47:34 -0800 (PST)
-Date: Sat, 5 Dec 2026 10:47:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Sven Schnelle <svens@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Hendrik Brueckner <brueckner@linux.ibm.com>, 
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org
-Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
-Message-ID: <axPcb4_Z6UJIBf2d@monoceros>
-References: <20261204144529.960326-1-svens@linux.ibm.com>
- <20261204144529.960326-4-svens@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCQtc3cS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B95B1F00A11;
+	Sat,  5 Dec 2026 13:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796476694;
+	bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eCQtc3cSyi89W8x/LftYg33yGgdp9AIc0dK9SOB7FE6A6D7pimz3h3ZIzypkNx3k1
+	 l2IGccJ/tFkhzAmXjM6DKQW2TD/21QopFsadANvsjbOuA/y9W10x5IFM0y1vfMxOal
+	 LqgZ3JFrNnnW5Pyjqw2xxth+lDo0YmVygXZylLcFhU2iiyeL0ylk5Suo95LE4Uhg3D
+	 BWkfmVnGkIQ93fpqeO3FGfA5uvgafJLlrz9/8hwzYhX44+MkhxiqNTgR+mtt5iq9Py
+	 /v+6eCuetU13y0gikRWoFYhzp6CoDqVEu7NgnPOpstzM7LDeJ3TPGpQV7M9saZkL8R
+	 XCt6StLsDqGSg==
+Message-ID: <39ebe1a9-63de-46e0-9601-26fa69ffcd9f@kernel.org>
+Date: Sat, 5 Dec 2026 14:18:05 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -102,94 +51,112 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rr645amwjien2dq5"
-Content-Disposition: inline
-In-Reply-To: <20261204144529.960326-4-svens@linux.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] dt-bindings: firmware: platform-accel: add yaml
+ documentation
+To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
+ linux-s390@vger.kernel.org
+References: <20261204144529.960326-1-svens@linux.ibm.com>
+ <20261204144529.960326-3-svens@linux.ibm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204144529.960326-3-svens@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+On 04/12/2026 15:45, Sven Schnelle wrote:
+> Add the yaml file describing platform-accel. Also add the file to
+> MAINTAINERS.
+> 
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
+
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
+
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
+
+Please kindly resend and include all necessary To/Cc entries.
+
+> ---
+>  .../bindings/firmware/platform-accel.yaml     | 37 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++++
+>  2 files changed, 44 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/firmware/platform-accel.yaml b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> new file mode 100644
+> index 000000000000..056a62b05a7c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+
+Just one comment to spare you review cycle as I am not reviewing the
+rest due to skipped DT list and automation: filename should follow
+compatible naming.
 
 
---rr645amwjien2dq5
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
-MIME-Version: 1.0
-
-Hello,
-
-On Fri, Dec 04, 2026 at 03:45:29PM +0100, Sven Schnelle wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
-
-<linux/platform_device.h> already provides acpi_device_id and
-of_device_id, so please don't include <linux/mod_devicetable.h>. I want
-to remove the latter and so appreciate every driver that doesn't
-introduce a use. (And for your motivation: <linux/mod_devicetable.h>
-pulls in several definitions that your driver doesn't need and thus
-introduces useless build dependencies.)
-
-> [...]
-> +static const struct of_device_id platform_accel_of_match[] = {
-> +	{ .compatible = "ibm,platform-accel-v1.0-cpacf", .data = &platform_accel_dev_cpacf },
-> +	{ .compatible = "ibm,platform-accel-v1.0-dfltcc", .data = &platform_accel_dev_dfltcc },
-> +	{},
-> +};
-> +MODULE_DEVICE_TABLE(of, platform_accel_of_match);
-> +
-> +#if IS_ENABLED(CONFIG_ACPI)
-
-Is this still how things are done? I thought these tables are supposed
-to be used unconditionally nowadays.
-
-> +static const struct acpi_device_id platform_accel_acpi_match[] = {
-> +	{ "IBM077A", (kernel_ulong_t)&platform_accel_dev_cpacf },
-> +	{ "IBM077B", (kernel_ulong_t)&platform_accel_dev_dfltcc },
-> +	{},
-
-Please use named initializers and drop the trailing comma after the list
-terminator. Also note that { } is more common than {}. (Also applies to
-the of_device_id array above.)
-
-> +};
-> +MODULE_DEVICE_TABLE(acpi, platform_accel_acpi_match);
-> +#endif
-> +
-> +static struct platform_driver platform_accel_driver = {
-> +	.probe = platform_accel_probe,
-> +	.remove = platform_accel_remove,
-> +	.driver = {
-> +		.name = "platform-accel",
-> +		.of_match_table = platform_accel_of_match,
-> +#if IS_ENABLED(CONFIG_ACPI)
-> +		.acpi_match_table = ACPI_PTR(platform_accel_acpi_match),
-> +#endif
-> +	},
-> +};
-> +
-
-That empty line is unusual.
-
-> +module_platform_driver(platform_accel_driver);
-> +
-> +MODULE_AUTHOR("IBM Corporation");
-> +MODULE_DESCRIPTION("IBM s390 ARM acceleration platform driver");
-> +MODULE_LICENSE("GPL");
-
-Best regards
-Uwe
-
---rr645amwjien2dq5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsT3bIACgkQj4D7WH0S
-/k77DQgAidO6W9UkrESMHAXz9GEbm/3CciN+xIkmLzO7eMJE2Cwf2ORuJ5W/BDpe
-v8gL+5kmIvoKovgZot4NPZr6kI7QKxjxKejo/bbvNuhkWgEsVccO1OCASqbODmTj
-c+sEwRIwT0XV3wP83vB6OYqDqXRZjtPj1AlrLwpGXy/mbmbSQ5Fde6FT6D4gt0Ay
-GK9p5AOxnTia4mcaNvJXS/lIp0blyAsTvh59DmzX6/vAlFLonsj5f14k1yIvatgL
-cO9A4p2GNhGvQXhsqy3YiFB3hZOkJp0uXQh31z+EIiWLG+jfIbX2ub1V4/mvBtYI
-Nxh+yoNAPjJ+S8y9rmaxt/Eg6fACGw==
-=7z5B
------END PGP SIGNATURE-----
-
---rr645amwjien2dq5--
+Best regards,
+Krzysztof
