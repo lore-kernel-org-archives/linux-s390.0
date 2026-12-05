@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450224;
-	b=MXk1NYo1Kfuv92jfG2WOnwc0CdfyDbCyy6m5onwYboYhvlMmWYZZF0LIzlQdUd4M4dfZ
-	 RVhXgRVeTuSqMrQTbRsh4xhi693O+I5/AMaIQDWaXc4ja/C79pKj0wL3dfT0xg2MnnG4X
-	 wf3Jt3ww2/ZJ+TtCLvsSSFpPcXFdmoayVWbzZI5bryrXnLGLKYtG0LV+QOn4oNjva8Au0
-	 X6jKnHpbwqPVnlOfqouh/m91WDBCcrr5oH0shdenOvExkFvhhhve2tbnWP94eMGeCzgVc
-	 xRipFTHCyfF89qawLlYJNnkbznC83EV4ttKU8l/M3Gu5WM+DYi5WyqNomHw0gfDqu2Q==
+	t=1796459221;
+	b=iTZotGiLEqr37hhumqoXvCPxV+V6O+8Ubzc77byIf8rEvT+tuWGcOHZU/GWQGYSYq3IW
+	 VoO61qy46Kuezarskp+3T6wX4ikQQeDbWJxki+W5fSPDwbPp5AIquILSZYAkJ7j5cRMZq
+	 p95a7ECT2NYl7UnDoKhGsciEGoZ26RkSwsMFAmqMw9q8y9zUoeDGyd+Fgm059cCtjHOVR
+	 vwIbfKOUqZiVN43g5DhN1vKQ4MrNw7Y1lYEVzulXNzP2YXxr5ou7bkLPwa6PuR4j44HUK
+	 QG2UrASopr9CPTb7KHsr/CHI6UpyPCgWsFZreYLRPVUTVrqNrnKYIlNlS6+TT4VSfXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450224;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3jM8vGR9CbHy3Y0VvZ6Sz5pSWP/xELPH3+e2+MjgZE0=;
-	b=V3hE6k2qhDAYSgz+CFTwp9+l+rDFibmK0L2BkD2wPq0+5qqjzi/AiTKodmdWvDVnQB3H
-	 B+hAaPFiR2UYauxPVPzaddtVF9dSfBYfrggAnPllbb6Rq5r2x2Mh+uXuyBxlC7GX3qdW/
-	 ur939ykmO/WUQbO89aj6pkI50BroOdXxoManm0rzZVGv7warpnRY3UAeG5LtncNaJzln8
-	 6bCI1EPhReZ91CwVlvzVWqM1xXAdPcU6G9xMZECVcCB6iCKbO3zYUVaDWBX4qMxjQdZ2j
-	 KPME0hHPAbCSYCUUv51pn9iMz7PTq8eWrn5/ipZtQOk/AWa5uxl2bhzi/i1LcCS9+Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+	b=ZzAqJABRGaHCYrnm54NAfWr6U+Jsl9JUuiD5tSJm7wyQTxDokM3DP54jjtBnjoUVx1a9
+	 qE1GVs3LgZDAdGXD0Sc+cuoZ7L4VbqXtyQKV0gINqvK8ndmyJ4UbDczmNfmYRnhd0Xhnu
+	 MWm/A5WNBO3QK2TGSV5WJM5NZ1Zi24SXJhHMrlLWZ+7QL80AH+2yTQ2IuR2ikLUYIRvaP
+	 fbdNSPTkQR81/zTKiuldxp5/DpZQbJZNLfKVRkQ8kt93KIZiCntLBbEoPopCwlQiRb86D
+	 PfrZ8Ovun9nbj5MdJPlXE5/lyqFV5oMGRzVup97aIgxCQejDJQB9NsZxSSekBiFIhlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTw4IMW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLNIi2pR;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF65606A32D;
-	Sat,  5 Dec 2026 05:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3F7606A322
+	for <linux-s390@vger.kernel.org>; Sat,  5 Dec 2026 08:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3F7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTw4IMW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60A6D1F00936;
-	Sat,  5 Dec 2026 05:57:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796450223;
-	bh=3jM8vGR9CbHy3Y0VvZ6Sz5pSWP/xELPH3+e2+MjgZE0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bDTw4IMWHZQJsaOJr+g3Bq8Gt7UIPPZCR3A3meEFhPDk3eQs6P/L8l1kcuNiNXPMb
-	 rTCoP/M4Nm5TrHrNd/tXdzon8v/hU4WtKBXQ9vX4HZc0TpotsDCcbLEMrApP8nLyPT
-	 rn33UqjVBHvPJ5qe+SPisFD4ayvylY39JwTPNQ1fxTBbaunno3YOgXM5so6s8XwR+V
-	 iNpFLOA3rP2JsiJhcwlwfBQ8kVKkMB3DW/8hshVIx3rzCYChqevc0lw/jS0br5zAFh
-	 bCSlaXRqaL/oPl0SptHrfJa1TfNH93aYfM3h6sckyXX/Y9+X0WdWIJSuDi9ZrlhSkQ
-	 +28vRhiG0dzAw==
-Message-ID: <sashiko-outbox-251120@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
- coalesces entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mahanta Jambigi" <mjambigi@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
-References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 05:57:03 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLNIi2pR
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so801320eec.1
+        for <linux-s390@vger.kernel.org>; Sat, 05 Dec 2026 00:27:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796459221; x=1797064021; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+        b=XLNIi2pRypYluK5wUtfYdsNtQf7bqpAXJ4h2n6zJgdb3PujnFCBlJ1lV0uLsaX+qnw
+         65chaOtFh0apxSf/YrJUzIiiZxSEQq3faiooGOEKoBlR9/ol7SwaqAeaOoyoUfCUTfX3
+         k2FPldP336+VTLZqIoXK3qBwiitkF6jEzEyzIqsqiMv1Q7OhuK88CG7Doij08vcTqjXL
+         0zSx2qXhtQlGeci/I6zmWT9pf6+JJ0Yyn2UiWCZ7S5FG5/LZeQMUW6EtM7jOLEwG2IHs
+         mspCr+nRtErGF9WQ2+fZoUIeas2ZldVBhQbt8kXMvybOjyuUmjR4KtwF48aW4/Q+g4pZ
+         Syew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796459221; x=1797064021;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+        b=aDpy7hCmBiX8Fi3fBPeHlwDHliWmNvmIXBqWAiu8xJ6TpKc8mm32aF3G28WFPOn9r9
+         qnHgjD/lxvFavd2I0gLCs+AeN9Fo0bXl2/uHjzsLsLdj6jopXtPvp0Yt/MrwgJSUZG0v
+         XByEq5ImdFG8A2HpJM6SkHmhSd3FK37lOBTOFT0ZiJuzYbC4tcK8j7kY0i5XD2s/z6mj
+         HI5pTxHPRkIDQAjeqNGmSPbkxFU5ndPNuaRmUhHhmS8wHkM06O4lA9+cHdG1MV4XKBIG
+         Jo+1iBzbZEnIljnK/hG1swOJz59YVSE3akX12mo+nFRPZmDmZLZ52PilQMwjMXcxshA9
+         VppA==
+X-Forwarded-Encrypted: i=1; AL+hErGoikUXxX4vRAMDron0QcskZXpoBGhTlbrKIHaxz2pGQn6/3GGATdT+M1KT50YBhJAFFfCt45P3Izg2@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhRO778rCGCnBQL7oc/8pvj/XtlZGH7sW8m+HQWODolqQlYk4w
+	7Zi5u44s4IIibDd5EjCQNIvrMkUv39hR7YCDP1Bmz6vvxDM4eS22FeR8
+X-Gm-Gg: AZFdTZdheEfQDofJiZFAyJIvOXgp1GFrqrXWjuMyXBvPMVOeA84UGOk+bCNmIX1SCoB
+	eDfHyel0QLnhbIVocHhMxR6S2sr2Nj0w//4NrM2znh+l5LwHoLhgIY14zUjUesFBp+GYeQqWP4H
+	bQ0Un8YVjBDihcARA6kQDIrrwuNOfeWzhPnThFzzOjrw43hSDiPPDTnIYcHgVaOUualEjeJF89s
+	7H+0Vh+CJXN+Ig9VYOCQwNwypxshpY+SV9RdBMmzogX2B2p/E2rVIYZGMUJZvHnuQUAT2alkLrJ
+	1BZEokpXQo6VtyJZHut+3sVMLTAs+ZxLbnKLw6tNCx46N5x8LZd+WA4US7jDQOj5rQP+9xzoMJ8
+	Bs5OcFA/8SLCdIrhcvauQJ9af0G0WT+FasVDVnZ9l3SLjDBAcLEz5NfJcur43YmetLNFt7hQ9wH
+	hDdE8gfAeKOPteQSo/zRh/2BHYkEOtMkDZ6smoo085LjMjPnPOVew/59GvdIhLXGrkccecK5IKw
+	NEtOD4/fNYTxYaT6JDsyidewusnR6bmAJZxQWnpcX5R94Jpiztz6AC2IQWDJ1APw7bHS0ekoeXq
+	gRO5NNsO/+m5W1+ecWhlIdukE/aS+/2eutSCKAgXvrGUIQGF5/zVuhnVFinUsIC8081Umd5hc1l
+	ZtQ==
+X-Received: by 2002:a05:693c:885c:b0:385:1e1c:9ab5 with SMTP id 5a478bee46e88-387521659femr4238638eec.20.1796459220465;
+        Sat, 05 Dec 2026 00:27:00 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm16212496eec.12.2026.12.05.00.26.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:27:00 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH net v3] net/smc: close non-accepted sockets without holding the listen lock
+Date: Sat,  5 Dec 2026 08:26:48 +0000
+Message-ID: <20261205082648.3076069-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,40 +108,142 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net/smc: commit message omits bug discovery and testing details
---
+syzbot reports a possible deadlock when a listening SMC socket is
+closed:
 
-commit e876f4b330ad7475d8d95779692e0fd3a6bae786
-Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+  WARNING: possible circular locking dependency detected
+  ...
+  is trying to acquire lock:
+  ((work_completion)(&new_smc->smc_listen_work)), at: __flush_work
+  but task is already holding lock:
+  (sk_lock-AF_SMC/1), at: smc_release+0x3a5/0x620 net/smc/af_smc.c:353
+  ...
+  -> #1 (sk_lock-AF_SMC/1):
+         lock_sock_nested+0x41/0xf0 net/core/sock.c:3909
+         smc_listen_out+0xf2/0x4b0 net/smc/af_smc.c:1941
+         ...
+         smc_listen_work+0x445/0x5040 net/smc/af_smc.c:2595
+  -> #0 ((work_completion)(&new_smc->smc_listen_work)):
+         ...
+         cancel_work_sync+0xcc/0xf0 kernel/workqueue.c:4795
+         smc_clcsock_release+0x5f/0xe0 net/smc/smc_close.c:29
+         __smc_release+0x5c2/0x880 net/smc/af_smc.c:318
+         smc_close_non_accepted+0xda/0x200 net/smc/af_smc.c:1871
+         smc_close_cleanup_listen net/smc/smc_close.c:45 [inline]
+         smc_close_active+0x4ff/0x11a0 net/smc/smc_close.c:228
+         __smc_release+0x634/0x880 net/smc/af_smc.c:294
+         smc_release+0x1fc/0x620 net/smc/af_smc.c:361
 
-> net/smc: unmap the sg table when a DMA map coalesces entries
->
-> When a device coalesces the entries of a virtually contiguous buffer,
-> ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
-> fails the link with -EAGAIN but only frees the sg table, leaving the DMA
-> mapping behind.
->
-> Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
-> error, so the caller only has to free the table on failure.
->
-> Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs=
- for SMC-R")
-> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+smc_close_active() closes the sockets left on the accept queue of a
+listening socket with smc_close_cleanup_listen() while it holds the lock
+of the listening socket. Closing such a socket ends in
+smc_clcsock_release(), which waits for the socket's smc_listen_work
+with cancel_work_sync(). smc_listen_work() takes the lock of the
+listening socket in smc_listen_out(). Commit fd57770dd198 ("net/smc: wait
+for pending work before clcsock release_sock") added
+smc_clcsock_release() and made smc_release() drop the socket's own lock
+before calling it. Commit 39f41f367b08 ("net/smc: common release code
+for non-accepted sockets") moved these release steps of smc_release()
+into the new __smc_release() and made smc_close_non_accepted() call
+__smc_release(). Since then smc_close_cleanup_listen() reaches the
+cancel_work_sync() with the lock of the listening socket held.
 
-[Severity: Low]
-As reported by netdev-bot+sinfo@kernel.org on v1 [1], the commit message
-still omits how this issue was discovered, whether it was reproduced or is
-theoretical, and how the fix was tested.
+The smc_listen_work of a socket on the accept queue has already taken
+and released the listen lock: smc_listen_out() puts the socket on the
+queue under that lock and does not take it again. So this does not
+deadlock today, but lockdep
+cannot tell the listen works apart and reports the dependency on every
+such close.
 
-Documentation/process/maintainer-netdev.rst requires bug-fix commit messages
-to include these details.
+Close the non-accepted sockets after the listen lock is released,
+together with the flush of tcp_listen_work that is already done there,
+and take the lock again afterwards.
 
-[1] https://lore.kernel.org/r/179630242773.3305.6082997498566795063@kernel.=
-org
+smc_close_cleanup_listen() then walks the accept queue and updates
+sk_ack_backlog of the listening socket without the listen lock. The
+list is protected by accept_q_lock in smc_accept_enqueue() and
+smc_accept_unlink(), but sk_acceptq_added() and sk_acceptq_removed()
+rely on the listen lock, and smc_accept_dequeue() walks the list
+without accept_q_lock. This is safe because nothing else adds to or
+removes from the queue at this point:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204055639.2282=
-61-1-mjambigi@linux.ibm.com?part=3D1
+- Nothing is added. smc_close_active() has set the listening socket to
+  SMC_CLOSED under the listen lock, and smc_listen_out() checks the
+  state under the listen lock and closes a new socket itself instead
+  of queueing it.
+
+- Nothing is removed by accept(). The SMC_LISTEN case of
+  smc_close_active() is only reached from smc_release(), after the
+  last file reference is gone: smc_shutdown() returns -ENOTCONN for a
+  socket in SMC_LISTEN, and the other caller of __smc_release(),
+  smc_close_non_accepted(), only closes sockets created for incoming
+  connections, which are never in SMC_LISTEN. So accept() and poll()
+  cannot run on the listening socket any more.
+
+smc_listen_out() has checked the state under the lock since
+commit 185a4caeecab ("net/smc: fix TOCTOU race between
+smc_listen_out() and listener close"). A backport needs that commit
+as well: without it, smc_listen_out() can queue a new socket after
+the listening socket is closed, and that would race with the
+unlocked walk.
+
+Fixes: 39f41f367b08 ("net/smc: common release code for non-accepted sockets")
+Reported-by: syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=621fd56ba002faba6392
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+v3:
+- changelog only, the code is unchanged: Fixes: now names
+  39f41f367b08, which made smc_close_non_accepted() reach
+  smc_clcsock_release(); fd57770dd198 added the cancel_work_sync(),
+  but smc_close_non_accepted() did not call it then. The history
+  paragraph is corrected to match (Sashiko)
+- the lock_sock_nested() in smc_release() and its comment stay as
+  they are; as discussed with Mahanta on v1, that cleanup is
+  separate from this fix (second Sashiko item)
+- add Mahanta's Reviewed-by from v2
+v2: https://lore.kernel.org/all/20261204055158.1897592-1-zhangjiayi1014@gmail.com/
+- changelog only: say why the accept queue and sk_ack_backlog can be
+  emptied without the listen lock, why shutdown() cannot reach this
+  path, and that a backport needs 185a4caeecab (Mahanta Jambigi)
+v1: https://lore.kernel.org/all/20261202175908.4136866-1-zhangjiayi1014@gmail.com/
+
+Tested with the syzbot C reproducer and the kernel config of the
+report, 5 QEMU instances of 10 minutes each: without the patch all 5
+report the lockdep splat; with the patch none of the 5 reports anything.
+The net selftests were not run.
+
+Mahanta Jambigi's series "net/smc: keep clcsock until socket release"
+(net-next v3, posted 2026-12-01) adds a comment to
+smc_accept_dequeue() saying that the child and listener locks are held.
+With this patch that is no longer true on the cleanup path from
+smc_close_active(); Mahanta will adjust that comment in the series.
+The two do not conflict textually.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ net/smc/smc_close.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
+index 736abfb..2c98b77 100644
+--- a/net/smc/smc_close.c
++++ b/net/smc/smc_close.c
+@@ -225,9 +225,9 @@ again:
+ 			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
+ 			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
+ 		}
+-		smc_close_cleanup_listen(sk);
+ 		release_sock(sk);
+ 		flush_work(&smc->tcp_listen_work);
++		smc_close_cleanup_listen(sk);
+ 		lock_sock(sk);
+ 		break;
+ 	case SMC_ACTIVE:
+-- 
+2.53.0
+
