@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414221;
-	b=bTcjw6gng8R0hc4+HbY/6Krfv1Z6EgKmB8GlGnMQ0jOIpf3qGTLjS8/qPxe8GraPZ+nM
-	 gRkGD29/CDqZ3k4+uhIYW7ePTwdZjIjzxlzPlI0L84g8brdqVAkjtNl5De32CieSX55UQ
-	 UU6T85ox1XfR6CgDoWZG1ApMYNq/r9zBLVpB5KEhl9CyYItms/luj/UFiHjEKN/MZSXDJ
-	 ahoR76gYZ5dMLKYIJXhLzQXmDW5o1iJybjKeEKErwOqqeN8KaIORLYzy7/Y2VcaYoBdzD
-	 nmd9oap2ODhw6s7QrE3avgAGVqBNKvn3QmJtfUtoTliWrAMrp/57oTxraGU4gcoazjw==
+	t=1796433236;
+	b=tn4E97I9e6GPwy9+XW4V201y0/13lVsvmK3bnuvAuRhzJVdnuVP9aQJlrROr9Fj+BNvy
+	 VWdVAiXwyn7fsmGiKTHP/tZWSr+nmYV46YvmyhswS0NK0vs9yuNUJ1LUJTe5bygbg3qxJ
+	 iCukng1HAMnPZFF9zEB1mycBRczh7zBWXjuHKjtESFc2iDQIj7jp75kA4SdtU4dGzSE09
+	 T7BlyoksEdekchsbxU8wVaaMJPPWGmXUYtao2sIrPypfBVnDtG+y/vtJsHa+PTsq6xfqd
+	 r7/pE+XgpFawqaKVEGs6wZ3hkONmv1koP4FWv3i7LiiBnkJa9ShbSgajT9loOUl2ZYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414221;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
-	b=pWGsWXBjrAKIOylOTrt5wRE55CgT5hxqc4lMzc8Gx7qdA8JHkqGfN39mBqT7qtz7W5Aw
-	 Aaj1DMd5aMj413FGilxG4+2NmEULiViTLEmlZ+JNnda4ONm8OsWTXYD8eW39W9If9zR9Z
-	 uy50TpwPX6lx36tyAQoK2NNoJCUStcY+xrvu9mrIrBWG4PkqunB/FXxiYNvbJI4BRn9LE
-	 829VYpiTA0BB/cUZZRa60eGKFECRBIFw6K9JkjqIIxm6PZNa9/UtbvYunVtmIOxZilI81
-	 ND7kLGRg6ukGiPC/5O9/MobV6S7RRUROMQZYlwccK+ITSkZZOqy/+EUWeFtDe6ZK0Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433236;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=sCJP6kEBD/FecFHsztwicdvQd5be/7edg7nBltFThjuB39dMgyfcR/3axHziaTfASLBN
+	 +fCvORMl+5V+pEvpdfMqqspFnQZSpUceFigLStIcVwFZR/QPuCeY69Yjktj379IWikrE6
+	 xxgY5v440FqJL+e+XgoCmGRd84hzjzlz4tiewasvDM0/sSvTjxQVMAUGc97tfqoBMkpts
+	 j/70S4nhwLi7o0LDNv+s4BPG2ApsndSW9WbK7WRUnWyUOEI3S8BHAnNC3C4/wJTOlOLtv
+	 zdrXyf/ghBBrFEATFKN+okML98Amyb86DXVB9LbUC45u2NG2isI441eRZfLbrBOO5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1675F606A322;
-	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB08B606A322;
+	Sat,  5 Dec 2026 01:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB08B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4862B1F0093B;
-	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414220;
-	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YJRtLBHs4h3IEsBsIIxR0yc8yFLfCHmcCEHA0KAtwgbz2+82TDMZu5WQhQkHnzDzw
-	 sJLIGRJ/xP4Jqhn8T59m2lA2+zaEheTMJU8eY60ym3C9/8/Y+3P5t0ybr9Uh0GeG01
-	 5vZcN0ZGhxT/YVNvS5Rgjy0uwRnP++Qs/zDGMDOEHa+zxebqjGf64YxhfLu/VmuyTt
-	 HdXE57IdCnU5dhqPfJDhVuIap38iJyjq+v2Nm/LXRIjo4k0gQjpr2osp8P1cmLPX8K
-	 K9fC9DQTtTm8huJuI2XwZ7CCeQBCbmyW0GUr4JU9g3nGiiXgSQsftnGJWtJ+4szEV1
-	 eywMrSwuyTucg==
-Date: Fri, 4 Dec 2026 11:56:59 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Andreas Grapentin <gra@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Friedrich Welter <fritz@linux.ibm.com>,
-	Gautam Gala <ggala@linux.ibm.com>,
-	Hariharan Mari <hari55@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Nico Boehr <nrb@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Jens Remus <jremus@linux.ibm.com>
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-Message-ID: <axMbCythRYj658hj@kernel.org>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
- <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796433227; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=m8m5bJ4GXVIPFccZl61iJa9Cmvv1+TssevnR2l76NCaUXxDGF/t2cN7XimypwhXTNbOHMD9iFlTJ5uDB5icFqsGXLDNOrbytxWu8v3np6hR5+nXCJqCzUNdYH0G7K3aawUsllSM0pWsCOP59NNIKJY6eLfXUkQspFo6K/Kcm/5Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGIMcHM_1796433225;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGIMcHM_1796433225 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 09:13:46 +0800
+Date: Sat, 5 Dec 2026 09:13:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
+ coalesces entries
+Message-ID: <axNlSYZz7g_O8eo_@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,60 +67,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
+In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 
-On Fri, Dec 04, 2026 at 12:20:25PM +0100, Christian Borntraeger wrote:
-> Am 04.12.26 um 00:05 schrieb Oliver Upton:
-> > On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
-> > > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
-> > > code, introduce ARM guest management functions for s390 hosts, and
-> > > implement host system register & exception handling.
-> > > 
-> > > This is the second series on the way to arm64 guests on s390. The first
-> > > series laid the KVM foundation (basic module, vCPU run, simple page
-> > > faults) and is included in v7.4. This series builds the system register
-> > > layer on top and closes the biggest of the remaining gaps towards a
-> > > functional guest support.
-> > > 
-> > > [...]
-> > 
-> > Next time around, can you please base your patches an rc tag? That's
-> > usually how we handle patches in the kvmarm tree.
-> > 
-> > Christian, I've pushed a topic branch out for everything going
-> > through kvmarm for you to take into s390. Let me know if you need
-> > anything else from my end.
-> 
-> No that is perfect, thank you.
-> 
-> > 
-> > git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
-> 
-> will merge into kvms390/next as soon as the question below is settled.
-> 
-> > 
-> > Applied to next, thanks!
-> > 
-> > [01/25] KVM: arm64: Route VM ID register accesses through helpers
-> >          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> > [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
-> >          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> > [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
-> >          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> > [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
-> >          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> > [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
-> >          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> > [06/25] arm64: Prepare headers for sysreg sharing with s390
-> >          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-> 
-> Regarding Marc's comment. Are you going to respin or just provide an on top
-> fix?
+On 2026-12-04 06:56:39, Mahanta Jambigi wrote:
+>When a device coalesces the entries of a virtually contiguous buffer,
+>ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
+>fails the link with -EAGAIN but only frees the sg table, leaving the DMA
+>mapping behind.
+>
+>Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
+>error, so the caller only has to free the table on failure.
+>
+>Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
+>Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-I took Steffen's patch and threw it on top which is now on that topic
-branch.
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
 
-https://lore.kernel.org/kvmarm/20261204125945.4088167-1-seiden@linux.ibm.com/
+Best regards,
+Dust
 
-Thanks,
-Oliver
