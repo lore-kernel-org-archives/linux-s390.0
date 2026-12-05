@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437249;
-	b=tqOG6Mr+wraWj2Zixsj8IbS0EFATYGDXvVfYFZRDFaqywsu29IFfJw4HEpeWnw+l4M9D
-	 HJn2vGIRZvy9n06iKjYq6RSnDkXmeMc4i6MaDuXkERgr+VgZTiUqP+msmUMc/dupY7Bat
-	 n+1fm3KMAnnwoK5YLKc/dsU1HXbEhF44w4dvFPVTjop7afY9Tobq7TR09q+AD5m4MhCxW
-	 OJ6q4L05tYoBQuPGzNrRqhGt3jWvE3AVXBgwwsl6KK98ecMWk9EWaW6ALfLOxbFSEU7lI
-	 bdXgtCYBXd/X/0fh1QNfSm5DrDiFw7vY3rQPU2jj6Hr1Qo/ZzmjtlAGS8NSBFDuAZ8w==
+	t=1796439748;
+	b=jT0hinGfdmYgI+TvbSG7nfW3dz+3NeY1ZKIzk8siyxBsWQ3Ack45j7gaqvSvGBgdAns4
+	 eUgYHmGVxA2JJ5wgCaw+WUH1cPbllS7bSm215EIIx6wRWCj3fWuARWwQmGGLybtrwNoEp
+	 L+emFxTaoj8sd2ekYIpFwQrMgf7bIOjpxT8bUpzbzCgkwr10kXzuJodyYdhsLYruMcS6E
+	 i4J1k3/SdMYtlvbShRIyklZ6PtdQWxZt6dhWTjJkpXJf1nIXA6tSft0mo3TMxnCzc67Lk
+	 /jqnsLS6gR6bNkTwfogDR8lHzPDpHcRCp71cbfTLtM7Wr1TGNhE3tvzHFtjmVKkR3Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439748;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=R08xlIwOx4kSkxXKCD/22de/7E5HTXdJFelSZu1KLWw=;
-	b=Tg2J4UzPANK+DWZCVNXkn1MwZjaJ+BbiSIKEdLh/aTYZAI0fCiPGxg9s6r5KX88QDYmZ
-	 Beokl72tzAvN1YPg+r3ojuMnBsj7h7dPYwk1NZTRs1n42bVBgHNU1feuQMp2dwdtTRkMm
-	 xnUZqUDgUyibjO5hSXVKJgIHkn5txpNYH9mfrc9woAi/TOW+CLJWopuW/Euewm0aALu7T
-	 S6aRzhTY2fZwok0KZxuVDD6J3K+z+Gy/qofR4QJ5yFaXLnFlsFM4EdKBeRDBHT9apUDEc
-	 pYBfmvWvAj+ByKS/5cR0agU4ht17rHXvJ+umC7HEt+To/POVvcq33OwFdR9gthrUvLA==
+	bh=DCGzLjNsQkHhUD1NXghGBsw3oafITzvTVnAQxSDbgRM=;
+	b=gecsCEDtEtV+oPA/c3lleF0cbTJZ3Ikp5LC9PrxTgDvXbVnWDGZzv9pxdLTBZPTL8F6L
+	 EL7sOKUvQnqMnHLy2M15MHO59vvjOryhjvWzJj7oAxCfKZJi+h1Th13KbrMAa4JT3K+ct
+	 bVntrcckn2VH+eEBgNuwD6Mb3ax/O2wO0KdkHQPMQuljlPWsKdrXUfnPALpEruiUoGB7m
+	 FWCHKDe33B6dKHx3M/BaK9mAZlYSM88EBDW8DQNVBfFRJQCtK39Qy7uhpFpMDhPHQEetE
+	 sKowT+jwGJDFnmU66FZv+vYbxMUX6x1QWJeJ9akkRYd7S37DUlBcpMVZ8Gpn3aOkTtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0L9v66L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foxilJ56;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95D7606A32F;
-	Sat,  5 Dec 2026 02:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D526606A322
+	for <linux-s390@vger.kernel.org>; Sat,  5 Dec 2026 03:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0L9v66L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18DC81F00936;
-	Sat,  5 Dec 2026 02:20:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foxilJ56
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5EC1F00A07;
+	Sat,  5 Dec 2026 03:02:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796437249;
-	bh=R08xlIwOx4kSkxXKCD/22de/7E5HTXdJFelSZu1KLWw=;
+	s=k20260515; t=1796439747;
+	bh=DCGzLjNsQkHhUD1NXghGBsw3oafITzvTVnAQxSDbgRM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T0L9v66Lqfc52wtDKBQAgnGS2dv9Zz0N1439fU0mh9WbNqDVhtUt1TqaZG6DgAzWB
-	 YwNBK8/gIFYnWd5FEt7ffczmq3ofjUZj2WP+iHjoCvEqw3rn6ss6DE7CyGTTFN9iVd
-	 tupK8Fmd5xigahJ4GyEJJlL/Z2VaOn7BOcaDkWKNtFT+JgWWiiC4bPOHJ3gYyuuIv0
-	 gimfejCKtOjZI/iNtip0SXLvq/LTzq48MIyqYjWOhvafa7nElVyPNEiYkASU0TpEtP
-	 l3Wdn28dDErAA/xcykwnlKeDJ3vjWtrb9/QiucF+eY/rb7bZKRzrNQZERtBJbgg6Bc
-	 1suSNrFm9LXcQ==
-Message-ID: <sashiko-outbox-250940@kernel.org>
+	b=foxilJ56ETpPAj0w/5n2maGplpfVljDYvnK+D9wqR27E552Hc4hcCn85i4iNYDXLm
+	 thjwtb1v9AottuJUQz9XlMoWjLau+JTUtXa3z6N5lJOOuBbY0/xfkwGFOGkVk5YN+C
+	 mdTLStSRj3yn8fnFVylhlSTfRoC/3WZo3zIWJ68+i7JhgEFTfzYPHtZcHlwu+vP0Ac
+	 Uahyx7m4yIkqZ4+TJ88TaUiWQAzTay3+LRIvTd/Eml5NFopNcPoNlBNf316SnN9/zr
+	 UUeCdlbp9su6G49W+U3RKJ90tcxhuc8L0LfCapKRmXeG+Wh+KXHFgOgF9cVVvYn0Df
+	 u4kIf3Xav0ovQ==
+Message-ID: <sashiko-outbox-250964@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4] net/smc: serialize clcsock release against CDC
- receive path
+Subject: Re: [PATCH RFC net v5 03/10] net/iucv: fail sendmsg() with EPIPE
+ once sending is shut down
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qican Ma" <goonsomeway@gmail.com>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+To: "Bryam Vargas" <hexlabsecurity@proton.me>
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <179635082914.26472.6075133370101625319@gmail.com>
-References: <179635082914.26472.6075133370101625319@gmail.com>
+In-Reply-To: <20261203-b4-disp-8029c32d-v5-3-0bce531e20d0@proton.me>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+ <20261203-b4-disp-8029c32d-v5-3-0bce531e20d0@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 02:20:48 +0000
+Date: Sat, 05 Dec 2026 03:02:27 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -64,59 +65,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net/smc: redundant and ineffective conn->freed guard in
-  smc_tx_is_corked()
+- [Low] net/iucv: plain sk_shutdown reads in iucv_sock_sendmsg() race
+  with writers
 --
 
-commit 496edff7fbb2f3dcea39d11cf640ad5d5b6ccbac
-Author: Qican Ma <goonsomeway@gmail.com>
+commit 5b5347f236dbd775bba8a7293c92304aec4a4bad
+Author: Bryam Vargas <hexlabsecurity@proton.me>
 
-net/smc: serialize clcsock release against CDC receive path
+net/iucv: fail sendmsg() with EPIPE once sending is shut down
 
-This commit frees the SMC connection before releasing clcsock in
-__smc_release(), guards smc_cdc_msg_recv() and smc_tx_is_corked() on
-conn->freed, and annotates conn->freed accesses with READ_ONCE() and
-WRITE_ONCE().
+This commit updates iucv_sock_sendmsg() to end the message-limit wait when
+SEND_SHUTDOWN is set and re-check SEND_SHUTDOWN after the wait so it returns
+-EPIPE instead of sending data or returning -ECONNRESET.
 
-[ ... ]
-
-> diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
-> index 386d172c57528..04baccad21f5d 100644
-> --- a/net/smc/smc_tx.c
-> +++ b/net/smc/smc_tx.c
-> @@ -126,8 +126,12 @@ static int smc_tx_wait(struct smc_sock *smc, int fla=
-gs)
+> diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+> index 4e69c7d6e3fb2..c955ecd0c5228 100644
+> --- a/net/iucv/af_iucv.c
+> +++ b/net/iucv/af_iucv.c
+> @@ -1053,10 +1053,16 @@ static int iucv_sock_sendmsg(struct socket *sock,=
+ struct msghdr *msg,
 > =20
->  static bool smc_tx_is_corked(struct smc_sock *smc)
->  {
-> -	struct tcp_sock *tp =3D tcp_sk(smc->clcsock->sk);
-> +	struct tcp_sock *tp;
+>  	/* wait if outstanding messages for iucv path has reached */
+>  	timeo =3D sock_sndtimeo(sk, noblock);
+> -	err =3D iucv_sock_wait(sk, iucv_below_msglim(sk), timeo);
+> +	err =3D iucv_sock_wait(sk, iucv_below_msglim(sk) ||
+> +			     (sk->sk_shutdown & SEND_SHUTDOWN), timeo);
+>  	if (err)
+>  		goto fail;
 > =20
-> +	if (smc->conn.freed || !smc->clcsock)
-> +		return true;
-> +
-> +	tp =3D tcp_sk(smc->clcsock->sk);
->  	return (tp->nonagle & TCP_NAGLE_CORK) ? true : false;
->  }
+> +	/* return -EPIPE if sending has been shut down meanwhile */
+> +	if (sk->sk_shutdown & SEND_SHUTDOWN) {
+> +		err =3D -EPIPE;
+> +		goto fail;
+> +	}
 
 [Severity: Low]
-Can smc_tx_is_corked() ever observe conn->freed or a NULL smc->clcsock?
+Can these plain reads of sk->sk_shutdown race with iucv_callback_shutdown()?
 
-Its only call chain is smc_sendmsg() -> smc_tx_sendmsg() ->
-smc_tx_should_cork() -> smc_tx_is_corked() under lock_sock(sk).
-smc_sendmsg() rejects SMC_CLOSED and smc_tx_wait() rechecks teardown after
-reacquiring lock_sock(sk), while teardown sets SMC_CLOSED under lock_sock().
+iucv_sock_sendmsg() holds lock_sock(sk), which does not exclude tasklet
+context acquiring only bh_lock_sock(sk) without checking
+sock_owned_by_user(sk):
 
-Even if it were reachable, returning true here does not prevent RDMA writes
-as the commit message states.  smc_tx_should_cork() gates smc_tx_is_corked()
-on atomic_read(&conn->sndbuf_space), so when a send fills the buffer,
-smc_tx_sndbuf_nonempty() still runs after conn->sndbuf_desc was already use=
-d.
+CPU0                                 CPU1
+iucv_sock_sendmsg()                  iucv_callback_shutdown()
+  lock_sock(sk)                        bh_lock_sock(sk)
+  sk->sk_shutdown & SEND_SHUTDOWN      sk->sk_shutdown |=3D SEND_SHUTDOWN
+                                         <-- data race
 
-The commit message also states that both writer and reader of smc->clcsock
-run under lock_sock(), but smc_clcsock_release() clears and frees
-smc->clcsock under clcsock_release_lock after release_sock(sk).
+This creates an unmarked data race on sk->sk_shutdown that can trigger
+KCSAN warnings.  Using READ_ONCE(sk->sk_shutdown), as sock_wait_for_wmem()
+and sock_alloc_send_pskb() do, avoids the unmarked read race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635082914.26472.=
-6075133370101625319@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-disp-80=
+29c32d-v5-0-0bce531e20d0@proton.me?part=3D3
