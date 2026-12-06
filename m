@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581771;
-	b=gVeIRaWyPH6KhdsZZkcw5LY25bT1FsbRNDJYzcMcYdrMpDFQxa+2e8Jb5Ki62+jEEe5x
-	 F7D6vXLBGo6w411ibQGYZ0+//It2CZPTmfnMlxhIqXkX+l8ssPVQZfHL2UFQzMa1+0VsY
-	 jjZST/xoqRvb0AVF0Jir2qW8yGeduGgn6wKd5xjjxSLFYUpKUHae8okbfJSst6HGtuouG
-	 KI87P9/BQytV1WCxrt5NgTez0/mzNr1dNAAyXZwFUaeVYhXnkI+32S10z7egFMq3IRF3y
-	 xco+EgN4tXzqa9yxTl9wb357f/3E2lQuE3O3i20K3ioVFCY716qb72RSytNv9iuGasg==
+	t=1796581773;
+	b=Ss+ID9zLGyUGTHtiM24HKRlvuTu+xB9jUapKAD596tf2t8+CGKfRTCLlPQRs6eEnL/vQ
+	 VvrR6zZIkaUjoS1Vql0Fflu6pC4Skpr4NvHvxZvXShXg6fdrPZ/pYC8G/xTi/idZHgUMw
+	 GFf56jpOW4VGcAg2E6iPLRUcyq3+B+adSSVd0oTi4hHFnr75tiNgH11e3hnCzs/JDf4OY
+	 xV+3ObH4Iy/gI6iPSlbNuXKY7wAhp1KMYtKJrlcnuELQ6NpttLBtSJDIwIQVs7t4VBdlU
+	 LrZhaoCAr3ZxFTblRyP6A1L7nhwulm8JPqJJMFepXvkx27pBIfW5G0DvGQsjU4i+DrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581773;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dtspedr+ExaMthRyICz1/kUw1Ty752Mf9eSwmnQIPvI=;
-	b=X3GDUf+ER/KYb7l1ij7oJR0xBBZJequH9wAq8iKx+Y7OCD8H5u5fqyBPZebqlkVkKJMq
-	 FGe2CvuKcH07KH+14nl4KPSWD4TCf2430XPBnZQ6XC8rrSljGEIfmWZW1WVQZauX4Ph4y
-	 FpLYlgN93XjmJ18puFAVywE00+pQWPKB30vj5gxVMj0Kck6fVO5TFyHPv6nMwZn5zjx/c
-	 KpR2bK0/MXMJpPVoT0RXR+61uXxErXBym23NqZQ/8myU2YYrd6rcKMNb/Bf10F06+nJ6d
-	 OsN/nJKuQzASJ0ic17PsVcTSXEHxUJ1WLIh9BHE7OMuTalIIFhdQrjCedF5qIBL3nTA==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Segf1eJovUlbFRzsxxO3ChY+E9JhLhbD/5vxJw8UiOE=;
+	b=sKowZglTv8J009j91tO73Nl1zDyri/6emUuGaLcKao3BpcqJMyeIZg8w5A76AO6ysMvb
+	 NkaEyqGQt7ZpW8e5qTSnEO1pScJucp0shZCQ8vdg5mBdQKSAkbtyKzPXUDE0YIDOCDiIy
+	 VbvR1Vaje9ImGC+XEG4toOzIY/RWGCubYCB1POUnrP1RS3bthsfktjKS+llK38mb//IMF
+	 Wegsiel3TMjYrnEY1xa8hFby5jHVyhNMuppLWjeFhHXJPT1HBImVTs9jYPJ2PRaB+PmIF
+	 y2x6VmvEX4YnSLFx+hW2gPz9s1CWFVc1V4n5HdYJxjsW775kKUo1qKtJF9ntQmc83fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fwPMsJyB;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PsGGOsyU;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FFD606A69B;
-	Sun,  6 Dec 2026 18:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FFD606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454B0606A6A4;
+	Sun,  6 Dec 2026 18:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454B0606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fwPMsJyB
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6H0BeE2431468;
-	Sun, 6 Dec 2026 18:29:29 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PsGGOsyU
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6H08OX015885;
+	Sun, 6 Dec 2026 18:29:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=dtspedr+ExaMthRyI
-	Cz1/kUw1Ty752Mf9eSwmnQIPvI=; b=fwPMsJyBkVz4/XP5ATRt7q5KzaqUzPdYt
-	OOw8KTkZ2VTELH9upidnEtDmGuks+YZiYR1DQhyz16RDDL6ZAPiL8P71scPnRAUU
-	kUULdPVf/1pYDMKzv4psfUCJLteLVV/1vnj/lg2btArphNoJ69Ew8uugDa3eKjBE
-	8NBOftJ1DICrJWuiCdx0yopaMnCKjOGzLNm3lxXmp973eGOB8liu6gcyUYjzk44t
-	h+bSWMFpkQq0FET8wtgxt246NVX+r4mQde1+ClpgY3iumPhv4XAAz5uZBXneL2sj
-	QOS5QQfp0EWfWmMP+R4uYZ3DBA1I37unDE/1rqpEflLQvkq9fUZUg==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qddyd-1
+	:mime-version:references:subject:to; s=pp1; bh=Segf1eJovUlbFRzsx
+	xO3ChY+E9JhLhbD/5vxJw8UiOE=; b=PsGGOsyUp38gXLZFLCsnDuZ3b/cHTs9X9
+	7UUMcTejfMF6ypoR6PkfCpTjoetNCkBkdkANkfST6qPOeYg/cqztI6+GCl3tFvfR
+	lQYozvboiB7VLS+npNAibKu1JkCup1yZKKXiDbdpHuEW39SuU0y6CU/BHr/PwcQT
+	eGqp7tilS7Fu12Wo4/4kd/81YsqFGu2dNqDttxgofS+hh5YYLoXw/bGvbnW1VbXK
+	kbcUQabevVz52OkzSbM/eS2JevpzDKdSSmGmo7Z1IXLt+IClm7uVwWCBbyuzTckb
+	esYKGa0xYXJTGf61Em078xh0NpBGrSyuNpLwkfPk8UCYxiPqwxr4w==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42weau-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 06 Dec 2026 18:29:28 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6GnFKr2678383;
-	Sun, 6 Dec 2026 18:29:28 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk2bqv-1
+	Sun, 06 Dec 2026 18:29:30 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6GnPmP2346050;
+	Sun, 6 Dec 2026 18:29:29 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh2952-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 06 Dec 2026 18:29:28 +0000 (GMT)
+	Sun, 06 Dec 2026 18:29:29 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B6ITQwo25428704
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B6ITSAS3539908
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 6 Dec 2026 18:29:26 GMT
+	Sun, 6 Dec 2026 18:29:28 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A5E735805A;
+	by IMSVA (Postfix) with ESMTP id 5782D58052;
+	Sun,  6 Dec 2026 18:29:28 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E8CAE58056;
 	Sun,  6 Dec 2026 18:29:26 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 444CA58052;
-	Sun,  6 Dec 2026 18:29:25 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun,  6 Dec 2026 18:29:25 +0000 (GMT)
+	Sun,  6 Dec 2026 18:29:26 +0000 (GMT)
 From: Heiko Carstens <hca@linux.ibm.com>
 To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
@@ -80,9 +80,9 @@ To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Mike Rapoport <rppt@kernel.org>,
         Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH v2 08/20] s390/vmem: Use generic page table allocators for vmem page tables
-Date: Sun,  6 Dec 2026 19:28:38 +0100
-Message-ID: <20261206182850.1758673-9-hca@linux.ibm.com>
+Subject: [PATCH v2 09/20] s390/mm: Implement HAVE_ARCH_HUGE_VMAP
+Date: Sun,  6 Dec 2026 19:28:39 +0100
+Message-ID: <20261206182850.1758673-10-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206182850.1758673-1-hca@linux.ibm.com>
 References: <20261206182850.1758673-1-hca@linux.ibm.com>
@@ -97,190 +97,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: V0usO8aBHirNj6JYcXV37NtMSnsOQV9g
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA1MSBTYWx0ZWRfX80pMYoEOEsvF
- d+VA/XuBdPMSuNnAdhaHFYLjG+QUgEGlZBTGD8WvUtk5Jc+zaFosu+eVy4LXowVdKn0PVJiTKpc
- JdV+QHSadDjyLG50IVewjyB+kTmEiJ4QeoknM+xxAGByahM3TCEbE+A4SzJQY2jKD2QYFuO+DPh
- gRrBku+lenVZTk00Xzt0n8684ojdTasqTLIFgyJnryclBQMlgEEOdVrNXPWVp05kT12nCl5+9Yt
- y74JA+aZI/sTMWg5KyiyCqskOIRniZ//YQl7eIytryUex8HEhh2VmDa+K1ZJmO0Rqx84voVdEB9
- oKitRl0rPSTR9gldcy3Y7ECg+m26JsCR8c+ksbFbSKEg9yHptwpIUo2f4kDtyaJ033EFk0ZlwHy
- r8CkZPWUS8OLWMrAFZTxB8gDiJlCGQBEOvs2w+WAGG3YxH63aqvxnylJNUeVE4VyPRNKJuQ7xCx
- /gFRgqlP1GV0pEG9u4Q==
-X-Proofpoint-ORIG-GUID: V0usO8aBHirNj6JYcXV37NtMSnsOQV9g
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA1MSBTYWx0ZWRfX1O12ftDCiSkg
- cq2peVxUObmnRrsz98cXWcmA4V9Xrc8L4BP2N9jeA51G06LqTF5heL3VrsNXFJssogWhzMNdjRy
- ut21cNhOyDL5cSV6pjTjIwsXZy2vPoI=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b15a989 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA1MSBTYWx0ZWRfX2zHfKTcKDZwd
+ BzSANXjfm95cQmuisizL/XeJgMfFZdo96kCdy1c6dhBrahHV6OFY5qnsXE4ZtIWdET+2TwNqhXn
+ ckzlTeTfwjy7WvvMVqq0aHgHrwXK5nTDFlODfWpwUZh4dAdtzM+4louTnNo+zdtDhpB4MSz/4e1
+ PKu+T6BYYzrZGmlBLETlg/9GHHN7/lWZNn3UCGI0gG1Qi6EilRNiLQQCEN2a7ON4YUMtRR84tyS
+ cCNTsYbuOa81cE/rrbLMo5vBhwuvO3hvb9JdvVy+id9BWwQ1jHjolcCfjNNvM/bLLOscgQEz2KP
+ 4VDjn0PLhEkSCuWw6HbGDsWLFQH6Q4xQ+UqR7nxV8BjbbjrIcVV/LGdKbkhA9ocpmMORgKxzRRQ
+ uZn2Eka0QTLCqdc/HssY2WTnP53MkzgjMO/oW2ccoFh/GXU5YIVQNxzBqIBBzkOAKEvPYxnhLt+
+ 0Xb8TqyVLosP0mxeqqQ==
+X-Proofpoint-GUID: zm5Scnn8uf6pgcV-tlr2GglYJYC150Oh
+X-Proofpoint-ORIG-GUID: zm5Scnn8uf6pgcV-tlr2GglYJYC150Oh
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b15a98a cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=x1qpKUxY47gAC_chrxYA:9
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=WAHhl-g4UyuB3Gc1JeUA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA1MSBTYWx0ZWRfXwaxN2Z/m7s8M
+ T06nwgwVV0SruAKLlDIupGLZiazR8elQy4OvXWQ/pbIicVBBMfl+bDQRvzJArka5mWah41IFlTm
+ nyvJu0JKbXxOxjCmUTITPD4OYT2xl1g=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060051
 
-CRST and page tables allocated with __get_free_pages() or memblock in
-vmem_crst_alloc() and vmem_pte_alloc() are not accounted as page tables,
-and cannot be freed by generic code.
+Add the required plumbing to enable huge mappings for vmap() and
+ioremap() on s390.
 
-Use generic page table allocators (pXd_alloc_one() and page_table_alloc())
-as soon as slab is available. Also update vmem_crst_free(),
-vmem_pte_free(), and crst_table_free() to handle both early memblock
-and generic page table allocations.
-
-Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/include/asm/pgalloc.h |  1 +
- arch/s390/mm/pgalloc.c          |  7 ++++-
- arch/s390/mm/vmem.c             | 52 +++++++++++++++++++++++----------
- 3 files changed, 43 insertions(+), 17 deletions(-)
+ .../features/vm/huge-vmap/arch-support.txt    |  2 +-
+ arch/s390/Kconfig                             |  1 +
+ arch/s390/include/asm/vmalloc.h               | 16 ++++
+ arch/s390/mm/pgtable.c                        | 81 +++++++++++++++++++
+ 4 files changed, 99 insertions(+), 1 deletion(-)
 
-diff --git a/arch/s390/include/asm/pgalloc.h b/arch/s390/include/asm/pgalloc.h
-index d554c475c61f..f5adddc10946 100644
---- a/arch/s390/include/asm/pgalloc.h
-+++ b/arch/s390/include/asm/pgalloc.h
-@@ -168,6 +168,7 @@ void pte_free_defer(struct mm_struct *mm, pgtable_t pgtable);
- void vmem_map_init(void);
- void *vmem_crst_alloc(unsigned long val);
- pte_t *vmem_pte_alloc(void);
-+void vmem_pte_free(unsigned long *table);
+diff --git a/Documentation/features/vm/huge-vmap/arch-support.txt b/Documentation/features/vm/huge-vmap/arch-support.txt
+index 2d6de7b04538..10dc2d215c27 100644
+--- a/Documentation/features/vm/huge-vmap/arch-support.txt
++++ b/Documentation/features/vm/huge-vmap/arch-support.txt
+@@ -21,7 +21,7 @@
+     |      parisc: | TODO |
+     |     powerpc: |  ok  |
+     |       riscv: |  ok  |
+-    |        s390: | TODO |
++    |        s390: |  ok  |
+     |          sh: | TODO |
+     |       sparc: | TODO |
+     |          um: | TODO |
+diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+index 2cfd7e60e200..7f51a95e4d71 100644
+--- a/arch/s390/Kconfig
++++ b/arch/s390/Kconfig
+@@ -192,6 +192,7 @@ config S390
+ 	select HAVE_ALIGNED_STRUCT_PAGE
+ 	select HAVE_ARCH_AUDITSYSCALL
+ 	select HAVE_ARCH_GET_SECUREBOOT
++	select HAVE_ARCH_HUGE_VMAP
+ 	select HAVE_ARCH_JUMP_LABEL
+ 	select HAVE_ARCH_JUMP_LABEL_RELATIVE
+ 	select HAVE_ARCH_KASAN
+diff --git a/arch/s390/include/asm/vmalloc.h b/arch/s390/include/asm/vmalloc.h
+index 3ba3a6bdca25..444422590d0b 100644
+--- a/arch/s390/include/asm/vmalloc.h
++++ b/arch/s390/include/asm/vmalloc.h
+@@ -1,4 +1,20 @@
+ #ifndef _ASM_S390_VMALLOC_H
+ #define _ASM_S390_VMALLOC_H
  
- unsigned long base_asce_alloc(unsigned long addr, unsigned long num_pages);
- void base_asce_free(unsigned long asce);
-diff --git a/arch/s390/mm/pgalloc.c b/arch/s390/mm/pgalloc.c
-index 1b7061498adc..c9c39988927e 100644
---- a/arch/s390/mm/pgalloc.c
-+++ b/arch/s390/mm/pgalloc.c
-@@ -32,9 +32,14 @@ unsigned long *crst_table_alloc_noprof(struct mm_struct *mm)
- 
- void crst_table_free(struct mm_struct *mm, unsigned long *table)
- {
-+	struct ptdesc *ptdesc;
++#include <linux/cpufeature.h>
 +
- 	if (!table)
- 		return;
--	pagetable_free(virt_to_ptdesc(table));
-+	ptdesc = virt_to_ptdesc(table);
-+	if (pagetable_is_reserved(ptdesc))
-+		return free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
-+	pagetable_free(ptdesc);
- }
- 
- static void __crst_table_upgrade(void *arg)
-diff --git a/arch/s390/mm/vmem.c b/arch/s390/mm/vmem.c
-index 187833d24b4d..2c3cab30bb10 100644
---- a/arch/s390/mm/vmem.c
-+++ b/arch/s390/mm/vmem.c
-@@ -26,15 +26,6 @@
- #include <asm/set_memory.h>
- #include <asm/physmem_info.h>
- 
--static void __ref *vmem_alloc_pages(unsigned int order)
--{
--	unsigned long size = PAGE_SIZE << order;
--
--	if (slab_is_available())
--		return (void *)__get_free_pages(GFP_KERNEL, order);
--	return memblock_alloc(size, size);
--}
--
- static void vmem_free_pages(unsigned long addr, int order, struct vmem_altmap *altmap)
- {
- 	struct page *page;
-@@ -52,11 +43,29 @@ static void vmem_free_pages(unsigned long addr, int order, struct vmem_altmap *a
- 	}
- }
- 
--void *vmem_crst_alloc(unsigned long val)
-+/*
-+ * Allocate a crst table. Use generic page table allocators as soon
-+ * as slab is available, so that the tables can be freed by generic
-+ * code as well.
-+ */
-+void __ref *vmem_crst_alloc(unsigned long val)
- {
-+	unsigned long size = PAGE_SIZE << CRST_ALLOC_ORDER;
- 	unsigned long *table;
- 
--	table = vmem_alloc_pages(CRST_ALLOC_ORDER);
-+	if (slab_is_available()) {
-+		switch (val) {
-+		case _REGION2_ENTRY_EMPTY:
-+			return p4d_alloc_one(&init_mm, 0);
-+		case _REGION3_ENTRY_EMPTY:
-+			return pud_alloc_one(&init_mm, 0);
-+		case _SEGMENT_ENTRY_EMPTY:
-+			return pmd_alloc_one(&init_mm, 0);
-+		default:
-+			return NULL;
-+		}
-+	}
-+	table = memblock_alloc(size, size);
- 	if (!table)
- 		return NULL;
- 	crst_table_init(table, val);
-@@ -64,6 +73,14 @@ void *vmem_crst_alloc(unsigned long val)
- 	return table;
- }
- 
-+static void __ref vmem_crst_free(unsigned long *table)
++#define IOREMAP_MAX_ORDER	PUD_SHIFT
++
++#define arch_vmap_pud_supported arch_vmap_pud_supported
++static inline bool arch_vmap_pud_supported(pgprot_t prot)
 +{
-+	if (slab_is_available())
-+		crst_table_free(&init_mm, table);
-+	else
-+		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
++	return cpu_has_edat2();
 +}
 +
- pte_t __ref *vmem_pte_alloc(void)
- {
- 	pte_t *pte;
-@@ -79,9 +96,12 @@ pte_t __ref *vmem_pte_alloc(void)
- 	return pte;
++#define arch_vmap_pmd_supported arch_vmap_pmd_supported
++static inline bool arch_vmap_pmd_supported(pgprot_t prot)
++{
++	return cpu_has_edat1();
++}
++
+ #endif /* _ASM_S390_VMALLOC_H */
+diff --git a/arch/s390/mm/pgtable.c b/arch/s390/mm/pgtable.c
+index da076928b63b..0cb65f1475ce 100644
+--- a/arch/s390/mm/pgtable.c
++++ b/arch/s390/mm/pgtable.c
+@@ -353,3 +353,84 @@ pgtable_t pgtable_trans_huge_withdraw(struct mm_struct *mm, pmd_t *pmdp)
+ 	return pgtable;
  }
- 
--static void vmem_pte_free(unsigned long *table)
-+void __ref vmem_pte_free(unsigned long *table)
- {
--	page_table_free(&init_mm, table);
-+	if (slab_is_available())
-+		page_table_free(&init_mm, table);
-+	else
-+		memblock_free(table, PAGE_SIZE);
- }
- 
- #define PAGE_UNUSED 0xFD
-@@ -306,7 +326,7 @@ static void try_free_pmd_table(pud_t *pud, unsigned long start)
- 	for (i = 0; i < PTRS_PER_PMD; i++, pmd++)
- 		if (!pmd_none(pmdp_get(pmd)))
- 			return;
--	vmem_free_pages(pud_deref(pudp_get(pud)), CRST_ALLOC_ORDER, NULL);
-+	vmem_crst_free((unsigned long *)pud_deref(pudp_get(pud)));
- 	pud_clear(pud);
- }
- 
-@@ -378,7 +398,7 @@ static void try_free_pud_table(p4d_t *p4d, unsigned long start)
- 		if (!pud_none(pudp_get(pud)))
- 			return;
- 	}
--	vmem_free_pages(p4d_deref(p4dp_get(p4d)), CRST_ALLOC_ORDER, NULL);
-+	vmem_crst_free((unsigned long *)p4d_deref(p4dp_get(p4d)));
- 	p4d_clear(p4d);
- }
- 
-@@ -424,7 +444,7 @@ static void try_free_p4d_table(pgd_t *pgd, unsigned long start)
- 		if (!p4d_none(p4dp_get(p4d)))
- 			return;
- 	}
--	vmem_free_pages(pgd_deref(pgdp_get(pgd)), CRST_ALLOC_ORDER, NULL);
-+	vmem_crst_free((unsigned long *)pgd_deref(pgdp_get(pgd)));
- 	pgd_clear(pgd);
- }
- 
+ #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
++
++int p4d_set_huge(p4d_t *p4dp, phys_addr_t addr, pgprot_t prot)
++{
++	return 0;
++}
++
++void p4d_clear_huge(p4d_t *p4dp)
++{
++}
++
++int p4d_free_pud_page(p4d_t *p4dp, unsigned long addr)
++{
++	return 0;
++}
++
++int pud_set_huge(pud_t *pudp, phys_addr_t addr, pgprot_t prot)
++{
++	unsigned long val, pte_prot;
++
++	pte_prot = pgprot_val(prot);
++	val = pgprot_val((pte_prot & _PAGE_PROTECT) ? REGION3_KERNEL_RO : REGION3_KERNEL);
++	if (!(pte_prot & _PAGE_NOEXEC))
++		val &= ~_REGION_ENTRY_NOEXEC;
++	val |= pte_prot & mio_wb_bit_mask;
++	set_pud(pudp, __pud(addr | val));
++	return 1;
++}
++
++int pud_clear_huge(pud_t *pudp)
++{
++	if (!pud_leaf(pudp_get(pudp)))
++		return 0;
++	pud_clear(pudp);
++	return 1;
++}
++
++int pud_free_pmd_page(pud_t *pudp, unsigned long addr)
++{
++	pmd_t *pmdp;
++	pud_t old;
++	int i;
++
++	old = pudp_xchg_direct(&init_mm, addr, pudp, __pud(_REGION3_ENTRY_EMPTY));
++	pmdp = (pmd_t *)pud_deref(old);
++	for (i = 0; i < PTRS_PER_PMD; i++) {
++		if (!pmd_none(pmdp_get(&pmdp[i])))
++			pte_free_kernel(&init_mm, (pte_t *)pmd_deref(pmdp_get(&pmdp[i])));
++	}
++	pmd_free(&init_mm, pmdp);
++	return 1;
++}
++
++int pmd_set_huge(pmd_t *pmdp, phys_addr_t addr, pgprot_t prot)
++{
++	unsigned long val, pte_prot;
++
++	pte_prot = pgprot_val(prot);
++	val = pgprot_val((pte_prot & _PAGE_PROTECT) ? SEGMENT_KERNEL_RO : SEGMENT_KERNEL);
++	if (!(pte_prot & _PAGE_NOEXEC))
++		val &= ~_SEGMENT_ENTRY_NOEXEC;
++	val |= pte_prot & mio_wb_bit_mask;
++	set_pmd(pmdp, __pmd(addr | val));
++	return 1;
++}
++
++int pmd_clear_huge(pmd_t *pmdp)
++{
++	if (!pmd_leaf(pmdp_get(pmdp)))
++		return 0;
++	pmd_clear(pmdp);
++	return 1;
++}
++
++int pmd_free_pte_page(pmd_t *pmdp, unsigned long addr)
++{
++	pmd_t old;
++
++	old = pmdp_xchg_direct(&init_mm, addr, pmdp, __pmd(_SEGMENT_ENTRY_EMPTY));
++	pte_free_kernel(&init_mm, (pte_t *)pmd_deref(old));
++	return 1;
++}
 -- 
 2.53.0
 
