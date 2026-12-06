@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796541703;
-	b=Z61ccb2NGWhXegKV1uPtSdKQN0BEjJQtSbqWb638NFyIrTig/Bnn6HW+X8IcTjs6/IkH
-	 bAKmF1mFkelQhqrtCvIbZuar/O+j+ewMpk8RW6rDcr4hmX0uvGg5h+kBAGiBGp7xq03Bo
-	 dNRsYqpXcx7Oq98F+x0se1c3GGT0Z6e110T5EQ6+6CxwJ5+Wdf7ySseYDh1/yavOqqNTM
-	 /fbkBMGkXcgpgr+x+ysxp1RfV8laEy+u7ZZY8SknYl2MXwIqg5OwbY2hIODPOPTnkiQel
-	 Tbroq6P2KXT5MCPHQkjPKieRNIA7svXD5vqtGpvL9BLoOugECkNeWeGdkJ/MJKQ1NiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541703;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KOvIBHGgW0Wgy+xxthnFSpEjz42tCd703/egXWyFMEw=;
-	b=5Y5ylUlPV8Fcn2Lp2Daw5/AjAJVoVJPW1+BretsqCCyxYtCdPp4eUnCEKhXarunH4FSK
-	 yh+EoAcAwM8TLyACsDM6pvJgcyv49nafXKSGh0Q3ZOzD5uPTl47HgnKO0eS3fgDQ/uIgs
-	 fC5X6BY8g99iakPreOKBn3wLtthKAEetheeuNZxwUEngGgvwC4AZMPsE/jk5m3cu1dQOu
-	 I0bH+ZmOveCpWKTaBs9ewVxalUH3N+gcsLVW5pHTtCDCDuLjhUYMzFF72vtLlYsyfubFZ
-	 Ek5wLuFOVU/UgJ6493MUetL+n+++mgbbMOdjbnoZwwpueIYJiWXtJy9yfy1lIJmoYLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcEfWCM0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1182B606A32F;
-	Sun,  6 Dec 2026 07:21:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcEfWCM0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796541702;
-	b=Dc0djrjQXmG1/SB60Fz+euiFG10iVju5Q3RWRbP38Slk/u2K1czmxo1wMBIRp41gSTbn
-	 CQvb2jlKhyGZ+hwwWYt0jSTLp+COkF4O65HcOPsSS6EdnW6pKCmk49qc3CI55Kr6Cymf4
-	 KANjfNhVMs499HBeEZf0Irim0f/3nCwSQFxmIEdWkjA561ZY4i0muqfadG33bN1ta9bII
-	 k0UY0dQA4yUZO8JYROZARCQkz+32FqQwma82hDOdikLkXtkBbnnZQyGzErh7R4JAM9Kyh
-	 3q+za5BzuX7NlcEHWN31TVL1afRQuPiyL6pOgMXPDiJPtzgcfM/6DXWkkGUR8ybqCNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796541702;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KOvIBHGgW0Wgy+xxthnFSpEjz42tCd703/egXWyFMEw=;
-	b=VxfFjyXwCoYcms30ZddFjrpPifNaifw665KxOaN2DSN+p1Uf8oFueRACx5AaqKqXyhcl
-	 Prf6O1kb3dep+it2dpgQMJ5+B7RdKJWBNwpOfgLXFvgdoX0nDifxOCQGVrHKdjOd5se3o
-	 ZAYCHMagksSQThnFBJ7e7+8uRzLQ6U+g0qvy5VferXaY8QZdHIUh68hPNe7M7Smee8ndf
-	 YcnrSuvbCdpwBaaftW++bcN4pIv6A24/FtQ+OiAxods8+E2rCXvhMMiP22U9KyB1gZ+/F
-	 xJBZvroTDmlLQgu2IegU3CKJpn8mQpAC+l8aO8qR7qgsQYwSQT3r6MDfijho/5VFMaA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796570204;
+	b=rlxW/LHA3UnCgDpUDfLS3oHPD3zouaZ/w5ZauPujwO8u1zR3eK9HHlVGthUyZDECYWNf
+	 EqROaMfj03qmPK9Esho4udha0vIOsDpoR+AAwXcjwNAOPKp9ZlP4YS0k1lHy8p+2gcr3R
+	 wkvoXyc/6HZfM5bElmqPE3app5gOSqWLwX2Og/DE3crohZCEydWvEjvhgNgZlVX4JOJUi
+	 S4X46VXGgKJyxuTA6RA76X/KAkgeSoFII/xgdYlOgYn824I6+KmYCBIYxy4YU0JkHKYPx
+	 uP1DDiJhNsG5EI3tfvVQ6DVAxBpJAhdcrHCKCyr9a9SVXRJgZL5IL48Bl9nmgzWPH/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xkVTxyN7bxJq+lXTV5uufJVzNBVba1pBOM+WAjOh6+w=;
+	b=RFCWE3N1fI3Ho6TxkJpxL3EAF2f2kM4bb4grjVlLphN4Jw5PKjio03uwIZNZRaD6mkaA
+	 342rW4zaZfj2Jihb+bkaathY3daQRrf7UcgY/cIrLcnrhWmfvkd3sN/Kz6xwm6wRhFgK5
+	 RRwaZqXFIe/rwicsEQIdyovWNCm5Oz1BxJtioSuTu9mFGdpZGKD/7po+gQ0VBti2rxbWp
+	 pksoOWJh7k0a5FcHWAsas6PshmYZgjfPPcOCBgKK48FcmCus/GsgudHuOSCh1gK07/+vi
+	 oyxh1kXhGv7vJxSZJ/z4QmbHjk3az5kRlqy/TN6jZO4czTd8f5WQcqOv7/Uf68GV1Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xq9uaiVl;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F0621F00A11;
-	Sun,  6 Dec 2026 07:21:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541702;
-	bh=KOvIBHGgW0Wgy+xxthnFSpEjz42tCd703/egXWyFMEw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JcEfWCM0GptS+09sp5OQGJs69bMkZaUCtEgG+ZIFI24pcy8cy9loAvJ6F3hHYMmcW
-	 mdCAUmqOud7oReJvNcx6yYtQP/m+O0E6RtvBpzy+/RGmXF/a3WHuM+G7owOKFOS3W5
-	 6y8LDfMwcQkVd8h7V5Qp34kkPf+KMakOsArhhpuc/tuJkZRvRzhkfHftbCmR/ZnxrP
-	 33RP5T24/9R53/iXyvS0Y/KMitlnDtRMQFRKCtddxX5M0L3/B+2hg4F858kcDrlct0
-	 OiUSYKGbJPUpnWcMI5qNW7GG0JywCyGBbOvI207X0vJs1E3BSi9FSqzsCmqaJckwOx
-	 2lqHyY7666Btg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BBBFC5069A;
-	Sun,  6 Dec 2026 07:21:40 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 06 Dec 2026 02:21:42 -0500
-Subject: [PATCH net v4 4/8] net/smc: fix the failover catch-up across the
- cursor wrap rollover
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B622606A322
+	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 15:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B622606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xq9uaiVl
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so1867517eec.1
+        for <linux-s390@vger.kernel.org>; Sun, 06 Dec 2026 07:16:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796570203; x=1797175003; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xkVTxyN7bxJq+lXTV5uufJVzNBVba1pBOM+WAjOh6+w=;
+        b=Xq9uaiVl6ZmO6zOhh3SKtvxY92+/JgdGGphlFY9ro1kiH9xVDDwKOWq+OOIU+pqopy
+         hEamdBslqbglWc9ooEH4aKfeGyXEL2Z6CGOCfV1WRlIDn3NtMKx841IGx6WnpiZjEKpv
+         Xxn21WPj/qhsontSIX8PksfS0xWjR3NOK3I7V57EqoQcLItJyvZtHhgplt9Ay3FmkK7P
+         h2VYyU4f6yxnoHGgYOYg5781GLS/yZU0YhXuA2MzFNBjxE/QgeMnZYfaFVLPQsrXop1S
+         TFtpj4wVuw+TBf/VUr3/UBeDxB8nOty0g30RLikhoiskpwTTzUX5Us0R5ZE35xM/qNhD
+         /u3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796570203; x=1797175003;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xkVTxyN7bxJq+lXTV5uufJVzNBVba1pBOM+WAjOh6+w=;
+        b=Do2TmY0HqLjOWkqrri+3ItJRb1aX1R6bBTZea/WRIQTCCg+RD8KeCKv5090fSSm48N
+         G87eTEUzk1ZyqLiPChph5SQxK8j67pxqvHdSIEX9+eyqenFxY9vT+//H9JkZYlkOV+gd
+         UQiEq37Nsg/FcoDxkesR9XD4GB8UpKbuYKFwiVF0ua1U4oluIcvdrBpN3rlJyBnlox+Y
+         tvXW/M+5KBHcxjcTpc5lMK0wpBCsQSFjoBnHqsYPgFmOZxfl+xhvuKnReDA+IeA9K5ur
+         2A35SLlrbQZ/PwGgup/GeDO6vpLUSso3ABTGHqNAmre1KQswEAOFDEWv20N2XW7aWKfY
+         nIJw==
+X-Forwarded-Encrypted: i=1; AL+hErFJdeoBqljBSRh2mEdbKjX5lcrG4W4ZB2WoHQOAISZDytXXd7AUY4y2x3dFxCLE74ND3OfyhbJR4A3u@vger.kernel.org
+X-Gm-Message-State: AB4q+uHb0CnaDfGFBn51sQGblX9O3yvF04fibRz9KBn6GzOO1tjXtOIG
+	e2+Bx3NpJhfKqKQmvhffRdZUpYiTlIqT03tZLvIR2/PwxeHp4eHQuVpp
+X-Gm-Gg: AZFdTZfgxlfYjttQgz3LKGfv8/PSDybaU1CZzjRgT1pTWnzSF1uln0tXzFY1j0hp83r
+	sfDxE7d6BIYlY6lXxpLNYOS4dtEGpaUovqQD36IFEpLHyXhH10iKTb8OTNncxGgBximVYYDCCfV
+	XWuDaNryakHg9fb+b0Ou1b0I8NQvey891voh8g4nmLkFpXYRlrWaFBKqqm1jTkbkdM9bOnKCfLm
+	Nr3Z3C+6xyFTooTPC2zsHoB25UYLYVRXA0Q3Z9YNaECXhts+PLSCCLNUPKsMTLxNW6wS9q0MeRJ
+	3nkPLpMGd0asY4TDOo4lJhSS9DcZs97tck6e698NDrCrgVLnxkPuqqKoSg/C25N7PhPoNPDlUTm
+	n1khSV/YjuEkPpK13M+79wEWoNmUAonAhvcXGCsZIEKjBx+yQgXoady54W4ZK3CcMPDpq+gLoab
+	aNYFakdc5r0Ut2atMPsYXkhCts42T/f5Xfln17jfyPI4gx12aEpB4dPt0DTqsXa07grIp82/II/
+	XYEYzDRUHrFVsrvqjPffYWbTsf4+sRNthYw58itu8CGpQlxRtLD9xp02dgAL9zkRbwLekiyO8iM
+	ZxatJ/TfOXSaeFvdRQ==
+X-Received: by 2002:a05:7300:ff42:b0:377:678:2309 with SMTP id 5a478bee46e88-387521142a7mr7401489eec.15.1796570202960;
+        Sun, 06 Dec 2026 07:16:42 -0800 (PST)
+Received: from CanCanNeed-2.local ([2001:df6:11c0:e720::1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm30180562eec.6.2026.12.06.07.16.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:16:42 -0800 (PST)
+From: Qican Ma <goonsomeway@gmail.com>
+To: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net v5] net/smc: serialize clcsock release against CDC receive path
+Date: Sun, 06 Dec 2026 23:16:32 +0800
+Message-ID: <179657019280.87140.86612621177254460@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -83,138 +95,181 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, 
- Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, 
- Sidraya Jayagond <sidraya@linux.ibm.com>, 
- Willem de Bruijn <willemb@google.com>, 
- Mahanta Jambigi <mjambigi@linux.ibm.com>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>, 
- netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>, 
- Wen Gu <guwen@linux.alibaba.com>, 
- Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
- Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, 
- Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, 
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=4132;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=q1Qhx2hTkrLgDubhkYU16cHh+jffEfHWFZNu5W/XvU4=;
- b=LnjXMRTtzYTzXvuFcrFGhjPZPltyUzacOzDo+OGX5V++/qjVSiMDl7A/DNkWR2p/SRXTVuRjP
- 9iNv3m4lmqjBSvKlP33B8hmZmOKN4BZD9E/f6FP49DubCoktwuAHb1E
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+In smc_cdc_msg_recv_action(), receiving a close or senddone flag writes
+RCV_SHUTDOWN to smc->clcsock->sk->sk_shutdown while holding only
+bh_lock_sock(&smc->sk). Meanwhile __smc_release() drops the socket lock
+and calls smc_clcsock_release() (which clears smc->clcsock and calls
+sock_release() under clcsock_release_lock) before calling
+smc_conn_free(&smc->conn). Even on paths that call smc_conn_free() first,
+an in-flight SMC-R softirq that already looked up the connection in
+smc_cdc_rx_handler() can still enter smc_cdc_msg_recv() concurrently with
+smc_clcsock_release() and dereference or write through a freed clcsock.
 
-smc_switch_cursor() orders the peer's consumer cursor against
-local_tx_ctrl_fin with smc_curs_comp(), which misorders them across the
-65535 -> 0 rollover of the u16 wrap. A consumer cursor that is behind
-reads as ahead: the catch-up can credit sndbuf_space for bytes never
-sent and tell the peer they are in its RMB, so the next send() can copy
-past the end of the send buffer. One that is ahead reads as behind and
-the catch-up is skipped. With a send buffer larger than the peer's RMB,
-the catch-up can also be short once the peer is more than one RMB past
-local_tx_ctrl_fin, and the connection then stalls.
+Free the SMC connection before releasing clcsock in __smc_release(),
+matching smc_close_active_abort() and smc_close_passive_work(). Because
+smc_conn_free() sets conn->freed while lock_sock(sk) is held and
+release_sock(sk) synchronizes on sk->sk_lock.slock before
+smc_clcsock_release() runs, checking !smc->conn.freed under
+bh_lock_sock(&smc->sk) in smc_cdc_msg_recv() guarantees that no CDC
+handler accesses smc->clcsock once smc_clcsock_release() can start.
 
-Use the signed cursor distance, advance the RMB cursors across any
-number of wraps, and bound the catch-up by tx_curs_prep: a conforming
-peer has read no further, and, unlike tx_curs_sent, no failover
-rewinds it. A forged consumer cursor is taken off the wire with no
-check against what was sent; the bound also caps what it can add to
-sndbuf_space.
+Moving smc_conn_free() ahead of the clcsock release also moves its
+cancel_work_sync(&conn->abort_work) ahead of the lock-drop window that
+previously gave a lock-starved abort_work a chance to complete. Since
+smc_conn_abort_work() itself takes lock_sock(), a work already blocked
+on the lock would deadlock against the cancel_wait. Cancel abort_work
+with the lock dropped first, mirroring smc_close_cancel_work(), and
+compensate the scheduler's sock_hold() when the work is dequeued before
+running, both here and inside smc_conn_free() where the same leak exists.
+The pre-existing deadlock pattern in the remaining smc_conn_free()
+callers is unchanged by this patch and deserves its own fix.
 
-Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
+The send path can observe the same detached or freed clcsock:
+smc_tx_is_corked() dereferences smc->clcsock under lock_sock(). Guard it
+on the same conn->freed check (plus a NULL check); the access itself is
+race-free because both the writer and this reader run under lock_sock().
+This only avoids the clcsock dereference on a dying connection; it does
+not otherwise prevent transmit activity, which the existing EPIPE and
+conn->killed checks in smc_tx_sendmsg() continue to govern.
+
+The freed flag is written under lock_sock() but read under bh_lock_sock()
+in softirq context, so the writer side and the smc_conn_create()
+initializer use WRITE_ONCE() and the CDC reader uses READ_ONCE() to avoid
+a KCSAN data race, as pointed out by Willem de Bruijn.
+
+Found with an LLM-assisted code review tool and verified by inspection on
+v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to lack
+of an SMC-R/SMC-D setup.
+
+Fixes: 46c28dbd4c23 ("net/smc: no socket state changes in tasklet context")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Signed-off-by: Qican Ma <goonsomeway@gmail.com>
 ---
- net/smc/smc_cdc.h  | 12 ++++++++++++
- net/smc/smc_core.c | 16 +++++++++++-----
- 2 files changed, 23 insertions(+), 5 deletions(-)
+v5: cancel abort_work with the lock dropped before smc_conn_free() in
+    __smc_release() so the reorder cannot tighten the pre-existing
+    lock_sock()/cancel_work_sync() deadlock, and compensate the
+    scheduler's sock_hold() when abort_work is canceled before running,
+    per the sashiko review. Reword the tx corking paragraph: the guard
+    only avoids the clcsock dereference, per Mahanta Jambigi's review.
+v4: correct the Fixes: tag to 46c28dbd4c23, which introduced the
+    tasklet-context clcsock write, and extend the conn->freed guard to
+    the tx corking path, per Mahanta Jambigi's review.
+v3: use WRITE_ONCE() for conn->freed in smc_conn_free() and
+    smc_conn_create(), READ_ONCE() for the CDC-side read, per Willem de
+    Bruijn's KCSAN data race review.
+v2: resend via direct SMTP to fix line-wrapping corruption in v1;
+    verified clean git am on net/main both standalone and on top of
+    Bryam Vargas's v9 CDC cursor bounds series.
 
-diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-index 74e675407410..27d24a893e87 100644
---- a/net/smc/smc_cdc.h
-+++ b/net/smc/smc_cdc.h
-@@ -13,6 +13,7 @@
- #define SMC_CDC_H
+ net/smc/af_smc.c   | 15 +++++++++++++--
+ net/smc/smc_cdc.c  |  3 ++-
+ net/smc/smc_core.c | 10 ++++++----
+ net/smc/smc_tx.c   |  6 +++++-
+ 4 files changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index bfc0c7e71a1..4fb326d56b2 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -313,13 +313,24 @@ static int __smc_release(struct smc_sock *smc)
+ 	sk->sk_prot->unhash(sk);
  
- #include <linux/kernel.h> /* max_t */
-+#include <linux/math64.h>
- #include <linux/atomic.h>
- #include <linux/in.h>
- #include <linux/compiler.h>
-@@ -97,6 +98,17 @@ static inline void smc_curs_add(int size, union smc_host_cursor *curs,
+ 	if (sk->sk_state == SMC_CLOSED) {
++		if (!smc->use_fallback) {
++			/* abort_work takes lock_sock() itself; cancel it with
++			 * the lock dropped so that the cancel_work_sync() in
++			 * smc_conn_free() cannot deadlock against it. The
++			 * sock_put() compensates the sock_hold() of the
++			 * scheduler when the work never ran.
++			 */
++			release_sock(sk);
++			if (cancel_work_sync(&smc->conn.abort_work))
++				sock_put(sk);
++			lock_sock(sk);
++			smc_conn_free(&smc->conn);
++		}
+ 		if (smc->clcsock) {
+ 			release_sock(sk);
+ 			smc_clcsock_release(smc);
+ 			lock_sock(sk);
+ 		}
+-		if (!smc->use_fallback)
+-			smc_conn_free(&smc->conn);
  	}
- }
  
-+/* smc_curs_add() for a value that may exceed size */
-+static inline void smc_curs_advance(unsigned int size,
-+				    union smc_host_cursor *curs, u32 value)
-+{
-+	u64 count = (u64)curs->count + value;
-+	u32 rem;
-+
-+	curs->wrap += div_u64_rem(count, size, &rem);
-+	curs->count = rem;
-+}
-+
- /* Copy cursor src into tgt */
- static inline void smc_curs_copy(union smc_host_cursor *tgt,
- 				 union smc_host_cursor *src,
+ 	return rc;
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df32..34c654e6600 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+ {
+ 	sock_hold(&smc->sk);
+ 	bh_lock_sock(&smc->sk);
+-	smc_cdc_msg_recv_action(smc, cdc);
++	if (!READ_ONCE(smc->conn.freed))
++		smc_cdc_msg_recv_action(smc, cdc);
+ 	bh_unlock_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* no free sk in softirq-context */
+ }
 diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index 303c31db3529..a32f676b19f8 100644
+index a3164201c14..25104d85643 100644
 --- a/net/smc/smc_core.c
 +++ b/net/smc/smc_core.c
-@@ -1054,9 +1054,9 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
- 			     struct smc_wr_buf *wr_buf)
+@@ -1276,6 +1276,7 @@ static void smc_buf_unuse(struct smc_connection *conn,
+ /* remove a finished connection from its link group */
+ void smc_conn_free(struct smc_connection *conn)
  {
- 	struct smc_connection *conn = &smc->conn;
--	union smc_host_cursor cons, prod, sent;
-+	union smc_host_cursor cons, prep, prod, sent;
- 	int rc = 0;
--	int diff = 0;
-+	s64 diff;
++	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 	struct smc_link_group *lgr = conn->lgr;
  
- 	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
- 	/* The cursors of the connection have readers outside send_lock and
-@@ -1065,14 +1065,20 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
- 	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
- 	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
- 	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
-+	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
- 
--	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
-+	/* cons comes off the wire: go no further than tx_curs_prep, which
-+	 * a conforming peer has not read past and no failover rewinds. That
-+	 * also keeps diff within one send buffer for smc_curs_add().
-+	 */
-+	diff = min(smc_curs_sdiff(conn->peer_rmbe_size, &prod, &cons),
-+		   smc_curs_sdiff(conn->sndbuf_desc->len, &sent, &prep));
-+	if (diff > 0) {
- 		/* cons cursor advanced more than fin: the peer has read
- 		 * that far, so resend from there and count it as confirmed.
+ 	if (!lgr || conn->freed)
+@@ -1284,7 +1285,7 @@ void smc_conn_free(struct smc_connection *conn)
  		 */
--		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
- 		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
--		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
-+		smc_curs_advance(conn->peer_rmbe_size, &prod, diff);
- 		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
- 		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
+ 		return;
+ 
+-	conn->freed = 1;
++	WRITE_ONCE(conn->freed, 1);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+ 		 * link group.
+@@ -1298,8 +1299,9 @@ void smc_conn_free(struct smc_connection *conn)
+ 			smcd_buf_detach(conn);
+ 	} else {
+ 		smc_cdc_wait_pend_tx_wr(conn);
+-		if (current_work() != &conn->abort_work)
+-			cancel_work_sync(&conn->abort_work);
++		if (current_work() != &conn->abort_work &&
++		    cancel_work_sync(&conn->abort_work))
++			sock_put(&smc->sk);
  	}
-
--- 
-2.56.1
-
-
+ 	/* The handshake can retry another device or SMC version with this
+ 	 * connection, so it must never stay registered in an lgr it left.
+@@ -2096,7 +2098,7 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+ 	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+ 	if (!conn->lgr->is_smcd)
+ 		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+-	conn->freed = 0;
++	WRITE_ONCE(conn->freed, 0);
+ 	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+ 	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+ 	conn->urg_state = SMC_URG_READ;
+diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
+index 0f0c6df3bf2..a69809474df 100644
+--- a/net/smc/smc_tx.c
++++ b/net/smc/smc_tx.c
+@@ -126,8 +126,12 @@ static int smc_tx_wait(struct smc_sock *smc, int flags)
+ 
+ static bool smc_tx_is_corked(struct smc_sock *smc)
+ {
+-	struct tcp_sock *tp = tcp_sk(smc->clcsock->sk);
++	struct tcp_sock *tp;
+ 
++	if (smc->conn.freed || !smc->clcsock)
++		return true;
++
++	tp = tcp_sk(smc->clcsock->sk);
+ 	return (tp->nonagle & TCP_NAGLE_CORK) ? true : false;
+ }
+ 
