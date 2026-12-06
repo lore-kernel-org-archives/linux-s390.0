@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796541703;
-	b=l6yeEAFY/5qPH2tIeUIbwqx6VkNlkayq5KRItSwb6m92X3oSbzVM/cyAlNW8JSor3khk
-	 zJ0h5wZZdswduEIW5r4CVtF3NwnCufTUMHOxLM6rvpn8aPo017HKAarakDTAnHWPdgjDb
-	 5y4twIRPQZEP/CCG4lQBw9pTKHQN66pMdk0cbVmW9PChrTccceAqsDYPGhz29YD6E+TD8
-	 Mjhh49LIBnDxvxD96x/+ieDt1r/XbJA226UKCpRoUIoGrjE8SVhcyrZJBHoqqtMATcXzz
-	 o8LUD5HUJevnhi8nqMny9a2pFpEF+teQ/HFe1pli2sF8ehnSX3Ra/88fq+YtyIxryKg==
+	b=xXNYyso5qi/G6A8JIg9upczAHQK6Sr7/a5XgVmHzkpuWO4JHBfL52vAlKmQ03hkIoA/o
+	 miR8oGDqZxWggheXimEWU0MSobT8Zp6WI1Fg6skBdE6hOAe0xZiN0CicHZTtJYgM3qc8g
+	 4CdcmOjqPjBxSOCD7EL4S/TOhCaq7+QQqWiBEr1yUDAwWcgzFteGC9Qx2X4e/63hFk5S5
+	 ZInCKjNa2gDItwsr064jNMbD9uBjOKQgRaoNd3hE96joq6+AGenzTV8+AtSK43aeXb5Pb
+	 w4Ng/B8NFPwepwC2nWbhA7Nzzq99PQ2mPc7Thy7wx9B+3MT1uGiTxnQW35NtDsrUGyA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796541703;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
-	b=lzBgeGRx6+nCoWsXpq0NiRxVrGndVj9ySibRu6HKiLyKla6kzZlvb22BQtw30ljqSR9h
-	 N3AIcougwREo6+2jAXtfploCibKNFJpVsYHxv4/AsrNfpxGdvGUF56nkHG2kxBHAfRrx9
-	 lFy8Q6WRgW3vZuirpXQ/RHkk4Qy04VngqUdrl1DE6twJdvlPghm6u8q1/JjJ/80mvqmMQ
-	 GJSwrMrLkSmLcqg1OIeTUARzUnxtJ8xNHIMLpByckVHWGZXPyZpt/L30XkFQNpB7Cg15y
-	 IDDuTrZksaTzTMBw5baMsWzwZdpIo0KXUyJKUYU1bZ45P/1rlLXHECzr9FRhePNQ3BA==
+	bh=OxM0LM8n32eZTZddNUcU3Wrrl+1eJtk6NTdjHwaaPUs=;
+	b=Ul3ldJL9P9aSQvvrBGhducIGiYRX9/GcQSdbYVjVqtpY7uOPirZ5EVeonhtcLRNMgeZR
+	 i+jvG6XYK7Nliu2UR4mrw9VHrKLbytlr+pMwkDLPE6n645WE2FXP0iY+NBjjJEDdzDviF
+	 lLsm2OqpssFqXhRVh0ynrcij1dJbdI2O+AjN3EdCYlwPiTkUccOKMNA0HUU/pNcidXJ0t
+	 5gvVIVwvnd/U4XP8+RKQ3Jkv72oJySFnSnRTjpOXY6lAhzICPuy1HYcApeU4JoP+Mho76
+	 qYbDOYxalcjbHZJftdvg25qjqafoDuNzLh6fNCTq67E7tVapdZimJYZQOVXxKgL9BCg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l96uC3zM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGDBbVqq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1161606A6A0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A829E606A6A2;
 	Sun,  6 Dec 2026 07:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l96uC3zM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGDBbVqq
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796541703;
-	b=22Fx2tLXRic1iShsFug/jiF6Rw19ReE/LPTo3r7LZ03Z3uMqZZR7BRlOUWQ8TcQXrWep
-	 EjbQk+VWEcwm7VvHwf8BJxGoaXSvFzxnE/dloKtlHSy3ITEzY4361sBU5OFONwDYJ7T60
-	 vW9jCmrAuEmARAM5IMevUj1OZlNBuB9vQ0eHEcmEr2XqxMryVqiiyw0qftupOEjEpWLCr
-	 kwfLSyKkMN+RK6sUjxhd/DJ3wVpVND4Cq6eLsBwKvKFmZa7zPh9HJQhtdyVsAA8o051Fo
-	 /QQwGp1ziQaefZwL7KYvLkHypES0dRVsGcxIx/khEg4eakk3u+PsPV55ZkJHKin5n7g==
+	b=xI6T/eQHTa7IMfhDRvseACOnhXK7qyKoxzfflG/xcECDKoQnHTc7oOjEB3GwoZwuA9Ki
+	 Y3Xc1LW7lzVebZ0kqYyDUBo1gbyluGpxWLgrlu81pKH+fxqyjuePXg2TIey5qLSeMyfKC
+	 QyVC+Dzl9mP5m2jhm5pztaViJ+pTeg3txuPsZBNMyZIbjHBprbaZhFBokM2SnxaUP5e2F
+	 296ZCWgSszzuDtIQAYVHbBHpqvpNtEf2cxgA/FslEjNmDKyJajhhhqreVo++R4V003rJk
+	 TLjodyf08JWmjMguy7DANtRuaTzI0dHhqUPbMsA9OhKeRFpWZaKMgYtkNPU6s0PG+DA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796541703;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
-	b=Zo7GlcfNoa2ulOPxgnggppsMk4bg50LQOWztvAflC61Lt73ufGFqQtmo2sBmAdSSlSF8
-	 1cPYMSJtF1EMZapCf77++Zzerk50PcFgyoUwlVaXcHpHLnXSq2sE/rv9yHIK/Mg9yWxrz
-	 1fC9ATtY2P7e8fA9aEh1iaKb/mn/l7fuKT6F6K7LEOu2Pb+WqIRnrS3bUSFsJ0z5ZEpBG
-	 ll7u/jjHBS9d5NyeDUKTk8twYe/URTpugJUIt1/Hdu777HAK0ENiEHTaKYVD/tExUD/jx
-	 ZyskW2mZYCNB/FlhcqzrBzF0n4E1ssBor7PZ0OFxjhny0YdirjH7At3TspsdjWLYzsw==
+	bh=OxM0LM8n32eZTZddNUcU3Wrrl+1eJtk6NTdjHwaaPUs=;
+	b=sziQSP1yj7sQKYIkIXJIWwsPCn9qD1OuCO2VpmulGy/EFV1UH0CV2M9jR+zZ9GA40UBn
+	 pV4wayt/6nSY+Mwmm3HPoYfAt+qUbIfFlXYYplQNW/V0k9GmZceRa1nwsowL+weideH6Z
+	 Q60hS8oAQFWP5y9dFZ6jpBoHRj3EdFMxCJ4HbQ5C2UsvENfdJRdAm9KsQa9D00CE81qHQ
+	 19DRBwNYZWwZaDo4kw4AvrFbIkTs0ZQjmwbXPRf+q23DF02tv1ruQFaLKwk3cSdh5GK9s
+	 dj2C+WcThC3ea+C2qmN60lvslg3S4yoyoWsCFWHEF/sm2m59Ylg3lJfpvGU53PJuIEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE25B1F00A14;
-	Sun,  6 Dec 2026 07:21:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 149591F00A07;
+	Sun,  6 Dec 2026 07:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796541703;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
+	bh=OxM0LM8n32eZTZddNUcU3Wrrl+1eJtk6NTdjHwaaPUs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l96uC3zMFFJ9tgZq/uFnEvG6d2DlgyIkpENueOICRwREK3e48sEP73XaAiV24feuF
-	 pYpWviLHLyx+WwaOh6E5qTGs2xcjnMgA8ij2naylEmJnvbqU18mlj3Eg5GFBpVq8XZ
-	 gQ4SCuAzoOzu+sSNMxPfL9jLHu5M1/pZZlz7mw9GAP+oJC/AIlHJOEtiz/jXvHQIKg
-	 HFZ5GeUrnwpW/hnLBwfc2x6bEcXL/Aai8HtJvmOMgHQXQh8nxD+180QX9Kjo0vD4N4
-	 Dq61nCp8SHzTBgvJTCaacw1uRUKToBpV0lYhKXZXdh6opUGJEBOP981decqr505Aou
-	 /pLTIrAgh68qA==
+	b=QGDBbVqqmSKNtyVB1l1+iNJhChch9TDZSqJoMJOZq7MuxF/fm83Y1cPf2Dazaloe2
+	 THx12wM53s1Tky6J803a3wbT6mKESPPZOlE35720tmX3yB3/vXzIz7SJzJqcBYZhil
+	 rNCzFCIOCUSFIVa0Yp/JjtCa6ZQZnF3I9Pn7SNYejzmWktu7jIpIvOjtgE6IMHtpLi
+	 VcXJs7EwMSXW42wDGbVBRTMmMMtao29rm8/xWFFTDGo+70xMzMsY/0unesxXx3Vtvm
+	 2Jvu44W3OOqpkOmFkhuOOXlC/wn9IeXdZR8L4UJQ8FiKgSLhJuJy2HYSqmYoL6F+4R
+	 al9YDem1mKOzw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 71E0D506AA;
-	Sun,  6 Dec 2026 07:21:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9170050696;
+	Sun,  6 Dec 2026 07:21:40 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 06 Dec 2026 02:21:46 -0500
-Subject: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in
- SMC_APPCLOSEWAIT1
+Date: Sun, 06 Dec 2026 02:21:41 -0500
+Subject: [PATCH net v4 3/8] net/smc: store each cursor once in
+ smc_switch_cursor()
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
+Message-Id: <20261206-b4-disp-7aa83bc6-v4-3-90de285008a0@proton.me>
 References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
 In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
 To: "D. Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, 
@@ -102,11 +102,11 @@ Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
  Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, 
  linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=2667;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=3974;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=x9ro8MF97SaDUvqhKDYjB+q81zrFqUlHdUKuhG42+ww=;
- b=LzHgbh1+tW3MQ4MRb+67ZElBQX6zX+44nF5Yn20LV62bkyighEgHa0YHB+gdsTfnSrdTe60oL
- Vbqb35ajNyZDvOl8XEyZ+EN3AxnLNgtaNRsZJzEKzfYeeHLxKD+Dt26
+ bh=syayVtB8XmNA5+AiD+aM0CVuHJrxhFoLvmCPO04yuIE=;
+ b=73Z6m3Z9a+4a3Ad0Nt6wRne8EFbnUwb985PmJAFjYXRgHaBNfuD4cIbv9nKsaHPwAfIJqal+6
+ 7GwaoeXqNibDCsm3KAAJnndo6x2cG3QQazkGV/sjbAP9tfnCgCmlMNO
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -117,58 +117,96 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-smc_switch_conns() moves a connection to the new link without
-smc_switch_cursor() if its state is on a list of closing states.
-SMC_APPCLOSEWAIT1 is on that list, but data can still be sent in that
-state: smc_sendmsg() takes it while the peer has only shut down its
-write side, and data already queued goes out after the peer's close as
-well. Writes that were in flight on the old link are not sent again, and
-no failover validation message is sent; RFC 7609 section 4.6 requires
-both when a connection changes links.
+smc_switch_cursor() rewinds tx_curs_sent and local_tx_ctrl.prod, then
+advances them and the two fin cursors in place with smc_curs_add(),
+which updates count and wrap in separate steps. smc_tx_prepared_sends()
+reads tx_curs_sent without send_lock or the socket spinlock, e.g. from
+smc_close_stream_wait(): a cursor caught between the wrap increment and
+the reduction of the count reads as nothing left to send, and close()
+stops waiting while data is still queued.
 
-The connection's switch generation is not bumped either. So a
-completion that the old link delivers late is only ordered against
-tx_curs_fin, and that order comes from the u16 wrap. Once tx_curs_fin
-is more than 32768 wraps ahead of that completion's cursor, the
-completion reads as ahead of tx_curs_fin and is credited. sndbuf_space
-can then go past the send buffer size.
+Compute the cursors on local copies and store each of them once with
+smc_curs_copy(), as smc_tx_rdma_writes() does.
 
-Take SMC_APPCLOSEWAIT1 out of the list, so that the connection is
-switched like one in SMC_ACTIVE. As with SMC_ACTIVE, the switch can
-wait for a free slot after it drops conns_lock. While the link group
-is listed, a close() that meanwhile frees the connection waits in
-smcr_buf_unuse(). It waits there for the LLC flow that the switch runs
-in, if any, and for llc_conf_mutex. Every caller of smc_switch_conns()
-holds llc_conf_mutex.
+Keep the store of tx_curs_sent before the credit to sndbuf_space, as it
+is now: smc_tx_sendmsg() can take that space while the switch runs, and
+smc_tx_prepared_sends() needs tx_curs_prep within one send buffer of
+tx_curs_sent.
 
 Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-Closes: https://lore.kernel.org/all/sashiko-outbox-249474@kernel.org/
-Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: stable@vger.kernel.org # depends on "net/smc: do not credit stale CDC completions after a link switch"
+Closes: https://lore.kernel.org/all/sashiko-outbox-215218@kernel.org/
+Cc: stable@vger.kernel.org
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
- net/smc/smc_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/smc/smc_core.c | 46 ++++++++++++++++++++++++++--------------------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
 diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a32f676b19f8..a4783d73bd37 100644
+index fb9f6a4eb683..303c31db3529 100644
 --- a/net/smc/smc_core.c
 +++ b/net/smc/smc_core.c
-@@ -1165,11 +1165,13 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
- 		/* conn->lnk not yet set in SMC_INIT state */
- 		if (smc->sk.sk_state == SMC_INIT)
- 			continue;
-+		/* not SMC_APPCLOSEWAIT1: data can still be sent there,
-+		 * see smc_tx_sendmsg() and smc_tx_sndbuf_nonempty()
+@@ -1054,35 +1054,41 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+ 			     struct smc_wr_buf *wr_buf)
+ {
+ 	struct smc_connection *conn = &smc->conn;
+-	union smc_host_cursor cons, fin;
++	union smc_host_cursor cons, prod, sent;
+ 	int rc = 0;
+-	int diff;
++	int diff = 0;
+ 
+ 	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
+-	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+-	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+-	/* set prod cursor to old state, enforce tx_rdma_writes() */
+-	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
++	/* The cursors of the connection have readers outside send_lock and
++	 * the socket spinlock: work on copies and store each cursor once.
++	 */
++	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
++	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
+ 	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
+ 
+-	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+-		/* cons cursor advanced more than fin, and prod was set
+-		 * fin above, so now prod is smaller than cons. Fix that.
++	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
++		/* cons cursor advanced more than fin: the peer has read
++		 * that far, so resend from there and count it as confirmed.
 +		 */
- 		if (smc->sk.sk_state == SMC_CLOSED ||
- 		    smc->sk.sk_state == SMC_PEERCLOSEWAIT1 ||
- 		    smc->sk.sk_state == SMC_PEERCLOSEWAIT2 ||
- 		    smc->sk.sk_state == SMC_APPFINCLOSEWAIT ||
--		    smc->sk.sk_state == SMC_APPCLOSEWAIT1 ||
- 		    smc->sk.sk_state == SMC_APPCLOSEWAIT2 ||
- 		    smc->sk.sk_state == SMC_PEERFINCLOSEWAIT ||
- 		    smc->sk.sk_state == SMC_PEERABORTWAIT ||
++		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
++		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
++		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
++		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
++		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
++	}
++	/* set the sent and prod cursors to the resend's start, enforce
++	 * tx_rdma_writes()
++	 */
++	smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
++	smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
++	if (diff > 0) {
++		/* after tx_curs_sent is stored: a sender that takes this
++		 * space moves tx_curs_prep, which has to stay within one
++		 * send buffer of tx_curs_sent
+ 		 */
+-		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+-		smc_curs_add(conn->sndbuf_desc->len,
+-			     &conn->tx_curs_sent, diff);
+-		smc_curs_add(conn->sndbuf_desc->len,
+-			     &conn->tx_curs_fin, diff);
+-
+ 		smp_mb__before_atomic();
+ 		atomic_add(diff, &conn->sndbuf_space);
+ 		smp_mb__after_atomic();
+-
+-		smc_curs_add(conn->peer_rmbe_size,
+-			     &conn->local_tx_ctrl.prod, diff);
+-		smc_curs_add(conn->peer_rmbe_size,
+-			     &conn->local_tx_ctrl_fin, diff);
+ 	}
+ 	/* recalculate, value is used by tx_rdma_writes() */
+ 	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
 
 -- 
 2.56.1
