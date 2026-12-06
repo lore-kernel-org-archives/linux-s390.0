@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583223;
-	b=oUyo0PBCVP528uGjkq/pS4T2IdwYq65eE4DMmxzp7UKbofQXTASdKMF0Jg96YkjjmPTf
-	 yp1W4f6Z7ceqo1DIC7EbhKZS9IjG+3581cC0vkQdIqfhUjqoTLub7Nu6Y+PFyVC/1Ie3A
-	 hRDXI/VLEnafjZrUVM//2zC7ou3h5zIvsJU23wvoIhpuNimGB/RZQmAwmp0It+L5414Hz
-	 IFBT9k8vZ8eZQ5/eNzU62/OyjSnSHjn8O7gbuQd14Gm0InFU3FlQhc7+TkfOt6+27bx5S
-	 83YOIqmkwK3CYteQC0b9ESlD3etoV7XnDoB7HZoTgwpzg5yC3rz9BN3iZlPgcaOFkhQ==
+	t=1796583529;
+	b=PEzBwazVqCp87Bub1O1Zrbiilcm8PDpJVRULRNYCYdnEO7VoT0aC+UGHJrb/e3zfIWxe
+	 2fKE+A/ayWgUmywrrGx1n6h5xKFD8fGbmOd3TWZqbCC8qMbhKUOHYirHjek9RUw5f1Hi1
+	 a3Q3k2JQeeQJUNvLU3O9ErEaVLftgIYgjSV+icklAPTa8fCWZZAJA/mtlTnNHVvvLimX0
+	 bYhqIcVOuseADRydWrufFmPqBh+KgAIUv7JTIRyZnxcVJ4rYGsklaLhE73yKaMJAk32G8
+	 nVpeMUSQwtyDIN+RUnibMQoxVrkrYUQF9adzUb6aJ2MnWBJx8LjE0kXd9VBgOzGoF9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583529;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lcUKS2hXYyicr4eIyyn0Mf6dxau/hJkIuczyJuSPrR4=;
-	b=cERtQu3V3RxeeRZ1pPkjSkCjkQukbjXZGXhDPbYmCBKv8EZ075cvlpunxpzr/lLpb81f
-	 Ina7EreL1AfRpVGa5XRPvOYa5QY7AUTEmo/BTHtU/MGSRyIeX6xZoiQ2oKHYem/56Wp5Z
-	 3ZE/mdvCvtlP5JAADwvzZktRlbfLpsFldszcqZRC2wSvS/VWiepnlgpYkL8SKLb/GyL5S
-	 se0nnQhzJM2kChxo3FZwZwgpuL+4BIrcQSKVimNiJVS5/JCy2T5rLDYuUI9qf4tnfvf67
-	 kOmKRPPs7qMiPOhgiYNdjFR8eQyyzEcXx61G7Yd8I/JRGWUaBloYJml2DoixwlcYurA==
+	bh=xM8/J339fQqcbL7J+sCfgMp2cmWbCB1fQtp8JzQthpA=;
+	b=CvJmHzez+DvGlz+Ycbawk56RAIHV6e28sXq3qik8gQ7F8NkG2NivlLsdceHFn8PDuFfz
+	 kNm+EsAyPG11WzG+qtAe40zFWOSEEGu+l5RWnF4XfoXbDlqWvtNGEad4bPF7t7mqpwYDX
+	 mYZO953DYHGa0582+wlH2LSN88pbz38l9k8YXDc9nmwymdfGoAGDuXqJh2Tjk565AmQg9
+	 FwMFNh4g4puXsR1Rmejy9p6ppGfEHooDoXAAJ3qVPezSx/mH+Hq/pLTk08sBbpq+TiLdN
+	 hVF1JWxSFP+duLs+t/AEnXbZlw320blOLGYCmIDU/wORihVUcxv4b58FdHuKQcbWFkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brP5X2YK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1qKfqh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A1F606A31F
-	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 18:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6622606A31F
+	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 18:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brP5X2YK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8441F0092B;
-	Sun,  6 Dec 2026 18:53:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1qKfqh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 675B21F0092B;
+	Sun,  6 Dec 2026 18:58:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796583223;
-	bh=lcUKS2hXYyicr4eIyyn0Mf6dxau/hJkIuczyJuSPrR4=;
+	s=k20260515; t=1796583529;
+	bh=xM8/J339fQqcbL7J+sCfgMp2cmWbCB1fQtp8JzQthpA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=brP5X2YKKgksBfcvwCNNPLNlnGkHh4FXmjtSVC6Hm0MD2XmgWND7B1mgSnuWjn5cO
-	 X8O4dL3X8P/pdz4EAt0jtQyMNz44kpK/Yq3+h3kkI0QeBMOIEvTJ9m6+dPVAxdOCiC
-	 gMxREZaMm/ek2iDWOFh9e8l+sdSowY3QFFDRVoMGUyClLKjuTHGqvkL9wCuU2Dm7bP
-	 jHPGgTgwYzH1QxwUnkEFQWvYu7KBM9nsJ8NoLNhorDaaAirLRx8YDJ/nuXs7ElkAA3
-	 oHI1cCeeCzrMxn/qRLWaHvWuszZiUIo+0JyTwyP8RBArR2oNJwUUwVoX62agX3nRSx
-	 3kRWHl3fZPjGg==
-Message-ID: <sashiko-outbox-252731@kernel.org>
+	b=Vy1qKfqhnaILa4Z8oEI4jeeUWEQFEzlK8xP2IBXsCfd2+485zNXitaRcWAoxYPGVl
+	 Z6f+EbGK6OTGouhzEJDnyz9xV8vlBAZFGOMBRtHl3nQ9dFJfDIzAYCmgnHFW8tmdjo
+	 SZOasEmGdK1XauwtjAUOmaLYUqBrQYpJx8DxiQ55NSYTOebX43XLIOBqGTCCA0iWVm
+	 3Sb6Xlx9QmgXAVOYNtj9NNk3hjd7sWpubwAL90aGlnqihDDxIBu+DDp2zC/EhLZmdR
+	 E9mmPK5ufPMQGnRWW/nA42cUq4zH9Un8oVVqNOAQRgsvmgCe6rqtbGpr4VDn3LH8MA
+	 yCQdd8WgC3tSg==
+Message-ID: <sashiko-outbox-252742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/20] s390/mm: Serialize kernel page table changes
- with init_mm mmap lock
+Subject: Re: [PATCH v2 10/20] s390/mm: Implement HAVE_ARCH_HUGE_VMALLOC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Heiko Carstens" <hca@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261206182850.1758673-8-hca@linux.ibm.com>
+In-Reply-To: <20261206182850.1758673-11-hca@linux.ibm.com>
 References: <20261206182850.1758673-1-hca@linux.ibm.com>
- <20261206182850.1758673-8-hca@linux.ibm.com>
+ <20261206182850.1758673-11-hca@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:53:42 +0000
+Date: Sun, 06 Dec 2026 18:58:47 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,92 +61,61 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] s390/mm: unused linux/set_memory.h include in dump_pagetables.c
-- [Low] s390/mm: missing Fixes trailer for concurrent direct mapping bug
-- [Low] s390/mm: asm/set_memory.h loses header dependencies after
-  dropping mutex.h
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/kmsan: kmsan_vmap_pages_range_noflush() maps PMD without
+  contiguity check
 --
 
-commit ce9074afb8dbdc0989c087ccc858b8f962180258
+commit 618705240583122671f292a18aece7377042a487
 Author: Heiko Carstens <hca@linux.ibm.com>
 
-> s390/mm: Serialize kernel page table changes with init_mm mmap lock
->
-> s390 serializes kernel mapping changes with two unrelated mutexes:
-> cpa_mutex for pageattr and vmem_mutex for memory hotplug.
->
-> Both modify the kernel direct mapping, and can split e.g. the same
-> 2GB region-third table concurrently, which can lead to an inconsistent
-> mapping.
->
-> Use mmap_write_lock(&init_mm) everywhere, and drop the old locks.
->
-> This also matches riscv, loongarch and what the generic page table
-> walkers and ptdump expect.
->
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+s390/mm: Implement HAVE_ARCH_HUGE_VMALLOC
 
-[Severity: Low]
-This fixes a concurrency bug introduced when cpa_mutex was added separately
-from vmem_mutex.  Should this include:
+This commit selects HAVE_ARCH_HUGE_VMALLOC on s390 so vmalloc users
+passing VM_ALLOW_HUGE_VMAP can be backed by 1MB mappings when EDAT1 is
+available.
 
-  Fixes: e8a97e42dc98 ("s390/pageattr: allow kernel page table splitting")
+> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+> index 7f51a95e4d718..04b401e9b6803 100644
+> --- a/arch/s390/Kconfig
+> +++ b/arch/s390/Kconfig
+> @@ -192,6 +192,7 @@ config S390
+>  	select HAVE_ALIGNED_STRUCT_PAGE
+>  	select HAVE_ARCH_AUDITSYSCALL
+>  	select HAVE_ARCH_GET_SECUREBOOT
+> +	select HAVE_ARCH_HUGE_VMALLOC
+>  	select HAVE_ARCH_HUGE_VMAP
+>  	select HAVE_ARCH_JUMP_LABEL
+>  	select HAVE_ARCH_JUMP_LABEL_RELATIVE
 
-> diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/s=
-et_memory.h
-> index 036295215a1a5..b453dd2d6a8ec 100644
-> --- a/arch/s390/include/asm/set_memory.h
-> +++ b/arch/s390/include/asm/set_memory.h
-> @@ -2,10 +2,6 @@
->  #ifndef _ASMS390_SET_MEMORY_H
->  #define _ASMS390_SET_MEMORY_H
-> =20
-> -#include <linux/mutex.h>
-> -
-> -extern struct mutex cpa_mutex;
-> -
->  enum {
->  	_SET_MEMORY_RO_BIT,
->  	_SET_MEMORY_RW_BIT,
+[Severity: Medium]
+With CONFIG_KMSAN enabled, can selecting HAVE_ARCH_HUGE_VMALLOC cause
+kmsan_vmap_pages_range_noflush() to map non-contiguous shadow or origin
+pages with a single 1MB PMD?
 
-[Severity: Low]
-Does dropping linux/mutex.h break standalone compilation of
-asm/set_memory.h and linux/set_memory.h?
+Previously, __vmap_pages_range_noflush() clamped page_shift to PAGE_SHIFT
+on s390.  Now vmap_pages_range_noflush() forwards PMD_SHIFT from
+vmalloc_huge() to kmsan_vmap_pages_range_noflush(), which passes it on to
+__vmap_pages_range_noflush() for s_pages[] and o_pages[].
 
-This header is now left with no includes, but it still uses BIT(),
-PAGE_SHIFT, bool, and struct page, which were previously pulled in
-transitively through linux/mutex.h.  Running headercheck on
-arch/s390/include/asm/set_memory.h or include/linux/set_memory.h will now
-fail on s390.
+vmap_pages_pmd_range() only checks PMD_SIZE alignment of s_pages[*nr] or
+o_pages[*nr] in vmap_try_huge_pmd() and skips the remaining 255 entries
+without checking that those metadata pages are physically contiguous.
 
-Including linux/bits.h, linux/types.h, and vdso/page.h (plus a forward
-declaration for struct page, or asm/page.h) would keep the header
-self-contained.
+Because page_is_buddy() does not check KMSAN metadata contiguity, reserved
+pages freed via free_initrd_mem() -> free_reserved_area() can coalesce
+with adjacent lower-order memblock-freed chunks into an order-8 block
+whose shadow or origin pages are disjoint across sub-blocks.
 
-> diff --git a/arch/s390/mm/dump_pagetables.c b/arch/s390/mm/dump_pagetable=
-s.c
-> index c3d7f49d0b092..21eb1243c9d20 100644
-> --- a/arch/s390/mm/dump_pagetables.c
-> +++ b/arch/s390/mm/dump_pagetables.c
-> @@ -250,9 +250,7 @@ static int ptdump_show(struct seq_file *m, void *v)
->  		.marker =3D markers,
->  	};
-> =20
-> -	mutex_lock(&cpa_mutex);
->  	ptdump_walk_pgd(&st.ptdump, &init_mm, NULL);
-> -	mutex_unlock(&cpa_mutex);
->  	return 0;
->  }
->  DEFINE_SHOW_ATTRIBUTE(ptdump);
+If the first metadata page happens to be 1MB-aligned, the resulting leaf
+PMD aliases unrelated physical memory and corrupts it on subsequent KMSAN
+instrumentation accesses to that vmalloc range.
 
-[Severity: Low]
-Can the #include <linux/set_memory.h> in arch/s390/mm/dump_pagetables.c
-also be dropped now?  It was only added in da1694ad9e8d ("s390/mm,ptdump:
-hold cpa mutex while walking for kernel page table dump") for cpa_mutex,
-and nothing else in this file uses it.
+Should kmsan_vmap_pages_range_noflush() pass PAGE_SHIFT to
+__vmap_pages_range_noflush() (like vmap_pages_range_batched() does), or
+verify metadata contiguity before allowing a huge PMD?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182850.1758=
-673-1-hca@linux.ibm.com?part=3D7
+673-1-hca@linux.ibm.com?part=3D10
