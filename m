@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583529;
-	b=PEzBwazVqCp87Bub1O1Zrbiilcm8PDpJVRULRNYCYdnEO7VoT0aC+UGHJrb/e3zfIWxe
-	 2fKE+A/ayWgUmywrrGx1n6h5xKFD8fGbmOd3TWZqbCC8qMbhKUOHYirHjek9RUw5f1Hi1
-	 a3Q3k2JQeeQJUNvLU3O9ErEaVLftgIYgjSV+icklAPTa8fCWZZAJA/mtlTnNHVvvLimX0
-	 bYhqIcVOuseADRydWrufFmPqBh+KgAIUv7JTIRyZnxcVJ4rYGsklaLhE73yKaMJAk32G8
-	 nVpeMUSQwtyDIN+RUnibMQoxVrkrYUQF9adzUb6aJ2MnWBJx8LjE0kXd9VBgOzGoF9A==
+	t=1796583956;
+	b=BypYXqscP/K/cUjLZThu1LIVlGyRq/qsKgJxLfBnkQzl6kc19Djnni5p1i1sUrO7s+eT
+	 zGrVwYZ7+P75uEJ6V6pEVVU5ovaDSDS5bjKJ2ZXBJ8KL4lTOtgxifzF+zoAjxLSpg6E9d
+	 Tv5XtM/nopIrYvsK5r6zBxA3PYcWOJutIxtW2urhm6dcGmOOcHG/NCaQg6dVmWgw+Enlv
+	 hj+1x74sAjJu7M/gsCFdId29JoBfKjpxMT9rY/gIRrt2PvcRQz8ga3vtII0/9Jz2zdtzy
+	 DFhW8NH7WChZ/eFvomYH176uM05614sLK3N2fKZ6ugCRfIvQtO5NknBZEyaxYI+C87g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583956;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xM8/J339fQqcbL7J+sCfgMp2cmWbCB1fQtp8JzQthpA=;
-	b=CvJmHzez+DvGlz+Ycbawk56RAIHV6e28sXq3qik8gQ7F8NkG2NivlLsdceHFn8PDuFfz
-	 kNm+EsAyPG11WzG+qtAe40zFWOSEEGu+l5RWnF4XfoXbDlqWvtNGEad4bPF7t7mqpwYDX
-	 mYZO953DYHGa0582+wlH2LSN88pbz38l9k8YXDc9nmwymdfGoAGDuXqJh2Tjk565AmQg9
-	 FwMFNh4g4puXsR1Rmejy9p6ppGfEHooDoXAAJ3qVPezSx/mH+Hq/pLTk08sBbpq+TiLdN
-	 hVF1JWxSFP+duLs+t/AEnXbZlw320blOLGYCmIDU/wORihVUcxv4b58FdHuKQcbWFkQ==
+	bh=y1n4aO4ZaywBZuEjI9oE20zxDrN4ZkW0ONqTuZFdeNA=;
+	b=0XOmurc+0HPArUUJaHrOnCuPPNKW36o7HgYJxPzHX1+Udbba3mu8anxGnYyvBBnHPYjH
+	 P/cxaVAMcu6P6FaBwEgRPYDXHK+XS2D4pI6NjLu1C1p58rSwbVi8Pu37TNggQuggG343k
+	 EJOzQj787zpjurLI/l7zmJ6JK/70HsnBnMmHnJQQjBaE7uDljJaLOZyj8jDuGolR3MUrd
+	 KAPqLqhSlxYHL0W11SqeKPKtebVp6h9GwSw8Ngxf4W8/9LIzHYWTlFbopm90n8MXHBadR
+	 b/ci77UaysWdVhF9lHucU0otzxEZe2Zz4BAYKgMaNOXYWc9PA3NSbdxK3TH0hha02KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1qKfqh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCXZS3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6622606A31F
-	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 18:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30369606A31F
+	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 19:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1qKfqh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 675B21F0092B;
-	Sun,  6 Dec 2026 18:58:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCXZS3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ABAE1F0092B;
+	Sun,  6 Dec 2026 19:05:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796583529;
-	bh=xM8/J339fQqcbL7J+sCfgMp2cmWbCB1fQtp8JzQthpA=;
+	s=k20260515; t=1796583955;
+	bh=y1n4aO4ZaywBZuEjI9oE20zxDrN4ZkW0ONqTuZFdeNA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vy1qKfqhnaILa4Z8oEI4jeeUWEQFEzlK8xP2IBXsCfd2+485zNXitaRcWAoxYPGVl
-	 Z6f+EbGK6OTGouhzEJDnyz9xV8vlBAZFGOMBRtHl3nQ9dFJfDIzAYCmgnHFW8tmdjo
-	 SZOasEmGdK1XauwtjAUOmaLYUqBrQYpJx8DxiQ55NSYTOebX43XLIOBqGTCCA0iWVm
-	 3Sb6Xlx9QmgXAVOYNtj9NNk3hjd7sWpubwAL90aGlnqihDDxIBu+DDp2zC/EhLZmdR
-	 E9mmPK5ufPMQGnRWW/nA42cUq4zH9Un8oVVqNOAQRgsvmgCe6rqtbGpr4VDn3LH8MA
-	 yCQdd8WgC3tSg==
-Message-ID: <sashiko-outbox-252742@kernel.org>
+	b=UUCXZS3G/9GE4mnM+/GakQSeQ6qUqBatlTo8/KM+G7MEc2NukV8w20UuixjzXbbcK
+	 u9K+yxAOqi1E2+rqhl6a7elLZex5ygs9wwAhDGI5eU4WczfCzf0aFkv4nuAPQp66CY
+	 Pqm92OgOb5ypMgWboPh8ZDV9LqTB+LU1qIXSrrM5QN+7aEeLYJiEXERps8qXOOvZzI
+	 CJ+GeNL8Gy5Alsy9kkr2H28CzqpxjFMx/j9+41id/o1AotePG4A6njkbajq87gUjGB
+	 kMNIarzQ/HfippscbXqXdeZNB77y4pxGzNhgki8Gj4/oTkBtPrHaFgECR1z9NmQ5Jk
+	 bUfNciSqa/geA==
+Message-ID: <sashiko-outbox-252751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/20] s390/mm: Implement HAVE_ARCH_HUGE_VMALLOC
+Subject: Re: [PATCH v2 16/20] s390/pageattr: Collapse kernel mappings after
+ changing page attributes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Heiko Carstens" <hca@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261206182850.1758673-11-hca@linux.ibm.com>
+In-Reply-To: <20261206182850.1758673-17-hca@linux.ibm.com>
 References: <20261206182850.1758673-1-hca@linux.ibm.com>
- <20261206182850.1758673-11-hca@linux.ibm.com>
+ <20261206182850.1758673-17-hca@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:58:47 +0000
+Date: Sun, 06 Dec 2026 19:05:55 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,59 +64,82 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/kmsan: kmsan_vmap_pages_range_noflush() maps PMD without
-  contiguity check
+- [Medium] s390/pageattr: page table collapse races with lockless
+  __vmalloc_to_page()
 --
 
-commit 618705240583122671f292a18aece7377042a487
+commit 66f3e6e598068ad2bec0cd66bf7e810dec2cae5c
 Author: Heiko Carstens <hca@linux.ibm.com>
 
-s390/mm: Implement HAVE_ARCH_HUGE_VMALLOC
+s390/pageattr: Collapse kernel mappings after changing page attributes
 
-This commit selects HAVE_ARCH_HUGE_VMALLOC on s390 so vmalloc users
-passing VM_ALLOW_HUGE_VMAP can be backed by 1MB mappings when EDAT1 is
-available.
+This commit collapses 4k page tables into 1MB (and 2GB) mappings after a
+successful set_memory_rox() when alignment and permissions allow.
 
-> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
-> index 7f51a95e4d718..04b401e9b6803 100644
-> --- a/arch/s390/Kconfig
-> +++ b/arch/s390/Kconfig
-> @@ -192,6 +192,7 @@ config S390
->  	select HAVE_ALIGNED_STRUCT_PAGE
->  	select HAVE_ARCH_AUDITSYSCALL
->  	select HAVE_ARCH_GET_SECUREBOOT
-> +	select HAVE_ARCH_HUGE_VMALLOC
->  	select HAVE_ARCH_HUGE_VMAP
->  	select HAVE_ARCH_JUMP_LABEL
->  	select HAVE_ARCH_JUMP_LABEL_RELATIVE
+> diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
+> index 53c50b8d91cc7..3f4b05eda0ffa 100644
+> --- a/arch/s390/mm/pageattr.c
+> +++ b/arch/s390/mm/pageattr.c
+> @@ -389,6 +389,119 @@ static int change_page_attr(unsigned long addr, uns=
+igned long end,
+
+[ ... ]
+
+> +static bool collapse_pmd_page(pmd_t *pmdp, unsigned long addr)
+> +{
+[ ... ]
+> +	new =3D __pmd(pa | prot);
+> +	old =3D pmdp_replace_kernel(pmdp, new, addr);
+> +	vmem_pte_free((unsigned long *)pmd_deref(old));
+> +	update_direct_map_count(addr, PG_DIRECT_MAP_4K, -PTRS_PER_PTE);
+> +	update_direct_map_count(addr, PG_DIRECT_MAP_1M, 1);
+> +	return true;
+> +}
+> +
+> +static void collapse_pud_page(pud_t *pudp, unsigned long addr)
+> +{
+[ ... ]
+> +	new =3D __pud(pa | prot);
+> +	old =3D pudp_replace_kernel(pudp, new, addr);
+> +	vmem_crst_free((unsigned long *)pud_deref(old));
+> +	update_direct_map_count(addr, PG_DIRECT_MAP_1M, -PTRS_PER_PMD);
+> +	update_direct_map_count(addr, PG_DIRECT_MAP_2G, 1);
+> +}
 
 [Severity: Medium]
-With CONFIG_KMSAN enabled, can selecting HAVE_ARCH_HUGE_VMALLOC cause
-kmsan_vmap_pages_range_noflush() to map non-contiguous shadow or origin
-pages with a single 1MB PMD?
+Can freeing the old PTE and PMD tables here race with lockless
+__vmalloc_to_page() walkers?
 
-Previously, __vmap_pages_range_noflush() clamped page_shift to PAGE_SHIFT
-on s390.  Now vmap_pages_range_noflush() forwards PMD_SHIFT from
-vmalloc_huge() to kmsan_vmap_pages_range_noflush(), which passes it on to
-__vmap_pages_range_noflush() for s_pages[] and o_pages[].
+__set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
+live vmalloc and module areas through read_kcore_iter() -> vread_iter()
+-> aligned_vread_iter() -> vmalloc_to_page() without taking
+init_mm.mmap_lock.  Live initialized areas such as BPF program packs
+(alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
 
-vmap_pages_pmd_range() only checks PMD_SIZE alignment of s_pages[*nr] or
-o_pages[*nr] in vmap_try_huge_pmd() and skips the remaining 255 entries
-without checking that those metadata pages are physically contiguous.
+CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
+__set_memory()                     read_kcore_iter() -> vread_iter()
+  mmap_write_lock(&init_mm)          aligned_vread_iter()
+  ...                                  __vmalloc_to_page()
+  collapse_pmd_page()                    pmd =3D pmd_offset(pud, addr)
+                                         ptep =3D pte_offset_kernel(pmd, ad=
+dr)
+    pmdp_replace_kernel(pmdp, ...)
+    vmem_pte_free(pmd_deref(old))
+                                         pte =3D ptep_get(ptep)
+                                           <-- use-after-free
 
-Because page_is_buddy() does not check KMSAN metadata contiguity, reserved
-pages freed via free_initrd_mem() -> free_reserved_area() can coalesce
-with adjacent lower-order memblock-freed chunks into an order-8 block
-whose shadow or origin pages are disjoint across sub-blocks.
+The same use-after-free applies to collapse_pud_page(), which frees the
+old PMD table immediately via vmem_crst_free().
 
-If the first metadata page happens to be 1MB-aligned, the resulting leaf
-PMD aliases unrelated physical memory and corrupts it on subsequent KMSAN
-instrumentation accesses to that vmalloc range.
+In addition, if CPU0 installs the 1MB leaf PMD after CPU1 checks
+pmd_leaf(*pmd) and pmd_bad(*pmd) in __vmalloc_to_page(),
+pte_offset_kernel(pmd, addr) re-reads *pmd via pmd_deref() and returns
+the direct-map address of the 1MB executable page instead of a PTE table.
 
-Should kmsan_vmap_pages_range_noflush() pass PAGE_SHIFT to
-__vmap_pages_range_noflush() (like vmap_pages_range_batched() does), or
-verify metadata contiguity before allowing a huge PMD?
+Either race can fault on a freed page table or derive a bogus struct page
+pointer passed to copy_page_to_iter_nofault(), crashing the kernel or
+exposing arbitrary physical memory to /proc/kcore.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182850.1758=
-673-1-hca@linux.ibm.com?part=3D10
+673-1-hca@linux.ibm.com?part=3D16
