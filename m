@@ -1,59 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646751;
-	b=NvOL/UUG/JE7hb3qx+Z8vbnX2fZvg5mIbt1G/ecAcn916HXLB8/zhbFgF1IAh6J7ajGz
-	 xdpNyBYPmgo6mpPbsHy9fvK7f/4MVINxPoc0rRC4D0W0vA52QQeeU2vLmJJTVT7jkBzYm
-	 3kuBjTQt+WxLagyg2HTBm595kfSwohWC6Fv3c75yNJeW1d5kwk3bjPSWJBAuLI1Wvv9p5
-	 lS8S8G8rpAQYF3IjEdk+R5nd1NZjmfOS7XBuTlYpAiAAUWL+yC7Iglm+mpoHh6MGqJGKZ
-	 7MaHkeJ1b90Jm9yMn+Rr5SGSSWj6+7xRysl1QO9pPUo2lCY4ROHXDAYWP1M55DzFxew==
+	t=1796647247;
+	b=0x5Lgpjs9gLqBvn8WQssqAcqBrqbYZ8buzIB328bm0JkjcTSXQFDlP6A/7UGU+Ji9kJo
+	 kkOhAqVYiDxNW04gpqj0nZBaH7zduSHBn5S2Ijv270xCeuNYpbRub1vzhpECAckFEaxih
+	 5MDxFvEwrosbbYHv/7JdkvmN4zQHzZr0GEiKKcKLkDuY1OSWuIWwOJefb+/+5ocU/Khzu
+	 7q1NnDdSWnXDKjv9jSBG6um1bQb+9R4X0ACKlvpWVPX23mkeSjOYMr5r0Y6LHXX58bbot
+	 htc2chcbmSzeISvYbGp+W9/WqCN6F99L0CyQEUMhDdgW+4WRMr3DJl69mQvJy3NsRtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646751;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NlKNzpfVCN/pjaIWq+eB+4eZ4GydbotulhXFzSWxwqQ=;
-	b=aoi1DLz/ISh3a7g3pNen/CXMNt/6TRRhkyyRVvJeQ12VAmHLQoVwN16z+l92IJ2iiYus
-	 0ZibJ32+1L7H7oET1N0wBiw7aoopIp1mVzOOWv9CdG8vwRMdOw3LH8qEcLBT00Me2EoCm
-	 +lvDz2PJMLU+sq1+9wmNb8PPVIhWyFDlpVdFQKboyKiD6xjHHuqJhufJDVn3Vi87pXXRa
-	 X2cRqIQkydAOD+zdSxIE8vdnkS97QUEhgrn8/vyy250KvQW1PenzFoQGcSBuZNynVGOOz
-	 7PZdk8nTxEInkkp/VaINdNOA9urKXJHY7EOq+K6efnOCDuVWbY5kiulTebHLj7iR2Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=H3m271QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=;
+	b=0jkKOus7uC2pGaAVbpVz9xNZGkJx/iWmidTMPHU9h4ThU6o0ToUrXWfIxyAbcCFKcxYK
+	 tFMEG8HAfIXN+XGBPtzq+d3c3DBYvhgrGAi7S+ZcJQ/5mM0vyxW9Q6H8uwtfdG1qUA4Fb
+	 bW8NmYdcbwJ9pHBm0cNdEzYaYSkxy4VZ+nJYHlaa/ojLnmdylZWv6bKKrCEqJB4btB0OV
+	 YAP3JGo15BMtHYoPVJyjuOZK6V4WnGzwhwxBM34WxUTYI+EZCggkK674jSlNdQU64vdgt
+	 HOs6M7rHxjQvmU8r6EbxjFOUyeMKtU1BZYFkmU2+pncwT/R6pANriBfm/lAmIJ2vZpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV3IpTHW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DAD606A321;
-	Mon,  7 Dec 2026 12:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F3E606A31D;
+	Mon,  7 Dec 2026 12:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV3IpTHW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B99A1F00936;
-	Mon,  7 Dec 2026 12:32:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646750;
-	bh=NlKNzpfVCN/pjaIWq+eB+4eZ4GydbotulhXFzSWxwqQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EV3IpTHWrzZj42NVe3+MQ4SrXk2e2xhJDRm3tGlRT4fhC37lWWOAx590gA1utIgLP
-	 Wzkkuc5cOnTp7jdmAGP9uLSk3XJqgBVtryZZqF8PNAtVmGgw0ft0aEXdZDdDRbtbuX
-	 xF6emfXOZ5b0nSDyKizXsqLL3kmWMH70HybL7kRvJ+1BneWPFbMBtz4RDpRU8vDU2r
-	 iKth+Qbl9piH+6IgrdgdF1Kq3LqASaE5sRaklXXpaju61m3HSL7RURPlhGYOf8WYbn
-	 NMdRzBZQJ/ENCdks6+0cjtOAWNbHsHEpy+dPP9irZIyeHRxYBtP3yrThtiMzAU7tcc
-	 ihEBRKhgTE9eA==
-Message-ID: <sashiko-outbox-254026@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: s390: Only allocate page table when cmma is
- enabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207115911.155224-2-imbrenda@linux.ibm.com>
-References: <20261207115911.155224-1-imbrenda@linux.ibm.com>
- <20261207115911.155224-2-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:32:30 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUJjR1912651;
+	Mon, 7 Dec 2026 12:40:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=H3m271
+	QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=; b=qw4tbF8+5poKds49A1GQLn
+	Pha/seXE4DbtdRuFSIwXWlAS6ZJHqoKzuM/NPdFe4TqszR6Hv0OfrJX2u8KnPaAN
+	pYQ1tOHy4XpNMQqTvcN+PYb3IH0Z8Y7cRIJQ29YAxzhqJkrCS7NNS7lICkkTnuzN
+	mT+tmLA2U5EF2UfIOSL/0/iXp3lLUbvaG4gSKzkBKBr2FFjHjMQob4WC2igBMbF2
+	SPeZGFKSuzKOZrEUDQidSo8qszCPNE8sGE6sk4HrjqtwLNX5s4XSs7ejtPYIzhkH
+	UMdz+zxLs68UW0vEi3bVUwQLSqKpwCoiTk0Sgc7QZv0xh6Un1ds2XhfebvuqG+TA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s0hqj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 12:40:30 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYIFN3471722;
+	Mon, 7 Dec 2026 12:40:29 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh50c1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 12:40:29 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7CeSOL12976726
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 12:40:28 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6235B58050;
+	Mon,  7 Dec 2026 12:40:28 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1E5D358045;
+	Mon,  7 Dec 2026 12:40:23 +0000 (GMT)
+Received: from dilbert6 (unknown [9.68.14.168])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 12:40:22 +0000 (GMT)
+Date: Mon, 7 Dec 2026 13:37:23 +0100
+From: Gerd Bayer <gbayer@linux.ibm.com>
+To: Niklas Schnelle <schnelle@linux.ibm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen
+ <chenhuacai@kernel.org>,
+        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring
+ <robh@kernel.org>,
+        Juergen Gross <jgross@suse.com>, Ajay Kaher
+ <ajay.kaher@broadcom.com>,
+        Alexey Makhalov <alexey.makhalov@broadcom.com>,
+        Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Krzysztof =?UTF-8?B?V2lsY3p5?=
+ =?UTF-8?B?xYRza2k=?= <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Bibo Mao <maobibo@loongson.cn>,
+        linux-s390
+ <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
+        Farhan Ali
+ <alifm@linux.ibm.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>,
+        Tianrui
+ Zhao <zhaotianrui@loongson.cn>,
+        Gerald Schaefer
+ <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christian Borntraeger
+ <borntraeger@linux.ibm.com>,
+        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
+        x86@kernel.org
+Subject: Re: [PATCH v6 1/4] jailhouse: Fix leak of device node in
+ jailhouse_paravirt() on non-x86
+Message-ID: <20261207133621.55611453@dilbert6>
+In-Reply-To: <20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+	<20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,91 +125,79 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16a93e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=tT89IBzrPtWtawqT7kAA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: CFNdJz5F7vWYu-0e7uiJ4sXYT1OeXS3v
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfXwPfbIQSKHqJ1
+ eX1HQrJpscFuxz4AKDocATYRUacBPhuZh1kmUKJabKavFxBjyncoMVtAo62/b22sDjHdyUXH1/5
+ qyxcGEDC7sFwA//u47Bl1Sg8LfQNnacWB7Lf6K64nv0mvQt3tJDlOCy4pwEkIiRr4q6IK/jG2Bd
+ yXRr6Pyx4guVOi5Y/L9WoMxtVdPNEkYy0g8L3CHGYMNV6g+eYZcAPsp4F3+6ZS6yQu579zYqPUR
+ qjnI86K+hrJ3gh4inWpBGplWZ1W/zpMbDUiKyRx2CjNpI1evqJfECYQYPITNga7gRGmA166XD5A
+ C1hsSGkz8QVnCEm7hXroLEqQCsoQrA6Kwu3ai0XJDJTd88mndWo0O5MYOkfPck3yolqFohRlHv5
+ A33aI/lGTjbbXsKlQ78vpInsx/7JLYuu3ghp37o2XnQ8t71O/j99XXhW3A0/k3ThDsuQuwGFd4r
+ s8cl05h3YmdqWA3dMbA==
+X-Proofpoint-ORIG-GUID: SaH8g3bCtkIJYFjrGCFadE_PTVvhOXhS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX6eKbDMeviNPs
+ 4DgjpO1xETN+YxIZDPulqGcXcFFoX+RIoUu0JlRK9G2BocsBxWn9RNqI1tLner2C4TYkhSaF0lO
+ nQlwc0IvP24okpEca3npTO6lYiu5T6Y=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1011 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070039
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: s390: omitted DAT_WALK_USES_SKEYS in
-  kvm_s390_faultin_gfn()
---
+On Fri, 04 Dec 2026 15:14:02 +0100, Niklas Schnelle wrote:
+> The device node returned by of_find_compatible_node() is reference
+> counted, so drop the reference after lookup.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 63338a38db95 ("jailhouse: Provide detection for non-x86 systems")
+> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
+> ---
+>  include/linux/hypervisor.h | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
+> index be5417303ecf..ce5a173bdefb 100644
+> --- a/include/linux/hypervisor.h
+> +++ b/include/linux/hypervisor.h
+> @@ -27,7 +27,9 @@ static inline void hypervisor_pin_vcpu(int cpu)
+>  
+>  static inline bool jailhouse_paravirt(void)
+>  {
+> -	return of_find_compatible_node(NULL, NULL, "jailhouse,cell");
+> +	struct device_node *np __free(device_node) =
 
-commit 5812112617dd8b97a2ef9b41da89b6f53278b024
-Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Hi Niklas,
 
-KVM: s390: Only allocate page table when cmma is enabled
+I had to familiarize myself with the __free(device_node) concept.
+Apparently, this expands to calling of_node_put() when np moves out of
+scope, as intended.
 
-For guest-originated faults on CMMA-enabled guests where no leaf table is
-present yet, this commit allocates only the page table via dat_entry_walk()
-instead of also faulting in the backing memory.
+> +		of_find_compatible_node(NULL, NULL, "jailhouse,cell");
+> +	return np;
+>  }
+>  
+>  #endif /* !CONFIG_X86 */
+> 
 
-> diff --git a/arch/s390/kvm/gmap/faultin.c b/arch/s390/kvm/gmap/faultin.c
-> index 2e93bd563d5c3..cc03b58f1c9db 100644
-> --- a/arch/s390/kvm/gmap/faultin.c
-> +++ b/arch/s390/kvm/gmap/faultin.c
+With that feel free to accept my
+Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
 
-[ ... ]
+BTW, it struck me that there's a typo in the header guard of
+include/linux/hypervisor.h since this file's introduction with commit
+47ae4b05d0fa ("virt, sched: Add generic vCPU pinning support"). But
+it's probably not the right time to go after these types of issues.
 
-> @@ -67,6 +69,24 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu *vcpu, struct=
- kvm *kvm, struct guest_fa
->  		mc =3D local_mc;
->  	}
-> =20
-> +	/*
-> +	 * For guest-originated faults when CMMA is active, if no leaf
-> +	 * tables were present, allocate the page table only, do not also
-> +	 * fault-in the memory.
-> +	 */
-> +	if (cmm_first_fault) {
-> +		rc =3D kvm_s390_mmu_cache_topup(mc);
-> +		if (rc)
-> +			return rc;
-> +		scoped_guard(read_lock, &kvm->mmu_lock) {
-> +			rc =3D dat_entry_walk(mc, f->gfn, kvm->arch.gmap->asce, DAT_WALK_ALLO=
-C,
-> +					    TABLE_TYPE_PAGE_TABLE, &f->crstep, &f->ptep);
-> +			if (!rc)
-> +				return 0;
-> +		}
-> +	}
-
-[Severity: Medium]
-Can this dat_entry_walk() call silently zero guest storage keys across a 1M
-segment when storage keys are enabled?
-
-Because KVM_S390_VM_MEM_ENABLE_CMMA in kvm_s390_set_mem_control() does not
-reject enabling CMMA after KVM_CAP_S390_HPAGE_1M is already enabled, a VM
-can run with CMMA, 1M hugepages, and storage keys active at the same time.
-
-Here dat_entry_walk() runs under read_lock(&kvm->mmu_lock) without
-DAT_WALK_USES_SKEYS.  If it sees an empty segment entry and enters
-dat_split_ste(), the retry loop splits any concurrently installed aged 1M
-PMD (old.h.fc && old.h.i) even without DAT_WALK_SPLIT:
-
-CPU0 (guest fault)                    CPU1 (non-guest fault / aging)
-kvm_s390_faultin_gfn()
-  read_lock(&kvm->mmu_lock)
-  dat_entry_walk(..., DAT_WALK_ALLOC)
-    entry.pmd.h.i && !entry.pmd.h.fc
-                                      kvm_s390_faultin_gfn_simple()
-                                        read_lock(&kvm->mmu_lock)
-                                        gmap_link() -> installs 1M PMD
-                                      dat_set_storage_key()
-                                      kvm_age_gfn()
-                                        read_lock(&kvm->mmu_lock)
-                                        gmap_clear_young_crste() (h.i=3D1)
-    dat_split_ste(..., uses_skeys=3D0)
-      old.h.fc && old.h.i
-      pgste_init.pcl =3D 0
-      dat_pmdp_xchg_atomic()          <-- drops storage keys for 1M segment
-
-With uses_skeys false, dat_split_ste() leaves pgste_init.pcl clear,
-initializes all 256 PGSTEs to zero, and returns without calling
-dat_save_storage_key_into_pgste().  Later dat_get_storage_key() reads return
-zero and subsequent fault-ins overwrite the hardware storage keys of all 256
-frames with zeros.
-
-Passing DAT_WALK_USES_SKEYS when uses_skeys(kvm->arch.gmap) is true avoids
-losing the keys.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115911.1552=
-24-1-imbrenda@linux.ibm.com?part=3D1
