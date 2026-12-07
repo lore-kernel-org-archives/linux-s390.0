@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665196;
-	b=Ne7B5GVTEmDb/4EZ7ZX3CvLACcinP4imy8q4E9JaYhMp1Khhv3e6Ti+fP3Lnqg6owPs2
-	 M1r78ME7QabhqdjEPUBbtkNuuLYswVwl1lA8A0zBOZ/z3B1Qy86d56qO1PGgMvHhibhxF
-	 02GaaHGBPpimKJIrAyDMIUxmMUeZdx4RanwJSZvZkqvP9QF3QJu9vSm/5GxXpFTCJu1ZV
-	 oYiMtaIfLME2HgaJCjgNce4TagB9IAkkAfWnFtcNnV6T81zWjPeUY2GTY4XOD9SvVpc3y
-	 JGPDeHg91D2eitzt9j93Dbm1P3dDm5H2i1momMjNa+3fNRPhX9EsokCEqCS5U/EQMPA==
+	t=1796665232;
+	b=DCQxnBB0QU2kn8bLDexOcwQM4p1WQOwYXB0viqNZg6anFZadNW4yIj4ih1yZxCSY6Jg2
+	 M5NQcmv6c4mNjBftFDFIGrjFR6wt2cpc14Eux8QdpsDNgWPDLE+mhmIrjCkHqi6yJOBHu
+	 FjS2CJKqGHCJl/99UYd3IE7GHe3+wUSwimnAhU8G6TyOMyBGUa1aB1RsiNmr/sXYNHZ6L
+	 F1sTWJHj3RH6z7vl2ISsXhrN5e+EWjqSBk/8MgoFODJmL8wcACe06GGTDE5+cx2tcmq5d
+	 8crcvN9N11B0XvrJAqMGjjN+wg8LwJHIHWAEMUqfppNttGfJObWddNWKwisAc49585Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665232;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=g3OyJ+iUu4o++pkb9NTe7LKLcYjchWPBISECM0BLvYI=;
-	b=pjNzF+gYslrcq/Bn+nF637l8rnvkkLHWyokoPMmTqK8E+MQu8M8uhVACdoZXmCuU7JuC
-	 a75b/jHqS3iNMzXBqzoSq5OTn+Tj5F2yeS1ydcTADQ1vT0Gf9CAIaMjR7YCPiwIZGB/r8
-	 uh60YONhmqtkZei/jH76IzkDSiTJWOCJ1UtOIGYqTM4e4JzFi64qVUDP5pb1CPP0ugtl7
-	 X500mNd5ANW81Ut+nqPbQEdScswgkAs+XeezBgkCshVD2TwvarH7LrHHjyAyEpPx16V52
-	 X7M+IjlpMEAANd8DeyVPWiMPfPJSQjV9gcI4ksBBianAp0+PLQgB260iE6JHTz1ViKw==
+	bh=t9YYMyIoVMpvewQVFoNNSxqzjoOi53N7xxR04F4BzY8=;
+	b=bNM6j2IcVZYTtZJohd66lRx8FwhE6PFfN4XQHCYr30GrX5Pw18vDGhrHpjX7WhKFxVtU
+	 cfQBHSTnh3LS3Ybomp5WhgBcKxIexrJuCEX/7vG/qD2HaAH2c6FlxRqyowVMQC7+Ifs2c
+	 xmrm1nynQ3/ex9n24TrFZx2LkcLWVIKp9QYgLTRgmEXSXCapJCCwgFud3vYgGCSqvon8w
+	 5VB8MMuYhsK0UgqCZ1uNc6eqgUFSTn1MFulyo+f4M4dZsPXW3U4NOEjWbP85W88N17FTu
+	 3u/W5o0zsMStClbJLplWBrjsRXv0O9nfjnX01SyqpA6itnKFJDoqGGaAjVCbAvNBzqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkUx1ULa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+a51UzF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2BC606A31D
-	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 17:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56251606A32D
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 17:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkUx1ULa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 139C81F0093B;
-	Mon,  7 Dec 2026 17:39:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+a51UzF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC9921F00936;
+	Mon,  7 Dec 2026 17:40:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665196;
-	bh=g3OyJ+iUu4o++pkb9NTe7LKLcYjchWPBISECM0BLvYI=;
+	s=k20260515; t=1796665232;
+	bh=t9YYMyIoVMpvewQVFoNNSxqzjoOi53N7xxR04F4BzY8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QkUx1ULav5odhVmCvUzt/MzN9igTnaEhlQeBiuRWIvuP/LgZSnbG7Qt/+57SSr+OU
-	 sT0VTpWfvotFN0mR9Fy19Qj6Qogjfa9TTHlGthZYx1fnf2OVNtk1cXh6Tr6w4hGKKw
-	 vTKlxqWwHVhU9wOAgnzEcTf5vTzT1xHYNNINSMQJPk4FS+X/5fFgBzl5NYcKpXexYu
-	 1oW79JK+c73uOBmgOANqgyTeq+TBvGMXmiO6YpV7LG+paxdNTsGotwd8/OWj2QoSQZ
-	 fdfHUcNZERgA9Ny3kdENcBfqUs4W1gtFjYITeruPIilr+WUBLPiqLyjtEfTqZrCDzV
-	 HLCjOWrXTiZdg==
-Message-ID: <sashiko-outbox-254632@kernel.org>
+	b=c+a51UzFhP2QN52EyBqm9Meg5tlbITcnADzVYylt8W6EpWvEtK3njgp7U/XkqCRa8
+	 8n+7E4WtE7xFwLqvtyl3MbvFI4xi2ca61GlnVRecHU3+UXG20e8i1Jtt4yIweYuXfx
+	 DLgmiwDn55PZznvMX9gFz0VZwZUk4a3qix9zraev9MTT9INA6jQJEU6jWKIadakb3n
+	 5KBIUZgxuzlcc3QncRLUMaW/PtvUMDzOIog4CAPB58UeoYhhS4pVPcODiYOJE76G8c
+	 V37Pz0PlMIrkyxlBtKou85fwhAfOU93k1HymipS/Ka92HhpnODgnp+8d9YkX30H1mp
+	 ZL/1ls0DMXVhw==
+Message-ID: <sashiko-outbox-254635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] s390/cio: Don't include <linux/mod_devicetable.h>
+Subject: Re: [PATCH v3 06/19] s390/mm: Serialize kernel page table changes
+ with init_mm mmap lock
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <u.kleine-koenig@baylibre.com>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207164307.976653-2-u.kleine-koenig@baylibre.com>
-References: <20261207164307.976653-2-u.kleine-koenig@baylibre.com>
+To: "Heiko Carstens" <hca@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261207150127.1701117-7-hca@linux.ibm.com>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-7-hca@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:39:55 +0000
+Date: Mon, 07 Dec 2026 17:40:31 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,41 +62,38 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-> The consumers of drivers/s390/cio/cio.h only use two different
-> *_device_id structs:
->=20
-> 	$ git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|aux=
-iliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device=
-_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_m=
-c_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3=
-c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_devic=
-e_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_devi=
-ce_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_e=
-pf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_=
-device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim=
-_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_ser=
-vice_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|v=
-chiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device=
-)_id|zorro_device_id|cpu_feature)\>" $(git grep -l cio\\.h drivers/s390/cio=
-) drivers/s390/cio/cio.h | sort -u
-> 	drivers/s390/cio/chsc_sch.c:css_device_id
-> 	drivers/s390/cio/css.c:css_device_id
-> 	drivers/s390/cio/css.h:css_device_id
-> 	drivers/s390/cio/device.c:ccw_device_id
-> 	drivers/s390/cio/device.c:css_device_id
-> 	drivers/s390/cio/eadm_sch.c:css_device_id
->=20
-> drivers/s390/cio/device.c includes <asm/ccwdev.h> which provdies
-> ccw_device_id. So including <linux/device-id/css.h> instead of
-> <linux/mod_devicetable.h> is enough to keep all drivers building.
->=20
-> The change passed an allmodconfig build for ARCH=3Ds390 and brings us one
-> step closer to the goal of removing <linux/mod_devicetable.h>.
->=20
-> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] s390/mm: missing Fixes trailer for concurrent direct mapping bug
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 62051a0d40673328e7a4630010d5cd556ce558ee
+Author: Heiko Carstens <hca@linux.ibm.com>
+
+> s390/mm: Serialize kernel page table changes with init_mm mmap lock
+>
+> s390 serializes kernel mapping changes with two unrelated mutexes:
+> cpa_mutex for pageattr and vmem_mutex for memory hotplug.
+>
+> Both modify the kernel direct mapping, and can split e.g. the same
+> 2GB region-third table concurrently, which can lead to an inconsistent
+> mapping.
+>
+> Use mmap_write_lock(&init_mm) everywhere, and drop the old locks.
+>
+> This also matches riscv, loongarch and what the generic page table
+> walkers and ptdump expect.
+>
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+
+[Severity: Low]
+This looks like a bug fix for concurrent kernel direct mapping changes
+between pageattr (cpa_mutex) and memory hotplug (vmem_mutex), which
+started when cpa_mutex and kernel page table splitting were added
+alongside the existing vmem_mutex.  Should this include:
+
+  Fixes: e8a97e42dc98 ("s390/pageattr: allow kernel page table splitting")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207164307.9766=
-53-2-u.kleine-koenig@baylibre.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207150127.1701=
+117-1-hca@linux.ibm.com?part=3D6
