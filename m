@@ -1,81 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649889;
-	b=0cR08ZCPFabUzztllptzWtO7tI2yV80ReiyTuavj8tSffHAGR9nynwDJgMOZRJf2Gy4A
-	 ECPaKfBrvvEUPi7SZRJ/JY/S8PEiDd59X7/+9ahCIi3Vzvuu2EuKh1pF4ef06VkipQEYu
-	 sE2jgt6NYdSMlG7EwguUuNCuiPNq3TWu9XYhzffA2OQEB78Ow/4Ln63hQkLcOzRJX6crO
-	 WJn6Z29N0cyLJPCTQ2SrrU0ji3wTGbnSGgNjpxxyN3YwyB/SzswXPACs9Oo32+155VPQt
-	 ReuJbYO6tIAw/PXG7nlcf7GTUROzZp0KYSr8dG95wL776BsfaKiua9TZE8VCZWyy/nw==
+	t=1796650257;
+	b=BtmKs1d990vaNcPmy5umamr4mLaQJUh9OEcgWzrHjWaUVua0Kab2+6Be8YhMNd+NW8SU
+	 39PfMugLNEHF47vpx23poD56O4uecP5l5UEZorWqhApqjo0DjQmX5ACuGy8Ss2DOBoUPq
+	 34VUDHueffPyP70FbjlXdgOiSwRYI/UUOejBb2dPJXuKXDnqZHOfl+5vfo2wa6TDxD5bZ
+	 01LiMPatJi5ZibLUQsV6I2uXZYQlysWfunKr+62Onvxglv9Uq9nvBY05s15Yo6VwV6P1u
+	 MTnVRE/C+whhBoP5hL/Mqrz64dpkE3srKc2GHxEmrbMEwgfoN6quLHssOvIRBpPNqwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650257;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9MTU51bQwXY9fbOO9ajPGV0wLEA8JgzU9d/5thHO0F8=;
-	b=Sl3LBbyi6yioR78jwjdIQyTPU+1F5Ym391kmEI1UIlVZb2HQN5RUOLixSNfqwMoMl8uQ
-	 EefkhdSCAcTsZXfGaC+l1ZjM+Hka2BsiRfHiEo294OBXpC+k7AxSldMDaZsBH3tQUGZht
-	 joh7v4sbRgLlAKHrdTJoyPMDgjD+dTFcm9GKyB7aDHSO0I4Ex/yreAqcNtldIj6qcT7pJ
-	 ULIUtQHVDy9sW2vtOxX9y3FsEwu62ys3/FdWnJ++RWjbDwN/DYupzlDDf6cR07H4SzCU2
-	 2UGIFRcPuo+s8zWlTXdi+IrkJWit2I5VnvaWVpWYm1b/cCftKJ4Y9jXxrp35SiogAAA==
+	bh=BhZKsAZmTy6LerDiQI5mwSceI5lEqGWlL+KH35OdpQI=;
+	b=5rG5mPAMvhLErVMj87xEOHVc7Aw58/I/f4zv2SOZEVuAjWEF81UWC8kjBWBe4kDEp2zu
+	 eIArgOmNdrZDplkbYSpHUyzBvCBnzeQb+9aKxHw04LkKpUlrQE2K1pRRjNl7Hw8tf/2QE
+	 0gPXryXMwS/Fb6de1QozfJP7ERxMDUHBkKHxCGJqQBHg2I157G29/Pfs9PyGYJV6X/SNo
+	 dnsw5BCnHerAHpHuuOuUYcaHiFKrID3znvX9dkpU1h8L17rjIcJONjv6fbf0+YEp2TIM+
+	 bF9LD82jykhdZiTeC3+eswfY6GxXVbayBqy6lH+H199wPptotMXJA0rUZmKY403iaHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jVNXNZZk;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Rb0E5APM;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3BF606A31D;
-	Mon,  7 Dec 2026 13:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3BF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF0F606A31D;
+	Mon,  7 Dec 2026 13:30:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF0F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jVNXNZZk
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUO4G266352;
-	Mon, 7 Dec 2026 13:24:46 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Rb0E5APM
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AURCS2049076;
+	Mon, 7 Dec 2026 13:30:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=9MTU51
-	bQwXY9fbOO9ajPGV0wLEA8JgzU9d/5thHO0F8=; b=jVNXNZZkcb76ZUzWm93tgf
-	lJj4MehLV/phE5r1U7v0XJsk23e/OGjDVeP0CVMSJ05RMKdxChbyqxrwXcO1bgRQ
-	E2L8OWoz0awz8QXlI1gpk5XhHeMwYbWnvD3KL4TbcJZHiRly0mEbRIgbLHBbd+Tx
-	rHQXtrZ9KQxpoS5RsPJ0MZMJd1EpNzFAfZ6v32Bx8eXaH3ZDwE1Hunt4mf5QP6gz
-	WY7Xo90V71hULMRvDf5oxiv9UayHTFTWQ0sh7XHEgiwAddGVZCpoZCOLBG0pFx42
-	zPzC9Z2SOjaDsV4cZk9lhFmsmNr53HIQtPUUQavLLGaN+DY4UUkh1H8QSQ+0nThg
+	:message-id:mime-version:references:subject:to; s=pp1; bh=BhZKsA
+	ZmTy6LerDiQI5mwSceI5lEqGWlL+KH35OdpQI=; b=Rb0E5APMAVPkWDjmJ0zItO
+	jQh8dLygbQNuW3zV4I514hjZUyOWR0wuMTsRFdSLlr3LEO1jtoi3rxcWVNEu6NWp
+	aOsQqL5NeXo0v6HEcCD5L7CwGC4diEbMxEidrtHTAY3+cEOHsQdvX6ZK0TKSQOmX
+	gLcih9oL8CcjuIEEBFE/+/JZ9sKuccgTNWPZ3yIuuf7oU+rkYGPqp6L75r29LfW6
+	glSC9jGf63XxVJo7leVePrpkdpUP3ASvAeUfkn/r8lnLgsXoKrk4YY+nQHjpxpA9
+	6sCkLsbd30NSj6sA3NIBu0eCaO3U2tuczVN7Flz7AgYy8qbWBwcHzGZHxP1NXr4A
 	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qgv29-1
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430xex-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:24:46 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYFnD1242985;
-	Mon, 7 Dec 2026 13:24:45 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gw209-1
+	Mon, 07 Dec 2026 13:30:54 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYOws3471759;
+	Mon, 7 Dec 2026 13:30:53 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh55h3-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:24:45 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DNogb61473256
+	Mon, 07 Dec 2026 13:30:53 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DUp7h31195866
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 13:23:51 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 781BD58066;
-	Mon,  7 Dec 2026 13:24:43 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5BA5858062;
-	Mon,  7 Dec 2026 13:24:42 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 13:24:42 +0000 (GMT)
-Message-ID: <ffbcedf4-ba6d-4bd5-9ae5-1abec588793e@linux.ibm.com>
-Date: Mon, 7 Dec 2026 14:24:41 +0100
+	Mon, 7 Dec 2026 13:30:52 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8EAF958059;
+	Mon,  7 Dec 2026 13:30:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E526F5805C;
+	Mon,  7 Dec 2026 13:30:49 +0000 (GMT)
+Received: from p-imbrenda (unknown [9.68.31.243])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 13:30:49 +0000 (GMT)
+Date: Mon, 7 Dec 2026 14:30:47 +0100
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: Janosch Frank <frankja@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, borntraeger@de.ibm.com,
+        david@kernel.org, nrb@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+Subject: Re: [PATCH v2 1/5] KVM: s390: Only allocate page table when cmma is
+ enabled
+Message-ID: <20261207143047.74460ffc@p-imbrenda>
+In-Reply-To: <22cf14c4-6cb4-430a-b712-1fc32b3f5ed2@linux.ibm.com>
+References: <20261207115911.155224-1-imbrenda@linux.ibm.com>
+	<20261207115911.155224-2-imbrenda@linux.ibm.com>
+	<db12ba56-1e63-4d92-9cb5-d71d07c54bb2@linux.ibm.com>
+	<20261207140210.19a8cac4@p-imbrenda>
+	<22cf14c4-6cb4-430a-b712-1fc32b3f5ed2@linux.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,127 +100,120 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [kvm-unit-tests PATCH 0/4] s390x: sae preparations
-To: Janosch Frank <frankja@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, imbrenda@linux.ibm.com, thuth@redhat.com,
-        nrb@linux.ibm.com, marc@linux.ibm.com
-References: <20261207100640.826596-1-frankja@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207100640.826596-1-frankja@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: EhqMAyfP-3yBTVC372qJuBP2vcYyy81o
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX+slxdOKeZxkw
- ARblPdPMjqpgKcFje+/XUY+6xThfjY5CYbM2O2auT0ohM8h0gIA6f/aIdnqFZXwVOYwsdDrRmZL
- Sf/tJWTIkTMrDBxps4BdZYw7pyIA+WfkoFf5KygzNN36JIdRawg1X7KV4nZrQJ96uotgEGr44xX
- GSREiM9eC3EAxz5R8hu5rymYSGzW+Jb6ruqtjIiob+wMr1igWX1BzPeJV3vNEWsEIa5xyoQ7oW9
- MaOJpehBX7cajW/YeeISPA+R0fm6OG+y8njPbtdwks1wESMz5N0jja1OKQngLgPucBn2paSELZS
- l00xXfh5pu7i0avzZmAfJu8Ro2o2jWkZRR1KGTjuf6EngEg5PLav+cSJHzxJGhnODnFmMudGmn0
- 6A9pdJ7l7d4AehRsMZXAdzK+VMDwVZpaB+b1souVa/9SKE7VXrZo375vpSb9k+2PZatSsUqGorE
- c3lVCOTuZX0Z/1aJDRw==
-X-Proofpoint-ORIG-GUID: EhqMAyfP-3yBTVC372qJuBP2vcYyy81o
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX9FxQy3tYpuHY
- e6avoR+YKVWIrznzIcQ2N/0RolbISj3afnFFz+AYzmCx4VjbcglBAoJMR5/+9dYjnbJADzlt20c
- swb4TnCzjqT4ovCqEo8Wu0AFxq5di74=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16b39e cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=Ynt8pzqysc_desSTYsAA:9
- a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MyBTYWx0ZWRfX+C5DsvKzHVhM
+ bP6wrPoaa46PzYnih+ldTD3kscSDqwvgQ4nfZb9HTSqtOgThCKMYmP07hN4BLRY7p9xhivqW5az
+ +/ydEhgTug0SNfFsPERcGMdy49SA4W5Lh0IVNEmwu+qArxVIonmsGPO+1yUBW8n22NmbDWpNJ1e
+ zTHjvd5JC0o1dU+ujuoaavXStXvadIW8C3SxJXBTleS6/X8cTV5LV9T1Zv28Y8eezE3t/s2+pXb
+ AXB3vUaNB0NBhU2r1OrBMS8cdpfa00wR2svk00TEfddXu2sP86PDxNCwsCsdfLZZO7eIMRUUN+A
+ K7k6ntiEpH4DdPbTLdyfxumMHNE1d2DGaGY3rrSxeqdwPtly/eOXgsOtV58VbFUQxmDs/SLv5bL
+ Fj1CJO2bQsT/2eTSNgR6VcZ/aocH6hdLaUJQhY8J3jlJ0FpikqCJcSeDMdFjb0kC7mB4H38bWYs
+ ol/8hlO8QndPQB2kbdA==
+X-Proofpoint-GUID: E-HB9R_Q9XzmWC2YIhKKGp0EVoyYRzF9
+X-Proofpoint-ORIG-GUID: E-HB9R_Q9XzmWC2YIhKKGp0EVoyYRzF9
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b16b50e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=DqAba0oi4ZTCPSVSeI8A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MyBTYWx0ZWRfX/2DIsneHxhE0
+ lEZl+xOQbG5KnX0vUqrG5FXwyDl0AKDTHVvKlEyEu/IDuZzPSlo7UQMg9CXRHEGk7sUldDkjJPs
+ MCi7tdzDbSWn9qGG8gqXhkb4+DxFx0I=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070043
 
-Am 07.12.26 um 11:06 schrieb Janosch Frank:
-> Preparations for supporting two flavors of virtualization: sie and
-> sae. Each snippet arch will get its own directory and library. Please
-> note that PV is s390x only, so there's no arch prefix for that.
+On Mon, 7 Dec 2026 14:16:12 +0100
+Janosch Frank <frankja@linux.ibm.com> wrote:
+
+> On 12/7/26 2:02 PM, Claudio Imbrenda wrote:
+> > On Mon, 7 Dec 2026 13:55:17 +0100
+> > Janosch Frank <frankja@linux.ibm.com> wrote:
+> >   
+> >> On 12/7/26 12:59 PM, Claudio Imbrenda wrote:  
+> >>> When a guest-originated page fault happens, if CMMA is enabled, and if
+> >>> the fault looks like it is the first fault in the segment, allocate
+> >>> only the page table, and do not attempt to also actually fault-in the
+> >>> memory. Whether the fault is the first one is determined by checking
+> >>> that the gmap tables have neither page tables nor large pages for the
+> >>> faulting address.
+> >>>
+> >>> For a CMMA-enabled guest, the first fault in a segment is almost surely
+> >>> caused by the guest running ESSA. Once the page table is in place, even
+> >>> if all the entries within are not present, ESSA will not cause any
+> >>> further page faults.
+> >>>
+> >>> If the origin of the fault was not ESSA, a new DAT fault will occur
+> >>> immediately, which will then go through the normal path (since the ptes
+> >>> are now reachable) and actually fault-in the memory.
+> >>>
+> >>> Without this fix, ESSA will cause a fault on the first page of each
+> >>> segment (1M block). If userspace is backing the guest with huge pages
+> >>> (hugetlbfs or THP), the page fault will be resolved by faulting in the
+> >>> whole huge page. The result is that, at guest startup, the whole guest
+> >>> memory is faulted in, since the guest will usually mark all of its
+> >>> memory at boot using ESSA.
+> >>>
+> >>> With this fix, no extra guest memory is allocated. This will also
+> >>> prevent the first page in each segment from being faulted in, regardless
+> >>> of hugepages.
+> >>>
+> >>> Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+> >>> Cc: stable@vger.kernel.org
+> >>> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> >>> ---
+> >>>    arch/s390/kvm/gmap/dat.h     |  1 +
+> >>>    arch/s390/kvm/gmap/faultin.c | 24 ++++++++++++++++++++++--
+> >>>    arch/s390/kvm/s390/s390.c    |  1 +
+> >>>    3 files changed, 24 insertions(+), 2 deletions(-)
+> >>>
+> >>> diff --git a/arch/s390/kvm/gmap/dat.h b/arch/s390/kvm/gmap/dat.h
+> >>> index 79efc56710b7..d273956b3eb7 100644
+> >>> --- a/arch/s390/kvm/gmap/dat.h
+> >>> +++ b/arch/s390/kvm/gmap/dat.h
+> >>> @@ -522,6 +522,7 @@ struct guest_fault {
+> >>>    	bool attempt_pfault;	/* Attempt a pfault first */
+> >>>    	bool valid;		/* This entry contains valid data */
+> >>>    	bool crste_region3;     /* Whether crstep refers to a region3 entry */
+> >>> +	bool guest_originated;	/* Fault event actually generated by guest operation */  
+> >>
+> >> Can we go with mem_access, is_access or something similar?
+> >>
+> >> bool is_access; /* Caused by r/w access, not management actions like
+> >> ESSA. */
+> >>
+> >> For me, access would be a read/write and essa is a management fault
+> >> (PFMF can be either depending on the selected function).  
+> > 
+> > but ESSA will trigger it. the point of that flag is to check whether
+> > the fault comes from the guest (actual fault while running the
+> > guest), or from the host (i.e. ioctl or other faults generated while
+> > interpreting instructions)  
 > 
-> In addition this patch set contains two build fixes that came up when
-> working on the build system in order to move the snippets.
-
-On what tree does this apply?
-
-
+> In my mind I read this as an essa flag...
 > 
-> Janosch Frank (4):
->    configure: s390x: Fix out of tree snippet builds
->    s390x: Fix loader script generation for OOT builds
->    lib: s390x: Add sie into vm related names
->    s390x: Move snippets into arch specific directory
-> 
->   .gitignore                                    |   6 +-
->   configure                                     |   2 +-
->   lib/s390x/asm-offsets.c                       |  16 +-
->   lib/s390x/interrupt.c                         |   4 +-
->   lib/s390x/sie-icpt.c                          |   2 +-
->   lib/s390x/sie-icpt.h                          |   2 +-
->   lib/s390x/sie.c                               |  20 +-
->   lib/s390x/sie.h                               |  38 ++--
->   lib/s390x/snippet-exit.h                      |   8 +-
->   lib/s390x/{snippet.h => snippet-s390x.h}      |  87 ++++-----
->   lib/s390x/snippet.h                           | 183 ++----------------
->   lib/s390x/uv.c                                |  10 +-
->   lib/s390x/uv.h                                |  10 +-
->   s390x/Makefile                                |  38 ++--
->   s390x/mvpg-sie.c                              |  14 +-
->   s390x/pv-diags.c                              |   8 +-
->   s390x/pv-icptcode.c                           |  10 +-
->   s390x/pv-ipl.c                                |   8 +-
->   s390x/sie-dat.c                               |  16 +-
->   s390x/sie.c                                   |   2 +-
->   s390x/snippets/Makefile                       |  35 ----
->   s390x/snippets/s390x/Makefile                 |  35 ++++
->   s390x/snippets/{ => s390x}/asm/flat.lds.S     |   0
->   s390x/snippets/{ => s390x}/asm/icpt-loop.S    |   0
->   s390x/snippets/{ => s390x}/asm/loop.S         |   0
->   s390x/snippets/{ => s390x}/asm/macros.S       |   0
->   s390x/snippets/{ => s390x}/asm/pv-diag-288.S  |   0
->   s390x/snippets/{ => s390x}/asm/pv-diag-308.S  |   0
->   s390x/snippets/{ => s390x}/asm/pv-diag-500.S  |   0
->   .../snippets/{ => s390x}/asm/pv-diag-yield.S  |   0
->   s390x/snippets/{ => s390x}/asm/pv-icpt-112.S  |   0
->   .../{ => s390x}/asm/pv-icpt-vir-timing.S      |   0
->   s390x/snippets/{ => s390x}/c/cstart.S         |   0
->   s390x/snippets/{ => s390x}/c/flat.lds.S       |   0
->   s390x/snippets/{ => s390x}/c/mvpg-snippet.c   |   0
->   s390x/snippets/{ => s390x}/c/sie-dat.c        |   0
->   s390x/snippets/{ => s390x}/c/sie-dat.h        |   0
->   s390x/snippets/{ => s390x}/c/spec_ex.c        |   0
->   s390x/snippets/{ => s390x}/c/stfle.c          |   0
->   s390x/snippets/{ => s390x}/lib/snippet-exit.h |   0
->   s390x/spec_ex-sie.c                           |  14 +-
->   s390x/stfle-sie.c                             |  14 +-
->   s390x/uv-host.c                               |   2 +-
->   43 files changed, 206 insertions(+), 378 deletions(-)
->   copy lib/s390x/{snippet.h => snippet-s390x.h} (62%)
->   delete mode 100644 s390x/snippets/Makefile
->   create mode 100644 s390x/snippets/s390x/Makefile
->   rename s390x/snippets/{ => s390x}/asm/flat.lds.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/icpt-loop.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/loop.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/macros.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-diag-288.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-diag-308.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-diag-500.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-diag-yield.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-icpt-112.S (100%)
->   rename s390x/snippets/{ => s390x}/asm/pv-icpt-vir-timing.S (100%)
->   rename s390x/snippets/{ => s390x}/c/cstart.S (100%)
->   rename s390x/snippets/{ => s390x}/c/flat.lds.S (100%)
->   rename s390x/snippets/{ => s390x}/c/mvpg-snippet.c (100%)
->   rename s390x/snippets/{ => s390x}/c/sie-dat.c (100%)
->   rename s390x/snippets/{ => s390x}/c/sie-dat.h (100%)
->   rename s390x/snippets/{ => s390x}/c/spec_ex.c (100%)
->   rename s390x/snippets/{ => s390x}/c/stfle.c (100%)
->   rename s390x/snippets/{ => s390x}/lib/snippet-exit.h (100%)
-> 
+> The drawback is then that we'll get one more fault per 1MB if it was not 
+> ESSA. That should be reasonable.
 
+true, but if the guest nedds cmma enabled *and* needs to have used
+ESSA at least once; it's a reasonable assumption that all first faults
+will be due to ESSA.
+
+the only alternative is to make cmma and THP/hugetlbfs completely
+mutually exclusive, which is also not completely trivial.
+ 
+> Why do you fence that between guest/host originated?
+
+because we return success without actually faulting-in a page. This
+would break lots of code that assumes that if a fault is successful,
+then the page will be there.
+
+if it's guest-originated, we don't care: if it was something else than
+ESSA, we will fault again immediately and everything will work.
