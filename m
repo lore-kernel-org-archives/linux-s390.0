@@ -1,85 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638023;
-	b=wAtBPuwWNsN2gk1XNkC7W7QDsTxWJMr2YQ4Aa+SRaptB8+IK6lXTviMjHMLapLt0q1xk
-	 Mv7gzq+at6eZ7JU2blv1Mw1A7HF8qqC7GRY9Kq4DbmuLdzmbulC2x0/+RQqZN0xaSx8Zv
-	 t4BGHVP/Z+MZjxwPanb+EJLud2qGBeuDlzdgOclv8Utf9zeTEDrH+39NbQbb+XByYMtlE
-	 DshHs+GHE5/4obn2uYsN2yWeSNKddYNSe8Bw0l3LSL5jOZafnu/DQQ8uBnakUHYFZuN4U
-	 UmOghpURHeIB1FLkJQdI8g1lrL6+C2y3t0f1b+TEafAec0h9xphjd1sK/5+OnpqhewQ==
+	t=1796638025;
+	b=pSWx99cE1/zk+C9GYsOeYYE4W7vR+V2xsz29NwX4yjjfmuFQuTPI5D5ESnLZorxfl6WK
+	 jtiXWjKDfSHWvtpEC2zlQN0MfzUlx4UI6eNV8QZww9srH+P9z1Om5UfrsSntiCD06ulM+
+	 Q/EpPAKUuYbZ3QWcMTWpp9qXbj32a0dOB7Xc1vfAFJdy9/LPYmqqARbAFnME/NOyuO1n9
+	 xnqINpCbNjDLWcxp/smcWM5ZOISgxZNEdBKUWKdcfIOUs418fHXDb/i8THbpFBgDTwD6t
+	 u50nde0+KMJRAZUHTgOhOyb5uSddYSjTc6gaEnVTqJilSFEfwyXdba4n+HPN8Qn4Hkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638025;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XLhX1UdCoqMp5qkBh4i5zlh6DIzc4Mj0ue84eG6BQ9g=;
-	b=nL19DH7WAOnVuQhOvwxUKazhG9RKZQrPKjUIFXzVy4PzVU8I3imGbks8Ufu5jcCWHiWI
-	 y1ymHLg9Ba65nTXJ+YW8cAhFgF2WrpB41TCQFKzGMIyzfJgGaG1XAm0TE/lHerLM/j7+g
-	 UVJczjp/WozIv1VLtJZv7RmLyKjp3i4DWJYq74Zgo3N6INnAxXYzXcP581SZL7KJLxvP5
-	 uI0j3HOEl2skFENRFybIUse6CroQ18KZV+q4U6w0Si0gCByFDAMWwHnmS31sl16xXTDri
-	 3QNRLzATHJm33PXKmAKwRZYhKOM+EMEj6ecjS7Q3QXIwdFXRa0uJvnOUy5TwWUMPxNw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Fg1eRZlqg8AtHSz2z2fCcinpRdh0OAp8Cld7mIrdyPo=;
+	b=V/Fdu+eObRZbUGX7FhtYNwpbU6KFC+XDrUqQUDaZqK7oVep7FYd6BmdvtB0HWM48kEBS
+	 Y8tHuIHBvSZHTbiKdEOS37y1CDPeiNYOwfZifCHp/f6O/Dw5CFXRpRJsA7BJSS0OSFa2j
+	 XCWv8d31Qyfdis49f1Q8/TiKNUlVGDW0JTCH6r7KBcvD80Xn133WKNuOH1PytkXs+MmDx
+	 KDaOE1tNsYJo/9i1/mtHxlpW9Q+x44jJ0ApMK/ly65/4w8tXMCGEOaACdUHhPfVW+vX7B
+	 whMwsEEMGXX85lrFUCpP//vjYa69jEoOvFYDG+0JpE940QtAZaBt9THCHJfftGI845g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bIWRapVL;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Cz2HWc1I;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580B9606A31D;
-	Mon,  7 Dec 2026 10:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 580B9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE0A606A332;
+	Mon,  7 Dec 2026 10:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDE0A606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bIWRapVL
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770A551624568;
-	Mon, 7 Dec 2026 10:07:01 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Cz2HWc1I
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770FH01501043;
+	Mon, 7 Dec 2026 10:07:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=XLhX1UdCoqMp5qkBh4i5zlh6DIzc4Mj0ue84eG6BQ
-	9g=; b=bIWRapVLSz0XA3el8iCkugdp6giFV52/oJaOF7MbxTWwFWbN2M3x1oMpj
-	L/lNJL4ozJBjJVopwA6oN/2rGxhsZ3WRcU7fEZtFLRbH/NEJ1A1yN4EyEF9AUP2R
-	Z3lv0uuVdpSvWF00H85W/rvrDzct6oc5iq2Lu5gyuju5MrUSjxzWEF+sBKuewQ+3
-	FfxIQvrs5M6Jc/ErtpQjZ0ND4lrrrJl0pr3HC+kmo/Wthj9xdBeJUuypgdx7jYXL
-	BSFitOoqfjLntRgyOeFFGiG16Jo+eCd8TC0Fm4mfiTrHF9kdHDpAmLM0kRPBvLTD
-	glgko5xY2zHLqVD0vHktLRf6N31BQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430823-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=Fg1eRZlqg8AtHSz2z
+	2fCcinpRdh0OAp8Cld7mIrdyPo=; b=Cz2HWc1I3aOYGxdpijGrTCkMnfcraCP2l
+	LYtybt+JEnFqta3d3zeVOfHJ06nWwpNrJh6eyxC34RVibnOZhLVy7dVSLXXhX5Su
+	Pc1MNXc/jxH9Kmch5xguyWGgFFJPPPT9KxvfP/Vq6NrHA/YmhaAgzLwCls7Oe7AM
+	odnCjOHKIjoHwSHCF3UC6uRNMlcqrH7hqYDSg8Qt4rXyu4imtDY+xMb0p+4WX5Uy
+	ueUncKR2BaHDtkOKlFvJm2g1l7xvVYarHOTnHh++tk6CKlOYm4o82wGe9AxgdZII
+	QaC3Gdqw2ba9hq6PcUq57ahNeTJ3MrD35SnHKaBQKsM1wEgNdFJHg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3r4ga-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:07:00 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nHWa997309;
-	Mon, 7 Dec 2026 10:07:00 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvexf-1
+	Mon, 07 Dec 2026 10:07:02 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nOct2150022;
+	Mon, 7 Dec 2026 10:07:01 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxmbgt-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:07:00 +0000 (GMT)
+	Mon, 07 Dec 2026 10:07:01 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7A6whu7865186
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7A67Rf29229578
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 10:06:58 GMT
+	Mon, 7 Dec 2026 10:06:07 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9115C58059;
+	by IMSVA (Postfix) with ESMTP id 43BF958059;
+	Mon,  7 Dec 2026 10:07:00 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DF3F35804B;
 	Mon,  7 Dec 2026 10:06:58 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 41BF65804B;
-	Mon,  7 Dec 2026 10:06:57 +0000 (GMT)
 Received: from b46lp25.lnxne.boe (unknown [9.87.84.240])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 10:06:57 +0000 (GMT)
+	Mon,  7 Dec 2026 10:06:58 +0000 (GMT)
 From: Janosch Frank <frankja@linux.ibm.com>
 To: kvm@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, imbrenda@linux.ibm.com, thuth@redhat.com,
         nrb@linux.ibm.com, marc@linux.ibm.com
-Subject: [kvm-unit-tests PATCH 0/4] s390x: sae preparations
-Date: Mon,  7 Dec 2026 10:06:08 +0000
-Message-ID: <20261207100640.826596-1-frankja@linux.ibm.com>
+Subject: [kvm-unit-tests PATCH 1/4] configure: s390x: Fix out of tree snippet builds
+Date: Mon,  7 Dec 2026 10:06:09 +0000
+Message-ID: <20261207100640.826596-2-frankja@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207100640.826596-1-frankja@linux.ibm.com>
+References: <20261207100640.826596-1-frankja@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -91,111 +94,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX7KUBtJr0teVc
- BsK/WZjT03fWeEIu3XNUMHo6AuAZyeDNisX6jTRg0H4YSYIBLce7UWH6Teh7cWw+6JyF3UFSooh
- 3QU/uwVxyD4jp6rxNHF4nbHjzezAxnB/Wc0+c2JnC7b7y5oku8A5UIcX+CKefyrDjFxGgd0TcQl
- tl7uEXVmr1vUMD44QtapcbrOsJ/sSKF/0ZcG2YA6zBWoPlQV6JmeNwOWmUfYg84Lx6jzzxOBhQb
- r3OaPRLyhdTkpukqP5koze2pvQBg0361pFChEVYBvefLw8VmzpztLa8Ktu0Vux0MDTFCfpdkC2d
- XHla5iJAbj7UD+VsJoypXzCLs2AQlJhf+QfXdt/GMnXbDVPM2ZWjDERdJDgmFB46Vy/VoLS1w3l
- RHajqjxD+Et2fsyyBKUq2t7F4krJ77Hv9X+skSuAopSnALR/xOdCEARoHUDgRLqhILUR6c2pPeY
- CrC75UvK72XHwf4vI/g==
-X-Proofpoint-GUID: d8KjiFmvpb3VzDlG0mxJzR6-R-du_NUx
-X-Proofpoint-ORIG-GUID: d8KjiFmvpb3VzDlG0mxJzR6-R-du_NUx
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b168544 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX467x7ySzNVOF
+ PvdTsgf+kZzQi4fEck1/nx+AjQ8DscwTMbtlSof+fxxmaWB0uHkfyqU8i0yqjdFHa2HlRihCQIC
+ A1XeycHtImX/ZOR73CdmZJtOdnq7DU3DgPhAo0ECC+lQK5ASH3ZTbFThDQw7hPg+mYOHi9ZLH2r
+ ypjA4Y245k0p1nYAaB0k3Vg0MBzekld+XfA/WwnMs30qol3TyBHJcNzzpfRBwEUywEPjf2s8gzg
+ kaiA/JlobdgkYdhVSxe72tfW/62IrYLLZQtOHXC6dvuKMEbiGh1L/LgDjNGXeASRGiLZh1wrbxi
+ wxNlrT7owVExwmGhuGwFiXtThCUoZGHy3XRoW/UGxZtLEWnptpcmxw2HhhPE/E0Chz4G1esXz0u
+ lWm8jWo2oBaJ9iwu73qIGlzokH4m3fyowyFxxrA8VPfOGhtXq1HohPoJW5SHEYXC5qdgx/wy8rf
+ 3aXPvtsRPlzkrcxR0pA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX1Q6X6gpWYEJe
+ mYoKqZDoHE5YcYotgWerAwRxBCuxGmZA0FkTLMBF0AhwStQVWQ2rR2b34WcKufY9Inlww5zstFo
+ 5qtaABhlr7VYrIUy6DA8LC4tcBsp/nI=
+X-Proofpoint-GUID: -x8YDZxs-Td8kX1lSxOeU8EoJ_sB2pwC
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b168546 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=3B7M3gFqeL8KkpSuQ8wA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfXxT8zhLvEDGQy
- eSAM66n/jHwIspBwlC0OPJ9Jj9Zom1kfxrT8+OhqCwW8Gn9CrMTr9GFAc07Abz0hSHVQDj9jB3S
- LNta8ZJSMCLIQ73Gj8lUP6NxV79LE7E=
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=Yljez7EirlRpxtw6E2gA:9
+X-Proofpoint-ORIG-GUID: -x8YDZxs-Td8kX1lSxOeU8EoJ_sB2pwC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070029
 
-Preparations for supporting two flavors of virtualization: sie and
-sae. Each snippet arch will get its own directory and library. Please
-note that PV is s390x only, so there's no arch prefix for that.
+Seems like the asm snippet directory wasn't created for oot builds.
 
-In addition this patch set contains two build fixes that came up when
-working on the build system in order to move the snippets.
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
+---
+ configure | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Janosch Frank (4):
-  configure: s390x: Fix out of tree snippet builds
-  s390x: Fix loader script generation for OOT builds
-  lib: s390x: Add sie into vm related names
-  s390x: Move snippets into arch specific directory
-
- .gitignore                                    |   6 +-
- configure                                     |   2 +-
- lib/s390x/asm-offsets.c                       |  16 +-
- lib/s390x/interrupt.c                         |   4 +-
- lib/s390x/sie-icpt.c                          |   2 +-
- lib/s390x/sie-icpt.h                          |   2 +-
- lib/s390x/sie.c                               |  20 +-
- lib/s390x/sie.h                               |  38 ++--
- lib/s390x/snippet-exit.h                      |   8 +-
- lib/s390x/{snippet.h => snippet-s390x.h}      |  87 ++++-----
- lib/s390x/snippet.h                           | 183 ++----------------
- lib/s390x/uv.c                                |  10 +-
- lib/s390x/uv.h                                |  10 +-
- s390x/Makefile                                |  38 ++--
- s390x/mvpg-sie.c                              |  14 +-
- s390x/pv-diags.c                              |   8 +-
- s390x/pv-icptcode.c                           |  10 +-
- s390x/pv-ipl.c                                |   8 +-
- s390x/sie-dat.c                               |  16 +-
- s390x/sie.c                                   |   2 +-
- s390x/snippets/Makefile                       |  35 ----
- s390x/snippets/s390x/Makefile                 |  35 ++++
- s390x/snippets/{ => s390x}/asm/flat.lds.S     |   0
- s390x/snippets/{ => s390x}/asm/icpt-loop.S    |   0
- s390x/snippets/{ => s390x}/asm/loop.S         |   0
- s390x/snippets/{ => s390x}/asm/macros.S       |   0
- s390x/snippets/{ => s390x}/asm/pv-diag-288.S  |   0
- s390x/snippets/{ => s390x}/asm/pv-diag-308.S  |   0
- s390x/snippets/{ => s390x}/asm/pv-diag-500.S  |   0
- .../snippets/{ => s390x}/asm/pv-diag-yield.S  |   0
- s390x/snippets/{ => s390x}/asm/pv-icpt-112.S  |   0
- .../{ => s390x}/asm/pv-icpt-vir-timing.S      |   0
- s390x/snippets/{ => s390x}/c/cstart.S         |   0
- s390x/snippets/{ => s390x}/c/flat.lds.S       |   0
- s390x/snippets/{ => s390x}/c/mvpg-snippet.c   |   0
- s390x/snippets/{ => s390x}/c/sie-dat.c        |   0
- s390x/snippets/{ => s390x}/c/sie-dat.h        |   0
- s390x/snippets/{ => s390x}/c/spec_ex.c        |   0
- s390x/snippets/{ => s390x}/c/stfle.c          |   0
- s390x/snippets/{ => s390x}/lib/snippet-exit.h |   0
- s390x/spec_ex-sie.c                           |  14 +-
- s390x/stfle-sie.c                             |  14 +-
- s390x/uv-host.c                               |   2 +-
- 43 files changed, 206 insertions(+), 378 deletions(-)
- copy lib/s390x/{snippet.h => snippet-s390x.h} (62%)
- delete mode 100644 s390x/snippets/Makefile
- create mode 100644 s390x/snippets/s390x/Makefile
- rename s390x/snippets/{ => s390x}/asm/flat.lds.S (100%)
- rename s390x/snippets/{ => s390x}/asm/icpt-loop.S (100%)
- rename s390x/snippets/{ => s390x}/asm/loop.S (100%)
- rename s390x/snippets/{ => s390x}/asm/macros.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-diag-288.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-diag-308.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-diag-500.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-diag-yield.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-icpt-112.S (100%)
- rename s390x/snippets/{ => s390x}/asm/pv-icpt-vir-timing.S (100%)
- rename s390x/snippets/{ => s390x}/c/cstart.S (100%)
- rename s390x/snippets/{ => s390x}/c/flat.lds.S (100%)
- rename s390x/snippets/{ => s390x}/c/mvpg-snippet.c (100%)
- rename s390x/snippets/{ => s390x}/c/sie-dat.c (100%)
- rename s390x/snippets/{ => s390x}/c/sie-dat.h (100%)
- rename s390x/snippets/{ => s390x}/c/spec_ex.c (100%)
- rename s390x/snippets/{ => s390x}/c/stfle.c (100%)
- rename s390x/snippets/{ => s390x}/lib/snippet-exit.h (100%)
-
+diff --git a/configure b/configure
+index d5ca7af3..c54ec3b1 100755
+--- a/configure
++++ b/configure
+@@ -449,7 +449,7 @@ if test ! -e Makefile; then
+     ln -sf "$srcdir/run_tests.sh"
+ 
+     if [ -d "$srcdir/$testdir/snippets" ]; then
+-        mkdir -p "$testdir/snippets/c"
++        mkdir -p "$testdir/snippets/c" "$testdir/snippets/asm"
+     fi
+ 
+     echo "linking scripts..."
 -- 
 2.53.0
 
