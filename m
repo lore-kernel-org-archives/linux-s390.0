@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667672;
-	b=gGB0kr4qhK2mVnZDh+9Vu7SStz791Grx9waxhxpMqZUEr4zLO1T42QVVcy5iK/26qvO9
-	 23+PwPxorZ/5mqMSFUXoBdGQRS8iaBmnnawYxRRMKuHxpW2ZJ7HZ5drV2yLnOsa6zV7Y7
-	 UrTM5O1681TJWil7CVREL3MbFk3c0MCBnt1rf6kfpuuEpIRtWBpcWEG+Ggn9KTmCOKr5c
-	 5a9hN/7gFw/26JYHjvAwKRZXI/ECx8PkayCYJEoAcEqX2aGevUPFvsIfhcYu76tz+pCsa
-	 N/T3CLYWCslNCm/T2rHqSqfkwYfLQXA/8orxSVBrkvit2RH3FTAnt0QoashfvDX0Mvw==
+	t=1796667748;
+	b=l87bi+SUECr6ZwEufhNaGXEuJzkoGq66eVM6XdQZY0bk5zZHfKQLz5YGy+YLxYTMk30d
+	 SdgTN3HX1TzOCXSDHLZOVAqu9uNvok86P4U3jUG5w9WhrsKjjJAB+Dx/82dHcsqGpacyj
+	 SY1TEDD+eH5gVFfs5fs5nSDQ81q9TOkq1GHVqteHNZn/N9FYlLKNdcz9m7jIxYQ5e4b0Z
+	 AyoA6W+UZhuH2PJwpb2AvvhvaA8tMIigp+yaghZIBKT9dEOiUB7xRwxWnuD4gsGvETFsG
+	 Cthe45T211NrNkTi4edOfJcbLPNnsaFlhxQp9y3SJVx5vK/H3OEJE5ieXDZMDTc/Mjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667672;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Ug10a4XHxzzj53TIjbS5RM79NayXiZ3JSytacTE12WU=;
-	b=zGzTW4Hx4FwZzRTGQCJWgqbwDVlKo512vT+wEob1/5ukxV0DPy38mX0TNxngknO/JDOg
-	 N5WQ2IXnoAJM8qINrzC2gcVZ59EpzWoj5Q+sTh6eJFCt73b+XO9GvEyUPHaefxyq7vlhZ
-	 ns54U30KJFWFoRX+GeRoLAqzO0a7ATndwy4mT0V2OBS6t8zFvLAIjXErGmUQPtq6CRBvk
-	 KX4nqSUlCdWbpstlCdC3sYmEJhdiCNP+IKDWuCIGVoFopwuyr4zk5tL/wTo/rk4IUjIDo
-	 PnWC3XxNK5MwKQCwgfOj81z9dk4knkWw6/w4dYIjE/4TN/7zZa3QwA8csgnMLXdc5yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667748;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	b=RionHaNfFqiErRkm/Fw3TqTTwhrVyKPOvW7LkrbBr+W6Ku3iFz5Bd6nWJzHwrjAB5E4U
+	 4it2+ljjZd7rJrGPGMaz5cD7YtRzchIgap1CxtS0SbrItKxPk5q/iFkKp5pK/ke52DF+u
+	 dd1C9wYzOhTVq2X77IdcfT2lrFUS4+iZwNMNF4dT744vSka7HQyl03u68bwkp9bKCxppx
+	 dDrdpH+j40D+9FATcwS1+8BiMSjx6uj2DOxW6fUGs8rOrQqBMgoeNVGU3wPqrC70N9axt
+	 /XBiJFZz+XAdv6sq/SiTKnZPKnXMvVMlcrlof1qmz+QMxsF7epp/VEgQ9f8LNOVDAqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=btUi4Gdv;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A04606A31D;
-	Mon,  7 Dec 2026 18:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0E8606A32D;
+	Mon,  7 Dec 2026 18:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0E8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=btUi4Gdv
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUmeQ1381564;
-	Mon, 7 Dec 2026 18:21:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=Ug10a4XHxzzj53TIjbS5RM79NayXiZ
-	3JSytacTE12WU=; b=btUi4GdvxV1noFoZ6pVKRHxAHC8ukQ+mUpCXE+WROoQMxM
-	eNIUQAxO0mS8qCxnXmObQO0DwDanMK1zFZAvmT7W32VUP5CdJJOCoAIA5drg5gmY
-	oetpg2ex8bTBYGMundjAbK6EX9kKrMqtem0AqZJxcdG+pxepbalClc/Bvg4/0Ljs
-	/moBZk/3vFctPd8fKer+4K1AU2XpF4K3Ae4ayEiZSa8He093PzhAoxVHNpjSatv6
-	i4hjM/oyVKggdhh668LBhFFcyOgT1+9YKX6U1fDDIw8NzCSBc2Ja1vmqvcQoLPra
-	7gfooenBh7xvHKW0aQW+eCojK3wjwJr5HDCl/WNw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7fcw4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:21:06 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYM9M3880300;
-	Mon, 7 Dec 2026 18:21:06 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh6etn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:21:06 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7IL4wZ51511726
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 18:21:04 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AF1B358058;
-	Mon,  7 Dec 2026 18:21:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8CF6758064;
-	Mon,  7 Dec 2026 18:21:03 +0000 (GMT)
-Received: from osiris (unknown [9.111.68.44])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 18:21:03 +0000 (GMT)
-Date: Mon, 7 Dec 2026 19:21:01 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
- for vmem page tables
-Message-ID: <20261207182101.40922A2c-hca@linux.ibm.com>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-8-hca@linux.ibm.com>
- <sashiko-outbox-254692@kernel.org>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796667744;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,93 +64,90 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-254692@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfX18itNWfUYFqa
- N+0L49UMUQLSAz7nbgFcn5yaVeqXuFzNnEkAVbftQq1AL4RK5LCnDMzO8oaZTjhaV1DpsfO8cX2
- xtGk1N2xAakfBwOv+EkjwonL69fhMFLk81hCoivyZiSO31J+S1QR5gYVlwMV2Zl8IakrOOVjyQ4
- NASXKftO+3wJb2+VXulPaZ986K5fhdzHGOTnb+QAAHwz/IoNZSciz9me+jwy+0ZOyuQLk+696Ja
- Rlel+PosaBV6om2W1qeGJavqqZW3n4FgwPZO9bindhn+e06I+zi3zu7pKQ13+2GX+ZN+GYdQXed
- gBucyh0xljhEsvVNGx8bevR52MaF5Tm4y/VI5Y5XCMv0h3wSaEzwOm2X7U1ugIKnIJjVgSgTxHB
- gtSJOko7K8vlZt3BNcGuoTOVo8wILNVyQeSvO8LiPE+2OR3jc7kY7J5Nh6Jn1kqfsRCrWPbwquA
- rL6+BRR9xFnRaCJaLMg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfX45bNfp7lncuX
- 4lCE6wrR48958USXfwhQLjH3RnNVYD4hgDVr5vWm+w7rYLaLADuJco2qMQ8snwu5BdpeT49srHu
- grra/apRv+eqnviFTKggjhpwgP+29p4=
-X-Proofpoint-GUID: oz9n0aZm0OZiUM8BjFY9DvL8PjaozwFD
-X-Proofpoint-ORIG-GUID: oz9n0aZm0OZiUM8BjFY9DvL8PjaozwFD
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16f912 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=I4UFGluLKODFdCTbyhQA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070061
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
 
-On Mon, Dec 07, 2026 at 06:06:35PM +0000, sashiko-bot@kernel.org wrote:
-> commit 9d4c28bd9a83c90d1b8fbace2064bb76f53f138a
-> Author: Heiko Carstens <hca@linux.ibm.com>
+
+
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
 > 
-> s390/vmem: Use generic page table allocators for vmem page tables
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
 > 
-> This commit switches vmem_crst_alloc() to use generic pXd_alloc_one()
-> allocators once slab is available, updates crst_table_free() and
-> vmem_pte_free() to handle both memblock and generic allocations, adds
-> vmem_crst_free(), and makes vmem_pte_free() globally visible.
 
-...
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
 
-> > diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
-> > index b453dd2d6a8ec..76323fe0851f1 100644
-> > --- a/arch/s390/include/asm/set_memory.h
-> > +++ b/arch/s390/include/asm/set_memory.h
-> > @@ -2,6 +2,10 @@
-> >  #ifndef _ASMS390_SET_MEMORY_H
-> >  #define _ASMS390_SET_MEMORY_H
-> >  
-> > +#include <linux/types.h>
-> > +#include <linux/bits.h>
-> > +#include <vdso/page.h>
-> > +
-> >  enum {
-> >  	_SET_MEMORY_RO_BIT,
-> >  	_SET_MEMORY_RW_BIT,
-> > @@ -56,6 +60,8 @@ __SET_MEMORY_FUNC(set_memory_rox, SET_MEMORY_RO | SET_MEMORY_X)
-> >  __SET_MEMORY_FUNC(set_memory_rwnx, SET_MEMORY_RW | SET_MEMORY_NX)
-> >  __SET_MEMORY_FUNC(set_memory_4k, SET_MEMORY_4K)
-> >  
-> > +struct page;
-> > +
-> >  int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
-> >  int set_direct_map_default_noflush(struct page *page, unsigned int nr);
-> >  bool kernel_page_present(struct page *page);
-> > diff --git a/arch/s390/mm/dump_pagetables.c b/arch/s390/mm/dump_pagetables.c
-> > index 21eb1243c9d20..3643a8cac284e 100644
-> > --- a/arch/s390/mm/dump_pagetables.c
-> > +++ b/arch/s390/mm/dump_pagetables.c
-> > @@ -1,7 +1,6 @@
-> >  // SPDX-License-Identifier: GPL-2.0
-> >  
-> >  #include <linux/cpufeature.h>
-> > -#include <linux/set_memory.h>
-> >  #include <linux/ptdump.h>
-> >  #include <linux/seq_file.h>
-> >  #include <linux/debugfs.h>
-> 
-> [Severity: Low]
-> Do these changes to arch/s390/include/asm/set_memory.h and
-> arch/s390/mm/dump_pagetables.c belong in commit "s390/mm: Serialize kernel
-> page table changes with init_mm mmap lock" instead?
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
 
-Yeah.. clever me folded this into the wrong commit. But I won't post a new
-version just for this. Can be fixed when applying, or with the next version if
-any (or leave it as it is, since it is a minor nit, that has zero effect on
-the end result).
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
