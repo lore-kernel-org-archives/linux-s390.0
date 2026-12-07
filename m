@@ -1,122 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647247;
-	b=0x5Lgpjs9gLqBvn8WQssqAcqBrqbYZ8buzIB328bm0JkjcTSXQFDlP6A/7UGU+Ji9kJo
-	 kkOhAqVYiDxNW04gpqj0nZBaH7zduSHBn5S2Ijv270xCeuNYpbRub1vzhpECAckFEaxih
-	 5MDxFvEwrosbbYHv/7JdkvmN4zQHzZr0GEiKKcKLkDuY1OSWuIWwOJefb+/+5ocU/Khzu
-	 7q1NnDdSWnXDKjv9jSBG6um1bQb+9R4X0ACKlvpWVPX23mkeSjOYMr5r0Y6LHXX58bbot
-	 htc2chcbmSzeISvYbGp+W9/WqCN6F99L0CyQEUMhDdgW+4WRMr3DJl69mQvJy3NsRtw==
+	t=1796647819;
+	b=rnGPXLzQWVOxAyZhFFUktxHpT/Si57wCvRKXu9jqKmYPxfWUrLPXoFp2+8emeHhs7Scw
+	 pT7rTM2Flox1JzhpLWnP5lrrLrJxzsPHY8nTaUnAo2VdA2Vq8L16km6S2+Tmh3CZMFHTP
+	 4+CT/MG9Te53dclO/Egf3Dg44OZyJJQYrjsbdvtL2MaeQC9P8a7Qyd0xTLi3+cC7rCjiA
+	 80pg1oEbLugnCUHwqOwQllXymWwzdynDv+KSJe0ni0Wc27IhBYyRC6XS9yTYE2wYHinGX
+	 fwtOh9uvEXlFcgWRcW58WLG+0p7Tq6FVUYDnfCB4kPmug5JgUS4qarHp+xjdVqldKBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647247;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=H3m271QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=;
-	b=0jkKOus7uC2pGaAVbpVz9xNZGkJx/iWmidTMPHU9h4ThU6o0ToUrXWfIxyAbcCFKcxYK
-	 tFMEG8HAfIXN+XGBPtzq+d3c3DBYvhgrGAi7S+ZcJQ/5mM0vyxW9Q6H8uwtfdG1qUA4Fb
-	 bW8NmYdcbwJ9pHBm0cNdEzYaYSkxy4VZ+nJYHlaa/ojLnmdylZWv6bKKrCEqJB4btB0OV
-	 YAP3JGo15BMtHYoPVJyjuOZK6V4WnGzwhwxBM34WxUTYI+EZCggkK674jSlNdQU64vdgt
-	 HOs6M7rHxjQvmU8r6EbxjFOUyeMKtU1BZYFkmU2+pncwT/R6pANriBfm/lAmIJ2vZpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647819;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	b=shfuKGA+taKLOTkydo1CO9RImwnmnE8gHP+YmOY2PiD7jbUzKgeHC1Om1QTmEPthlla2
+	 b3IEC0b48hhAo3w008vVQ9ipMrLiSpnrkP+J3xyRSfr9mZafMXidn9rO1uKjhBxhQTcnw
+	 GC+sRVh9BJ2SpEILBoeIaalrb++bV75I+B9BRFO+spjYcXE6NNMbRcWngYTX7oqjrlgV7
+	 iKFZnKKbyJN/JGmO4ab5rri6JWRqXJve8PnknqbMgYaM3U1B9FUzUcCv5RgxOyFBWuNFp
+	 8WsVbjRs9YDOAC6VKBjCK63W3bQvu3GOQ5wYdykzyL10NURbY2tb5ASnYnxulo5u02g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F3E606A31D;
-	Mon,  7 Dec 2026 12:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F3E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F5A606A321;
+	Mon,  7 Dec 2026 12:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUJjR1912651;
-	Mon, 7 Dec 2026 12:40:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=H3m271
-	QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=; b=qw4tbF8+5poKds49A1GQLn
-	Pha/seXE4DbtdRuFSIwXWlAS6ZJHqoKzuM/NPdFe4TqszR6Hv0OfrJX2u8KnPaAN
-	pYQ1tOHy4XpNMQqTvcN+PYb3IH0Z8Y7cRIJQ29YAxzhqJkrCS7NNS7lICkkTnuzN
-	mT+tmLA2U5EF2UfIOSL/0/iXp3lLUbvaG4gSKzkBKBr2FFjHjMQob4WC2igBMbF2
-	SPeZGFKSuzKOZrEUDQidSo8qszCPNE8sGE6sk4HrjqtwLNX5s4XSs7ejtPYIzhkH
-	UMdz+zxLs68UW0vEi3bVUwQLSqKpwCoiTk0Sgc7QZv0xh6Un1ds2XhfebvuqG+TA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s0hqj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 12:40:30 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYIFN3471722;
-	Mon, 7 Dec 2026 12:40:29 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh50c1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 12:40:29 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7CeSOL12976726
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 12:40:28 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6235B58050;
-	Mon,  7 Dec 2026 12:40:28 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1E5D358045;
-	Mon,  7 Dec 2026 12:40:23 +0000 (GMT)
-Received: from dilbert6 (unknown [9.68.14.168])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 12:40:22 +0000 (GMT)
-Date: Mon, 7 Dec 2026 13:37:23 +0100
-From: Gerd Bayer <gbayer@linux.ibm.com>
-To: Niklas Schnelle <schnelle@linux.ibm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen
- <chenhuacai@kernel.org>,
-        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring
- <robh@kernel.org>,
-        Juergen Gross <jgross@suse.com>, Ajay Kaher
- <ajay.kaher@broadcom.com>,
-        Alexey Makhalov <alexey.makhalov@broadcom.com>,
-        Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Krzysztof =?UTF-8?B?V2lsY3p5?=
- =?UTF-8?B?xYRza2k=?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam
- <mani@kernel.org>,
-        Bibo Mao <maobibo@loongson.cn>,
-        linux-s390
- <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
-        Farhan Ali
- <alifm@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tianrui
- Zhao <zhaotianrui@loongson.cn>,
-        Gerald Schaefer
- <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily
- Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger
- <borntraeger@linux.ibm.com>,
-        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
-        x86@kernel.org
-Subject: Re: [PATCH v6 1/4] jailhouse: Fix leak of device node in
- jailhouse_paravirt() on non-x86
-Message-ID: <20261207133621.55611453@dilbert6>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-	<20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhINCM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68E81F00A21;
+	Mon,  7 Dec 2026 12:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647819;
+	bh=HyiGca2yc9/wW0/jZsz9VBO2DSd0Q+REmDbWG6oB57s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxhINCM4Lp5R9fjhvwBscrH2Ipx6cpsyRqfwTsWhP/VYEISGKKGZ5WwSWOpL+0trQ
+	 AmicyryTZCu/SEx3YlJeRcKmTTsm4TOET7MKcUb0USos5O9oR1ABAfJSn9EkCd+Pf0
+	 wM9P9z6qzQb5FPT/q7VjhWH0llnogNKkmY+M8QcFkk5STfSBL+vc8Hh/O7W42E07NH
+	 dK94AVkW4hPIthXHo5dG4oVVAV/kaChmSpsb5tx4dIcYVBu/amh0kK6/BdF6SwrT5I
+	 NhIWzTA3foIbonWTfrrlpxrE8k2eUdUdKH4X988Vx4BSpfaujpYhM10d8z5kFKFHko
+	 uYPh8TcGNY0kw==
+Date: Mon, 7 Dec 2026 14:50:03 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+Message-ID: <axare3cN4vYu_p-a@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+ <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -126,78 +85,67 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16a93e cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=tT89IBzrPtWtawqT7kAA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: CFNdJz5F7vWYu-0e7uiJ4sXYT1OeXS3v
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfXwPfbIQSKHqJ1
- eX1HQrJpscFuxz4AKDocATYRUacBPhuZh1kmUKJabKavFxBjyncoMVtAo62/b22sDjHdyUXH1/5
- qyxcGEDC7sFwA//u47Bl1Sg8LfQNnacWB7Lf6K64nv0mvQt3tJDlOCy4pwEkIiRr4q6IK/jG2Bd
- yXRr6Pyx4guVOi5Y/L9WoMxtVdPNEkYy0g8L3CHGYMNV6g+eYZcAPsp4F3+6ZS6yQu579zYqPUR
- qjnI86K+hrJ3gh4inWpBGplWZ1W/zpMbDUiKyRx2CjNpI1evqJfECYQYPITNga7gRGmA166XD5A
- C1hsSGkz8QVnCEm7hXroLEqQCsoQrA6Kwu3ai0XJDJTd88mndWo0O5MYOkfPck3yolqFohRlHv5
- A33aI/lGTjbbXsKlQ78vpInsx/7JLYuu3ghp37o2XnQ8t71O/j99XXhW3A0/k3ThDsuQuwGFd4r
- s8cl05h3YmdqWA3dMbA==
-X-Proofpoint-ORIG-GUID: SaH8g3bCtkIJYFjrGCFadE_PTVvhOXhS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX6eKbDMeviNPs
- 4DgjpO1xETN+YxIZDPulqGcXcFFoX+RIoUu0JlRK9G2BocsBxWn9RNqI1tLner2C4TYkhSaF0lO
- nQlwc0IvP24okpEca3npTO6lYiu5T6Y=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1011 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070039
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
 
-On Fri, 04 Dec 2026 15:14:02 +0100, Niklas Schnelle wrote:
-> The device node returned by of_find_compatible_node() is reference
-> counted, so drop the reference after lookup.
+Hi Huacai,
+
+On Fri, Dec 04, 2026 at 02:44:16PM +0800, Huacai Chen wrote:
+> Hi, Mike,
 > 
-> Cc: stable@vger.kernel.org
-> Fixes: 63338a38db95 ("jailhouse: Provide detection for non-x86 systems")
-> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
-> ---
->  include/linux/hypervisor.h | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> On Thu, Nov 26, 2026 at 7:19 PM Mike Rapoport (Microsoft)
+> <rppt@kernel.org> wrote:
+> >
+> > LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*()
+> > APIs to allow coexistence of hibernation with KFENCE, see
+> > commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
+> >
+> > However, LoongArch does not have page tables for its direct map to begin
+> > with. It maps the physical memory with a hardware window, so there is no
+> > way to change the permissions of an individual page there.
+> >
+> > Protection of KFENCE pages is handled outside the direct map: they are
+> > mapped in the dedicated address space area and their virtual address is
+> > explicitly set with set_page_address() to keep page_address() working for
+> > those pages.
+> >
+> > Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, although
+> > without the actual ability to modify the direct map, secretmem becomes a
+> > limited memfd and does not provide the security it promises.
+> >
+> > After the rework of the temporary mappings in the hibernation code [1],
+> > there is no need for LoongArch to pretend it supports direct map
+> > operations.
+> >
+> > Remove the set_direct_map*() implementation and stop enabling
+> > ARCH_HAS_SET_DIRECT_MAP.
+> I want to keep it.
 > 
-> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
-> index be5417303ecf..ce5a173bdefb 100644
-> --- a/include/linux/hypervisor.h
-> +++ b/include/linux/hypervisor.h
-> @@ -27,7 +27,9 @@ static inline void hypervisor_pin_vcpu(int cpu)
->  
->  static inline bool jailhouse_paravirt(void)
->  {
-> -	return of_find_compatible_node(NULL, NULL, "jailhouse,cell");
-> +	struct device_node *np __free(device_node) =
+> Yes, for now LoongArch does not have page tables for its direct map.
+> The major reason is PALEN and VALEN are both 48, which means the
+> virtual address space cannot cover all physical memory in its direct
+> map and have a vmalloc space at the same time (unless enable HIGHMEM
+> for 64bit, but that is a disaster).
 
-Hi Niklas,
-
-I had to familiarize myself with the __free(device_node) concept.
-Apparently, this expands to calling of_node_put() when np moves out of
-scope, as intended.
-
-> +		of_find_compatible_node(NULL, NULL, "jailhouse,cell");
-> +	return np;
->  }
->  
->  #endif /* !CONFIG_X86 */
+Nobody is going to enable HIGHMEM for 64 bit. Even 32-bit support is
+gradually being phased out.
+ 
+> Things will change, new generations of our processor will support VA52
+> or VA56, then we can move the direct map to the page table mapped
+> area.
 > 
+> Current set_direct_map_* API needn't change, in future the direct map
+> will be above vm_map_base.
 
-With that feel free to accept my
-Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
+Yeah, with the direct map above vm_map_base  it makes sense :)
 
-BTW, it struck me that there's a typo in the header guard of
-include/linux/hypervisor.h since this file's introduction with commit
-47ae4b05d0fa ("virt, sched: Add generic vCPU pinning support"). But
-it's probably not the right time to go after these types of issues.
+I'm going to drop this patch from the next version of conversion of
+loongarch to the generic core.
 
+> Huacai
+
+-- 
+Sincerely yours,
+Mike.
