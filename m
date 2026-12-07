@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663496;
-	b=HXeWlaMxjWFV1SGsrM7q5XHYpiVdpgAUH2T3OKgUvIxBd6mWFF5GIR+FqKgXVOkZaJYn
-	 QnjUJWtSCDg7N+AkrdQC9DJC0zZgAdUB76g2waHmmte2HM3Gx1LTPW1m7bJONmgNoHPIT
-	 0Ddy7nqBQqp1nKfC7Enc4CiNMax+r80WIUxUDpv4W9aF0pFiMCZeQgOvyikOUNBjbi08Y
-	 QluvXnT5KSSiRFIx6CNWIgN4FTHwGdte8V8n6rbGfm353EPnZYnU5nYJ58r/LTitzJ1Qh
-	 o0AmMdD/rms7l8AKzeBWTjB83qSSVLrSx3LtMlbT1kJ8yvgjh7UnJDMAUNjkyhP7dOQ==
+	t=1796665196;
+	b=Ne7B5GVTEmDb/4EZ7ZX3CvLACcinP4imy8q4E9JaYhMp1Khhv3e6Ti+fP3Lnqg6owPs2
+	 M1r78ME7QabhqdjEPUBbtkNuuLYswVwl1lA8A0zBOZ/z3B1Qy86d56qO1PGgMvHhibhxF
+	 02GaaHGBPpimKJIrAyDMIUxmMUeZdx4RanwJSZvZkqvP9QF3QJu9vSm/5GxXpFTCJu1ZV
+	 oYiMtaIfLME2HgaJCjgNce4TagB9IAkkAfWnFtcNnV6T81zWjPeUY2GTY4XOD9SvVpc3y
+	 JGPDeHg91D2eitzt9j93Dbm1P3dDm5H2i1momMjNa+3fNRPhX9EsokCEqCS5U/EQMPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663496;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	b=SQWl/lVm9O/BVxz7vHKE9HbU+Kqa8G9eYwxffbukv6SOUan5LI6CUhuqEji97yFXwSOV
-	 cBftdvvI1TZR+F1wUqcj8/3KX+yt3Geb3E2uqfS97QIGmFmkLI1pdOheINQzCVId59hkU
-	 9qxIza4280moU2XigUfW8y5zjpuSHasRaOwlek6EHYSM2V0Dhl2f+pK8ee7dzSRjJgZFn
-	 Zrf+MWG3k5f1Fvolbps863LUyVA1QV8btKe50ZqgJohi/kHHCiZTN5Aj04zTZUFG7I0Rf
-	 9NDOGECYc7xVz+9R5HmefPXYSyZ/N4PSm0oRU+zRr7EzJGWay/kCaQKpMSskhCowdTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665196;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=g3OyJ+iUu4o++pkb9NTe7LKLcYjchWPBISECM0BLvYI=;
+	b=pjNzF+gYslrcq/Bn+nF637l8rnvkkLHWyokoPMmTqK8E+MQu8M8uhVACdoZXmCuU7JuC
+	 a75b/jHqS3iNMzXBqzoSq5OTn+Tj5F2yeS1ydcTADQ1vT0Gf9CAIaMjR7YCPiwIZGB/r8
+	 uh60YONhmqtkZei/jH76IzkDSiTJWOCJ1UtOIGYqTM4e4JzFi64qVUDP5pb1CPP0ugtl7
+	 X500mNd5ANW81Ut+nqPbQEdScswgkAs+XeezBgkCshVD2TwvarH7LrHHjyAyEpPx16V52
+	 X7M+IjlpMEAANd8DeyVPWiMPfPJSQjV9gcI4ksBBianAp0+PLQgB260iE6JHTz1ViKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkUx1ULa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6B2606A326;
-	Mon,  7 Dec 2026 17:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6B2606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2BC606A31D
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 17:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796663492;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=PSDy7OvMKOpWU8Hntr+sHh+tN3P4jMUgeHU0DTBzza06y4QKnZwXmbQaenu7l6YXe
-	 hLK/VB21LjOAU9E18iFwxiRlRY0OesA9TW8H+6QV8r0MjtsF33rMRCjHVpIqI7+64L
-	 ssEeQRETEdWKcsie8i1vXLRSzsU6cvw4SBXfz9p0=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8~vB_1ekfBu3020630206eucas1p2Q;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171130eusmtip2d8ae82f6f6f97cbeaf2852f9edcc85ed~vB_zoa7jL1885318853eusmtip2j;
-	Mon,  7 Dec 2026 17:11:30 +0000 (GMT)
-Message-ID: <db05d3a3-1452-4dd7-9f49-1f5a144a2f80@samsung.com>
-Date: Mon, 7 Dec 2026 18:11:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkUx1ULa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 139C81F0093B;
+	Mon,  7 Dec 2026 17:39:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665196;
+	bh=g3OyJ+iUu4o++pkb9NTe7LKLcYjchWPBISECM0BLvYI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QkUx1ULav5odhVmCvUzt/MzN9igTnaEhlQeBiuRWIvuP/LgZSnbG7Qt/+57SSr+OU
+	 sT0VTpWfvotFN0mR9Fy19Qj6Qogjfa9TTHlGthZYx1fnf2OVNtk1cXh6Tr6w4hGKKw
+	 vTKlxqWwHVhU9wOAgnzEcTf5vTzT1xHYNNINSMQJPk4FS+X/5fFgBzl5NYcKpXexYu
+	 1oW79JK+c73uOBmgOANqgyTeq+TBvGMXmiO6YpV7LG+paxdNTsGotwd8/OWj2QoSQZ
+	 fdfHUcNZERgA9Ny3kdENcBfqUs4W1gtFjYITeruPIilr+WUBLPiqLyjtEfTqZrCDzV
+	 HLCjOWrXTiZdg==
+Message-ID: <sashiko-outbox-254632@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] s390/cio: Don't include <linux/mod_devicetable.h>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <u.kleine-koenig@baylibre.com>
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261207164307.976653-2-u.kleine-koenig@baylibre.com>
+References: <20261207164307.976653-2-u.kleine-koenig@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 17:39:55 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,69 +60,42 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axYIOrW13VTnj8D3@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
-	<2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-	<axYIOrW13VTnj8D3@google.com>
 
+> The consumers of drivers/s390/cio/cio.h only use two different
+> *_device_id structs:
+>=20
+> 	$ git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|aux=
+iliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device=
+_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_m=
+c_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3=
+c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_devic=
+e_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_devi=
+ce_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_e=
+pf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_=
+device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim=
+_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_ser=
+vice_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|v=
+chiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device=
+)_id|zorro_device_id|cpu_feature)\>" $(git grep -l cio\\.h drivers/s390/cio=
+) drivers/s390/cio/cio.h | sort -u
+> 	drivers/s390/cio/chsc_sch.c:css_device_id
+> 	drivers/s390/cio/css.c:css_device_id
+> 	drivers/s390/cio/css.h:css_device_id
+> 	drivers/s390/cio/device.c:ccw_device_id
+> 	drivers/s390/cio/device.c:css_device_id
+> 	drivers/s390/cio/eadm_sch.c:css_device_id
+>=20
+> drivers/s390/cio/device.c includes <asm/ccwdev.h> which provdies
+> ccw_device_id. So including <linux/device-id/css.h> instead of
+> <linux/mod_devicetable.h> is enough to keep all drivers building.
+>=20
+> The change passed an allmodconfig build for ARCH=3Ds390 and brings us one
+> step closer to the goal of removing <linux/mod_devicetable.h>.
+>=20
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
 
+Sashiko has reviewed this patch and found no issues.
 
-On 12/7/26 02:14, Sergey Senozhatsky wrote:
-> Hello Michal,
-> 
-> On (26/12/03 15:25), Michal Wilczynski wrote:
-> [..]
->> Or I can drop the patch and pass the levels through unchanged.
-> 
-> Let's do that?
-> 
-
-Sure, v4 will drop it
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207164307.9766=
+53-2-u.kleine-koenig@baylibre.com?part=3D1
