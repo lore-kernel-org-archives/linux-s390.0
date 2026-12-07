@@ -1,82 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628282;
-	b=vo0Cwj86W72nel+TAXGDM1TEUQwXS9QI2YHqfkpYqzkZC3Wwu/Y5IoJrByrLB/2fCvjl
-	 Wlo//lJ8SQ52emzkFWAw1kDktTJKCNUEq1rThyICm+FBACW+wpWa7VbnGAujCvXTjf1DY
-	 HPAatbG2Qj9MtT+CVTtNupZzo7cu8It8zExJGrHA4O1effMJJBrMCBWjvWGyAkLnpiGij
-	 IOaGwooRL49KPpZXqvUx0gE3HV1aK8uScj/pdD79Tg5GSLF6DZ3fbPFn/CK/QW5C6oggU
-	 qXz3fQ7gzwrLlMuGtdtd9xnTfZLHAeqMLslIeLLX0kIoNPrD7ml7+wGauAZPEj3I1Ew==
+	t=1796631647;
+	b=JkdfuhcvlJkdWhtHpIQiIA6tQ9qwohnwhWXi/1WQ9mzLtdOlswsXfDsAVNVZEUnaTgxD
+	 T1KOsU0AQisv47v0kuwHrvIaaUbjtXWThGbg7rphc6smEspuuQtaDyMwrutUfYVk3bdzF
+	 TwM4S/5fkpbec76lpQi7raBUlDjLT8ovmR+35hV6Lu43eKymOLVUyDWP1pv4jl63NrwbY
+	 K/jU+rvcHqPjgbWxp+6HG7q60e459ic+e+2CIV6BodKTT4G1rbnusrQXjuad3eFuHQVi4
+	 ikwxRQQfmR5lf80DQ+eB/Zfw60iCpkl/iT4143/1i/3fuClarjoj6IEkw+l24s/C4TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631647;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=eQR/Y5+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=;
-	b=gUwe4tHuUMPWqtghEZemPb/lMr5DnPQF4+ntbXOIUk9rLtKzuZ6+iR0HrT9FGjzpJuH/
-	 n/2KVqukELSdQBtMVXqh4LPcHfOFXJuCxXePwAT8kojGS9nIU74yNcn1rc9TKM4bhNS7S
-	 pXRuFSKy2hOyGjAn2C3YL8Qxe7hFrpi+1NSLbHtRvoaVjBTsht6QTSb4rd8wjm1/9guVV
-	 YGpaFbviYQO7uNoXEWFGFseNI6cjhbZd1XRJcLu8AX7mnDGeHipbe8HYYGKfHPBS6u6aM
-	 HjCyFojIwfKqmp6P9+89UZCZhALovngODjrSktFSV7vz1Ktstv7gGssylvNliGw9ysA==
+	bh=nh1FrhjOFz+ai1fk7hVT4xX1wTnI1QLfDk1WHVjdRz4=;
+	b=oBEoJRqeOR0qXTmuP4cXxEkXaq6lPCYCClekhD5CNFXYlInsMmxvNKNQfMU/LWZDNcZb
+	 JEgKcyimq01D+OUejPqwUBPjwgPIRFXod5awuXOF35BxKvSQfyrcQW46mmdsEihSptP3f
+	 Wwwa+Ik73AirbHZZnga+8bcOnVNgzGICx0NbqPjBXaMl8bycyjLAEGSv7ARi6OukoQ9QJ
+	 TjuZKx9LqaOyqXmtw0KjDyyv6JeVCt5GzthJtdbb5MKg9ru8lgxcztsW8hrpkpYTEwlBS
+	 R1I+Ot0kg6cXJ0lA/hmlfBPsZXaGAACejmqUaDZm7ujbshbSJ76vC9KUzIkpnvaiefQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DgsJVskz;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9429D606A31D;
-	Mon,  7 Dec 2026 07:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9429D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6690D606A31D;
+	Mon,  7 Dec 2026 08:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6690D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770FM0209478;
-	Mon, 7 Dec 2026 07:23:30 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DgsJVskz
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770IcH1474629;
+	Mon, 7 Dec 2026 08:20:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=eQR/Y5
-	+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=; b=INBfidkr7QRXZfiRm8fXUC
-	X47RnggW+L2AEowLgo1NzSsDOJ4fKF2clzRPKzJZ4C/zkJD90DRs4gYZngmLobhx
-	OUp4GXVwDXKYECaDcgPVQW9xRCas6Vtcy94DJziNOCUI8i+Oziv1DQjA1RRCJaFC
-	vjUfxpThdHY5jMMvtsRWQHMt323zeMyd6/VbYorqkQarGcpIt8WE0xlLY8Hpy3QM
-	2Y8F30EEEb7XGk7dDX+eIkcSa9cZy6wl38XA1C8Q91bl3ZfNvjAlOU7GC1pCrvQQ
-	7TOcySzlEd1vdEeBZubuae9J9sGWWam46kiRaU2Ujp8yVbOh6XocoOAWleOQppNQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7csys-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=nh1FrhjOFz+ai1fk7hVT4xX1wTnI1Q
+	LfDk1WHVjdRz4=; b=DgsJVskz90r5T9zDFZmy6DAfXuzantVJr8h3tnYZ7CJtR4
+	xtFrNbCVA4njSROQoHWrl2i9oncErgTmBOqIO2oYaZaj9oz4vAXPO0yh4WdFoh0B
+	ob5hNZzvj+5vFvVgCrIQsZo5j4EV2U/1RNEpicSdCeEtep5FjffuK838V2/7sg3Q
+	Bv7eYV0wngm/k3seFVVrnr4mLgAipCMNrLzHz9D6hher6axZu4gMTVXk2MOj31D0
+	ha4tHnWorSag/sIyiubMBTkuAVLMSU82FVpElZLOWVnN3NFcIb5F3nYUr1Ww5dtk
+	HentorRHuxyLNIg1e/QMr3cPNns1yapDE2R/am7Q==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c7ur5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 07:23:29 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nIlb2034500;
-	Mon, 7 Dec 2026 07:23:28 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpm94f-1
+	Mon, 07 Dec 2026 08:20:15 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nicV3226640;
+	Mon, 7 Dec 2026 08:20:15 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh47kk-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 07:23:28 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B77NOQd46596596
+	Mon, 07 Dec 2026 08:20:15 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78KDlB18088566
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 07:23:24 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8C6A220043;
-	Mon,  7 Dec 2026 07:23:24 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5DE2C20040;
-	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
-Received: from [9.39.24.68] (unknown [9.39.24.68])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
-Message-ID: <4237c0e0-0fc3-45c8-a91e-45c85ca4843d@linux.ibm.com>
-Date: Mon, 7 Dec 2026 12:53:15 +0530
+	Mon, 7 Dec 2026 08:20:13 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B47DA5805A;
+	Mon,  7 Dec 2026 08:20:13 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EEB8F5805C;
+	Mon,  7 Dec 2026 08:20:06 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 08:20:06 +0000 (GMT)
+Date: Mon, 7 Dec 2026 09:19:50 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Andreas Grapentin <gra@linux.ibm.com>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org
+Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
+Message-ID: <20261207081950.20120-A-seiden@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+ <20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+ <86y0a5wb3y.wl-maz@kernel.org>
+ <axKh9IVloSuL1wbT@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+ <87fqwbo9ts.wl-maz@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,111 +115,171 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v3 06/13] powerpc/setup: Initialize sbm topology based
- on coregroup / NUMA topology
-To: K Prateek Nayak <kprateek.nayak@amd.com>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Srikar Dronamraju <srikar@linux.ibm.com>,
-        Vaidyanathan Srinivasan <svaidy@linux.ibm.com>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>, Chen Yu <yu.c.chen@intel.com>,
-        Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-s390@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org,
-        loongarch@lists.linux.dev, driver-core@lists.linux.dev
-References: <20261001192849.74788-1-kprateek.nayak@amd.com>
- <20261001192849.74788-7-kprateek.nayak@amd.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261001192849.74788-7-kprateek.nayak@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87fqwbo9ts.wl-maz@kernel.org>
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX2CRRifpan8Rh
- Pg/eFbLt9rUGLR5eWTfw7V/vb7KxvrJajQ9fkWc2Uj252HQ2rKc3++muHn9V+xuVSSGMAlh/CVX
- /vnzVW0pE9Mn/N/z5othDXtN0AVg/JV7+2j3KiJY0+FjcJo6h5w0sgUgoQM875NmEFJ8MLGKOZ8
- kdy2IL/iILseM6T16azrO+26Dmqs5XmWDN+x+6D8gfNumzg4p2HnpBVhZ41g1wPDOlGthRvRXgL
- NgzM+1a2PV9BpLVP+yMUHUq+Yqp9tgXoC9l5SNwTTKdmSGwnzVoULBUOaHu7Z4X8poLYU+OX6y5
- M/Q1i5BvZiPk3OnTvlKeDnWuqNAbFhXKMfVcwsoTulfoZBIPTJxYQbNm9eYFrRWxl3MWAXgAcag
- fIQmelf7VyHfdXpu3uuV+pak4E1V8jtpBj9Q5jn68h00IAtgX/crTlaT3lj6vfoiqnY37RAb66x
- YUdISUP1iHjIMgxF9cw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX7xg/jKbAYRTj
- ahQHeFu7bVdR2t9D/P26fBsBIna+DAxc4zb56iDKJwxhbP9YrGOTgxNiq/KQxSbJc37pSTDQgWE
- Z3fWTBdE7rOJ4KdF5KGtcDlUg0LCxRA=
-X-Proofpoint-GUID: fP3VmTnqegcHUoTry1YttatZ1oq662gC
-X-Proofpoint-ORIG-GUID: GgRLtKAYfFot-oiAfwOeZ3oMPeKqO14Q
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b165ef2 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=jJrOw3FHAAAA:8
- a=kNdJqdetL5yr_ruLju0A:9 a=QEXdDO2ut3YA:10
+X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b166c3f cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=rzcNwT3tN437m0zsEBUA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: YDyQl3JnSNBHoz821UINxTeD-zvvUo8y
+X-Proofpoint-GUID: YDyQl3JnSNBHoz821UINxTeD-zvvUo8y
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX5bmRvb5S3E/K
+ FJqehcK7FKYo/p9mA+8tpWsrRwROQfX0o/04LVAdUAUb9/qOWsPAJwU7ZPTqHsyc1whZEAWJk/f
+ FXQzbukCOVxybVviB/Zrpojm1ElrSFo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX2wx6wYU5ZrXl
+ F5TKIL/ZT0CokDnPgzXXjt08jR9xjBnJab/eCP6kRExdO/UU6HRKnp4q0gMAJYX2WHj9vVHy40a
+ bIzsulXtxD/2NBQaEEFlom4lLex+7zSbO3zS+kB8HgU2YlpOJDTQSjqzPImuOIryXNcL9bELb2S
+ OpT8ZfcCm9F4ulCXthC5s/AkpQXSo5iwY/Ko2Q7/5OghxAyhPKV6WjjEI02adtwjQuRNQR0aEr6
+ 4wzQRwU0yDUsq+8UlfwWPs5swUtixaTuDpPhDgBc5kL/491MKp4g9BeVi0yORZ3j2WNy76E5sFY
+ 9Q7JLn9jpIXfPqjjoNAlnMooLpMF7YeU3H1ZevYCAJDGIpFV7AVVxHnr+e+sOsLUZdAgM8OrUuS
+ zfd/GNKZG5DtJB9xfKYhke0YtJiPtr4IY5jxbdPXOhWY8CzXL4b34qiO8zU17Y6iVPpbJ2TAkhO
+ 6QyjudLbK+lHkYtZbpQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070017
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-Hi. Sorry for the delayed response.
-
-Regarding the LPC discussion we had that powerpc being weird.
-https://youtu.be/Fn3kbVlcSjQ?t=463
-
-That issue of node id can change at runtime is specific to powerVM implementation.
-It doesn't exist in baremetal powerPC (powerNV). A powerVM is still a virtualized
-environment. Similar to QEMU. The difference being in QEMU full topology is
-presented at boot and if hypervisor ends up changing anything underneath guest will
-not react. In powerVM when that node id changes during DLPAR it is being handled to
-optimize the userspace allocation while taking a hit on kernel data structure allocated
-at boot for all possible CPUs.  I believe it done since userspace allocation/dynamic
-kernel allocation of memory can use the new mapping to get the local memory, which
-usage usually far exceed that of kernel boot time allocations.
-But I don't know by how much, since those evaluations done predates me.
-
-On 10/2/26 12:58 AM, K Prateek Nayak wrote:
-> Initialize sparsebitmap (sbm) topology based on the coregroup
-> information. Each coregorup gets its own sparsemask leaf.
+On Sat, Dec 05, 2026 at 06:34:39PM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 11:27:55 +0000,
+> Andreas Grapentin <gra@linux.ibm.com> wrote:
+> > 
+> > On Dec 04 26, Marc Zyngier wrote:
+> > > On Wed, 02 Dec 2026 14:11:39 +0000,
+> > > Steffen Eiden <seiden@linux.ibm.com> wrote:
+> > > > 
+> > > > Add s390 guards for arm headers which reside in include/kvm. This allows
+> > > > s390 to use headers placed in its arch include/arm64/ .
+> > > 
+> > > As I said in my reply to another patch, this isn't an acceptable
+> > > outcome. If you are taking the full include file, you take it all,
+> > > without s390 stuff in it.
+> > > 
+> > > > diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+> > > > index 2df152207ccd..5ce4c2d43f9a 100644
+> > > > --- a/include/kvm/arm_hypercalls.h
+> > > > +++ b/include/kvm/arm_hypercalls.h
+> > > > @@ -4,7 +4,10 @@
+> > > >  #ifndef __KVM_ARM_HYPERCALLS_H
+> > > >  #define __KVM_ARM_HYPERCALLS_H>
+> > > >
+> > > > +/* s390 provides its own header view */
+> > > > +#ifndef __s390__
+> > > >  #include <asm/kvm_emulate.h>
+> > > > +#endif // !__s390__
+> > > >
+> > > >  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+> > >  
+> > > The real question really is: why can't this directly target your own
+> > > version of kvm_emulate.h? My hunch is that the problem is in the
+> > > generated path:
+> > > 
+> > > $ find . -name kvm_emulate.h | grep arm64
+> > > ./arch/s390/include/arm64/kvm_emulate.h
+> > > ./arch/arm64/include/asm/kvm_emulate.h
+> > > 
+> > > Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
+> > > so that <asm/kvm_emulate.h> reaches the correct file?
+> > 
+> > We tried this initially, but there were examples where a header with the
+> > path ./arch/s390/include/asm/foo.h already exists, which would shadow
+> > the generated header during compile time.
+> > 
+> > We tried to solve this with a bunch of unholy trickery in the include
+> > paths, but in the end we settled for rewriting all the asm/ includes to
+> > arm64/ during processing of the shared headers to separate the
+> > namespaces cleanly.
+> > 
+> > The fallout of this decision is that actually verbatim shared headers
+> > now disagree in their view of the include path.
 > 
-> pSeries and memory hotplug are interesting since a hotplug can place a
-> newly added CPU on any online node. This requires special care to allow
-> estimating bitmask size considering the worst case scenarios - each CPU
-> onlined is on a separate node, and this is a new N_CPU node.
+> There seem to be a pretty simple solution to this conundrum, in the
+> form of a symbolic link. See the hack below, which allows me to build
+> the kvms390/sea branch without any __s390__ horror.
 >
 
-This is true for DLPAR CPU Add of new CPU. It can come up in any online node.
+Yes I thought about symlinking as well but on a per file base but this
+gerneral approach should also work. At least it is better than poisinig
+arm code with __s390__. I agree with that. If-defing at this position is
+more like a hack.
 
-So strategy of placing all the non-present CPUs at boot into one leaf may be
-reasonable choice since DLPAR is not too frequent IIUC.
+I'll evaluate this approach and add your patch to the series if
+feasible.
 
-The numbers that I had shared in the earlier thread were from the system where
-present == possible. So large number of sbm leaf traversal is likely a different
-problem as we had discussed.
+> Or is there another set of nasty stuff lurking somewhere else?
+>
 
-> Platform may enforce a stricter standards for the CPUs being online and
-> what nodes they can be mapped to but the current implementations makes
-> no assumptions and considers each CPU can be onlined on a unique node.
+I did not smell anything nasty yet.
+
+> Thanks,
 > 
-> pSeries systems that can hotplug CPUs (detected using smp_ops) use the
-> NUMA topology instead for sbm initialization. arch_sbm_cpu_instance_id()
-> on these systems use cpu_to_node() mappings to match CPUs to sbm
-> instances.
+> 	M.
 > 
-> XXX: This requires further optimizations to shorten sparsemask
-> traversals by keeping the number of leaf nodes to a minimum. If there
-> are nuances I'm not aware of, please reach out.
+> From cf64943fbd34b626d748b1fd101dbaf872bd1bb9 Mon Sep 17 00:00:00 2001
+> From: Marc Zyngier <maz@kernel.org>
+> Date: Sat, 5 Dec 2026 18:12:31 +0000
+> Subject: [PATCH] KVM: s390: arm64: Allow asm/foo.h directives in inherited
+>  arm64 code
 > 
+> Make sure that:
+> 
+> - arch/arm64/include/arm64 is in include path for code inherited
+>   from arm64
+> 
+> - asm/foo.h can be located in arch/arm64/include/arm64 by having
+>   an "asm" symlink pointing to that same directory
+> 
+> This ensures that any foo.h include file that has is present in
+> arch/arm64/include/arm64 can be reached using <asm/foo.h>, and
+> avoids other unsavoury methods.
+> 
+
+This has one side effect: All files in <..>/arm64/ can be reached
+directly. IMO tolerable, but requires vigilance when adding includes to
+use the arm64/header.h path.
+
+
+
+> Signed-off-by: Marc Zyngier <maz@kernel.org>
+> ---
+>  arch/s390/include/arm64/asm  | 1 +
+>  arch/s390/kvm/arm64/Makefile | 1 +
+>  2 files changed, 2 insertions(+)
+>  create mode 120000 arch/s390/include/arm64/asm
+> 
+> diff --git a/arch/s390/include/arm64/asm b/arch/s390/include/arm64/asm
+> new file mode 120000
+> index 0000000000000..945c9b46d684f
+> --- /dev/null
+> +++ b/arch/s390/include/arm64/asm
+> @@ -0,0 +1 @@
+> +.
+> \ No newline at end of file
+> diff --git a/arch/s390/kvm/arm64/Makefile b/arch/s390/kvm/arm64/Makefile
+> index e22037a7c498f..bfe3605d7cec3 100644
+> --- a/arch/s390/kvm/arm64/Makefile
+> +++ b/arch/s390/kvm/arm64/Makefile
+> @@ -7,6 +7,7 @@ include $(srctree)/virt/kvm/Makefile.kvm
+>  include $(srctree)/arch/$(SRCARCH)/kvm/gmap/Makefile
+>  include $(src)/Makefile.gen
+>  
+> +ccflags-y += -I$(srctree)/arch/$(SRCARCH)/include/arm64
+>  ccflags-y += -I $(src) -I $(objtree)/$(obj) -I$(srctree)/arch/$(SRCARCH)/kvm/gmap -DKVM_S390_ARM64
+>  
+>  kvm-arm64-local := \
+> -- 
+> 2.47.3
+> 
+> 
+> -- 
+> Jazz isn't dead. It just smells funny.
+
+Thank you.
+
+	Steffen
