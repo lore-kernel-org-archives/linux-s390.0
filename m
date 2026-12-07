@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671685;
-	b=mK6v3LnT23e3kbG0K+LG4oLevR+p3rLTYLtVb24lojF8/c+yv4tMr54aJyly7qezuQti
-	 4xzs+3BFFX0FnP/THJGNgmf35lHv0e0VMetTihlmXUe/mcIrIITZcZtxSLrdW2X+AlJkz
-	 2+NmxXPArXJMGMOo9UXl/vFTj8geqLa+1WoVNneWX3/LPtnMQX4s1rvd7JslhtCuwbZDy
-	 HYAh4ebwN4BQvT7xUWtivJsQeXPzWRzKZ/70dBLmqymTNgkGBZUXYfuJ75ykfRlXb95qn
-	 41VdIegLhP2D83pKRegJiOYHtwUxzdnqP4g006PXWJEcBgzrANO0HCKPaPEIAkhVwLg==
+	t=1796672090;
+	b=riPNmI6TgLcEMbTwhRx69teahEbrBt1+PM6U0HgZB38Owrw5VAuCsNS/gkhq2Sj46XyJ
+	 DHgKDTw1PC1Ut+VLHFzJ8I03ZTBg49rdjIJHJlG9WWfedTh06WZVKrc7wR1BIUR8+vjQo
+	 iOqRmjxuTksoZYERAzSzcRcsSjORdQ9/cYu4lIkyW/o3PQ20xKlr11K3MOKqLYN0qO1ef
+	 Fm+7DePZyAxh8OrHkxPA1WMosvyy2ekOevELQykqR++a6SnPWvs3y+3grwaKckErzN5zw
+	 UJsGQ/T8GdbjyMujrXwudeyhnkNH6ecBicZXUFFmd1FBORB3CIIWDv186Kyro4vAPPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672090;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B408cHTz1bw+W+BgErTHUwFt/bVZLC/akSQq4wmyRYw=;
-	b=HaZuaccdtvwyiN7tT6ytypEKAof+nkiHoJVBP5OEpd0CXhTUjVV1gdJRrm3FW0mOdb8Q
-	 90z7xwxDf9547H/dinvvhV9k+/UquRIQGdN97fSUvlIr0Q33M0O65HU7z+WqzQZWjrufu
-	 s8s/T5l1PzlqU14e/yF5ZiBjwGJu8UbGjXGHuZNiKK9jBB2q3P2OSiPw1hK/xyhinmjje
-	 RyB9cV8YzQ1xmjjzsmlJP9hxvcb3uHMD2tv4+oGZS2x3t1DLom+VehiT2xXwSdYpOv+XV
-	 QuM4T6rTIuGh0YkAt9r2HveOCGRYqQvEvEKLo3zPBp99cccBJgty4X802AWqrgbQqLw==
+	bh=/SFWV/EtRetYWrNnpNEH7FnHanF0b3HWMkqbEX1G0pI=;
+	b=O0eLddzbz/CJqP7wIb7+w7bAPO4STUCcnfh0ptS+5AroplpUa8vIoSJnjkRv513cgpyK
+	 sB/83o5kHC5TsoIzy4wP572PcLpEIpQFrzHIvFqHl82Ccg1fNt383jELK9LlE95mw+3ik
+	 hYLpPFbSZDh6h4HRnltJEmEWZVpWSo7rUlGcil9Nf59sWNZIWgvNJ3onAMdJ+rPUsmJ3h
+	 DW1GM3fSUQb42P+vw+puhzkAsAxV/gLjdzPW6NoMnvJy9Al3GL8T6US4CkGmgr3mabh3e
+	 +ga6RJa0FbNcwL7ax3se+Z042tFi5gQtBUgNsaTOCl9z3D/NkNopMxjMX2qmz7u4Nkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX3GZKQz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d97Jt8Pz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A193D606A31D
-	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 19:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350FE606A31D
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 19:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX3GZKQz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453FC1F00936;
-	Mon,  7 Dec 2026 19:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d97Jt8Pz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646FD1F00936;
+	Mon,  7 Dec 2026 19:34:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671685;
-	bh=B408cHTz1bw+W+BgErTHUwFt/bVZLC/akSQq4wmyRYw=;
+	s=k20260515; t=1796672090;
+	bh=/SFWV/EtRetYWrNnpNEH7FnHanF0b3HWMkqbEX1G0pI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GX3GZKQzo1hvgJ9lggo5fnLTtdAwtyxaWEyy/C4NplMcq+3gtpRhhbofMuO2rkUXV
-	 JNpm3fA0EaA/g6Xry4n75CERG2P4MqfT+HEQudWClqRZ99GStNzokZ8qsEoorQoPSN
-	 v7vjhkp9FHXFWHjWTeyht/oXd3goXa8cZR8eGmtfLdjwLIeIYmapqYBYVODSk/rqdC
-	 murzXFtqKS33acUxLo/+b7XGW5Pp+ALxCE+YXG27U+m5Natpq11g1euSNX9CznsnxG
-	 o1hTbZD2Ul8ldE3DfEa26C4LlMuygJuINLcg3/0Y/gat8MGG8KFvsCzbzpwCsMqT94
-	 9+HPyRzC9OphA==
-Message-ID: <sashiko-outbox-254883@kernel.org>
+	b=d97Jt8PzI374aA+MIVvbJczfjQrH0qZFvAveMk4yztJjwYG/vXNjWx+3hRuEtozLA
+	 rmvkdCVq+S2X6iO+o0G0peuhK3IqeA1jkbXefidVGb6VFgMnW3PJ7DGnBGg3uy1kAi
+	 jnNgZw2Nl0/wEASHQmh+RgdUE5hyDC5/OqVOE08JHfrWtsn1N8aZOrEJDKM3glPzBN
+	 CXgkdMp2lPBBfHry4z0KP+bHhZjyYVi76314bFR/gcbVcLcUtvIlVQu58hsg6TPiJa
+	 DjWuaxqNQ3i2Ni7ezL3FlMvq5qnLtZKns6v/+1ZxW46FJcPliD5kGuHcyFGEX05NeY
+	 toBtgkLlWDsNQ==
+Message-ID: <sashiko-outbox-254898@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/5] KVM: s390: Even more fixes for 7.4
+Subject: Re: [PATCH v2 3/8] s390/kexec: Pass crashkernel CMA ranges to the
+ kdump kernel
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207170946.56593-1-imbrenda@linux.ibm.com>
-References: <20261207170946.56593-1-imbrenda@linux.ibm.com>
+To: "Mikhail Zaslonko" <zaslonko@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>
+Cc: "Ilya Leoshkevich" <iii@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Dave Young" <ruirui.yang@linux.dev>, "Jiri
+ Bohac" <jbohac@suse.cz>, "Jonathan Corbet" <corbet@lwn.net>, "Usama Arif" <usama.arif@linux.dev>, linux-s390@vger.kernel.org, kexec@lists.infradead.org
+In-Reply-To: <20261207175424.3406224-4-zaslonko@linux.ibm.com>
+References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+ <20261207175424.3406224-4-zaslonko@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:28:04 +0000
+Date: Mon, 07 Dec 2026 19:34:48 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,8 +66,37 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has reviewed this 5-patch series and found no issues.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] s390/kexec: commit message cites deprecated
+  kexec_crash_cma_ranges sysfs path
+--
+
+commit eeee3c24e40da9cf1561a3882a4aa086c1e49404
+Author: Mikhail Zaslonko <zaslonko@linux.ibm.com>
+
+s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
+
+This commit stores sorted crashkernel CMA ranges in the kdump kernel
+parmarea during kexec_file_load().
+
+> The kdump kernel expects the ranges in ascending order. The generic code
+> does not guarantee that, as reused hugetlb CMA ranges are added before
+> dedicated ones. Sort a copy of the ranges, so the order in
+> /sys/kernel/kexec_crash_cma_ranges does not change.
+>
+> For kexec_load(), kexec-tools would have to fill in the ranges. It can
+> read them from /sys/kernel/kexec_crash_cma_ranges and has to sort them.
+
+[Severity: Low]
+Should this reference /sys/kernel/kexec/crash_cma_ranges instead of
+/sys/kernel/kexec_crash_cma_ranges?
+
+Documentation/ABI/obsolete/sysfs-kernel-kexec-kdump marks
+/sys/kernel/kexec_crash_cma_ranges obsolete (for removal after 2028),
+and kernel/kexec_core.c only creates it as a compatibility symlink.
+Pointing kexec-tools at the current path avoids relying on it.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207170946.5659=
-3-1-imbrenda@linux.ibm.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207175424.3406=
+224-1-zaslonko@linux.ibm.com?part=3D3
