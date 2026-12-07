@@ -1,84 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660407;
-	b=0s/Gq1XVCmeJHDXB/bZsTBFSeSKOCqO9ORT7EkWcEj8V81ibPOw51uhQhSs2x02t4LS1
-	 90SM5kcoDDzPLySU/otD4ueDlkWxAKHbDjtMrkLOrr3KLJXHY02GgbUxip2UgXomh20Fy
-	 TmL7gcuQHklwxoWlYllmKnbZY2NNGfj4KtIgOqPfcDxDdWlT922jEew6RVZgCzdoOgQnl
-	 7V8eVXUVIGitjCgjrutVwlWpeL6Y4wH/8P/SLDjZWxDantSRT4LXmAtRnuB081kIGdYz1
-	 487mlrgatN5EOVuSrGGcVBOVCCSsHCeSZCHK3q6W356LBGRv5uZyR5MYRDXYlYiwsuA==
+	t=1796660517;
+	b=RurEnYWuAREGuWGrFUaNb2uXcVd78i+iRc6pqTV47GoPfbDacUF65vdNrymnD/zpi+3M
+	 MR6H9AevcHIzlww0VjBauy2KNq1bYE3P1L5KlBVZ90w64THkMW7kwGyA4BSGP6Qmpghi/
+	 TljH7dX23+dekcBNhBX0PStsTNJaSQju3oKBnBSO4EAHGOJOvz6/9hUWmpNBIItgtrmZt
+	 dqb2QBuO3aVjqmGcri9ecxWDX/oDrQjedcrQbY4dc9xck/uw8N9ml1R4o245XsHnQntX1
+	 9bQawoQDwyzaY+0EeQ/HRgtJgLEja/29Fvo78QYahbgpsBjsJ9GNEz+4VVJIcx9zTWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=;
-	b=D4beYMATucVnlpvk9ozuTGw3rickE8nR6oauc2U10dddGcONv5XbkQYtGyIcLwQdkJJo
-	 IU2q5fFL6pV/v/vXr3vCLw8MxWEpjGuljNKENZyRy7Iyd/fg3gSuC2B4xWLS4hxEQxuwC
-	 AYSNOVfri64yBg+kZmPAn8g1cmteJZgQMPMSiZTUgc+PQX0J2K986tPkMT+W7vHrRopoO
-	 Sbcfl9bXiRC4li9crexnMak/OviFTGkQkwOQWIQUnuxZYuEMssUioOiXYZPbwrEcuQRV7
-	 QPmp+litIA30Bn6Qlx3kLfTKKSvqTsBl6WrcJ+P+9aGtygUUwYXMBj1amP4qWOvsADw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660517;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=CKp+bd1Bw3ItenZFegbCw/2YVAkdyFuYfgjeSGYfT3w=;
+	b=ZjZz+MSRGVkkAtXfuoImZrg6KwrN8pFwN1lwhYK4y97Lw0hTIGWCCCvk240jInjhQtS7
+	 afvPU34TfRtAmZBNbjOfYuLTtjeJoqPU6JDGUaY1urFAUBxmi8mMr4/5LPL3+bzT14OG6
+	 p1HaJTVlOqLETcHfXg0aEDH8rJb6wsPdvs+ktIScwYYXzSQDhVKX1zlhb/GUo8pMbGPk4
+	 Cs6mYrfFoGpSnrY6hH9oNiHMk5BFioU4GGjybimm2BEqtDS7yzpjPcCZ/3uHT7UEToFfV
+	 xNJc7csGkWEiw2cmn/yC5A9+2zE4CTVtt1Bq0LfSEoe3Kcfdf5xqFRj2Ze+EJHvYRVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdl9vbB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbb+stGw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4C0606A31F;
-	Mon,  7 Dec 2026 16:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F001606A32D
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 16:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdl9vbB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B641F00936;
-	Mon,  7 Dec 2026 16:19:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbb+stGw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9DE1F00A10;
+	Mon,  7 Dec 2026 16:21:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660406;
-	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cqdl9vbBzFSQxPtC35R0a5AGD0rWhNVfCkpVCb70WpwzzOMuyuolW8ifDR5cCIFjT
-	 PvUqu8a+6ac4yACDz3EBUA9tapOIsDvCq6XV9LD1q2IGu3vA8hN/Tt1z1I+q37tDzE
-	 OgtzdpkVxrKW5w5RkkOvtKvqccQScV2shK1w5JAlsXLbft4EmPqONDu5eV6KD7nIc7
-	 9pW5zHvKYwsfJvqAl85EzMSrjv1+u9H37zQdp2e/xL1l+H6EFAkPIiVzzfNhFwDnJt
-	 xt7hIp9AUM5zfzcKW9Bd9TZgv3/0jsJl8sAvhjC7ojdqpbQCcu3nhu8kINu5/AvvmS
-	 2qt4HV0Avk2VA==
-Date: Mon, 7 Dec 2026 18:19:50 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linux-mm@kvack.org,
-	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axbcpoFlFd0Rrliv@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
- <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
- <axasUJOknSdOWZfc@kernel.org>
- <20261207154905.27838Ecc-hca@linux.ibm.com>
+	s=k20260515; t=1796660517;
+	bh=CKp+bd1Bw3ItenZFegbCw/2YVAkdyFuYfgjeSGYfT3w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Kbb+stGwUhY3UQIzH+7bxcyNSREro4GMbz40oOgO4LLP9aHWRp/DWj0iE5f+UPayV
+	 RRI+Q1zQteQPVLe+tshRgst7cfHCYHoc2x1ePdH7zTq17Yv8NKTRgOzYPGhfxYugAk
+	 Bdiok8dEp+V6I1hfXF6qXq/MAudiXqAvWplt1lNFT5+qvufZo3cZicjfZPmBqayMTU
+	 SoB570KxLVlQWGMxf4bDOx6d4UxT4WKvRml+9oWLchuZB7x2Ko0YVv0QcefAI9NZO9
+	 vKqGlImCPbF+lCxDTYH9fE53MB8XsZSa3esHPznBMcTc/z4f0f4mMe9+LUf7c45HcU
+	 qrfgmrX/yg53w==
+Message-ID: <sashiko-outbox-254457@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 02/19] s390/mm: Avoid __va() and __pa() round-trip in
+ pmd_pfn() and pud_pfn()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Heiko Carstens" <hca@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261207150127.1701117-3-hca@linux.ibm.com>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-3-hca@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:21:56 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -87,29 +61,37 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154905.27838Ecc-hca@linux.ibm.com>
 
-On Mon, Dec 07, 2026 at 04:49:05PM +0100, Heiko Carstens wrote:
-> On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:
-> > On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
-> > > RISCV names it set_memory_rw_nx() not set_memory_rwnx().
-> > 
-> > True, but the essence is the same :)
-> > And I like RISCV name better.
-> 
-> s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
-> would have been named set_memory_ro_x().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] s390/mm: missing Fixes trailer for pmd_pfn() and pud_pfn() bug
+  fix
+--
 
-> But maybe it is only me who sees some inconsisteny here :)
+commit 7e3b752c768388802dd1d8601106868a4980c20a
+Author: Heiko Carstens <hca@linux.ibm.com>
 
-It's inconsistent indeed, but unlike rwnx, rox can be pronounced as a
-single syllable :) 
+> s390/mm: Avoid __va() and __pa() round-trip in pmd_pfn() and pud_pfn()
+>
+> pmd_pfn() and pud_pfn() convert the physical address from the table entry
+> into a kernel virtual address via __va(), and then back to physical via
+> __pa().
+>
+> For non-RAM physical addresses (such as PCI MIO addresses), __pa() treats
+> the address as belonging to the kernel image and computes a corrupted
+> physical address.
+>
+> Align pmd_pfn() and pud_pfn() with pgd_pfn(), p4d_pfn(), and pte_pfn() by
+> masking the origin bits and shifting directly.
+>
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 
-Do we want to vote? :)
+[Severity: Low]
+This looks like a bug fix for the __va()/__pa() round-trip in pmd_pfn()
+and pud_pfn().  Should this include:
 
--- 
-Sincerely yours,
-Mike.
+  Fixes: 86c827b39ebb ("s390/mm: make pXd_deref() macros return a pointer")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207150127.1701=
+117-1-hca@linux.ibm.com?part=3D2
