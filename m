@@ -1,62 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672090;
-	b=riPNmI6TgLcEMbTwhRx69teahEbrBt1+PM6U0HgZB38Owrw5VAuCsNS/gkhq2Sj46XyJ
-	 DHgKDTw1PC1Ut+VLHFzJ8I03ZTBg49rdjIJHJlG9WWfedTh06WZVKrc7wR1BIUR8+vjQo
-	 iOqRmjxuTksoZYERAzSzcRcsSjORdQ9/cYu4lIkyW/o3PQ20xKlr11K3MOKqLYN0qO1ef
-	 Fm+7DePZyAxh8OrHkxPA1WMosvyy2ekOevELQykqR++a6SnPWvs3y+3grwaKckErzN5zw
-	 UJsGQ/T8GdbjyMujrXwudeyhnkNH6ecBicZXUFFmd1FBORB3CIIWDv186Kyro4vAPPQ==
+	t=1796673045;
+	b=vPg3NA+fZmDvN0+AOc5uRH62t9I0u6KANH6HFa5wX5tAq0iW4mh7Y2RuDYl0axWIeBNs
+	 2M+mk6uTSrQaIrQLNkWxmOEoQBG4NjSdMym/cBFByqOoe2vHMJxc7exCjU1fi6EdX3lFB
+	 /7UqD1+p3Bh4z3AeBV6zsYENg1gxC2Si78LE6X4zc8Lucyfd+VFcr9mp1Qu3YeloNkuVK
+	 Kg3IWyqTkSPu2ZqPU9DpY5pt1s4T76r04rGz3TD9Cj6iLzbMxWIdLRRrTrrfTRO0w31DA
+	 2MSNaToDlZYNe5ouV2p0j4NjwLSrOfXavW+3spx9zr3essoxHSQ3LegXXYdlAOs71Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672090;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/SFWV/EtRetYWrNnpNEH7FnHanF0b3HWMkqbEX1G0pI=;
-	b=O0eLddzbz/CJqP7wIb7+w7bAPO4STUCcnfh0ptS+5AroplpUa8vIoSJnjkRv513cgpyK
-	 sB/83o5kHC5TsoIzy4wP572PcLpEIpQFrzHIvFqHl82Ccg1fNt383jELK9LlE95mw+3ik
-	 hYLpPFbSZDh6h4HRnltJEmEWZVpWSo7rUlGcil9Nf59sWNZIWgvNJ3onAMdJ+rPUsmJ3h
-	 DW1GM3fSUQb42P+vw+puhzkAsAxV/gLjdzPW6NoMnvJy9Al3GL8T6US4CkGmgr3mabh3e
-	 +ga6RJa0FbNcwL7ax3se+Z042tFi5gQtBUgNsaTOCl9z3D/NkNopMxjMX2qmz7u4Nkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+	b=Ho3ElooFI01ym2iwZVuCBoiPxaQjoYvgnFtchQYdgSE+6RM12Q/qXk3rBiVhpSn9Ssvd
+	 Wo55YpRt/iMpLDGSwmU0QEtMvno/9ODAhk3Bge8mGStqVAIrnSWpopTgek9xiWoZ9HjeE
+	 z/FVCrze0WDhujlKVzGp6c7Z8absukVHjyN3z/VdZ5ylHCyNjjMJrXSqc2HJC2irXRRCR
+	 1PBTbbz2VOXO5nguWatQTmmaQh+B7SX/EC0Oz94wDpF00lElWGZ15WlHFTrNwvklIov7F
+	 frOyuvzjw2rQsS28jYHE4JNrSAYvofrRAQ1RIFb4Tjqvt9MSeZ8f26zoeMkEMxbEl2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d97Jt8Pz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350FE606A31D
-	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 19:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6E9606A31D
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 19:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d97Jt8Pz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646FD1F00936;
-	Mon,  7 Dec 2026 19:34:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672090;
-	bh=/SFWV/EtRetYWrNnpNEH7FnHanF0b3HWMkqbEX1G0pI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d97Jt8PzI374aA+MIVvbJczfjQrH0qZFvAveMk4yztJjwYG/vXNjWx+3hRuEtozLA
-	 rmvkdCVq+S2X6iO+o0G0peuhK3IqeA1jkbXefidVGb6VFgMnW3PJ7DGnBGg3uy1kAi
-	 jnNgZw2Nl0/wEASHQmh+RgdUE5hyDC5/OqVOE08JHfrWtsn1N8aZOrEJDKM3glPzBN
-	 CXgkdMp2lPBBfHry4z0KP+bHhZjyYVi76314bFR/gcbVcLcUtvIlVQu58hsg6TPiJa
-	 DjWuaxqNQ3i2Ni7ezL3FlMvq5qnLtZKns6v/+1ZxW46FJcPliD5kGuHcyFGEX05NeY
-	 toBtgkLlWDsNQ==
-Message-ID: <sashiko-outbox-254898@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/8] s390/kexec: Pass crashkernel CMA ranges to the
- kdump kernel
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mikhail Zaslonko" <zaslonko@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>
-Cc: "Ilya Leoshkevich" <iii@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
- Yadav" <pratyush@kernel.org>, "Dave Young" <ruirui.yang@linux.dev>, "Jiri
- Bohac" <jbohac@suse.cz>, "Jonathan Corbet" <corbet@lwn.net>, "Usama Arif" <usama.arif@linux.dev>, linux-s390@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261207175424.3406224-4-zaslonko@linux.ibm.com>
-References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
- <20261207175424.3406224-4-zaslonko@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:34:48 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6Z+QMTn
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94961b68685so334117185a.3
+        for <linux-s390@vger.kernel.org>; Mon, 07 Dec 2026 11:50:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796673044; x=1797277844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+        b=I6Z+QMTnFpN0qrj497qBDa5qfRJS8cP5Wpa4Ghx+sbrXWv5cDDfPZBmARYzzpi12ON
+         D1pusOZConLXQVNc76pfNrbs6gO0/p9zNJDNwWuPt4Sj9d89rS5vpYtTr/E2Z2hzgEL9
+         VERUVeLqM6HHmsoHq4Tp5RRthhQDjsAMwgCJuNAPto5MV8fjkiowOx8OlfJGDgWquQYF
+         /Zfrx9bE8YhWdS4RJM0oiruf/B+lO222slLSX5pKiF2teVQITG0WJUmVm/uhfr8eG6EQ
+         fWiiEJsNFiEoKKOSekq92ONTQt2kMRJAxjz5+LGndSGfPMYkruAG3CeRay1O/GFOWTwB
+         DEcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796673044; x=1797277844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RbdX7tD51oKiojYgFZspGtelfGwA+/qbLT671zSZH6I=;
+        b=sWZTFcMn6CtNLHLJlB4+kxo+g2rCkgyzbiKFmJZFKE466e4d+V76pFYYTZZ8je40ZF
+         B+Kk+0Qsh+7hmGsktBN5aO6P6p+LXvBZCVhYV7OZicEzuGYa+Gw1EEOfdrSWy5NkcoCc
+         rJxHKT82add6M+RmoC282qnLPieR7GOv57GDXjjMg6F08IXj9lBo1v2BczQhlh1zO4Ed
+         tCa6p52T9ea5vM0MbchrutH/FvDUaaGSyTIJUXnVVgsKj1aAztIVvGHQrYfBEbj7+yrx
+         1ccHDpbQv8WvvrZNK9RTpo3oct04DoEL/WzHXw1Zfm/hUi5cxzu+PiDZRCFqq0xqh7Wq
+         5AsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEh3i/1qXkWxUkCNwyL/ZAuQ80HtU3RP6d17EGYB8lJDdrifxMp2lLVo06JbfUAuHudMI8eSc/sVikG@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TGG1K9SJgrJ9F+snu5oMaBufd32MUw1ZPJcUhD7a1CDYrkxRa
+	SlRatu+kjyrZdr581r7ofoqY24cPCZamJK4fBvgfo1VnY/6h21HNwdBz
+X-Gm-Gg: AZFdTZfxegvLpfCVR45XcpSxmkZpy/fw0LPXolE+WkeIyzqpWSgdeJh9oA5G1hKXsZx
+	FOVHv+nThuSi+8ZpQaHt8We/qMxAA6v6K+wEcS7xVGjg1SGE5WjpwdzOsyrbbXoI/dHzeuwBTv4
+	phA5l/wFLGEdJ6J++ZKpBNbzg3jrEzDcmD0wWj25bVzGO3D4DBTGd+wy4imj/1Yv9U3ADGEFAar
+	tV9UfurnZo2skIKM1J3AMDhU65AZfR/jiDu2ibcED6Ymvqk8hfL280Ubvs+TjglPevPayD/9v7W
+	ndcfkR6CR/4A74UR2a86XdclSCeNzUHCLfCsHglORHhiUSdeahsqH307qiQfF5GK9gGktdMiFe5
+	1kzuDRAOQ3DuOxmsLnyEWS+hxZWcoGdHl7JGL76ZaGAh/BaYV2vaHw8EItIhAEJeZKKwaMVMraX
+	tJ6apai75oDhel4eg2DL5IeGl9OyxnoWJyNoIWJYFn3LmF4ujnfwt+d+AwnUuxuJ2s6nhNiy83K
+	DjBxPhA/sD0NaZlwNmRzpmNs/7pkUUaJxHQh74YX7wFJKkSZ2NDt1nswoKLLPxMwUD3J6zb/dyk
+	cPlkGRu7HK5pXIJFVVSARt9yri0CyISlejc/kG1xobKlcl2tav2dOYptwCGgNZG8HIzXh4DsFaW
+	Ex3P8zsXFuQbpZpulNGfSzDomo+p2EZDTLAN+KQ==
+X-Received: by 2002:a05:620a:a209:b0:94a:a844:6481 with SMTP id af79cd13be357-94aa8446542mr493712785a.26.1796673043545;
+        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f51b655sm1001366585a.40.2026.12.07.11.50.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 11:50:43 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	x86@kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2 0/3] rethook: link the node before replacing the return address
+Date: Mon,  7 Dec 2026 11:50:35 -0800
+Message-Id: <20261207195038.15302-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -65,38 +111,72 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] s390/kexec: commit message cites deprecated
-  kexec_crash_cma_ranges sysfs path
---
+rethook_hook() replaces the return address of the probed function with
+arch_rethook_trampoline before the node that holds the real address is
+on current->rethooks.  A stack unwinder that runs in between, from an
+interrupt or an NMI, finds the trampoline address but no node for it,
+and the stack trace ends at the probed function.
 
-commit eeee3c24e40da9cf1561a3882a4aa086c1e49404
-Author: Mikhail Zaslonko <zaslonko@linux.ibm.com>
+Version 1 linked the node first, with placeholder values in it.  Masami
+Hiramatsu asked for a cleaner order [1]: save the real return address
+in the node, link the node with ordered stores, and only then replace
+the return address.  This version does that:
 
-s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
+  Patch 1 adds __llist_add_ordered() to llist.h.
+  Patch 2 moves the store of the trampoline address out of
+          arch_rethook_prepare() into a new arch_rethook_set_return(),
+          on the five architectures that have rethook.  No change in
+          behaviour.
+  Patch 3 is the fix: prepare the node, link it, set the return
+          address.
 
-This commit stores sorted crashkernel CMA ranges in the kdump kernel
-parmarea during kexec_file_load().
+Testing, on v7.4-rc5 without and with the series:
 
-> The kdump kernel expects the ranges in ascending order. The generic code
-> does not guarantee that, as reused hugetlb CMA ranges are added before
-> dedicated ones. Sort a copy of the ranges, so the order in
-> /sys/kernel/kexec_crash_cma_ranges does not change.
->
-> For kexec_load(), kexec-tools would have to fill in the ranges. It can
-> read them from /sys/kernel/kexec_crash_cma_ranges and has to sort them.
+x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+by a cycles perf event for 60 seconds.  Chains cut short in
+rethook_hook(): 214 of 59777 without the series, 356 of 53630 with
+patches 1 and 2, 0 of 54696 with all three.  The kprobes KUnit test
+and the kprobe, dynevent and ftrace selftests give the same results
+without and with the series.  A KASAN and lockdep kernel with the
+series reports nothing under the same load.
 
-[Severity: Low]
-Should this reference /sys/kernel/kexec/crash_cma_ranges instead of
-/sys/kernel/kexec_crash_cma_ranges?
+riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+(TCG).  The kprobes KUnit test passes without and with the series.
 
-Documentation/ABI/obsolete/sysfs-kernel-kexec-kdump marks
-/sys/kernel/kexec_crash_cma_ranges obsolete (for removal after 2028),
-and kernel/kexec_core.c only creates it as a compatibility symlink.
-Pointing kexec-tools at the current path avoids relying on it.
+loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+QEMU that I have.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207175424.3406=
-224-1-zaslonko@linux.ibm.com?part=3D3
+Changes in v2:
+- New approach, as suggested by Masami Hiramatsu.  The placeholder
+  values of v1 are gone, and the stores are ordered with WRITE_ONCE()
+  and barrier(), which the Sashiko review of v1 had asked for.
+- Patches 1 and 2 are new.
+
+v1: https://lore.kernel.org/r/20261127184037.71903-1-evanfengff@gmail.com
+[1] https://lore.kernel.org/r/undine-1796530688909648146-b5c7d6691b4b3d6f@undined.local
+
+Found and written with the help of an AI coding assistant.
+
+Yifan Feng (3):
+  llist: add __llist_add_ordered()
+  rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+  rethook: link the node before replacing the return address
+
+ arch/loongarch/kernel/rethook.c    |  8 ++++++--
+ arch/powerpc/kernel/rethook.c      |  8 ++++++--
+ arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+ arch/s390/kernel/rethook.c         |  8 ++++++--
+ arch/x86/kernel/rethook.c          | 10 ++++++++--
+ include/linux/llist.h              |  8 ++++++++
+ include/linux/rethook.h            |  1 +
+ kernel/trace/rethook.c             |  3 ++-
+ 8 files changed, 44 insertions(+), 11 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.39.3 (Apple Git-146)
+
