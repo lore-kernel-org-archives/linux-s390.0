@@ -1,57 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584223;
-	b=wERN4dAqNA4zJLhE4S72KkvvnBq9aaVsMIUfo1x+sBEPUx5v2fwSUt2T8qDl7nptOoLQ
-	 FcYMhWn8nCgMsy40mCquLW/6gwKSDchiGB2RJpO/S1532MeYzkVxQsHDM0Yk9eFw2ht1q
-	 qu1sXQ2Oo2vl16MKQZ66fz42hgpMR0VEu5Q5PBvtMvb4LLg4AQ6IrZ3G/WZOWCwBNcIvG
-	 6img5BPFfQZBubZM335UUKlZLGVT3DhEw0iPugyyz9DH3ep0fZRPmqV8BY6svmYUuTYeq
-	 SOAmQd8PxOCGZOU4krMNMT/u6pQZNfPI0kaixmjGAYiu7oOR6po9IsChhcwLbQIqz2Q==
+	t=1796606067;
+	b=nLjxmoNxoGwN8rsL6z+ps18RvMkyQDfajluVq70NhcX/vBBZHz25+6qYj6M//DynnQ1L
+	 OYtv2NsfNzENKi7qaRhe3MCp9Pb+80yC1BbegfYvgybAaQVrweEiksVwSR+YWw58aCo4f
+	 BHzOQd3e+LDFOgBGPfnLwCMVOI6yyEFcdBjGDpXvlj2ejLq4vf+LjCxkf/dG9zLPRpQcY
+	 WcUjX0SZPke+kBqi1mSueFbXJozjzTr5uNZPlr00joRDCftT9nGoOFtbt598m0mHjSZo2
+	 QpORxvQz+xC5YL3htohPko3lWgfUPMxSB1dnjgrq1+e3NCSUo0f/xmDrdfveSnz2PUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584223;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Fw84M0/vIzkqOG5p4XvV0Bu3Cms85IT0oIhuflnY16U=;
-	b=Ngh6Qb3zg4WMxU5kGfklA8HRUr2MlCKPqAr9CfoVOvzW0Qs6PQw75MZVhJMMCFQJpCmm
-	 Wtpl2TIWLML6oZ77QvYnrYkL+Q1JkXl7WMh0PSmvfL1PWoItg6J6GmJFzneK0sfmtKNVO
-	 c9fQtWerDF2SaUsXTmH9sABXGl9rSt0U2ZwWw6V0BfZpGPQ5lcG6vIiSF8THelQdE/E15
-	 J8CLdRFu95Vn2iMbneablnHweDr5anzleXcI0YdB420tUhWRaezbLXIq7SQH0U9MxgvZU
-	 P70S+TpXksn8Q2WBiS/NMjto0bY9nQ2MybL/SGQGmZ6F+DVTkU+LB40YlEc3EyovUFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606067;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+	b=xnffPXlAgdn9G8x/lHbgSx/f0nWTfp4jysvWZeI3XHs+ZO5FVQEhzg3jZURs2+1+kOR8
+	 ipCYee5O5Y4CdIkRDz+6zV+hYKKMZFezjeALqeftvN+7JQv1CWEqWBfP5fEnFUHV1DWxe
+	 dTHD8m1p0fwr8l/tf5NZkobpvl7ylqWMMRsjuwtAdNWpJ08zyRKWrxbng8OWxnRr+iShQ
+	 zKNp25EKjflpJHiC8tAUNYQSkkn0iH3lF/FNlDsQqo9KgblXf39yLAmP0uZq/STW5ZsBf
+	 HL6QZUn9XqGoolvVfYw3OT58eYCzg3SXRbwK+K8pniGGZwSWhPM42CGlSx43jBU+oyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Va/49pMF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="QuBUKe/e";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370C5606A31F
-	for <linux-s390@vger.kernel.org>; Sun,  6 Dec 2026 19:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37258606A682
+	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 01:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37258606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Va/49pMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40DA1F0092B;
-	Sun,  6 Dec 2026 19:10:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796584223;
-	bh=Fw84M0/vIzkqOG5p4XvV0Bu3Cms85IT0oIhuflnY16U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Va/49pMF9vP50k+u1+iypA3FSGLorzvv+HG8UcgNPXTQdPYK+7FwTlwupo9QYbHHR
-	 9F37/eLgYrZcw/24mziDC7tWKvucy0RtTrMJnlSVTsgmRsW2MJ0xyLQXwxm/pByZap
-	 +hq9G4EGWdzm0vhnP4qGCGrgGCjKqX6DdsfqmnJ4cxig3DCq8dBYZ5WS+cIKTxylzB
-	 Rbul9K5TgDltrIDS5opRzvCURM1OjOr0NWavMhtCH91E3JxmIV3ksyZoirPDdBbYJs
-	 p/4wRQDmuNAUE0iqzc8zUcleudyvGJc0tZwQSYd72nJ+moU8HT2Ahs6j06skKL5U4B
-	 4uYEWDuDKYkeg==
-Message-ID: <sashiko-outbox-252757@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 00/20] s390/mm: Large kernel mappings for vmalloc and
- execmem ROX cache
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Heiko Carstens" <hca@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261206182850.1758673-1-hca@linux.ibm.com>
-References: <20261206182850.1758673-1-hca@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:10:22 +0000
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QuBUKe/e
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3866a784546so3910764eec.0
+        for <linux-s390@vger.kernel.org>; Sun, 06 Dec 2026 17:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796606066; x=1797210866; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=QuBUKe/eXrTIEL472se0+2cMsTawVl7QwWVb55VUBPONvlJ7CX1HBYFsWQ+AIh3hf4
+         J6z+qtK/e1WV/8ATkpE7GRAFyfrqMC24OtlLep5iqiXNKbrcHBCmrPc5E1ByOnwz4KG2
+         9ylC7iThCOcN2157tzXGLtAQSnmvy/1oUUXXY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796606066; x=1797210866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=ifff/cdUT5vInPsf9xe4zkxYrRaf7Pbcc6CbXJTuOZFVEEyoBoGi8uMwH7o+pzS6cZ
+         /m6pNjKiu0NZcMVQel7LLgNTLHjCwpf/AQ8qAN98ogVt055olwoeSpDdwT7HqlsRUE+F
+         qsQEMfCGOwXfhg0HXM7EQzYYTRZrnQxR1uuzdRk5ruIjIuk8C02+pfCgO+tOrxB46c/s
+         DK1K0fVW/m6CIFU9H2C2Q8spNdkqv2O6SxZUzkMAwpJ/pp5idrGrWQCuvpvPelLlLNBq
+         EkSso9OOGlCPErFxZtQgztwbHLjn6WyBhrBSc+85uOOwwQRAthQeGz8JsudduFO1A5li
+         iztw==
+X-Forwarded-Encrypted: i=1; AL+hErGv9/VQb9iRTChrqesChGs/Gx0DmgxxMcKx6Mx2j+KRI6ovGJHsaeAyf2vY4MnFprS3IAyxIVTDezaO@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLUWJgIxzyOkMk2lj/YWZdeGIBwZLmw5e1DLZ7CsTTg0s9szmQ
+	ADShN5IiVvUgYAxmN2bHHKSTlGTzgdvZ4zVsW5ybP7uAHHgzG9/Ah5e6h8LjsS2z0Q==
+X-Gm-Gg: AZFdTZcoYu4YkC42Od5MmN8SL50gpdzfg5w67EzJfqzxH+8tyasOjjAeVhv8q8lA7Kt
+	wwyR2PU236yhNTdoZfPtkN6oybMCPP2bHAyzOC+fxBBr35s6vuq4I/7TC4nBj6XtTBscqpVC1ah
+	GCkO4clW+nQ9xI7OY5hGNHK74ZlcnpJDwwiuplidIAIi5E5tzDOF/OmkLxUVysQFE3AEShX7yK+
+	u3nnaE90+F5kBy2z3Grch3c7Qi6IiCUJVxv1cNpEjbge/5cPiMsNFufUy69p0WZZDNVIz/oqh9I
+	Mr1QEEyqVtIE0kau9lN8fKJYpRSqGMk2wu+YLg/RAA7XxVLMLzBFuwOC/G2XW9d7EOF7obYaTjY
+	d+aVFxIiy1EHtyQpX2VhrxMa4hBppe8DElTVx8/k2lNr7Xs/SCzGeToQ2fY/EvAUvSs0j3S8OFI
+	yU+wWzJNoJAAY5MOgauM2w+XNkLfR5ivd427qbQfD68BCioANalJdIIiaiek7TZShkG8D4P2OqN
+	S78PUkWiXMOE27nNJY2856X69/KJR3dsQBgjxakE3/mQidNzdboWApZRInS84esou1Uco+RBBHH
+	4SceJQxfRgqUsMWcKoVtV6DTQw1CJW/vdsuWWDVFEpa5fVm3dqY0noIGolDScVXIEY1j4yZlsSX
+	frJF0C4s998nNWg==
+X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr9035367eec.25.1796606066300;
+        Sun, 06 Dec 2026 17:14:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm55257609eec.10.2026.12.06.17.14.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:14:25 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:14:16 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, 
+	Magnus Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axYIOrW13VTnj8D3@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+ <axDTLreo7yRoRPrp@google.com>
+ <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -60,28 +118,15 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 
-Sashiko has finished reviewing this 20-patch series:
+Hello Michal,
 
-- Patches 3-6, 9, 11-15, and 17-19: no issues found.
-- Patch 1 ("s390/module: Skip ftrace trampolines allocation for..."): 1
-  potential issue (1 Low)
-- Patch 2 ("s390/vmem: Check return value of split_pud_page() in..."): 2
-  potential issues (2 Medium)
-- Patch 7 ("s390/mm: Serialize kernel page table changes with in..."): 3
-  potential issues (3 Low)
-- Patch 8 ("s390/vmem: Use generic page table allocators for vme..."): 1
-  potential issue (1 Low)
-- Patch 10 ("s390/mm: Implement HAVE_ARCH_HUGE_VMALLOC"): 1 potential
-  issue (1 Medium)
-- Patch 16 ("s390/pageattr: Collapse kernel mappings after changi..."):
-  1 potential issue (1 Medium)
-- Patch 20 ("s390/execmem: Select ARCH_HAS_EXECMEM_ROX"): 1 potential
-  issue (1 Medium)
+On (26/12/03 15:25), Michal Wilczynski wrote:
+[..]
+> Or I can drop the patch and pass the levels through unchanged.
 
-Detailed reviews have been sent as separate replies to patches 1, 2, 7,
-8, 10, 16, and 20.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182850.1758=
-673-1-hca@linux.ibm.com
+Let's do that?
