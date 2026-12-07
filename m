@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660517;
-	b=RurEnYWuAREGuWGrFUaNb2uXcVd78i+iRc6pqTV47GoPfbDacUF65vdNrymnD/zpi+3M
-	 MR6H9AevcHIzlww0VjBauy2KNq1bYE3P1L5KlBVZ90w64THkMW7kwGyA4BSGP6Qmpghi/
-	 TljH7dX23+dekcBNhBX0PStsTNJaSQju3oKBnBSO4EAHGOJOvz6/9hUWmpNBIItgtrmZt
-	 dqb2QBuO3aVjqmGcri9ecxWDX/oDrQjedcrQbY4dc9xck/uw8N9ml1R4o245XsHnQntX1
-	 9bQawoQDwyzaY+0EeQ/HRgtJgLEja/29Fvo78QYahbgpsBjsJ9GNEz+4VVJIcx9zTWg==
+	t=1796661446;
+	b=m4YQaBKKE4QPQVkoYpRAmHs6SoYu4XmKLQ4LeUeNSyQa059UtAs3RjFKeqR+xfEwnykk
+	 Eho6z+CUsS3EZSmF+FlGpc9wSj370Tgprxg2VP7nT6W6BqSYBwh5/y5HhVDwrrcKJaN/4
+	 ik2lKe4J1NM3v8pOh7bgDIAQnNp0okERh0dtsWkXWTn1ddcBR3wo234smjCZkLIt5CSwf
+	 IKyoP7s+jiWjJpQCvzIwGm82JD1780MNd7VnGRHEx53RZcekWnYXAL+e2SPFLHcYUHw3K
+	 utzCs1Q7Bn31s6wT1g4hFASlnR070McFMAa6kRuTxMWLWL99tb3lwthjpCThjSSPrKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661446;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CKp+bd1Bw3ItenZFegbCw/2YVAkdyFuYfgjeSGYfT3w=;
-	b=ZjZz+MSRGVkkAtXfuoImZrg6KwrN8pFwN1lwhYK4y97Lw0hTIGWCCCvk240jInjhQtS7
-	 afvPU34TfRtAmZBNbjOfYuLTtjeJoqPU6JDGUaY1urFAUBxmi8mMr4/5LPL3+bzT14OG6
-	 p1HaJTVlOqLETcHfXg0aEDH8rJb6wsPdvs+ktIScwYYXzSQDhVKX1zlhb/GUo8pMbGPk4
-	 Cs6mYrfFoGpSnrY6hH9oNiHMk5BFioU4GGjybimm2BEqtDS7yzpjPcCZ/3uHT7UEToFfV
-	 xNJc7csGkWEiw2cmn/yC5A9+2zE4CTVtt1Bq0LfSEoe3Kcfdf5xqFRj2Ze+EJHvYRVg==
+	bh=+8BaQsMp1FvhRaKpiYz7tLxqIAdKAAUxYFobgOxFvoU=;
+	b=HKPt4GltsHPw6HimOxSSchaGuDlB5WVWglp6pOZFIVVIYbfD6AXHX+BUjtclE0KlRDwu
+	 XQhR4OqhhsnJ2e9y2QoFw3uFQtu91ExV5RazpzKCUKZdtZ6Ct5oUPQMZS5IgGw1CZmYqX
+	 foHRxTkbxargNDBYFeXAlHZQH66lXWSFu0Taazsx4iQkQDXYBds0Sovy7xzNx5SihwCjZ
+	 Q0r5hKPuh9sSNKCTiSomDmIG3PJSiDGVDda1HyTPy3YwTOa/NwkgLeoezo3V4xInOQoNY
+	 giEjx1RL/Ean7FaGQ08pHcatpaIj2uWTyWevj6CeWdIISEG7Imwa42FG2CpilB3HbOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbb+stGw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elqvLoFh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F001606A32D
-	for <linux-s390@vger.kernel.org>; Mon,  7 Dec 2026 16:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE83D606A330;
+	Mon,  7 Dec 2026 16:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbb+stGw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9DE1F00A10;
-	Mon,  7 Dec 2026 16:21:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elqvLoFh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487031F0093B;
+	Mon,  7 Dec 2026 16:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660517;
-	bh=CKp+bd1Bw3ItenZFegbCw/2YVAkdyFuYfgjeSGYfT3w=;
+	s=k20260515; t=1796661446;
+	bh=+8BaQsMp1FvhRaKpiYz7tLxqIAdKAAUxYFobgOxFvoU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kbb+stGwUhY3UQIzH+7bxcyNSREro4GMbz40oOgO4LLP9aHWRp/DWj0iE5f+UPayV
-	 RRI+Q1zQteQPVLe+tshRgst7cfHCYHoc2x1ePdH7zTq17Yv8NKTRgOzYPGhfxYugAk
-	 Bdiok8dEp+V6I1hfXF6qXq/MAudiXqAvWplt1lNFT5+qvufZo3cZicjfZPmBqayMTU
-	 SoB570KxLVlQWGMxf4bDOx6d4UxT4WKvRml+9oWLchuZB7x2Ko0YVv0QcefAI9NZO9
-	 vKqGlImCPbF+lCxDTYH9fE53MB8XsZSa3esHPznBMcTc/z4f0f4mMe9+LUf7c45HcU
-	 qrfgmrX/yg53w==
-Message-ID: <sashiko-outbox-254457@kernel.org>
+	b=elqvLoFhe4Ed53zoeO6tra3tHi0L2czYnuYph3CBS2ez9EjfaxKIQr9YApQbg8Oab
+	 YbI7jgabYzNBUjQNza8xGt5xunZiVRcmq6Is7nS28Hj84t4xkS0doOLdLegJ2sNpPs
+	 inZC6Y0v1MmabE0NBhsvFOEN1FE7v3tG+lep9tPQjKZ6rSBhxwjx9wEa4bqrqOMIVO
+	 YoEyBoGrkl9MdLpRR3XtQr1uTHkQhGFtyT1SsbKTyqyW8iQPeTTXZSkcAPJ2Lim7Qy
+	 0USbqn0RvuXDcUn1BMcsRaBRgC1xg7OCzjXnV+P8RMynJtmQzDPUBzncg32KeG3lmg
+	 92gPreTx/r1Fw==
+Message-ID: <sashiko-outbox-254491@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/19] s390/mm: Avoid __va() and __pa() round-trip in
- pmd_pfn() and pud_pfn()
+Subject: Re: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Heiko Carstens" <hca@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207150127.1701117-3-hca@linux.ibm.com>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-3-hca@linux.ibm.com>
+To: "Suyuan Wang" <shyckless@gmail.com>
+Cc: linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
+References: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:21:56 +0000
+Date: Mon, 07 Dec 2026 16:37:25 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,36 +61,32 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] s390/mm: missing Fixes trailer for pmd_pfn() and pud_pfn() bug
-  fix
---
+> From: Wentao Liang <vulab@iscas.ac.cn>
+>=20
+> When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+> smc_ib_get_memory_region() returns -EINVAL with the memory region
+> still allocated and its pointer left in buf_slot->mr[link_idx].
+> The caller only undoes the DMA mapping and frees the SG table, and
+> because buf_desc->is_map_ib[] is set only after this function
+> succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+> MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
+>=20
+> The stale pointer is also harmful: a retry takes the "already done"
+> shortcut and treats a memory region that was never mapped as valid.
+>=20
+> Deregister the memory region and clear the slot before returning.
+>=20
+> Found by code inspection. It has not been seen triggered.
+>=20
+> Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+> Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+> Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 7e3b752c768388802dd1d8601106868a4980c20a
-Author: Heiko Carstens <hca@linux.ibm.com>
-
-> s390/mm: Avoid __va() and __pa() round-trip in pmd_pfn() and pud_pfn()
->
-> pmd_pfn() and pud_pfn() convert the physical address from the table entry
-> into a kernel virtual address via __va(), and then back to physical via
-> __pa().
->
-> For non-RAM physical addresses (such as PCI MIO addresses), __pa() treats
-> the address as belonging to the kernel image and computes a corrupted
-> physical address.
->
-> Align pmd_pfn() and pud_pfn() with pgd_pfn(), p4d_pfn(), and pte_pfn() by
-> masking the origin bits and shifting directly.
->
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-
-[Severity: Low]
-This looks like a bug fix for the __va()/__pa() round-trip in pmd_pfn()
-and pud_pfn().  Should this include:
-
-  Fixes: 86c827b39ebb ("s390/mm: make pXd_deref() macros return a pointer")
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207150127.1701=
-117-1-hca@linux.ibm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-smc-mr-v2-=
+1-84586876eece@gmail.com?part=3D1
