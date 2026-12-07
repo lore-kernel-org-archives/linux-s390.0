@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628111;
-	b=z1m8fjZ8zqUMW0y7ljp6wDfNkpHpy4e1ChfGYoU9B0O/aNQB8NqrgVbpNao5tozJdBev
-	 /dEG5nnwO8LVVSxliV6VU1EKN4xB/onU94n1jKf6vNpJIECUULgPAAAI+5WiWhZsCIbjD
-	 sXgMubvyx8mh7Xoqlo1C6NpvoLc3mUyFV6emqdMJ2hq9McOpPwYt/NQcMcYjIpBEFrmR3
-	 gx8JDDaHTIs+6fFpG79jHq6QRa6WXAgNz9E5llYYzqMgemDKJ5rIxzakWOO9Enl902L6L
-	 wMInCjY1Pgvy8W66UE3ioDiKj8RNbEPVAuyicgGTOGGHlOpRXkdIrplAyhH6NezAKDQ==
+	t=1796628282;
+	b=vo0Cwj86W72nel+TAXGDM1TEUQwXS9QI2YHqfkpYqzkZC3Wwu/Y5IoJrByrLB/2fCvjl
+	 Wlo//lJ8SQ52emzkFWAw1kDktTJKCNUEq1rThyICm+FBACW+wpWa7VbnGAujCvXTjf1DY
+	 HPAatbG2Qj9MtT+CVTtNupZzo7cu8It8zExJGrHA4O1effMJJBrMCBWjvWGyAkLnpiGij
+	 IOaGwooRL49KPpZXqvUx0gE3HV1aK8uScj/pdD79Tg5GSLF6DZ3fbPFn/CK/QW5C6oggU
+	 qXz3fQ7gzwrLlMuGtdtd9xnTfZLHAeqMLslIeLLX0kIoNPrD7ml7+wGauAZPEj3I1Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wOM9tuNLPenTOP2V/XeTngsscywiLpeC8xRRs93jTa0=;
-	b=1jo0HoeG66iaaROCp2B1PpClCFH+dDVgqfc1x3YvuoASdd6pcgSLLyN5HKX98AH7PKvG
-	 PbL9Ikae96vWY7OWrXdwCMJFkNqcWa9MuaSJ3peKzenYI2ZY4t+zrDUE12g48PZvCq1GG
-	 n2L8fTAkF4+nhUdqLOYeN3MWyqnLTs1kZFjV/l8ply7Ts2JygvGAT096ZW1lq+JMB4hNa
-	 Y6hcNbzO6aBAfmIeRw0262cczlNR9frVO4H+9sOIhW63cYjqDpiY2yXowjR86D1kw4QRh
-	 Lax+JUv9eaAQXBc+wyS+WfDSNPG3E3GPGoL6TyMS9HLd3X0fjRx59y8Ape9iraqKXFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628282;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eQR/Y5+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=;
+	b=gUwe4tHuUMPWqtghEZemPb/lMr5DnPQF4+ntbXOIUk9rLtKzuZ6+iR0HrT9FGjzpJuH/
+	 n/2KVqukELSdQBtMVXqh4LPcHfOFXJuCxXePwAT8kojGS9nIU74yNcn1rc9TKM4bhNS7S
+	 pXRuFSKy2hOyGjAn2C3YL8Qxe7hFrpi+1NSLbHtRvoaVjBTsht6QTSb4rd8wjm1/9guVV
+	 YGpaFbviYQO7uNoXEWFGFseNI6cjhbZd1XRJcLu8AX7mnDGeHipbe8HYYGKfHPBS6u6aM
+	 HjCyFojIwfKqmp6P9+89UZCZhALovngODjrSktFSV7vz1Ktstv7gGssylvNliGw9ysA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AR1Sbk9y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9667B606A32F;
-	Mon,  7 Dec 2026 07:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9429D606A31D;
+	Mon,  7 Dec 2026 07:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9429D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AR1Sbk9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3CE01F00A11;
-	Mon,  7 Dec 2026 07:21:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628111;
-	bh=wOM9tuNLPenTOP2V/XeTngsscywiLpeC8xRRs93jTa0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AR1Sbk9yqfBepbL5BLwdR9H6Y2RKqcrc269tG54sylOHWgQ1Kw4ZuAsoT0rAFJq20
-	 3r1MN0ecM7G1kvzlt4bfCTHxcHtZiHUMXuIMii+9+TRfwa47g3xBILjQFp8nF+GABR
-	 kiin/QETuaJo2vbih4FVVDjnYG54KpPLmwbbyvBpFOeCrTrMWxOfha2GeoTOShGTdX
-	 wVA9zTKoz3DS02AdUiEbutm/OP++WSLw8YaFR2Vs7t1wyx4PGeq30TsI7EoFTdK/pv
-	 SQ7xx734aU2mEdPnP45l8nCefhjimyk645D0FBqff00U3CnzxkFq3RqtNsHBxQrYA+
-	 lE1XnlOyLXusw==
-Message-ID: <sashiko-outbox-253481@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 7/8] net/smc: skip the urgent byte when it is the
- next unread byte
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bryam Vargas" <hexlabsecurity@proton.me>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:21:50 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770FM0209478;
+	Mon, 7 Dec 2026 07:23:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=eQR/Y5
+	+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=; b=INBfidkr7QRXZfiRm8fXUC
+	X47RnggW+L2AEowLgo1NzSsDOJ4fKF2clzRPKzJZ4C/zkJD90DRs4gYZngmLobhx
+	OUp4GXVwDXKYECaDcgPVQW9xRCas6Vtcy94DJziNOCUI8i+Oziv1DQjA1RRCJaFC
+	vjUfxpThdHY5jMMvtsRWQHMt323zeMyd6/VbYorqkQarGcpIt8WE0xlLY8Hpy3QM
+	2Y8F30EEEb7XGk7dDX+eIkcSa9cZy6wl38XA1C8Q91bl3ZfNvjAlOU7GC1pCrvQQ
+	7TOcySzlEd1vdEeBZubuae9J9sGWWam46kiRaU2Ujp8yVbOh6XocoOAWleOQppNQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7csys-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:29 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nIlb2034500;
+	Mon, 7 Dec 2026 07:23:28 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpm94f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B77NOQd46596596
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 07:23:24 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8C6A220043;
+	Mon,  7 Dec 2026 07:23:24 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5DE2C20040;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Received: from [9.39.24.68] (unknown [9.39.24.68])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Message-ID: <4237c0e0-0fc3-45c8-a91e-45c85ca4843d@linux.ibm.com>
+Date: Mon, 7 Dec 2026 12:53:15 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,136 +85,112 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v3 06/13] powerpc/setup: Initialize sbm topology based
+ on coregroup / NUMA topology
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>,
+        Vaidyanathan Srinivasan <svaidy@linux.ibm.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>, Chen Yu <yu.c.chen@intel.com>,
+        Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-s390@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org,
+        loongarch@lists.linux.dev, driver-core@lists.linux.dev
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-7-kprateek.nayak@amd.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261001192849.74788-7-kprateek.nayak@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX2CRRifpan8Rh
+ Pg/eFbLt9rUGLR5eWTfw7V/vb7KxvrJajQ9fkWc2Uj252HQ2rKc3++muHn9V+xuVSSGMAlh/CVX
+ /vnzVW0pE9Mn/N/z5othDXtN0AVg/JV7+2j3KiJY0+FjcJo6h5w0sgUgoQM875NmEFJ8MLGKOZ8
+ kdy2IL/iILseM6T16azrO+26Dmqs5XmWDN+x+6D8gfNumzg4p2HnpBVhZ41g1wPDOlGthRvRXgL
+ NgzM+1a2PV9BpLVP+yMUHUq+Yqp9tgXoC9l5SNwTTKdmSGwnzVoULBUOaHu7Z4X8poLYU+OX6y5
+ M/Q1i5BvZiPk3OnTvlKeDnWuqNAbFhXKMfVcwsoTulfoZBIPTJxYQbNm9eYFrRWxl3MWAXgAcag
+ fIQmelf7VyHfdXpu3uuV+pak4E1V8jtpBj9Q5jn68h00IAtgX/crTlaT3lj6vfoiqnY37RAb66x
+ YUdISUP1iHjIMgxF9cw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX7xg/jKbAYRTj
+ ahQHeFu7bVdR2t9D/P26fBsBIna+DAxc4zb56iDKJwxhbP9YrGOTgxNiq/KQxSbJc37pSTDQgWE
+ Z3fWTBdE7rOJ4KdF5KGtcDlUg0LCxRA=
+X-Proofpoint-GUID: fP3VmTnqegcHUoTry1YttatZ1oq662gC
+X-Proofpoint-ORIG-GUID: GgRLtKAYfFot-oiAfwOeZ3oMPeKqO14Q
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b165ef2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=jJrOw3FHAAAA:8
+ a=kNdJqdetL5yr_ruLju0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070017
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net/smc: smc_rx_recv_urg() sets urg_rx_skip_pend on MSG_PEEK;
-  never cleared
-- [Medium] net/smc: race in smc_rx_recv_urg() skips newly arrived urgent
-  byte
---
+Hi. Sorry for the delayed response.
 
-commit 284addc3bb120592d96f491605cf715866207e75
-Author: Bryam Vargas <hexlabsecurity@proton.me>
+Regarding the LPC discussion we had that powerpc being weird.
+https://youtu.be/Fn3kbVlcSjQ?t=463
 
-net/smc: skip the urgent byte when it is the next unread byte
+That issue of node id can change at runtime is specific to powerVM implementation.
+It doesn't exist in baremetal powerPC (powerNV). A powerVM is still a virtualized
+environment. Similar to QEMU. The difference being in QEMU full topology is
+presented at boot and if hypervisor ends up changing anything underneath guest will
+not react. In powerVM when that node id changes during DLPAR it is being handled to
+optimize the userspace allocation while taking a hit on kernel data structure allocated
+at boot for all possible CPUs.  I believe it done since userspace allocation/dynamic
+kernel allocation of memory can use the new mapping to get the local memory, which
+usage usually far exceed that of kernel boot time allocations.
+But I don't know by how much, since those evaluations done predates me.
 
-This commit sets conn->urg_rx_skip_pend in smc_rx_recv_urg() whenever the
-consumer has not passed conn->urg_curs (including when the urgent byte is
-next) and calls smc_rx_update_consumer() regardless of the receive buffer
-length.
+On 10/2/26 12:58 AM, K Prateek Nayak wrote:
+> Initialize sparsebitmap (sbm) topology based on the coregroup
+> information. Each coregorup gets its own sparsemask leaf.
+> 
+> pSeries and memory hotplug are interesting since a hotplug can place a
+> newly added CPU on any online node. This requires special care to allow
+> estimating bitmask size considering the worst case scenarios - each CPU
+> onlined is on a separate node, and this is a new N_CPU node.
+>
 
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index fd58d4cb65943..0b68f1031ac28 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -345,12 +345,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, st=
-ruct msghdr *msg, int len,
->  	valid =3D conn->urg_state =3D=3D SMC_URG_VALID;
->  	if (valid) {
->  		byte =3D conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend =3D true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
-> +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend =3D true;
->  		if (!(flags & MSG_PEEK))
->  			WRITE_ONCE(conn->urg_state, SMC_URG_READ);
->  	}
+This is true for DLPAR CPU Add of new CPU. It can come up in any online node.
 
-[Severity: Medium]
-Can setting conn->urg_rx_skip_pend on MSG_PEEK leave the flag permanently
-stuck true?
+So strategy of placing all the non-present CPUs at boot into one leaf may be
+reasonable choice since DLPAR is not too frequent IIUC.
 
-smc_rx_recv_urg() now sets conn->urg_rx_skip_pend for any diff > 0 and any
-length even when MSG_PEEK is set and smc_rx_update_consumer() is skipped.
-smc_rx_update_consumer() only clears conn->urg_rx_skip_pend in the
-non-inline diff =3D=3D 1 branch, never when SOCK_URGINLINE is set or diff <=
-=3D 0.
+The numbers that I had shared in the earlier thread were from the system where
+present == possible. So large number of sbm leaf traversal is likely a different
+problem as we had discussed.
 
-If a receiver enables SO_OOBINLINE, receives a 1-byte urgent send,
-disables SO_OOBINLINE, calls recv(MSG_OOB | MSG_PEEK), and then consumes
-the byte with a normal recv(), diff advances past 1 without ever hitting
-the diff =3D=3D 1 clear path.
-
-Once stuck true, every smc_rx_recvmsg() disables bottom halves and takes
-bh_lock_sock(sk) in smc_rx_update_consumer(), contending with
-smc_cdc_msg_recv().  After 65536 cursor wraps, diff =3D=3D 1 matches again =
-and
-silently skips a normal byte without decrementing bytes_to_rcv.
-
-Moving the smc_curs_copy() and urg_rx_skip_pend update under
-if (!(flags & MSG_PEEK)), and clearing urg_rx_skip_pend in
-smc_rx_update_consumer() whenever diff <=3D 0, would prevent this.
-
-> @@ -365,14 +367,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, st=
-ruct msghdr *msg, int len,
->  		if (!(flags & MSG_TRUNC))
->  			rc =3D memcpy_to_msg(msg, &byte, 1);
->  		len =3D 1;
-> -		/* Urgent Byte was already accounted for, but trigger
-> -		 * skipping the urgent byte in non-inline case
-> -		 */
-> -		if (!(flags & MSG_PEEK))
-> -			smc_rx_update_consumer(smc, cons, 0);
->  	} else {
->  		msg->msg_flags |=3D MSG_TRUNC;
->  	}
-> +	/* Urgent Byte was already accounted for, but trigger
-> +	 * skipping the urgent byte in non-inline case
-> +	 */
-> +	if (!(flags & MSG_PEEK))
-> +		smc_rx_update_consumer(smc, cons, 0);
-
-[Severity: Medium]
-Can calling smc_rx_update_consumer() unconditionally after
-bh_unlock_sock(sk) race with smc_cdc_msg_recv() and skip a newly arrived
-urgent byte?
-
-Suppose urgent byte A was already skipped by a normal recv() (cons =3D=3D 1=
-1,
-urg_curs =3D=3D 11, urg_state =3D=3D SMC_URG_VALID), confirming cons to the=
- peer
-and letting it send urgent byte B.  Because smc_cdc_msg_recv() only takes
-bh_lock_sock(sk), it can install B once smc_rx_recv_urg() unlocks:
-
-CPU0                                 CPU1
-smc_rx_recv_urg()
-  bh_lock_sock(sk)
-  cons =3D 11 (sdiff =3D=3D 0)
-  urg_state =3D SMC_URG_READ
-  bh_unlock_sock(sk)
-                                     smc_cdc_msg_recv()
-                                       bh_lock_sock(sk)
-                                       urg_curs =3D 12, urg_rx_byte =3D B
-                                       urg_state =3D SMC_URG_VALID
-                                       bh_unlock_sock(sk)
-  smc_rx_update_consumer(smc, 11, 0)
-    bh_lock_sock(sk)
-    diff =3D=3D 1 -> cons =3D 12           <-- skips byte B prematurely
-    smc_tx_consumer_update(..., true)
-
-smc_rx_update_consumer() then sees urg_state =3D=3D SMC_URG_VALID and diff =
-=3D=3D 1
-for B, advances cons to 12, and confirms it to the sender.  SIOCATMARK then
-returns 0 instead of 1 for B, and the sender clears urg_tx_pend early so a
-third urgent send can overwrite urg_rx_byte and lose B.
-
-This race already existed for len > 0 and is now exposed to len =3D=3D 0 as
-well.  Advancing cons inside the bh_lock_sock(sk) critical section only
-when sdiff =3D=3D 1, and calling smc_tx_consumer_update(conn, true) only th=
-en,
-would close the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-b4-disp-7a=
-a83bc6-v4-0-90de285008a0@proton.me?part=3D7
+> Platform may enforce a stricter standards for the CPUs being online and
+> what nodes they can be mapped to but the current implementations makes
+> no assumptions and considers each CPU can be onlined on a unique node.
+> 
+> pSeries systems that can hotplug CPUs (detected using smp_ops) use the
+> NUMA topology instead for sbm initialization. arch_sbm_cpu_instance_id()
+> on these systems use cpu_to_node() mappings to match CPUs to sbm
+> instances.
+> 
+> XXX: This requires further optimizations to shorten sparsemask
+> traversals by keeping the number of leaf nodes to a minimum. If there
+> are nuances I'm not aware of, please reach out.
+> 
