@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655722;
-	b=yLOkdGPMxDNQ+kZKSzVMmQMhkuTV36v7xvkWcyR6u+pOIMd2O15VYAzdzqHbkJTk4bP+
-	 aO18SB9wSTlIuu6TFdzuOY4jhLF7NBYQjfmWkyuu4Vd3a86y/YgGVZ4fH686FVBhPk7rG
-	 SM4rpRq0ifulmiSvBw7/DPkb1qpik2OSEXR6pVNpX8J7pmD5p9LiPijWeuzisfz5Ufbqz
-	 o1WTS1SuvgGdLNt/K8o5TaY75ML8pPi4RJPFzi8c1TJGZV3gfwQm/clUJLoGPiVa3Ftka
-	 IQvmDUzYcLJVbRz9fbt5aIkfkEoDsZzGyBDgjZpQq3JlcNnVndJnkhkePkm/xialNiA==
+	t=1796655718;
+	b=T1+/QIL+rQ/HP7pd0C/nKUKKhpXUa7mNe6adBNtnbdPRUGMJ65LRzV3v9ekhHr0V6yNI
+	 n0Yv4I9CaQ20i/iRYp4KI1mC9YfOGTt/8GN5gU0LNllRBP90pGB3k9EiHdua7OZNYtP+n
+	 AuXzjLJkczt752alF9IWVeXufJwP7/PPxC9Gq2jJWQbFDNZ1PLiyuHGURRvSAENQMVExh
+	 YrnUj2PBYdhm5geWyDaU0aGQ+xrm5W/pdXT0d751q6av/bbEQ/Lu/X4Qy6RkbPIl4DJiL
+	 Gpo1MAlXbhbZhMUX3HDtt18IMCgqBWlee2JhLJYC14PhGUvkEMv3jjfkxLxmlYJp1Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655718;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Segf1eJovUlbFRzsxxO3ChY+E9JhLhbD/5vxJw8UiOE=;
-	b=4/GW0pUGkNSpR5pDFH+BoqPUFJoRnGrVK/QoAIneEU1xsv1c11pfD9YioRWO1Bx5U7dg
-	 u7ZV8i99pKnX+Ms57YDeNLYo7S8uqzlKaciOQw/FMheLXm8Ntj+U68x//6cBA9VQv67iq
-	 DeHuQI4fM2PfxnLfnCyfGnnZSLIohF5F45Ug9hOoNp3J+npgpcDu/3IXinYsKIyvgDN2H
-	 62C1k1aegid6GKr6d9dUmN1viqXpC5Nnm2MALYhBACFOsaYACtwg0PfUTKPomT40EpL2h
-	 4LnMwprQjyhMU3gK87gzpcDBEp9AYEpe71TUJ8koKijq8d75BnJnVMwtkM7by3La7iw==
+	bh=3EEprKrK5reWG/fFuaOjgqy3l9BrYIsYfKFs8Tf39SI=;
+	b=WTodT5cxj3QfvPC5l/wGOWRR7Nojyj2amXYEF4tnEMdXB0qjmG8PRcOdhBaAk1vAfByh
+	 ATrmQmJdqb88aafvvVXB0a67e3AtQzJDrqPB1LtabqFggVUqi7Cx/n4pmyZfxmoQwvs3Q
+	 uUZ9iRk+Jjng0o3Iu57zJaleJ93IDze1OswM9aDF15Fkefn6NlNRMBmJakQqVis2Q29hW
+	 NuspfEUHWF6QRO5z/sm8ExZo4vCPXcP5sdELEEzFPZsA5g455HR3gqHiTnjV5g1tjUaEL
+	 jL1l7KjyyVqZ12s6qUARxvoMwPeWEs6FAMVWtr8Oqc06KKHYlyVgSw5OQ63RJYsDKWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lexaY69V;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LxMhpGcV;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A02960A263B;
-	Mon,  7 Dec 2026 15:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A02960A263B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1BE60A3803;
+	Mon,  7 Dec 2026 15:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F1BE60A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lexaY69V
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUQLB1898769;
-	Mon, 7 Dec 2026 15:01:49 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LxMhpGcV
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUFoU1924318;
+	Mon, 7 Dec 2026 15:01:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=Segf1eJovUlbFRzsx
-	xO3ChY+E9JhLhbD/5vxJw8UiOE=; b=lexaY69Vq+dM3ZZqFE1vMX3GqPvKm/hG9
-	2jKJ1Sxo0QfD6YejiIWor54KV4V4JHO89N02pNR8I6GM9N7N2FZP1L6jWpnRf1kw
-	uSmA7+DacLQRkLoRfHBrqTc0tV9AWyL1BlAg0HWlZTGCm+Ji+aYA/sXxvfBm3JyF
-	xg7SgfcjIEWR4uYVzwvGcFexT7gzVXW6wCxfFsXjZUp0ekFxJNTVSsU0RthuzRqC
-	7jAxC2j/jvCxRw1U3DVqbzQ5paQR5RnAu8uXZgNoyE8z2BPVhQB9i2ax/6KJ/oe+
-	sCtwHc9hqGMOAir3MJgIBQ3ut4dnLPgHHnE15JHl97b0wof7tZ3YA==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c9epv-1
+	:mime-version:references:subject:to; s=pp1; bh=3EEprKrK5reWG/fFu
+	aOjgqy3l9BrYIsYfKFs8Tf39SI=; b=LxMhpGcVZTr56+t8tcA6U1acUaPrUHf2k
+	M6SVMvTvXNG9CKv5WWpCHE+3d49VKx4htKoJ5ABqei1ZCNPNXT61O9p6Ct4SRAMW
+	d2g81JBo3R7l6Dc0TIwXDLXveVyLSwisisW6jKWHDhFITjoRg+gJ+OZDj7qimGF1
+	xHocvwaVl3oU+avL+uBobsUKWF9HWAy6kKqd6vOpjJMMnXF8BpM7bgY/MwoFdYOp
+	ZMoYZUyz+x4xHb25lilohiZDuJNemqJfas5REjWznXJ9/H+z9oPfLdRLns5sszwZ
+	f4PGYXVp3a1Fg68N0EGXX+xWw90HpcL4jI0D4fg7jTCUNVlVWgEwg==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3sdc8-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:01:44 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7EFF093798833;
-	Mon, 7 Dec 2026 15:01:44 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk5qy7-1
+	Mon, 07 Dec 2026 15:01:49 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7EH2s92278308;
+	Mon, 7 Dec 2026 15:01:48 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpnvmj-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:01:44 +0000 (GMT)
+	Mon, 07 Dec 2026 15:01:48 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7F1gGD15532618
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7F1j2T3801750
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 15:01:42 GMT
+	Mon, 7 Dec 2026 15:01:46 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 617BD58062;
-	Mon,  7 Dec 2026 15:01:42 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id A827E58065;
+	Mon,  7 Dec 2026 15:01:45 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0890B58057;
-	Mon,  7 Dec 2026 15:01:41 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 50B2658057;
+	Mon,  7 Dec 2026 15:01:44 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 15:01:40 +0000 (GMT)
+	Mon,  7 Dec 2026 15:01:44 +0000 (GMT)
 From: Heiko Carstens <hca@linux.ibm.com>
 To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
@@ -80,9 +80,9 @@ To: Alexander Gordeev <agordeev@linux.ibm.com>,
         Mike Rapoport <rppt@kernel.org>,
         Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH v3 08/19] s390/mm: Implement HAVE_ARCH_HUGE_VMAP
-Date: Mon,  7 Dec 2026 16:01:16 +0100
-Message-ID: <20261207150127.1701117-9-hca@linux.ibm.com>
+Subject: [PATCH v3 10/19] s390/pageattr: Add helpers to replace kernel page table entries
+Date: Mon,  7 Dec 2026 16:01:18 +0100
+Message-ID: <20261207150127.1701117-11-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207150127.1701117-1-hca@linux.ibm.com>
 References: <20261207150127.1701117-1-hca@linux.ibm.com>
@@ -97,181 +97,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b16ca58 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX0DSRGJEG2cDV
+ ixa36IEppJiZdsyYYYGZcfKLuPDuwQ7/+rRhusYigcfTpZS2GtssmNDpCeX3YWvx+UGKex/Gy36
+ edVwZXiuCC5qNGVe8odGDfsMjd57QuktR1657Vfk884yEmX10O5rHydXojw3fg5olr0NzBzBdp/
+ Dc1c9JDdPehe9b45ZubLxIoVuT6hCYpyrgv7DNznI9vr7ZW6KOaXDFNRh21Kzx3JXCF8MVRpEdY
+ ZJKfQxdpwC4SLBVZ33u8PfUedW8HyE1LHJmuonVJa+JadR3IJuFvB+bxT+Oq4srBUE9CGBubbml
+ JYBYFP1FRYih/GdW43Dgv4eCxQ8gh4utY5TjZjy1DNjbtMPpsN1C1R1iQ6KikvaO1tWna+aRy68
+ ev7DtsNRmB02VJ8x44yNucW7i4pF+nzA7lvIbD09t9mSXlVdukG1B2TLhD26nrxwgyBaCg+CDUp
+ atT5ts1Bg6qksDOyjEQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX1X6SzN5mPYN9
+ dzC7bGpTg6Zy5Y4lCnbgg2VmMvUEiE5X+uIGEPrkeql7W6z2qXXXJ06PKxC5vKIN13Y2xa09KYI
+ zihKyxmMou4vcBtpu/KXeRRwSxj1OcY=
+X-Proofpoint-GUID: wWbi9fzzpPOJEH3U6T6XWVast4ojiVjV
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b16ca5d cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=WAHhl-g4UyuB3Gc1JeUA:9
-X-Proofpoint-ORIG-GUID: H8OZhNWb8IIl1HUQ0YgBnsjWoGvGGmU5
-X-Proofpoint-GUID: H8OZhNWb8IIl1HUQ0YgBnsjWoGvGGmU5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfXwt54O1WaX/AU
- 8baCH3eOf9FUxdWtvx7BOZqDQZOho6wfGQY956kbqRJwyY+LYOc5S73k2gH/PiwABMVJOrr4Xq8
- SQZ5m3DdMOtNRh88Z2fcOLCo1iMDVKA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfXzZq5rtiRLe0v
- jYhW7FCyvc4Dy4uJEd9I8FmkNOb6wgBJCPpsVMCFV3+P5gIqm4UHQkmDWGhh37HGxzj4+n/hP2+
- u0t9PRFbONdP7eWS0bvtDXCZE+aVHuNuR8eAFLMQDak48gyt2bKhZBEmRD6C6fDLXyzYt4KALIX
- NXRXmOqDSmBZU4qtnmpaj7+DiZn2iIeVei9EqQWyqCWPewcjTMClYAA1sx94TthgcKR1ioootEh
- gJyJ2W591f5T3PEGPi65PcinkmPsSSQvsuSpR3WR/nyXSFC+E1KkGMGkJ0fDdxEHrcCdAa/bTTO
- 9LATdyXsp+OODbWfypBJJ8GpUtw99SnGYxkqrYeD5uOgc53+V/tLCDy2GXzv7GqQ1cACOD30Od5
- N4UbMBrrMuJpEJHimbchDWohU0r0EA==
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=SxT5cWqB_cYO2zCymNIA:9
+X-Proofpoint-ORIG-GUID: wWbi9fzzpPOJEH3U6T6XWVast4ojiVjV
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 phishscore=0 malwarescore=0
- bulkscore=0 adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070049
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070049
 
-Add the required plumbing to enable huge mappings for vmap() and
-ioremap() on s390.
+Add pXdp_replace_kernel() helpers which can be used to replace live
+kernel page table entries. The new helpers avoid having to use casts,
+and passing non-obvious CRDTE_DTT_* constants, when calling pgt_set()
+or pgt_replace().
+
+Replace all existing pgt_set() callers with them.
 
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- .../features/vm/huge-vmap/arch-support.txt    |  2 +-
- arch/s390/Kconfig                             |  1 +
- arch/s390/include/asm/vmalloc.h               | 16 ++++
- arch/s390/mm/pgtable.c                        | 81 +++++++++++++++++++
- 4 files changed, 99 insertions(+), 1 deletion(-)
+ arch/s390/include/asm/pgtable.h | 24 +++++++++++++++++++++++
+ arch/s390/mm/pageattr.c         | 34 +++++++++++++++++++++------------
+ 2 files changed, 46 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/features/vm/huge-vmap/arch-support.txt b/Documentation/features/vm/huge-vmap/arch-support.txt
-index 2d6de7b04538..10dc2d215c27 100644
---- a/Documentation/features/vm/huge-vmap/arch-support.txt
-+++ b/Documentation/features/vm/huge-vmap/arch-support.txt
-@@ -21,7 +21,7 @@
-     |      parisc: | TODO |
-     |     powerpc: |  ok  |
-     |       riscv: |  ok  |
--    |        s390: | TODO |
-+    |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-     |          um: | TODO |
-diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
-index 2cfd7e60e200..7f51a95e4d71 100644
---- a/arch/s390/Kconfig
-+++ b/arch/s390/Kconfig
-@@ -192,6 +192,7 @@ config S390
- 	select HAVE_ALIGNED_STRUCT_PAGE
- 	select HAVE_ARCH_AUDITSYSCALL
- 	select HAVE_ARCH_GET_SECUREBOOT
-+	select HAVE_ARCH_HUGE_VMAP
- 	select HAVE_ARCH_JUMP_LABEL
- 	select HAVE_ARCH_JUMP_LABEL_RELATIVE
- 	select HAVE_ARCH_KASAN
-diff --git a/arch/s390/include/asm/vmalloc.h b/arch/s390/include/asm/vmalloc.h
-index 3ba3a6bdca25..444422590d0b 100644
---- a/arch/s390/include/asm/vmalloc.h
-+++ b/arch/s390/include/asm/vmalloc.h
-@@ -1,4 +1,20 @@
- #ifndef _ASM_S390_VMALLOC_H
- #define _ASM_S390_VMALLOC_H
+diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+index 6d771229b558..9d83fcb149f6 100644
+--- a/arch/s390/include/asm/pgtable.h
++++ b/arch/s390/include/asm/pgtable.h
+@@ -1691,6 +1691,30 @@ pmd_t pmdp_xchg_direct(struct mm_struct *, unsigned long, pmd_t *, pmd_t);
+ pmd_t pmdp_xchg_lazy(struct mm_struct *, unsigned long, pmd_t *, pmd_t);
+ pud_t pudp_xchg_direct(struct mm_struct *, unsigned long, pud_t *, pud_t);
  
-+#include <linux/cpufeature.h>
++unsigned long pgt_replace(unsigned long *entry, unsigned long new,
++			  unsigned long addr, unsigned long dtt);
 +
-+#define IOREMAP_MAX_ORDER	PUD_SHIFT
-+
-+#define arch_vmap_pud_supported arch_vmap_pud_supported
-+static inline bool arch_vmap_pud_supported(pgprot_t prot)
-+{
-+	return cpu_has_edat2();
++/*
++ * pXdp_replace_kernel() - replace a valid kernel page table entry without an
++ * intermediate invalid entry and without stale TLB entries.
++ * Return the old entry.
++ */
++#define DEFINE_PXD_REPLACE_KERNEL(type, dtt)						\
++static inline type##_t type##p_replace_kernel(type##_t *type##p, type##_t new,		\
++					      unsigned long addr)			\
++{											\
++	unsigned long old;								\
++											\
++	old = pgt_replace((unsigned long *)type##p, type##_val(new), addr, dtt);	\
++	return __##type(old);								\
 +}
 +
-+#define arch_vmap_pmd_supported arch_vmap_pmd_supported
-+static inline bool arch_vmap_pmd_supported(pgprot_t prot)
-+{
-+	return cpu_has_edat1();
-+}
++DEFINE_PXD_REPLACE_KERNEL(pte, CRDTE_DTT_PAGE)
++DEFINE_PXD_REPLACE_KERNEL(pmd, CRDTE_DTT_SEGMENT)
++DEFINE_PXD_REPLACE_KERNEL(pud, CRDTE_DTT_REGION3)
++DEFINE_PXD_REPLACE_KERNEL(p4d, CRDTE_DTT_REGION2)
++DEFINE_PXD_REPLACE_KERNEL(pgd, CRDTE_DTT_REGION1)
 +
- #endif /* _ASM_S390_VMALLOC_H */
-diff --git a/arch/s390/mm/pgtable.c b/arch/s390/mm/pgtable.c
-index da076928b63b..0cb65f1475ce 100644
---- a/arch/s390/mm/pgtable.c
-+++ b/arch/s390/mm/pgtable.c
-@@ -353,3 +353,84 @@ pgtable_t pgtable_trans_huge_withdraw(struct mm_struct *mm, pmd_t *pmdp)
- 	return pgtable;
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+ 
+ #define __HAVE_ARCH_PGTABLE_DEPOSIT
+diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
+index 9ca30ed46179..ae9171d9259a 100644
+--- a/arch/s390/mm/pageattr.c
++++ b/arch/s390/mm/pageattr.c
+@@ -51,14 +51,23 @@ void arch_report_meminfo(struct seq_file *m)
  }
- #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
-+
-+int p4d_set_huge(p4d_t *p4dp, phys_addr_t addr, pgprot_t prot)
-+{
-+	return 0;
-+}
-+
-+void p4d_clear_huge(p4d_t *p4dp)
-+{
-+}
-+
-+int p4d_free_pud_page(p4d_t *p4dp, unsigned long addr)
-+{
-+	return 0;
-+}
-+
-+int pud_set_huge(pud_t *pudp, phys_addr_t addr, pgprot_t prot)
-+{
-+	unsigned long val, pte_prot;
-+
-+	pte_prot = pgprot_val(prot);
-+	val = pgprot_val((pte_prot & _PAGE_PROTECT) ? REGION3_KERNEL_RO : REGION3_KERNEL);
-+	if (!(pte_prot & _PAGE_NOEXEC))
-+		val &= ~_REGION_ENTRY_NOEXEC;
-+	val |= pte_prot & mio_wb_bit_mask;
-+	set_pud(pudp, __pud(addr | val));
-+	return 1;
-+}
-+
-+int pud_clear_huge(pud_t *pudp)
-+{
-+	if (!pud_leaf(pudp_get(pudp)))
-+		return 0;
-+	pud_clear(pudp);
-+	return 1;
-+}
-+
-+int pud_free_pmd_page(pud_t *pudp, unsigned long addr)
-+{
-+	pmd_t *pmdp;
-+	pud_t old;
-+	int i;
-+
-+	old = pudp_xchg_direct(&init_mm, addr, pudp, __pud(_REGION3_ENTRY_EMPTY));
-+	pmdp = (pmd_t *)pud_deref(old);
-+	for (i = 0; i < PTRS_PER_PMD; i++) {
-+		if (!pmd_none(pmdp_get(&pmdp[i])))
-+			pte_free_kernel(&init_mm, (pte_t *)pmd_deref(pmdp_get(&pmdp[i])));
-+	}
-+	pmd_free(&init_mm, pmdp);
-+	return 1;
-+}
-+
-+int pmd_set_huge(pmd_t *pmdp, phys_addr_t addr, pgprot_t prot)
-+{
-+	unsigned long val, pte_prot;
-+
-+	pte_prot = pgprot_val(prot);
-+	val = pgprot_val((pte_prot & _PAGE_PROTECT) ? SEGMENT_KERNEL_RO : SEGMENT_KERNEL);
-+	if (!(pte_prot & _PAGE_NOEXEC))
-+		val &= ~_SEGMENT_ENTRY_NOEXEC;
-+	val |= pte_prot & mio_wb_bit_mask;
-+	set_pmd(pmdp, __pmd(addr | val));
-+	return 1;
-+}
-+
-+int pmd_clear_huge(pmd_t *pmdp)
-+{
-+	if (!pmd_leaf(pmdp_get(pmdp)))
-+		return 0;
-+	pmd_clear(pmdp);
-+	return 1;
-+}
-+
-+int pmd_free_pte_page(pmd_t *pmdp, unsigned long addr)
-+{
-+	pmd_t old;
-+
-+	old = pmdp_xchg_direct(&init_mm, addr, pmdp, __pmd(_SEGMENT_ENTRY_EMPTY));
-+	pte_free_kernel(&init_mm, (pte_t *)pmd_deref(old));
-+	return 1;
-+}
+ #endif /* CONFIG_PROC_FS */
+ 
+-static void pgt_set(unsigned long *old, unsigned long new, unsigned long addr,
+-		    unsigned long dtt)
++unsigned long pgt_replace(unsigned long *entry, unsigned long new,
++			  unsigned long addr, unsigned long dtt)
+ {
+-	unsigned long *table, mask;
++	unsigned long *table, mask, old;
+ 
+-	mask = 0;
++	old = *entry;
++	if (old == new)
++		return old;
+ 	if (cpu_has_edat2()) {
++		mask = 0;
+ 		switch (dtt) {
++		case CRDTE_DTT_REGION1:
++			mask = ~(PTRS_PER_PGD * sizeof(pgd_t) - 1);
++			break;
++		case CRDTE_DTT_REGION2:
++			mask = ~(PTRS_PER_P4D * sizeof(p4d_t) - 1);
++			break;
+ 		case CRDTE_DTT_REGION3:
+ 			mask = ~(PTRS_PER_PUD * sizeof(pud_t) - 1);
+ 			break;
+@@ -69,11 +78,12 @@ static void pgt_set(unsigned long *old, unsigned long new, unsigned long addr,
+ 			mask = ~(PTRS_PER_PTE * sizeof(pte_t) - 1);
+ 			break;
+ 		}
+-		table = (unsigned long *)((unsigned long)old & mask);
+-		crdte(*old, new, table, dtt, addr, get_lowcore()->kernel_asce.val);
++		table = (unsigned long *)((unsigned long)entry & mask);
++		crdte(old, new, table, dtt, addr, get_lowcore()->kernel_asce.val);
+ 	} else {
+-		cspg(old, *old, new);
++		cspg(entry, old, new);
+ 	}
++	return old;
+ }
+ 
+ static bool is_identity_range(unsigned long addr, unsigned long end)
+@@ -112,7 +122,7 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 			new = __pte(pte_val(new) & PAGE_MASK);
+ 			new = set_pte_bit(new, PAGE_KERNEL);
+ 		}
+-		pgt_set((unsigned long *)ptep, pte_val(new), addr, CRDTE_DTT_PAGE);
++		ptep_replace_kernel(ptep, new, addr);
+ skip:
+ 		ptep++;
+ 		addr += PAGE_SIZE;
+@@ -156,7 +166,7 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
+ 		ptep++;
+ 	}
+ 	new = __pmd(__pa(pt_dir) | _SEGMENT_ENTRY);
+-	pgt_set((unsigned long *)pmdp, pmd_val(new), addr, CRDTE_DTT_SEGMENT);
++	pmdp_replace_kernel(pmdp, new, addr);
+ 	update_direct_map_count(addr, PG_DIRECT_MAP_4K, PTRS_PER_PTE);
+ 	update_direct_map_count(addr, PG_DIRECT_MAP_1M, -1);
+ 	return 0;
+@@ -181,7 +191,7 @@ static void modify_pmd_page(pmd_t *pmdp, unsigned long addr,
+ 		new = __pmd(pmd_val(new) & PMD_MASK);
+ 		new = set_pmd_bit(new, SEGMENT_KERNEL);
+ 	}
+-	pgt_set((unsigned long *)pmdp, pmd_val(new), addr, CRDTE_DTT_SEGMENT);
++	pmdp_replace_kernel(pmdp, new, addr);
+ }
+ 
+ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
+@@ -248,7 +258,7 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
+ 		pmdp++;
+ 	}
+ 	new = __pud(__pa(pm_dir) | _REGION3_ENTRY);
+-	pgt_set((unsigned long *)pudp, pud_val(new), addr, CRDTE_DTT_REGION3);
++	pudp_replace_kernel(pudp, new, addr);
+ 	update_direct_map_count(addr, PG_DIRECT_MAP_1M, PTRS_PER_PMD);
+ 	update_direct_map_count(addr, PG_DIRECT_MAP_2G, -1);
+ 	return 0;
+@@ -273,7 +283,7 @@ static void modify_pud_page(pud_t *pudp, unsigned long addr,
+ 		new = __pud(pud_val(new) & PUD_MASK);
+ 		new = set_pud_bit(new, REGION3_KERNEL);
+ 	}
+-	pgt_set((unsigned long *)pudp, pud_val(new), addr, CRDTE_DTT_REGION3);
++	pudp_replace_kernel(pudp, new, addr);
+ }
+ 
+ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
 -- 
 2.53.0
 
