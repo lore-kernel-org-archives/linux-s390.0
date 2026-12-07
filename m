@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641698;
-	b=07taS/PB5/H8luLZve1uAh68uzfC5IZ4iTfroI0x6SY4YGcW4dhaYiWdpZ72VnYcmP6t
-	 SaM+cvH8UyvvVpH1QwuXKyNrLXcfh9KLsHkkjsdq4o+csEODUo4tqjWSYD5pFf6Vaddr9
-	 WUyfyfQ3Bixvb3LsqZriN2wIzAMqcHi1yol4VxN5jjeKR6C0UH04uj1bTN00sVl6noKU+
-	 SJaxvjwRbbz4mM5tgx7hZeK5AMrxZV1ZEAWkPqFXQ2D87faYH74vxIoWacq6djPvJn3Sg
-	 jZHNf+geJWAe+lFiLwve4FjZcshGH32DmXP4N1WG7xVjy5yokhdF6eraJyyMYxEfiqA==
+	t=1796641945;
+	b=IhxLBykOEhXw20aQ+ce1zjuutjE3Qnk1S5PFqWBbkhOG3WOgah6+yh2IVdNbWF3ijwtb
+	 wMb6XZFTmc9OR1WeOwSgYDYqkT1wH5UQHfLj7iFHtgG7+QU0Mh07WzCZeo4od9ks1x/CS
+	 P20opf5uRp1lJolo5xroZ2h1gXyAWrGhZxTkilKyniRP7xeZLuRDf0PSaQJiA5nHGlrC3
+	 oceFfATF4BZHIo3FIzWi/jwqjog+bUgphHf2LOjlARx/9J3JnsjQfoX9fjEvpnjn6Puni
+	 T+5nKROLRCRfP3M8UQlbWrRUDfAWmLF/wvht/ircqCTYVxCAZ2aWMypCu9kpfmovTWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641945;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=G9Gb9owhZ4B41x6mpTL7RIrTUd7JHH1i/SsVI6JcalI=;
-	b=eheFOPCCijZBbcebCJHWpe7o/InKvCSX890puNcqDsRhzDdrQ/YTMVchSWNuEcnhKAOB
-	 4dOEcdbd40kCIinOd8H/KBVPaJajw2F0yY8K/6EHjwlW9B/NOTH74Oz0XaMmBINzVDFn0
-	 zdfPYrUAyAYNC47zcj7BwOw2CUMIkN0aLwfdWn8r+A7DYdFJpcTjDZj/zPVR76fPQC9Bw
-	 BNcc/0EDKkTDfy5f3GhdRGHY0mtwolBpqRDXl6nMfNKHzP2PYSnDtDpg7ZOTsd8nCjGyg
-	 YYG90OoDkDuGanb9DN5qw4Fs6qqJs4z1xLqKBdJS5WN5ax9ce/lWRBJdRYTR/5Pp4BQ==
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ihQkl94BXfbI0y8b/5g5i9Bl860/oFSNvDt5z9x+FDs=;
+	b=ciN4XLigwnGe2X8uJRbaS0qvMZ3Y2OS0EFcOqcAnShWgn7TbQTbqOPRMEpJ9fdNuav3n
+	 GUuoM8j9o+FNGwUfAvKKgQfsXp2HuDY0+Zo3tEu4KVrQsniomA4jui/TFWRyrCnFCEyVV
+	 KEemlOMi+H6Fe5gYGaD6FaPWfhQzgp3jJ/q3Lj/G7c00QEuNMT+nuMN5zgS+N0cmKbLLU
+	 SzLObv3ru0R2mIpYZSEgDJ58AYItsvQLOeTHoTLymA7Q9lf5MbYJJtnie0NvbrIfszoEC
+	 G5JvcZqPuwGdsjVwv2j5fGcOoS1CzTvxezQE3ch2J+ejWytwv3zjKnSj0PuBLog68Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rOR2qH6Z;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o3Hvat04;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EA6606A322;
-	Mon,  7 Dec 2026 11:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EA6606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEA8606A31D;
+	Mon,  7 Dec 2026 11:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEA8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rOR2qH6Z
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUUDd1898832;
-	Mon, 7 Dec 2026 11:08:01 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o3Hvat04
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUZ8D266518;
+	Mon, 7 Dec 2026 11:12:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=G9Gb9owhZ4B41x6mpTL7RIrTUd7JHH
-	1i/SsVI6JcalI=; b=rOR2qH6ZplyZNjZij+aMTEZh/tOpMp5WOO2jRirM+JTm6N
-	1eadct9CH/OVlesgdJtn6HgvkSwG6gJAAmc/QR3GCb5pbONhLo2LEW5OQ1at/jkF
-	i+jI4fMzhkZ3+eIINBNeKp3Qxe5L9IQ6TlgmqBTbR9urQnc/h7FNtDQ/FkA6Y63+
-	9Uqm8YWXfk/OYRyThHMKtjxY0I9wA9057IiDzLlM/6FuPURLwQoAYDoZUwcwldnC
-	YYFKQrRAT/wC/0G5nV6bE/YMDU2hmY5g8zd+fxzOuMTyQSb2ulfT2leOT4yJnHxO
-	oxqy0er/98UYE3dId6ML47bCwPfrIOwoPG22vtGg==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c8d0r-1
+	:references:subject:to; s=pp1; bh=ihQkl94BXfbI0y8b/5g5i9Bl860/oF
+	SNvDt5z9x+FDs=; b=o3Hvat04a5hEFINuBUhV1KglC91JbKMrnd42XJZD4mFZjT
+	h+Ss2+vHuFur2441dV1pBriM9EH7LVJE7PclfB6NVaP4YvXWevX9S6ih0QTF/5yF
+	6e3N7rAyBt+hiuVMuD2DnH7+sqn69FRNsU+NVQiCF0Xxohnbi3FGrwbs48qcU4nV
+	8M/MbkiFbAVPm4+2r9Asem42ZU6g4ii6Mt3vY6sr64ccvV8qYUbaOy2rGq71gTHd
+	3K2A8ztYw9caxiLezogwCM3RGQ+joQ+Vyb363ucdXd0K3k2qEUbTChUoQYMMyCw7
+	8o0QVDal8PTrgyHPZJHtEgqpVpvdhArzTGsE0aaw==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qgcxx-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:08:00 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYMsX2278323;
-	Mon, 7 Dec 2026 11:07:59 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpmxuv-1
+	Mon, 07 Dec 2026 11:12:11 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYLvv3798857;
+	Mon, 7 Dec 2026 11:12:10 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk4tey-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:07:59 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7B7w0833817204
+	Mon, 07 Dec 2026 11:12:10 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7BC8I73539916
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 11:07:58 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 64C655806A;
-	Mon,  7 Dec 2026 11:07:58 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E57D358054;
-	Mon,  7 Dec 2026 11:07:53 +0000 (GMT)
+	Mon, 7 Dec 2026 11:12:08 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 873C05805D;
+	Mon,  7 Dec 2026 11:12:08 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AF01A58063;
+	Mon,  7 Dec 2026 11:12:04 +0000 (GMT)
 Received: from osiris (unknown [9.87.150.138])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 11:07:53 +0000 (GMT)
-Date: Mon, 7 Dec 2026 12:07:51 +0100
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 11:12:04 +0000 (GMT)
+Date: Mon, 7 Dec 2026 12:10:55 +0100
 From: Heiko Carstens <hca@linux.ibm.com>
 To: Andreas Grapentin <gra@linux.ibm.com>
 Cc: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
@@ -94,10 +94,10 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
         James Clark <james.clark@linaro.org>, kvm@vger.kernel.org,
         linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 04/10] s390/irq: Add kvm_exit callback for arm-on-s390
-Message-ID: <20261207110751.27838B6d-hca@linux.ibm.com>
+Subject: Re: [PATCH 07/10] s390/nmi: Handle MCCKs for SAE guests
+Message-ID: <20261207111055.27838C88-hca@linux.ibm.com>
 References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-7-a8387ee8a380@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -109,60 +109,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-7-a8387ee8a380@linux.ibm.com>
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b169390 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-GUID: ycbp84NaLXocdorCJv9Ryb0ScJ0HBVGl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX4l7vPA/WGfap
+ U6iKIext5MjchzvDrWKIHdByMQ8aOrgMs84nOgyfDjaB2LLS9U+k9u68i8R/BnGyhYgshfCitL3
+ WYZK5r6ME9fj5YgEp0FsPZd1+T1JTcstyHd71TRc8Ly/+zEMQrRUKmJ6aIxoU9w0FVuesh5jS7L
+ 4yHCGOYP9d+EfOhu05+wdtXOGSKnkoGZmwVlICRbF253K7p+WnLPfd68HO1laeWmIq4VxHcKq2r
+ IAvkzMCxoG7KEYH6PCEt2kIADTrLBwezHx0byQdVBul0VWjvthKY5whAVwK/wyil+WGy9Dn6/rw
+ p/l7eleYBJufL0YASyAB0pmQDsip6brBwiQxPw5Wa99q3qXET4dSKhZV3ynimGVa7iQ2xUKldMc
+ sGQEQ/qxsy7bvvj+5rIQ4vCFwHvH9VSzFZwczV1fUZXaNU8YHyrkpKlWxrrUM4a9338KnhRlxRG
+ BJ0/eToVPTGmdLEqOLA==
+X-Proofpoint-ORIG-GUID: wmg1dK59bygG_aspNQuok7rqSA2X_L4K
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfXyr1qbyhjNiXp
+ NnnurtuwNoFDQzbv39P5qH8PtopyUGlgWuDS2qm0cnEkp11QHxeP6q9Co6Rh+jLtGGgMdEF7aTH
+ K7a3a0TQjKIXKk9Qu939Ovo7ARgfG1o=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16948b cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
- a=bR5ME-Y4Ihnn1xjIlVkA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: nrm5hulePsZrk1ZcNmL-ZC2niE65CGKr
-X-Proofpoint-GUID: gOvc5nAahCSgqdQsb2g0ip8a4an2SgLB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX+W++UC20pUvP
- vfmBF0hFq4qfohNUI4SpTaS2JPtuwVG1yIEtSli0+URoD9sCiFjnKEDAad4gB00gfsIEakeuZvA
- xAXiYNZ2xbXaAdhEmYzJ0oshHyLAhGY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX9sAlUj5gfFTi
- gHe/cLSMx18K5Bz1pcu2qfXXugeOD4Qci+1y21luA3XT9bZ0MUKRW7bv1v0/aVoyy+0PPGtHe9b
- dF4rGHBYiPvZM+NysKS69RPKmA3kwaUqFIvva+WznjddEF34uuPSGuuoY9yFELjs+BDlpaRzCc+
- yZtdhTPbMvRsLSM91+vq4hmaz1ymRrnNQLpxGsfp1VNKW+d297UhmPO3MGjsMSIcnABiWmsOBC6
- gomKyNPFwksiffq1Unf1z1ih69CMS0VsU4pt2D4/JiP1LFYrsrBQvs+1j82OapRvKxyDsnQkMf4
- aMZPxQ/MS4GvBfa45h/cGKJCd0Mkxujzy4KtvlAl2wE3PYt3R2N7/KBIgtxCRQ9SivOZEtvBf5b
- Q2TUK2aLKsMhXwdudUWmptt4oSftGGxm98C1FkI+1p0qZoP2riU4VwfVVCoI/qdHWIlYvmMy3pr
- JlG0kc/uZeQtKtIquUQ==
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=kdW7Jl1g-lJqVFWWLxoA:9 a=CjuIK1q_8ugA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
- clxscore=1011 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070033
 
-On Fri, Dec 04, 2026 at 01:09:16PM +0100, Andreas Grapentin wrote:
-> From: Sven Schnelle <svens@linux.ibm.com>
+On Fri, Dec 04, 2026 at 01:09:19PM +0100, Andreas Grapentin wrote:
+> From: Steffen Eiden <seiden@linux.ibm.com>
 > 
-> Detect host interrupts occurring during SAE execution, fix up the return
-> address to sae_exit, and extract the interrupted vCPU pointer from the
-> stack frame. Pass the vCPU pointer to the interrupt handlers to invoke
-> the new kvm_s390_arm64_vcpu_exit callback. This notifies KVM ARM64 of
-> guest exits caused by external or I/O interrupts.
+> Detect machine checks occurring during SAE execution, fix up the return
+> address to sae_exit, and pass the vCPU pointer to s390_do_machine_check().
+> Forward the machine check details to KVM ARM64 via a new backup callback
+> for later guest injection. Prevent host damage termination for errors
+> that are caused by the guest.
 > 
-> Co-developed-by: Steffen Eiden <seiden@linux.ibm.com>
 > Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 > Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
 > Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
 > ---
->  arch/s390/include/asm/irq.h         |  2 ++
->  arch/s390/include/asm/ptrace.h      |  3 +++
->  arch/s390/include/asm/thread_info.h |  8 +++++++-
->  arch/s390/kernel/asm-offsets.c      |  3 ++-
->  arch/s390/kernel/entry.S            | 37 +++++++++++++++++++++++++++++--------
->  arch/s390/kernel/irq.c              |  9 +++++++++
->  6 files changed, 52 insertions(+), 10 deletions(-)
+>  arch/s390/include/asm/nmi.h       |  6 ++++-
+>  arch/s390/include/asm/processor.h |  2 ++
+>  arch/s390/kernel/entry.S          | 17 ++++++++++++-
+>  arch/s390/kernel/nmi.c            | 50 +++++++++++++++++++++++++++++++++++----
+>  4 files changed, 69 insertions(+), 6 deletions(-)
 
 Acked-by: Heiko Carstens <hca@linux.ibm.com>
-
-FWIW, feel free to ignore the Sashiko report about bisectability -
-please do not add a pointless NULL pointer check in the hot path :)
