@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719189;
-	b=n04BFdxub1pyl7tEQ2IUvDd7gNinAn30O5n0wOSQvTacPoveN1aUQ9CO+vviU68zl2GI
-	 K7A37EOicDpn5yLH+78+6waN9gcdV30o1ZhSrQFcf6P9BEGYdjfLqUKf2rFvJIWAlRZVa
-	 A2UIqbN8wVmVNZI7i5cLitJH31hFgqa13fT4BSWLmReBgaHuynBDL0nPwe7QU1vpuJE65
-	 3BkAlfhMdk/JyE3YHaqHhyIMhH9oJ0V3v35Sub81hFhEZJ3zCcDbwC8xw7WmLychVFPjF
-	 S4oFmPQmb1FTozFTR9XXhGxpDY5ROxGszNqv1c6W6ubXTI6FfOaOC1686bO7yoV4CrA==
+	t=1796719261;
+	b=p63s14OFlUeS3B8FVwDxOqPjKr6pGtpIlKEyXnBrZIiRV3wxU5o2qKJOrO0doKWS+UnJ
+	 L45tjEPIANDxmg3d+ultnp3IVhEHloWrWJOgv9Ga0+mqEW++Pn2/cxrTq9kc9pSIvLTjJ
+	 9mb3xIBiXRu1PiJ2BM/0FvgfUOTV/r69f83nFegCScFsIBpcfJhizhvAqb+NMOcRIP2Hw
+	 lU6X1WO1zoRtBCU6N7pzKuxdirnh4qk0NkwI0jeCQ4/ObbEigxvcoHQJW+dJs3gymYO5F
+	 tYwvZ8Gh6lAs8YCFpDiNuPp1TgLkygBTjfW5nMEUMCNiXSakGhfdFQyZB0a6qW5a1NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719261;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IU7nvORA7kaGvDcnLdATE3abAvT1u4GB7il/J84HFGM=;
-	b=PQr5eWWcYtw1h82Zkrebz9JXysMt49Mpp4j0C2DVjBazcPRLNjc9M6oaEZcv3jcYBcN3
-	 QAaGYgu+xKt2rnw+NBziONMB77yv/AgOBSbcSn2Q1h6dmoUTRgqctErV2Vho2impcYREQ
-	 Ig/qGl5z1mK97dGL3LbUS0lLUIyznbyITK2DWOCYntCoR/kTWSF53zV/EZ+y76pWF2fY3
-	 V+V61p5gOa6KBmeuqn+fWeUoHzIgWSOOydW5g1USGFV7+W/mJ8ibP2EPMWT7zzdA0bkp3
-	 tRSx+pdvlWZEdncKG7x06VNw3f3URDPfxGMgWKd/U0/+CpE8JTVSKd5mcdnmigP0Obg==
+	bh=FYqqDtibnBP6qOJVGfCZtouLqRC5IAe6BR6GvvC+F2o=;
+	b=JdMOSrK41tQelCctm0fpo2YOvLCbO3PeuvHFrJwCvh0XRutP6xtbmnWnRXhGAdp3vfzq
+	 7d3DTEW8POL7+u71+IxARsMWziQ8at0Ozcmlgci+HoLCSzwdb9QbeFgeyO64rYRBVGQ8U
+	 HWeQQ9x+EC/0HUEqkI5ZWBQyExpcRAEAYZJsWO1RaBfYM7itGYS7Cu+jCQUgsHvBJhF1Q
+	 GQIS2Rl+uks31eUYTZTnFVyyhitesz4HwhpFuhJIaWqz7+QZ+PbK8jeLW1OW6Z8r7c65i
+	 /nGlZf4W8iJBX2sCS0NaeKBwLQ6h8A6ZpMvolXPFcK1VU2dOYUqG2JPP4WJ7DXQd21g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/SAJxUi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxTQLNQw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FA3606A68C;
-	Tue,  8 Dec 2026 08:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C49606A688;
+	Tue,  8 Dec 2026 08:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/SAJxUi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E59D1F00A04;
-	Tue,  8 Dec 2026 08:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxTQLNQw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F2E1F0092B;
+	Tue,  8 Dec 2026 08:41:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719188;
-	bh=IU7nvORA7kaGvDcnLdATE3abAvT1u4GB7il/J84HFGM=;
+	s=k20260515; t=1796719261;
+	bh=FYqqDtibnBP6qOJVGfCZtouLqRC5IAe6BR6GvvC+F2o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W/SAJxUiy9pHrxIOm79hKQ/VvgH+SmF3tYZR3+Ua6XB0ks257eW4FJ0ZeLxfnXhNt
-	 z4BbxXPt95qi9EXaXS2gPlYios2lKSB2bYEql+HmwtWUd78kMubVBamk1m5jon6hwr
-	 GksJUI2htRVOyahvsO6s5Ss7yKeRdx2Oy/6hCDIPnAJ9oOSXijfA9h8z80Hos972Mv
-	 bPPpKgFhdiGGhSGREaeug7dVMMKjHacIeLwZiOeKJlGM+141JRrcRwxuuBddFw7Esb
-	 1YWm7V5h8bX/wVya1QapjcYYSA+Kbgr8Ss4AsncMdlpD0yVSPx8XZoU/DiIAF89eM5
-	 H1rXE0iAOaGsw==
-Message-ID: <sashiko-outbox-255990@kernel.org>
+	b=mxTQLNQwCVnk9dY0+gTSPGZxo54gFTF4stXSm7KiBE3qins+9FyApiB5tb1ML7X+d
+	 JdgBvWNmAko5PMmzDSrqb2GXQyrjepQiRQCMzyZEd3B0CWDLLTPJB0NM/f7A6HiL4o
+	 TUVAljdpa24S+exSft9ufn/1Fv5AhYdWBu4S66QbUA3m7UA02400oXTRDMpMQ0fVyp
+	 akGneun4evKDIar9FKH8zuEqFRZVVhxI/DoHH+EugLAM1oZ3iHF5aKO3zVTXXWVQ6b
+	 nuoYc5voxQDBR5ocnaIzGY8Dr7wcdNB/vZccCW9XFH9YPt1gyKKCI5uJfg52r0fy+y
+	 AIhoySWeP6riw==
+Message-ID: <sashiko-outbox-255994@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/15] riscv, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
+ callbacks to match their hotplug states
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?U3JpdmF0c2EgUy4gQmhhdCAoTWljcm9zb2Z0KQ==?= <srivatsa@csail.mit.edu>
 Cc: linux-leds@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-s390@vger.kernel.org, lee@kernel.org, wsa+renesas@sang-engineering.com, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-3-c358f263e6de@csail.mit.edu>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-3-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,36 +63,33 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:39:47 +0000
+Date: Tue, 08 Dec 2026 08:41:00 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] riscv: commit message falsely claims teardown callback rename
+- [Low] leds: trigger: commit subject prefix violates LEDs subsystem
+  convention
 --
 
-commit ccef3973b878f1e200f1b27cc068bfc53d5ce6ee
+commit 706395a1a13f31b63e0bfed6f286e6f81b9e5a8f
 Author: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 
-riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug s=
+tates
 
-This commit renames the RISC-V cpuinfo hotplug state name from
-"riscv/cpuinfo:starting" to "riscv/cpuinfo:online" and renames its
-startup callback from riscv_cpuinfo_starting() to
-riscv_cpuinfo_cpu_online().
+This commit renames the CPU LED trigger's CPU hotplug state from
+"leds/trigger:starting" to "leds/trigger:online" and renames its
+startup and teardown callbacks to match the CPUHP_AP_ONLINE_DYN state.
 
-> riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
-
-[ ... ]
-
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
+> leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug=
+ states
 
 [Severity: Low]
-Is this description accurate?  riscv_cpuinfo_init() registers a single
-hotplug state and passes NULL for the teardown callback, so this patch
-only renames the single startup callback riscv_cpuinfo_starting() to
-riscv_cpuinfo_cpu_online().
+Should the subject use the LEDs subsystem prefix format
+"leds: <driver>: <Capitalized description>"?  This patch only modifies
+drivers/leds/trigger/ledtrig-cpu.c, where a colon-delimited prefix such
+as "leds: trigger: ledtrig-cpu:" is expected.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-fix-cpuhp-=
-state-names-v2-0-c358f263e6de@csail.mit.edu?part=3D3
+state-names-v2-0-c358f263e6de@csail.mit.edu?part=3D10
