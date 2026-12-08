@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737751;
-	b=kAaUEp/IOMMf2Kw5cpILgvzpJMK6/bhHq4sRvirKRznWPXUiHlzMWVKyUS/zpPaTTxmS
-	 bICA21dLA7YaAm125VmrgOCrOCl7J+Ck9xb79ZF8dK8tqiZEHFmFeKe5RHYbH9QP1XHBq
-	 7RRwPYSRc4sGTXDOvERLbqeFTUk0Tn3ynNYmClALxCfeNXJ4r4kUnZn2QDaDwjzMZQrRr
-	 7Nd5M+xFyKTdiuNx0sVh14qxmXRWyABmWvT37Wh945uRzjX7Re1q/OUU/kD9FldR1CjGu
-	 mfFS7Ies5FRjWODjZt/uLHCW3xqgsb7HKsDiY3az7mqOWqhFADRwzRDULsVIxITrpgw==
+	t=1796737837;
+	b=czI3UZcpng9IkNXDbxVh2QU0GU+/4tIwmykp/FVwFrzvlzpYIewoMY/3KibeW5hKjHpb
+	 0X7JLl2T62lrAIzGDMUIPilsP4SceMO+HjguATIyhHXdKYGhSY602VZN8Ud1M3WsZgpwA
+	 E4BNxCl+QcjpCsTNbJ9cN6nWIzS/5puouGgW1XBpa7F74pzTTc19J+MF38gMhKgEq6cM2
+	 yJFsQAJqZTFwx0knF2hcbBE9Xa07EYEbOSSWzYWJbFudFBtqNQHIqUseWU/CjH6b+Y9Ye
+	 UsELfogUGHtz0so1FHdtNuKOWwh8/Kmpph0OV1cXZeK0/0hW7bXVq47MZLPEu/NpZfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737837;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dz8yoEURnd8xXibUFxcoL7tJWvrRvPRc5y9edVO3XZ4=;
-	b=cvrR8Sz41vs2D26F2CRtU8t4VMiCUKFAIzjEIJc8UlEhlEoS/6f8WnRvHuBPYxejFwnB
-	 C4+h0rX3FkrJUOKlx/sCHzyEd8yRdGE9DVivcl18oqyMk+6HLLwqwUVfm/Ba9zxvak76z
-	 uMzKUiZAOmCPy2P7rsYccXNfuTdpckyOaujK2tCvZsjkAESCD6MvO7fI7wNETxJ0jwl0N
-	 GxbkC3xky0H7X9PfrcdTbkpVXpojdN/jlTCufAt50qY5qdgJckVP0pRKLlnFG9uF9lz+N
-	 y1Q11jytmFEuHKzzdlBGsT3SahPrri4v2sd4M7obqdH/cFwbZehLoL/7rJGBU2alIZA==
+	bh=JzxnhRUXmsSedcqqKf3KcUE66Su51LRlj0VT+cP+xpM=;
+	b=1ATR+2gWP3gVBVDT1XkEUnRVBXNTtYYa7cmgL1Zi3b2+oDk4bviSIokE4ElY0F6VsKaf
+	 nlSNDHeGSnyp9YgiyndURaP20uYxiEPN/gfn0OvoULW1ror1GwChMcyVn90AOiqakyIOd
+	 DAG2vrLOAioJGF8PhW2TpPdwRAXLhZm+8yJVmaZK3Zi1qP3QTEu8ZbtnltyIualwRB3Kk
+	 0wax0joTrr3/4nj30FDEyPAEtQvqpgSupVJQ92CvQi2P910KCSxanqASZ7AYgw70dHIwJ
+	 EX1Z1e4tDWpjv8IFx1Q8tMzGDegK/v1D63kwNpP+FOvZQG6YVEdCFTiJZxfKZwfLVmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A+RBgib2;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="HkfhW/ha";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A088C606A32D;
-	Tue,  8 Dec 2026 13:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A088C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B336606A32D;
+	Tue,  8 Dec 2026 13:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B336606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A+RBgib2
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUEHa3760257;
-	Tue, 8 Dec 2026 13:49:05 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HkfhW/ha
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUDW13394947;
+	Tue, 8 Dec 2026 13:50:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=dz8yoE
-	URnd8xXibUFxcoL7tJWvrRvPRc5y9edVO3XZ4=; b=A+RBgib2zbaDP6XbgshnwH
-	fMWiYxXV6TVgFCljzEYcFROBwupnsx3/k3Jym4zcexxZLWZgjVIT3KocT+KaRYN7
-	pWcgElNNpqe6fIXS6NYLbpL7EQ2NJHaxz/BQUV7XZ9MLCufU69lB7FrxF4oWmQbv
-	LAcXPst0JI0bE7zRmhfwJhNes0IFiTyDmd89E/J/CBjfLXx3F+P+0QAEYgt9jTwv
-	9LzULF1RMD4YFL3wxcavxllxamTQoIB66Six7sZSodq9D3Iml0Y+Ypq2EoeB0EgF
-	2lGkat3t0M1SW++sD0v89bfLViHlv2aCctJWCQb198wzwfSx3JwzB6p3/Xx1n5vA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7keqt-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=JzxnhRUXmsSedcqqKf3KcUE66Su51L
+	Rlj0VT+cP+xpM=; b=HkfhW/hahC12eOOxpOcSkJnNmNydkRbpuk7dXfsmr9MFWR
+	R+sE11IuhuBR9Yx22yndglwNABglzZMPtHhYjJzZIDWFjbxL9Gi/TOupVK6BF9iW
+	PF1woTtBjKjQlmkWZTXr3FLMTvQbwzzUSvRpgi6B0z3QWBC8t5JpF0BLD/oDunvL
+	Ls+oGq+QAsrCswjS2mz6uzpLSyT/CmV3iQSs6l9iomgToizMWo0TBmH1oiqSDG5r
+	kcQ3Otg3pRmur6jUo/tE1Swb42RbFie0UhLVyALUVDacQGw8wY+ycoOIQeM4XfPW
+	1cx5PyYIyFjGPpjtRerbyCE9CDzT1+ImE0AfE5DA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpbww-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:49:05 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYMXA1043716;
-	Tue, 8 Dec 2026 13:49:05 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehafph-1
+	Tue, 08 Dec 2026 13:50:11 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYG8C4160037;
+	Tue, 8 Dec 2026 13:50:10 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6ggu2-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:49:05 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Dn3IE19726904
+	Tue, 08 Dec 2026 13:50:10 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Do82Q67043752
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 13:49:03 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CA4BA58058;
-	Tue,  8 Dec 2026 13:49:03 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D755558059;
-	Tue,  8 Dec 2026 13:49:01 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 13:49:01 +0000 (GMT)
-Message-ID: <e314e132-e9ff-415b-83f3-09ec2d62c921@linux.ibm.com>
-Date: Tue, 8 Dec 2026 14:49:01 +0100
+	Tue, 8 Dec 2026 13:50:09 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C926758056;
+	Tue,  8 Dec 2026 13:50:08 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E5FD558062;
+	Tue,  8 Dec 2026 13:50:06 +0000 (GMT)
+Received: from osiris (unknown [9.111.59.197])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 13:50:06 +0000 (GMT)
+Date: Tue, 8 Dec 2026 14:50:04 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>
+Subject: Re: [PATCH] s390/nmi: Do not forward service-processor damage to
+ guests
+Message-ID: <20261208135004.15006Cba-hca@linux.ibm.com>
+References: <20261208114329.592843-1-borntraeger@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,105 +98,77 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] KVM: s390: arm64: Make __ctxt_sys_reg not evaluate to
- NULL
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-        Dan Carpenter <dan@pereq.eu>, Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org
-References: <20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208114329.592843-1-borntraeger@linux.ibm.com>
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX/CEFnJD62WR/
- LKj5POe1FwPlCLw4uh+UbFXDRDB2+Ua8sUAoAPm7kUQfs50zkfNM0ACxolfBRJIX8n/STDLO1Jj
- fvbRbes/mU+LttFoCJPUsu45kSeOAqxmqv0lag5uEkj17efuUIsAcPR1G4X9owt94zspg5INIfS
- FT3Et/aDGHL4jJsv2PqycogmsV2je47SNByLfGdfyCUofb6UvyAETbSRAxcpK7MvKqbGkk8eth/
- LgDEK1NcZKSJmIQCdUdTjqWZR/MLOMN0Nq3pYbZen/j18nqzb0r8ONEteOmAKYHMhgb2AkP1h3A
- kNJSLFHwe/cFl7nLaM+gScnI8MbnEm0BZlcTieHbpRt0yFl4qCFEbIcm//gz7ts9qZQJDecGZV6
- LUdVaNg/NAkX8LEpilobzo5RI9H6247FZgQmdGFgPgK/ZXHVooqp5ZRzKaijFAv9I6MVN2AZDXf
- 0h+DjrZUHANM1dKgvwg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX0kIn/5N4Z/LY
- AilGIfeUqyvOMIWUykL+QMhI/8YnMBo4w2clMn5fPqsebhfMGI/3jnp5NII5s5A7SAV0wCvspAA
- mUwuWBiaIrB7H4Ck41zFVgWtIi6GIpE=
-X-Proofpoint-GUID: gwkuoqOuxY5icShHJ5v2knDghjO_bCxo
-X-Proofpoint-ORIG-GUID: gwkuoqOuxY5icShHJ5v2knDghjO_bCxo
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b180ad1 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=4pO7WvLnA4W9fHdSqPUA:9 a=QEXdDO2ut3YA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-GUID: TjXRjc9g4Uow1IFT6OmaByTYPtfkMl-y
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX6LcTYTkMyScn
+ H6ZcAjXKfqmjhGDWzNpO+0qLl9EDoRjw/ZKPKYezAa9p/PVqOw/Lai4ScnFutHE1t6oBj21Khqe
+ 4JQ1lq5mb8wsL5xkymm4l7htXBzXNqvf3e8GXZrawE6ejaoEmi/UWaYVYN1JX+R7s6pRe0xWyN/
+ 9F5ex8tWecYFbWrOu2HkK+p2QgBLTnZKdTpqWvOEO7YCNjIAd3af7L7WY+CO09Bko7EGAA7Fj1D
+ cjfWBElhVBoCcfvwnxYZdWHOuUeeeF63xanE6S0iq5uWGXVcmHcI/kvfGHn4R8QhO8fJe+pa1/9
+ yWSoRsRBnmTTbqG+J+inztpAI6nDScdPBRp17XomPzGGwHoQWfKVBR/3UroFSJ1Oc5kgwr2vC5P
+ 796MlJPFOU6dDKKqBPNxE2214r44lZlUQUri1OuIoqVBIgIBVRikAH0+HCrSXmDbK5JGMos/s2f
+ uM/a0Dxfah1F9O2MKgg==
+X-Proofpoint-ORIG-GUID: TjXRjc9g4Uow1IFT6OmaByTYPtfkMl-y
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX5Sa8v3bmOsez
+ aSoMqM41eADAa8jkYTMoQnuH5BWcGfoC8e77G2PkiWTSZkmK0eJZNopSAtgsJZcqSGYHcVuF38J
+ CPVZ/AmzZ6j1wIFOhb9EOVNMyijayJ4=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b180b13 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=3_C_robNWlGpgH15b5EA:9 a=CjuIK1q_8ugA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
 
-
-
-Am 07.12.26 um 14:44 schrieb Andreas Grapentin:
-> __ctxt_sys_reg evaluates to NULL on s390, which may cause unprotected
-> NULL-pointer derefences when the macro is invoked from code that expects
-> a valid sysreg context to back it up.
+On Tue, Dec 08, 2026 at 12:43:29PM +0100, Christian Borntraeger wrote:
+> Service-processor damage (SP, bit 10) can be made pending at all CPUs in
+> the configuration and refers to the machine's service processor. A guest
+> cannot do anything useful with that. The host already handles them or
+> implements the virtual service processor for its guests.
 > 
-> To avoid runaway memory accesses on arm64-on-s390 KVM before a real
-> system register infrastructure is in place, work around this by
-> returning a dummy reference to an existing kvm_cpu_context entry instead
-> of NULL. This should be safe, since these fields are never used. It is
-> also temporary, to be superseded by the introduction of a real system
-> register infrastructure.
+> While at it, update the comment so that it also lists channel-subsystem
+> damage, which was added to MCCK_CODE_NO_GUEST by
+> commit 546dde823a36 ("KVM: s390: Fix memory corruption by not reinjecting CK machine checks").
 > 
-> Fixes: e6c329180d1d ("KVM: s390: arm64: Introduce host definitions")
-> Reported-by: Dan Carpenter <dan@pereq.eu>
-> Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+...
+> -#define MCCK_CODE_NO_GUEST	(MCCK_CODE_CP | MCCK_CODE_EXT_DAMAGE | MCCK_CODE_CK)
+> +#define MCCK_CODE_NO_GUEST	(MCCK_CODE_CP | MCCK_CODE_EXT_DAMAGE | MCCK_CODE_CK | \
+> +				 MCCK_CODE_SP_DAMAGE)
+>  
+>  #ifndef __ASSEMBLER__
+>  
+> diff --git a/arch/s390/kernel/nmi.c b/arch/s390/kernel/nmi.c
+> index 56a15edc65d71..a734054d043a3 100644
+> --- a/arch/s390/kernel/nmi.c
+> +++ b/arch/s390/kernel/nmi.c
+> @@ -479,9 +479,10 @@ void notrace s390_do_machine_check(struct pt_regs *regs)
+>  	}
+>  
+>  	/*
+> -	 * If there are only Channel Report Pending and External Damage
+> -	 * machine checks, they will not be reinjected into the guest
+> -	 * because they refer to host conditions only.
+> +	 * If there are only Channel Report Pending, External Damage, Channel
+> +	 * Subsystem Damage or Service-Processor Damage machine checks, they
+> +	 * will not be reinjected into the guest because they refer to host
+> +	 * conditions only.
+>  	 */
+>  	mcck_dam_code = (mci.val & MCIC_SUBCLASS_MASK);
+>  	if (test_cpu_flag(CIF_MCCK_GUEST) &&
 
-as a stop gap measure certainly the right thing.
+I would appreciate if you could move the comment which describes each
+single machine check right above the MCCK_CODE_NO_GUEST define, and
+instead add a more generic comment here, while at it.
 
-
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-
-> ---
-> Issue discussion in this thread:
-> https://lore.kernel.org/all/20261204-double_exception_v4-v4-3-523921511673@pereq.eu/
-> 
-> Superseded by patch 18 of this series:
-> https://lore.kernel.org/all/20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com/
-> ---
->   arch/s390/include/asm/kvm_host_arm64.h | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/asm/kvm_host_arm64.h
-> index 3e69724f17c9..38d508097419 100644
-> --- a/arch/s390/include/asm/kvm_host_arm64.h
-> +++ b/arch/s390/include/asm/kvm_host_arm64.h
-> @@ -28,7 +28,7 @@ enum vcpu_sysreg;
->   #define KVM_IRQCHIP_NUM_PINS 1
->   #define irqchip_in_kernel(_k) false
->   
-> -#define __ctxt_sys_reg(ctx, reg) NULL
-> +#define __ctxt_sys_reg(ctx, reg) (&(ctx)->spsr_abt)
->   struct kvm_cpu_context {
->   	/*
->   	 * These are just for 32 bit, which we don't have, making them RES0.
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261207-ctxt_fix-15c0e62ae31c
-> 
-> Best regards,
-
+Explicitly naming each machine check here, which is far away from the
+define, is probably the reason why this went out of sync.
