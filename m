@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726158;
-	b=p2k8JX3MMGnSe7JbKn1ZXON2J4nnzmLiyIlm6PZOYqzqpxiuQ//5bzbgTctnL/LjhrCw
-	 rprSCqEggu9RVm/3vrPanNuu3pmWJnLzpQw+aJtAZNhEisA/biW51cBDH54IY8R7JDSld
-	 6/riSSvYnvb+lwgDMyckk0AMF2/lV4QEqwePm3YQEh3YCp68doiHuOQyE9ljc3UK41UFr
-	 s842K4adG8lXpy9ObNp000DVOnIX8OPzjP05ZvA2aihkqNerwX8OB4C8JKABW/z2J481C
-	 B8xCAnsEv02fZTdh8ZjGycNICNo0BYpVbke55gGmkmiM74gV/3dBIucLsTE45D2//sA==
+	t=1796726161;
+	b=p9qhMBskpo153HIT5zeC5N1k9/hNbhoOQ5D1SS5WIl6nzl5ydHoYey2WQmH4TQWAZeAJ
+	 8aw8U0QCGTxiSyRQniDSjnDHiH/FoxcVQdw124XkGGO17pq9cf8tp1/z8GeI8heNRwoL4
+	 Or3WCIfQ9+dRloA7Xs6BAwCi+kRKMjQPozKzLSwDdDGkB1RRmK08Ojcs7Bf3qyhY8sfGO
+	 YPDLbe3gQNlQSsnr+bDrxtiDGJD5b0oqxxyUdTn7AwYnU69UVLk6pzVGnsu73p7zlZrII
+	 easMwxqUsfX5L4WLXkh7c5cawj0jx7VyzDKVLw5wFXNzGXolWDVzA3W/xG6/qMU5mZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726161;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
@@ -15,73 +15,73 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=MuTffbev3Dqd5B781+9TMUSEelgSr5mj8mMtR3w35Gg=;
-	b=nbRFMd9/ZvZJHqi7NWgmaczc+iw1QAqpbgglpvJ19TwpGV3Uh4C/kMOJ2ViX8KolYVxE
-	 4e5vQnowQph1p0VUtNxTzT9JZH5HlLTMGeiIvdbRVSlzZvFfj6jP+Od97nI0bP7e0mkhJ
-	 +DaYKwv6BMyKa6JP0cNjen/w4LVdVhKnmMuPhMv/CqeKLHZYNbNOz5pOcAKYxwATLtX64
-	 eG4rBnLqA042c/DCdBMYUvN32WXKAArqShRzkzrywQl8hE71HZpNjCaDjLGqyISNHu3lA
-	 P555Sq8CSC3xIGIgReVlRvPIQvXbjS+RGGJdbAjK6BJZsmbtlCTIlF+yF+JhMor1WCg==
+	bh=SUqGe+Cwkk+HscOwlB5+clCr6SH+jPrQrlWb8TnDqIk=;
+	b=dQE45tKtw/jEliDx5/JlQjDOUEgZcKEJKragitVMyLYadR1PG4F+/hGAwkQ1EK2/bgvV
+	 z0G73fu0r0gIIm3Vg3lbXPCW3rhXY8jbdKtT0nXRANqLwgH1BiIpbMW3jd5pE4ij0Hauc
+	 MjkDdo1Nvmmxudko3s7LmA3F73k0dP1C6vFNVs2daEtn5p7Ud8GkAY00aMMp0P5z7nu8/
+	 tOOtVQBrIJ58FZezsaKbPMVU+8uvEL3Fqpvvh54rBQ2VVoeW4/NCgij9g68gMdWhojF0S
+	 hXA1bA5lysZeNO0Bt97XPvO4PZQfTOJBn70rcC5sZLZ9dcUeyVnZI1pDjK3ntxriptA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pWnAV++a;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cipblP5r;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4788606A338;
-	Tue,  8 Dec 2026 10:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4788606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C4D606A685;
+	Tue,  8 Dec 2026 10:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89C4D606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pWnAV++a
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cipblP5r
 Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B805gig3556360;
-	Tue, 8 Dec 2026 10:35:56 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B805p1r3556548;
+	Tue, 8 Dec 2026 10:35:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=MuTffbev3Dqd5B781
-	+9TMUSEelgSr5mj8mMtR3w35Gg=; b=pWnAV++apd/8pqgvbTAO8tX/yc+rxcOvY
-	LJf8E+3Am5ZCQS1/S5fqBGX3e1tC88QMWQcpxHMf6JRNiVNnqHKhBCzFPG9aVhcR
-	Y7oAWfa0opdJckwucn3w0uT3t3hQC1jz7nP4MxuMve0BZ1K1lEk/sUAckfHYbr6w
-	aMlh1HPWUjboa8MOhTcRMgVWA2wy/C3AW8gioVotBgwrFoNezoUt13YFBt9uVQty
-	jlxY0o6yfmvDNutAEaNhodqGKZ+HcNRathYIpboxp2PCmTp+3E086C0ErZ0XnKIX
-	ghHZZsVIysGTxKaJ0rXmq6KgbwSAqJtN3jZUp9GSnug6ItJXDLDzQ==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qabuu-1
+	:mime-version:references:subject:to; s=pp1; bh=SUqGe+Cwkk+HscOwl
+	B5+clCr6SH+jPrQrlWb8TnDqIk=; b=cipblP5rAtYcv0dBlvmq7AD0dF2TrEFnH
+	Xz2aZ5ZvaCEaa0/ePHb9Z3bNiTTv1wvQWFcye5XEPv75eGa2yfyxNiLc+6cfwzSY
+	Temt7da7zIrBADG2t3hcWsY9WthmmZxq889Sp+rjv53ZObw87Wm3mx5xKx4tgu7B
+	bVfDMssjiGwzeV2P58m6c7iHT02sE3YerqK70IG60a3Dlb1chCc0GKhuj5Lf+DEV
+	CvNJHkz2FT+OOdFd3I6SRES5Og7D55ghScMabGfXXrL3P/YXHqPzTWsec8+BYIPa
+	fwqx1jr5rv3z1w9yV+dhEbgfzxGVTPpMLM6Jf4FSMDSco+e9P/NWw==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qabuy-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 10:35:56 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88f3Nn3029639;
-	Tue, 8 Dec 2026 10:35:56 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsr29-1
+	Tue, 08 Dec 2026 10:35:59 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B883mIX1070793;
+	Tue, 8 Dec 2026 10:35:58 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee280f04-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 10:35:55 +0000 (GMT)
+	Tue, 08 Dec 2026 10:35:58 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8AZsSn29557414
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8AZvie60424570
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 10:35:54 GMT
+	Tue, 8 Dec 2026 10:35:57 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 206CE58063;
-	Tue,  8 Dec 2026 10:35:54 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id DC63E58084;
+	Tue,  8 Dec 2026 10:35:56 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4397F5806D;
-	Tue,  8 Dec 2026 10:35:53 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 14EC95807D;
+	Tue,  8 Dec 2026 10:35:56 +0000 (GMT)
 Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.155.85])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 10:35:53 +0000 (GMT)
+	Tue,  8 Dec 2026 10:35:55 +0000 (GMT)
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
 To: linux-s390@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
         borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
         hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
         imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH v2 2/7] s390/vfio-ap: Re-filter the shadow APCB when a guest is attached
-Date: Tue,  8 Dec 2026 05:35:45 -0500
-Message-ID: <20261208103550.408508-3-jjherne@linux.ibm.com>
+Subject: [PATCH v2 5/7] s390/vfio-ap: Reject PQAP(AQIC) for queues filtered from the guest's APCB
+Date: Tue,  8 Dec 2026 05:35:48 -0500
+Message-ID: <20261208103550.408508-6-jjherne@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208103550.408508-1-jjherne@linux.ibm.com>
 References: <20261208103550.408508-1-jjherne@linux.ibm.com>
@@ -96,24 +96,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: b7XUW2X37Y_-eoap6oDif7KQiho_xmd1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfXzkvePyl8nPCg
- MhRSkhVXlW9lhHEqVsjQzUG/8mgVwnNMdseJbd1b6V4/G+7kwU+CtlvO1T0Nws1faCPMyNUURFL
- O1D+a2p7JdicenG3XRjy+ezoNmUiF+92xUhzGQPNpKLJ7sfX26y+XILELXjGWAJ8O3jm3pMMVUV
- LJG6cYDUlIHg2VI+QrdKWo3rAIk9aqzxPkBzZR6yvmXNHl7wqXgKeL+FpiY2w86sUqd5evxrq+I
- xUwlv1n4CqCcpcY4eE0Jdynm3ToAcgcMMPN/4d+OmO1K4CcYvG5xvzZ3a1rMPsWZK6Ue2qM+zvR
- kdz8z6sbUFYhH0AsWeJn9KWKtxexGwaPHufTBhpZGi3s5S4CjNVCGvMny2RZYm2N+Zt3xAjAPz+
- 71sNW7TJc279UCV8sBuLOhHTEbQ8PF5ZFHvRm/hRRez6B4bIlMmXmPj9xoYgV5I4JDrxbCjjzSW
- kf1qrRVvYfH80UkfrHg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX7m7w3oPbGDP9
- l5J60pp652f8nNkkxdsz3Z88c2vJrYsJm1H8ukqbWIqRuCQ2FP8V3yE6/dhrIUmCgQOe8ivXJc+
- 7Qig0hIftylI0gB1jaJOGV69KTTj8Is=
-X-Proofpoint-GUID: b7XUW2X37Y_-eoap6oDif7KQiho_xmd1
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17dd8c cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=_zktLtGPTbP3E2KA:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=Pr9vHktN8GzIIk728AUA:9
+X-Proofpoint-ORIG-GUID: 82X79WhIiP-sDl_QucGtBqwhGbMTgnr2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX+ARbdnd2SbcW
+ Ra9ibykvHtisqTuYG9egVFwPNF3MkhPsLuES/F685cSDYaApA61q1XrgubTVSyYVcDI4rxMgzHi
+ I5CyjtCetUe8NfhWmqqSNkv0GYMPOOfP9N7G6hDv+a0CQr0OwB8M9eeV/CzV9fDL94rRQYKKIGY
+ Z1da2FXI2kUOSbBxHtqFbhCDKgcqeJ77TAfOdJTUjqH/KJcTSKcRjU5btIB6aNtx7IGufanYmnQ
+ 43jo7ib+efWvEGKolEqeeCMZa24yrziINUui8N7g17tN4taLCPLtjp9M6BBnXjhhxotuPpakkcH
+ L5K66pgw9MjNPoR+Tr24q4l4YePKnOlObgC6mXMEgL5BJwYUfpjnui+LwiNIWHcHht70W9KGHU+
+ 7hclFZBBI/MFpYdHQgqaLYf3ezP3Rg1uEaOerF8uOZsWM8pIXbGkt+ABgQnjBsL0bpTf696mkTD
+ EW41WmRCE+S1dgytyBw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX9WkdtVH2eRJe
+ Ea3++GxECGJ3LCfd4I50/T2EDrPHnQArvraPyFmEVCeh5Emu0nCrfZR44YVuz8qt7c7//fHj2Z3
+ g792TmA+HfiOZBFSc90sLNBD8sVWrQY=
+X-Proofpoint-GUID: 82X79WhIiP-sDl_QucGtBqwhGbMTgnr2
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17dd8f cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=xeq00XuGDnoCitg7pF4A:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
@@ -124,51 +124,57 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612080034
 
-vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
-without recomputing it. The shadow APCB is only updated by
-vfio_ap_mdev_filter_matrix(), which runs when the configuration
-changes, not when a guest is attached. A queue whose reset was not
-confirmed during the previous guest's teardown (reset_status is not
-AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
-unreset, to the next guest that opens the mdev, breaking guest-to-guest
-isolation.
+handle_pqap() looks up the target queue in the mdev's queue table but
+does not check whether the queue is in the guest's shadow APCB. A queue
+that has been filtered from the APCB stays in that table, so a guest
+can still issue PQAP(AQIC) against it, pin a NIB page, register a GISC
+and arm interrupts.
 
-Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
-a queue that is not passable is never made available to the new guest.
+A filtered queue is not available to the guest. Fail the request with
+AP_RESPONSE_Q_NOT_AVAIL, as is done for a queue that is not bound to
+the vfio_ap driver. This also ensures that a filtered queue holds no
+AQIC resources that later paths would have to clean up.
 
-Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on queue reset operation")
+Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 ---
- drivers/s390/crypto/vfio_ap_ops.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/s390/crypto/vfio_ap_ops.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-index 10430b9446db..dfb3928d4dc2 100644
+index aac457eb5256..0e4ed7ee88b0 100644
 --- a/drivers/s390/crypto/vfio_ap_ops.c
 +++ b/drivers/s390/crypto/vfio_ap_ops.c
-@@ -1832,6 +1832,7 @@ static const struct attribute_group *vfio_ap_mdev_attr_groups[] = {
- static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
- 				struct file *kvm_file)
- {
-+	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
- 	struct kvm *kvm;
- 
- 	if (!kvm_file)
-@@ -1850,6 +1851,13 @@ static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
- 		kvm->arch.crypto.pqap_hook = &matrix_mdev->pqap_hook;
- 
- 		matrix_mdev->kvm = kvm;
-+		/*
-+		 * The queue state may have changed since shadow_apcb was last
-+		 * computed (e.g., a reset that was not confirmed when the
-+		 * previous guest was torn down). Re-filter so a queue that is
-+		 * not passable is never handed to this guest.
-+		 */
-+		vfio_ap_mdev_filter_matrix(matrix_mdev, apm_filtered);
- 		vfio_ap_mdev_update_guest_apcb(matrix_mdev);
- 		release_update_locks_for_kvm(kvm);
+@@ -611,7 +611,8 @@ static void vfio_ap_le_guid_to_be_uuid(guid_t *guid, unsigned long *uuid)
+  * REG[2]: NIB
+  *
+  * Response.status may be set to following Response Code:
+- * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available
++ * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available or is not in the
++ *   guest's APCB
+  * - AP_RESPONSE_DECONFIGURED: if the queue is not configured
+  * - AP_RESPONSE_NORMAL (0) : in case of success
+  *   Check vfio_ap_setirq() and vfio_ap_clrirq() for other possible RC.
+@@ -670,6 +671,18 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
+ 		goto out_unlock;
  	}
+ 
++	/*
++	 * Don't allow the guest to operate on a filtered queue. Filtered means
++	 * the guest doesn't have access to that queue.
++	 */
++	if (!test_bit_inv(AP_QID_CARD(apqn), matrix_mdev->shadow_apcb.apm) ||
++	    !test_bit_inv(AP_QID_QUEUE(apqn), matrix_mdev->shadow_apcb.aqm)) {
++		VFIO_AP_DBF_WARN("%s: Queue %02x.%04x not in the guest's APCB\n",
++				 __func__, AP_QID_CARD(apqn),
++				 AP_QID_QUEUE(apqn));
++		goto out_unlock;
++	}
++
+ 	status = vcpu->run->s.regs.gprs[1];
+ 
+ 	/* If IR bit(16) is set we enable the interrupt */
 -- 
 2.56.1
 
