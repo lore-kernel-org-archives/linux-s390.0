@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718769;
-	b=mLnA1/khK1HwZKVqyIwcerwZ5OgTGTGxczyOAJDoiwuZr+40rZqRe4nf42ZmuQZZlm1V
-	 oqimeUlmns2tEFQPD/Nhnks8Z0cDtmFzXUvwXXRAg0GAURR1V9txsFWL3qT6BpLfLU9QZ
-	 aFHCCmZubxCXPUT8jj4Zqsn/zEhYTaRqVVbVCnHnwQXhnIxQyPNOjns7f3RUmO6EYsjfP
-	 DYBqdejvr164kLmCCF4jITicz+DkPAEd3Ul+aCNVe75PEklPwppj9e/kCgSuthEZtxKxM
-	 gmDqfjrh6hNZRbOS3JzBqD/7sZbL6xRUaHR/hQYzczu3A1NyuQiwPSov6NQu57eYt1Q==
+	t=1796718789;
+	b=xzEDvPo6H0UdghowpTrfIGAmnlIVIRFRZgEnZq+3jVWOX3/qfzgr+amaY3E9SeCF6qPk
+	 PIJpDVgzjsb4zD3QzOX9pLVEAZEFxI88XSZMQjCvx0AUTjZ4RC9KllCB18pHVESBXom6s
+	 +FBBQXB0+BdwO58iK5kTkj7KzGdo5TaLdmz8lT+/2TrB0rQGNrdX8yuWNt1xBuY+3vkfd
+	 RdElYNy81PVeRneQ43Vmesfzpa/V/BAtktHjsoZrVHE1aH0gEnuluemSMPA1Uq+8RH8vg
+	 CiScGwfJbQOpIJ4KIQKswLsX8lzMoMzPYLWYJOMA5EgBTtOs3rUb5DM1N33yvCg8+Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718789;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=847r3u4ctIBwJakf3kve6UzBUN8tBZQJEiSRHtXBUF0=;
-	b=c3fcOjufbm++D7GjFpE3EiiyQqg8U1a3zsVfqrR30MH5+bj+1qOB6Qf2E7/csT0obhc1
-	 dsUEJKb1DMRjWnSJFhE7Gu8qS6U0+Rw6JK6bL6JLm11FxQ7MUTfWqaFxhJJ046nd056md
-	 j5S5eXRpDdPjt4qBU9ron88jhXsXkFhP4U5FGtGj+5JH0NaZdT1hybty2gz3QPHQyo4w1
-	 i+mU5yFGnxinOUbn7d5MezQpADZq4tQh4a3nBuTwn2LOaT/orU7KZVHETgUvNN7JdixS0
-	 /NioRz1w+ajQvw4nY4jsWXrmmxWWvojkXhsqcA7UuojpzgGRupHppIoH5nzGW61FDMQ==
+	bh=/7QUwSXaEXU6x37vUrZlee90yHIriXH/wvi0aOca8w0=;
+	b=cgckmBRd2i7uE7EJjMJ4Sl7R8Zr97WEvrRWJjWanf43lTlDtN2Yo1QjxeFtK9rgmXEg6
+	 z6YCq584wXhXF/+nn9ZH5S2RprSczIsILbvrYjDTTAZt+Ls7EVMyBhnDv8UYwtLgFhTa/
+	 0l6VhCC+ptDO7R+/eyeA7LgXFE2cZj7eozHs67JcQbMihSjsInJEoXAf4cjsynjl9s2Cw
+	 d4ZONerpwlleh60EAd75sxVFj6o8Uc776q0fPFROVoglThULkJbDnHk1/jCWEjQtO5Szl
+	 o3KqpudvTrT9ZU1TijPNPjAbJN2lvk07prYKSB7wCkwMgYtM7RN5oEoFUcOZFLgPT3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=PYdD37Y4;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=APimhVnP;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB36F606A685;
-	Tue,  8 Dec 2026 08:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB36F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B70A606A32D;
+	Tue,  8 Dec 2026 08:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B70A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=PYdD37Y4
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=APimhVnP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=847r3u4ctIBwJakf3kve6UzBUN8tBZQJEiSRHtXBUF0=; t=1796718768; x=1797582768; 
-	b=PYdD37Y4B8CPZ3w5ktWmVswtBv2Shr8U8UcR2FGS645qsLb758m2nMGBzFHau+KOPV8pvA2Na5j
-	Vtqdj7acmP+eP/QGtT4/sL9UUzzGESB18GGxqQXY6QYUpx3UKZd4goibkkN9pEK+NyBGYLZvTfnl6
-	dV+irfGUP/5YqzZSHRPuxG3aN6pUN7gHI/xsMBflQUBlq7ee+fv90aBx5+YLMtBUvQthmavLlOfdB
-	FAauHfQd6E/bxxby3awwjG+EKKryLxWulKoHkbH/E+o9Sj6utlbwJDo7oTaHEC6Siilby9GC8A5zA
-	/iLGg+AFEhs6BXJiUGz9J/7dE0B78ld4MDUQ==;
+	bh=/7QUwSXaEXU6x37vUrZlee90yHIriXH/wvi0aOca8w0=; t=1796718788; x=1797582788; 
+	b=APimhVnP96lSClIkXeDvTLKtCo/vsG50uTOKlKiVYHcRISUcifq9APBORsQYNA2Uj5Jqp2iJ21C
+	DpjMwWLEkPCE2PSzW4dToTpLf7NdVdmJSusnhbJGR+WKTLAvWVnQ+gqL5gXUQp3WAZPfGMTQQWAR9
+	Diic3MGx7bAxKLA/PqSDJpCBfu7u7HlWjqeu5M2XI59rmRYIKT4aOsXfvu4wZs//or3V8OUhuXseE
+	uiSKe45JnvC4YrL2o6CDECZuhQlvJ5RBjiZzk69JxaLkF2Q1JHnCUpQV6V+DlJyM8JsaVMJHWniHv
+	7To6WShjN8JU2JIhi3I+NqSVQ1ggBZYW3asw==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqcx-005w1B-AV;
-	Tue, 08 Dec 2026 03:32:47 -0500
+	id 1xaqdG-005w1B-7d;
+	Tue, 08 Dec 2026 03:33:06 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:29 +0530
-Subject: [PATCH v2 11/15] powercap/dtpm_cpu, hotplug: Update name &
- callback to match the hotplug state
+Date: Tue, 08 Dec 2026 13:47:30 +0530
+Subject: [PATCH v2 12/15] optee, cpu/hotplug: Update name to match the CPU
+ hotplug state
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-11-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -125,17 +125,14 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 
-The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
-at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
-is misleading because the 'offline' suffix denotes the (teardown-only
-state within the) ONLINE section, and not the PREPARE section where this
-callback actually runs.
+The per-CPU notification IRQ callbacks are registered at
+CPUHP_AP_ONLINE_DYN, but their state name is
+"optee/pcpu-notif:starting". This is misleading because the 'starting'
+suffix denotes the earlier, interrupts-disabled STARTING section, and
+not the ONLINE section.
 
-Rename it to "dtpm_cpu:dead", following the naming convention documented
-in Documentation/core-api/cpu_hotplug.rst.
-
-Also, rename the registered CPU hotplug teardown callback to match the
-state that it is associated with.
+Rename it to "optee/pcpu-notif:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
@@ -143,33 +140,22 @@ which gets reflected in sysfs output and instrumentation.
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/powercap/dtpm_cpu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/tee/optee/smc_abi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-index 21355db6419d..39dd07bf0380 100644
---- a/drivers/powercap/dtpm_cpu.c
-+++ b/drivers/powercap/dtpm_cpu.c
-@@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops = {
- 	.release	 = pd_release,
- };
+diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+index 51624443359b..152f51b526e6 100644
+--- a/drivers/tee/optee/smc_abi.c
++++ b/drivers/tee/optee/smc_abi.c
+@@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
+ 	optee->smc.notif_irq = irq;
  
--static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
-+static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
- {
- 	struct dtpm_cpu *dtpm_cpu;
- 
-@@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
- 	 * callbacks at different moments when the CPU online mask is
- 	 * consistent with the power numbers we want to update.
- 	 */
--	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offline",
--				NULL, cpuhp_dtpm_cpu_offline);
-+	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead",
-+				NULL, cpuhp_dtpm_cpu_dead);
- 	if (ret < 0)
- 		return ret;
- 
+ 	pcpu_irq_num = irq;
+-	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
++	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:online",
+ 			       optee_cpuhp_enable_pcpu_irq,
+ 			       optee_cpuhp_disable_pcpu_irq);
+ 	if (!rc)
 
 -- 
 2.43.0
