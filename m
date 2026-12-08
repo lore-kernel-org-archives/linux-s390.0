@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718637;
-	b=qTpNYUzLjKIsxvIFM+JS46oj/KqGTGOZp2n+QZscVR4DqHnEbpYch5jba4ZVWbi1CGcJ
-	 NTZs5mZbQws69x8zzEpJZ/KVXiLNzm/tEDboEhyLqEljPovzKuLwsE0W7LflVu431pADe
-	 UInZ8nH9JL/i8VqRvb2qWlzNX7i4oZ/lgx47c+N92JJnf8cnJJLNIpNZqmkrDdikvh0sF
-	 DJHMXyRMCG5ej8AA1b9jt0EgyURr1tTDzFlJOeKJQ5/FhzmsBWc0NtNgaFUExVmaGR41X
-	 Z/WRvHfVcX4cS2/XglUeeBmNxTuFHPJdxIRhp2fGaV0aS2ckvPA/uvcEwTWhEbguxdw==
+	t=1796718659;
+	b=b13+C/lyJog7ekbaldsoPQO3A1YLEPXbm38V9Uny/PRKPZjpNfjINudg3jF467NpjY03
+	 5X9lcsbB/N5W0JY8wEr9IwA5AGM5x20a6bAgAroW4MAoMdQka9/PiwbNT42iPxK9ogESc
+	 ydKDFefPBAlgO2mJnxWmv1rM5s37w743umV/B0rTBL3omMhSUlS4dpxUanjFB7MDA8UTD
+	 X3APcIsLQKwB8Dyn5US8zhV1/SN8yXjAT856tdKQ6OMAy2q4WcJl/0qLMJbxFjO7U4K7d
+	 ouw9NVLn6oKZpM375K5E8TqiVYh3Sy6NL7a91Zu1lpyLy6a3OcWjYGmpgsJ+tmy52Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718659;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=zAD/iqYjzTzS7XAdw7YCLSqNGE/XtJICqz05U6vJWxg=;
-	b=Thfk26eimeatTRbNEKkMTIZV7fr0KO7BYIkCdzw+0HRablCjkPHyfMpijDWZ58/xToHc
-	 Dw8lRSVQmG+FQy5PxRJBwrOfh13yXXMGz/5yBgpG0IvLXPmEMrLWwRkJ+STxklHY4tR2N
-	 EiTe7n1vr5UlStoOeNc4ltnXunVP/3lPF0oH5QxAZCaGaIbWeR5erGYL685fDt7ZQP/GR
-	 CMFPn6t6pvt3dujl8tRiu1GIjdzdVfiFoZm6OC+ChgzS64Yth08yVn61bjvsDpXKhzLqa
-	 uy66vDP05DLPkZjzDNZkE8VOtosXeMOO7xJsNu4yq8Do1y3fK24i2QBbdB3aBh1Et7w==
+	bh=Vphqv+P7WkA7GygyZJrCxpTrYVRh+wbNtlUh/bP5MBY=;
+	b=LgjtFLFAtxfaENqDsTBQoQE2pXawB+yaqQ71ZIql+feEZJveh9uOpeTXjIhkKFXQg5OO
+	 fAajcZWYtMuh3QO0GLUJJk7WeKDmHrhYzYcB5xPkA9l5B9T0ND2vTadg2+FIjWcTNfoP7
+	 KV8NrYQ8Gl1c34phTqfqIBlZRHXQA2s4XmlgGqcX4/M6eMYFbOjvlgvs9XxNdNAEmMpTT
+	 N3/OiyedB4oVrvMSoBbXg7OSBf2eimhnhVQWkQApvXVL3XTvsgoNSPHKM4h2jYL8SHilX
+	 p0lOokBO08BTrr0HbskxgNXc4ktElzDLtThlVISZ1s1dojQb82ZihVhG2xXnQkLcI3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=LS+wfW4W;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=ToA9BF7Z;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C19606A32D;
-	Tue,  8 Dec 2026 08:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C19606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AE5606A682;
+	Tue,  8 Dec 2026 08:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AE5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=LS+wfW4W
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=ToA9BF7Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=zAD/iqYjzTzS7XAdw7YCLSqNGE/XtJICqz05U6vJWxg=; t=1796718636; x=1797582636; 
-	b=LS+wfW4Wetsg6yX6me+uKO1PP0fch1u7Hk/qm6Jf4nrg98L2emhU00SY2mty+4j1AJjEmw0eETC
-	0tNuxPJat5yihb71kpmpFDUS24ZyBFNSZfvn4gsOkrSDptvQi3KOaXl37O+ggZNVDomu+Dwf4cUKC
-	eh4Hv1DYAALaV0XILYJOJEJS3+f5Zpc8bz/Bg7WFSZPrysZxbokcNA/zQ8Tktsa0wR3X+zOaHxemo
-	vazF4p7qX9OqYgVuqyD+fasDyLehUZBdyOPxkKM6FKDecKyiciN3W7CxtOtV4WhJteH4FO9/DWx5C
-	WKG4kgj6zAdyCCwtYdweSNyJM31EqDP3SQjw==;
+	bh=Vphqv+P7WkA7GygyZJrCxpTrYVRh+wbNtlUh/bP5MBY=; t=1796718654; x=1797582654; 
+	b=ToA9BF7ZEWiEbr1YdqOJnt1yfoRw3kxJ/4tZIkzznA/DtZZFPoB/L2hI1pd//4iwz7FGRpAiQGd
+	i1gvPAu1Iy7ty8CbyVjReAHDTOt5D7cbfH7RZxMDkoSLvjcq/7shHIRmrLp9CtJKMJTN/FtTwWIyK
+	+Jk1v59+Al3YZsm4RkEB1aJGVb7tzTNvHgNYYMRKoXhlLB2BDtKFwpKUFQB7Z/OpJe2+jYHYZ4d8Y
+	wVBpLnGPAnTsTgNxQY54TiBXW8Vw06Fzhq25Q2vCeuBcLVJ2ebFQ8MC/W7sz3MaiPXSjCg8lqcJ8k
+	NoDoi/THLaY2juf9NN+9W6KQ5Zqvrc+AxEAQ==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqao-005w1B-Lc;
-	Tue, 08 Dec 2026 03:30:34 -0500
+	id 1xaqb7-005w1B-Cg;
+	Tue, 08 Dec 2026 03:30:53 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:22 +0530
-Subject: [PATCH v2 04/15] clocksource/drivers, hotplug: Update name &
+Date: Tue, 08 Dec 2026 13:47:23 +0530
+Subject: [PATCH v2 05/15] cpuidle/psci, cpu/hotplug: Update name &
  callbacks to match their hotplug states
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-4-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-5-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -125,15 +125,13 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 
-The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-Conversely, the Realtek Otto timer labels
-CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+The PSCI idle driver registers its hotplug callbacks at
+CPUHP_AP_CPU_PM_STARTING, but its state name ends in ':online'. This is
+misleading because this state belongs to the STARTING section, whose
+callbacks run with interrupts disabled, and not to the ONLINE section.
 
-Use ':online' for the ONLINE states and ':starting' for the STARTING
-state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-makes the hotplug state names describe the actual callback execution
-sections.
+Change the suffix to ':starting', following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
 Also, rename the registered CPU hotplug startup and teardown callbacks
 to match the states that they are associated with.
@@ -141,137 +139,47 @@ to match the states that they are associated with.
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/clocksource/timer-econet-en751221.c |  6 +++---
- drivers/clocksource/timer-nxp-pit.c         |  6 +++---
- drivers/clocksource/timer-nxp-stm.c         |  6 +++---
- drivers/clocksource/timer-rtl-otto.c        |  2 +-
- drivers/clocksource/timer-rzn1.c            | 10 +++++-----
- 5 files changed, 15 insertions(+), 15 deletions(-)
+ drivers/cpuidle/cpuidle-psci.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-index 1859335345b5..9faa54becba2 100644
---- a/drivers/clocksource/timer-econet-en751221.c
-+++ b/drivers/clocksource/timer-econet-en751221.c
-@@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
+diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
+index 3c48876aef85..fbb349a53591 100644
+--- a/drivers/cpuidle/cpuidle-psci.c
++++ b/drivers/cpuidle/cpuidle-psci.c
+@@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
+ 	return __psci_enter_domain_idle_state(dev, drv, idx, true);
+ }
+ 
+-static int psci_idle_cpuhp_up(unsigned int cpu)
++static int psci_idle_cpu_starting(unsigned int cpu)
+ {
+ 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
+ 
+@@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
  	return 0;
  }
  
--static int cevt_init_cpu(uint cpu)
-+static int cevt_cpu_online(uint cpu)
+-static int psci_idle_cpuhp_down(unsigned int cpu)
++static int psci_idle_cpu_dying(unsigned int cpu)
  {
- 	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
- 	u32 reg;
-@@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
- 	}
+ 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
  
- 	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
--			  "clockevents/econet/timer:starting",
--			  cevt_init_cpu, NULL);
-+			  "clockevents/econet/timer:online",
-+			  cevt_cpu_online, NULL);
- 	return 0;
+@@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+ 	int err;
  
- err_unmap_irq:
-diff --git a/drivers/clocksource/timer-nxp-pit.c b/drivers/clocksource/timer-nxp-pit.c
-index 2f70d1d5e21b..e446f5fe691e 100644
---- a/drivers/clocksource/timer-nxp-pit.c
-+++ b/drivers/clocksource/timer-nxp-pit.c
-@@ -240,7 +240,7 @@ static void pit_clockevent_per_cpu_exit(struct pit_timer *pit, unsigned int cpu)
- 	per_cpu(pit_timers, cpu) = NULL;
+ 	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+-					"cpuidle/psci:online",
+-					psci_idle_cpuhp_up,
+-					psci_idle_cpuhp_down);
++					"cpuidle/psci:starting",
++					psci_idle_cpu_starting,
++					psci_idle_cpu_dying);
+ 	if (err)
+ 		pr_warn("Failed %d while setup cpuhp state\n", err);
  }
- 
--static int pit_clockevent_starting_cpu(unsigned int cpu)
-+static int pit_clockevent_cpu_online(unsigned int cpu)
- {
- 	struct pit_timer *pit = per_cpu(pit_timers, cpu);
- 	int ret;
-@@ -326,8 +326,8 @@ static int pit_timer_init(struct device_node *np)
- 	pit_instances++;
- 
- 	if (pit_instances == max_pit_instances) {
--		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:starting",
--					pit_clockevent_starting_cpu, NULL);
-+		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:online",
-+					pit_clockevent_cpu_online, NULL);
- 		if (ret < 0) {
- 			pit_clockevent_per_cpu_exit(pit, pit_instances);
- 			goto out_pit_clocksource_unregister;
-diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-nxp-stm.c
-index ca6c0df0e548..043c0dfec021 100644
---- a/drivers/clocksource/timer-nxp-stm.c
-+++ b/drivers/clocksource/timer-nxp-stm.c
-@@ -324,7 +324,7 @@ static int nxp_stm_clockevent_per_cpu_init(struct device *dev, struct stm_timer
- 	return 0;
- }
- 
--static int nxp_stm_clockevent_starting_cpu(unsigned int cpu)
-+static int nxp_stm_clockevent_cpu_online(unsigned int cpu)
- {
- 	struct stm_timer *stm_timer = per_cpu(stm_timers, cpu);
- 	int ret;
-@@ -467,8 +467,8 @@ static int nxp_stm_timer_probe(struct platform_device *pdev)
- 	 * initialization by registering the clockevents
- 	 */
- 	if (stm_instances == num_possible_cpus()) {
--		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:starting",
--					nxp_stm_clockevent_starting_cpu, NULL);
-+		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:online",
-+					nxp_stm_clockevent_cpu_online, NULL);
- 		if (ret < 0)
- 			return ret;
- 	}
-diff --git a/drivers/clocksource/timer-rtl-otto.c b/drivers/clocksource/timer-rtl-otto.c
-index 0d1b9a01a94c..6522f548de07 100644
---- a/drivers/clocksource/timer-rtl-otto.c
-+++ b/drivers/clocksource/timer-rtl-otto.c
-@@ -286,7 +286,7 @@ static int __init rttm_probe(struct device_node *np)
- 		pr_err(" setup of timer %d as clocksource failed", clkidx);
- 
- 	return cpuhp_setup_state(CPUHP_AP_REALTEK_TIMER_STARTING,
--				"timer/realtek:online",
-+				"timer/realtek:starting",
- 				rttm_cpu_starting, NULL);
- rollback:
- 	pr_err("timer registration failed\n");
-diff --git a/drivers/clocksource/timer-rzn1.c b/drivers/clocksource/timer-rzn1.c
-index 918e80ce5c62..1f6ad647c7aa 100644
---- a/drivers/clocksource/timer-rzn1.c
-+++ b/drivers/clocksource/timer-rzn1.c
-@@ -176,7 +176,7 @@ static struct clocksource rzn1_clocksource = {
- /* Timers table where 16-bit timers will be assigned per-cpu */
- static struct rzn1_timer *rzn1_tab_timers;
- 
--static int rzn1_local_timer_starting_cpu(unsigned int cpu)
-+static int rzn1_local_timer_cpu_online(unsigned int cpu)
- {
- 	struct rzn1_timer *timer;
- 
-@@ -200,7 +200,7 @@ static int rzn1_local_timer_starting_cpu(unsigned int cpu)
- 	return 0;
- }
- 
--static int rzn1_local_timer_dying_cpu(unsigned int cpu)
-+static int rzn1_local_timer_cpu_offline(unsigned int cpu)
- {
- 	struct rzn1_timer *timer;
- 
-@@ -366,9 +366,9 @@ static int rzn1_timer_probe_first(struct platform_device *pdev,
- 	 */
- 	rzn1_tab_timers = tab_timers;
- 	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
--				"clockevents/rzn1/global_timer:starting",
--				rzn1_local_timer_starting_cpu,
--				rzn1_local_timer_dying_cpu);
-+				"clockevents/rzn1/global_timer:online",
-+				rzn1_local_timer_cpu_online,
-+				rzn1_local_timer_cpu_offline);
- 	if (ret < 0)
- 		return dev_err_probe(dev, ret, "Setup CPU hotplug state failed\n");
- 
 
 -- 
 2.43.0
