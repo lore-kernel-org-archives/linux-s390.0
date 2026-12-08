@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722498;
-	b=fvJymdbEAnPrc6eX6s1Dq91thkcKBTisqD27qZPjDHI4PBZ0Il5UD+4Sk0hmFzdjsdZP
-	 sF4zYcruZUssTmj76F3VORhlgRF8Fmg7W4nuuLDEqtnvxm8DIA8Sb9+0RZcDrCrvWnWz4
-	 ZdvOknvwoTEG+8uUSjhZHHV0Qx3mypIQQkgSDPofegqPkuCkJp8BO6/tknyJgt6P5/d3M
-	 S3u9nYdOG3HRq4xNCTF9AmVz6xQZAhcC0+sEryEHJq4tZaGj1Ch0ulssgSHUuIrnSTFDM
-	 WyI05OtQkKs+KW1CPdZrkC0d0LbMGOLYG84iOGWVt9wX/aDSoqgAoztOFeRvO5JLt+w==
+	t=1796722499;
+	b=VW0hijhweHaoQIfv0H1Vh73NUv31hzglMQy58Pa81OWM+yXAAkKPFtMbpCjPkCJwuEj4
+	 11OciKjT3qj439ox5BWegI0U0ZSI9csPTx6PlIw9yyjU0/sXSrI0vsmfmgixQA+A/NEuk
+	 p1lZaCAitKEK4ZheKo/1Xu8aUZnKM4hMRTkTjGN/cJ5xIV/hRQJ7yByiEMUWh574Qzdmq
+	 kpUIOxSFE+DRme7wsWTh/co9s1BJuERo62YUkXgvHOxHfTxw0FB+M4+rfP4+UMcFDsujj
+	 8ZMhLxbVc2v0fJNUYXkgRLC0ods2LHP/YDNNLV4d9nU9ShkfP2KfmPNbIvtQgFvnRDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722499;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
@@ -15,67 +15,67 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JL4jGsV0w/UF2M/R6ejHh2O3rb1DB26QTpCeiO7Cd7w=;
-	b=tD0czHcsx2QWZa7oj4HAzLEtbE7N7/P7Mwozs8lgUacyznSFdoceqArMW4GevSEyUSN+
-	 QxkobB57IwKf1fVOO8Z8CBX4f7dzeJQpjC5faI6xfdPJ1iMxppZkyKvEbfsTAFVXqOIKv
-	 pTZcouiC8qmxbeEsxNZahzQPubQSuZuE3c6eEFtGjuk+bbFd3O8pQeEtUyCKGCOCLp/LR
-	 S448adojrQiKFrXol/l4gEy3b4h8C8cRQ0eSBJcE8IDKrosmiZkw67Yisr1W3zYMFc7rn
-	 vpQeoDqsWzH8mzhzq7+rxbwgK6DZv/tmPfi6CZYorTy0sEGf0MA2FfXp1EgmcB337MQ==
+	bh=BpLqL+BiRshCVXCSp2E6CTfNCwsHgkTU+fqiThJC1Ik=;
+	b=zJmPmPtudgk7n+ySECoEqMfDhQmYDc/hKX7pdYXb2SMiThu7AnxfN4tth6KblXn+BSgD
+	 sV1Sl952dBl/LMh5l/bS+1gv87vSklidvA/kgcppBsnxMfJOeNARPCknOryCh2J/xY6U8
+	 eZya3AgHyAK8PkISCjlgzl0rtoBKFp7vqJgI0ykrpSjXPwkBLGOxoAmG6VSKLHvXbVabd
+	 YzwPbqG0fR18Ix5H7QYFP2gBwVjmiHix2wqTFo/75teA+0r/uDFgX+PKRTB97ePwjo5kQ
+	 fgdj0/UWmBN+MOBpo8Dvf2Cui/PGmuCCwh49TwrUx13cZaqbvIyJKnfQabnR5ORbjFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aLyN2Ti9;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZpNI80om;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E24606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51AA606A31D;
 	Tue,  8 Dec 2026 09:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E24606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E51AA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aLyN2Ti9
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZpNI80om
 Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUiSB3167964;
-	Tue, 8 Dec 2026 09:34:57 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUp9B3168091;
+	Tue, 8 Dec 2026 09:34:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=JL4jGs
-	V0w/UF2M/R6ejHh2O3rb1DB26QTpCeiO7Cd7w=; b=aLyN2Ti99KxyP+0MIRQopT
-	ngSTq37HXLozg5qB8/3G1YXtQ1+CQ+PJE892jlWeu0HkKZm6arOjxIWXusM7kR7B
-	VqWp3VqEnFu1bJKW7ogQqSWZQ8g0v6zgxM7xgrgopk9JeJ8uk+/X9Egn2RReiORE
-	oZCb3uS9AD/oS+Ug1F/Yz+uJcobb35fxptiPTz5pLxvxeXnjiclsBIG6ZA+faatO
-	fVLcoJueF6x06DXNPqQMvX62NFQr6wH4uj6cGDxDDn0TRW3v35fuANWhB3KciE2e
-	AMT1VB7pNgHSzGT0wk/VnWDnoMVUavhqZhuBi6FRc2Wkfr7MsWptc2lFUoQ7rWHw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=BpLqL+
+	BiRshCVXCSp2E6CTfNCwsHgkTU+fqiThJC1Ik=; b=ZpNI80omguAw1RaaNCFyCR
+	stFZchG8IxPSSjkuV3DfnQIj1BT5p4N5kC+jWh1qxmhUP7lrKNYaxaepuHJDY9Mi
+	LPeKJcT8yaW/kOK4igQ/pzumjkXPnEwUIIm8bv0cOvpCCoWnJ/JgU/fs6HQcTVFU
+	ssAmL962MMYThDYX8Xxz5uDNFy0FnbBXtk7IlN8a3q7XdFhNhdsbNBx5o+/b3dLE
+	I4/CcgVg8rgXuuBYr7QGQa7kFhIugz5nyU0KS4vBbetQ6KtIF3gP6SLF14ilcDcb
+	Jx4NriCUqZyi+skeMaQ++2UOgKNPHq3jWynfWSWb8aiT1q941NrU6VvpuWlGkBhw
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca435j34-1
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca435j39-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:34:57 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88nw4A3029570;
-	Tue, 8 Dec 2026 09:34:56 GMT
+	Tue, 08 Dec 2026 09:34:58 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88kqcL2906814;
+	Tue, 8 Dec 2026 09:34:57 GMT
 Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsk2t-1
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpt05q-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:34:56 +0000 (GMT)
+	Tue, 08 Dec 2026 09:34:57 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89Yt5738797842
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89Ytlv57540988
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:34:55 GMT
+	Tue, 8 Dec 2026 09:34:56 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11CEC5805F;
+	by IMSVA (Postfix) with ESMTP id DDC475805A;
 	Tue,  8 Dec 2026 09:34:55 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6B8C058054;
-	Tue,  8 Dec 2026 09:34:54 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 426B658054;
+	Tue,  8 Dec 2026 09:34:55 +0000 (GMT)
 Received: from [9.61.155.85] (unknown [9.61.155.85])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 09:34:54 +0000 (GMT)
-Message-ID: <267ed125-0f5b-4b6d-ad66-088ca95bea64@linux.ibm.com>
-Date: Tue, 8 Dec 2026 04:22:18 -0500
+	Tue,  8 Dec 2026 09:34:55 +0000 (GMT)
+Message-ID: <256b62b4-e6f3-4f37-9602-4aa2b8ee1fb5@linux.ibm.com>
+Date: Tue, 8 Dec 2026 04:23:14 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,160 +86,111 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/5] s390/vfio-ap: Hold a private NIB page reference when
- a reset is unconfirmed
+Subject: Re: [PATCH 4/5] s390/vfio-ap: clear matrix_mdev link for queues not
+ reset on unassign
 To: sashiko-reviews@lists.linux.dev, linux-s390@vger.kernel.org
 Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
         Alexander Gordeev <agordeev@linux.ibm.com>,
         Christian Borntraeger <borntraeger@linux.ibm.com>
 References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
- <20261203214531.1395796-4-jjherne@linux.ibm.com>
- <sashiko-outbox-248733@kernel.org>
+ <20261203214531.1395796-5-jjherne@linux.ibm.com>
+ <sashiko-outbox-248726@kernel.org>
 Content-Language: en-US
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-248733@kernel.org>
+In-Reply-To: <sashiko-outbox-248726@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX81IQjLf3UyTH
- oMplnHN2LE9mnHHlh+4DkIU4kv5In3IF+kTY5OKwGEmBgUhNHgv1G9xsHjsWOPQ1YFnuk1JrVIc
- rQ9iESLt9v7qozyjgqpC1FcPgFgtL4AOACadMyu4adTDj7384uBR6Xl5UrPYw4CATaYxLp9tiHE
- 1fYKB5DwnBcLJ4WzbAKUIOkWcyXd1j1PLyfOSSHWn9T6tRR5PLPj7md47sFDaByyyO+NgqkBYIV
- LFDX1pMGzi8eRZk85TiLH9c2n/booWCJpujmVXP1wCvPwY9zp8NyPHug7ISYIsMNqjS4lY6Xqac
- trYjD3/Qbnp3P9Ab9qX5usF+xXlW65DL8Xuk+X0W1IMHKu8dxjZ5hN+2MgJpTZPuM/g0KEkyttR
- Yk940+sg5e1f/vAsGprAWlRPeX8F6mA/a9gG4BZxizr+MXx/vuzNqjX7w2c00191p9Xbv+t2RBg
- vHHXEVBMafcCjd5Y6cA==
-X-Proofpoint-GUID: VJam0FwMVnsyihfYxtu3zxhd1zT3lnO1
-X-Proofpoint-ORIG-GUID: VJam0FwMVnsyihfYxtu3zxhd1zT3lnO1
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b17cf41 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=dhyvE7zQES5NOJ2vuyQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX2q1WD1jY6nyF
- RQVAKIQmBUPfrqUwm85ebLmEpPzl4jj1YAF+riewieXaNQZj9HlQzWZt7fQrjxTBzqsJ5mlCQ/x
- alqA3KyY7Xnt/SB2zCQZ18cg7O6hbyM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX/sNiFSBpB9YB
+ WPPijq29I/EjUSnSxo6MqP7gIDDpLqaPvVUkZljPXHG/ILYnqj1qFsw4HrssWthcvxHCotEM2+a
+ GDHSW25ycoCj1hiIV6GkMZKkTMxbqXGR9rcNHZO+QPDRZgPL3MnV36gT+AaY8o5EQl787876lFN
+ by+kPd/rvTCvFA7AVlhb5VHZpbJd8OodpiGHRIbUBKwPo6Nm7Qwizh4olYxMvZ4cDNh+1/enm8r
+ rOvYPgjhZozCKTrD9p9Zzdi08HHLrg70E5sLyHuevi7G/+9tAny4X+7PNrusEyCkVlVsIIYANMG
+ 6eBV3Wl4SXVwai3SSRSArTwtcf9yMK1zD1qCMOeeXGg6jnWKmWmUuzDX0k2t/XeK6Bx9OLyrPFO
+ 7NiU307T7/F/Cfx/+vN93Env5co0OI03BwoPfYZDvz1raOFG9mOokedD5w6lRgPDnOiOVL81xkL
+ tQ8nShKK0lCe9IUJFoQ==
+X-Proofpoint-GUID: zbz9pq569IeSW2DNh0u7ArvBUwwFNaUa
+X-Proofpoint-ORIG-GUID: zbz9pq569IeSW2DNh0u7ArvBUwwFNaUa
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b17cf42 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=6R4UWIpF0rHEcdxki3wA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX8U623UobWAEK
+ Df4ITNDTvj3oEeEC64QzD1afPsVTvf0fC5p+Lc4b1yPKYPuFzhz3wONxHx2+ssyYijWWwBXELRA
+ OV9ecORGVAqQqZWR3nF7rMLAR/gDUPk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1011 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-
-
-On 12/3/26 5:14 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] s390/vfio-ap: guest-triggerable permanent folio leak in
->    vfio_ap_irq_disable()
-> - [Medium] s390/vfio-ap: get_page() in vfio_ap_leak_aqic_resources()
->    drops FOLL_PIN
+On 12/3/26 5:02 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] s390/vfio-ap: unreset unlink clears matrix_mdev with live AQIC
+>    state
 > --
 > 
-> commit 3b9e364f526db43b7ae435971ce6e07ced29e979
+> commit 53e525cdd277ac2c49c6360db65bfb03dbc20712
 > Author: Jason J. Herne <jjherne@linux.ibm.com>
 > 
-> s390/vfio-ap: Hold a private NIB page reference when a reset is unconfirmed
+> s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
 > 
-> This commit saves the pinned NIB struct page in vfio_ap_queue and adds
-> vfio_ap_leak_aqic_resources() to take an extra page reference before
-> unpinning from VFIO when a queue reset or IRQ disable cannot be confirmed.
+> This commit clears q->matrix_mdev when unassigning an adapter or domain
+> for queues not in shadow_apcb, and releases their AQIC resources first if
+> they are no longer in matrix_dev->info.
 > 
 >> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
->> index fba6f256ce77a..d460337e365f2 100644
+>> index d460337e365f2..836551e9f65be 100644
 >> --- a/drivers/s390/crypto/vfio_ap_ops.c
 >> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> 
-> [ ... ]
-> 
->> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
+>> @@ -1173,6 +1173,22 @@ static struct vfio_ap_queue
+>>   	return q;
+>>   }
+>>   
+>> +/*
+>> + * Unlink a queue that is not being reset. If it is no longer in the host's AP
+>> + * configuration it is gone, but vfio_ap_mdev_remove_queue() can't release its
+>> + * AQIC resources once the mdev link is cleared, so release them here.
+>> + */
+>> +static void vfio_ap_unlink_mdev_fr_unreset_queue(struct vfio_ap_queue *q)
 >> +{
->> +	if (q->saved_page) {
->> +		pr_warn_ratelimited("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it\n",
->> +				    AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
->> +		get_page(q->saved_page);
->> +		q->saved_page = NULL;
->> +	}
->> +	vfio_ap_free_aqic_resources(q);
+>> +	if (!test_bit_inv(AP_QID_CARD(q->apqn),
+>> +			  (unsigned long *)matrix_dev->info.apm) ||
+>> +	    !test_bit_inv(AP_QID_QUEUE(q->apqn),
+>> +			  (unsigned long *)matrix_dev->info.aqm))
+>> +		vfio_ap_free_aqic_resources(q);
+>> +
+>> +	vfio_ap_unlink_mdev_fr_queue(q);
 >> +}
 > 
-> [Severity: Medium]
-> Does get_page() lose FOLL_PIN DMA protection once vfio_unpin_pages() runs?
-> 
-> get_page() only takes a plain refcount, so once vfio_unpin_pages() drops
-> VFIO's pin, folio_maybe_dma_pinned() becomes false while hardware may still
-> write to the NIB.  Paths gated on it, such as shrink_folio_list() on
-> file-backed guest memory, then lose DMA protection.
-> 
-> Also, if VFIO type1 maps a VM_PFNMAP reserved page without GUP pinning,
-> get_page() on a zero-refcount page can hit VM_WARN_ON_FOLIO().  Using
-> folio_add_pins(page_folio(q->saved_page), 1) when folio_maybe_dma_pinned()
-> is true would preserve FOLL_PIN semantics and skip non-GUP reserved pages.
-> 
-> [ ... ]
-
-Yes, I believe we lose FOLL_PIN DMA protection. But in practice, I don't 
-think this matters because the extra reference stops the page from being 
-freed and reused. The hardware can't write into memory that now has this 
-reference held. I'm no expert in this area but it looks to me like the 
-extra reference should still make `folio_ref_freeze()` fail in 
-`__remove_mapping()` when `shrink_folio_list()` tries to reclaim the 
-folio, so the page can't be freed or reused while the hardware may write 
-to it.
-
-This is only the failure path for an unconfirmed reset, and the 
-alternative before this patch was an orphaned pin that could hit the 
-`BUG_ON` in type1. I'm not an mm expert, so I'm happy to consider a 
-switch to `folio_add_pins()` if someone thinks it's really needed.
-
->> @@ -338,6 +363,8 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
->>   
->>   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
->>   		  status.response_code);
->> +	vfio_ap_leak_aqic_resources(q);
->> +	return status;
->>   end_free:
->>   	vfio_ap_free_aqic_resources(q);
->>   	return status;
-> 
 > [Severity: High]
-> Can an untrusted guest use this path to permanently leak host folios?
+> Can this clear q->matrix_mdev while the queue still holds live AQIC
+> resources and armed hardware interrupts?
 > 
-> handle_pqap() calls vfio_ap_irq_disable() on guest PQAP(AQIC) with IR
-> clear, while PQAP(RAPQ) and PQAP(ZAPQ) run in SIE without interception.
-> A guest can enable IRQs on a page and keep the queue busy or resetting from
-> another vCPU across the 100ms retry loop to hit vfio_ap_leak_aqic_resources().
+> A queue filtered out of shadow_apcb (for example, when a sibling queue on
+> the same adapter is unbound) stays in qtable.queues and matrix_dev->info.
+> Because handle_pqap() does not check shadow_apcb, a guest can still run
+> PQAP(AQIC) on it to pin a NIB page, register a GISC, and arm interrupts.
 > 
-> That drops the VFIO pin (releasing RLIMIT_MEMLOCK) while taking a permanent
-> folio reference and leaving the queue assigned.  The guest can repeat this
-> on new folios to exhaust host RAM, and the leak survives VM teardown.
+> Unassigning the adapter or domain then drops the queue from qtable.queues
+> and clears q->matrix_mdev without resetting it.  Hardware interrupts stay
+> armed against the guest's NIB and GISA, and the orphaned NIB pin causes
+> vfio_dma_do_unmap() to hit BUG_ON(++retries > 10) on DMA unmap.
 > 
-> Unlike unmap_iova(), handle_pqap() does not need to unpin the NIB when
-> ap_aqic() is busy or resetting; keeping the VFIO pin and returning the
-> status lets the guest retry without leaking memory.
+> On the other branch where matrix_dev->info is clear, if the host re-adds
+> the adapter before ap_scan_bus() removes the queue and the guest enables
+> AQIC via handle_pqap(), vfio_ap_free_aqic_resources() unpins the NIB page
+> without disabling hardware interrupts.
 > 
-> Even on the unmap_iova() path, polling for only 100ms (compared to
-> VFIOAP_RESET_TIMEOUT of 2000ms) risks leaking a folio if a normal queue
-> reset coincides with a DMA unmap.
+> Resetting any queue with active AQIC state before clearing q->matrix_mdev,
+> or rejecting queues outside shadow_apcb in handle_pqap(), would avoid
+> leaving armed interrupts behind.
 
-Yes, this is likely valid. A very malicious guest could potentially 
-abuse this code's behavior to force page leaks up to the size of guest 
-memory. The fix is to not leak in the guest initiated disable path. We 
-only need to free when the guest is going away, which happens in other 
-code paths, so we're still covered if we skip this one. Will fix for v2.
-
-On the `unmap_iova()` path: this can't simply return busy, because VFIO 
-requires the page to be unpinned on a DMA unmap. The host-initiated 
-unmap would have to coincide with a guest-initiated reset to trigger the 
-problem case. However, quick testing on real hardware suggests a guest 
-can keep a busy queue in reset-in-progress for much longer than the 
-polling window, so a longer wait does not eliminate the issue, and it 
-would increase `mdevs_lock` contention. That needs a more in-depth look. 
-This patch still improves the situation: the same scenario previously 
-risked host memory corruption (the queue writing to a freed page) and 
-now results in a leaked page. I'd like to keep this patch and address 
-the harder problem later.
+Agreed. V2 will have a new patch that address this issue by rejecting 
+guest ACIQ requests to enable/disable interrupts for filtered  queues.
 
