@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722501;
-	b=DklExInYI/W3ce73jzb5BJ/3wX8P/9ykPl6orQGBzXX2BwFT6KhYeVuY4wiMKqyCVh4s
-	 qk5LeMLGIqAVU5Q/rcgra0VfIKhj3n+T6Ql89jAbeEV7XQUatyqLHW9qt+JUys9e4VIKQ
-	 cu/xE1CWRSMfDIByAYS2As2RXS+yEr9k/ZNMOSI7co4+f5+GADieiVThsQbcXWkHmrs9b
-	 zHr8mPvxPMJTw6D/j9tLXSu8YBBfTMQ0JXgwFfJZlOl7wiX0Wfy+hmZtNYCz9rg2TJw/l
-	 b48axIEV4MzuI5CeDVGQKGkEitHJLn6FURuJ7RyQie/jT4Phd4bnPz6i7usUVUEwvww==
+	t=1796722502;
+	b=jp8ptxnkbFb72+OqD27XaBxtUEMpdhgEPV9g8IikYe/DFmql8eo2hxOaKHEfBNc9HNBN
+	 0+uWhxPMZiTygoZUr2D4KkDPqgIawfnJtU0HLxPqV4w7mbIOViISZaJ9QxFcL0Sj+xVqm
+	 syiE/Um9sIFXotHWAmZ4TFnqpv7wso+ud80yRicSgrz9dxI+5lasyJjM3rWlgk2vrRUfs
+	 FvC8O8YcMq2EvcKisy6LxHQeRLTYSsCD/ldrQGEHvgCXfIGx2XHpCkMXv/RNdiskOUmgh
+	 ylvDQU8j3YCScLYMhz/jJSGpokgSfEviH8tdKDLT6UwsgBXyeXF3LtJsC8t1bMdehTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722502;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
@@ -15,67 +15,67 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=46JYhwNmAmM1KxzvgGUNowxc5kVgrDEiWKIBYWOPE5E=;
-	b=f/Bih2nV+jfwc5fjINBQMcvTGxIBvRNzyqkQ+GPwGJyaR0WwZiMOwhn/F2GoQp2E8/+L
-	 VcKFURVmXd+mOUeJpkF7GlS9ZhCfMsfpcqz3i7ZGVtrH+XwAR/qlr+zQixy0NRDRwQglx
-	 9+hlf8ZqBjBj8fgtoBGD/LGXWpmx5Cx3FizFI6C9b+fqtDjYA8EYzoCWTOaU/oXx/sIsZ
-	 y4G3H+VMqAh1ieCPuzTb25NyE0WB4hOlmLo+QXbuCra9DuaThouNMZxhts5A6H0H5gaGR
-	 yA5wBRJ87tMeAbN6j9NiOfhSxJRSUciVD/Sfaqvne0DjF05gpkQQKUBnNKhf324oX5A==
+	bh=hewd5thodrOiXlPZam1GSswYXGsxeAqqMRbD7BDNF34=;
+	b=0reBLnbSrSgJAIozCKdRGFHUmH2yqQSxsxBLQluLL6RAuY7W+PlGKYEGgxjCFfvD5tz8
+	 bSmVfYhd8SJOGuPgCWn5jS4tYKwn+Gy2vfzbG0r01AEj8fPNSkO4af5iJwQedXsImzwQe
+	 ZuPix2S9D4+oANnGw88DtK1JjdOsDl74XtAwmjeNvmp35aiZaJ4iBRcp1rOAnnWmjTJTO
+	 Mi8yJeUJFoB5R9VVdnHgD4+2iMB9Yw8rPgMFXUZP3ieiYUdxda6h7m46fKJpDb5X1aqnU
+	 7LuYv0nwUEGcsTwpbDvH9sMWbvM8kOi/DG59b16b7hYdoHcYOoPoQtOwXkLYtlUDB7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw6v7CAZ;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gHjN32sq;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5758B606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604CC606A32D;
 	Tue,  8 Dec 2026 09:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5758B606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 604CC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw6v7CAZ
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gHjN32sq
 Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80KDGk3601630;
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80KQd63602239;
 	Tue, 8 Dec 2026 09:35:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=46JYhw
-	NmAmM1KxzvgGUNowxc5kVgrDEiWKIBYWOPE5E=; b=mw6v7CAZ+eEt5YzPdU6NO1
-	5ZqPEhT+ncmYlBIt5MS9Nu75hR6ixBJmlYb9O44M7IFiPKhb0C6I0vR10CPXSWKl
-	pikU+Xgc5VsvHwZQfZ07hhDuFsWVC12PKe0M/1hicHMiTSyiuBiMFRYTuUpOjtVN
-	+AfrjL8yMqcWjt4Z+nI4sQKZkIxrbttUGa5e+HMkSOPlflx4w3Bpj0P4GemS9xvC
-	IVC7xLHypJoRp4XZ8jm/1pUrHhtciOsl/Lg4iuSm0e/CoMGmbXZb7yr/cqU2Q4Fe
-	2z+yjcxM2WWjvqnhrVc4p9pHfwcbnM6nxMnO9sU4erSw4yCwHxg7oPNp5Kdx2h0g
+	:message-id:mime-version:references:subject:to; s=pp1; bh=hewd5t
+	hodrOiXlPZam1GSswYXGsxeAqqMRbD7BDNF34=; b=gHjN32sq1JEq9MTfiyYM3+
+	vcITM/r8LUnbDuiOVhdQasWDHsXENKwtYax5s50N+wlwGGpaSu5zjuoFrtFodqFF
+	DSeSz1pmUWkg2jv4IkH5dwMurcDA+AUcKZKSBK/JQKcYLHWFti0ziQPbGXu5C7eR
+	hdMR/hsIAuT+XTlYTYtIDMWtcNUejUSvj6Sn464i2sLZKL9ckWM7qz1UOoUl1kuZ
+	BGeHHKj8hXYW+5IIlOzizaaOrSydWW4elouqgjVY0xX3JdwnKHGlvLzfCncsOaMi
+	i7UGHXX4Sc7viwyWqNa9rwIFGbWLXl8ZdZZJ6e99Frz9mLvvllh8/M6aCiNk6jsA
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9srt-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9ss0-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:34:58 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88fN2G4102899;
-	Tue, 8 Dec 2026 09:34:58 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9s73-1
+	Tue, 08 Dec 2026 09:35:00 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B883l1U1070779;
+	Tue, 8 Dec 2026 09:34:59 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee2809ye-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:34:58 +0000 (GMT)
+	Tue, 08 Dec 2026 09:34:59 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89YvxM19202676
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89Yw3s44564888
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:34:57 GMT
+	Tue, 8 Dec 2026 09:34:58 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 41B695805A;
+	by IMSVA (Postfix) with ESMTP id 92D295805D;
+	Tue,  8 Dec 2026 09:34:58 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 703CA5805F;
 	Tue,  8 Dec 2026 09:34:57 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1CBAE5805F;
-	Tue,  8 Dec 2026 09:34:56 +0000 (GMT)
 Received: from [9.61.155.85] (unknown [9.61.155.85])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 09:34:55 +0000 (GMT)
-Message-ID: <28b58095-d245-4de2-b484-ec0c17ed6774@linux.ibm.com>
-Date: Tue, 8 Dec 2026 04:27:13 -0500
+	Tue,  8 Dec 2026 09:34:57 +0000 (GMT)
+Message-ID: <2b09ad1d-b6b2-4a44-987a-7335a5b873da@linux.ibm.com>
+Date: Tue, 8 Dec 2026 04:32:00 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,39 +86,41 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] s390/vfio-ap: Prevent passing unreset queues
+Subject: Re: [PATCH 2/5] s390/vfio-ap: bound the wait for queue reset
+ verification
 To: Anthony Krowiak <akrowiak@linux.ibm.com>, linux-s390@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
         agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
         mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
         jrossi@linux.ibm.com, stable@vger.kernel.org
 References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
- <20261203214531.1395796-2-jjherne@linux.ibm.com>
- <02965a4e-980a-408e-b3f0-2cbe9157870e@linux.ibm.com>
+ <20261203214531.1395796-3-jjherne@linux.ibm.com>
+ <710e7d53-901d-4408-951d-5326e16d5bbc@linux.ibm.com>
 Content-Language: en-US
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <02965a4e-980a-408e-b3f0-2cbe9157870e@linux.ibm.com>
+In-Reply-To: <710e7d53-901d-4408-951d-5326e16d5bbc@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX6vjUJ2gdm7nk
- fKTaVouXm/PtC3BecM0LJhQDYiCgm50SKFxWj3iBHJnhUzh1ahMvXy4LXMTEiyo6yhxo5x76zJ2
- /4/f9AGMJgU/0WtXNWknjEh+ZEx4nInHKulJ7gp+J12kLcvz5wxdsUNcLwbOFRSDiw4yxQK0376
- hRK6THlVe4TI5dQLVj2H4XjYd0SCd8XkijYN5qPKigvhgGl4tlfw7YAMjZYvrX9KzBkPtSjEp+k
- GUtMzou760Gakw2E8+FYNwN2DhKxstafl2XIwXcI4NVkhAgJ4geQanjV3zTM+Vs6Zj1beIXDsAV
- tGE1nS6JPTlPerldXKwffSwfT+GOi5YaC/4U8OJ/X/q5vZ3U1olsMiOJ78ax3pflcvWQb9MWTAX
- fvP0S2XoX34Lau5/bXyQZoN0XO/l1CDAFlJfg+PA9EAixxJVtOxtxe0ykmzXAqV0KeczceBSPz+
- pNpftDqILNcB7FCFU0A==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17cf42 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX9DDJnDmVRSi5
+ JBe1fPL+RnGjtLSmk4IXbd8qvYosA0dL+U3R46+v6zZNhmoA45Zt1Yf65PnW13FRzZtcMA7lkiE
+ g65YlG9jX4jvfSAO3y7x3XDDd2Ii9dJCikcYGqAnR+UOvQKayS/ge0TfK9grfh/VS6Yw8itEd5J
+ VPk74KjaBnnqmBMn7koR4itHw0zqvgR3++l6T6tELplzlZjZeC6pekjzC6FoCxhW/8Zl8uPPQ3/
+ J0sKEZcqqYznRcDb1BWQWzct7bP0eO2lD14c1CMT7qmXTShGiRaqQtWFP62QSbT10dDrZwYeBgx
+ 5sdVSbpvnUSX/3GRpIII7eYXT0asfOneDqBhGanettavcaFDSqiSQNSemYwVESx+wSEbsgyZFlS
+ Th+b7+s9Yv6DhHa2ggh0r8nyCqnbjKjORmsXT6TqKrHNV+HcTM9tRcXOnilUTGyNR/tbMKau20/
+ JVdXvcEnFZV/MZR56Vw==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17cf44 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=Ag9QWdS2puGbF6dvp5YA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 5xrh9_FMYkTg1ceZLkn9ec6IdQvrT0CD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX/ulgfzUbAtJl
- S2jIE0K+nsSdYMyCyYrwbAd5BXwDAbPpaOlwF6l4LXw/8EP9jyW6+ICEyJW+/w9bdMeLx65j2dg
- 1/H3rnqh54z5WjqzBW8Mys5FKVlzKEs=
-X-Proofpoint-ORIG-GUID: 5xrh9_FMYkTg1ceZLkn9ec6IdQvrT0CD
+ a=VnNF1IyMAAAA:8 a=mk3XkH-4ZzsA5WXJ8zQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-GUID: 0kBwdk_HZyk0pqx-Hp25m0yUHx_wYX4u
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX85tKot7coR6v
+ iqwbdStk5I81RBfiQiJbrPHjl81kfAC5z7/nY1qJqwbj+cvqcWMxCjo1EZN82q9pGtTWxMb19S1
+ EcVo+oIZX7DbrdpgaHIegAqEjzfeTNY=
+X-Proofpoint-ORIG-GUID: 0kBwdk_HZyk0pqx-Hp25m0yUHx_wYX4u
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
@@ -128,121 +130,144 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-On 12/4/26 12:08 PM, Anthony Krowiak wrote:
+
+
+On 12/4/26 1:12 PM, Anthony Krowiak wrote:
 > 
 > 
 > On 12/3/26 4:45 PM, Jason J. Herne wrote:
->> vfio_ap_mdev_reset_queues() and _queue_passable() use q->reset_status
->> to decide whether a queue was reset and may be passed to a guest.
->> apq_reset_check() can leave the status from the initial ZAPQ (usually
->> AP_RESPONSE_NORMAL) in place when the reset is not confirmed, so an
->> unreset queue looks reset. Fix the cases where this happens:
+>> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+>> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+>> reset to complete") removed the time limit, because the architecture
+>> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing 
+>> the
+>> AQIC resources could let a still-active queue write to a reused NIB page.
 >>
->>   - TAPQ returns an invalid response code (-EIO), or
->>     AP_RESPONSE_Q_NOT_AVAIL (-ENODEV, e.g. ZAPQ rc 00 then TAPQ rc 01):
->>     the worker returns without saving the TAPQ status. Save it. In the
->>     -EIO case the AQIC resources are still intentionally leaked, since
->>     it is unknown whether the queue can still write to the NIB. Not
->>     saving the status on -EIO predates the DECONFIGURED and
->>     CHECKSTOPPED handling below.
+>> That left the loop with no exit if the reset never completes. This can
+>> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+>> when the ZAPQ is repeatedly rejected with reset-in-progress or
+>> state-change-in-progress (or the queue keeps reporting an asynchronous
+>> association failure) and is reissued on every pass. The work item then
+>> spins forever, and anything that flushes it, such as
+>> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+>> forever with it.
 >>
->>   - AP_RESPONSE_DECONFIGURED and AP_RESPONSE_CHECKSTOPPED are treated
->>     as success by apq_status_check(), but neither confirms a zeroize:
->>     all status bits are zero for these codes and a checkstop resets the
->>     queue rather than zeroizing it. Return -ENODEV for them so the
->>     worker frees the AQIC resources (the queue can no longer write to
->>     the NIB) and saves the status.
+>> Give up after 2 seconds. A timeout does not confirm the queue was
+>> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+>> rather than risk a write to memory that has been reused.
+>> Record the last TAPQ status in q->reset_status, substituting
+>> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+>> considered passable and the reset callers report -EIO.
 >>
->> Make _queue_passable() accept only AP_RESPONSE_NORMAL, so deconfigured
->> and checkstopped queues are no longer passed to a guest. This drops
->> the earlier policy of passing such queues through to avoid possible
->> data leaks.
+>> This keeps the original safety property (never free resources for a queue
+>> whose reset is unconfirmed) while removing the hang.
 >>
->> Fixes: c51f8c6bb5c8 ("s390/vfio-ap: allow deconfigured queue to be 
->> passed through to a guest")
 >> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for 
 >> queue reset to complete")
->> Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on 
->> queue reset operation")
 >> Cc: stable@vger.kernel.org
 >> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 >> ---
->>   drivers/s390/crypto/vfio_ap_ops.c | 27 +++++++++++++++++++++++----
->>   1 file changed, 23 insertions(+), 4 deletions(-)
+>>   drivers/s390/crypto/vfio_ap_ops.c | 15 +++++++++++++++
+>>   1 file changed, 15 insertions(+)
 >>
 >> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/ 
 >> vfio_ap_ops.c
->> index 373ce574c431..10430b9446db 100644
+>> index 10430b9446db..fba6f256ce77 100644
 >> --- a/drivers/s390/crypto/vfio_ap_ops.c
 >> +++ b/drivers/s390/crypto/vfio_ap_ops.c
->> @@ -694,8 +694,6 @@ static bool _queue_passable(struct vfio_ap_queue *q)
->>       switch (q->reset_status.response_code) {
->>       case AP_RESPONSE_NORMAL:
->> -    case AP_RESPONSE_DECONFIGURED:
->> -    case AP_RESPONSE_CHECKSTOPPED:
+>> @@ -31,6 +31,7 @@
+>>   #define AP_QUEUE_IN_USE "in use"
+>>   #define AP_RESET_INTERVAL        20    /* Reset sleep interval 
+>> (20ms)        */
+>> +#define VFIOAP_RESET_TIMEOUT        2000    /* Max wait for reset to 
+>> complete (2s)    */
+>>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev 
+>> *matrix_mdev);
+>>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+>> @@ -1974,6 +1975,20 @@ static void apq_reset_check(struct work_struct 
+>> *reset_work)
+>>       q = container_of(reset_work, struct vfio_ap_queue, reset_work);
+>>       memcpy(&status, &q->reset_status, sizeof(status));
 > 
-> This doesn't take into account that the status of the queue could have
-> changed since the last reset; for example, the queue could have been
-> deconfigured via the HMC/SE or the sysfs config interface for a crypto
-> card, or something could have occurred - e.g., a hardware failure - that
-> moved the queue status to check stop state. The previous patch for this
-> execute PQAP-TAPQ to verify that hasn't happened.
-> 
+> I don't think this is necessary. In the initial call to the
+> function as well as all succeeding calls, the status is obtained
+> from the TAPQ call below.
 
-Sure, but even if the status changed back, we cannot be sure the queue 
-has been properly zeroed. We cannot pass it through to the guest without 
-going through reset processing.
-The queues are not permanently blocked. An unbind/rebind forces a reset 
-path and unblocks the queues. The unbind/rebind is a proper workaround, 
-not ideal, but I don't want to bandaid a fix and risk ending up with 
-bigger problems. vfio-ap reset has proven to be a challenging set of 
-operations. It likely needs a larger rethink/redesign. We'll defer that 
-for later.
+I assume you're referring to the memcpy into status. You might be right. 
+But this is patch context, and not part of anything I changed in this 
+series, and not related to this fix.
 
->>           return true;
->>       default:
->>           return false;
->> @@ -1927,9 +1925,20 @@ static int apq_status_check(int apqn, struct 
->> ap_queue_status *status)
->>   {
->>       switch (status->response_code) {
->>       case AP_RESPONSE_NORMAL:
->> +        /* TAPQ => AP_RESPONSE_NORMAL means reset/zero complete. */
->> +        return 0;
+>>       while (true) {
+>> +        if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+>> +            /*
+>> +             * Reset timed out. The queue could still be active so
+>> +             * leak AQIC resources rather than risk wild DMA write.
+>> +             */
+>> +            pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: 
+>> leaking NIB page to prevent host crash\n",
+>> +                        AP_QID_CARD(q->apqn),
+>> +                        AP_QID_QUEUE(q->apqn));
 > 
-> What is your reasoning for removing this:
-> /*
->   * This response code only indicates that the PQAP(ZAPQ) has
->   * been initiated. The following bit settings in the status
->   * returned from TAPQ must be verified to confirm that the
->   * asynchronous portion of the queue zeroization has completed.
->   */
+> Since this block will be entered only after a call to TAPQ followed by a
+> call to apq_status_check(), we need to check the return code (ret)
+> from apq_status_check() to see if it returned 0 which means the ZAPQ
+> succeeded. If that is the case, then the AQIC resources can be freed and
+> the status response code can be set to or left as 0.
+>
+
+This is the same problem Sashiko found. The case you're describing is a 
+very small and unavoidable timing window. In the highly unlikely event 
+the queue does not respond over several time spaced attempts to reset 
+(meaning the hardware is broken, or so busy it's effectively hung) and 
+then suddenly decides it's going to respond on that very last tapq, then 
+  yes, we give up on it and leak the nib page. This could happen in 
+theory, in practice it would be highly unlikely or even impossible. Even 
+if we added extra code here to deal with it there is no guarantee that 
+microseconds later the queue doesn't come back to life anyway, and we've 
+still discarded the nib and effectively caged the queue.
+
+>> +            memcpy(&q->reset_status, &status, sizeof(status));
+> 
+> !q->reset_status.response_code indicates the ZAPQ completed
+> successfully. Of course, in patch 1/5, no verification was
+> done to determine whether the ZAPQ completed; a response code of
+> 0 only indicates that the reset was initiated. It's an asychronous
+> instruction, so the following needs to be verified before we know
+> that ZAPQ completed:
+> 
 > if (status->queue_empty && !status->replies_waiting &&
 >      !status->irq_enabled && !status->async)
->      return 0;
+>      return 0;
 > 
-> /* Async zeroization still in progress; keep waiting */
-> return -EBUSY;
+> Note also that you would have to check if the return code from
+> TAPQ is -ENODEV in which case you can free AQIC resources.
 > 
+> By putting this timeout check before the TAPQ and
+> apq_status_check() calls, you are going to have to duplicate
+> some of the succeeding checks in side this block.
 
-For context: Anthony is referring to code I did not reuse from a 
-previous attempt to fix several issues:
-https://lore.kernel.org/linux-s390/20260929121837.2715710-2-akrowiak@linux.ibm.com/
+ZAPQ is async, I agree. TAPQ is not. Zapq must be followed up wth Tapq, 
+and it already is. apq_reset_check skips the elapsed >= 
+VFIOAP_RESET_TIMEOUT on the first time though, obviously. So it falls 
+through to the subsequent status = ap_tapq().
 
-TAPQ RC = 0 is our indication that reset is complete. TAPQ is not 
-asynchronous. The three bits do get modified by the reset process but 
-they are not the indicator of reset, nor do they need to be verified.
+The only case where a zapq result is directly examined without being 
+followed up by a tapq is the AP_RESPONSE_RESET_IN_PROGRESS / 
+AP_RESPONSE_BUSY / AP_RESPONSE_STATE_CHANGE_IN_PROGRESS case, but ONLY 
+if that case also happens to land at the end of our reset timeout and we 
+end up in the elapsed >= VFIOAP_RESET_TIMEOUT block at the top of the 
+loop. When that happens, as I've stated earlier, we've already given up 
+so we're not interested in one last really-final-this-time tapq. And 
+even this case is handled correctly, we detect
+!reset_status.response_code and set it to AP_RESPONSE_BUSY.
 
-Per the architecture (page 27 : 2-1) ZAPQ "initiates an asynchronous 
-process that completes independent of completion of the ZAPQ" so ZAPQ RC 
-00 only means the zeroize has started. While it has not completed, any 
-AP instruction returns RC 02 with a zeroed status (page 29 : 2-3). (page 
-68 : programming note 6) TAPQ "may be subsequently used to confirm when 
-the AP-queue status is changed". So TAPQ RC 00 after a ZAPQ indicates 
-completion, and extra E/R/I/A checks are unnecessary.
+if (!q->reset_status.response_code)
+     /* Record BUSY status so queue is not passable. */
+     q->reset_status.response_code = AP_RESPONSE_BUSY;
 
-This matches the base AP bus: `ap_sm_reset() / ap_sm_reset_wait()` where 
-the code goes from a RAPQ (which is just a ZAPQ without the data 
-clearing) to a TAPQ immediately, and on TAPQ response code 0, the code 
-treats the queue as reset. It does not check any of these bits.
 
+On checking TAPQ return codes inside this 'we gave up' block: This is 
+the same issue you raised above, just a different case. The same 
+reasoning I gave applies. We've already decided to give up, there's no 
+point in duplicating the code to shift the unavoidable window a few 
+microseconds or milliseconds.
