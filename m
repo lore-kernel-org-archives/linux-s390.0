@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718832;
-	b=D3IxWd/sph1gek64mF5sfSOyDHS5e5bf7PU2WT1r77s0y0DQHcf8VzE5Nfae00ULuFcr
-	 i1UwXOtK54RznMVlvTaORN11tzk5Ay++mj09ZJM+2AlsiUfEUhxHDq8ybdr2q5tYByET2
-	 qvEGau5U/dbzea7nLQcFaQYfa1957izfEteovfSOETObUIy8MH6DbYOvh/eiyU6MDek2i
-	 1XHeIpSKLj/PDQOhfNEhZ2PoQJwFca4xVdvrYK+WtMw2GMpWMT+PzothKMl4WgecEU3rB
-	 yycY7Ygp7D4CMJZEs5+dgWZjyZM7tbFs6YVHk65OMuJa6slFqIudUViJGhAyciqPU/A==
+	t=1796718849;
+	b=Jw5P3g4VnPqHFTIRrkwdlmPSsBsOt7MGONZXxQyk8UisjWX7dDzXvvMuD4tAFHIw6gGs
+	 CTgdwrlicbixpDR4TILR289maBHH9ekbIDn08eEJtRE05YhUGR6ihM0cU6b5prG/2kQzi
+	 VatKBjp/D7m1ziK0BrmjGM4eEg79E5seyAWtVgIywarWk1q+Z1OikYmQS7JFIv09bRI31
+	 tp0GkeUj44/l5R8x3obYiWdn2zHB9S8m6/6ykIpnMktCW21n2cppUZPFdkuFUGMZ1oVAE
+	 WjZCpQySyZbuEu8kRmCqZnJ9rEK6VtmnLfAaqJb89w4Lo7/tVz9FDxrbU6hM10halsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718849;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=HRBpi3yksq7F3fsWKVStqk9VRSogz7X5/f9AomvUWP0=;
-	b=LhfS0OLb1dXn6NMQHx65jzKuxpT/Fm3WZG84A6C06WCnLGs2pUQTx6VaaCugTSw7wEkP
-	 36+kAvwChAQwh5aKFc2lweSRHhBmo4W2jOfL/M4AeeWYZAqqQGbESfYF0Hep4lwiXJ1YJ
-	 56MxQ1TfzXMN3Ueoh2LkmQ+b14K6WDY3Kb/bfxAZwBcxBqSsUWCChVMceje9xOaC6yrY3
-	 KwBMbLAF4RdeKZLLwvatBEkoAAy5vRk615/WhuhanahSK7BTMI8xZ4xj4lDLbvzmgscug
-	 UlrKMUVARIZwVsd43FmcjGeXrKF3vy4SX/zYUVDeP4OxYOhQftN8xipi0scUdztHsvA==
+	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=;
+	b=uWfBwB6utPUipWotPLq/AvKCEVbi2sgGWFUD2kj7sq2kmiD8EOGpIhQQLKLJpr0v1E3n
+	 h+nJcWLoT/A6zcd5Xi+WWsLVXH0W5X00t3EysxQSJ96z7M8LUljSUSJpTxqf7Xr0eDrKe
+	 wjQ/0f2jHgsrWnTlZf0N87bjRLMRpHiAMBph08KEr0DD/4yAl5+r/C7JFQxgvQHPFI5TZ
+	 7omgLeLUx8ljvcBIazzJp7zeMJ/+J1gAwq72mhcOzMwjcGaekTyYpUPEnCqiNa1wgwNgV
+	 N0RoMEa0FYoINAjBpwsbZofsMCQxY7DTq7JLFZ25RGQy/v4pPMI7zzVrmHje/kzz4Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=csail.mit.edu;
 	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="R/QlVeD7";
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=q93B5yIG;
 	arc=none smtp.remote-ip=128.30.2.78
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232EB606A69E;
-	Tue,  8 Dec 2026 08:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232EB606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C759606A6B1;
+	Tue,  8 Dec 2026 08:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C759606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=R/QlVeD7
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=q93B5yIG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=HRBpi3yksq7F3fsWKVStqk9VRSogz7X5/f9AomvUWP0=; t=1796718825; x=1797582825; 
-	b=R/QlVeD7X/CzsByE+Was4koMiuiolz0YJ7neSQtQ25tQDehYVXBk8a7peEfg4yGCbblmw4AOMUh
-	f9ADHT2NgG8sHdRcL7daGYjH2ENOk83Mo8/zWdBeh5fSXPA9xWTdYlDyat0MzD9DIhyN26jdTduo8
-	LwwesExvn5o07XfbkRcteONwevAxXTlZ86w3Cc73YYI1EovkQA4OS64P+5AVcs9PRtWQFhmf7mk6L
-	jZaU+1cFllPZyOQvjqMVLRHO00YdL8zp8O+dk02w4wxzzyciLDXSVn2wlJIeEOmeVPmqAvbPiBjTL
-	UbqW8pHoNeJRUv9Nq+rsSIvn4lrkZF2JA0+A==;
+	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=; t=1796718846; x=1797582846; 
+	b=q93B5yIGhWzyTRnyomj6rQsPqyXzVW0tj5c85obVHV3RJOtVLEIGe/og9HvC8SSwB/Z2AJ4xLdC
+	61pgKCu/3iamqNVxXu9nyNdDtm9uswHAd/StEBNtaCnmhOXg/5SNhhHSb836cJfpfVZW0IUiSZE9S
+	itjXADZBmHSUyKRMraU3xYO0i4JL8a2AeH6VBSJk7VS5stia0jicR4iNCWtngbotY49/b4jcUREaB
+	RoNX81DedKXpmujks6/eNz2b4ZNAjVgmakIGE/8iCuUL5kDhnuDAAOrEuC7zc3etCHHeq81YqA+CZ
+	Ec+rzQ9AffGBFLO92FlrH8Oa5u6vLZEhOCGw==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqds-005w1B-2F;
-	Tue, 08 Dec 2026 03:33:44 -0500
+	id 1xaqeC-005w1B-Oq;
+	Tue, 08 Dec 2026 03:34:05 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:32 +0530
-Subject: [PATCH v2 14/15] csky, cpu/hotplug: Update name & callbacks to
- match their hotplug state
+Date: Tue, 08 Dec 2026 13:47:33 +0530
+Subject: [PATCH v2 15/15] cpuidle/s390, cpu/hotplug: Update teardown
+ callback to match its hotplug state
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-14-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-15-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -125,64 +125,45 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 
-The C-SKY PMU callbacks are registered at CPUHP_AP_PERF_CSKY_ONLINE, but
-their callback function names include "starting" and "dying". This is
-misleading because they suggest the earlier, interrupts-disabled
-STARTING section, and not the ONLINE section where these callbacks
-actually run.
+The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
+which belongs to the ONLINE section. However, its dead suffix suggests
+that it runs in the PREPARE section on a control CPU, rather than in the
+ONLINE section on the hotplugged CPU.
 
-Rename csky_pmu_starting_cpu() to csky_pmu_cpu_online() and
-csky_pmu_dying_cpu() to csky_pmu_cpu_offline(), to match the states that
-they are associated with.
+Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
+the section where it runs.
 
-Also, the state is named "AP_PERF_ONLINE", which is confusing, because
-there is another state that is actually CPUHP_AP_PERF_ONLINE, which maps
-to "perf:online". So, rename the C-SKY PMU state to "perf/csky:online"
-following the naming convention documented in
-Documentation/core-api/cpu_hotplug.rst.
+No functional change intended.
 
-No functional change intended, except for the update to the name string,
-which gets reflected in sysfs output and instrumentation.
-
+Reviewed-by: Mete Durlu <meted@linux.ibm.com>
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- arch/csky/kernel/perf_event.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/cpuidle/cpuidle-s390.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/csky/kernel/perf_event.c b/arch/csky/kernel/perf_event.c
-index e0a36acd265b..1f786534832a 100644
---- a/arch/csky/kernel/perf_event.c
-+++ b/arch/csky/kernel/perf_event.c
-@@ -1277,13 +1277,13 @@ int init_hw_perf_events(void)
- 	return 0;
+diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
+index 1d02a77ebce0..c07a42a7362d 100644
+--- a/drivers/cpuidle/cpuidle-s390.c
++++ b/drivers/cpuidle/cpuidle-s390.c
+@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
+ 	return rc;
  }
  
--static int csky_pmu_starting_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_online(unsigned int cpu)
+-static int s390_cpuidle_cpu_dead(unsigned int cpu)
++static int s390_cpuidle_cpu_offline(unsigned int cpu)
  {
- 	enable_percpu_irq(csky_pmu_irq, 0);
- 	return 0;
- }
+ 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
  
--static int csky_pmu_dying_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_offline(unsigned int cpu)
- {
- 	disable_percpu_irq(csky_pmu_irq);
- 	return 0;
-@@ -1318,9 +1318,9 @@ int csky_pmu_device_probe(struct platform_device *pdev,
- 		pr_notice("[perf] PMU request irq fail!\n");
- 	}
- 
--	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "AP_PERF_ONLINE",
--				csky_pmu_starting_cpu,
--				csky_pmu_dying_cpu);
-+	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "perf/csky:online",
-+				csky_pmu_cpu_online,
-+				csky_pmu_cpu_offline);
- 	if (ret) {
- 		csky_pmu_free_irq();
- 		free_percpu(csky_pmu.hw_events);
+@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
+ 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
+ 				       "cpuidle/s390:online",
+ 				       s390_cpuidle_cpu_online,
+-				       s390_cpuidle_cpu_dead);
++				       s390_cpuidle_cpu_offline);
+ 	if (rc < 0) {
+ 		cpuidle_unregister(&s390_cpuidle_driver);
+ 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
 
 -- 
 2.43.0
