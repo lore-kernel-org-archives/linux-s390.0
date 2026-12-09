@@ -1,85 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824847;
-	b=ilPDrBCMVM/Y9iHMbsAiMlEoRL9eJLauJIqSPsOB5Ffp5MkMTqxiuQUFv54qBo5+zuRW
-	 NHuRaP3IEkJc9RuSN2x0mjpYuivIAK6I7uWtK2/jVShOK+ohZ5ecGc5lQiMtZGgcBTRNN
-	 uxSTZvAPIBWkfzIAiFQJ74GbFKTfZeZTDsc1ZNFWozk+JQk5VKiQWug65D2fk8PsVVJlc
-	 w27jOWHQCIxUZYYgbQK07Raayc3FZr3Ne7tbuO25TSycxlvkNlxnW9PaFPnrhLR4Bre8C
-	 kk39KLfcmo6m4T+TJVG4T/CUk0sMcUJPEZhG47ObxmOUlzISy8yojIBRZcU3o420MvA==
+	t=1796825632;
+	b=PxwHzbaTNZIzMSYLLx9EYI4P7132Y1PatREKaC9pxrHAK+kmY5O/+QTqLjjhlTOnZClO
+	 rIMn0foJMljQI/xtBSKn9mZU5ts2TXmryGUJPRQCpW+gt6Lb96/vvumqboWD0ZID/fO2K
+	 b+bYo2rhEvyJInIfA8J3XpzVJOShuDClB/GRLzmeTv+kEkr2FgbBWOmaWOEyN4DowAiLH
+	 wQzBzNhTrs8upSJ5IJ49Pfn6dlKzUqsr8KeMxny/T7SWVCwmY5zbnOGXbSU0fruubeIqV
+	 3n4e9PnUgJSs6Cb4GmVodsnqVjDpZttpMJGhBKaBq0ZWoMCRlHQfQQpDlQYamUbopzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824847;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A8xQWuNvE0oco3wAl/f1+cGtbfaKzqYpfpBiOdZJQIE=;
-	b=UxVeruGOI2LcIEZomnC8VYCZiBEMBvb2HiVoxy4S9iSvNjRWwK5AyQLRoe+jR4Y3NFbI
-	 Zd6wSruuhjEzFuUYqT6ZkBz2ToVv8XAZE99Z0iUe9gK93AbhDiohpPl7S9C6UIabIRj17
-	 AQXhIVCvPjciinlXZA2/f9sun0phgtMrvYlp568b5T6b1eDcO4gCEWMPV4ZtBFUFDmx6b
-	 /8AgUN7s9W8kQ24LejEZVpDDAIUU3XzOITJy/6xxXACiyeVlsb2FvevbI+yYOK86t/tgs
-	 7j5/lblP5uKgt4/lRiUrklN8ImUmdAfxGviR17u15Z33rkvFbU/edpIfCECrvr+53rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825632;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S9PDjO7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=;
+	b=Y1bazEOuf/rKxAm7oDhcpvM17SGw9qwN7G0Mkwe/c6w7u+33RB1pfmg1U9EmyrJ8I0RW
+	 eeKzeEFoRDxaOAq5/KOVp1U5dtA6WTPuqtL3KL4ltGmH4/5nHVyGvmqV9FsCyRkRnAJav
+	 3lnTxa74JdKX6oo8O4/CxabVsofb/xPR8imhqesbmS4POuakchmi6rTXhs4KaGHCkpWtF
+	 7K1+sVSGdolGXLjj74WZ3Wb0aBzaA7/YlQUqf0xhJXHG7rsHlg1du7hy/TqSxtEPa5B0e
+	 rIbR7FB3oDKZ/IXMaNQ5a3LPZmlUoo9IwNK4W68BTbIaMuTcB3LDsMgLAIzSfxDQtqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnQChnW+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7F5C8606A31D;
-	Wed,  9 Dec 2026 14:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EC8606A32D;
+	Wed,  9 Dec 2026 14:13:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22EC8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnQChnW+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E91E1F0092B;
-	Wed,  9 Dec 2026 14:00:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824847;
-	bh=A8xQWuNvE0oco3wAl/f1+cGtbfaKzqYpfpBiOdZJQIE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LnQChnW+czHBdcPzvWUfCxFwKH28BXncrsy/7InsrVgzKdTJZTwAlwxiOiHmvcobw
-	 BRtHNsXI8zr/gEsJiNqXwUQdntOIxB+yXWX/kng1FZmz4nLK5M1Bd/g1iYCwP0SMCP
-	 YFKeLQ4EjDuwbmF1Cik03BaxzmENvganRAMVZL7dtleHYfw1fRPmbTaq4VULej6T/4
-	 Q++QJb/VjhusYxtC406If49e6WWWzMk/G4wWND+lK0GiRXWxBaNCUpjKD5tgyNQnPc
-	 aQFaoIlUPAIRQp3HtoVHvoNGtaNPsayGTdBs0cLwuzYB44mEy1N6qhgE+Ih9hN/S+H
-	 63R0+D9hPFqVg==
-Date: Wed, 9 Dec 2026 16:00:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Anastasia Eskova <anastasia.eskova@ibm.com>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 07/14] s390/cert_store: Start tracking subsystem keys
-Message-ID: <axlfC0HoGrMgN_lR@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <20261129170543.2915157-8-jarkko@kernel.org>
- <axlczEYHsSEQlmcG@li-dbbab3cc-2907-11b2-a85c-cb9388124549.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUA2Z3502854;
+	Wed, 9 Dec 2026 14:13:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=S9PDjO
+	7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=; b=GT8qJMKavqwDy5Dt4IIvrs
+	0b3C27Vs9s3343agMwIWb3yyFbhmkzV2KpEwadqnkne7D1Mr5pXHDgwq43+o4o1a
+	TGt2n53Ndpg8OXrNFgXRh1gtW1BlfSqRjFIjx9YQNtD9jWTzG94hUCoOtdPqLIBQ
+	813uvfXLEEJjp1BCV0GDqg9YBLooGORXS77AOq1GAFzxLLGM3j3HepvbBKjZ8+8h
+	LG0s19sx1MTJ3L4/liGtZcjPwFxFoR+NXMIFcjfNEsJKy756IDm5rmJQ/glwxon7
+	U1KeCrEgi9arw4nkV3FlCMfr3nBGQlpBZZfyos3b+loJ4B+y/xSAtk1p7ejPAqng
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4401n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:13:44 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEe21413493;
+	Wed, 9 Dec 2026 14:13:43 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6n40v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:13:43 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EDgp731785586
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:13:42 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4AF2B5805C;
+	Wed,  9 Dec 2026 14:13:42 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D5A6058060;
+	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
+Received: from [9.43.46.123] (unknown [9.43.46.123])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
+Message-ID: <859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com>
+Date: Wed, 9 Dec 2026 19:43:34 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -89,446 +86,115 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axlczEYHsSEQlmcG@li-dbbab3cc-2907-11b2-a85c-cb9388124549.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
+        Simon Horman <horms@kernel.org>,
+        Thorsten Winkler <twinkler@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX8YVFoTOzuDZd
+ Jey5Zdn5tSJIKWuviJ2Wje2gKu2eOyY+dDuQwTo4bVeV7NzCa1qn3w9FYJYns0u97FUGgMfU2ev
+ fUk8d0oBzqpPpMlOuQCS5rkmOKSWG+eYa01CAbwtM4rbRk4mJV/w71AvhMpXqLdUYCGXX0JTHqO
+ 1vPzsx0vkOxYz1vBtFG467oKSvb/iA5qNTCVWb5sFd2Nmpesl5k+LTtzKM2I3+OpDNrqBS1CXVb
+ XLg/Fa+lDNTj6kTBCOtt5YgGxjwUZAGlededdvlMldpy27gb/fDHOpEByYbAZXtIFZDDv279JOU
+ Xmj0p44QQd6I4ut7OwQQijdxxOwBtgURcB5LXrtrVy72BIIx3anXv7KG9Q9kCFdrQQrToAXxhDU
+ QyNWWAYDdue/WTq7j4oOZD7Bp1YkgOMI4nlqnMC9A0ysnIWfbx2iXB9i80Y+tTH45bzfxeo8+uA
+ ClyezuIkDd0haF50vog==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX7+rv1JQNCNmt
+ NpTKPaDDYfIMMBevzFJ9KtNDQ0Rx8cwT9x2iid4N3ufrL8P4CfHBD2YVEE1RfWzffgEn6H3VJVg
+ ajbUrJZsnA1qlt4Ep+ZA+eedzugeQAM=
+X-Proofpoint-GUID: XrZ6d-9IlZw8aHTwZGAbQID0b55vmDZm
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196218 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=1gQo0FaZ0Gw1GTdVv2MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: D7Q8whabmJOryjhF5xi-M2pT6WMGZT-9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090052
 
-On Wed, Dec 09, 2026 at 02:51:08PM +0100, Anastasia Eskova wrote:
-> On Sun, Nov 29, 2026 at 07:05:36PM +0200, Jarkko Sakkinen wrote:
-> > cert_store falls back to unregistering and re-registering
-> > key_type_cert_store_key to purge keys when keyring invalidation fails.
-> > Once unregister_key_type() stops reaping live keys via key_type_dead,
-> > that fallback can no longer clear extant certificates.
-> > 
-> > Register key_type_cert_store_key once during init before creating sysfs
-> > attributes, and track subsystem-created keys explicitly so that the
-> > refresh operation unlinks and invalidates previous entries directly.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > ---
-> >  arch/s390/kernel/cert_store.c | 175 ++++++++++++++--------------------
-> >  1 file changed, 69 insertions(+), 106 deletions(-)
-> > 
-> > diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-> > index 6e518ff38322..45220bcc9cdc 100644
-> > --- a/arch/s390/kernel/cert_store.c
-> > +++ b/arch/s390/kernel/cert_store.c
-> > @@ -17,6 +17,7 @@
-> >  #include <linux/key.h>
-> >  #include <linux/keyctl.h>
-> >  #include <linux/kobject.h>
-> > +#include <linux/list.h>
-> >  #include <linux/module.h>
-> >  #include <linux/rwsem.h>
-> >  #include <linux/seq_file.h>
-> > @@ -317,6 +318,18 @@ static int check_certificate_valid(const struct vce *vce)
-> >  	return check_certificate_hash(vce);
-> >  }
-> >  
-> > +struct cert_store_key {
-> > +	struct list_head list;
-> > +	struct key *key;
-> > +};
-> > +
-> > +static DEFINE_MUTEX(cs_refresh_lock);
-> > +/* Owned references, protected by cs_refresh_lock. */
-> > +static LIST_HEAD(cs_keys);
-> > +static struct key *active_cs_keyring;
-> > +static struct key *cs_keyring_parent;
-> > +
-> > +/* Return an owned reference to the user session keyring. */
-> >  static struct key *get_user_session_keyring(void)
-> >  {
-> >  	key_ref_t us_keyring_ref;
-> > @@ -326,139 +339,76 @@ static struct key *get_user_session_keyring(void)
-> >  	if (IS_ERR(us_keyring_ref)) {
-> >  		pr_dbf_msg("Couldn't get user session keyring: %ld",
-> >  			   PTR_ERR(us_keyring_ref));
-> > -		return ERR_PTR(-ENOKEY);
-> > +		return ERR_CAST(us_keyring_ref);
-> >  	}
-> >  	return key_ref_to_ptr(us_keyring_ref);
-> >  }
-> >  
-> > -/* Invalidate all keys from cert_store keyring. */
-> > -static int invalidate_keyring_keys(struct key *keyring)
-> > -{
-> > -	unsigned long num_keys, key_index;
-> > -	long keyring_payload_len, rc;
-> > -	key_serial_t *key_array;
-> > -	struct key *current_key;
-> > -
-> > -	scoped_guard(rwsem_read, &keyring->sem) {
-> > -		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
-> > -		if (keyring_payload_len <= 0)
-> > -			return keyring_payload_len;
-> > -
-> > -		num_keys = keyring_payload_len / sizeof(key_serial_t);
-> > -		key_array = kzalloc_objs(key_serial_t, num_keys);
-> > -		if (!key_array)
-> > -			return -ENOMEM;
-> > -
-> > -		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
-> > -	}
-> > -
-> > -	if (rc != keyring_payload_len) {
-> > -		pr_dbf_msg("Couldn't read keyring payload");
-> > -		rc = rc < 0 ? rc : -EINVAL;
-> > -		goto out;
-> > -	}
-> > -
-> > -	rc = 0;
-> > -	for (key_index = 0; key_index < num_keys; key_index++) {
-> > -		current_key = key_lookup(key_array[key_index]);
-> > -		if (IS_ERR(current_key))
-> > -			continue;
-> > -		pr_dbf_msg("Invalidating key %08x", current_key->serial);
-> > -
-> > -		rc = key_unlink(keyring, current_key);
-> > -		if (rc)
-> > -			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
-> > -		key_invalidate(current_key);
-> > -		key_put(current_key);
-> > -		if (rc)
-> > -			break;
-> > -	}
-> > -out:
-> > -	kfree(key_array);
-> > -	return rc;
-> > -}
-> > -
-> > -static struct key *find_cs_keyring(void)
-> > -{
-> > -	struct key *us_keyring;
-> > -	key_ref_t cs_keyring_ref;
-> > -
-> > -	us_keyring = get_user_session_keyring();
-> > -	if (!IS_ERR(us_keyring)) {
-> > -		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
-> > -						&key_type_keyring,
-> > -						CERT_STORE_KEYRING_NAME,
-> > -						false);
-> > -		key_put(us_keyring);
-> > -		if (!IS_ERR(cs_keyring_ref))
-> > -			return key_ref_to_ptr(cs_keyring_ref);
-> > -	}
-> > -	return NULL;
-> > -}
-> > -
-> >  static void cleanup_cs_keys(void)
-> >  {
-> > -	struct key *cs_keyring, *us_keyring;
-> > +	struct cert_store_key *entry, *tmp;
-> > +	int rc;
-> >  
-> > -	cs_keyring = find_cs_keyring();
-> > -	if (!cs_keyring)
-> > +	if (!active_cs_keyring)
-> >  		return;
-> >  
-> > -	pr_dbf_msg("Found cert_store keyring. Purging...");
-> > -	/*
-> > -	 * Remove cert_store_key_type in case invalidation
-> > -	 * of old cert_store keys failed (= severe error).
-> > -	 */
-> > -	if (invalidate_keyring_keys(cs_keyring))
-> > -		unregister_key_type(&key_type_cert_store_key);
-> > -
-> > -	keyring_clear(cs_keyring);
-> > -	key_invalidate(cs_keyring);
-> > -	us_keyring = get_user_session_keyring();
-> > -	if (!IS_ERR(us_keyring)) {
-> > -		key_unlink(us_keyring, cs_keyring);
-> > -		key_put(us_keyring);
-> > +	/* Invalidate even certificates unlinked or linked into other keyrings. */
-> > +	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
-> > +		key_invalidate(entry->key);
-> > +		key_put(entry->key);
-> > +		list_del(&entry->list);
-> > +		kfree(entry);
-> >  	}
-> > -	key_put(cs_keyring);
-> > +
-> > +	rc = keyring_clear(active_cs_keyring);
-> > +	if (rc)
-> > +		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
-> > +	key_invalidate(active_cs_keyring);
-> > +	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
-> > +	if (rc)
-> > +		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
-> > +	key_put(active_cs_keyring);
-> > +	key_put(cs_keyring_parent);
-> > +	active_cs_keyring = NULL;
-> > +	cs_keyring_parent = NULL;
-> >  }
-> >  
-> > +/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
-> >  static struct key *create_cs_keyring(void)
-> >  {
-> >  	struct key_restriction *restriction;
-> > -	struct key *cs_keyring, *us_keyring;
-> > +	struct key *cs_keyring, *parent;
-> >  
-> >  	/* Cleanup previous cs_keyring and all associated keys if any. */
-> >  	cleanup_cs_keys();
-> > -	us_keyring = get_user_session_keyring();
-> > -	if (IS_ERR(us_keyring))
-> > -		return NULL;
-> > +	parent = get_user_session_keyring();
-> > +	if (IS_ERR(parent))
-> > +		return parent;
-> > +
-> >  	restriction = kzalloc_obj(*restriction);
-> >  	if (!restriction) {
-> > -		key_put(us_keyring);
-> > -		return NULL;
-> > +		key_put(parent);
-> > +		return ERR_PTR(-ENOMEM);
-> >  	}
-> >  	/* Reject all links, the kernel bypasses the restriction. */
-> >  	restriction->check = restrict_link_reject;
-> > +
-> >  	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
-> >  				   GLOBAL_ROOT_GID, current_cred(),
-> >  				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
-> >  				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
-> > -				   restriction, us_keyring);
-> > -	key_put(us_keyring);
-> > +				   restriction, parent);
-> >  	if (IS_ERR(cs_keyring)) {
-> >  		kfree(restriction);
-> >  		pr_dbf_msg("Can't allocate cert_store keyring");
-> > -		return NULL;
-> > +		key_put(parent);
-> > +		return cs_keyring;
-> >  	}
-> >  
-> > +	active_cs_keyring = cs_keyring;
-> > +	cs_keyring_parent = parent;
-> >  	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
-> >  
-> > -	/*
-> > -	 * In case a previous clean-up ran into an
-> > -	 * error and unregistered key type.
-> > -	 */
-> > -	register_key_type(&key_type_cert_store_key);
-> > -
-> >  	return cs_keyring;
-> >  }
-> >  
-> > @@ -496,6 +446,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
-> >  static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
-> >  			       struct key *keyring)
-> >  {
-> > +	struct cert_store_key *entry;
-> >  	key_ref_t newkey;
-> >  	char *desc;
-> >  	int rc;
-> > @@ -504,6 +455,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
-> >  	if (!desc)
-> >  		return -ENOMEM;
-> >  
-> > +	/* Reserve cleanup tracking before the key can be linked elsewhere. */
-> > +	entry = kmalloc_obj(*entry);
-> > +	if (!entry) {
-> > +		rc = -ENOMEM;
-> > +		goto out;
-> > +	}
-> > +
-> >  	newkey = key_create_or_update(
-> >  		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
-> >  		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
-> > @@ -515,10 +473,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
-> >  	if (rc) {
-> >  		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
-> >  		rc = -ENOKEY;
-> > +		kfree(entry);
-> >  		goto out;
-> >  	}
-> >  
-> > -	key_ref_put(newkey);
-> > +	entry->key = key_ref_to_ptr(newkey);
-> > +	list_add_tail(&entry->list, &cs_keys);
-> >  out:
-> >  	kfree(desc);
-> >  	return rc;
-> > @@ -738,13 +698,13 @@ static int fill_cs_keyring(void)
-> >  	if (rc)
-> >  		goto cleanup_keys;
-> >  
-> > -	rc = -ENOMEM;
-> >  	cs_keyring = create_cs_keyring();
-> > -	if (!cs_keyring)
-> > +	if (IS_ERR(cs_keyring)) {
-> > +		rc = PTR_ERR(cs_keyring);
-> >  		goto cleanup_keys;
-> > +	}
-> >  
-> >  	rc = add_certificates_to_keyring(vcssb, cs_keyring);
-> > -	key_put(cs_keyring);
-> >  	if (rc)
-> >  		goto cleanup_keys;
-> >  
-> > @@ -757,7 +717,6 @@ static int fill_cs_keyring(void)
-> >  	return rc;
-> >  }
-> >  
-> > -static DEFINE_MUTEX(cs_refresh_lock);
-> >  static int cs_status_val = -1;
-> >  
-> >  static ssize_t cs_status_show(struct kobject *kobj,
-> > @@ -829,14 +788,18 @@ static int __init cert_store_init(void)
-> >  	if (!cert_store_kobj)
-> >  		goto cleanup_dbf;
-> >  
-> > -	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-> > +	rc = register_key_type(&key_type_cert_store_key);
-> >  	if (rc)
-> >  		goto cleanup_kobj;
-> >  
-> > -	register_key_type(&key_type_cert_store_key);
-> > +	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
-> > +	if (rc)
-> > +		goto cleanup_key_type;
-> >  
-> >  	return rc;
-> >  
-> > +cleanup_key_type:
-> > +	unregister_key_type(&key_type_cert_store_key);
-> >  cleanup_kobj:
-> >  	kobject_put(cert_store_kobj);
-> >  cleanup_dbf:
-> > -- 
-> > 2.47.3
-> >
-> 
-> Hi Jarkko,
-> 
-> I tested this patch series (specifically patch 07/14) on an s390x system
-> running Fedora 44 with a Linux 7.4-rc4 kernel built from the keyring_gc
-> branch (commit 977007b8a422).
-> 
-> Overall, the cert_store rework works as expected:
-> - Keyring and certificate creation, reading DER payload, and permissions
->   all function properly.
-> - Userspace cannot inject keys into cert_store (rejects with -EACCES
->   without possession, -EPERM with possession).
-> - Refreshing via /sys/firmware/cert_store/refresh properly invalidates
->   and replaces old certificates, even if they were linked into another
->   session keyring.
-> 
-> During stress testing (multiple consecutive refreshes), I noticed two
-> related issues:
-> 
-> 1. Occasional -ENOENT on keyring unlink in cert_store
-> ---------------------------------------------------
-> In cleanup_cs_keys(), active_cs_keyring is invalidated before calling
-> key_unlink() from cs_keyring_parent:
-> 
-> 	key_invalidate(active_cs_keyring);
-> 	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
-> 	if (rc)
-> 		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
-> 
-> key_invalidate() wakes the key garbage collector asynchronously. If the
-> GC runs before key_unlink(), it unlinks the invalidated keyring from the
-> parent first. key_unlink() then returns -ENOENT, triggering the debug log:
-> "Couldn't unlink cert_store keyring: -2".
-> 
-> In a test of 30 refreshes (1s apart), this occurred in ~2 out of 30
-> refreshes (and more frequently when refreshes were run back-to-back).
-> 
-> Suggested change for cert_store.c:
-> Unlink from the parent before invalidating, and treat -ENOENT as non-fatal:
-> 
-> --- a/arch/s390/kernel/cert_store.c
-> +++ b/arch/s390/kernel/cert_store.c
-> @@ -363,10 +363,16 @@ static void cleanup_cs_keys(void)
->  	rc = keyring_clear(active_cs_keyring);
->  	if (rc)
->  		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
-> -	key_invalidate(active_cs_keyring);
-> +	/*
-> +	 * Unlink before invalidating so the key GC does not race to drop
-> +	 * the parent link first.
-> +	 */
->  	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
-> -	if (rc)
-> +	if (rc && rc != -ENOENT)
->  		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
-> +	/* Invalidate in case the keyring was linked elsewhere. */
-> +	key_invalidate(active_cs_keyring);
->  	key_put(active_cs_keyring);
->  	key_put(cs_keyring_parent);
->  	active_cs_keyring = NULL;
-> 
-> 
-> 2. Link quota leak in generic keyring GC (security/keys/keyring.c)
-> ------------------------------------------------------------------
-> While investigating issue #1, I noticed that every refresh where the
-> GC race occurred (logging -ENOENT), the byte quota (qnbytes in
-> /proc/key-users) for UID 0 grew by 4 bytes (KEYQUOTA_LINK_BYTES).
-> 
-> Root cause:
-> When a key is linked into a keyring, KEYQUOTA_LINK_BYTES is charged to
-> the keyring via key_payload_reserve() in __key_link_begin().
-> Explicit unlinking (__key_unlink()), keyring_clear(), and
-> keyring_revoke() refund this quota.
-> However, when keyring_gc() drops dead/invalidated links via
-> assoc_array_gc(), it does not adjust keyring->datalen or refund the
-> link quota. As a result, long-lived keyrings (such as the user session
-> keyring) permanently leak quota for GC'd links until the parent keyring
-> itself is destroyed.
-> 
-> Suggested change for security/keys/keyring.c:
-> Compare the leaf count before and after assoc_array_gc() while holding
-> keyring->sem and refund the difference:
-> 
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -1765,6 +1765,7 @@ static int keyring_gc_select_iterator(void *object, void *iterator_data)
->   */
->  void keyring_gc(struct key *keyring, time64_t limit)
->  {
-> +	unsigned long nr_before;
->  	int result;
-> 
->  	kenter("%x{%s}", keyring->serial, keyring->description ?: "");
-> @@ -1787,8 +1788,17 @@ void keyring_gc(struct key *keyring, time64_t limit)
-> 
->  do_gc:
->  	down_write(&keyring->sem);
-> -	assoc_array_gc(&keyring->keys, &keyring_assoc_array_ops,
-> -		       keyring_gc_select_iterator, &limit);
-> +	nr_before = keyring->keys.nr_leaves_on_tree;
-> +	result = assoc_array_gc(&keyring->keys, &keyring_assoc_array_ops,
-> +				keyring_gc_select_iterator, &limit);
-> +	/*
-> +	 * Refund the quota charged for the links that were dropped.
-> +	 * The array is left unchanged if GC failed.
-> +	 */
-> +	if (!result && keyring->keys.nr_leaves_on_tree < nr_before)
-> +		key_payload_reserve(keyring, keyring->datalen -
-> +				    (nr_before - keyring->keys.nr_leaves_on_tree) *
-> +				    KEYQUOTA_LINK_BYTES);
->  	up_write(&keyring->sem);
->  	kleave(" [gc]");
->  }
-> 
-> ---
-> 
-> Verification:
-> Testing with both changes applied across 30 single refreshes and a loop of
-> 50 back-to-back refreshes showed zero quota leaks (qnbytes remained flat)
-> and zero -ENOENT unlink errors in the s390dbf log.
-> 
-> Thanks,
-> Anastasia
+Hi Bryam,
 
-Hey, I appreciate these comments a lot thank you! I will go through them
-with time later (likely post-holidays, this is earliest v7.6 material).
+Here are the v5 results. I ran them on two setups: one z/VM guest with
+two HiperSockets devices, and two LPARs with one HiperSockets device
+on each. On both setups I built two kernels from the same tree, one with
+the series and one without. The z/VM numbers first, net-next on the
+left (7.4.0-rc6+ base, KCSAN build, 300 s per scenario):
 
-Getting feedback for this patch was especially important because this is
-also furthest of my comfort zone, thank you.
+   scenario          net-next                v5
 
-Br, Jarkko
+   sk_shutdown       3123 misses / 34194     0 / 68045
+   shut_rd           62 / 354                0 / 243
+   recvrecv          10563 backwards         0, 4 Mi words
+                     in 4 Mi words
+   rxclose           36 wrong EOF / 1111     0 / 1424
+   fin_wake          ENOTCONN in             EOF in all 56443,
+                     56909 of 56909          worst wakeup 23 ms
+                                             (limit 200 ms)
+
+1/10, both directions. This agrees with what Alexandra tested in her
+reply. On v5 the setsockopt() is refused while the SYN is still out,
+and that is the fix working - my reproducer counts those cycles
+separately from the ones where the SYN|ACK came first:
+
+   msglimit_rcvbuf   472 -EFAULT / 535       0, option refused in
+                     with the option         128 of 130 cycles
+                     accepted
+   msglimit_raise    85 of 134 left the      0, refused in 240 of 246
+                     peer without credit
+
+3/10:
+
+   sendpipe          125 of 125 parked       prompt -EPIPE,
+                     sends waited out the    595 of 595 cycles
+                     full send timeout
+
+On the LPARs the picture is the same: sk_shutdown 0 in 44592, shut_rd
+0 in 59779, recvrecv 0 backwards in 4 Mi words, rxclose 317 cycles
+with 0 lost tails and 0 wrong terminations, fin_wake 37298 cycles all
+EOF, msglimit_rcvbuf refused in 123 of 130, msglimit_raise refused in
+1322, sendpipe 580 cycles with 0 misses.
+
+KASAN, on both kernels: no report from any scenario.
+
+KCSAN: on net-next the run leaves 85 reports under sk_shutdown alone.
+With the series, the pairs the series touches are all gone. The only
+af_iucv pair left is __iucv_sock_close against afiucv_hs_rcv on
+hs_dev, which 1/2 of the two fixes posted on 28 Oct covers, as your
+cover letter says.
+
+On your ask, the connect() to a user ID that does not exist: the
+device does report it. In 12 of 12 cycles, across two builds, the
+option was accepted again just after the connect() timed out. With
+1/10 in the tree that can only mean 10/10 forgot the SYN. The same
+socket then connected again within 2 ms once the peer was back, with
+one child at the listener and one byte each way. The first connect()
+takes its whole timeout, as your notes say. So 10/10 does fire on
+real hardware, and the retry it gives back works.
+
+For the series:
+
+Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
+
+Thanks,
+Hidayath
