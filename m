@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785885;
-	b=CMdJJA1GY+aIjVVwzUg1AlkXjLMrmTB8eQfztdAddfpDipwBrVdzWfA9mLQlCnpNQnu4
-	 MhjUcbuAHYd34sJVaChGbs8vM/Amo48Ok/ZShIQywRj94xSX4qhsynH2gVBPXoMDHQApV
-	 mHO7tW+QfMWuoEBsvrLUq0AeTMvTXHkGvA1Fi0T16u2U0eLnh9NzC4KByb5sl64P/qpTl
-	 nCj0ufzLoQbz3Urp6NudsIYr+u3IGwtT+iQeHxhpVeiitAd2iWn44uV/L2UF9NRPvvK4F
-	 Xa2LqdM1ir7/upTqg4tzHBQnmgIlVspJeJ1NXVDt9eGs1AL18gROX3HoqBXZZL0n1cQ==
+	t=1796786519;
+	b=oWDP9zPu+2MSc7fydc6Ey/3fp2BJ55fsYNXkWr99f+Awh15oEV1KK7lIbTTGqPGnw/6N
+	 oWEb4FjKPAQzRKKm/8tSfnMn0InWZjBZM6Xc7flNZ9DM1LT2eONbm21dhX7/NmGlwOgoe
+	 wbGii0mYHHpqxOwJzRodsYkirSkCwBshLAtgovv/ICM0p54cCvnkNy9v3RQa5BXwFm64g
+	 SchXKR4Cl/lh2RePU4bCy6rnufdwzyuiyQyjtu1LIoDqXsgQ5txmBLdM3VzZOR5wXjfhg
+	 O05DWaf+tGA0IGTXniUmLAwhAKen8lRbHOtjVT3AckZRIHXtGQpn9viv/X+nH9H6jLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785885;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=NAWDtwye+PG2rHrSt4rPl2UC+Ul4/5hzqEKdlw5+EOA=;
-	b=frAGYyov+LkJGcVLr3K2Lq/m9sc0ptSWGIvPhBs/N5XeUyvszWs3nzZH95X41VjjJsrM
-	 sben68rbtyrWUM6fEKTAdNM/9LsIK/9t1qEhiAL6qaqql8QmjIlISWnUawUz5ApEFp09m
-	 PdT4D8Oen7h/N8B3NqSdyv/TmbHonfVnbcfinCV6Hy+Xl50pyqAC9Wy1D7/pdWF6iBQST
-	 VWJwchvMNUrprE//8LAvLmy7h2a5HcXhJeXZDRVIReRRLAsJDKpggFJ5hoZ0AEyFfVuUo
-	 6NdQyG2dd1vcfqcpzq01gZOGp3sJvhqUbOzrgnjEpvw716uNUFb8CzYgiONZVxjON8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786519;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=sJ7+4VLXTbxpld3QPSB2r2WChgcu/U0Vg6tG57Mrc4U=;
+	b=sH9WeP5ScUWzS1SGXVS6ej7hF4I8m+j4Jlmq64iBJH7MXljUZ4Zz2pClez5xkE27wLC5
+	 fMeEPRazt5NYhE+xDPh8yi8r40+JGT89ZsPQ9WMZAw8ieXroIyB2qrNRCDooZ80Bgsg3m
+	 pBrQa+WOF4aweLIm1ntI9kUm9A3PHLs2AiaUfwL5F1sVnYcCr0wj9jieIQyAoV8ULr5HV
+	 vET8jHA5fslLxteInBE7tYgVK/BKtk0UU6m++Gzw9ix6N2qw7bE7ioMZVnDSdIAUJfSJb
+	 Nrt4sYXt6YoSRpzllSrXZgYuFd0T96pbeX8mf7HKeML4ipTr1OvTdgKeDVY5BvMPVPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=p3H1JEpM;
-	arc=none smtp.remote-ip=220.197.31.8
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU;
+	arc=none smtp.remote-ip=95.215.58.187
+Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DB7606A31D;
-	Wed,  9 Dec 2026 03:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0DB7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF5F606A320
+	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 03:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF5F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=p3H1JEpM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=NA
-	WDtwye+PG2rHrSt4rPl2UC+Ul4/5hzqEKdlw5+EOA=; b=p3H1JEpMNO/r6MH1bO
-	wsT46tLVK6yFkP5Fp4ioVK0EhYC2RMMPxaep8KRWUmL2Etx7aiZ6Rpxo6ctJp+Yf
-	/CBt9+E9GifnI8hE1wQ1466kHSMAZQG9ZlM7MMTM9IJ1Z5ub2ImR3c2MczeaiWpa
-	5VfkE1qHddyWH3Cs94/nRJgjE=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3N+mqxhhrAYG9Ew--.30373S2;
-	Wed, 09 Dec 2026 11:10:35 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: "D . Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH net] net/smc: validate peer CDC cursors to prevent sndbuf overflow
-Date: Wed,  9 Dec 2026 11:10:14 +0800
-Message-Id: <20261209031014.909327-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU
+X-Envelope-To: linux-s390@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jJaisfy8PKQyCOeaOYJQ9gmn1rUaBWilWiO98B4eafQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796786516; v=1; x=1797391316;
+ b=aPalPcuUxBERA8ioeLXcTjoUbB9oTGqZSzfnZQy/D1tQxCfGTeun6d+UaFq5cOqu+0dpuO7p
+ BglrwU5mnWngx+bvkjABKTzCFt8ih60cgMTYi3v6Tgr0zsdn9hikdbr874Vk1eeglCEmjpp/Gob
+ HObn5v1DpZ3A6nLqZLnX+47s=
+X-Envelope-To: linux-s390@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4345ba2ea294fc33;
+	Wed, 09 Dec 2026 03:21:56 +0000
+X-Mizu-Trace-ID: 4345ba2ea294fc33
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -72,192 +57,186 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N+mqxhhrAYG9Ew--.30373S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XF4xXry5CFWrAr1fJF4xWFg_yoW3Xw13pa
-	n0qFy3ArWUXFn8ZFsIqwsrXrWFgw1vvF18Gr1UWF1fCa95Krnrtw40kF42vFWqqr429r10
-	qrWkJFn5C3W5u37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5R6wUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwy9RWsYxqwL7QAA3g
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 1/3] mm/hugetlb_vmemmap: add arch hooks for live kernel
+ page table replacements
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261208133219.1559914-2-hca@linux.ibm.com>
+Date: Wed, 9 Dec 2026 11:21:40 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Luiz Capitulino <luizcap@redhat.com>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5BFD3E8B-C3E9-4FBF-B114-628F0CF26FA7@linux.dev>
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+ <20261208133219.1559914-2-hca@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-In smc_cdc_msg_recv_action(), incoming peer CDC cursors (cons and prod)
-are converted to host format and applied to conn->peer_rmbe_space,
-conn->sndbuf_space (in SMC-D dmb_nocopy mode), and conn->bytes_to_rcv
-without validating cursor bounds or enforcing the buffer-size invariants.
 
-In SMC-D, smcd_cdc_msg_to_host() copies peer->cons directly without any
-monotonicity or range check. Because smc_curs_diff() only checks
-`old->wrap != new->wrap`, a malicious peer can toggle cons.wrap or send
-out-of-range cons values across repeated CDC messages so that
-atomic_add(diff_tx, &conn->sndbuf_space) inflates conn->sndbuf_space far
-beyond conn->sndbuf_desc->len.
 
-When smc_tx_sendmsg() subsequently copies user data into the ring buffer,
-copylen exceeds conn->sndbuf_desc->len, causing the second ring-wrap
-chunk `chunk_len = copylen - chunk_len` to exceed conn->sndbuf_desc->len
-and overflow past the end of the compound-page sndbuf_desc allocation in
-memcpy_from_msg(). On a kernel with CONFIG_HARDENED_USERCOPY=y, an
-unprivileged uid=1000 user (with CONFIG_SMC=y and CONFIG_DIBS_LO=y)
-deterministically triggers a kernel BUG(); with hardened usercopy
-disabled, this results in a linear heap out-of-bounds write:
+> On Dec 8, 2026, at 21:32, Heiko Carstens <hca@linux.ibm.com> wrote:
+>=20
+> The HVO code replaces live kernel (init_mm) page table entries when
+> splitting huge PMDs or remapping/restoring vmemmap PTEs.
+>=20
+> Currently this is done via pmd_populate_kernel() and set_pte_at().
+> However, architectures that do not permit direct valid-to-valid page =
+table
+> entry transitions need to perform the replacements differently, e.g. =
+by
+> using special instructions.
+>=20
+> Introduce overridable arch_vmemmap_replace_pmd() and
+> arch_vmemmap_replace_pte() macros for this purpose.
+> The default implementations preserve existing behaviour.
+>=20
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+> ---
+> include/linux/pgtable.h | 16 ++++++++++++++++
+> mm/hugetlb_vmemmap.c    |  6 +++---
+> 2 files changed, 19 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+> index 66d369870a74..654486210ad6 100644
+> --- a/include/linux/pgtable.h
+> +++ b/include/linux/pgtable.h
+> @@ -458,6 +458,22 @@ static inline void set_ptes(struct mm_struct *mm, =
+unsigned long addr,
+> #endif
+> #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, =
+1)
+>=20
+> +/*
+> + * arch_vmemmap_replace_pte() and arch_vmemmap_replace_pmd() are =
+called by
+> + * HugeTLB Vmemmap Optimization (HVO) to replace live kernel page =
+table entries.
+> + *
+> + * Architectures that do not permit direct valid-to-valid page table =
+entry
+> + * transitions (e.g. s390) must override these macros to perform the
+> + * replacement correctly.
+> + */
 
-    usercopy: Kernel memory overwrite attempt detected to page alloc (offset 32, size 40880)!
-    kernel BUG at mm/usercopy.c:102!
-    RIP: 0010:usercopy_abort+0x6a/0x80
-    Call Trace:
-     <TASK>
-     __check_object_size+0x612/0x650
-     smc_tx_sendmsg+0x4a2/0x780
-     smc_sendmsg+0xbd/0x180
+I'd like to rewrite those comments to:
 
-Validate peer cons and prod cursor bounds and ensure diff_cons, diff_tx,
-and diff_prod cannot push peer_rmbe_space, sndbuf_space, or bytes_to_rcv
-past their respective buffer lengths before committing rx_ctrl; abort the
-connection on invalid cursors. As defense in depth, clamp writespace in
-smc_tx_sendmsg() to conn->sndbuf_desc->len.
+  /*
+   * Replace a live vmemmap PTE with another valid entry. The entry may =
+be in
+   * use on other CPUs, so an override must not leave an invalid entry =
+in
+   * between. Architectures that cannot replace a valid entry with a =
+plain
+   * store must override it.
+   */
 
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research, and reproduced in QEMU on v7.4-rc6
-(36727e33dc6a) as an unprivileged uid=1000 user in a user+net namespace
-using SMC-Dv2 over dibs_loopback. With this fix applied, the forged CDC
-cursor is rejected without advancing tx_curs_fin or triggering
-usercopy_abort(), while normal SMC-D traffic continues to pass.
+> +#ifndef arch_vmemmap_replace_pte
 
-Fixes: cc0ab806fc52 ("net/smc: adapt cursor update when sndbuf and peer DMB are merged")
-Cc: stable@vger.kernel.org
-Assisted-by: deepseek-v4-flash
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- net/smc/smc_cdc.c |   64 +++++++++++++++++++++++++++++++++++++++++++----------
- net/smc/smc_tx.c  |    6 +++--
- 2 files changed, 56 insertions(+), 14 deletions(-)
+I'd like to use the word "update" and drop the "arch" prefix. Like: =
+vmemmap_update_pmd/pte.
 
-diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-index 32d6d03df321..000000000000 100644
---- a/net/smc/smc_cdc.c
-+++ b/net/smc/smc_cdc.c
-@@ -332,14 +332,52 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
- {
- 	union smc_host_cursor cons_old, prod_old;
- 	struct smc_connection *conn = &smc->conn;
--	int diff_cons, diff_prod, diff_tx;
-+	int diff_cons, diff_prod, diff_tx = 0;
-+	struct smc_host_cdc_msg rx_ctrl;
- 
- 	smc_curs_copy(&prod_old, &conn->local_rx_ctrl.prod, conn);
- 	smc_curs_copy(&cons_old, &conn->local_rx_ctrl.cons, conn);
--	smc_cdc_msg_to_host(&conn->local_rx_ctrl, cdc, conn);
-+	rx_ctrl = conn->local_rx_ctrl;
-+	smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
-+	smc_curs_copy(&rx_ctrl.cons, &cons_old, conn);
-+	smc_cdc_msg_to_host(&rx_ctrl, cdc, conn);
-+
-+	if (rx_ctrl.cons.count >= conn->peer_rmbe_size ||
-+	    rx_ctrl.prod.count >= conn->rmb_desc->len)
-+		goto out_abort;
- 
- 	diff_cons = smc_curs_diff(conn->peer_rmbe_size, &cons_old,
--				  &conn->local_rx_ctrl.cons);
-+				  &rx_ctrl.cons);
-+	if (diff_cons > conn->peer_rmbe_size -
-+			atomic_read(&conn->peer_rmbe_space))
-+		goto out_abort;
-+
-+	if (diff_cons && conn->lgr->is_smcd &&
-+	    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
-+		if (rx_ctrl.cons.count >= conn->sndbuf_desc->len)
-+			goto out_abort;
-+		diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
-+					&conn->tx_curs_fin, &rx_ctrl.cons);
-+		if (diff_tx > conn->sndbuf_desc->len -
-+			      atomic_read(&conn->sndbuf_space))
-+			goto out_abort;
-+	}
-+
-+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
-+				  &rx_ctrl.prod);
-+	if (diff_prod > conn->rmb_desc->len -
-+			atomic_read(&conn->bytes_to_rcv))
-+		goto out_abort;
-+
-+	conn->local_rx_ctrl.common.type = rx_ctrl.common.type;
-+	conn->local_rx_ctrl.len = rx_ctrl.len;
-+	conn->local_rx_ctrl.seqno = rx_ctrl.seqno;
-+	conn->local_rx_ctrl.token = rx_ctrl.token;
-+	smc_curs_copy(&conn->local_rx_ctrl.prod, &rx_ctrl.prod, conn);
-+	smc_curs_copy(&conn->local_rx_ctrl.cons, &rx_ctrl.cons, conn);
-+	conn->local_rx_ctrl.prod_flags = rx_ctrl.prod_flags;
-+	conn->local_rx_ctrl.conn_state_flags = rx_ctrl.conn_state_flags;
-+
- 	if (diff_cons) {
- 		/* peer_rmbe_space is decreased during data transfer with RDMA
- 		 * write
-@@ -355,12 +393,6 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
- 		 */
- 		if (conn->lgr->is_smcd &&
- 		    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
--			/* Calculate consumed data and
--			 * increment free send buffer space.
--			 */
--			diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
--						&conn->tx_curs_fin,
--						&conn->local_rx_ctrl.cons);
- 			/* increase local sndbuf space and fin_curs */
- 			smp_mb__before_atomic();
- 			atomic_add(diff_tx, &conn->sndbuf_space);
-@@ -372,9 +404,6 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
- 			smc_tx_sndbuf_nonfull(smc);
- 		}
- 	}
--
--	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
--				  &conn->local_rx_ctrl.prod);
- 	if (diff_prod) {
- 		if (conn->local_rx_ctrl.prod_flags.urg_data_present)
- 			smc_cdc_handle_urg_data_arrival(smc, &diff_prod);
-@@ -421,6 +450,17 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
- 		if (!queue_work(smc_close_wq, &conn->close_work))
- 			sock_put(&smc->sk);
- 	}
-+	return;
-+
-+out_abort:
-+	conn->local_rx_ctrl.conn_state_flags.peer_conn_abort = 1;
-+	smc->sk.sk_err = ECONNRESET;
-+	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
-+	smc->sk.sk_shutdown |= RCV_SHUTDOWN;
-+	smc_sock_set_flag(&smc->sk, SOCK_DONE);
-+	sock_hold(&smc->sk); /* sock_put in close_work */
-+	if (!queue_work(smc_close_wq, &conn->close_work))
-+		sock_put(&smc->sk);
- }
- 
- /* called under tasklet context */
-diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
-index 0f0c6df3bf2c..000000000000 100644
---- a/net/smc/smc_tx.c
-+++ b/net/smc/smc_tx.c
-@@ -221,7 +221,8 @@ int smc_tx_sendmsg(struct smc_sock *smc, struct msghdr *msg, size_t len)
- 		if (msg->msg_flags & MSG_OOB)
- 			conn->local_tx_ctrl.prod_flags.urg_data_pending = 1;
- 
--		if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
-+		if (atomic_read(&conn->sndbuf_space) <= 0 ||
-+		    conn->urg_tx_pend) {
- 			if (send_done)
- 				return send_done;
- 			rc = smc_tx_wait(smc, msg->msg_flags);
-@@ -232,7 +233,8 @@ int smc_tx_sendmsg(struct smc_sock *smc, struct msghdr *msg, size_t len)
- 
- 		/* initialize variables for 1st iteration of subsequent loop */
- 		/* could be just 1 byte, even after smc_tx_wait above */
--		writespace = atomic_read(&conn->sndbuf_space);
-+		writespace = min_t(int, atomic_read(&conn->sndbuf_space),
-+				   conn->sndbuf_desc->len);
- 		/* not more than what user space asked for */
- 		copylen = min_t(size_t, send_remaining, writespace);
- 		/* determine start of sndbuf */
--- 
-2.43.0
+> +#define arch_vmemmap_replace_pte(mm, addr, ptep, pte) set_pte_at(mm, =
+addr, ptep, pte)
+
+Generally, we usually use an inline helper. How about:
+
+#ifndef vmemmap_update_pte
+static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, =
+pte_t pte)
+{
+	set_pte_at(&init_mm, addr, ptep, pte);
+}
+#endif
+
+> +#endif
+> +
+
+Add a comment for PMD here.
+
+  /*
+   * Replace a leaf vmemmap PMD with a page table mapping the same =
+range. The
+   * PMD may be in use on other CPUs, so an override must not leave an =
+invalid
+   * entry in between. Architectures that cannot replace a valid entry =
+with a
+   * plain store must override it.
+   */
+
+> +#ifndef arch_vmemmap_replace_pmd
+> +#define arch_vmemmap_replace_pmd(mm, addr, pmdp, ptep) =
+pmd_populate_kernel(mm, pmdp, ptep)
+> +#endif
+
+Can we move both definitions to hugetlb_vmemmap.c since there is no =
+users outside of
+this file?
+
+
+> +
+> #ifndef __HAVE_ARCH_PTEP_SET_ACCESS_FLAGS
+> extern int ptep_set_access_flags(struct vm_area_struct *vma,
+> 				 unsigned long address, pte_t *ptep,
+> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+> index 9aa8af5c8856..8e2b7744f3e9 100644
+> --- a/mm/hugetlb_vmemmap.c
+> +++ b/mm/hugetlb_vmemmap.c
+> @@ -84,7 +84,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page =
+*head, unsigned long start,
+>=20
+> 		/* Make pte visible before pmd. See comment in =
+pmd_install(). */
+> 		smp_wmb();
+> -		pmd_populate_kernel(&init_mm, pmd, pgtable);
+> +		arch_vmemmap_replace_pmd(&init_mm, start, pmd, pgtable);
+> 		if (!(walk->flags & VMEMMAP_SPLIT_NO_TLB_FLUSH))
+> 			flush_tlb_kernel_range(start, start + PMD_SIZE);
+> 	} else {
+> @@ -231,7 +231,7 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned =
+long addr,
+> 	}
+>=20
+> 	list_add(&page->lru, walk->vmemmap_pages);
+> -	set_pte_at(&init_mm, addr, pte, entry);
+> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, entry);
+
+There is a comment in vmemmap_dup_page_from_list() which need update as =
+well.
+
+/* Ensure updates to @dst page are visible before set_pte_at(). */
+
+Thanks.
+
+> }
+>=20
+> static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+> @@ -258,7 +258,7 @@ static void vmemmap_restore_pte(pte_t *pte, =
+unsigned long addr,
+> 	 * before the set_pte_at() write.
+> 	 */
+> 	smp_wmb();
+> -	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
+> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, mk_pte(dst, =
+PAGE_KERNEL));
+> }
+>=20
+> /**
+> --=20
+> 2.53.0
+>=20
 
