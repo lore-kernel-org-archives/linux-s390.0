@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805355;
-	b=idzYsaWT0TNl1iYINgbRcvTdNF+4eudyUZwfUUuleIuJTLdJg+9OmuUDJPCByzclxnTA
-	 jSDg32mnQUqt2X9KDAVgkIXAROEAJd6aBAKM3w560Qz0dOoWxF7+vJHnlKwFQF8V24UkW
-	 TEm6ISzSCfCLkt/rOaKCLM0j7WQK80iGhqXpuHsLSIVkoH9qhFN3aAAe/UauXBNKNtr8d
-	 ukD+Za7CYRIodyC4pBGQqOqdOPRCtwhRXEfna6avedQMBKi4OqoUR7ttVsiyTvAgIpWIO
-	 fz/mnMLV+xhCEc8/mrmtwN4I2cOEzqNF0u9iw+FpAkDJp3oaWaGfVk2h/MPUfLm30Gg==
+	t=1796806964;
+	b=HQdizaWAAHFSWyAKZP4FIKlAmiFg+7PTqyR5xl/ReMP8Y5KbVJxGf1LpnM/FLD3DhcFw
+	 o7npxBNpKnRIwm1zI1ye2AcznHpvFa3U+I5ClJGiial/v11ASzUVKltQmxkBtxZgLCjkL
+	 U+JCWHtCAWqZN/hjMZg3n9B0nYbLQTiXpiptSQ3Z/yvL6/ngLoWhUZOC4ITUeCuUJK3xu
+	 4n42dTr0BTicklpPbEw5r1ZkMr1+RP6M7rnjvkG+9LqhkvJNMTBp2lUpyUtWtIWMGCLfZ
+	 nbf5WeaWBe3U8lIbLOgyQV+9rYqAUrWRPyy46kfb1xe7vHZRPsIUiKcpeLNLynT+m5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806964;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
 	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=mhYR9HfU04DGxC8KuOuvFZ6XxXyjrg1wz+tvCRV8PYM=;
-	b=P3+QL8EXKnnKV6ycoMiaPpaoGPz+twvyw2RkLHZwaRqILBncaFMm3tvuwqyAJlisfk/2
-	 BCWkE6Kdlzh3R2nbRTuJsrrXNmcywKqxm+d86BuOk9WD5qXY2ND67G0zLLhH7MSIadQSv
-	 f8CQ5lyoQLiU5o2RYAgAwWWs4Q6xTA52qzozF6VpaLnurHwPobiIwcpu2I9N9uV8v7R78
-	 GrtRAFzQ4qD/TURlWhDBlEEyhBi4UhPICyHU5BYRikoMRuTqL/KkEe8qfxDqwmo0fzmeq
-	 GE3e3wLUzTlENt37Ls/Y1+oVQIf7pw7jT6doiEuiF5Ok1MLgUOeQI+8QYu2UapvtpxQ==
+	bh=977JOuXqPUFfKXM2SAd3+ZxIcYiCiia0eJMnx4iOe1s=;
+	b=gCQL72QgJCgbpo18/xFWfNHTfSldJ1wvTFEZ5YzTQ41Xx5uhrwlg3zI66urJiPG7S1Sv
+	 hJ7/M9y+IJ/NYJ3drBVgOGRbPBdQDBo0oscHrdmyxmnOCBE5goKSBlVNa/8DHi86Zhtzg
+	 MQn42igXZxEkevyXN20KRqxTw1EIcc/JbCJtNH+JK8htXx3zxWi9g7VV8X1GFp/ADNoLB
+	 iYhPhok424B5CCmUS8qIBxxjFX0VX6R64XicjFKTWNg6rLflouHOUozSoxiDLuqz+mPiW
+	 5yfTai24ZbtcUIbZfjljsPJd0TWFKUrtExV3c3DJNwUj/CMgw+JmTvpnYkDESR39obQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="R/YWgR5s";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXTGBRUf;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39557606A31D;
-	Wed,  9 Dec 2026 08:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39557606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12520606A32D;
+	Wed,  9 Dec 2026 09:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12520606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R/YWgR5s
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9818Po1906341;
-	Wed, 9 Dec 2026 08:35:37 GMT
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXTGBRUf
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9809AQ3192420;
+	Wed, 9 Dec 2026 09:02:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=mhYR9H
-	fU04DGxC8KuOuvFZ6XxXyjrg1wz+tvCRV8PYM=; b=R/YWgR5s76ecoMVMzxMGfp
-	gXfcs8kaxh+8CoTJtEMie0Z5/rfd225PGuHQWN6DEwXWXBmNBX2iyAyfuN8Hvzz3
-	gKhBzfmHbePg0L7fC1z4rIzDcPZFo4j1S3BAXTTgvcRfNOw/WQPTbnNmRyeYZ3nn
-	M7EXt6jSfHUOXLPu4Qk5qxK8RG4a7SD1mxO9/OtzcfYmlQL+6H+NlW0rN3ifvDi6
-	HDUF+zNDiFMBqPxZxX3Asz5U6pAsGICxyTBcMKm9mk+yyb2cHyhduKqOzYs99sOv
-	mApROE3RTwr9rFQnd6kqTdki/q3fH01EenM32rCSLP6MEXNf1LdcjI2tkSQibkig
+	:message-id:mime-version:references:subject:to; s=pp1; bh=977JOu
+	XqPUFfKXM2SAd3+ZxIcYiCiia0eJMnx4iOe1s=; b=lXTGBRUfNtiNNzuceCv/1A
+	Of4xZBNvcr6vIgSe1t8bo1J0khkTCOCDeDu2Dgwi2CFAI6aEg6JCY9Wfz16KC365
+	dqWbmiRurm4FKVKug7zATQ86HEvYTCF7tbjOXnO66jij+jNAOzphyG/1DxglPkn5
+	mUkQDhY83olR/M/qA5X3Jkdbl3D6MFh9N5jEkFx5naBvbCS/8+o1EL3NC7uj1dQd
+	Qdmfmg2QjxMUBzkDHqeWNgwSkrRGVUkhSs/ReWT7ABwcB0E5bou4jxDOnh4eqTei
+	o4K7KIwGKz6BK3jv4BjZ1RIHnemvTtDdKeSUcW+gTMs9/cG7TgVlxA6363tTrlcg
 	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7qj83-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab42rbd-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:35:36 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YqAg456093;
-	Wed, 9 Dec 2026 08:35:36 GMT
+	Wed, 09 Dec 2026 09:02:40 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YjbV1214651;
+	Wed, 9 Dec 2026 09:02:40 GMT
 Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j68jqg-1
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6m402-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:35:36 +0000 (GMT)
+	Wed, 09 Dec 2026 09:02:40 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B98ZY3s24838670
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B992dbn26673812
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 08:35:34 GMT
+	Wed, 9 Dec 2026 09:02:39 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 782C758061;
-	Wed,  9 Dec 2026 08:35:34 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 1822B5805D;
+	Wed,  9 Dec 2026 09:02:39 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 99C7E5805D;
-	Wed,  9 Dec 2026 08:35:27 +0000 (GMT)
-Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by IMSVA (Postfix) with ESMTP id 14C5858059;
+	Wed,  9 Dec 2026 09:02:36 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
 	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 08:35:27 +0000 (GMT)
-Message-ID: <25bd2498-b37d-476d-8eb3-6dc1db9f0372@linux.ibm.com>
-Date: Wed, 9 Dec 2026 14:05:25 +0530
+	Wed,  9 Dec 2026 09:02:35 +0000 (GMT)
+Message-ID: <be0e08c4-b977-4736-8fc8-3836c240e10a@linux.ibm.com>
+Date: Wed, 9 Dec 2026 10:02:30 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -87,171 +87,107 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 5/8] net/smc: order the urgent mark across the
- cursor wrap rollover
-To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
-        Willem de Bruijn <willemb@google.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
-        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
-        Wen Gu <guwen@linux.alibaba.com>,
-        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
-        Wenjia Zhang <wenjia@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-5-90de285008a0@proton.me>
+Subject: Re: [PATCH] s390/vfio-ccw: Fix NULL workqueue destroy on init failure
+To: Yi Lu <cod2643377464@163.com>, Eric Farman <farman@linux.ibm.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>
+Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
+        Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+        Halil Pasic <pasic@linux.ibm.com>,
+        Vineeth Vijayan <vneethv@linux.ibm.com>,
+        Peter Oberparleiter <oberpar@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, linux-s390@vger.kernel.org,
+        kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209032855.395-1-cod2643377464@163.com>
 Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-5-90de285008a0@proton.me>
-Content-Type: text/plain; charset=UTF-8
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261209032855.395-1-cod2643377464@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX1/dlc/+Q2dsD
- OCnFP6MQb9AbUAwEw8U9D2SBb3tCKzC3UexeNj7fBe0mfiEAdvfc6NtvM7chBoWdvp1HAM3lnTw
- 65yytR7Vu2mQwRd9pU5fFpjs/5K034qpPcSKOfQxN0AlitCdhbwu391MQDVh911DhCT/Ofl5ZKw
- ZzLgA1tf6k1hkbKkNQ8HDG0s0ngUAVXEw6DOkfqkilhZ3DD3EYIAV2guo+KyM4HmLa5ANHkd7WM
- IPe4daj9Bbpv5F2aPzVRhA32IUAiLAOAATEIKrqXuXzTEcgzPEM8c4CFqkk9r9AZZ96gIDDYBCj
- MZ+olM+F8i1Fh2Y9CUWs2uKziRZn4DRLVKBBomLVjz/joBZhNTlmEC9n5NfEjuW9KWays4zXsC+
- uSaW6/AozhgNQGeFHQPXf2MIO2G51qeNMwcYLVjckTU5RRUd86t6Ye1ZD89T5IBSqFJ0irm27o+
- NdK1914K0ZiBY006IwQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX3XDfZeO7Le9d
- AN5w1+F6QLGsbAVVG3+wr6DIWCUiNsfrGIM57YeK8LIiD1MdXTcoWhLvgJZ0+AswBdLEbyDxUKV
- ojjUz30EE8p3EvfhHbPMtxXNb9J9Qu8=
-X-Proofpoint-GUID: wdxfb1D2i9lSQOMYu9qUk3SVsTm6OgW1
-X-Proofpoint-ORIG-GUID: 6ACDKLrO4-OLIOUL8S6vl43MNjTTTc_w
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1912d9 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX53gRV1FDH4pZ
+ NF7H1IARk1D5zgLewAQ74PrUTLVkIE5Ghk4OiALVHXrv0yBnG2bRCB3E2/qqUeIx4UTNItQ6L51
+ MtleIiZS81AQwbsYMw9EOSM6htiQNQ6l9xKHQq7IJRriwg19jrsoeneduyTliGAwdZCuSdne+NG
+ /oq8SZwQB1CXD7uVh0ht1ZxnVe022WNipGPyp393aBiVSdVJhsPJZIl26YZ0U3dGbDfFB6Jdohu
+ SUyRyZc3L/F6ldKaiIgZT5BPYjAlqFXtTjwCjBIw4dk5CZB1PCpFqqj8BA8eH+uhZYRyI8I+GBZ
+ HAiIm4Ni1IaOQ3eqLaZyOePXqTCmWCEJBjdm0jDSK6NOQneyvoBzY+1x74c+Zu8zZQGhGbzyjS8
+ 7liQDIV3cWbzsP+UwsJQqp0j7o/gj3YkanNVEmmz3lZtd0U1EgbpbEDXWXObsAi66Pj7zaAKH+x
+ yXcYlqJ3qpcuW69yo/w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX+oGfJmDCyOEm
+ JUU92edh+m39CmCkU4tp5qu/WNhxFiB9lX4Vo+qlkcuEFMjNe5RqUWsfEKiBduTNciJQDfWrwku
+ H+hU3unXZ6BkANf5MzU+OsSn//EQAeQ=
+X-Proofpoint-GUID: 2mTfTeoaCJ6oOom3tv93SJbup4qPn7fQ
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b191931 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=7RXAVy2VdIbM34Nd6LAA:9 a=QEXdDO2ut3YA:10
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=XwWSJDqVp4xCvcEQyTMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: kfkBIjggW1wQaUIJrI7Do_i46m595t-6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090032
 
 
 
-On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
+Am 09.12.26 um 04:28 schrieb Yi Lu:
+> From: Yi Lu <amatri@whu.edu.cn>
 > 
-> smc_rx_update_consumer() orders the consumer cursor against urg_curs
-> with smc_curs_comp(), which misorders them across the 65535 -> 0
-> rollover of the RMB wrap. Without SO_OOBINLINE, with the reader on wrap
-> 65535 and the urgent byte on wrap 0, the mark reads as already passed:
-> urg_state becomes SMC_URG_READ before the byte is reached and
-> recv(MSG_OOB) fails with -EINVAL. The urgent byte, which bytes_to_rcv
-> leaves out, is then never skipped. The sender waits for its urgent data
-> to be consumed before it sends more, so the connection stalls.
-> smc_rx_recv_urg() compares the same two cursors with smc_curs_diff(). A
-> consumer cursor that is past the mark on the RMB's next wrap reads as
-> far behind it, and urg_rx_skip_pend is set with nothing left to skip.
-> SIOCATMARK uses smc_curs_diff() as well and does not test urg_state:
-> with urg_curs at the start of the RMB, a reader one byte short of the
-> RMB's end is at the mark only on the wrap before the mark's, but is
-> told it is at the mark on every wrap except the mark's own. That
-> includes a connection that never received urgent data, where urg_curs
-> is zero.
+> In vfio_ccw_sch_init(), if create_singlethread_workqueue() fails,
+> execution jumps to out_regions where destroy_workqueue(vfio_ccw_work_q)
+> is called unconditionally while vfio_ccw_work_q is NULL. Unlike
+> kmem_cache_destroy() called in vfio_ccw_destroy_regions(),
+> destroy_workqueue() does not accept a NULL pointer and immediately
+> dereferences it in workqueue_sysfs_unregister(), causing a kernel oops.
 > 
-> In all three places, use smc_curs_sdiff(), which orders the two
-> cursors across the wrap rollover. Let SIOCATMARK report the mark only
-> while it is valid or a skip of its byte is pending. smc_curs_comp() has
-> no other user; remove it.
+> Guard the destroy_workqueue() call in out_regions with a NULL check.
 > 
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Cc: stable@vger.kernel.org # depends on "net/smc: do not credit stale CDC completions after a link switch" and "net/smc: fix the failover catch-up across the cursor wrap rollover"
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> Found by static analysis on Linux 7.2.6. Cross-compiled for s390x and
+> runtime-tested in s390x QEMU with CONFIG_VFIO_CCW=m and failslab fault
+> injection to confirm the NULL pointer dereference and verify the fix.
+> 
+
+The fix makes sense, but I have a hard time seeing this being hit in real
+life. slab allocations normally dont fail. The only "real" case would
+be SIGKILL for modprobe hitting wait_for_completion_killable in kthread_create.
+
+so I think keeping
+> Fixes: 60e05d1cf087 ("vfio-ccw: add some logging")
+
+and dropping
+> Cc: stable@vger.kernel.org
+
+makes most sense.
+
+Eric, Matt, can you ack/nack?
+
+
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 > ---
->  net/smc/af_smc.c  |  6 ++++--
->  net/smc/smc_cdc.h | 13 -------------
->  net/smc/smc_rx.c  | 11 ++++++-----
->  3 files changed, 10 insertions(+), 20 deletions(-)
+>   drivers/s390/cio/vfio_ccw_drv.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index bfc0c7e71a12..3877a3a4cbae 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -3277,8 +3277,10 @@ int smc_ioctl(struct socket *sock, unsigned int cmd,
->  		} else {
->  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
->  			smc_curs_copy(&urg, &conn->urg_curs, conn);
-> -			answ = smc_curs_diff(conn->rmb_desc->len,
-> -					     &cons, &urg) == 1;
-> +			answ = (conn->urg_state == SMC_URG_VALID ||
-> +				conn->urg_rx_skip_pend) &&
-> +			       smc_curs_sdiff(conn->rmb_desc->len,
-> +					      &cons, &urg) == 1;
->  		}
->  		break;
->  	default:
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 27d24a893e87..ae2cf74a0547 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
-> @@ -169,19 +169,6 @@ static inline int smc_curs_diff(unsigned int size,
->  	return max_t(int, 0, (new->count - old->count));
->  }
->  
-> -/* calculate cursor difference between old and new - returns negative
-> - * value in case old > new
-> - */
-> -static inline int smc_curs_comp(unsigned int size,
-> -				union smc_host_cursor *old,
-> -				union smc_host_cursor *new)
-> -{
-> -	if (old->wrap > new->wrap ||
-> -	    (old->wrap == new->wrap && old->count > new->count))
-> -		return -smc_curs_diff(size, new, old);
-> -	return smc_curs_diff(size, old, new);
-> -}
-> -
->  /* signed distance from old to new; the wrap difference is taken as s16,
->   * so the result is correct across the u16 wrap rollover as long as the
->   * wraps of the two cursors are less than 32768 apart
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 63c178c10bf1..564b976426ca 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -62,14 +62,15 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
->  	struct smc_connection *conn = &smc->conn;
->  	struct sock *sk = &smc->sk;
->  	bool force = false;
-> -	int diff, rc = 0;
-> +	int rc = 0;
-> +	s64 diff;
->  
->  	smc_curs_add(conn->rmb_desc->len, &cons, len);
->  
->  	/* did we process urgent data? */
->  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
-> -		diff = smc_curs_comp(conn->rmb_desc->len, &cons,
-> -				     &conn->urg_curs);
-> +		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				      &conn->urg_curs);
->  		if (sock_flag(sk, SOCK_URGINLINE)) {
->  			if (diff == 0) {
->  				force = true;
-> @@ -330,8 +331,8 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
->  			len = 1;
->  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_diff(conn->rmb_desc->len, &cons,
-> -					  &conn->urg_curs) > 1)
-> +			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +					   &conn->urg_curs) > 1)
->  				conn->urg_rx_skip_pend = true;
->  			/* Urgent Byte was already accounted for, but trigger
->  			 * skipping the urgent byte in non-inline case
-> 
+> diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
+> index 7546bd1..06409ac 100644
+> --- a/drivers/s390/cio/vfio_ccw_drv.c
+> +++ b/drivers/s390/cio/vfio_ccw_drv.c
+> @@ -489,7 +489,8 @@ out_driver:
+>   	mdev_unregister_driver(&vfio_ccw_mdev_driver);
+>   out_regions:
+>   	vfio_ccw_destroy_regions();
+> -	destroy_workqueue(vfio_ccw_work_q);
+> +	if (vfio_ccw_work_q)
+> +		destroy_workqueue(vfio_ccw_work_q);
+>   	vfio_ccw_debug_exit();
+>   	return ret;
+>   }
 
-Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
