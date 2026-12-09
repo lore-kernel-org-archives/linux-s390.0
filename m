@@ -1,82 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796911;
-	b=nTtmCHNWhUvj8/L1xuULd4y7zHMIPX3FHQ9HA+fvc0AUjtD8+9uPMnbUHELSwr2TBvzf
-	 ls9mbsMfDvTvu+Mqojy2reCVRQe8wB4KlwyqX8J3dzG18KPKqs98f9PavLI5y5WX6zHtL
-	 dqfdJEssVOeXa+MhfHK341MjMsRNbTEn74OTl0YiWUmXtUMYVo21diWHsLYkeMmRtB+l4
-	 gHW9YEn0WpwvMU86cWAzsgbqybRm1wddVc6OEPYG0/xrIJ2w3GJITXMwYMxbuL6sJ6e7K
-	 MBD0pdQh8BayGZRK4Al3CMy5YDGH9mkZ1T+eb4gdyXDLiEjyRZLvP4oyTz5NZqtfElA==
+	t=1796802836;
+	b=dGsE25bWAVzhGMM2ptpjqrhijL13xOFnsHJab0inNr7GTduYs0QloHCEP/VTd0Mfor2y
+	 VO7q6BmX1Ka7gZUiUO5QjiCodQ/Gg9kkzXEZ1rxUE1hz5Il0n8GeMhbTRjyjNGaCG0Gol
+	 NBLPSRIaHzfMFaNI+6r/GC6tpWoAbQuuuJie6ef3vzrFD7qqYgSC6pLwmNnduMF7V7oWn
+	 1Tg8lxoQD9ggCOzjrFpEH4paYsYLGIutbAj/ZKMTVu/BqUxxTlWoFJd3ses1swZZtV49r
+	 /eeRJpjkS/lySvjaZeMp2loyhBuMFha3fryM1XpWzyJSpj3lBcNG4+xmnLWuaWLQ+HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796911;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LmG4zYOz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=;
-	b=qEKfid2KfyifMLns7i5cURfvtzH7zBsUUP0blG1MfBTILFI7L+u6KASSvA0N3rZq5VMo
-	 vap7fvgON4rr7kREdCg5W/23Q4R3lYpwCJSUi2wKseuLYCzbwSmPROryCyKinFSmVXuRn
-	 nMV9xTedA7d/vZB6TV+dxPbp1GIVdSRkwA/Xi5Bh7NqT0KMoXbRVw2TTC41YCDc+zmUoD
-	 EzQWW3TtLsJhTkkKUQISfiqcjkkJ84pFYkIQLRu1PQDkKRbdmvXXx2Y+NU6X3m1SCLbrk
-	 54cCdGeMiPfG4ORJ5wtbEvB3tfoMQdEzdJm5vgwtYjaCWZocKxtsw5OHuJQ5/POVbkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
+	bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+	b=pTwLBvMeUSvufkPkcqAGm5B6roLBwHvCTqsaN4BHSHmFhXouuQyIq9zqzBgfB9Lny8dp
+	 HNTJTR+FUSnv30fpZ+S1NvmwMn9F1sjdNabgDB6p+HyEIryVNTH5p4lfah3EthPMwpxxp
+	 +0VlNtMKixNHFvSrjaJCXUIPILtpnmzEtXvVgt1UbRTyUxquircLs9zznqKRTHB/x3dUJ
+	 rLGRGBkpi0yB2KUWmjLM4jxSuGE8Z8H7wiXcKa1yYlJ/oi+I+aR/nDjtMSpetnBDUC5jJ
+	 K1jnOdhvXlbB1IDm3QLthC1c6IwpsF/tBW2Gp/PjltELTHYqyGymU1RqhWRh1fo2ZXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aOz/1UFL";
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B27606A320;
-	Wed,  9 Dec 2026 06:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B27606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83218606A31D
+	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 07:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83218606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0Ab81906330;
-	Wed, 9 Dec 2026 06:15:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LmG4zY
-	Oz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=; b=O77JY+1NCIYBeIfMjxyDH0
-	OicCa9m2U8RkgRj7voRsvYC2yOlvZBluNMToM6tsIgCYvuOCg45qB9CEc1Vbxfgr
-	RgDeR2b6Sqnp/lggLVDv76Fut65mVoP0WeeLfS4b74airpCSKc8sMib2XiQxmeju
-	bSjPoIRR35jJRTBG2rv+2Q07z137oN1cTeRZ6zbxMTMfznmnp/wTlpyqZXd8cnLj
-	AE/31jDA353KZowiOaOp/4VjpP1Gcv0MoU+vOj+/rXK5Uxf2L0ph7udg+hXd3LXQ
-	atH3nc8eM/TaZKFymbTJYhiAE0OSB9ya7XPZ5yr/BB/gKCiY2tj4y33fYnqRoMlQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4262u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:15:03 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92V2tW3568503;
-	Wed, 9 Dec 2026 06:15:02 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84hf6r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:15:02 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96F0WX62587188
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 06:15:00 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D31B158061;
-	Wed,  9 Dec 2026 06:14:59 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D601C58063;
-	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
-Received: from [9.39.25.42] (unknown [9.39.25.42])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
-Message-ID: <6f51c486-e7c3-4d9e-aaa8-ce239ace5df4@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:44:50 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOz/1UFL
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4c89a0f0972so291955fac.3
+        for <linux-s390@vger.kernel.org>; Tue, 08 Dec 2026 23:53:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802835; x=1797407635; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=aOz/1UFL3miNIdDxMSMD/bFXq9g0Ii5r61Zqg53l77hPWTH3KbqQFLOt8nkG/kw9I3
+         U7T4/CVeaMsyjFRsLfZ6rkqT/u4X39vQiQqQ77188VH1DdK7e/s3iNPftz6IM+rGtxRW
+         YGau1Xn95mAUHuaIV2z7tMYg/HvcBs539TTwZwkee/1EnoayIsID6/d6wXnisD3x+m6p
+         V9DoEVNE1LVHWxXYP1vwI0+W2TMTAV6QYPr7GshtoSzTn+XSJqwQzmtOQNLFmXNKTMWp
+         uYUAA4Rv3RG1CwTyvggUehpjO+m9uwiIujvEldGG4wYEmYihTQdM3PgTtq+SWVRTIsGd
+         tXKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802835; x=1797407635;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=ZEE7ywU36OKD9VKiRReYYDxATi+5z+1ebioZu3/AfhNWvLdEMcYl7mGWwCKOAxnsJa
+         ZUzPd503EGD85NOqQDysgytH2tIjdpECvMNQLVa1eavSwWtqIqKxIm1omd/ikwf0IME5
+         9HF2LgLg3HtpvnPUgg5/ERBPkaCnYr9Yq9HJrehM8F4kMpCxg4gRGbSFR8k0eWZ9hxo1
+         Y6T3ryOkxSgGWnPIy78SLb6cxG5Ak8t4L44HS/IBWCMcW8/V4eV2bVpKVUp0bk4Hpr6I
+         8RQ+VEP43ThWi9NRywvcYGPbKgVuCKEYkcxqEbc48zRrk57oyvV90EQ9dpLXyKJfdAdh
+         Aolw==
+X-Forwarded-Encrypted: i=1; AL+hErHA+a3Dma7vBjZhHwLOKuosmP9z60i0d7IHPIngvdvEmzFU++lV2O0UdEk3lfhYRsm9j87XgYTDECbC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsjdHwxB4qTxjODwZy7DAnVVj97QQ8oFWIkq31fvJSg+HnLePi
+	zx8DwdgyGoLEUvrp7I/QDsw90r2mfkJbpJIePoIdP+Z/aUWblo93WJCPARV+XlBh/s4CNtfHoOG
+	jts4=
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,162 +71,72 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 4/8] net/smc: fix the failover catch-up across the
- cursor wrap rollover
-To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
-        Willem de Bruijn <willemb@google.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
-        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
-        Wen Gu <guwen@linux.alibaba.com>,
-        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
-        Wenjia Zhang <wenjia@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX2FsJBIbMt8dT
- 43Rowc5A3Hh32gE2h0pLVp6QH1LWTNWM2KNu2pZJprWKmmEbvMNykRMbfPWEjlUpWYeAoofdq9M
- xzz1AjSEzcBOQ7WOe38DoWbPRTO0Y2gurS7I+axhO4D9J+LAiq3CWMD6K3ZLmd9JZI7U+1QqLAB
- 0G10bdtUU1ASwxyPXVnkzmjyXzZ4oQCQ2X1d4Hd6ViwkVN+l7KiocCQ4eB9aM07Vfa+HaXv/WF3
- BmQ7x25kqea44dIuO4TQ8xPlmaM1a1IHxAO5chDxwRjrovWZhUuGMEBRTrQeRqjjdp+AS7YjURb
- 1xOGO9ucKOSzXrKYNPsmKmBa6h6rqS4QYm7ZeLXJpMnRr/T/w0kOjbWHteeaAPudOzYjF806SaP
- 6DQ+Los+QpDyt0HCY2KaWNjsPpsZXgiKrMkfuex5+A9NR3Ii05lXD+a8xw7Dt2mPDUMYnyJEloy
- 50KLa3LmZ3dQl/AgJJg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX0XFACXUyLCMS
- lwkk/7vXo4L7ylpoEDmP/NnaUmQFxAjN5qZIUB0suoDj67+yfvX7JbnQPhKMpm0HOFMuf6gZnBE
- DOcbsRdNRNyWTqegQUjRRt41yoeqvGI=
-X-Proofpoint-GUID: mAxZ9p6wfolANwmde9x_zfoOxT1Er2dJ
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b18f1e7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9R54UkLUAAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=0lSy9TE7-mqai0hDyHAA:9 a=QEXdDO2ut3YA:10
- a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-ORIG-GUID: boU38IGUMNo39F0NfySsmkM3IO3vZNAW
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090020
+X-Received: by 2002:a05:6870:b2ea:b0:49e:59ea:71f3 with SMTP id
+ 586e51a60fabf-4f514c65531mr1052991fac.40.1796802835254; Tue, 08 Dec 2026
+ 23:53:55 -0800 (PST)
+Message-ID: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
+Date: Wed, 09 Dec 2026 07:53:55 +0000
+Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
+ receive path
+From: Qican Ma <goonsomeway@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
+Hi,
 
+Thank you for the careful review. The re-queue window you describe is
+real, and the code facts are accurate: smc_cdc_msg_validate() neither
+checks conn->freed nor holds bh_lock_sock(&smc->sk), and
+smc_lgr_unregister_conn() runs after the cancel_work_sync() inside
+smc_conn_free(), so the connection remains discoverable throughout the
+cancel.
 
-On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
-> 
-> smc_switch_cursor() orders the peer's consumer cursor against
-> local_tx_ctrl_fin with smc_curs_comp(), which misorders them across the
-> 65535 -> 0 rollover of the u16 wrap. A consumer cursor that is behind
-> reads as ahead: the catch-up can credit sndbuf_space for bytes never
-> sent and tell the peer they are in its RMB, so the next send() can copy
-> past the end of the send buffer. One that is ahead reads as behind and
-> the catch-up is skipped. With a send buffer larger than the peer's RMB,
-> the catch-up can also be short once the peer is more than one RMB past
-> local_tx_ctrl_fin, and the connection then stalls.
-> 
-> Use the signed cursor distance, advance the RMB cursors across any
-> number of wraps, and bound the catch-up by tx_curs_prep: a conforming
-> peer has read no further, and, unlike tx_curs_sent, no failover
-> rewinds it. A forged consumer cursor is taken off the wire with no
-> check against what was sent; the bound also caps what it can add to
-> sndbuf_space.
-> 
-> Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-> ---
->  net/smc/smc_cdc.h  | 12 ++++++++++++
->  net/smc/smc_core.c | 16 +++++++++++-----
->  2 files changed, 23 insertions(+), 5 deletions(-)
-> 
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 74e675407410..27d24a893e87 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
-> @@ -13,6 +13,7 @@
->  #define SMC_CDC_H
->  
->  #include <linux/kernel.h> /* max_t */
-> +#include <linux/math64.h>
->  #include <linux/atomic.h>
->  #include <linux/in.h>
->  #include <linux/compiler.h>
-> @@ -97,6 +98,17 @@ static inline void smc_curs_add(int size, union smc_host_cursor *curs,
->  	}
->  }
->  
-> +/* smc_curs_add() for a value that may exceed size */
-> +static inline void smc_curs_advance(unsigned int size,
-> +				    union smc_host_cursor *curs, u32 value)
-> +{
-> +	u64 count = (u64)curs->count + value;
-> +	u32 rem;
-> +
-> +	curs->wrap += div_u64_rem(count, size, &rem);
-> +	curs->count = rem;
-> +}
-> +
->  /* Copy cursor src into tgt */
->  static inline void smc_curs_copy(union smc_host_cursor *tgt,
->  				 union smc_host_cursor *src,
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index 303c31db3529..a32f676b19f8 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -1054,9 +1054,9 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
->  			     struct smc_wr_buf *wr_buf)
->  {
->  	struct smc_connection *conn = &smc->conn;
-> -	union smc_host_cursor cons, prod, sent;
-> +	union smc_host_cursor cons, prep, prod, sent;
->  	int rc = 0;
-> -	int diff = 0;
-> +	s64 diff;
->  
->  	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
->  	/* The cursors of the connection have readers outside send_lock and
-> @@ -1065,14 +1065,20 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
->  	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
->  	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
->  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
-> +	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
->  
-> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
-> +	/* cons comes off the wire: go no further than tx_curs_prep, which
-> +	 * a conforming peer has not read past and no failover rewinds. That
-> +	 * also keeps diff within one send buffer for smc_curs_add().
-> +	 */
-> +	diff = min(smc_curs_sdiff(conn->peer_rmbe_size, &prod, &cons),
-> +		   smc_curs_sdiff(conn->sndbuf_desc->len, &sent, &prep));
-> +	if (diff > 0) {
->  		/* cons cursor advanced more than fin: the peer has read
->  		 * that far, so resend from there and count it as confirmed.
->  		 */
-> -		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
->  		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
-> -		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
-> +		smc_curs_advance(conn->peer_rmbe_size, &prod, diff);
->  		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
->  		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
->  	}
-> 
+I would argue, however, that this is exactly the pre-existing deadlock
+pattern the commit message already disclaims, rather than a regression
+introduced by this patch:
 
-Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+" The pre-existing deadlock pattern in the remaining smc_conn_free()
+   callers is unchanged by this patch and deserves its own fix."
+
+In unpatched mainline, every smc_conn_free() caller (smc_close.c:159,
+smc_close.c:171, smc_close.c:454, af_smc.c:1020) runs cancel_work_sync()
+while holding lock_sock(), and a peer can re-queue abort_work through
+the failover validation path at any time while the connection is still
+registered. The resulting lock_sock()-vs-cancel_work_sync() deadlock
+exists identically with or without this patch; nothing in v5/v6 widens
+that window.
+
+The scope of the cancel added in __smc_release() is narrower and
+specific: v4 moved smc_conn_free() ahead of the clcsock release, which
+removed the lock-drop window that previously allowed an *already
+queued* abort_work to make progress and complete before the cancel.
+Canceling first with the lock dropped restores that pre-v4 timing for
+work that was queued before release. It does not claim to close the
+re-queue race, which is a separate, older problem.
+
+It is also worth noting that the suggested partial fixes do not fully
+close the window either: gating smc_cdc_msg_validate() on
+READ_ONCE(conn->freed) still leaves the small race between re-acquiring
+lock_sock() and conn->freed being set at the top of smc_conn_free(),
+during which a re-queued work can start and block on the lock. A
+complete fix requires structural changes - unregistering the connection
+from lgr->conns_all before canceling, and reworking the lookup lifetime
+so that in-flight handlers cannot reference a connection that is being
+torn down. That is precisely the direction of Mahanta Jambigi's
+net-next series ("net/smc: fix clcsock lifetime vs asynchronous
+paths"), and merging a partial version of it into this stable-targeted
+fix would both expand the patch beyond the minimal stable scope and
+collide with that work.
+
+If there is interest, I am happy to follow up with a separate patch
+for the re-queue/unregister ordering once the dust settles on the
+net-next lifetime rework, since that is where the durable fix belongs.
+
+Thanks,
+Qican Ma
