@@ -1,82 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825632;
-	b=PxwHzbaTNZIzMSYLLx9EYI4P7132Y1PatREKaC9pxrHAK+kmY5O/+QTqLjjhlTOnZClO
-	 rIMn0foJMljQI/xtBSKn9mZU5ts2TXmryGUJPRQCpW+gt6Lb96/vvumqboWD0ZID/fO2K
-	 b+bYo2rhEvyJInIfA8J3XpzVJOShuDClB/GRLzmeTv+kEkr2FgbBWOmaWOEyN4DowAiLH
-	 wQzBzNhTrs8upSJ5IJ49Pfn6dlKzUqsr8KeMxny/T7SWVCwmY5zbnOGXbSU0fruubeIqV
-	 3n4e9PnUgJSs6Cb4GmVodsnqVjDpZttpMJGhBKaBq0ZWoMCRlHQfQQpDlQYamUbopzQ==
+	t=1796826211;
+	b=U6MrkYHTC3G5+Vod30lZpsenrSGiNL1+aTtTqheEZa3j+MUqQsgXlfPt9ukqLS9DterC
+	 lnrWekCxxQN/RhIWpRsje69N4kxzds6wGjDEdjN/haIb5NstSTu+kY6/Xd2DPNlm2B2bd
+	 Rkz9qM9fzNGy9aZuczMh2L1q4SvB+/X0/p+fBcGczz1bUhB/GfklfgnHR0GBupbqxaGw9
+	 yiRzkgH1E6zmdzS8PKbyw69XllwPt4Dl+vE1AR307ylg9PKkeCQbidH2zqA8/srAna3Sz
+	 OUpVsHIN0QroAGFkJSwY9KDpz33ixfs5cIjqlMz9VoNGGQKwGT6JMxwK75V4Qz7ZVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826211;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=S9PDjO7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=;
-	b=Y1bazEOuf/rKxAm7oDhcpvM17SGw9qwN7G0Mkwe/c6w7u+33RB1pfmg1U9EmyrJ8I0RW
-	 eeKzeEFoRDxaOAq5/KOVp1U5dtA6WTPuqtL3KL4ltGmH4/5nHVyGvmqV9FsCyRkRnAJav
-	 3lnTxa74JdKX6oo8O4/CxabVsofb/xPR8imhqesbmS4POuakchmi6rTXhs4KaGHCkpWtF
-	 7K1+sVSGdolGXLjj74WZ3Wb0aBzaA7/YlQUqf0xhJXHG7rsHlg1du7hy/TqSxtEPa5B0e
-	 rIbR7FB3oDKZ/IXMaNQ5a3LPZmlUoo9IwNK4W68BTbIaMuTcB3LDsMgLAIzSfxDQtqA==
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=oAYlDzhQbIde3llCKb8pVClJLF/uodTtnX+cBthlqd4=;
+	b=yuQDaA8V4nuN9JR7QMIqk0DWqAOBS+a/RQah79hhFmy7tnqJO3IWlZnMzEZw80+bmeB9
+	 C7EaN4XbVv5srjq4KfCivJIzu1CjrRDzDWbDxKIZeCEkUMtWfDwpatw2dgkGMA217Gpp1
+	 J89fH0Cvqm9qtDqV2bN+lAeUkaULiD3Rz6hmYoySoEYUNtDzuLWjoFAxmGSZ+wDi9GS7F
+	 hULrulz5mVWe1C2kbJBejVyswoy3qwEXdKfH+yAuZGUHwqtzs7HQN3nUdAK4HfmLede5O
+	 KOOo2H1MUzK0kCd9GocZT9yak+G9tHa6EeXDlexgWREobeuu73SFZmCPPhkF9E3PWfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa;
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A1lfyGz+;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EC8606A32D;
-	Wed,  9 Dec 2026 14:13:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22EC8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248BF606A688;
+	Wed,  9 Dec 2026 14:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248BF606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GT8qJMKa
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUA2Z3502854;
-	Wed, 9 Dec 2026 14:13:45 GMT
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=A1lfyGz+
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AU9gc1844317;
+	Wed, 9 Dec 2026 14:23:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=S9PDjO
-	7UTcFB+7g3JwPBGwLGEzsuDtK01+OLOg6xy14=; b=GT8qJMKavqwDy5Dt4IIvrs
-	0b3C27Vs9s3343agMwIWb3yyFbhmkzV2KpEwadqnkne7D1Mr5pXHDgwq43+o4o1a
-	TGt2n53Ndpg8OXrNFgXRh1gtW1BlfSqRjFIjx9YQNtD9jWTzG94hUCoOtdPqLIBQ
-	813uvfXLEEJjp1BCV0GDqg9YBLooGORXS77AOq1GAFzxLLGM3j3HepvbBKjZ8+8h
-	LG0s19sx1MTJ3L4/liGtZcjPwFxFoR+NXMIFcjfNEsJKy756IDm5rmJQ/glwxon7
-	U1KeCrEgi9arw4nkV3FlCMfr3nBGQlpBZZfyos3b+loJ4B+y/xSAtk1p7ejPAqng
+	:message-id:mime-version:references:subject:to; s=pp1; bh=oAYlDz
+	hQbIde3llCKb8pVClJLF/uodTtnX+cBthlqd4=; b=A1lfyGz+v95Pioy8COjTCo
+	dvu/32Hx/+A0XaRu4TTj+apGGT5B4HV5cheZAosBunj2JvZ34ahc1+Ua+kEsxWJV
+	Ecw/gdGjMXjC/A+h4kE7GMkXbGGfdzpUvuRdDymIN6YpRuttVK5gb8Vq7O+fApAU
+	8E0FUA+2VgSH2wQZJg9Ya/s8jSuAhzpMpfgRksXA7eiMe/CNws3wKZue4zpS9b5r
+	5VFYUTTEwHtxqOtYA4OYg6s6Px0qXnwy/vaQft0hkh1wPTpkQG0vqot1l44jujmX
+	AmJwjvQJVxqRc4BCJDOKY4LKOeVnPoyAI1R9jD5bE0L4Lk7OqZ+HYrFbXDUbJzuw
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4401n-1
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qv24m-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:13:44 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEe21413493;
-	Wed, 9 Dec 2026 14:13:43 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6n40v-1
+	Wed, 09 Dec 2026 14:23:28 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYHMp1284973;
+	Wed, 9 Dec 2026 14:23:28 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjn8e0-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:13:43 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EDgp731785586
+	Wed, 09 Dec 2026 14:23:28 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9ENRnJ30868038
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 14:13:42 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4AF2B5805C;
-	Wed,  9 Dec 2026 14:13:42 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D5A6058060;
-	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
-Received: from [9.43.46.123] (unknown [9.43.46.123])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 14:13:36 +0000 (GMT)
-Message-ID: <859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com>
-Date: Wed, 9 Dec 2026 19:43:34 +0530
+	Wed, 9 Dec 2026 14:23:27 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1688F58059;
+	Wed,  9 Dec 2026 14:23:27 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D2B5B58057;
+	Wed,  9 Dec 2026 14:23:25 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:23:25 +0000 (GMT)
+Message-ID: <64d48b8c-9b0a-4b84-bbb3-a19b4d03c069@de.ibm.com>
+Date: Wed, 9 Dec 2026 15:23:24 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -87,114 +86,100 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
-        Simon Horman <horms@kernel.org>,
-        Thorsten Winkler <twinkler@linux.ibm.com>
-References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
-Content-Language: en-GB
-From: Hidayath Khan <hidayath@linux.ibm.com>
-In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Subject: Re: [PATCH v3 2/5] KVM: s390: Fix race in handle_essa()
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com
+References: <20261207170946.56593-1-imbrenda@linux.ibm.com>
+ <20261207170946.56593-3-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261207170946.56593-3-imbrenda@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX8YVFoTOzuDZd
- Jey5Zdn5tSJIKWuviJ2Wje2gKu2eOyY+dDuQwTo4bVeV7NzCa1qn3w9FYJYns0u97FUGgMfU2ev
- fUk8d0oBzqpPpMlOuQCS5rkmOKSWG+eYa01CAbwtM4rbRk4mJV/w71AvhMpXqLdUYCGXX0JTHqO
- 1vPzsx0vkOxYz1vBtFG467oKSvb/iA5qNTCVWb5sFd2Nmpesl5k+LTtzKM2I3+OpDNrqBS1CXVb
- XLg/Fa+lDNTj6kTBCOtt5YgGxjwUZAGlededdvlMldpy27gb/fDHOpEByYbAZXtIFZDDv279JOU
- Xmj0p44QQd6I4ut7OwQQijdxxOwBtgURcB5LXrtrVy72BIIx3anXv7KG9Q9kCFdrQQrToAXxhDU
- QyNWWAYDdue/WTq7j4oOZD7Bp1YkgOMI4nlqnMC9A0ysnIWfbx2iXB9i80Y+tTH45bzfxeo8+uA
- ClyezuIkDd0haF50vog==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX7+rv1JQNCNmt
- NpTKPaDDYfIMMBevzFJ9KtNDQ0Rx8cwT9x2iid4N3ufrL8P4CfHBD2YVEE1RfWzffgEn6H3VJVg
- ajbUrJZsnA1qlt4Ep+ZA+eedzugeQAM=
-X-Proofpoint-GUID: XrZ6d-9IlZw8aHTwZGAbQID0b55vmDZm
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196218 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-GUID: vu-jf8-HzFLU9uoR05W5SVBXhcf08Fi7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfXwvlRzcGmMoIU
+ 7MfR5ddd5Aa0uSHyJSN4ttO97+wtaljdx7e0qeAowvd2WBGTgC+S/ayUQT28nFiuDgyxmESgnXV
+ Ck9HeKnZcU0JW82I1sxJH8RMbdx1tJ6DNNT6N/cucluR6B8J4TuTQejBKDnlODqcGodhBaXAxfP
+ SLZ62RFg1Hk+QGm93IplYXE/58MNY+aob7gDMfCtupMB5lPwtYN1NVViUbIhfjIG/lqydGvYLy5
+ dfsOAheetmtLsR6NX/PIvwXmu/IrD1720CnIK8SUS6nCo28/gLRXzVyNxXi9OfVN+Va4Xq7Vct6
+ zlQX1pyrgZtA8WfPwJY08ilApTMgIdZQl1qkgW7R5qcSvUF0cfo3KgxhYtcGZ+8LvqEEr18WZjr
+ TkQ5SyEEFSg3U6libDyj+UarfWxx9crXxVWG/KguCxVBwgi6ekdEFK0Tyee2DONN3e4cztpXSzi
+ Ek7YRVAxqwtXwIfDXGg==
+X-Proofpoint-ORIG-GUID: vu-jf8-HzFLU9uoR05W5SVBXhcf08Fi7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX9jh71qHTBXT8
+ khnudMGAKsYFSPkR+ZGx9X5cB3VRx45FxRvoIIrSCaGZvcUkevhrA1xMlvKiIXO2hb5O1/0HHms
+ x8GoJf7aQGnmScUNcTlrx5z49/5Iouo=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b196460 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=1gQo0FaZ0Gw1GTdVv2MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: D7Q8whabmJOryjhF5xi-M2pT6WMGZT-9
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=a9EfErbYQTevImo9HxkA:9 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090052
 
-Hi Bryam,
+Am 07.12.26 um 18:09 schrieb Claudio Imbrenda:
+> The check for migration mode was performed without locks. This can
+> obviously lead to races.
+> 
+> Fix the races by checking for migration mode again after taking the
+> appropriate lock.
+> 
+> Fixes: 6cfd47f91f6a ("KVM: s390: Fix cmma dirty tracking")
+> Cc: stable@vger.kernel.org # depends on "KVM: s390: Small miscellaneous CMMA fixes"
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> ---
+>   arch/s390/kvm/s390/priv.c | 34 ++++++++++++++++++----------------
+>   1 file changed, 18 insertions(+), 16 deletions(-)
+> 
+> diff --git a/arch/s390/kvm/s390/priv.c b/arch/s390/kvm/s390/priv.c
+> index 4b590c09240c..4bde27555a87 100644
+> --- a/arch/s390/kvm/s390/priv.c
+> +++ b/arch/s390/kvm/s390/priv.c
+> @@ -1240,31 +1240,33 @@ static int handle_essa(struct kvm_vcpu *vcpu)
+>   						: ESSA_SET_STABLE_IF_RESIDENT))
+>   		return kvm_s390_inject_program_int(vcpu, PGM_SPECIFICATION);
+>   
+> +	if (!uses_cmm(vcpu->arch.gmap))
+> +		set_bit(GMAP_FLAG_USES_CMM, &vcpu->arch.gmap->flags);
+> +
+> +	/* Racy best-effort check, needs to be checked again properly with the lock */
+>   	if (!READ_ONCE(vcpu->kvm->arch.migration_mode)) {
+>   		/*
+>   		 * CMMA is enabled in the KVM settings, but is disabled in
+> -		 * the SIE block and in the gmap, and we are not doing a
+> -		 * migration. Enable CMMA in the gmap.
+> -		 */
+> -		set_bit(GMAP_FLAG_USES_CMM, &vcpu->arch.gmap->flags);
+> -		/*
+> -		 * If we are here, we are supposed to have CMMA enabled in
+> -		 * the SIE block. Enabling CMMA works on a per-CPU basis,
+> -		 * while the GMAP_FLAG_USES_CMM flag is per gmap.
+> -		 * It's possible that the gmap flag is enabled and the
+> -		 * SIE flag is not, so we set the flag always; if it was
+> -		 * already set, nothing changes, otherwise we enable it
+> -		 * on this CPU too.
+> +		 * the SIE block. Enable CMMA in the SIE block if not in
+> +		 * migration mode. In case of races, the ECB2_CMMA bit will
+> +		 * be cleared again when KVM_REQ_START_MIGRATION is
+> +		 * processed, before entering SIE again.
+>   		 */
+> -		vcpu->arch.sie_block->ecb2 |= ECB2_CMMA;
+> +		if (!(vcpu->arch.sie_block->ecb2 & ECB2_CMMA))
+> +			vcpu->arch.sie_block->ecb2 |= ECB2_CMMA;
+> +
 
-Here are the v5 results. I ran them on two setups: one z/VM guest with
-two HiperSockets devices, and two LPARs with one HiperSockets device
-on each. On both setups I built two kernels from the same tree, one with
-the series and one without. The z/VM numbers first, net-next on the
-left (7.4.0-rc6+ base, KCSAN build, 300 s per scenario):
 
-   scenario          net-next                v5
+The if is not strictly necessary?
+In any case
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-   sk_shutdown       3123 misses / 34194     0 / 68045
-   shut_rd           62 / 354                0 / 243
-   recvrecv          10563 backwards         0, 4 Mi words
-                     in 4 Mi words
-   rxclose           36 wrong EOF / 1111     0 / 1424
-   fin_wake          ENOTCONN in             EOF in all 56443,
-                     56909 of 56909          worst wakeup 23 ms
-                                             (limit 200 ms)
 
-1/10, both directions. This agrees with what Alexandra tested in her
-reply. On v5 the setsockopt() is refused while the SYN is still out,
-and that is the fix working - my reproducer counts those cycles
-separately from the ones where the SYN|ACK came first:
 
-   msglimit_rcvbuf   472 -EFAULT / 535       0, option refused in
-                     with the option         128 of 130 cycles
-                     accepted
-   msglimit_raise    85 of 134 left the      0, refused in 240 of 246
-                     peer without credit
-
-3/10:
-
-   sendpipe          125 of 125 parked       prompt -EPIPE,
-                     sends waited out the    595 of 595 cycles
-                     full send timeout
-
-On the LPARs the picture is the same: sk_shutdown 0 in 44592, shut_rd
-0 in 59779, recvrecv 0 backwards in 4 Mi words, rxclose 317 cycles
-with 0 lost tails and 0 wrong terminations, fin_wake 37298 cycles all
-EOF, msglimit_rcvbuf refused in 123 of 130, msglimit_raise refused in
-1322, sendpipe 580 cycles with 0 misses.
-
-KASAN, on both kernels: no report from any scenario.
-
-KCSAN: on net-next the run leaves 85 reports under sk_shutdown alone.
-With the series, the pairs the series touches are all gone. The only
-af_iucv pair left is __iucv_sock_close against afiucv_hs_rcv on
-hs_dev, which 1/2 of the two fixes posted on 28 Oct covers, as your
-cover letter says.
-
-On your ask, the connect() to a user ID that does not exist: the
-device does report it. In 12 of 12 cycles, across two builds, the
-option was accepted again just after the connect() timed out. With
-1/10 in the tree that can only mean 10/10 forgot the SYN. The same
-socket then connected again within 2 ms once the peer was back, with
-one child at the listener and one byte each way. The first connect()
-takes its whole timeout, as your notes say. So 10/10 does fire on
-real hardware, and the retry it gives back works.
-
-For the series:
-
-Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
-
-Thanks,
-Hidayath
