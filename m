@@ -1,134 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854808;
-	b=23Sn6Yfh02lGv0vFJaYtsQM8Nrxead+5rWf+FxRJmimfGiLa96W3OAHkr/ywbaHstHUf
-	 oiTvISEU0PK87TOZs1W/k3grbC4lB0RaivEXYW4prbeSz9xPyrOKU15Er7zMU7Amw3inj
-	 VCYJ7eMF4/y6bOPMniu5DKwHoIMTB4qeXtWRXkRjtvDoXwyy/lJQtggoKo4gCaLOfLkWm
-	 2XUvdVc9fgvLc9mt6i8ehKFGc2iqGYl+uw34+RNmiZTg4wZIH0z70JIDaHjs9w9eoGW+R
-	 vNGH8NY/4SPJn9JfrjfAtbdXRiAmmxjgS3Lk4FIsjQ0+vtNqcagqJxnq+xBCO0BA6Hw==
+	t=1796856476;
+	b=mkrZk+WjEQKp0XhyU6lkkMS1B/jlzAqW2MwGCYgnPW03Qf/sHZdRyyRxGWvbzVO00vlF
+	 46KNLbIXxnj0ODdi2itPtgL2S6mHIoxdAPy/V4SECqoND9av76Uv0L8BidVciSvIJgoBp
+	 qaQS3+3mIYpYjvA/Afji7s/hq1PZrlMHOoGt0VGzTIPzS2eK2QT5J4ZOzB2foUf9ViL4J
+	 jt1QsNsRDwr3HM93tJ3vLyT/tQx9hH/VaBIDUYuHzBs3Pmq+1hQkdQeHORxd8r/iGEZzn
+	 XkjBh8sxLlB2fnENRnuESjKW/8/5+BbLUcyy0iTo82WHYTx9PQgJsoMur1TM+Ec+eGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
-	b=zCmWSQAZ2kdEIdjmca5Y4WFKfctZ5NN+XwwtKjBMH+6PlKEzQNnW4zVJE0Nz6O2DuWbn
-	 i45+CnQUqThEc87THofVXwtxTjAav1kanWYVX0TulVFC+kEHhPdjskMBq0vAzY0haLYtE
-	 ICg07RvdNjKq+c+5Der76vahAs3E65TE9O8xYsMFa4UqPIVTM7ldA6gZ7hleK9SrBgC+7
-	 bqom6vC5GJbOnBI5GITWnNN2cW5u/S7HP2lXpjC9wyv1SsjPAQpTByqOI1JpjfHw+nrI5
-	 UP9cbC+5zqWz5YlxeFlfIIy7f/hv75+APy3MnLCx2oo6rttG2Im0AaslPvmOSbbRZDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856476;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
+	b=Mr1GUwaKfPYQwSRfXhPxE6e79mKuWNsNQgV4fvWUVmxk/aWfGis3ibLFti3iM6lE8eIW
+	 iz1b7aJBz3rhhK081asASiu4YfkQOS8Cbx6puv9cHBsdX5ufg9hzfqpVtXMJ0EwjEYBn3
+	 PhWsd9BYvZCh7P/ytSLm0jYDkjxTfK1VhV08ybVp3QBr3mR0jYfS6T/JZWVASrFerpyHG
+	 TnoEf9yyHah/L8rxNaXWqBnABRS57A4S2YB3Ba63ZbvKpcmYxceAfTB1sYZeOrYX344F5
+	 eKEbNki9b2tS40DHuNcfe4Vd6kpoGYmLwVq9nNm3Qop3l2zpo+86AzbeCGvf6AaqKLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6H214zN;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01722606A31A
-	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 22:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01722606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754F3606A31A;
+	Wed,  9 Dec 2026 22:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6H214zN
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2830f8f.0
-        for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 14:20:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796854806; x=1797459606; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
-        b=x6H214zNKet77Zny0ptVMf1yRf/2rJ1TYO9dsc6eiUWbGltW0p3XWJkuTA3LmtMPXf
-         FDz20R8PBJ+ay/E5CnwvzXLo9DtRBIe1SZI/z5Te7jh1OHbuCqnMGKNjtRt13qAHeRyo
-         wpIA7eayUFQdqXxoeTg5uQv4MHcMdCGFKEnMpX0SscT0HDvUoAmnNtPv2RGofLfhtxgv
-         +MaLttq4ysreX6HUr1AI2QXO/mMh5O3mh9VjyahN9+aoAntYZiH8WIvq5GiXel2laNV0
-         D3ixXgBs/1wGq+KA9dINncH4fS/vUx0leb8/Oa/+Hc5fTAWqOwzP22Fmu7s5kf8zknnz
-         HbsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854806; x=1797459606;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oAmlijqIzLeBBhGuHUP0vuRlBAns1u8GQVgFisGzP/I=;
-        b=dHPvbq66HY/k//kXOcjHrs/1aBqND8lyVlXCQyJkqFUklvzFy/LzAZA8gqAnRfyNRI
-         3j9yWAvQyqqE0SoNz2gHT1eFnJhhZnGHr/YHGKAPpy9klhzPcfBypuAqFJXubEYawNFG
-         pwzwnCA+ol8Tl9GrhxjCfzBqiAPL4aQZ4cK/x9NKXhPzv6pFLU0TnbGQ+P9yf4qvY8oV
-         J8uw7TU8rBXX3WIR5pLXMMK5X9G57H2Zbq4jzwbuk2V8rDxOE+A3hLeQbdB4nkzVqSl4
-         bnB9HXno+C5zroJdUb50wszTV4TwhdTdIPa/Hp5hthpsZPj24P+1wb9VCoiombUHiK0+
-         um9w==
-X-Forwarded-Encrypted: i=1; AL+hErH7n/d/y8/5b2D6zeKnMUgFG7gEIT76VIDgsNltRPtuAXXXGDOKBLgOPcKWyyoZKSUiUYd0sF+1ArZI@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTWDkQ7SA14QpWtA08bEc2Dw5EFPlAcWQ3K8d/ehB2R5xpNNin
-	EfkVuRz+B2/lH379Ijkuedb7DDhJH6H1apE0SLUCBM0n7w8V/eV4x8MG
-X-Gm-Gg: AZFdTZdygsC7KONl0Wd9qiJNwUQ71Krn0M4THVD+O9xwJAGZt//eVvGlomI+1DKZVfB
-	5FnkS+On1usYAM6HSEhhLw/qfGOwN9shfBNH9Ulewn40HtYQbLS4jWm9LZMhqA7zG7Y1TP0/HaQ
-	kZRpttMFzDiw1dBjuKD2/aX05dtJ5ScQQLagaWAljUrgwMUTHPAQ0C1H3fdxcxhNBp0V+t8R26+
-	fJvETjZFkIT88jlh9JxhGCgrLndf0qCDk/CsNeZStJNKDYMzdJ7R+O7RdRaxOEvkTwIQVxASxSj
-	GToAvVw2lXNVSmejUGWseENnvfu3RmeIwed6a2UgNe9xc8uawH2Hi6jjSahSDtzMiAKznxuVKmf
-	5Xh/RFfNNqq925cbqsVpk1yeuAmjTxKvo3nU2mLUhkGxP+aMz32X8mIqi1BAnKXOHhHZGi7KjYI
-	9OAh1TQSwLqPDwKledu9dD2PS+LqBw6OACP5Ky+LETJvJntoI8d77M2ovUxdsGaLYjEBA4ukWwP
-	jT6U9GVe3imebRki+0A/R9Ivwi13ZTvht1zphHZHp4VG3YvVANwlQ62KZzZ7UpGyyelJnDDEaVa
-	J7WofH+NtF9bKUU=
-X-Received: by 2002:a5d:5d0f:0:b0:4d3:82e4:74b9 with SMTP id ffacd0b85a97d-4e04940be3dmr7144730f8f.39.1796854806134;
-        Wed, 09 Dec 2026 14:20:06 -0800 (PST)
-Received: from krava ([176.74.159.170])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm9583218f8f.46.2026.12.09.14.20.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:20:05 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Wed, 9 Dec 2026 23:20:02 +0100
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 1/4] uprobes/x86: Leave sealed trampolines in place on
- optimisation failure
-Message-ID: <axnUEjw0j4mLts1a@krava>
-References: <cover.1796692823.git.chris@chrisdown.name>
- <8b06a1f7db311994acb1e3836b5bee066bfa8db0.1796692823.git.chris@chrisdown.name>
- <axgFRnzdMGVST4G4@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A189F1F00936;
+	Wed,  9 Dec 2026 22:47:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796856476;
+	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
+	h=From:Subject:Date:To:Cc;
+	b=NgnuCQ5Vzs8KIK2RLPne3cPKzbNkW6lrvZfPvPCg2sjLPWzy9sRQ+xyZW6jrl0jAh
+	 mNWIATh9asF6EyUqt15QbLCBPZMN81ob/irXfuZzMLSRyjTPXElLW27uVH2iThlU7r
+	 Jzl6423ypR3XtOou0X4VslpWFL/c/iQVKAlQMCeoYrPy/KoIWoEOE+IblGyD7SGkmV
+	 vWIWZ7sc0lvi2/1ZwgJNt0E+U8mBqXOLdwJXnvUNqirivUXvoTWMRMWaMPKctB2kL9
+	 YAmqxwWvEIAvYRcaN5auxm8rXs94Qz8TiomNadY/mR+Az21RN3AK2q0/zZ/9r7ScW+
+	 w+zZ5xbEiP+Jw==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH 0/6] net: don't linger when no task waits for the close
+Date: Wed, 09 Dec 2026 23:47:27 +0100
+Message-Id: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -138,39 +53,120 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axgFRnzdMGVST4G4@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSQ7CMAxFr1J5jaMmopXKVRCLxBhqQCmyyyBVv
+ TsJXb4/vAWMVdjg0Cyg/BaTKRfwuwZojPnKKOfCENrQ+9AO+Jn0jplnfEhpFQe/J+bQU5c6KK+
+ n8kW+f+PxtLG90o1prpq6SNEYk8ZMY42q0BWh24Su1rCuP54JZfaaAAAA
+X-Change-ID: 20261209-work-net-linger-914cee26c5b5
+To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>, 
+ netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=TYSLbV5kaM19vuhHDsCih+TCDir4dP67WLhq6pnQm58=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGdqLFbzVGWHom/UzSTDtxuBwyE11fSaDmP45/
+ QCaFsCP92yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnaiwAKCRCOsFbVPuyx
+ LX6jD/wLyQ7zHsKmScn0A8exsXORmDRf2SeczLGQ81iZX6a9FWnivFYqAN85AdTZ4yyXVPwALZP
+ teVqcOKazOswWSLCMPykab0VZvJ+eZ3CqYvb0hCzPuoYFnR1qteISm9Gyeh1GPBmaATD34dF2im
+ LO4Muq+8W54eRJWj64TZMRAsHaTJweqcbpOKQRNv0LiJImXpAtd0orFyLj5dWCPp2siRPr6SRwO
+ H2Pz+uE5GUvhIENL0c3QPz1UgtusJxV/ukPs8sAxMhWsyUPR8wBBxJICo6H9XKM5eD6GXBeD+q6
+ dcMJBnT3un507UZzLH7sUW+rNJ0HKb6+dk/Wa0P7vxIZWLLNdIewiAD8l+FwTnJxLe/xanh+akW
+ WNkN0ew7EeOJ71PKBWUyDEhZCwvGlLwfANBgdxcTCo2kx3iQRfIYBDL2W1g2x0sqVoYGbt4AxS5
+ wmKEBnH40zOsm7cQJvo4tBNCWoF0Jg0gXpfH6ujMciWQtK29L9yt85oqs2wGFhj5HPC/DarqK9/
+ gNapTUwd8kYhXcyIjiGlfZp4vq5kG2xeJXeNUBWAOiEvCYseIJX86d/m+9GqCJ7XOyKl6lAr64j
+ pZ9KvjpkrBNvBtm0vMnxllt9nt5Il7oPMOpdkXCzOHqVnRFPAgootOXczSjCdXtW597jlGsfqXL
+ JbQNMKRmo8cpV0Q==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Tue, Dec 08, 2026 at 02:25:26PM +0100, Oleg Nesterov wrote:
-> On 12/07, Chris Down wrote:
-> >
-> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
-> > trampoline it has just created. The next patch seals all special
-> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
-> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
-> > and warn a second time.
-> 
-> Well, lets remove the 2nd WARN_ON() then? Rather than add a
-> not-immediately-clear VMA_SEALED_BIT check.
+With SO_LINGER a close waits for the peer on behalf of the task that
+closes the socket. The protocols know that nobody waits when the task
+is exiting and don't linger then. But the last reference to a socket
+can also be dropped by a kernel thread. And a kernel thread lingers.
 
-+1 the 2nd warn seems useless anyway
+The worst case is the delayed_fput() work. It releases every file that
+a kernel thread or an interrupt dropped the last reference to. There's
+one such work for the whole system and it releases one file after the
+other. So when the AF_UNIX garbage collector purges a cycle of
+SCM_RIGHTS references that contains a TCP socket with SO_LINGER whose
+peer doesn't read, the work sits in sk_stream_wait_close() for the
+linger time that the user picked and no signal can end that. Meanwhile
+no other deferred fput on the system completes. An unprivileged user
+can set this up and AIO poll gets a socket there just as well. That's a
+DoS.
 
-thanks,
-jirka
+It isn't limited to TCP. Everything that goes through inet_release()
+has it and so do Bluetooth, SMC, vsock and af_iucv.
 
-> 
-> Oleg.
-> 
-> --- x/arch/x86/kernel/uprobes.c
-> +++ x/arch/x86/kernel/uprobes.c
-> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct
-> 		return PTR_ERR(tramp);
-> 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
-> 	if (WARN_ON_ONCE(ret) && new_mapping)
-> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
-> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
-> 	return ret;
->  }
-> 
-> 
+The same stall through the kTLS close flush is being fixed in [1]. That
+patch leaves SO_LINGER alone.
+
+So add sock_close_has_waiter() and use it wherever a close lingers. A
+kernel thread and an exiting task don't wait. Such a close behaves as if
+SO_LINGER wasn't set. For TCP, MPTCP and SCTP the data that is queued is
+still sent and a linger time of zero still aborts the connection. A task
+that calls close() lingers as before and so do io_uring workers. The
+last patch adds tests for all of that.
+
+I went through the in-kernel socket users. None of them wants a close
+that blocks. Where they touch SO_LINGER at all they clear it or set a
+linger time of zero.
+
+Everything but af_iucv was triggered and tested on unmodified kernels.
+The patches say how.
+
+A few notes:
+
+- SMC waits two seconds for its send buffer to drain even without
+  SO_LINGER. It skips that for an exiting task and with this series for
+  a kernel thread as well. Whatever is still in the send buffer may be
+  lost then. That's what an exiting task gets today.
+
+- af_iucv lingers for an exiting task, too. With this series it doesn't
+  anymore. It still waits for up to IUCV_DISCONN_TIMEOUT as it does
+  without SO_LINGER. I didn't touch that default as I can't test
+  af_iucv. That patch is only compile tested.
+
+- Some protocols wait in their release for other reasons than SO_LINGER,
+  e.g., L2CAP for acks in ERTM mode, TIPC for a congested connection,
+  CAN isotp and j1939 for a transfer to finish. I left those alone.
+  They hold up the delayed_fput() work as well but that's a different
+  problem. But that also should be fixed.
+
+[1]: https://lore.kernel.org/20261207-ktls-close-v3-v3-1-45861e42ea9f@certik.com
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Christian Brauner (6):
+      net: don't linger when no task waits for the close
+      Bluetooth: don't linger when no task waits for the close
+      net/smc: don't wait when no task waits for the close
+      vsock/virtio: don't linger when no task waits for the close
+      net/iucv: don't linger when no task waits for the close
+      selftests: net: test who waits for a close with SO_LINGER
+
+ include/net/sock.h                      |  10 +
+ net/bluetooth/iso.c                     |   4 +-
+ net/bluetooth/l2cap_sock.c              |   2 +-
+ net/bluetooth/rfcomm/sock.c             |   2 +-
+ net/bluetooth/sco.c                     |   4 +-
+ net/ipv4/af_inet.c                      |   7 +-
+ net/iucv/af_iucv.c                      |   2 +
+ net/smc/smc_close.c                     |   4 +-
+ net/vmw_vsock/virtio_transport_common.c |   2 +-
+ tools/testing/selftests/net/.gitignore  |   1 +
+ tools/testing/selftests/net/Makefile    |   1 +
+ tools/testing/selftests/net/so_linger.c | 557 ++++++++++++++++++++++++++++++++
+ 12 files changed, 583 insertions(+), 13 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261209-work-net-linger-914cee26c5b5
+
