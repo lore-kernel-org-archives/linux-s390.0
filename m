@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844831;
-	b=TWK/f7EQ7+UZRgGUzJxmq04WdVWCKAgRFsqR6dFLpuwVDbHMfQOdQZegO/A6bZIUJjwz
-	 UtISD3xurQyDr3xhEDnTxKgZwKss7zmybXKoPK+/A3TODLcJAeJ1mvwoNLLTmAOxJ2Ir3
-	 /UfiEB8lohF6k9F1xUHzqBZ2ZtCDsRk2gn1qRaA0OfvUhTQ7wSK2A4Tdjoy6c7z+dwyK/
-	 aAw8YuDPEkRhHu4dZ1r9wvPIIFXppOi7PPFDTSD87zDztQj25YuIvosi8uy6dbbbZEb8+
-	 5Rp3RtTNCzf9jjbtXbKD/nuNhX2sz+iGmGxgYgZsuiDeRli1iDCnkCuMfIySZFY81ew==
+	t=1796844834;
+	b=dDePQnUEyZRlV2cCBTizLw/C1I5ai7rZO67rP1Xo/mF9vR1p9lO0V9FuE1zBDRan6Rw3
+	 RdQXBbh+Vpp2wltupNYFZ5eO52PaZPtSD5BW0r0GC7Nd/Dpb8XNOVFHiUN1sP4xq5fbSN
+	 sTYAkli6glyR/PPZbrbFwn7gvngc8gWEodRvLUEvteJbSEASq7zKTD4GBR8c96BAF7IYS
+	 vmvIGPPFnbqfm715B5LUrYOtaPOTpHOE5i8I6cS2e8Xuuenj/cy5cgVqTjklV0a9Y/6+2
+	 ZzWwdn3k662MJ9TUjLZUVSI78JWsp6Qal9qFqQjgs0+SLXXVtz+f3pKvWcK5HT6E5BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844834;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+nzL/isB1Oi2TPPZgduisEE73NLnwo7qEbYEUAZNNz4=;
-	b=BKuskZL1byu+Aa9PwuseHGg5eLSsgHEvZTBYqqn60GUV05DV13acFLAIH66HpbjT6Lv9
-	 AT3akO3WyaEIOTZBEZbOAJRCyMwkR+VvQgjzJnB6Zt8T7Z8i67J/mc/q7shTyxM/M31YQ
-	 Uz2ON/qirdGM3UTedVSWLYNkvmTt6BREzh5dRiIrtxogiEz/5vNDv55lw0T2MnKZRsG09
-	 9Ynh9rP41mAlyQR0WfuWU4C7uQZdB0Wrj0wlozqp5A3bwUNt0TknhK+fZf5qV3e/FKnP6
-	 Jixn93zWszSIWYKrMP6a9AHxpT0DGFHRiGG46qPMI1aw5EXH8x02E3UqwS4HZGY2lmA==
+	bh=6A1RkBGg2jwrnDD4FaDQd/wu3nW9Qcoc7Kl9mNppGQo=;
+	b=PrK/q/zzDNT+W8HpggcJ9WrRmtM5Q/CrduWBH6flCV1Wb/FvEPvpwXPS1Zp0U+Ra1xb3
+	 O1WsmEmgHLKurE8VEn6FuA+n278QXTEyWN2V9md/3SFhvjPNfQhu096yVOvwX8qLZXjIF
+	 bUQZjSO6W6AJ9+2wBQv8hFPqQuUtNjmjM3M1JndHHVAadlgI8pndUAfTOWQzZjfDjvqqb
+	 ApfGqOyp0Bp6f67yEdn6rQ+q+fKP6Q6NXApmAA7YcDh0C0pywa+FEEsdZUCl74FXlnHxd
+	 ihF9IIUmj+2x3uZHQHdKJDpKkMIhzdO3LWkxWqr9uMBXWZM5syhW11lEPiN9yU/gp0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpV6lOhe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALcuyb9f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8053B606A325;
-	Wed,  9 Dec 2026 19:33:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296A6606A32A;
+	Wed,  9 Dec 2026 19:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpV6lOhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893F71F00A06;
-	Wed,  9 Dec 2026 19:33:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALcuyb9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B581F00A24;
+	Wed,  9 Dec 2026 19:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844831;
-	bh=+nzL/isB1Oi2TPPZgduisEE73NLnwo7qEbYEUAZNNz4=;
+	s=k20260515; t=1796844834;
+	bh=6A1RkBGg2jwrnDD4FaDQd/wu3nW9Qcoc7Kl9mNppGQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kpV6lOheGhc6zHaszxQq2OoHcclXDIilz6bAttAokWRVVokp8/UA2aX+cqY3k0E6E
-	 /VPPx7NesPi5wfJK4SLuUO43mBqsiujAf8rlkwfApxqLA6yqVPcHWhiwPY+gcJlKS4
-	 /gsAP/yO/khQVZ78M6LFGff44v0JVZOeGBxf9i0ox57cALUkOUXleRzv3xnJWtgt/c
-	 NDS0UBB6x2eAcFp1TxRbm2/BTkIvpfcJBzzv1xecAz1e4aFAXqZZFbSxpXMcSzBYss
-	 6ThZT7ncUDPyRiO+usb7itIxaJqsplVE6D86IEydw8k6kfm7OWdWoQdud16P8VguLY
-	 gO3FTqmxsHV9A==
-Message-ID: <sashiko-outbox-259500@kernel.org>
+	b=ALcuyb9fCmgfLYhFY3s98tRi77Lp3EQ3xsRcx2Dvb7SEhSLV19QjJkd+r97LWaEuH
+	 YUE4dRIAwDPSx9CQXK2F4mJtLNfT7hTEo4vrVYwyvXx1Jm0wqwBVWdUUE3d0SsHmEX
+	 m5trBHiNLe3thw0MK79YP5sIw/BsjCYlc+yGl+XBR6DjSKBWa0nacrivFtio+LdvSC
+	 eeA+LqRYLPJH0CiCe6BUg3qnCyjm8+KRM6JyGUJVoopwwhZ7vfjLo/s/mTh1vjiNKd
+	 J6s+Mv59Mfkhl5tlGPiZlsfIjPMe7oQ1x7ShnFlJEmy48wRmeH9XOVGG/FD9twWY8X
+	 yli7Sv8eX2aGA==
+Message-ID: <sashiko-outbox-259502@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 13/16] arm: Reorganize syscall table and separated
- the ABIs
+Subject: Re: [PATCH v11 15/16] perf: Add an option for common table for
+ build_tables()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
  Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kern
  Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-13-6785839ca190@igalia.com>
+In-Reply-To: <20261208-tonyk-syscall_table-v11-15-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-13-6785839ca190@igalia.com>
+ <20261208-tonyk-syscall_table-v11-15-6785839ca190@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -67,82 +67,78 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:50 +0000
+Date: Wed, 09 Dec 2026 19:33:52 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] arm: stale header format comment in arch/arm/tools/syscall.tbl
-- [Low] arm: redundant redefinition of __SYSCALL_WITH_COMPAT in
-  entry-common.S
+- [Low] perf: aux_file not initialized or cleared across build_tables()
+  calls
+- [Low] perf: /tmp files leaked on error or signal exit in
+  build_tables()
 --
 
-commit 16a9bb6ef869ce8f809e6b6c9402a4e7f6df027a
+commit aa5d3c3cdf417bb93038ca55b8950d02158f95ed
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-arm: Reorganize syscall table and separated the ABIs
+perf: Add an option for common table for build_tables()
 
-This commit introduces an explicit oabic ABI in arch/arm/tools/syscall.tbl,
-removes the fifth compat entry point column from the table, and switches
-sys_oabi_call_table to include calls-oabic.S with __SYSCALL_WITH_COMPAT()
-expanding to native.
+This commit adds a fifth argument to build_tables() in syscalltbl.sh to
+concatenate a common syscall table with the architecture table, and
+tightens the ABI grep pattern with a trailing whitespace match.
 
-> diff --git a/arch/arm/kernel/entry-common.S b/arch/arm/kernel/entry-commo=
-n.S
-> index 88336a1292bb7..088317cee0393 100644
-> --- a/arch/arm/kernel/entry-common.S
-> +++ b/arch/arm/kernel/entry-common.S
-> @@ -456,8 +456,8 @@ ENDPROC(sys_oabi_readahead)
->   */
->  	syscall_table_start sys_oabi_call_table
->  #undef __SYSCALL_WITH_COMPAT
-> -#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, compat)
-> -#include <calls-oabi.S>
-> +#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, native)
-> +#include <calls-oabic.S>
->  	syscall_table_end sys_oabi_call_table
+> diff --git a/tools/perf/trace/beauty/syscalltbl.sh b/tools/perf/trace/bea=
+uty/syscalltbl.sh
+> index e70a8c79e0190..241ca2447a0ab 100755
+> --- a/tools/perf/trace/beauty/syscalltbl.sh
+> +++ b/tools/perf/trace/beauty/syscalltbl.sh
+> @@ -36,14 +36,24 @@ build_tables() {
+>  	outfile=3D"$2"
+>  	abis=3D$(echo "($3)" | tr ',' '|')
+>  	e_machine=3D"$4"
+> +	common_tbl=3D"$5"
 > =20
->  #endif
+>  	if [ ! -f "$infile" ]
+>  	then
+>  		echo "Missing file $infile"
+>  		exit 1
+>  	fi
+> +
+> +	# if there's a common syscall table, join to the arch table
+> +	if [ -f "$common_tbl" ]
+> +	then
+> +		aux_file=3D$(mktemp /tmp/syscalltbl.XXXXXX)
+> +		cat "$common_tbl" "$infile" > "$aux_file"
+> +		infile=3D"$aux_file"
+> +	fi
+> +
+>  	sorted_table=3D$(mktemp /tmp/syscalltbl.XXXXXX)
 
 [Severity: Low]
-Can the #undef and redefinition of __SYSCALL_WITH_COMPAT be removed now?
-It is already defined identically as __SYSCALL(nr, native) earlier in
-entry-common.S before sys_call_table, and nothing between there and
-sys_oabi_call_table undefines or redefines it.
+Can aux_file be left behind in /tmp if build_tables() exits early?
+
+Because syscalltbl.sh enables set -e without a trap handler, a failing
+command (such as cat or the subsequent mktemp) or an interrupted build
+exits before the cleanup at the end of build_tables(), leaving the
+temporary file behind alongside sorted_table.  Adding a trap to remove
+the temporary files on exit would prevent leaking them.
 
 [ ... ]
 
-> diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
-> index 55717ed32c27e..8e479c445de07 100644
-> --- a/arch/arm/tools/syscall.tbl
-> +++ b/arch/arm/tools/syscall.tbl
-> @@ -26,6 +26,7 @@
->  11	common	execve			sys_execve
->  12	common	chdir			sys_chdir
->  13	oabi	time			sys_time32
-> +13	oabic	time			sys_time32
->  14	common	mknod			sys_mknod
+>  	rm -f "$sorted_table"
+> +
+> +	[ -z "$aux_file" ] || rm -f "$aux_file"
+>  }
 
 [Severity: Low]
-Should the header comment at the top of arch/arm/tools/syscall.tbl also be
-updated to match the new table format?
+Should aux_file be initialized on entry to build_tables() and cleared
+after removal?
 
-arch/arm/tools/syscall.tbl:
-  # <num>	<abi>	<name>			[<entry point>			[<oabi compat entry point>]]
-  #
-  # Where abi is:
-  #  common - for system calls shared between oabi and eabi (may have compa=
-t)
-  #  oabi   - for oabi-only system calls (may have compat)
-  #  eabi   - for eabi-only system calls
-  #
-  # For each syscall number, "common" is mutually exclusive with oabi and e=
-abi
-
-It still documents the fifth compat column and omits oabic from the ABI
-list and mutual-exclusivity note.  Because sys_oabi_call_table now ignores
-the compat argument of __SYSCALL_WITH_COMPAT(), any future entry placed in
-that fifth column would be silently ignored in favor of the native handler.
+Because /bin/sh function variables have global scope, once a call uses
+common_tbl, aux_file keeps that path across later build_tables() calls
+that omit common_tbl and runs rm -f on the stale path again.  If
+aux_file happens to be set in the environment, the first call without
+common_tbl will also delete that path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D13
+all_table-v11-0-6785839ca190@igalia.com?part=3D15
