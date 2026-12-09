@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817822;
-	b=AEgR9dOBjhvO1UhqlUFn2MY06eyQLKVqaszc2Uaaq+/zcy9OFoPBLgydm9heBkFjNSxH
-	 mHwr4MoQg94dQ2rMO5QCvU1LEMfCNizgnixU9+RKd8ftlTjIWvhLjeLEq8XDQNsWiGmHW
-	 T9fC3bbbT9vhJKQr0XGlXSBN7ySSPO9JQwkhbX//UqHSzGZQ4Rp2JwlLNZ2zFUiqKPQmK
-	 GA7XvETtVZCkuQFJsbehniG/4qunH+jUiS+xGe4iwmjqocciKhy8gCyF3KecYOPVX3lC3
-	 gNr9V5epfeFBC69UrOs7u1zpKfQRe3IB/0eCcEm7W+SN1Cbm/t6/5KPx0gEvfmK5uAQ==
+	t=1796817877;
+	b=yZUww1qWCdb0ImuZx15OhY11ABPEx1EXdlcR8GV87tGvBE3MdBx6dWLnXYRn2zBFzebp
+	 cHUFoEfqEEmW5tfEtQ0lSwXbFOJVESMYJXitBkEJ36H38ukpuaQ5asftAkW63ebmnjRKW
+	 Q8TmHlGXwMZv0/JfoaB3O5HJA9uxJ+30Z6C8UH2JefAYLzn9eQey+WlKdniZMn4F5VHb3
+	 TKdaiCT3NaLFr6Xwiv9ibLQIWTD9hcPyShaUZm8zyBb7+IQ9qAMetVgbv59KJnVUT5LiG
+	 hRGZ3QifkEVWmlv9mCNkbC11amfyZ2gqk6Le8Gt5hWBa8iKOqB5dA6IyyNp+581PbfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rlTsC6J2T+sHciEAN4SWv3nlIbqvnIDsTZAZXR0zSDQ=;
-	b=GIn7gOsv1eoz1L3qfpNGvQyZV4ArtPhEKb4ZDJl+gtbjzlHTOdqwkFGkpBNuBsbh9TUA
-	 vJZ49FrAqUp/C0zPs/CtD7Ulxrdy+wMR0vXCoDRwfonveEZR6Q7MHnCdlaXZ5v3d0fRmj
-	 4ehO1zgy/QOe5nA+36SVXmY3xUy70EpzLsZR6OSJHFUDgNVZDZZt4lt1rbt5uyuzzkG3h
-	 s3cVf6i9kI2BNDT3DUWUC/J9kMCXH10e3z6aUXY55WAuIqdxGrAgdxLnKFAoMnDEjJ2ud
-	 7vFiSCV0ukmKcPXZM4DMiaWvP0DhC5G8SuhctA7+i0+JAom0GJEq6Hq0JESfRHaMOYw==
+	bh=OeOJjO/dsVOiRYuRKN5KP6NDkPGG0Gc5zjJmPpRCm5o=;
+	b=2pHj+W7LAXurrqWA/ySO3x1YvKk+iIiz6FS4EFpOS7eD6nS9g1TreTAnL40feBM9lU02
+	 G6M+9YM6WDRT2wW8s19n3JcUFwfzwGwCRj2/3W1XifZ9CWOKDJ/bTrLsYW0QdSuij8TGG
+	 MRCAuPBfMeOIn2HcL9bThfJp+K1pG9qrnU8FTNaJzmgN/vfXR8216TmmL7mNakiorSPaW
+	 DqIHEuSum/X7v13J4MeAWzW2m0aRV6OJOlgWnY+F8py+DC5qh9a0NHG3KVokw98D14TSp
+	 slG+4FBrUIUybn6REDPRs7Ep/KGzyYbhjoh2aqypL093p7RyJKOMMFmGu+jI7BEOfYw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=brainfault.org;
 	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=Ni7+qP6C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=YUkhf0fW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EADD606A68F
-	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 12:03:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EADD606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EAC606A684
+	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 12:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68EAC606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=Ni7+qP6C
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so621865f8f.0
-        for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 04:03:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796817819; cv=none;
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=YUkhf0fW
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so5852435e9.3
+        for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 04:04:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796817876; cv=none;
         d=google.com; s=arc-20260327;
-        b=pZXWFJuIsoWWHyDxPSH+uCfOFEgUP/Fp2OQQK+v2TQVh6rbllZoBKrNSxm/rwgIkxG
-         k/9iy1cVAQV4BquW7uBL4c+NT77iUl7TQZnxD4zzbcTwjZmuAbdc0DMwChO2wuwERoXh
-         1qWxSRUvorEc0kDBYoPNyCtzPwnRhtJa35FvqTb/plyyUyGHvyDXwcuuhSN8ZM0yCq4v
-         /5keP0H9/EUiqQ/WU8Qfd7zTtDqjQ8AwJvhhDgN0sfso2AN3PnQYeVV+Ngg8VObx+ZYX
-         USamVEYFiw+286aV+fnVaRqMoAFdnvMjDCi7McdiRtOEu1WUrzIAjQkdvdAF4Ut7aXgM
-         aPlQ==
+        b=HpyTwxV1rylW0urCPtuoIF2/4yhIFrjjliOBh5ISjufHCpgVojBgi38flMv7/EA9C9
+         DxWA3Z0pU44UWh/hOXmP66CanhK/LhwmmuFJbN6ltJzlQ0TkxBpRnuoCLPrgfkqKfYI+
+         xS9HsGT0ELWyGFumEzr5Wiqk1KFJ6YkL48hYJazExkAw7y4jxXxN5Q8EVI2Ask0z8EDT
+         j5CJ6NowegjC4ATz/n6lTkLbrkDH0hQjaWvWDjFI84MnTlIJ1/pzvudJFr/cIGSIEr4N
+         Imdw1wFLonKZ4SW7/55wENGbJmNiyCl83TKGA7s7LHjeH2dFseHV9/R6Wkb7sRgR/YqQ
+         jVZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=rlTsC6J2T+sHciEAN4SWv3nlIbqvnIDsTZAZXR0zSDQ=;
-        fh=zK3LvrADHfX5cOOWH1wErUDt8hG2X0RT5zRlalXbqKw=;
-        b=hyU75YTy2AlrGd7XrtoH5N9njJY6fLPmptNhyGpeRXac/cQqCuzXO8oDtUtjUIYr8u
-         6p35AIlWkJFQ8JjL+VdZCGafBm9XWivrrWyXMdaKboFtm8G7zoKT8DR391VqAJ55v3Jc
-         60Q/hUegMNsCmJByeChelhgXzwq+le9/tHwJtAR53Z6xGw6HS6RnA2oMpn8qGNjFi2S1
-         KJzLPi0gJCUwJrPglZRP9oqkix/1ExEU2Eg1JC+QWjAj9/d1Cx+6yU2tXX0E3w31ttn+
-         lIN7KHGCI0nBFRSWYqMki9cbdc3I5cAqkFLfhqVUT9+0aufkpLD46A+ztMrsPgGyIZn2
-         tryA==;
+        bh=OeOJjO/dsVOiRYuRKN5KP6NDkPGG0Gc5zjJmPpRCm5o=;
+        fh=VgnZDI7J31MAds3nlZmvLdLfjPpKnp6LN6pehfNKQUs=;
+        b=YusTOdrts9Ub+p0QR/7Xx5HzVBpUfYBVn5vJvKuDjdHc2aoEPHkWsZIRc/Ei2Zx22H
+         K8iK5BGDi+YVFS5YDfj8xad7+JXsp9vTVGvZoYhjOrf0n4GLbnslnKcV9j1I0zLBBLBT
+         0sWIk+0n2P0u9qrQEmzWINGHlhl8aIt+/NNhFpkywILl0i8jPjIFNtUMoODix4eZpavZ
+         9bVciLv7Dz73TIgaL8Ebj32nBJvewK5tigrWLzNWFIQ7Bt8A8NOL4HvFkrWUowd6GftX
+         zkbVcisaH2V88z2R3vA6BkM0wWYpKDJxYvcuDxqX1jCXzfo6JNPVG7H9HN95tbD3YL8U
+         ozRg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796817819; x=1797422619; darn=vger.kernel.org;
+        d=brainfault.org; s=google; t=1796817876; x=1797422676; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rlTsC6J2T+sHciEAN4SWv3nlIbqvnIDsTZAZXR0zSDQ=;
-        b=Ni7+qP6CiTRHisShr47wp2LmlifcUMpSy4pN6eS/xzccQqKJLFTPkGYXSou/6DeQ/c
-         kavu1YFq89geg0tOmuREmLUaFtXz4AWt1a2nwZBhYrG72Ce1myEsfhNtCN68zSu4UZoC
-         O6MNmCvLAMSMcJQR2GgAf+0BCxSCxFHGjl0hEqSSciFxy7g/oWzwts4LBt2raQCyno+u
-         g03Qhb/lfaKz4Nchr/zlxxpxwuQTklM10l6VMw3s/oKSBblNiMR+xFy91f0TmxpWgQxy
-         dgrz4pCNEN9N+EdoYVIOr4eI4Wda71BMjeJWBebGh+Z35zmwdkxq4SFyy7683l4bBqVR
-         gLxQ==
+        bh=OeOJjO/dsVOiRYuRKN5KP6NDkPGG0Gc5zjJmPpRCm5o=;
+        b=YUkhf0fWAw2qmGgoQ0JjsWv6hDlYwKJ1PP5l+DV6SfpIQkIEUV6UjavuJRdb9Yqjc1
+         32hhZ3TgoIzyZUVUrLLaKqy5NBzqI9kPDoBay2BA/hR7ylAhVnGJA7alLqUiNtZDQjH8
+         nSa8uQhRkQOMBlJeHgeEKKXKzOrO2lIFCj1GEE3qZiIS5nREOA1RsdHaZKqQTT0F0v8P
+         fLix6jPCqxl7Pjd3ss/2nn5z/Z3YQcMN6R6fehAZOVrXkiwJYjaBU3GlRX/Xr+tKpFoG
+         4K1B2812YFvW+W9jyG4MP4UdH3WyABHbilgphzhOn5o/lAB1QixKFeIVLJUqWuT8hG1x
+         UmKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796817819; x=1797422619;
+        d=1e100.net; s=20260707; t=1796817876; x=1797422676;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rlTsC6J2T+sHciEAN4SWv3nlIbqvnIDsTZAZXR0zSDQ=;
-        b=0QjgbMTinWKY/GrZqQjLx4fbEcEJZeCRmAC5H/TE0bbA7csUvSpXyjRDl7kTeb+rt+
-         ZIsWp2/PqvUtm797PpDm80pPDegvKhVJNAiTbo4gs4ryLfWMnLW8xEPq/QufhKYWUBJ2
-         6nNBDvkODny+TzX3v2R59vd3x9DP/y/nB6qBbX77DUfNy4QqYFd+gOuHPsVenOBXByog
-         dhpblxR1OqclfLLHB3Y/cEJIPFnFrIvn18lGVXNIHhFsojAlrYs8AH5++Si7zNDzYKoj
-         KFvlM8r57HhTyF7mfWOpvW2mvYNK0OETfsf7WEUVyE6PaKYuciGTSsqSd13KdUvRfVhE
-         DYIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGV9M7YVYwg51KDZsCdW0C8fN2a4cY+jiRDKWN0+7mLI7E/Zj6m5L52JoFQN9mx0rZhuFUAKc+Q24C/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgWYbUy4rsZf2ecg01FP8Pg2seW/0zgPJslHDRgbrolP5g55dB
-	j7+d0XnTh74ut0H6dJdONz+9pLLnAkXp10YV/r6T6P4iHsWQ3se/w+W+CdBLX0LVsbITFCUVTBk
-	NM0VbYF7c/svtXn0gHfSSyMYoAz5F7pYmSq4L12m75A==
-X-Gm-Gg: AZFdTZdk7Sh9CaMhDT0pe2HO6KcfBxS2P83p8aSHlJ+9E0Lb0aQFEMRj3p3DrK4v9xv
-	0eOx6OdFVs/25SmYwZOu53XDfeVkVCUUS3XT/p6jB1sZ6+qFCuBEnHq1gRGn1aA9iVKMeXsT/MT
-	W6fTHDwJuCFN9RZy+BBEF7MepL9gm9zARHtCfpn9PIa7YO78Q7nzAbJ933DtEsuPzCdoKS7HPve
-	6jZs+j2ibEBrgI5h6ZsudiGne0De+U/sl3Zu2/yq2wLvyu9H3fzzSo3fUmY0CHULZFNHids88D9
-	dMlA2kT/1TweekyoPqRsE6wNYTHRWgN0XW+5YGUQF8w8ms+goWFjP35q9x0kb0Bhmm1fT4o219Q
-	3rGUQiRMACHMeNOrs6Zp8mhwiB1fZi1K3Ub81KCP9rjUiW/gWbtdG7G7f2uR50QtfOytQDtiq3H
-	O+s6TWQ7/NYtf/gRtkDiBQmwjnL/kaGj2spJAcLt4HY5IPYaLO5mtIBvRu
-X-Received: by 2002:a05:6000:112:b0:4bc:38c7:aad6 with SMTP id
- ffacd0b85a97d-4e04a07f9d1mr3543544f8f.36.1796817819147; Wed, 09 Dec 2026
- 04:03:39 -0800 (PST)
+        bh=OeOJjO/dsVOiRYuRKN5KP6NDkPGG0Gc5zjJmPpRCm5o=;
+        b=vtiQPKZ10c/y+IYYsJ3Y0SrGfvlqioK9x1wR1XAGZCggPDLLlo3DaKpF26tqBUpA2m
+         XuS4HG1N3zhBBufpU1oDlYunxrxgDHUdTA9tSdpd6AqtqDzzS1fj/LE3UgFHXeDJjmXL
+         zFEON1zrrLxF+idFVP/YLx3rmUrmjdLsMI09cUwbQr32HGQj5mHehnVMS1F0kBE1cBXZ
+         rexylf194AUjDW6KvBOsGzLPQ5+p8fYCv7Al4P9cAwJtbLaNYejvtsRJhHl5eXH6euh1
+         c7cltQW/0+PZMC40p26w0XsKfqTopQAiTfCwhYEgL0S/iwCJ4dnevmFmVLdgqzJspRQ/
+         N79A==
+X-Forwarded-Encrypted: i=1; AL+hErEmbAog7p3HPGAWDjOoJZ6/UQ1cfRtp2ZmrdywA+lwX7s+82D08Z5udh4Y3fpxdg3ypGQbaVUJFKKIN@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OzHrBAjS/c55wwT5rP6mLdNy/hd3i7P3LOyqrguG38ope2FyW
+	CwjMlRXQ/8WrSniFApJi+ziXE9PKGnnnwKUa8Becl+7yrIHFzYBO3OmbZCLMsqHhtriafqgIrKU
+	n3S2U1n0eDJuZfWPjWxdGO7ZjHra4LEc8ul1Ct9Kyrg==
+X-Gm-Gg: AZFdTZfkiklZ6t9NBQqPOi3FOgYgJ6398Zq3LXDpe1Nvw+Usm9L2HuGO0GbfJn88vTN
+	v35rNOa5gBfNIPkImqVIn2Xk0wYpPoG+CYnPiTtmVljs7x3sQo/AiVt6bKxiQsMpM5MeulKT2nh
+	FAnsn3kJWr2rAoTbEM6Jiob3MkjJH6nrkoZLVkHAhGA9ienVG1jtXhLqG+U7sJ9+nTu8xTbzNes
+	A5ZG3IhtddsQa7E3q5vRRgNYCm7drU7uAl/m/5dX0Ru33BwTzbak3saOL3aKU5QwZqBydBBBC5V
+	bWSYGhHmItKWcEYSkw2bwmreQBkAl0Dyxl3HRGZOhYOTRZ4w0TthGBgzJ70nCCPWUER3EoSYNif
+	R1JWMLP83pdmATfiPza/pbCCC1KuzG2SQpOA4hgLNn/LmW6eQ3OjsoadED4bBnAem4CWWz6y7m1
+	PMGIbccuLMbEOjJZdJBv2/EkGEYCG6hNVm8RwJ5XwVlnxbsmJRxRWkia9AhvYV1rEH9nSgFGm0G
+	f5new==
+X-Received: by 2002:a05:600c:c48f:b0:4bb:aa4f:c027 with SMTP id
+ 5b1f17b1804b1-4bc0ec7006fmr50694105e9.0.1796817875531; Wed, 09 Dec 2026
+ 04:04:35 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -105,13 +106,13 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu> <20261208-fix-cpuhp-state-names-v2-6-c358f263e6de@csail.mit.edu>
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-6-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu> <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
 From: Anup Patel <anup@brainfault.org>
-Date: Wed, 9 Dec 2026 17:33:23 +0530
-X-Gm-Features: Aa3M54pYACqgr4Q0aqZbWTnTvLCmz2_0oVW4lYPqd6qtv7J5Vp-Hun36hjJZTXk
-Message-ID: <CAAhSdy1g+BF4Dt57RR5kPd6CTwJD1p9QCC1eVQ+xEcnGGyPgXg@mail.gmail.com>
-Subject: Re: [PATCH v2 06/15] cpuidle/riscv, cpu/hotplug: Update name &
+Date: Wed, 9 Dec 2026 17:34:19 +0530
+X-Gm-Features: Aa3M54oXnhjtAyU12SJv5Zwcfs7-pV9ZpHc0jt_xB9YaOLbCfg-rJyYQlo3fr6w
+Message-ID: <CAAhSdy3gnV=k0Q62r7cN-r32pkyZHujt-wMXyXH5pHkCnsFh+A@mail.gmail.com>
+Subject: Re: [PATCH v2 09/15] irqchip/riscv-aplic, hotplug: Update name &
  callbacks to match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
@@ -155,16 +156,16 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 2:01=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+On Tue, Dec 8, 2026 at 2:02=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
 <srivatsa@csail.mit.edu> wrote:
 >
-> The RISC-V SBI idle driver registers its hotplug callbacks at
-> CPUHP_AP_CPU_PM_STARTING, but its state name ends in ':online'. This is
-> misleading because this state belongs to the STARTING section, whose
-> callbacks run with interrupts disabled, and not to the ONLINE section.
+> The APLIC direct-mode driver registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+> This is misleading because the 'starting' suffix denotes the earlier,
+> interrupts-disabled STARTING section, and not the ONLINE section.
 >
-> Change the suffix to ':starting', following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "irqchip/riscv/aplic:online", following the naming
+> convention documented in Documentation/core-api/cpu_hotplug.rst.
 >
 > Also, rename the registered CPU hotplug startup and teardown callbacks
 > to match the states that they are associated with.
@@ -183,46 +184,48 @@ Regards,
 Anup
 
 > ---
->  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>  drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
 >  1 file changed, 5 insertions(+), 5 deletions(-)
 >
-> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
-e-riscv-sbi.c
-> index eacffd4c02fe..94e9c54ebdd6 100644
-> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
-cpuidle_device *dev,
->         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
+> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/i=
+rq-riscv-aplic-direct.c
+> index bfd11a884316..2b58db452824 100644
+> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
+> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *p=
+riv)
+>                 aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), tru=
+e);
 >  }
 >
-> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
+> -static int aplic_direct_dying_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_offline(unsigned int cpu)
 >  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
->
-> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+>         if (aplic_direct_parent_irq)
+>                 disable_percpu_irq(aplic_direct_parent_irq);
+> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
 >         return 0;
 >  }
 >
-> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
+> -static int aplic_direct_starting_cpu(unsigned int cpu)
+> +static int aplic_direct_cpu_online(unsigned int cpu)
 >  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>         if (aplic_direct_parent_irq) {
+>                 enable_percpu_irq(aplic_direct_parent_irq,
+> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iom=
+em *regs)
+>                          * interrupt on all CPUs
+>                          */
+>                         cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -                                         "irqchip/riscv/aplic:starting",
+> -                                         aplic_direct_starting_cpu,
+> -                                         aplic_direct_dying_cpu);
+> +                                         "irqchip/riscv/aplic:online",
+> +                                         aplic_direct_cpu_online,
+> +                                         aplic_direct_cpu_offline);
+>                 }
+>         }
 >
-> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
->                 return;
->
->         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -                                       "cpuidle/sbi:online",
-> -                                       sbi_cpuidle_cpuhp_up,
-> -                                       sbi_cpuidle_cpuhp_down);
-> +                                       "cpuidle/sbi:starting",
-> +                                       sbi_cpuidle_cpu_starting,
-> +                                       sbi_cpuidle_cpu_dying);
->         if (err)
->                 pr_warn("Failed %d while setup cpuhp state\n", err);
->  }
 >
 > --
 > 2.43.0
