@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786519;
-	b=oWDP9zPu+2MSc7fydc6Ey/3fp2BJ55fsYNXkWr99f+Awh15oEV1KK7lIbTTGqPGnw/6N
-	 oWEb4FjKPAQzRKKm/8tSfnMn0InWZjBZM6Xc7flNZ9DM1LT2eONbm21dhX7/NmGlwOgoe
-	 wbGii0mYHHpqxOwJzRodsYkirSkCwBshLAtgovv/ICM0p54cCvnkNy9v3RQa5BXwFm64g
-	 SchXKR4Cl/lh2RePU4bCy6rnufdwzyuiyQyjtu1LIoDqXsgQ5txmBLdM3VzZOR5wXjfhg
-	 O05DWaf+tGA0IGTXniUmLAwhAKen8lRbHOtjVT3AckZRIHXtGQpn9viv/X+nH9H6jLg==
+	t=1796786952;
+	b=X7/jH+ZG30DZbyTSvk0YIWeRGPc6UfELZLLGgs7eWju6/FqVGykTIy+0nfgfwNBFPX4l
+	 duYfK3Ez02caEBuRTbzkPFiWP8g5B/hXEhk26TxdbjRMN8VuOkjjptazWNAovpOQyLmNl
+	 38Flv+gZK6IRWSZbO/DTq8e/CNCtpZtU41yZO6bfXsGIR4tflfvXqofVZx0ykQJnbGV2q
+	 TI9PDshHw/rNedrPerl6A6icq7ZUahRYbHdhYuFCX8X2OlXRYx3PeC4H02GrFCTefYulM
+	 qw/3xg8wKweUJMNj+cr4G/pbFSnhKRtEbmAixv2lwIoQcz6BqAU7NA/mS7V5LeY7JDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786519;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=sJ7+4VLXTbxpld3QPSB2r2WChgcu/U0Vg6tG57Mrc4U=;
-	b=sH9WeP5ScUWzS1SGXVS6ej7hF4I8m+j4Jlmq64iBJH7MXljUZ4Zz2pClez5xkE27wLC5
-	 fMeEPRazt5NYhE+xDPh8yi8r40+JGT89ZsPQ9WMZAw8ieXroIyB2qrNRCDooZ80Bgsg3m
-	 pBrQa+WOF4aweLIm1ntI9kUm9A3PHLs2AiaUfwL5F1sVnYcCr0wj9jieIQyAoV8ULr5HV
-	 vET8jHA5fslLxteInBE7tYgVK/BKtk0UU6m++Gzw9ix6N2qw7bE7ioMZVnDSdIAUJfSJb
-	 Nrt4sYXt6YoSRpzllSrXZgYuFd0T96pbeX8mf7HKeML4ipTr1OvTdgKeDVY5BvMPVPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786952;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AIVsHINM2zYWVB7jexO9miY5GRXjKLSTg6hIGX/xOV4=;
+	b=QYJqtnsIzHaWa6fEcwQLb87PRwpkUo4F7w1uRav6flGU/7zO6ef/AHGMUwiKSWQeaMx7
+	 EG3p/VGv8vgehekPyJSiNA3TNVa3Vjtf+wFSezcy2GSxbPXjMUAIxnlFFCFvcqenRfNj/
+	 8Vn1rTzJUWVDiOs5ZSv+1CvTikUuuuWsvy32gkKBrkiXhlDo0yMI+657inEz5QG2qrzHe
+	 6WCAZ2zEJ6LHMq7BGe4sXAGwhoYef1Ifb935LQ2TNg8kTvksY92Vern2r0faj1X6DYLnD
+	 aSjdCdji/BaqGAT4Y1tMItUxji9hAdBHQ5//yRf/krMYkQGw2bbb4nkVKIU9pTKmV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU;
-	arc=none smtp.remote-ip=95.215.58.187
-Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ccqbz7V9;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF5F606A320
-	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 03:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF5F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22F1606A330;
+	Wed,  9 Dec 2026 03:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22F1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU
-X-Envelope-To: linux-s390@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jJaisfy8PKQyCOeaOYJQ9gmn1rUaBWilWiO98B4eafQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796786516; v=1; x=1797391316;
- b=aPalPcuUxBERA8ioeLXcTjoUbB9oTGqZSzfnZQy/D1tQxCfGTeun6d+UaFq5cOqu+0dpuO7p
- BglrwU5mnWngx+bvkjABKTzCFt8ih60cgMTYi3v6Tgr0zsdn9hikdbr874Vk1eeglCEmjpp/Gob
- HObn5v1DpZ3A6nLqZLnX+47s=
-X-Envelope-To: linux-s390@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4345ba2ea294fc33;
-	Wed, 09 Dec 2026 03:21:56 +0000
-X-Mizu-Trace-ID: 4345ba2ea294fc33
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ccqbz7V9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=AI
+	VsHINM2zYWVB7jexO9miY5GRXjKLSTg6hIGX/xOV4=; b=Ccqbz7V9m1xTBUrUyU
+	6Kt4a3li9UxUsm1kAPUa0MhzPWCiWNZQqtL51GWdcxjc/1u7zu+OWiYMSId+U2pf
+	VqJbGF9FkwIZyrSuspU9k9bPHRxWhLuEaH9YXv7bOBl7WwZMrJhDpasYj4GLL1Cf
+	5qeGjvT7yOG8s0sPZt77ZkA0A=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3vxz3yhhrXqCfNQ--.19296S2;
+	Wed, 09 Dec 2026 11:28:56 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] s390/vfio-ccw: Fix NULL workqueue destroy on init failure
+Date: Wed,  9 Dec 2026 11:28:55 +0800
+Message-ID: <20261209032855.395-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -57,186 +72,54 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/3] mm/hugetlb_vmemmap: add arch hooks for live kernel
- page table replacements
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208133219.1559914-2-hca@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:21:40 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5BFD3E8B-C3E9-4FBF-B114-628F0CF26FA7@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261208133219.1559914-2-hca@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3vxz3yhhrXqCfNQ--.19296S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFy3tr1kWrWfZF13CF4Durg_yoW8WFyUpw
+	s8Gr98t34xAr4j9ayDJrW8ZFZ5Ca1DtrWIkw1xZw1avr4rCr1kJ3yF9ayjyFy5ZrZ3tFy2
+	yFW7GFZrZF18tw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jfGYLUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hjRv2sYyvhtkwAA3b
 
+From: Yi Lu <amatri@whu.edu.cn>
 
+In vfio_ccw_sch_init(), if create_singlethread_workqueue() fails,
+execution jumps to out_regions where destroy_workqueue(vfio_ccw_work_q)
+is called unconditionally while vfio_ccw_work_q is NULL. Unlike
+kmem_cache_destroy() called in vfio_ccw_destroy_regions(),
+destroy_workqueue() does not accept a NULL pointer and immediately
+dereferences it in workqueue_sysfs_unregister(), causing a kernel oops.
 
-> On Dec 8, 2026, at 21:32, Heiko Carstens <hca@linux.ibm.com> wrote:
->=20
-> The HVO code replaces live kernel (init_mm) page table entries when
-> splitting huge PMDs or remapping/restoring vmemmap PTEs.
->=20
-> Currently this is done via pmd_populate_kernel() and set_pte_at().
-> However, architectures that do not permit direct valid-to-valid page =
-table
-> entry transitions need to perform the replacements differently, e.g. =
-by
-> using special instructions.
->=20
-> Introduce overridable arch_vmemmap_replace_pmd() and
-> arch_vmemmap_replace_pte() macros for this purpose.
-> The default implementations preserve existing behaviour.
->=20
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-> ---
-> include/linux/pgtable.h | 16 ++++++++++++++++
-> mm/hugetlb_vmemmap.c    |  6 +++---
-> 2 files changed, 19 insertions(+), 3 deletions(-)
->=20
-> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> index 66d369870a74..654486210ad6 100644
-> --- a/include/linux/pgtable.h
-> +++ b/include/linux/pgtable.h
-> @@ -458,6 +458,22 @@ static inline void set_ptes(struct mm_struct *mm, =
-unsigned long addr,
-> #endif
-> #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, =
-1)
->=20
-> +/*
-> + * arch_vmemmap_replace_pte() and arch_vmemmap_replace_pmd() are =
-called by
-> + * HugeTLB Vmemmap Optimization (HVO) to replace live kernel page =
-table entries.
-> + *
-> + * Architectures that do not permit direct valid-to-valid page table =
-entry
-> + * transitions (e.g. s390) must override these macros to perform the
-> + * replacement correctly.
-> + */
+Guard the destroy_workqueue() call in out_regions with a NULL check.
 
-I'd like to rewrite those comments to:
+Found by static analysis on Linux 7.2.6. Cross-compiled for s390x and
+runtime-tested in s390x QEMU with CONFIG_VFIO_CCW=m and failslab fault
+injection to confirm the NULL pointer dereference and verify the fix.
 
-  /*
-   * Replace a live vmemmap PTE with another valid entry. The entry may =
-be in
-   * use on other CPUs, so an override must not leave an invalid entry =
-in
-   * between. Architectures that cannot replace a valid entry with a =
-plain
-   * store must override it.
-   */
+Fixes: 60e05d1cf087 ("vfio-ccw: add some logging")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ drivers/s390/cio/vfio_ccw_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> +#ifndef arch_vmemmap_replace_pte
-
-I'd like to use the word "update" and drop the "arch" prefix. Like: =
-vmemmap_update_pmd/pte.
-
-> +#define arch_vmemmap_replace_pte(mm, addr, ptep, pte) set_pte_at(mm, =
-addr, ptep, pte)
-
-Generally, we usually use an inline helper. How about:
-
-#ifndef vmemmap_update_pte
-static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, =
-pte_t pte)
-{
-	set_pte_at(&init_mm, addr, ptep, pte);
-}
-#endif
-
-> +#endif
-> +
-
-Add a comment for PMD here.
-
-  /*
-   * Replace a leaf vmemmap PMD with a page table mapping the same =
-range. The
-   * PMD may be in use on other CPUs, so an override must not leave an =
-invalid
-   * entry in between. Architectures that cannot replace a valid entry =
-with a
-   * plain store must override it.
-   */
-
-> +#ifndef arch_vmemmap_replace_pmd
-> +#define arch_vmemmap_replace_pmd(mm, addr, pmdp, ptep) =
-pmd_populate_kernel(mm, pmdp, ptep)
-> +#endif
-
-Can we move both definitions to hugetlb_vmemmap.c since there is no =
-users outside of
-this file?
-
-
-> +
-> #ifndef __HAVE_ARCH_PTEP_SET_ACCESS_FLAGS
-> extern int ptep_set_access_flags(struct vm_area_struct *vma,
-> 				 unsigned long address, pte_t *ptep,
-> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> index 9aa8af5c8856..8e2b7744f3e9 100644
-> --- a/mm/hugetlb_vmemmap.c
-> +++ b/mm/hugetlb_vmemmap.c
-> @@ -84,7 +84,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page =
-*head, unsigned long start,
->=20
-> 		/* Make pte visible before pmd. See comment in =
-pmd_install(). */
-> 		smp_wmb();
-> -		pmd_populate_kernel(&init_mm, pmd, pgtable);
-> +		arch_vmemmap_replace_pmd(&init_mm, start, pmd, pgtable);
-> 		if (!(walk->flags & VMEMMAP_SPLIT_NO_TLB_FLUSH))
-> 			flush_tlb_kernel_range(start, start + PMD_SIZE);
-> 	} else {
-> @@ -231,7 +231,7 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned =
-long addr,
-> 	}
->=20
-> 	list_add(&page->lru, walk->vmemmap_pages);
-> -	set_pte_at(&init_mm, addr, pte, entry);
-> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, entry);
-
-There is a comment in vmemmap_dup_page_from_list() which need update as =
-well.
-
-/* Ensure updates to @dst page are visible before set_pte_at(). */
-
-Thanks.
-
-> }
->=20
-> static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
-> @@ -258,7 +258,7 @@ static void vmemmap_restore_pte(pte_t *pte, =
-unsigned long addr,
-> 	 * before the set_pte_at() write.
-> 	 */
-> 	smp_wmb();
-> -	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, mk_pte(dst, =
-PAGE_KERNEL));
-> }
->=20
-> /**
-> --=20
-> 2.53.0
->=20
+diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
+index 7546bd1..06409ac 100644
+--- a/drivers/s390/cio/vfio_ccw_drv.c
++++ b/drivers/s390/cio/vfio_ccw_drv.c
+@@ -489,7 +489,8 @@ out_driver:
+ 	mdev_unregister_driver(&vfio_ccw_mdev_driver);
+ out_regions:
+ 	vfio_ccw_destroy_regions();
+-	destroy_workqueue(vfio_ccw_work_q);
++	if (vfio_ccw_work_q)
++		destroy_workqueue(vfio_ccw_work_q);
+ 	vfio_ccw_debug_exit();
+ 	return ret;
+ }
+-- 
+2.43.0
 
