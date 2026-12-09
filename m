@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788404;
-	b=vZMVyj3CU59IV+ADMq1JZdFvktVb45Tz0Nk5GAE9zJOHRFpScxOnQh5wsN1L+GNA69AT
-	 pyF6o4zqDxwqvi8n9iGuBcKqcpx/Uv9P1X0C+J4nWtlZFYTLGr6sd53ZdFgSEATQ4mFM1
-	 r9ZudPw1ll7KRrgPlOR22j99f44KEZwkZV5flHUpQ43vhic1N0+uWsH2C0UOZVEDegbiR
-	 M3ZFgjU3zUz/LrFIqiK9GfFRUKw7QlFENMkwwLzOk9igkoBHHs/yr660976w5l0Cy70Va
-	 F6SsNGU9RmaDGOLb5we5PgQzDcF4nNyx7cOeau1/eGSQx9A0n/1Mk8mpkLFMPNfzsPQ==
+	t=1796790149;
+	b=dOGNGLVMwpPWTfBJdUHMibWpMoGf3R9b9s4BDINbJYg+n2Ue1+ieobdw6YJpn5jm/rmN
+	 jV6ifbzQGMv3NoxfX6aN7Eu1rZngXlBXCaamI2Wllqby/1TZL8IK7k+4SxlfqqZtzOZGx
+	 ZDVti+a5UVI2XdSWSa4kZtxy78InqEucKL5O2SeHoZ8YBCUN1sjNY4pqvCx4C5I2jHE3a
+	 Btiy1zPGzMsGXw+KrHRVBdceKGxWRLCzb3R0p8Zuuca4AeYPmPIBSRKzjm+88iOUdSBFj
+	 SuM/MthMPed+73R7OF4BTTBi80EmXuWYqvs5eFcZf3Pf4o9nyhgw7C16u6bV37cZtLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788404;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ITwyQrdCYRlmy6em2hp44/uyy3npFbKsqJ1GXL5Np4Y=;
-	b=hiiiEbk6qhHLwef/AEwGaf/rw8wsp/LAHdBeg339rZkLROgYOml1qvBrbsN+S9yoBQkm
-	 JpgcNuwqaybmKYq8+TNVvd+M+5iqEfNfyKAtRur3wrn2GK/Vb3UcMGpp2mVFDlmuAr3Xa
-	 jrgqHmSs0vqYIEZgCYbZwYmX4dcVuzg2BPYFtGiwchsSaZdrE57Bf/TDW9MUFQNvg/RrO
-	 OugDkJ1o0QUskKE9+Gl9HmC21ogtqaVgW9j6I6dAWetLDb4pemjczK5cB/VDx1IJcPtSl
-	 NcFe8YqsOxEMXI2nsRc4Nvu3pXmvLfMKJFZfvzg4feZPXO4IrBm3tw4VxA7LNEHybyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790149;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/Au4x5jfpW0cvXxU3jPvIuR8e29D0DGPpJidjaMPPLU=;
+	b=hdd+EAwT97gktujHFQJS4QwPCyoTzRSY0XtdFwTNGi6N4axGiWvqoi8PLAdnXm8Tk+J8
+	 t0lfNZw1dfhCbpFWeiAANKub/MjiZikKzrEhoAZT0DXG2OMV4o7ULkCh+WkovAhbm5A1E
+	 WunoQ84zEq6YUXJxF+q8BoxM/O8hphB/J9Wjgo/n4dlgzXQIVn7gfdJAUVNDDqFqLvW8v
+	 1p90Hnyr7idfNM4yOE6cByLHQObWHSHxfgfBx8LSVnrFetZgqzvDTctXlc8qg83D88NPD
+	 5okYqBRJPJmDZZS/WSe95Lno3sSmGamW2XTGQV6VdZt5jtk6zEKcn04W0FYYEaZgegg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C7nPgj7q;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jPIPQ7bJ;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9264F606A320
-	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 03:53:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9264F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ED8606A31D;
+	Wed,  9 Dec 2026 04:22:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24ED8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C7nPgj7q
-X-Envelope-To: linux-s390@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cYwmS0t3wfyt/g65EPt9X+U+6+SbxrKK6LmKK4es2LE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796788401; v=1; x=1797393201;
- b=C7nPgj7qsYyyb6/kvRr6OwLSQ59NAKyYoz87OZDpGuwQlPs5kNT3ZZThc2xKJfapzrQQuaVM
- kWn5/XUmYcTfVE72Qi8tJHEKf6H2ZqPBnuzW3BTNqFpIFW6wdZGdxd2EcROiD8vg4i665dmZ3Z/
- A33bw+E/leaukUeGXJ6QfS5I=
-X-Envelope-To: linux-s390@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d1540771c12ec1f5;
-	Wed, 09 Dec 2026 03:53:21 +0000
-X-Mizu-Trace-ID: d1540771c12ec1f5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jPIPQ7bJ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796790142; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=/Au4x5jfpW0cvXxU3jPvIuR8e29D0DGPpJidjaMPPLU=;
+	b=jPIPQ7bJztzC+7PkLRJnW80ut/ZKheD1R1/6x51W4AEaF/3ZF77FFGTwGzVkxOU8BhvolVW0XqfQp6rTrbxr2ZvtgrZJrpTme/G/eu9puNg/XGFDK4m0Ca7weu+hPpVMaBoar+v+bOw0hEZGxNtJzvGlyh1xKmuCiv5PJPH/mtY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGr-pJM_1796790141;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGr-pJM_1796790141 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 12:22:21 +0800
+Date: Wed, 9 Dec 2026 12:22:20 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: hexlabsecurity@proton.me, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Ursula Braun <ubraun@linux.ibm.com>,
+	Wenjia Zhang <wenjia@linux.ibm.com>,
+	Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
+	Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
+	Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+	linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+	Hidayath Khan <hidayath@linux.ibm.com>
+Subject: Re: [PATCH net v9 1/6] net/smc: bound the wire-controlled producer
+ cursor to the RMB
+Message-ID: <axjXfPBLPy2U_grG@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me>
+ <20261112-b4-disp-0287c16e-v9-1-e5e8fa688177@proton.me>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -57,225 +72,42 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/3] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-257885@kernel.org>
-Date: Wed, 9 Dec 2026 11:53:05 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <FDFB8B59-A65B-43F4-872F-3E8958F0C5CF@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261208133219.1559914-4-hca@linux.ibm.com>
- <sashiko-outbox-257885@kernel.org>
-To: sashiko-reviews@lists.linux.dev,
- Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112-b4-disp-0287c16e-v9-1-e5e8fa688177@proton.me>
+
+On 2026-11-12 07:59:35, Bryam Vargas via B4 Relay wrote:
+>From: Bryam Vargas <hexlabsecurity@proton.me>
+>
+>smcr_cdc_msg_to_host() and smcd_cdc_msg_to_host() import the peer's
+>producer cursor from the wire into conn->local_rx_ctrl.prod without
+>bounding it to the RMB. smc_cdc_handle_urg_data_arrival() then uses its
+>count as a raw index into the RMB, so a producer cursor past
+>rmb_desc->len makes the receive tasklet read past the RMB, and
+>recv(MSG_OOB) hands that byte to the application.
+>
+>Bound the producer cursor count to rmb_desc->len when it comes off the
+>wire, for SMC-R and SMC-D. Leave the consumer cursor alone: it indexes
+>the peer's RMB, which can be larger than ours, so clamping it to our
+>RMB would under-credit peer_rmbe_space and could stall sending to that
+>peer. Conforming peers are unaffected.
+>
+>Fixes: de8474eb9d50 ("net/smc: urgent data support")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+>Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+>Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
 
 
+Hi Bryam,
 
-> On Dec 9, 2026, at 10:27, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] s390: vmemmap_populate() lacks pre-HVO support, corrupting =
-2GB
->  bootmem pages
-> - [High] s390/mm: vmemmap_wrprotect_hvo() bypasses
->  arch_vmemmap_replace_pte()
-> - [Medium] s390/mm: redundant flush_tlb_kernel_range() calls in HVO
->  paths
-> --
->=20
-> commit 6f1f6e7b3aad2eea76b41d6024c1d3f3266d832d
-> Author: Heiko Carstens <hca@linux.ibm.com>
->=20
-> s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
->=20
-> This commit implements arch_vmemmap_replace_pte() and
-> arch_vmemmap_replace_pmd() on s390 using ptep_replace_kernel() and
-> pmdp_replace_kernel(), and re-enables =
-ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP.
->=20
->> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
->> index 7138d923d86f8..50969070609d5 100644
->> --- a/arch/s390/Kconfig
->> +++ b/arch/s390/Kconfig
->> @@ -167,6 +167,7 @@ config S390
->> 	select ARCH_WANT_IRQS_OFF_ACTIVATE_MM
->> 	select ARCH_WANT_KERNEL_PMD_MKWRITE
->> 	select ARCH_WANT_LD_ORPHAN_WARN
->> + 	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
->> 	select ARCH_WANTS_THP_SWAP
->> 	select BUILDTIME_TABLE_SORT
->> 	select CLONE_BACKWARDS2
->=20
-> [Severity: High]
-> Can enabling ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP corrupt 2GB bootmem
-> hugepage struct pages because s390's vmemmap_populate() does not =
-support
-> section-based pre-HVO?
+This has been stalled for a while, can you send this patch as a standalone
+one instead of part of patchset?
 
-I'm not sure if s390 could use section-based vmemmap optimization =
-infrastructure.
-if not, we have two options to enable HVO.
+We have many people scanning for the same bug with AI and sending
+duplicate fixes.
 
-  1) Use folio-based vmemmap optimization and disable HVO during vmemmap =
-population.
-     Please refer to:
-
-     =
-https://lore.kernel.org/all/20261201150801.2239894-7-jthoughton@google.com=
-/
-     =
-https://patch.msgid.link/20261107043122.25650-4-songmuchun@bytedance.com
-
-  2) Convert s390 to use generic vmemmap_populate_hugepages(). Please =
-refer to:
-
-     =
-https://lore.kernel.org/all/20261205032627.4745-8-songmuchun@bytedance.com=
-/
-
-I'm more inclined toward the second option, if we can pull it off.
-
->=20
-> With 2GB bootmem hugepages and HVO enabled on an EDAT2 system,
-> hugetlb_bootmem_alloc() marks the 16 sections with
-> section_set_compound_order_range() before sparse_init().
->=20
-> s390's vmemmap_populate() -> modify_pmd_table() ignores
-> section_vmemmap_optimizable() and maps 32 unshared 1MB leaf PMDs =
-instead
-> of 4KB PTEs pointing to vmemmap_shared_tail_page().
->=20
-> gather_bootmem_prealloc_node() still marks the folio optimized, so
-> prep_and_add_bootmem_folios() skips tail initialization and calls
-> vmemmap_wrprotect_hvo().  There, virt_to_kpte() -> pmd_deref() returns
-> the 1MB struct page frame address for a leaf PMD.
->=20
-> ptep_set_wrprotect() then interprets struct page bytes as PTEs,
-> corrupting struct page memory in-place and issuing IPTE on a data
-> address.
->=20
-> Tail struct pages beyond the first 64 also stay zeroed and
-> uninitialized, and sparse_metadata_init_nid() accounts only 1 boot
-> vmemmap page instead of 8192, leaking about 32MB if the folio is later
-> restored.
->=20
-> [Severity: High]
-> Does vmemmap_wrprotect_hvo() still violate s390 kernel page table =
-update
-> rules even when vmemmap is mapped with 4KB PTEs?
->=20
-> For bootmem gigantic hugepages, __hugetlb_vmemmap_optimize_folios()
-> calls vmemmap_wrprotect_hvo(), which was not converted to
-
-I deleted that function a while ago. It looks like you're not working =
-off
-the latest codebase.
-
-> arch_vmemmap_replace_pte():
->=20
-> mm/sparse-vmemmap.c:vmemmap_wrprotect_hvo() {
->    ...
-> 	for (maddr =3D addr + headsize; maddr < end; maddr +=3D =
-PAGE_SIZE) {
-> 		pte =3D virt_to_kpte(maddr);
-> 		ptep_set_wrprotect(&init_mm, maddr, pte);
-> 	}
-> }
->=20
-> On s390, ptep_set_wrprotect() calls ptep_xchg_lazy() ->
-> ptep_flush_lazy().  On one CPU, it modifies active init_mm PTEs via
-> plain set_pte() stores and sets init_mm.context.flush_mm, which is =
-never
-> flushed since flush_tlb_all() is a no-op, leaving stale writable TLBs.
->=20
-> On SMP, ptep_flush_lazy() calls ptep_ipte_global() before set_pte()
-> restores the entry, creating a transient invalid-PTE window where
-> concurrent CPUs accessing the vmemmap can fault.  Should
-> vmemmap_wrprotect_hvo() use arch_vmemmap_replace_pte() instead?
->=20
->> diff --git a/arch/s390/include/asm/pgtable.h =
-b/arch/s390/include/asm/pgtable.h
->> index a4ad6eb361d3b..bb833908890a5 100644
->> --- a/arch/s390/include/asm/pgtable.h
->> +++ b/arch/s390/include/asm/pgtable.h
->> @@ -2019,4 +2019,20 @@ extern pte_t *vmem_get_alloc_pte(unsigned long =
-addr, bool alloc);
->> #define pmd_pgtable(pmd) \
->> ((pgtable_t)__va(pmd_val(pmd) & -sizeof(pte_t)*PTRS_PER_PTE))
->>=20
->> +#define arch_vmemmap_replace_pte arch_vmemmap_replace_pte
->> +static inline void arch_vmemmap_replace_pte(struct mm_struct *mm, =
-unsigned long addr,
->> +					   pte_t *ptep, pte_t pte)
->> +{
->> + 	ptep_replace_kernel(ptep, pte, addr);
->> +}
->> +
->> +#define arch_vmemmap_replace_pmd arch_vmemmap_replace_pmd
->> +static inline void arch_vmemmap_replace_pmd(struct mm_struct *mm, =
-unsigned long addr,
->> +					   pmd_t *pmdp, pte_t *ptep)
->> +{
->> + 	pmd_t pmd =3D __pmd(_SEGMENT_ENTRY | __pa(ptep));
->> +
->> + 	pmdp_replace_kernel(pmdp, pmd, addr);
->> +}
->> +
->> #endif /* _S390_PAGE_H */
->=20
-> [Severity: Medium]
-> Do the generic HVO paths trigger redundant global kernel TLB flushes
-> after arch_vmemmap_replace_pmd() and arch_vmemmap_replace_pte()?
-
-I think we should run some performance tests. If the impact turns out to
-be minor, I'd rather leave the code as is to keep it clean, unless =
-there's
-a significant performance hit.
-
-Thanks.
-
->=20
-> On s390, pmdp_replace_kernel() and ptep_replace_kernel() already purge
-> stale TLB entries across all CPUs via crdte() or cspg().
->=20
-> On single-folio paths like hugetlb_vmemmap_optimize_folio(), neither
-> VMEMMAP_SPLIT_NO_TLB_FLUSH nor VMEMMAP_REMAP_NO_TLB_FLUSH is set, so
-> vmemmap_split_pmd() calls flush_tlb_kernel_range() under
-> init_mm.page_table_lock per PMD, and vmemmap_remap_range() calls it =
-again.
->=20
-> Since flush_tlb_kernel_range() calls =
-__tlb_flush_idte(init_mm.context.asce)
-> on s390, optimizing a single 2GB hugepage executes 32 redundant
-> full-kernel-ASCE global TLB purges while holding =
-init_mm.page_table_lock,
-> plus another after the PTE loop.
->=20
-> Could the generic HVO hooks let architectures whose replacement =
-helpers
-> already flush TLBs skip these flush_tlb_kernel_range() calls?
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261208133219.1559914-1-hca@linux.ibm.com?=
-part=3D3
+Best regards,
+Dust
 
