@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796829838;
-	b=SmviSmcSumqMTRWv54RK8V/44IYdqM4DOYfY/bievBoWUD5xn9QB5mMGsoEiDwY5C2Cb
-	 PQOpn7KIS/mbyLWVSVbrI4kurXxBH5KoYMc6ZnOAqVeupy2ngZc2yQjdMbkkz5t1Wgzy6
-	 hVZhgMFZzhrXEedQfx+74uBX2SyN4xu6MCeB9jkEd3F3xKCVAGBZNxTZy3CueCm7rWqHc
-	 7fYbFedBwruh3g9GkhM+q2caAXsdMtQ5dS5LFyr+5BqeCS7K7NFCjEPFhY/Bx42CJsTMz
-	 /HUciGaO/uWHVc02OiaKFDvA/cz1g/3QJSQMk7CjIVoAMiaJ8twl03DAnb8CK35Micw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829838;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=cNPZbitUC+e50Aele8lZ2YcdZ+xJpttKCxOwfP+NwMRymZZfXtvi9BEs/vxrUuED0aVX
-	 gML5Rd9W0TgQ+g5GFxT8YLG6+kv91w1VsZ3Uxpl5Hi4mHDLiuUv0dYRMBHanZv24uKNtU
-	 4sht2qJo3Vg28N2fEjSfUnzgMWO/mg7HwqL9a3slO84482hZZIQoeoy7nWsh04ozFNkTk
-	 L7VAfee7cAn+BTIl3SO0xVw+1lzlBQBJXQ44zfDxQdGLnWOKPfygbT6Kxg/qZikM+sDO7
-	 rtOKxoxNx/I7KTNVKcVgaWqI4PLYlACyKOjFzrH0vo/EBbxMMuo0IZ2iI3l4Ho0NuIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC95A606A32F;
-	Wed,  9 Dec 2026 15:23:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796829838;
-	b=0CE+eF2nrxIcbDjKTDK8miGJdjBuwxR75KJ2PYcvyFRt1zSjGe/t1qPNtxG7QOuBI+ok
-	 qKlyYoG987tQUGK4dzSRI5VrsAXeromtjHrDiF0sdDMYoDMxj4AgO+8u7WcfbLRUaQnnt
-	 m/VGI4ZA/vOCjk8m6yr90EwENSE3A+LuuqjEBfN1INckd864O8R8/epvKgt7RBCrQiz4O
-	 xj+yd8EAbpjy8+iXLOi/MU95FmF0VvgIWYivprcyfEoQTJFKBrBpnw4vdZLQWpeMrE+BC
-	 Pig4MkqgbaUGb6WaLvmRG0KcK/LCXCkBm/GFM4Pl4+qV5wsouctc+LQTLjgJ437MH9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796829838;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=ofG+RMZy28l3JsLtKn0AmsCn7iBOo1Pnkto94yhn3/GM9qP/XpzvMCtewYVN4IpmzVzU
-	 cgeX7vXnSgHfyi/NanNCobxQ4Hqp+m9KSDk+JE4p1DSe/cMAxZdWZE8XNAfaz45npMGEv
-	 CkAGA53jUp28DG3omlXEK8KFqQkujTVFMTafShmk4+lijQ0UKouQENtJc+w/AqZMYUg34
-	 N5EiHpwsFRFrAhVuUxNeQdzeesAusIT2gXxYV7tHTDAlucAiIZcdzOiyFqrMUUa8bqM3l
-	 GLTzoUzpbLMP/mJD00SEUqKPacaC82VT2H8/KaAanguQt7eiZT8ZXdupseYVgEmb12Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796830010;
+	b=ZiSP8HwDpdzchGY7q6CGiKvVOozdnFHEM1/qhMlqy1I9HNk/XCbLMYJtnakatg1aheFg
+	 OJbh/eoLmjLcyYLtsEAamlpQxPUdc3OdLwrNldvk57JhpnDl2PgDApd+fjenv+s0J78pm
+	 TeM28galHnpIx3VkRah0Lrp1z2MZTokO7DwUXfV6S+zjICqpo3QRF/0uoDem9oWa/pccx
+	 XWMgKD/K+dLyUKuSPO7EiXREmfm0TqsQIrzf2V1ANTV+5I4w5HjoBiAtbx4LEzBtU7T7t
+	 D1sre//UxyMxfvgSiawWvhzo1RHI6bJu66p+RnxtSzDhVBmzB+u/7IYw92M6ifvaCVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830010;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Swlmuvr0wIIiR0LwKntsjZftIvTQ5gL216CIffQdyTQ=;
+	b=W5FccqGZF9P5a103LrKiXRNT5iNkSYmVe3INBAgy/Yxy/D3OXA7Y6AQUKs8fk+we17zf
+	 zy92TefaXY/2ttc3UZDZy+YU7rHk4xuemT+PPjBmIMgFNU81evLzyEGSFPsHosif5YvBR
+	 3NDTKXewHJTwqm19rzlezcZrjK7YSSkj8vzmoiUY6dcIR+lHsnKK87p4qfbG/e0QwQgJL
+	 g2A9FH4FUOvla3m6IzTaRNI7XHWx+5YLD5Hk/En3yyxiV1rLZq+kkf9FPxmx8lhvwHnn9
+	 eD/GShatKbpfr19/qFbFbU/GTsKPslzJT5aUh4VCnwet2OsMcXTGfIrzSygiV1/zDOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dCgfTSFd;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C33451F0092B;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829838;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X1fnmoBK/FRpp2JZZo1cSVnB4nI8zUkMEQuWslFaEUelw6Ifyxsq2MvnqkMUcjGtc
-	 RsWlU0gcl5CMK2hDOHZRPq4eXugnNlJmDpHwBqvx17xVGBwd5JieEHxVwhNjIGsYx9
-	 ZNtm400eECRRs7+xBq1e7MlS+uFw7UwCsnhjqs3N54sc+9SbeXGL/d2ZJpDcWdK5lw
-	 grriuESpCepDupl4qv7+ZHh42gsd7G/HfUnlppALr828+Sq8wpC9wo0z5bRV5QqSr9
-	 E8ktWb5DuZFJ6fig188KVvEKuxie4WI+/wlIN/VjYHBSdf2SXgM4CauipOOIShW5LP
-	 Q+vpFaeP6hnWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 428C0519ED;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:23:56 +0000
-Subject: [PATCH net v3] net/smc: deregister the MR when SG mapping fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE8A606A691
+	for <linux-s390@vger.kernel.org>; Wed,  9 Dec 2026 15:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE8A606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dCgfTSFd
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUfxd3495359
+	for <linux-s390@vger.kernel.org>; Wed, 9 Dec 2026 15:26:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=Swlmuvr0wIIiR0LwK
+	ntsjZftIvTQ5gL216CIffQdyTQ=; b=dCgfTSFdnzC50i6AMyFcufwFVfqE8UMQn
+	6/NItWickOJiNtI4n5DKFz9JotWNV9dLpkYhE2xc2W8Sq9RpLovQktZjpI6y7VhE
+	3c58KTS91y4MHyyK1FzRb5DlWHneRGIGvEok2N3bOJPmfap5guGfv3u8OxTgQnAw
+	WyxD2kX50ElVg/7aLa9s6yIYR9Z7GRDqXrF2F5ia6cNG3TdyFi7p59mrtYV8aUR3
+	PWL+A1kgM7ZHZdeoaACqCLf7Iznw0CMpfrPOi++/Zi6+agflN3QC5nupkPKR20tL
+	RxWvkTXLdoFrVLOlLv9AGttFafjJSvDsEfbbBivhNB7yZuvAp6R6Q==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qgssu-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 15:26:47 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYLv92820236
+	for <linux-s390@vger.kernel.org>; Wed, 9 Dec 2026 15:26:47 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285uj1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 15:26:47 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9FQjtU26608174
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 15:26:46 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DAAF158068;
+	Wed,  9 Dec 2026 15:26:45 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AD9F35805D;
+	Wed,  9 Dec 2026 15:26:45 +0000 (GMT)
+Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed,  9 Dec 2026 15:26:45 +0000 (GMT)
+Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 55390)
+	id 7E115161405; Wed, 09 Dec 2026 16:26:44 +0100 (CET)
+From: Sven Schnelle <svens@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: borntraeger@linux.ibm.com, linux-s390@vger.kernel.org
+Subject: [PATCH v3 3/4] s390/probes: Blacklist functions to avoid recursion
+Date: Wed,  9 Dec 2026 16:25:43 +0100
+Message-ID: <20261209152544.2118975-4-svens@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209152544.2118975-1-svens@linux.ibm.com>
+References: <20261209152544.2118975-1-svens@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -82,122 +94,65 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAItyGWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3eLcZN3cIt0Ug7TklGSLNJMkM1MloOKCotS0zAqwQdFKeaklSrE
- QweLSpKzU5BKQEUq1tQAgZgJrbwAAAA==
-X-Change-ID: 20261209-smc-mr-d0fcdc8f4b65
-To: dust.li@linux.alibaba.com, mjambigi@linux.ibm.com, 
- sidraya@linux.ibm.com, alibuda@linux.alibaba.com
-Cc: linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, pabeni@redhat.com, 
- kuba@kernel.org, guwen@linux.alibaba.com, netdev@vger.kernel.org, 
- linux-rdma@vger.kernel.org, willemb@google.com, vulab@iscas.ac.cn, 
- edumazet@kernel.org, horms@kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829836; l=3091;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=LyuQ/eQofKvnPTccYmHQ5xf2uA4gr3TYqVeTr42vJF0=;
- b=7wH9CiJI9Z0Lg7XZQ0PCkLbSli/trRomzw3kj41nl9LJu62F5FZPvUIfXKtYnAc5BTY3iM1+/
- 13qMq5UHsjBAtCGgceUrgbnideBWwRBPBcwPhoASDn+v9z72H027y1x
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: TuUXjcLPyEnBivu7OLUNLUvLDQ4EH7He
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX8cHvcBvZWNC3
+ P81InuqbPAakjym0MOs2afynm2P1TzYCdZsbx9epBHMy8flyYlTq7BUapI/Eqrk8vKT54D51Pm4
+ MPiSP6PoswPc4y+t+uRgG4CbvYiJ6QtNBMAV3UrKWzKK91QGdKarbSJXfe13qgoMEl8XCdU/Mlq
+ PtYMpKk00L84OlruaIL6zNVOlEfSxCnKpyYfZqBpvg++NuRnKqcDRrtKqfyhtc5FXQJRyfuYmOJ
+ kGJCGZ/2ToC12z3Lit7x8a1aRHqKu5/yhGTIetQZpGiDB2LlEFXbnkgc6EKirFZubivbuscsKrq
+ 5ThSlSm++l5Z68VHpt5CfUcXaGOCOgWBHlg5+1dWazY3f5688UIgQij8JNBQ3L8/S1KGSmGEkTl
+ tcVlwrqU/j2O9TeBDDRXQDTuonuj0Vk807uEGb8JEqnvn89sbgUg6wRE411ZqjcwVPAYh97PzQM
+ FWQ7fG9N7I6qv9VHS+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX39RYAjtu6B0E
+ QfrltIMoxLCu3oYiWXlO+Ahcrrai5dy3+xhV9Ru3/kOrq6y/jsaAwYV/OdIQsatp/aKzmiqOqXW
+ S3YuEY2sZ10K8Aw6nWDARrW4gP+907E=
+X-Proofpoint-GUID: TuUXjcLPyEnBivu7OLUNLUvLDQ4EH7He
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b197337 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=Jbty02ZX1N2vOtlHY58A:9 a=0lgtpPvCYYIA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090056
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+Add NOKPROBE_SYMBOL() to probe_get_fixup_type() and
+probe_is_insn_relative_long() as they are called by kprobes
+itself.
 
-When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
-smc_ib_get_memory_region() returns -EINVAL with the memory region
-still allocated and its pointer left in buf_slot->mr[link_idx].
-The caller only undoes the DMA mapping and frees the SG table, and
-because buf_desc->is_map_ib[] is set only after this function
-succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
-MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
-
-The stale pointer is also harmful: a retry takes the "already done"
-shortcut and treats a memory region that was never mapped as valid.
-
-Have smc_ib_map_mr_sg() check for a full mapping itself and return 0
-or -EINVAL, as smc_ib_buf_map_sg() does for the DMA mapping, and
-deregister the memory region and clear the slot in
-smc_ib_get_memory_region() when it fails.
-
-Found by code inspection. It has not been seen triggered.
-
-[Suyuan: let smc_ib_map_mr_sg() check for a full mapping, as Dust
-suggested]
-
-Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+Fixes: 975fab17399a ("s390/uprobes: common library for kprobes and uprobes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 ---
-Changes in v3:
-- smc_ib_map_mr_sg() now checks for a full mapping and returns 0 or
-  -EINVAL, and smc_ib_get_memory_region() deregisters the MR when it
-  fails, as discussed with Dust on v2.
-- Drop the Reviewed-by tags from v1, since the code changed.
+ arch/s390/lib/probes.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-v2: https://lore.kernel.org/netdev/20261207-smc-mr-v2-1-84586876eece@gmail.com/
-v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
-
-Compile tested on x86_64 (W=1 and sparse, no new warnings).
----
- net/smc/smc_ib.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
-index daaa8a72da90..dfea999a564c 100644
---- a/net/smc/smc_ib.c
-+++ b/net/smc/smc_ib.c
-@@ -714,29 +714,36 @@ static int smc_ib_map_mr_sg(struct smc_buf_desc *buf_slot, u8 link_idx)
- 			      buf_slot->sgt[link_idx].orig_nents,
- 			      &offset, PAGE_SIZE);
- 
--	return sg_num;
-+	/* SMC protocol depends on mapping the whole SG list */
-+	if (sg_num != buf_slot->sgt[link_idx].orig_nents)
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
- /* Allocate a memory region and map the dma mapped SG list of buf_slot */
- int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
- 			     struct smc_buf_desc *buf_slot, u8 link_idx)
- {
-+	int rc;
-+
- 	if (buf_slot->mr[link_idx])
- 		return 0; /* already done */
- 
- 	buf_slot->mr[link_idx] =
- 		ib_alloc_mr(pd, IB_MR_TYPE_MEM_REG, 1 << buf_slot->order);
- 	if (IS_ERR(buf_slot->mr[link_idx])) {
--		int rc;
--
- 		rc = PTR_ERR(buf_slot->mr[link_idx]);
- 		buf_slot->mr[link_idx] = NULL;
- 		return rc;
+diff --git a/arch/s390/lib/probes.c b/arch/s390/lib/probes.c
+index b637326e22c5..4b2b9b880397 100644
+--- a/arch/s390/lib/probes.c
++++ b/arch/s390/lib/probes.c
+@@ -125,6 +125,7 @@ int probe_get_fixup_type(u16 *insn)
  	}
- 
--	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
--			     buf_slot->sgt[link_idx].orig_nents)
--		return -EINVAL;
-+	rc = smc_ib_map_mr_sg(buf_slot, link_idx);
-+	if (rc) {
-+		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
-+		buf_slot->mr[link_idx] = NULL;
-+		return rc;
-+	}
- 
- 	return 0;
+ 	return fixup;
  }
-
-
-
++NOKPROBE_SYMBOL(probe_get_fixup_type);
+ 
+ int probe_is_insn_relative_long(u16 *insn)
+ {
+@@ -170,3 +171,4 @@ int probe_is_insn_relative_long(u16 *insn)
+ 	}
+ 	return false;
+ }
++NOKPROBE_SYMBOL(probe_is_insn_relative_long);
+-- 
+2.53.0
 
