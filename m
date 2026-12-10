@@ -1,81 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892192;
-	b=4mZEhbvECeNM8i1kTHQ9sWUgOw2gU49Yvvsjl1kX2RPtn6OtBEKF3J/9r7HiQ6YdEs6X
-	 LX3amHgCg7MT5hrPrqymQT/nSSrcLjSyV0o9UumEOW9s6kCsWxeieydIb1YHm8S99Gz5d
-	 3nAXZnm9uVdHoDPnDVTCnAx2HrVWpBJtk8xtEXgX9qcTGQm5EK0YrNFQaJtIo3rD86P5z
-	 0QFKslfIZAnin3sK5wwEiB21cQHE0DwW5FsKM3pxgD8yLHMHdjVEaMp9p0pgRIF8CCQQc
-	 t1dZyfL22sm78AQpw5kHpRudg8c5tAvLhmaiZmrilXwHUT6Ig/mHN0y6qs9pD6HBtQA==
+	t=1796894323;
+	b=hkxHL4poEzaTdG6MB/EZFWysjkXq/Moz2KH9ZgrNcnXUkDbb6tkebkUEiwky9Qjdi7/B
+	 QECW6eqGzx2oN0NuxU7sbeh8zjZqDSXNBc2VEloBbnmcd7rzhumFOB4plljUkI52Sg00N
+	 T2mgMOrM9CQdvo7HC+ppupju4Mj3GAO73j5mTh+UH51HJ2gcEZOeSHYhW4/P8ZirsHCSl
+	 4HhnRst3bKq8xjbWv1X3d/tPD1DoB8eCUfxH+KO6jTOFRjYdkYloi68UlzbxPnXap5rZG
+	 iCGTIB3pU7r0d4XD+fIG+PBJ0VH42tleY4U4AKOD9bwkkixqROy+JwXmp1BPSFjddbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892192;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=BalbU0TyPZQtLk/S3zkckeYMHbT6ODWl+S7DiI/vE30=;
-	b=dZz0iQMCbvCUYUQe1Y3FeAoEFTBsOZgvVKvx3WCGYLLNUymt6kpu0fJEtklQzzybZrF8
-	 4Ukqs0qauAER+u1zC5ku+GSqKluLWCCg2fpPV35QHBh3gdUASzA2e51Q8blGsN7XF0+g1
-	 vVWihX4lbGXd3itu3uBPrZ6aUNVuRrJ3532r6wfZ2LIou7VXAxrcpFDYIYfxCbZ1W676y
-	 KQesve8uydjMGfHfGYuY3AoYp5FJxJb3ltxUsLMPoEHQ2IMBt3v01qTH17sF4UErrGA+X
-	 Ipcq6sYs2mGWfxIKBv2+N5wt5+N4ChASuY/hsEJD1DS5y1fGBqI8AvCmhR8IMGD7BVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894323;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
+	b=QpXTOqNbzOex9M/7XZ1QsJp64z9zgyMf6xZGkw9KagJW+gq40AuGlGRVNcgrJR5SXFFy
+	 UPNpLuwekMPjLfnuIK/Thk6VR1yDpGAnkoRiNJ1ijQDTkDDU0bjOS4LcETb2vMCEYpqvp
+	 FhjQNbNcOY8jec8Blwkln/l6dhixnhz+FO+ak6e1EUgr8JG49CugMV3Pl07IZpf+P99U2
+	 VMM/pGuf5WhpbgKqxY7+n/ZCFzrLsmjWeRjvQgMBtvOP2B3GMfmAhcAyYpcVXsUV/5m3F
+	 bkanMGHTtuGbGPd28WkDgajLjiumLQxcwJfm2lGrJY0gt/hC7PD+tKC3+7K2f6n4dkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o27yGagl;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0225606A31A;
-	Thu, 10 Dec 2026 08:43:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0225606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670C6606A31D;
+	Thu, 10 Dec 2026 09:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o27yGagl
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9KRkid2220201;
-	Thu, 10 Dec 2026 08:43:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=BalbU0
-	TyPZQtLk/S3zkckeYMHbT6ODWl+S7DiI/vE30=; b=o27yGaglwRxM/KAGTF0lHl
-	vasrqUv2CF7AggLIKh42LYCnauFj4284tGqTdPnQS6Kjp3CbJBxMtUIOHFAD9Gl+
-	WbR1LbCULn9DZ+WKWcmME1poVf+VYPMbFw35ffJ30DyhCvctA5occzQ8m/Gr9V6v
-	kchepwg5bGzJVby3dPzOBJquWqrIDlp2ob4bvXoh9YAj8QwF18naw2DKPosz6h+h
-	SnVOe3jIjwleG0W8/G+5yxsXReVpxKj54e6j1/dJvuxFo9de1i9C5WUsXCUJj9n9
-	q/I0o0Q4qn2l+cLw7X8Kl90c24UIMtm/rbnqevPTuQ6D7dg27AWamG+pCcuHgzgA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7w609-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 08:43:06 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6xJsX1674487;
-	Thu, 10 Dec 2026 08:43:06 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjrmh7-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 08:43:06 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA8h44l18219600
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 08:43:04 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 47F7258061;
-	Thu, 10 Dec 2026 08:43:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 533C558059;
-	Thu, 10 Dec 2026 08:43:02 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 08:43:02 +0000 (GMT)
-Message-ID: <a99b3ee0-db64-440e-9d61-781489029767@linux.ibm.com>
-Date: Thu, 10 Dec 2026 09:43:01 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2181B1F00A10;
+	Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894323;
+	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=k17qC2QVtZ0jpAR9EXqgXAc5bFhJ/KcWWOmM8OGEnRXa1a8FxURO19XswGtei98HR
+	 oOffw1vfxAOeC4I7atpCceK9bLI5pFxGwJWl3Dvvy07h1j/cCPZgIt1pfbn4u3bkF9
+	 ZUVe7mMfm6Y8+bhLvFIA63si7+4dNwc/zkXw8mlL0Wu4WEl+1yr6FJO5tHjlIMObZg
+	 nEvke1CmMF4Wz7VfEpuKV8iJk0b/pewPE2kJo6Sm1a+2ccQdBG282dWMGBKFfAOfll
+	 Fya1RyuYavKS/7Do1DbakWaSpg/4oDILZETO7ZjbYxd+6sgmQrkccqP6T/qvqwov6U
+	 +mXe/1weECVMQ==
+Message-ID: <3d18b632-d634-4923-8831-63c062e5c11b@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:35 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,102 +51,136 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/1] s390/perf: Do not dereference cpum_sf sample
- register
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        Heiko Carstens
- <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        KVM <kvm@vger.kernel.org>, linux-s390 <linux-s390@vger.kernel.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>
-References: <20261209134053.231684-1-borntraeger@linux.ibm.com>
- <002c5063-4882-4c79-b201-fa7c456f14b6@linux.ibm.com>
- <26e18341-ef8f-41b2-b9f7-b15446725880-agordeev@linux.ibm.com>
- <a7a76962-58c5-46c3-a1b4-526a25ef4d13@linux.ibm.com>
- <161fdfaf-ef67-4179-a4ac-8567cd44d99c-agordeev@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <161fdfaf-ef67-4179-a4ac-8567cd44d99c-agordeev@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
+ SO_LINGER
+Content-Language: fr
+To: Christian Brauner <brauner@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+ linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>,
+ netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+ <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX+U10GO5AFxgo
- SKegtCtZbhENBtsVXLf2crIcBA/4AgAgbDVdQqH4q/n35SLx9UE7cj7ziMMRVeRSmk8MS+js3vE
- VSXZEj2pKputLTUPqeVDlBECFCRtQEnEnIH91l4lKMM0wltNnzxr98GG6+p6TqZnwBkQ+GXo7h8
- a5j3dDyujRUqa9LA1Rp1hl+A1BY1RSI55W3ck6UQGX31grW9/srDZjH/gBBOmr0SkifuhqY9YKJ
- VU6RzvUf0Fl9tjhXJyCHu/jDUAyYLGQ/2LSomOObHhLJ833HCCVKWYQLQrSOXYpu8tvkjAcnRZv
- 2bocrFZIIps8khJQ3MqvpHjW8pS0PIh0ZZrOSWIG4oacyG4alecE/17JU1HC4yajvJYtTCrO0Mc
- hQF2wVSMvnkqG8VrsE2MVVlQ3IYPP6sURDi0TaoT4cH/pFGrwduPEDPkTxHwwEjl2PC/dLUPH6o
- tF75R2VBvAJSwiz8ydA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX15bW6dT5yz53
- /7HxEB7ohMwBwtDIn8XLxpt8rF1EMnjGkgrvMD0gkTTS366UFlegSIHlRTBA0uvFXmEVvjkk63t
- khriB2fTsNhz0XST+bhGa2ebmPtSg14=
-X-Proofpoint-GUID: aNWiflSU_skuuI2PlIAK6hznLOuO43SC
-X-Proofpoint-ORIG-GUID: aNWiflSU_skuuI2PlIAK6hznLOuO43SC
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1a661a cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=d0V6rIAcs7tbNHLX-2oA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100033
 
+Hi Christian,
 
-
-Am 10.12.26 um 09:35 schrieb Alexander Gordeev:
-> On Wed, Dec 09, 2026 at 09:15:53PM +0100, Christian Borntraeger wrote:
->>
->> Am 09.12.26 um 21:06 schrieb Alexander Gordeev:
->>> On Wed, Dec 09, 2026 at 02:42:02PM +0100, Christian Borntraeger wrote:
->>>> I forgot the cover letter
->>>>
->>>>
->>>> Fix cpumf_sf corner case
->>>>
->>>> This was detected when doing the arm on s390 support. There is a corner
->>>> case with hardware sampling and virtualization exit. This can result in
->>>> a wrong sample (normal kernel config) or a kernel crash (debug kernel
->>>> with prefix mapped at an address != 0).
->>>>
->>>> Heiko, Alexander, Vasily,
->>>>
->>>> There is a small conflict with
->>>> https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git/commit/?h=next&id=467dd748916e3ea16dd7a465c6330004cf27e55d
->>>> s390/perf: Recognize SAE guests
->>>>
->>>> so we either run this via the kvms390 tree, wait after the merge window
->>>> or communicate the fixup.
->>>
->>> Is this the conflict resolution you see?
->>>
->>> --- arch/s390/kernel/perf_event-conflict.c	2026-12-09 21:02:00.035910414 +0100
->>> +++ arch/s390/kernel/perf_event.c	2026-12-09 21:02:27.945383070 +0100
->>> @@ -63,11 +63,8 @@
->>>    static enum guest_type is_in_guest(struct pt_regs *regs)
->>>    {
->>> -<<<<<<< HEAD
->>> -=======
->>>    	if (user_mode(regs) || is_cpum_sf_sample(regs))
->>>    		return false;
->>> ->>>>>>> kvm
->>>    #if IS_ENABLED(CONFIG_KVM)
->>>    	if (user_mode(regs)) <-----
->> No, its basically moving the 2nd condition to this line.
+On 09/12/2026 23:47, Christian Brauner wrote:
+> Add tests for TCP, MPTCP and SCTP sockets that have queued more data
+> than the peer takes:
 > 
-> Ah, of course ;)
+> - a socket that a kernel thread releases doesn't hold up other files
+> - the queued data still arrives then (TCP only)
+> - a linger time of zero aborts the connection, from a kernel thread too
+> - close() waits for the peer (TCP only), the linger time or a signal
+> - an exiting task doesn't wait
 > 
-> I would prefer not to spray the perf_event.c changes and
-> route it via the kvms390 tree then.
-Sure, will do.
+> A kernel thread gets to release the socket by leaving it in a cycle of
+> SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
+
+Thank you for working on that!
+
+(...)
+
+> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
+> new file mode 100644
+> index 000000000000..36f3dc1b3538
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/so_linger.c
+> @@ -0,0 +1,557 @@
+
+(...)
+
+> +/* MPTCP and SCTP need seconds to get the data through the small window. */
+
+(For MPTCP, that's strange, I thought I fixed that.)
+
+> +static bool slow_transfer(int protocol)
+> +{
+> +	return protocol != IPPROTO_TCP;
+> +}
+
+(...)
+
+> +/* The data that was queued still arrives when nobody waits for the close. */
+> +TEST_F(so_linger, kthread_close_data)
+> +{
+> +	if (slow_transfer(variant->protocol))
+> +		SKIP(return, "slow transfer");
+
+(...)
+
+> +/* close() waits until the peer has taken the data. */
+> +TEST_F(so_linger, close_waits_for_peer)
+> +{
+> +	pid_t pid;
+> +	int done;
+> +
+> +	if (slow_transfer(variant->protocol))
+> +		SKIP(return, "slow transfer");
+
+FYI, the Netdev CI rejects new tests introducing new SKIP: this "skip"
+status is usually used when the kernel doesn't support a feature or a
+(new) dependence is missing. When validating net-next, the CIs should
+have all required dependences, and testing a kernel supporting all
+required features.
+
+Is it possible not to use "SKIP" here (nor printing "SKIP"), please?
+
+Maybe printing something like: "Not tested, too slow"
+
+Cheers,
+Matt
