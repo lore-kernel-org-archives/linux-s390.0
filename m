@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926582;
-	b=z9CY+pUaLwmZKzsseNFP8jfoCCRbwLvATu6MUrhlldGaZPGA7OVXhV/C7lQT7MVhVnOb
-	 uBrZPmLi/peS1uVSPK9JVsvmIOPJthYUBwmWMmBZbwxpFYU3WLV3SQ9P43UVcOExdze9A
-	 Xm4KWJ4W5Yluwro3ThQbTIF60wurIGeDsxV/HiJwYbQAM/mo7e7PPkUf0zlNT/4Y3sDgd
-	 qWx8oZz5sFKypxmwVu3brRcyf2OZvrifaIDAT4yA84mUxkTS/MIIIide3YVyeTCdQxzTv
-	 KE2oeO2WkKHr4oaUweKa2nICxlelfuN4gPzXzVkYXFY2Zvj/AGkQd/IsHbZTxgLsyBw==
+	t=1796928009;
+	b=bM1tQbxVm+c44G45Y/TafA5RkHUtJo5Vr+DhrWzV0mJquZH0yDGZoV+2299+GlkGQiKt
+	 2UYtDbExSSwoyE+U+r/PeNG7aNNwujqUvph8mTTJs8om0/vv9ayTKbrQiv/3ybg6/xV8e
+	 cCgVwjdIPkkGz8wH/MTb+U5NgMNiWJgSBKA5GMlpIH9dmFSpCZpKd9Q/LwSjpUW7ndrX7
+	 Xiut/i2isv6dDr6bLW5XJUAgtWwu/v+1SgmzjQRWHkHZ3WEAjUk9o6YfMAARVboEg8S/G
+	 bNfPp8vX7R+H5BZ65/ujogj9Aqrre+l8AVIncVPFcI2cZkARWx9LzHJrLz54NdNIxAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926582;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GKkiLyj3gbtL3j8vCX0AkILTyVsV0+TecQ867UZplAI=;
-	b=HShNKUAEvkEIFBTA4u/uc8IN1laIYyns8h9CwFaEtAdUy4AFyljGT8sjTJNUpvpzMIxl
-	 5V93Afm6T0WDdOGE7DDszINFiJh2DV9IIzIGukwP77NZXItB0P/7Akf057zCyEw3tTh+2
-	 4HnYR/YJwkb+6mo3xTpBhZldGRo8ga/QoTK+xaIOsNvl+5FfFZGJwJSXmfMUOoZzdeqbe
-	 UnMWJ/IRObdyn3cny7km5M7FUyYkEJwCkbALCdYqtJ4C1k1NYdHGn/iFJ51ehxJHYMV0f
-	 BbxhfZ7Ykr8A+IeSqLfiXydjAuR+hJNULfUBVE3JC6SYB3zbrP93MwGQbnyklovAXkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928009;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cVBp+9QY5TydhvyQsDSbPcnZ7QAcNc6Mka1JrFnEykk=;
+	b=QJdJe4Vpt/OMXia8NABjKAzKNzeitZHYLHwOKiqKRkTHHCiL3V45B7rFJA+kEEjhFZH3
+	 ecTXpiaJmPfsA11ss3ClD0lt9+YWi+K9FR+m4OHPbD+HjEvaVy4+CDNohAeYUP43TIV5w
+	 GhlNLHO9q8tY+lE2hSFFeyL7Cn94q8xa7Fafm8piG5ja+DPh4Pn744eU5SxaSX5w1/Stz
+	 +H9QkHe/w8bfdIIu3FwPPKiGMxulxOWuFRBi7rraeT6VlrkhU/1FaxJq8OQYW6ErUcmL0
+	 qvKAiwFm7Si2sdQD2km8ijRpvRQo/78nH8mgEpdDBhLCMT/IMBpzZLCIJZ8gLZ5L5RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9A2D606A68B;
-	Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A2D606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOv7nX3t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01192606A31D;
+	Thu, 10 Dec 2026 18:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31F801476;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-Received: from [10.57.54.4] (unknown [10.57.54.4])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45CD33F632;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796926580; bh=pRcBWqfBNVU1xJ1gL0u3P3rWcNLWi7iUYEF6BUX9wHg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=U9Mf4O6qWae2U64CEpd8hOF74mvp/tNJF8wMxkErAm6Qkto934RZNgrQclT7CVonY
-	 wEWZTN6GIRqDoljO1kevL9BYenKUe1leZpBgQpPT0z/0r1Crtm5drGeKZbt24Ffrxq
-	 lrZejJ4vUmr9h0tCEI/9fwCsqAaUW4Kkl6nZ+t1A=
-Message-ID: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
-Date: Thu, 10 Dec 2026 18:16:15 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOv7nX3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E6C1F0092B;
+	Thu, 10 Dec 2026 18:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928008;
+	bh=cVBp+9QY5TydhvyQsDSbPcnZ7QAcNc6Mka1JrFnEykk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NOv7nX3tJhDgzR8BF5jPD0aMKoCRgrkRHRBC08bXtuujEr6xmhU5O3KoWwNhasJwc
+	 5JvdHI7DO0DysF0A8ja12ReodzYU6DprsU6PsKdHHyR2QjDxFoKNReTtosGAEMiTOu
+	 /+o/GLARgPWCUfH5GnCeWSfcML5340C3+EVmSKdEDPuh7bieEd+tOgNff5iGg1wisH
+	 Rkju6s7GL8koEy+25x2AAoPjoMDC7u7A7adojXZHlLTLYIDqz8n5ejUD7qDWDxSQ+j
+	 27YLdkH5eqk0/MzEFjhbhJKxAQv6sVsj1F7QU1tYVjch7c6YR9boYUbp376OQnhHN8
+	 Ju8j+hRgttR6A==
+Date: Thu, 10 Dec 2026 18:39:47 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <axrwVvcMM0ROzTFG@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -53,67 +82,64 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
- Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
- <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
- <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 
-On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
-> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
->> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->>
->> As far as the rest of the driver goes, the lack of any kind of
->> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
->> out-of-context while the accelerator is... accelerating? Certainly not
->> SVA, that's for sure.
-> 
-> The st64bv0 instruction in this case is safe because it is executed
-> synchronously and there are no background memory accesses once the
-> instruction is completed.
+On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> trampoline it has just created. The next patch seals all special
+> mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> and warn a second time.
+>
+> Nothing is really leaked if the trampoline stays mapped, since
 
-OK, then it would be nice if the patch made that clear. For all I know 
-the payload of the ST64 might just be some source and destination buffer 
-addresses and the return value signifies "you are number 37 in the 
-queue, I'll have your result in 5 minutes."
+Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+whose whole raison d'etre was to eliminate a leak.
 
-It would not have been my first guess that you can offload enough useful 
-work behind a single atomic memory operation without blocking 
-asynchronous exceptions for an uncomfortably long time, but oh well, 
-interesting!
+And this seems contradictory to the documented requirement of mseal sysmap (even
+though it's already incorrect in practice) that you're not allowed to remap or
+unmap special mappings over their lifetime, but here you now are in fact doing
+that and just hiding the error?
 
-> It is SVA in the sense that there is actual hardware using the
-> process page table to access its memory transparently, but it is
-> different from PCI SVA in the way it gets there, in particular
-> not using ATS or SMMU.
+That seems broken?
 
-I meant that if there _were_ anything asynchronous, the SVA framework 
-would not help with managing it, since it is rather than point that the 
-PASID context exists independently of CPU thread scheduling.
+> get_uprobe_trampoline() reuses any existing trampoline which is in
+> reach of the probe. The failed optimisation has already warned as
+> well, so let's just drop the warning on do_munmap().
 
-But now that you've said it, yes, I do firmly think that this is not 
-"SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
-it's a CPU component using the CPU MMU to do CPU things; in this case 
-apparently a clever trick to effectively implement custom data 
-processing instructions without impinging on the ISA or system register 
-space ;)
+But the warning is now a direct product of this not being sealed?
 
-Thanks,
-Robin.
+This feels like a lazy fix - honestly I think the series must actually establish
+the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+to unmap if you really want something sealed, or if it's sensible to unmap, then
+don't seal.
+
+>
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/x86/kernel/uprobes.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> index fc07bcd0f462..f3e99ec2c635 100644
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+>  		return PTR_ERR(tramp);
+>  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+>  	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+>  	return ret;
+>  }
+>
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
