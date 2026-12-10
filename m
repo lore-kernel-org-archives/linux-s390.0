@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796921568;
-	b=oAFd/pviqWQ3IJse0Rl+BKZM9UvOZXM77MIs+9OhuZIMctMlHQlx3tcBKIyvqfO5ncEY
-	 sAvY8VnOynU9Mz2+CgeYD5Xm5+xgPN6Lv5Z+HYnnNg9dBWgue/HdQG0SqVLMrtSZIyao2
-	 Lv0bpvirH6bryBnlDWN38d/sLquRiYwvLIn3hrvJw00UvnyxQBHIzg26vYbqQLjATLfgv
-	 EbbRTKAybawJfTZjg5inUDk7aHWhj/COeuydryjERhNCl75nGdQ/E/+hft91ioto/dgii
-	 KJcvGD26A3wPYziPtVDqMxYjaEu3rEiT8sNevzgwAhZT2pAhkvSdL0gZysNLdCsurkA==
+	b=gW2uVEAOpULkZ6iiMfAN37TVIi+lsdu/L49ydlwd8meBFoAANHOoyAYQkiU7ZobZl5Mw
+	 Ywf4uXgzL4QuqcToIIkcaB+zNqrZuHcg5YwlM0lmKNOtij0W6PYPJNZD7pdcbPsLPP1FE
+	 GHdKzgU/t12a9ZY9Y6gLB+5q7r8lWECj+ZkG6CXk35JjDvZxa18PaxdJbZC6vItxRh7K2
+	 urgS9O6MaQ/CnUdXmLOQpWYYByV4HkAhP5aLK2gSV45oIvg54ccDEa8IoopfdhQe6iIVC
+	 rneZqVLuZiPMSNhjQwv5uKDwnK5DAhXzyw+p/dlydsyNXWnM2R6K8VSyytqXPGnoALQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796921568;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=vjO/QcDWsbfw+cA1AURnPeq9v3WtE/J6fbh06AdoiEI=;
-	b=c48ExVXiyTm+rcgZxVYeLoH1CKjBWcmUzmmRu0Ni8P0my3bMj5cH/8AHfwvKs6hd65TN
-	 lv+c0pXqvoXo7FPbI+359MJ3pvK7Dhw0uRdM8VLaZExSHzoGNpSIyqaMeHE3I20rziQIE
-	 ImxGHtEDl8Uyu+iRJ1+/3vkR4GshEhISTn+sB3+zSwiebm+jsetbIWDtSZhIN3VeK4Nj9
-	 TOnMBBw8VP1jRAaM4kn3Kezokx6kZ7PFNC/mCbqbJyXgFp6m8adptDPIoln5P1wo3rh7E
-	 I2ozJ3U7XvOJPv+gh90kNlS7UqI3V+rTCS/GnOgWvlwUYnb4amLCDWu7fHes7cp7wrQ==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=mMgLsORmM9EKXUmp3EdelrrBxW8nGHZVj6mNXwbuToI=;
+	b=zc/WtbLGaklsdcNEKp7edIvphxTLuICdIkK0C2ffp9gCb/BdDVUwJr+4PdGyfjfmawUk
+	 hdUzq4KC4oLPDEpzcRKT0Qwic8gLc7nW1MAfCr8iL9RszsLGsGf3cDzcKffyplERDlGAR
+	 Y33z1q4lUpg2HrW9yI/79NWLNTfroeMpF3Uzz4tVA1uUb08hd0Tdg/ebvxkDnNFsoL6R7
+	 ZhAX5j5mKNJ5ydsQFO+KD6RKtLD2TbKratffrUgr68czy7ayq7KRGuB8P2Ud+DoBGiPrG
+	 7MBcxbhsJKD2mmEPbX48XvC3574VHdKqDUJd6NLidJfid5909DaSbT3GrPLaQ9d0GNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=f8vkKssj;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O+h+sCHp;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83720606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4703A606A68D;
 	Thu, 10 Dec 2026 16:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83720606A33E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4703A606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=f8vkKssj
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABnaVD3495272;
-	Thu, 10 Dec 2026 16:52:44 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O+h+sCHp
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAC6qW51845185;
+	Thu, 10 Dec 2026 16:52:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=vjO/QcDWsbfw+cA1A
-	URnPeq9v3WtE/J6fbh06AdoiEI=; b=f8vkKssj7PEfm2KDnRRat8B9Zj8JmzBV5
-	27PBZOhd1JtCEX03I9ZAdE1Auw8PSxks1GEs5ydAbTQc8lT/trDf0V/QQPj43yz0
-	ukQKDlOdrNi9BTZ0ITftP3vt4ydTfNIgr/7IO5Y6MLkuMqAjpSjbOT+AWNA5YQcO
-	klkkwhoj2pmalb6V1obwsc0pXO9ocJkwE8i6R2NxEh7kOZl6jzJBEanPB6kABzSE
-	nhe4KSNWfS/uYsn6rtysKK16CcTuf7+xGLE/cYS7iwmjMKRo/9v0CFaXAkiWOSfM
-	UW6QFVolH4VOXfBF7jsQvdV9VZSjgGGmkxtr4e86pw7NVHbag1vEQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qpsd7-1
+	:mime-version:references:subject:to; s=pp1; bh=mMgLsORmM9EKXUmp3
+	EdelrrBxW8nGHZVj6mNXwbuToI=; b=O+h+sCHpcIxB8OA6VJcikRROtb+5uPUlK
+	y2mDT/pEpP4SPcJeKzY2hZ6e/NBPGMzELKZ2kyGxJrT0/nJ8x9mcy8Io2+rv0oJ7
+	pmiJZaXcprZfC0JGyLAB25Uvw2HRLbOwCUiGAMY2dVJsxS9KE0uFfYzWwD+UFEj9
+	8SMezCb/j+9pb1fnSlEdVqvbg+23d0UbXbmw3s8mgofNLjC5OhYGBJVo3SXkiKZk
+	RnnnPqejqt3MaJML/ee+JSrda9lbi8D1FKEZzq5lyOjLKxdEMHuAzwgAxI2QCixy
+	Vqhq1mOG0CfXf/stWMQ2XYAoLFYuqmCnr/2kMnoRoekZiGroNKcww==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r2brt-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:52:43 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAG494P656065;
-	Thu, 10 Dec 2026 16:52:43 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84r1mj-1
+	Thu, 10 Dec 2026 16:52:46 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAF4jVV2876946;
+	Thu, 10 Dec 2026 16:52:45 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxh8qf-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:52:43 +0000 (GMT)
+	Thu, 10 Dec 2026 16:52:45 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGqeSo48169398
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGpo7l48038162
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 16:52:41 GMT
+	Thu, 10 Dec 2026 16:51:50 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D1D845803F;
-	Thu, 10 Dec 2026 16:52:40 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 360C858063;
+	Thu, 10 Dec 2026 16:52:43 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C56CE58056;
-	Thu, 10 Dec 2026 16:52:38 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4143458060;
+	Thu, 10 Dec 2026 16:52:41 +0000 (GMT)
 Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
 	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 16:52:38 +0000 (GMT)
+	Thu, 10 Dec 2026 16:52:41 +0000 (GMT)
 From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 To: kvm@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
         borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
         seiden@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: [PATCH v1 2/7] KVM: s390: Prevent removing memslots containing prefixes
-Date: Thu, 10 Dec 2026 17:52:28 +0100
-Message-ID: <20261210165233.277957-3-imbrenda@linux.ibm.com>
+Subject: [PATCH v1 3/7] KVM: s390: Return proper error if kvm_s390_fixup_prefix() fails
+Date: Thu, 10 Dec 2026 17:52:29 +0100
+Message-ID: <20261210165233.277957-4-imbrenda@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210165233.277957-1-imbrenda@linux.ibm.com>
 References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
@@ -95,96 +95,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: G_qbQxKi3hF4J2xebIirC80WKiFZuI5s
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXz0GbPw5TqVui
- 64EDGVUrVfKJQ66tY1VYOHl9+59qWupW9qmZbsoSdnIIIo999XYkD24bVwnRy98KeHpLoTJiFrM
- iHB7JmzBjQTN5nxwnr5GpSynH3mlWtu+9ia5CKNJ9wFoxs/AstXFQquz6HZZJRXg6/lxIa0wbq9
- 4LqeyiVkZDvs5xPO8YZ0385LQuothk+BeJ8VnRND5nYyJhaHi3NIRZOQt/8Bn8VzHmPsMQSbArW
- n5b3lDsM1QSYnadg6IaP0luL0YgjpiYCG8qJom7+fcQbcSxNaGmMxbZQKnzw6qpVZlB8VrGEPHJ
- isjyDZkuV4rMcikI7hh8VW2NRvnSnL7KNZTnbw/OQMrjs7fcOpAK6xKvyFI2sxlU8dJ1V0OOdIY
- 4J9voUuy45HESYgdrD/SwZtVjP2hnV0Pg267o0rBlri+ftxEqg6G/jXAdwquh1dKrZheZQJ/aio
- FbGobV8k78HxGysGb1Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX7m7lmKkFNd+2
- WStKZ/sr1Ao36ImHCaBtKR1ky0RyD6VQzvMY3F59r51BzPOolhu6GKV6H5cTbbs8/YvNukLZRQm
- 11J8Yw7OOJsl7s0XQDMotlO4z0MwKXw=
-X-Proofpoint-GUID: G_qbQxKi3hF4J2xebIirC80WKiFZuI5s
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1ad8db cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-GUID: Y243yCh9wPndCkmibEjNTA3UO6tHtLU0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXxaQsDCzFIMq7
+ GhXMAelVL08io1IrG5hoqKAOVlvp0b+U05z2H9xihR0Tw+PKolZGuqRcDfoc3r5X4WBWYgcZBG6
+ 690hQnpMnf46mGHjhsUprE5C6xPGB0KY1Jb5pxY6MwSjrYdmnqpjBnJwDLTDBbIhRshCLsSISw3
+ hWNyuDHjUB01mRMzVzIXK1qSevHm7/seFodqEjqKWq1+cjP++TMWwSq2dvEZLmjX63WUFEXxm1R
+ 83NDjmgWv8V9WoCpgEYr60jf2sk09ZZQbvmC46ut5tvSNQJnhcnCVSu0dUJYQfezu9ar17NFbnK
+ /XelH4YjG7bA6gdYb9BduN2gcYWWkPyh3Td+b0LPzEEaeZ3GqONFgN0IM/s6MvTpz0bV6QA6+n6
+ vM1dkjO3FzrlrysOAEZQFJg87Il2ACTmSw0DajrG+j/gRzRucD7UJ5RQPesWlty1t5aLC2ig8JF
+ HjU4KtpcHrjBhcQ4B1Q==
+X-Proofpoint-ORIG-GUID: Y243yCh9wPndCkmibEjNTA3UO6tHtLU0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX3RCDxmvJAjWb
+ oFNnYNPvyq1q1xH1uWpOdY3YERKnVpKvGyc7SjFWy1FREwwLuioScG4QA9DMquVxCzYNts6XODu
+ gklRRCC4KuIvyS9vh7dhsZ9+lW55O2A=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1ad8de cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=lOSa6bBHoJtb7GPk_U0A:9
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=Y-w8PQXEj7W5pIDz7D8A:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100065
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-If a memslot contains the prefix of a vCPU, it should not be removed,
-as the vCPU won't be able to run anymore, and the VM will crash.
+If kvm_s390_fixup_prefix() fails with a PIC code (positive value), do
+not leak it to userspace. Instead, return -EFAULT.
 
-Since most guests will set the prefix only once during the lifetime of
-a vCPU, this check is enough to catch most erroneous attempts at
-removing memslots containing prefixes.
+This will probably kill the guest, but it's the only reasonable thing
+to do if the prefix cannot be mapped, since the CPU can't run anymore.
 
-The check is not perfect, and races are still possible, but extremely
-unlikely. A memslot containing a prefix can only be removed if either
-the guest or userspace do questionable things; any guest crashes or
-hangs in those cases are deserved.
+Such an error is only possible if userspace does unwise things with its
+memory mappings and/or memslots.
 
-Fixes: b0c632db637d ("KVM: s390: arch backend for the kvm kernel module")
-Cc: stable@vger.kernel.org # arch/s390/kvm/kvm-s390.c before 7.3
+Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+Cc: stable@vger.kernel.org
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 ---
- arch/s390/kvm/gmap/kvm_mmu.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ arch/s390/kvm/s390/s390.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
-index cea38de7dcb1..0abddebdec39 100644
---- a/arch/s390/kvm/gmap/kvm_mmu.c
-+++ b/arch/s390/kvm/gmap/kvm_mmu.c
-@@ -46,6 +46,14 @@ int s390_kvm_mmu_get_dirty_log(struct kvm *kvm, struct kvm_dirty_log *log)
- 	return r;
- }
- 
-+static inline bool is_gfn_still_in_memslot(const struct kvm_memory_slot *oldslot,
-+					   struct kvm_memory_slot *newslot, gfn_t gfn)
-+{
-+	if (!is_gfn_in_memslot(oldslot, gfn))
-+		return true;
-+	return newslot ? is_gfn_in_memslot(newslot, gfn) : false;
-+}
-+
- int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
- 				       const struct kvm_memory_slot *old,
- 				       struct kvm_memory_slot *new,
-@@ -61,6 +69,23 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
- 	if (kvm_s390_pv_get_handle(kvm))
- 		return -EINVAL;
- 
-+#if KVM_S390_MANAGES_S390_GUEST
-+	if (change == KVM_MR_DELETE || change == KVM_MR_MOVE) {
-+		struct kvm_vcpu *vcpu;
-+		gfn_t prefix_gfn;
-+		unsigned long i;
-+
-+		kvm_for_each_vcpu(i, vcpu, kvm) {
-+			prefix_gfn = gpa_to_gfn(kvm_s390_get_prefix(vcpu));
-+
-+			if (!is_gfn_still_in_memslot(old, new, prefix_gfn))
-+				return -EINVAL;
-+			if (!is_gfn_still_in_memslot(old, new, prefix_gfn + 1))
-+				return -EINVAL;
-+		}
-+	}
-+#endif /* KVM_S390_MANAGES_S390_GUEST */
-+
- 	if (change != KVM_MR_DELETE && change != KVM_MR_FLAGS_ONLY) {
- 		/*
- 		 * A few sanity checks. The memory in userland is ok to be
+diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
+index dcb4446301a2..a18a40631a8f 100644
+--- a/arch/s390/kvm/s390/s390.c
++++ b/arch/s390/kvm/s390/s390.c
+@@ -4349,7 +4349,7 @@ static int kvm_s390_handle_requests(struct kvm_vcpu *vcpu)
+ 		rc = kvm_s390_fixup_prefix(vcpu);
+ 		if (rc) {
+ 			kvm_make_request(KVM_REQ_REFRESH_GUEST_PREFIX, vcpu);
+-			return rc;
++			return rc > 0 ? -EFAULT : rc;
+ 		}
+ 		goto retry;
+ 	}
 -- 
 2.56.1
 
