@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879376;
-	b=V0V0ck3tRF8TO2TGO/Aq9IdM9i0woXZER2sJn/kPOC1RLM7dtPNs1+7g9PF9QT3AhZ+c
-	 jjJBu/rNfz4I9DarS5Ants6jDbde7WiPINp1CPDtQmEp4mRS5A0+i4Cko89+LeGt/U0dy
-	 GUAcUKtlSJYTtdoctcRT34Y/2gDiMqviKbc4Gu9DXDEhjbDBUdrFzyAYZtDwsUCRXPwoz
-	 u2JaeQRYdtuNekvSxA5bKwqA4Fpcmli6x2pG/4DVrC5V7SzRMZgcWYkHUGfq851FV8koc
-	 1phujbbywD5wxgSiSppO4uDpCN5jPkJKnDXg8EyZiTs65i93NkSAtMnUyHUgP1A7MWw==
+	t=1796882057;
+	b=Vnip3+cNrCXU5GMq4nZDlA/Wxyr+97fSwmh+2+sYKUzmka9/9CjmENDOMqdJ4A2EakaG
+	 wJfFmVuwcCU4A+Q3njCTAA+SWiLKNe6AaeuwEIxQ5ZdVSCENgg2o+GaflJ6IqHnQ8wXtQ
+	 FM8T/lcupAQx5nignjXln3PYBO8VgRrwBksjaMzCJov+29zi415/j2yda7v3fZXd3Wzm+
+	 D8ZTEFCjXLrGEQ6hfk59iw2vqz4sbNgKYQBbvgtntYRF9z5RPv7GFZzxivkp0QfskBGVZ
+	 0jUZXG0E1eo9FPOsGwjLpdXp6PDwBUXMvgyWw+3hARpDXQ39zo0V+wZPKMJzkvoK4HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879376;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=8b/RFqwgTjYXz+u2HO9qNfIKDDFZT8cmf4R2Vt23hTU=;
-	b=NQ2nLIVwV0vXQDixURQwSS6wEVElRH4Kv/iQ15N1/l9spRxzn6k42AX7bgfqOFg1jEjA
-	 xfOWLOd8V+mAJ7a6z9/yObqAj0vERn7I85PKuNhuyuI3VAENRUA62tN6aungow6GcfyjA
-	 25nXwfBonc3t/0gfI2CHBvZ3ZN/oQ+irHlYQlQq5N5MLeU2cnhbZGrfX697vV5U1BFb10
-	 sq17rk+5BZpsayUP88DiHtCvciKPwWjMoX1rdc+zpEtEqHaEmBwRD5Sa9bRbK/ISSJViY
-	 SN3VA+iqSMnDsAgVM/v64YHUgTV7eszni1xmO62pDkoSmj34StEyoDA6159wnwq53Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+	b=If0SfDzoe6rzRwZFTpSs/l1o8QpiEbtbWNPOojSt3xYSc2gvV+fi9ZzuJs3E4j1nVegu
+	 eJJCONwL4NmtFOo/K0a8TOWP/qUqtQKH6/Wtoqa68Ck5Q5m2f1P9gVZRC4Es+PGhkL8zJ
+	 h2x1EYapp6c5EXGuwUQTQFR2yibhGgerrKmipcfJbwFmQfsGfEWcV6nWX+JM/12VexVAn
+	 jJ9GETyxhhX8zPkFEmmyeaR3yQjq42+LyW1r+aZ5JSgiXImYB/xXP763fx80ymAQw58mi
+	 06yVcMTc3L8k/jKTj19MnWFhxY34dYrcls5OlwZMq9siSPrxAk3jm+wyHWbFvM6AtQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=icQXP6xf;
-	arc=none smtp.remote-ip=95.215.58.181
-Received: from mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kweYnCMH;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511B0606A31D
-	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 05:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 511B0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAD5606A31D
+	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 05:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAD5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=icQXP6xf
-X-Envelope-To: linux-s390@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fWX6sz+QJWk/pcFDpCGKiwY1dOHHvZ10g8wsIl5PXto=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796879373; v=1; x=1797484173;
- b=icQXP6xf7/56Z+t2zQu6RiRR/GNW8Cyv15WhTHt3NcRr/apFR9Rc7jpHZVvcnUvkzfmROZs7
- dHxJxJuuBEnso+M+iIpWuQMXbCr2iqiindnQjUo66JkEP7iqz6T7hmhnGc6oMrpLuPoXp/Tc/+w
- 57A5Kz3aguEJqO6Hed0pOfSA=
-X-Envelope-To: linux-s390@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dc439e731878b074;
-	Thu, 10 Dec 2026 05:09:32 +0000
-X-Mizu-Trace-ID: dc439e731878b074
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kweYnCMH
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso3463078eec.0
+        for <linux-s390@vger.kernel.org>; Wed, 09 Dec 2026 21:54:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796882057; x=1797486857; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+        b=kweYnCMH8M7jMAUYdeDMzsVK33Rx9LEV2/SmbVahk8DVW79AP7qGhrN6RMbhiBpZIc
+         3+eFrTzJzWR+k/qhucduj+Fq3Ar4iwF1JxK924lFvSwqw/LTjqzosYnnLcUHC0FuW+YR
+         gOYbNjX96BqP2GnmiezCvptAwUXvOW421yvHKD3CfdlN0zTalCncaMZbEwxB9PgWL4LP
+         LkFWFOl+tDpbhvjj1BQx4jeVRhbXAVIFGOsUIn6Q7bzyB+/9xLN3FL129oFTB1YlnPW7
+         gM1uP+bj22vnLzo9s4yZ0caEEiiKUAAcWU97+9MhIkF6P4k7FeGIlcr7KqCpOEjkUGWp
+         90VQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796882057; x=1797486857;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+        b=PSvLQM7okJ5p+7DpNvOWVvL68MEYVsKwJWALonO5ZbTUVvBwn/wUkN5GBCHz7GF10S
+         BbSYtBN7wCvv5Vm0fscX6/YPKVj60HOghWNN5AcECNmJaL8i59CO4HwJe8fBZD9nibjW
+         2MxezsVvyJ3SgPmlvIrZ1S90xro+nhUYPfBhv0piGiQgANjoFd7Tk3p9+uVujjKWbtt+
+         3Xk9nIfejMjMM5UawgLmsoPSnvG68eHl1JYz2ZoCfhfsu55OAPAD9aqsnJBkt/s3AW49
+         QBwODnEaqeaqkYvF/KQIsbvv9X5Rt0YzFA1FSf4XSacnjbHZizyP5wJ7Cp4kL6ccuHa/
+         SpYA==
+X-Forwarded-Encrypted: i=1; AL+hErGE2xJFZwO3DhP38+S2kNXoVPkkmR9pKc9h9fj0O/FOvcgu70rnmvQDOk28fbv1O0TjRq/LmhE7b693@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRAebJbCxrlMzomDabLVQ1lHb6aTclWCAVt+o7+A1hDLmLEDXN
+	PS305z6eM3PehR3IUbcOPA3BUhHQbIM4c6Y5Lj6y5RSoKgKfF+nm2eGB2l2N8voB9Q4=
+X-Gm-Gg: AZFdTZf75kjf0f8rgRzYmUsNy+XqlSWBHWl7ZiQsf+Ki0Nycw26g4QnVKZi04o6MfBd
+	6seutMMRwRGKkiBiDrE0C9wG8EHwBuBYuq4RmLLDwHm6WDsQryqqc/knwZzSbMm8h1uyOjCxkSo
+	uboJKFCbRFXerQfdYJBTVJjNpxsjWbpWr8qAQVKrphG0CJcdr/aomZZ+n0sPLZLiwJ66xm0mxWf
+	cqYhGLG7b1bC3vLfJkVdN7z3szhTAHsiF3ULXTjFhdlCwI+mz/Ohe4ky4rIG/RoQjlYClHOLA8D
+	mUNVgFXgn8r2Vq9BYlKUlRihth8U/T4Qt3QVdQv2b5GGNJBj2+Kzl3KwbSFXIdq7mgaFeDK5hFX
+	5NyfvwYGVL7EdGsOY5iEljWhyWI2q9U1RcwSlhrtVYgLZSVwdU3RIY0xodJ9KXnrWSFIq8vb8ti
+	bEdytXutQXJCmj85o8NWRdSVlzYuliiHiBzX8vlo92WKu+wN/ESz5YiWu7sk7eqtcL+kQx8VnUy
+	CjOqp/XMeOOhde39Lye4hIpqATy209Jm6nlbus1OsXBr/+u9iNUiiI7UdkKHWgNt/LgVL5oCusI
+	j8Q04HJcYFGFfGGOeaSP7tVb0nrg7Y8qbxvxI2WC+JRZmvJaUGGVfSdeqTYEXaj+zGQ=
+X-Received: by 2002:a05:7301:348f:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-389bc5d9c59mr5074255eec.31.1796882056448;
+        Wed, 09 Dec 2026 21:54:16 -0800 (PST)
+Received: from G6L4RL2QG9.bytedance.net ([61.213.176.6])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 21:54:15 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] s390/vmemmap: Use the generic vmemmap population
+Date: Thu, 10 Dec 2026 13:54:05 +0800
+Message-ID: <20261210055409.21985-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208133219.1559914-1-hca@linux.ibm.com>
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -57,169 +110,45 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
-Date: Thu, 10 Dec 2026 13:09:15 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2BF29C19-1EA1-4C90-90AD-7861494F29CA@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
- <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
- <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
-To: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+Patches 1-3 make the generic early page-table paths honor
+architecture-specific allocation orders and initialization. Patch 4
+then converts s390 to the generic vmemmap population path.
+
+This series is based on mm/mm-new at 74c1390e0574, which includes its
+prerequisite, "mm: Generalize HVO vmemmap population" [1].
+
+Heiko's HVO series needs to be rebased onto this series before testing.
+Luiz, could you then retest the boot-time case with:
+
+	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
+
+[1] https://lore.kernel.org/all/20261205032627.4745-1-songmuchun@bytedance.com/
+
+Thanks,
+Muchun
+
+Muchun Song (4):
+  mm: make page-table allocation orders generally available
+  mm/sparse-vmemmap: honor page-table allocation orders
+  mm/kasan: honor page-table allocation orders
+  s390/vmemmap: use the generic vmemmap population
+
+ arch/s390/include/asm/pgalloc.h |   7 --
+ arch/s390/include/asm/pgtable.h |  40 +++++++++++
+ arch/s390/mm/vmem.c             | 113 ++++++++++++++------------------
+ include/asm-generic/pgalloc.h   |  11 +---
+ include/linux/pgtable.h         |  24 +++++++
+ mm/kasan/init.c                 |  13 ++--
+ mm/sparse-vmemmap.c             |  18 ++---
+ 7 files changed, 134 insertions(+), 92 deletions(-)
 
 
-
-> On Dec 10, 2026, at 12:00, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->=20
->=20
->=20
-> On 12/9/26 9:27 PM, Muchun Song wrote:
->>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->>>=20
->>>=20
->>>=20
->>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
->>>> Commit 64e2f60f355e ("s390: Disable =
-ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
->>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the =
-generic
->>>> HVO code performs live valid-to-valid kernel page table entry =
-replacements
->>>> using plain stores via pmd_populate_kernel() and set_pte_at().
->>>> On s390, modifying a live valid translation entry directly into =
-another
->>>> valid entry via plain stores violates architecture rules and leads =
-to
->>>> stale TLB entries, translation errors, and crashes.
->>>> This series introduces overridable architecture hooks for live page =
-table
->>>> replacements in the generic HVO code, reuses the existing =
-set_memory()
->>>> primitives for s390 kernel page table updates, and re-enables HVO.
->>>> Side note: the second patch is identical (except for context diff) =
-to
->>>> [1], since it is also required for other page table updates in =
-kernel
->>>> address space.
->>>=20
->>> It seems you might need to do changes according to Muchun's review, =
-but
->>> I went ahead and did some testing given the work we did for
->>> 64e2f60f355e.
->>>=20
->>> I tested the following on a small s390 KVM guest:
->>>=20
->>> - MM selftests with HVO disabled
->>> - MM selftests with HVO enabled
->>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
->>>=20
->>> The original reproducer for 64e2f60f355e was running the hugetlb
->>> selftests with HVO enabled in a similar guest so that's covered.
->>>=20
->>> All tests passed. I'm getting the WARNINGs below while running =
-selftests but
->>> this is also reproducible without your patches so:
->>>=20
->>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
->> I guess you only test HVO at runtime, right?
->=20
-> You're right.
->=20
->> What if you configure
->> hugetlb_free_vmemmap=3Don hugepagesz=3D2G hugepages=3D1
->> in the cmdline? Did you test this scenario?
->=20
-> I hadn't test it. I see the Sashiko review now. So, I tried this now =
-and
-> voila:
-
-I have a few local commits to convert S390 to use the generic vmemmap =
-population
-path. This might solve the problem. Would you be willing to help test =
-it?
-
-Thanks.
-
->=20
-> [    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted =
-7.4.0-rc6.hvo+ #4 PREEMPT(full)
-> [    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
-> [    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 =
-(__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
-> [    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
-CC:0 PM:0 RI:0 EA:3
-> [    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 =
-0000000000000000 00000308a3f4e920
-> [    0.273002]            c010fff03e9be350 ffffffffffffff00 =
-0000030800000040 0000000000000001
-> [    0.273004]            0000027e00000002 00000288a2a03c20 =
-00000308a42f4b08 c010fff03e9be348
-> [    0.273005]            00000000802a9600 00000308a4022270 =
-00000308a2fad114 00000288a2a03a78
-> [    0.273010] Krnl Code:
-> [    0.273014]            00000308a2fad120: e3b04ff8ff71 lay =
-%r11,-8(%r4)
-> [    0.273016]            00000308a2fad126: ec9400298064 cgrj =
-%r9,%r4,8,00000308a2fad178
-> [    0.273018]            00000308a2fad12c: ec78ffd2007c cgij =
-%r7,0,8,00000308a2fad0d0
-> [    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm =
-47(%r11),16
-> [    0.273022]            00000308a2fad136: a7e4ffcd     brc =
-14,00000308a2fad0d0
-> [    0.273024]            00000308a2fad13a: 5810a020     l =
-%r1,32(%r10)
-> [    0.273026]            00000308a2fad13e: e300b0000004 lg =
-%r0,0(%r11)
-> [    0.273028]            00000308a2fad144: eb56100000df sllk =
-%r5,%r6,0(%r1)
-> [    0.273029] Call Trace:
-> [    0.273030]  [<00000308a2fad132>] =
-__hugetlb_vmemmap_optimize_folios+0xd2/0x200
-> [    0.273033] ([<00000308a2fad114>] =
-__hugetlb_vmemmap_optimize_folios+0xb4/0x200)
-> [    0.273036]  [<00000308a404ceea>] =
-prep_and_add_bootmem_folios+0x2a/0x190
-> [    0.273041]  [<00000308a404dc90>] =
-gather_bootmem_prealloc_node+0x2a0/0x2c8
-> [    0.273044]  [<00000308a404dcea>] =
-gather_bootmem_prealloc_parallel+0x32/0x50
-> [    0.273047]  [<00000308a4043da4>] =
-padata_do_multithreaded+0xac/0x490
-> [    0.273050]  [<00000308a404e904>] =
-hugetlb_bootmem_struct_page_init+0xa4/0xc8
-> [    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
-> [    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
-> [    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
-> [    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
-> [    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
-> [    0.273070] Last Breaking-Event-Address:
-> [    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
-> [    0.273075] Kernel panic - not syncing: Fatal exception: =
-panic_on_oops
-
+base-commit: 74c1390e0574681adae307a67dbdb867a5ebda47
+-- 
+2.54.0
 
