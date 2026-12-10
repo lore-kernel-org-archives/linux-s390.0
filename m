@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926577;
-	b=p7WysfP5tHFl9p/SxUgZouA5scLwBXuEI6N/1LflYxpvWI7xn+DCFZ3rzHxd9U6/WwEf
-	 7pUKulMNEQ9tjLypqS6QFM8rmWhnBVZJ4PbqP2UmbEA5P9iPj3EJzpjTlnii3E1+HvOgA
-	 7XPxHi7Jop/34VC5JiJTaTp9cUVDKYTQ6+mcOxz1jSzcXQjdI2YiYk0RqIq+TQ4lT9Hwb
-	 CVMzxw1c3Gx0w2BGyeK5HPcI/fV9CQedEyo61S7dceO8UeSRv5ek8WTscapkCenAl9s8m
-	 U9rJtAa/gsntL2jp8tioHfh48wh7Cvd/UcccDn+/TXZPvgUYu3X03I/Wev1sUwaWKEw==
+	t=1796926582;
+	b=z9CY+pUaLwmZKzsseNFP8jfoCCRbwLvATu6MUrhlldGaZPGA7OVXhV/C7lQT7MVhVnOb
+	 uBrZPmLi/peS1uVSPK9JVsvmIOPJthYUBwmWMmBZbwxpFYU3WLV3SQ9P43UVcOExdze9A
+	 Xm4KWJ4W5Yluwro3ThQbTIF60wurIGeDsxV/HiJwYbQAM/mo7e7PPkUf0zlNT/4Y3sDgd
+	 qWx8oZz5sFKypxmwVu3brRcyf2OZvrifaIDAT4yA84mUxkTS/MIIIide3YVyeTCdQxzTv
+	 KE2oeO2WkKHr4oaUweKa2nICxlelfuN4gPzXzVkYXFY2Zvj/AGkQd/IsHbZTxgLsyBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926577;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
-	b=F0yaI/rj9aSSzgnYXTh9nxGlR6tY3JdLFy0NTgjG+Z2oUq8tg+xuNiGWWxAcbyNzt8BX
-	 NBMdSAXQ00vK0e6maJFYxIsSz0WKco3pqsSwceGlLkoYg8dKguhAkPaPhMKjbNxyoodrw
-	 YHheOba5FAkjwDTP2d9mKeomgrOlJnHGr2dEteC6eW2EvmMFySeWKFwRys0iN3k4oC762
-	 QNH57M6hiZPINPDWw1oPIYtPJjDYsJiyz1OqF/Jian6tieGQjBvmO3bvr/QVz36xbktSy
-	 QG1vKSpNXloXmWPI4QKj76FXlfZA/Q6v6jxMp+91yykn7v04JAw1fmnvwYpEbvb+W2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926582;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GKkiLyj3gbtL3j8vCX0AkILTyVsV0+TecQ867UZplAI=;
+	b=HShNKUAEvkEIFBTA4u/uc8IN1laIYyns8h9CwFaEtAdUy4AFyljGT8sjTJNUpvpzMIxl
+	 5V93Afm6T0WDdOGE7DDszINFiJh2DV9IIzIGukwP77NZXItB0P/7Akf057zCyEw3tTh+2
+	 4HnYR/YJwkb+6mo3xTpBhZldGRo8ga/QoTK+xaIOsNvl+5FfFZGJwJSXmfMUOoZzdeqbe
+	 UnMWJ/IRObdyn3cny7km5M7FUyYkEJwCkbALCdYqtJ4C1k1NYdHGn/iFJ51ehxJHYMV0f
+	 BbxhfZ7Ykr8A+IeSqLfiXydjAuR+hJNULfUBVE3JC6SYB3zbrP93MwGQbnyklovAXkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA30F606A331;
-	Thu, 10 Dec 2026 18:16:17 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9A2D606A68B;
+	Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A2D606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5591F0092B;
-	Thu, 10 Dec 2026 18:15:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926577;
-	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byRKf3vMSqbmhPUdfqCNIhehBTE59vSfbHkD94HgyQ+9KvXKkvV/IDdAr1q+RefEq
-	 5fWfZsPOpK/3wxPTjyfSiR0qrMHFhFVij+E8FEg3Y8s3QGWCg1PffH2pKWs5B3Y7+u
-	 Jn4mKkkT0ckalESGzf7T+6t9RQ4g20YA9sx7qfSf9etPZ4Mql5urTOcguJ93LGeYYF
-	 30Q+pBvWHwqZh4/+LlCirdvk6KqcxYiItLU7jfv2qPJGUu1d8t9SRFHMp/r2lsCU3/
-	 CLvXp5534LB1/f7P42kdT/awA2pUZOTC1j8a87NoSHb7CNt1KnF94RBvXwvxA2FUxc
-	 vRWjoFnaqvctg==
-Date: Thu, 10 Dec 2026 18:15:55 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axrr8RUUPC7VEBL6@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31F801476;
+	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
+Received: from [10.57.54.4] (unknown [10.57.54.4])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45CD33F632;
+	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796926580; bh=pRcBWqfBNVU1xJ1gL0u3P3rWcNLWi7iUYEF6BUX9wHg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=U9Mf4O6qWae2U64CEpd8hOF74mvp/tNJF8wMxkErAm6Qkto934RZNgrQclT7CVonY
+	 wEWZTN6GIRqDoljO1kevL9BYenKUe1leZpBgQpPT0z/0r1Crtm5drGeKZbt24Ffrxq
+	 lrZejJ4vUmr9h0tCEI/9fwCsqAaUW4Kkl6nZ+t1A=
+Message-ID: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
+Date: Thu, 10 Dec 2026 18:16:15 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -89,33 +53,67 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
+ driver
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-4-svens@linux.ibm.com>
+ <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
+ <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 10:01:05AM -0800, Borislav Petkov wrote:
-> On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > But to be fair, Chris has been doing review :)
->
-> I don't mean Chris only - I'm hoping others will read it too and realize that
-> the current situation is simply impossible to keep long-term.
+On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
+>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>
+>> As far as the rest of the driver goes, the lack of any kind of
+>> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
+>> out-of-context while the accelerator is... accelerating? Certainly not
+>> SVA, that's for sure.
+> 
+> The st64bv0 instruction in this case is safe because it is executed
+> synchronously and there are no background memory accesses once the
+> instruction is completed.
 
-I agree with you wholeheartedly, as somebody who does
-disproportionately-more-review-than-most in mm, and who has been burned badly by
-the AI slop wave, I'd like to see more of a balance.
+OK, then it would be nice if the patch made that clear. For all I know 
+the payload of the ST64 might just be some source and destination buffer 
+addresses and the return value signifies "you are number 37 in the 
+queue, I'll have your result in 5 minutes."
 
-But sloppers in general are not going to do that. They're not going to do
-anything you want. They just need to be ignored, long-term, it's the only
-solution.
+It would not have been my first guess that you can offload enough useful 
+work behind a single atomic memory operation without blocking 
+asynchronous exceptions for an uncomfortably long time, but oh well, 
+interesting!
 
-'Write-only' developers need to step up though, especially now.
+> It is SVA in the sense that there is actual hardware using the
+> process page table to access its memory transparently, but it is
+> different from PCI SVA in the way it gets there, in particular
+> not using ATS or SMMU.
 
-I already dropped my reviewerships because I simply don't have the bandwidth for
-this any more, I know many people who've stepped back from review who used to it
-more, it's really a time that people need to step up.
+I meant that if there _were_ anything asynchronous, the SVA framework 
+would not help with managing it, since it is rather than point that the 
+PASID context exists independently of CPU thread scheduling.
 
-The silently relying on the 'usual suspects' to do the work thanklessly is just
-not working any more.
+But now that you've said it, yes, I do firmly think that this is not 
+"SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
+it's a CPU component using the CPU MMU to do CPU things; in this case 
+apparently a clever trick to effectively implement custom data 
+processing instructions without impinging on the ISA or system register 
+space ;)
 
---
-Cheers, Lorenzo
+Thanks,
+Robin.
