@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917639;
-	b=omDdzX60Q1BbsTTnwhb0Gj+XdpaJ3XU0eW1JN34lND1yFhVXYiRFZaDyER3uocR3nGNN
-	 EhR3sbKwX+WFV43fU+eU5Ch1CXApNb3hOX2Ez3bkp2sRXoxbnVsk9Nmjp/0gzRux3zyLQ
-	 K2quIkK9TT3muqLMIqfGW/QUQg3mMZo5lLJbaffFc0rSa8rMrHOtua7nWxb+JMI++8eDI
-	 P4sfkR+Ugk8BmyTEX2REnfYvvrcvwIsmym2RI/+Nk9wR7LeyG9q6ui/0puNSUqzhl7IPM
-	 QZj97ySYQSQb/rjdgzkpdh3/tk7Duimztbora8nghHKg7CcwSZMHikm8+l8nffQQDhQ==
+	t=1796918596;
+	b=FUGN/w2CuvkHjqrZuDHTrjjuuENRtnY6yFE9iWE500+wZxQ9LmSvuNY6V/bC5/pHJwmB
+	 iDRxHwv9o8Txs6YUxBNMLOXHI9kFIKOecqrnLuwTVauGunPbofNtBkxP7H5qBgOfwtngn
+	 BWln3+xH/ShJDGWieQb+3IF11iOtK345+GbdbJyDhGtV8YIJAyGnT46aoye70HR09k1c+
+	 APiIonSS/rzXd62XBImmrKltKAu9s46ubuUtneWRuMdSQY5wA3e2LtOuBTQsOBpnHN7qL
+	 mJX4ddbN8YVrskJnYrOEDLY0cPwwleDND3IAIOHwrSbnkObirDickEOA9mToMUzPNWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917639;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZCX+MBZpKaa5BihEkdGFgVt7BhsAERGwOjopzpyorig=;
-	b=SuN0htB0cRT0weInmgHfxRJ5SpDnao50//ahHZHGDydMo/W1tP49jPoI3plVR4DaMUOb
-	 drSvPs8pW8hGiAo25oHo/ElKNASIcBH+wrsOMTinKw4sGwc8cuCUTELUUZgglzLrc/eqe
-	 Fueb99c4fwpeXlsdzzWk8WV1fZqglFnKxCLYQO3CLWeo2zlJ4kw3AbQ8uEGyNgyXccv3a
-	 yosimEYTXJTKhpKUCW3YgNY2t4QZQiGsUr0baWyF+N2gMxRP3EQ+WCMiPwXdRcPHzfcCG
-	 01zwV2Ui14Az/N8mrYGBLYj4LAbOMmlByVRvXrCQxAZdM3+q2TI8SRgnTwSLd0I9zkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918596;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=;
+	b=4Q4dIyW9RTn1kxQKRDouy7hMwHw0JFvy5JbENqXrML4X3a2wFaZJYGj7BKAhLLK+GfNq
+	 Ue1IHPS7n0UFrnodWmGRNPFH7299ffe+cWbLqlCoCqarjq0kfPu7RIqC5WvH+KkIAjAyx
+	 8Z0hAbZ2iRYgqCfC98+8EbcuMHVeLY2LvVG2f3BMRAqvysF2UikdlGXIvMXX5PVlsmMpr
+	 Vx5nfhOmOteuMEaxsUEf5i8wHp+jh2603R77un3NpNmsqPwjY1wu2MUSSVP9IUx6wAaw4
+	 j+gdkYAPGlMt6dE0dlxaw89o3lrRgakObnfHHGFb7FZDf6FA0Jxh+G1wuI8tSLrqs/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Loh5gbru;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MsQTf0P7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX1kWcwa;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F31660A262C;
-	Thu, 10 Dec 2026 15:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F31660A262C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D69606A31A
+	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 16:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Loh5gbru
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7ARFA2474786;
-	Thu, 10 Dec 2026 15:47:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=ZCX+MBZpKaa5BihEkdGFgVt7BhsAERGwOjopzpyor
-	ig=; b=Loh5gbruSHt0nSG4wqLrf4ZN420cur6ToN89WhUn0ffcoLYtR4XJowH7A
-	4FznpSnmaKTKUXm3sJL0/Aqfmz79uWoNZFUSxLvKVLcbCSHclBBcTJaLonAH+OnB
-	cykZGVXlRCPaEtyOdxAFhApDKM2VW5FOqsTi89zlLgGhngSjKr/nQV8zzlnsDf/q
-	elBBJf/RQbbsOZhhJRBfLOpeATY8Q30CQ6Xy3qEHjdmILdIJrG/nAkTFv8v0fnEM
-	89vIGtqWUWPdiVbMueAywTY8gAg2c383ssZHehT+hmiW4i+3JkQ7rLRObKF2ggkE
-	on6nL5YlW3dzJVGtQqSdHBpNzBEvg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r20c9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 15:47:09 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAC9ReU3523662;
-	Thu, 10 Dec 2026 15:47:08 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxutgvh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 15:47:08 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAFl7WG8717162
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 15:47:07 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 65C9A58054;
-	Thu, 10 Dec 2026 15:47:07 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7525B58056;
-	Thu, 10 Dec 2026 15:47:03 +0000 (GMT)
-Received: from b35lp69.lnxne.boe (unknown [9.87.84.240])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 15:47:03 +0000 (GMT)
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: KVM <kvm@vger.kernel.org>, Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        linux-s390 <linux-s390@vger.kernel.org>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christoph Schlameuss <schlameuss@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>, Nico Boehr <nrb@linux.ibm.com>,
-        Yvan Janssens <yvanj@cyber.gent>, Yi Lu <amatri@whu.edu.cn>,
-        Jens Remus <jremus@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Oliver Upton <oupton@kernel.org>
-Subject: [GIT PULL] KVM: s390: Features and fixes for 7.5
-Date: Thu, 10 Dec 2026 16:47:02 +0100
-Message-ID: <20261210154702.50581-1-borntraeger@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MsQTf0P7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX1kWcwa
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 647991D002F2
+	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 11:03:15 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 11:03:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796918585;
+	 x=1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=
+	MsQTf0P7+JLeOf7iOV1ysIDTGCwxNVUSXibIHX0tjR5ag9IxUCZtn2fZ0/NBhLjj
+	l6Uik3OJiVvQ2/TCPMO582AwxSK0mm93gvDlx4PYGiZX/Fa2Ra/v7wIWYMAllRzo
+	/hd6EYPMG5SRd/bUsTcgSSlxfGDgFN2eMHLrZwhJdHcFQXn4KZZ3xPyXXD8TnZVR
+	ZsIJsyEKayozICqY2dsOiEPzYgiMQJGOyDbOTPTHJx+jJUIAFJmyPmTGl09L09mW
+	gZH0wEid4ZQeczJ68NrneZoYvRkwPqGhmU9eksYDRDqlPycVgcJztImniaFiUX92
+	h3KgGZ25+UW7Ol23kpFitg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796918585; x=
+	1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=H
+	X1kWcwa46OaqIk6xU/93eSoUMzSCF++EZ4nUjaZa/WvPLz9AFsHxFd30cgqOKFdD
+	qui34faW8COYLzzfS6C52L6fetDPc1Q8ZDb4Gn269oH91/ZRxSzQGZyJmpEmEWdc
+	JyRay9e9IZkDFOKgc2Idc2rjiI7GSm20hPfn/Wes8OcfPcmJzliyW3VodHM7pkpL
+	Pu+ycjkrE+G47OKLMYdpe0ndmEzw55nn19y+P+dkfKYazFqAohlmbgD0CJyoTo+e
+	Z0tyTKySskSzm9sJkbmrJSTaBmUEynBvSig9yVTJLRdLo2VIjZISUoS6Zfu7hyId
+	R0ZzoDXpydnQfYtkxQWtw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796918585; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LXMzOTBAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:tT1MQslovjJIHbKAlVFKpO/zIKaFG91cna9KlgQHrB1huAv
+	aSc9SZw5czZf0ZEgKV21y8eguivaRUc2/nib9VGmA4eYSS/evG/glCnWqBgSI1fG
+	Qg1jQQ9+PajLswoFl46paa6sJXRTeyn2yJdPdVqmoOQuhXjTLGRp+O2gaVuOFUre
+	PvUknpvrEC3mSCLZASvYJfTXCEvEj3JxcdJm5S6x1zelcZrP0Mple9jf2X0ksqd+
+	MIj6tx90estZWva7EMnn0xSs912nq4e0s3LXo1Tkjn70sNfQxRaHwELYyPLmBxyy
+	1V14CZlc81BIJqFfaRvtVPvGmvQ1SSvEvWo5iPQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ENhhyPQDl5qb7/LclfVMQRFewWTi2RjbHqZ7yRF+Xus=:rNGdR6muScnAvdR24YqZ1lzTwjzCFSjWnU9YrZx/ymw=;
+X-ME-Sender: <xms:M80aazxy8Dbfckr13HTu2rCGWRsdBcOLZf211E5KDsmNmdonqRGIGw>
+    <xme:M80aa2Ff4Z05mU-vrPXrcZ1t7Rgox7qm5taeDRFhNlkHZk72AgTx1Za1RDlJ4PX7B
+    8B43VeMRPvhytMXtVMhLxuelMnkuDne-ZzGaAdMYKzUnvEriAkahHsDFw>
+X-ME-Proxy-Cause: dmFkZTG0LAWwF08YB/T8rIij62TSFx5xE2AVErOf6+7eWOI93EhdCLSJpsz9VPISSeNuWz
+    idtXmDOa03OdPoxb+cpaI4eink0KQ83COoZp2/6gMFAd0CBm2Kq/TREL0tyRPzjaZ5eJdL
+    NmLkGX9ONYZWgB9bLL0X7gjeHOTpVZcg33Va8q3zNRyCZEyROTMGweR5c7XJwGdnEVIOEy
+    sCKNSVBr7mvBHUeWmuqEcAbb8pqmj6PPyb4HhnkqPle9UEuSB2whEI7PoF78jORIt+D6mU
+    pDC44l1SO0aLRT0RzaqXBKgq9D8FJUxYQiPD3KWb8yLYnJ4W3p6PIKOCDh0D6RSGw4nkEO
+    S1cGcMAz3dZWHB1h/2EjzSICmqHlXA/zma8QNyjOwPeGq2C5y72nFHuBgk38yuvF9oZ1ki
+    JLPrfxR+7/CK3QWx794xU9mh8Ar/bOaSSvJ3SYo+2C2/Z9MQZeFYicy4fQg5JPYTBDIAg2
+    sqSk/TPp88LHiFp8xtl00I7v4/CgqU2Tcn2sadZluwcztNFkx+3UpuW/Jt1M1aKpF6+9OF
+    CWTzjp5Q0Nr6nziO9D23zXkWSFLc1rN0jwlEQrQmkrE6s0zouxc4r2Eb2zroQXp3gz3AdO
+    zLxoSBLktXO11fhK5kPYbRMWS5wp1i200yvanpY+PFbt9Ca9pyGMizTpkQrg
+X-ME-Proxy: <xmx:Ns0aa7IYJcHIybC-fIyxtw3nwAGJXIH_gg-Kfo5i2rtDwLDtlPW4Lw>
+    <xmx:Ns0aa51IudOaFN2tCJR4ZkfwzqbkiF4beqrGDQu5oYNHW61jOhjPRw>
+    <xmx:Ns0aa6WrnMA0lMBsKtPsSiyEU6kkUUzRnL__flTa--Eo7vX4TyrqDA>
+    <xmx:Ns0aa_XuL7SkS2BDg6G46L8CJFNu-TKccjhAa2sMEON9GmrOAx5bCA>
+    <xmx:Oc0aa6Mm4dPoGCtEV198VLSE6DxLFbyjXOwH9RGWpb1dtVl1XFMbPH_K>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id AE81832A00A0; Thu, 10 Dec 2026 11:02:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -103,244 +115,92 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: X4t62-RkP-Qel3NHFraLCEzNOCHlCPG0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MSBTYWx0ZWRfX0z879ELu2xZ/
- pJbB4/QdKk8y8LBFB0VX3Yit1Ftxv4heSnmrWEnEASGlaKICv03U4HnXFWVEnWnkPYtCgeWDH8m
- reMeHhKLtycWA8nv4O+vuvW15SUw8LDkmvMFEDYlgNTTncpFiPvSsUxLrO2BA9KfJlB2OhrJS3a
- P6eD66Z/Bg6cN2CEpGMbiVEOejj4W2/QKeaYjO4ZA1Jlob5MRdJDo/M359R1dYpWLikrH9qHv9f
- yM4A839bTUpSr4xxIUgL19vdRXd7xCivxWpULEqB/hPxs+qLWsskmj5+qc3ARe70ZzuOYDWGs3I
- r2UIfNoxnq/c0KZ3bqsf/e+h9/JDcO+bbnCPyfqGNmCZMQ8iLcfzZj2uuye3l/xI0AVUWTvKDNa
- 6NXpx6sDjYP3Qd1Vu0WaRYgowG2oVNQxgMaSynvVefSzZs/aZB+tV7R53IfuxPIfQ5zERCVuzFA
- jo8PWa+LNDFXka7R0LQ==
-X-Proofpoint-ORIG-GUID: X4t62-RkP-Qel3NHFraLCEzNOCHlCPG0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MSBTYWx0ZWRfX4NSfsoh0bG5Y
- UQ5bEyLbO6JySpdiE5BoUUTEMkhvE9HLNd8CwEpFBnWoTeofNkLJiEwaNiY1plOGXEHHPm4K4PA
- KNqekxAnAbBn6TK//pF77FeEi9eIUWw=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1ac97d cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=bp3cmTCO3tjxKg4zh8IA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100061
+X-ThreadId: ALRtkti0wgqB
+Date: Thu, 10 Dec 2026 17:02:39 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Robin Murphy" <robin.murphy@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+In-Reply-To: <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Paolo,
+On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>> From: Arnd Bergmann <arnd@arndb.de>
+>> 
+>> On devices that are tightly integrated with the CPU and use the regular
+>> page tables for synchronous commands, the PASID is ignored and the
+>> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+>
+> This is unhelpfully vague - how does a device "use" pagetables for 
+> "commands"? What is "the PASID"? From an Arm perspective, "devices that 
+> are tightly integrated with the CPU and use the regular page tables..." 
+> immediately brings to mind features like SPE, TRBE or especially the new 
+> CLA thing[1] - which it sounds like this kind of is but not - that don't 
+> have any obvious association with SVA or PASIDs at all.
 
-please pull the following changes for next (7.5). The branch is based on
-Linux 7.4-rc5. It contains Oliver's topic branch kvm-arm64/sysregs-s390
-(merged unmodified), which is why there are some arm64 changes in the
-diffstat. These come via the kvmarm tree as well, so git will dedup
-them.
+The driver in patch 3 exposes an MMIO area that is accessed using
+st64bv0 to pass command descriptors into a device. The device itself
+is not connected to an SMMU and only accesses memory synchronously
+while the CPU is executing the st64bv0 instruction, so it is able to
+use the ttbr0 page tables and not need a PASID.
 
-There is no conflict with current master from my side.
+>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>> drivers install an iommu_mm object in an mm for such devices.
+>
+> Why? The first paragraph has just gone to pains to explain that whatever 
+> this is neither needs nor can even use a PASID, so why on Earth do we 
+> now need to do all this hackery to set up fake SVA just to allocate a 
+> fake PASID to then not use?
 
-Further s390 fixes for 7.4 are not part of this pull request. They go
-via the kvm-s390-master tags.
+The idea is that st64bv0 can only safely be enabled in a process that
+has a valid PASID, because the same process can in theory use another
+device over PCIe that does use the SMMU PASID feature. iommu_sva_bind_device()
+ensures that all devices that successfully call it are able to share the
+same PASID.
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+I'll update the patch description to clarify this.
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+My original version (not posted in public) did this differently
+and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
+an IOMMU. This would be fine for the IBM accelerator case, but ended
+up being more complex to implement and artificially limits
+processes to access either PASID-based devices or this device.
 
-are available in the Git repository at:
+>> As before, multiple SVA devices can be used by the same process as long
+>> as all of them are able to use the same PASID. When a device without
+>> an IOMMU enables SVA, the process will still allocate a PASID that can
+>> be used for any other devices accessed by the same process after a
+>> successful call to iommu_sva_bind_device().
+>
+> The code appears to imply quite the opposite of that, since it 
+> apparently allocates the fake PASID from a range many orders of 
+> magnitude larger than the largest real PASID could be (in PCIe at 
+> least), and that's before we even consider that devices may not even 
+> support that much. Thus if anything it appears to have the maximum 
+> possible likelihood of _not_ being usable by "any other device".
+>
+> Yes I'm being pedantic, but things this non-obvious really warrant being 
+> explained properly.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git  tags/kvm-s390-next-7.5-1
+The allocation should normally get a small number that would work
+for any type of IOMMU (or none). Unless I intentionally pick
+the IOMMU_NO_PASID case, any limit would be artificial, though
+maybe limiting it to a 20 bit number would make sense since that
+is the largest that any PCI device can do.
 
-for you to fetch changes up to ef4fdfd1713fe14064e974d45737c83aa218d93d:
-
-  KVM: s390: Fix stale comments (2026-12-10 14:57:02 +0100)
-
-----------------------------------------------------------------
-KVM: s390: Features and fixes for 7.5
-
-- some selftests for fixes that went into 7.4-rc
-	- vsie ESA mode
-	- ESSA migration PGM_ADDRESSING
-	- vsie validity
-
-- arm on s390 system registers
-	- arm parts via topic branch 'kvm-arm64/sysregs-s390'
-	- remaining s390 parts
-
-- arm on s390 host interrupt handling
-- arm on s390 feature handling
-- enable hpage by default
-- Fixes
-
-- s390 changes outside of KVM, routed via kvms390 as agreed with the s390 maintainers
-	- machine check handling for guests
-	- host interrupt handling for SAE
-	- perf for guests
-
-----------------------------------------------------------------
-Andreas Grapentin (2):
-      KVM: s390: arm64: Stub kvm_vgic_put/load to prepare for kvm_vcpu_wfi
-      s390/perf: Recognize SAE guests
-
-Christian Borntraeger (4):
-      Merge branch 'kvm-arm64/sysregs-s390' of ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/oupton/linux into kvms390/next
-      KVM: s390: selftests: vsie_esa_test: add r0 to clobber list
-      s390/nmi: Do not forward service-processor damage to guests
-      s390/perf: Do not dereference cpum_sf sample register
-
-Claudio Imbrenda (2):
-      KVM: s390: Enable 1M pages by default
-      KVM: s390: Fix stale comments
-
-Friedrich Welter (1):
-      KVM: s390: arm64: Implement SVE for arm guests
-
-Gautam Gala (4):
-      KVM: s390: selftests: Add ESSA migration mode PGM_ADDRESSING regression test
-      KVM: s390: pv: Remove misleading gaddr output from KVM_PV_DUMP_CONFIG_STOR_STATE
-      KVM: s390: make kvm_s390_vm_stop_migration() void
-      KVM: s390: selftests: Add vsie validity interception tests
-
-Jens Remus (1):
-      s390: Add range check asm macro
-
-Steffen Eiden (31):
-      s390: Guard emitting assembler macros for insn-common-asm.h
-      KVM: arm64: Route VM ID register accesses through helpers
-      KVM: arm64: Refactor idreg caching into dedicated structure
-      KVM: arm64: Extract number of sys_reg_desc into a constant
-      arm64: sysreg: Convert OSLSR to automatic register generation
-      arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
-      arm64: Prepare headers for sysreg sharing with s390
-      arm64: Share system register related headers and functions with s390
-      KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
-      KVM: arm64: Prepare sys_regs.c for sharing with s390
-      KVM: arm64: Share system register code with s390
-      s390: tools: Share arm64/kvm headers
-      s390: Read/write ARM system registers
-      s390: Query arm guest time
-      KVM: s390: arm64: Query Available Arm features
-      KVM: s390: arm64: Verify machine feature set before loading
-      KVM: s390: arm64: Implement feature sanitisation
-      KVM: s390: arm64: Implement arm system register managing infrastructure
-      KVM: s390: arm64: Integrate system registers into the host
-      KVM: s390: arm64: Use QAAF init save area
-      KVM: s390: arm64: Implement exception injection
-      KVM: s390: arm64: Finalize page fault handling
-      KVM: s390: arm64: Promote PTRAUTH capability
-      s390: Report AEF features to sysfs
-      s390/sae: Prepare handling host interrupts during SAE execution
-      s390/sae: Add sae_entry and sae_exit symbols
-      KVM: s390: Share mcck_volatile_info between KVMs
-      s390: Rename CIF_MCCK_GUEST to CIF_MCCK_SIE
-      s390/nmi: Handle MCCKs for SAE guests
-      KVM: s390: arm64: Enable SError injection
-      KVM: s390: arm64: Enable mcck forwarding
-
-Sven Schnelle (2):
-      s390/irq: Add kvm_exit callback for arm-on-s390
-      KVM: s390: arm64: Enable host irq
-
-Yi Lu (1):
-      s390/vfio-ccw: Fix NULL workqueue destroy on init failure
-
-Yvan Janssens (1):
-      KVM: s390: selftests: Add a test for nested guests in ESA mode
-
- Documentation/ABI/testing/sysfs-firmware-aef       |  51 ++
- arch/arm64/include/asm/cache.h                     |   3 +
- arch/arm64/include/asm/cputype.h                   |   3 +
- arch/arm64/include/asm/kvm_emulate.h               |   5 +-
- arch/arm64/include/asm/kvm_host.h                  | 101 ++-
- arch/arm64/include/asm/spectre.h                   |  13 +-
- arch/arm64/include/asm/sysreg.h                    |  12 +-
- arch/arm64/kernel/vdso32/Makefile                  |   2 +
- arch/arm64/kvm/arm.c                               |   3 +
- arch/arm64/kvm/config.c                            |  12 +-
- arch/arm64/kvm/guest.c                             |  11 +-
- arch/arm64/kvm/hyp/nvhe/pkvm.c                     |  10 +-
- arch/arm64/kvm/hyp/nvhe/sys_regs.c                 |   5 +-
- arch/arm64/kvm/sys_regs.c                          | 113 +--
- arch/arm64/kvm/sys_regs.h                          |   1 +
- arch/arm64/tools/sysreg                            |  14 +
- arch/s390/include/arm64/kvm_emulate.h              |   2 +
- arch/s390/include/arm64/kvm_hyp.h                  |  18 +
- arch/s390/include/arm64/kvm_nested.h               |   5 +
- arch/s390/include/arm64/sys_regs.h                 |   9 +
- arch/s390/include/asm/aef.h                        |  12 +
- arch/s390/include/asm/fpu-insn.h                   |   2 +-
- arch/s390/include/asm/insn-common-asm-emit.h       |   8 +
- arch/s390/include/asm/insn-common-asm.h            |  28 +
- arch/s390/include/asm/irq.h                        |   2 +
- arch/s390/include/asm/kvm_host.h                   |   3 +
- arch/s390/include/asm/kvm_host_arm64.h             | 240 +++++-
- arch/s390/include/asm/kvm_host_arm64_types.h       | 115 +++
- arch/s390/include/asm/kvm_host_s390.h              |   2 -
- arch/s390/include/asm/kvm_host_s390_types.h        |  14 -
- arch/s390/include/asm/kvm_host_types.h             |  14 +
- arch/s390/include/asm/nmi.h                        |  15 +-
- arch/s390/include/asm/processor.h                  |   6 +-
- arch/s390/include/asm/ptrace.h                     |   3 +
- arch/s390/include/asm/sae-asm.h                    |  45 ++
- arch/s390/include/asm/sae.h                        |  95 ++-
- arch/s390/include/asm/stacktrace.h                 |   3 +
- arch/s390/include/asm/thread_info.h                |   8 +-
- arch/s390/include/asm/timex.h                      |  53 ++
- arch/s390/kernel/Makefile                          |   2 +-
- arch/s390/kernel/aef.c                             | 192 +++++
- arch/s390/kernel/asm-offsets.c                     |   6 +-
- arch/s390/kernel/dis.c                             |   1 +
- arch/s390/kernel/entry.S                           |  68 +-
- arch/s390/kernel/irq.c                             |   9 +
- arch/s390/kernel/nmi.c                             |  64 +-
- arch/s390/kernel/perf_event.c                      |  82 ++-
- arch/s390/kvm/arm64/Makefile                       |   7 +-
- arch/s390/kvm/arm64/Makefile.gen                   |   3 +-
- arch/s390/kvm/arm64/arm.c                          | 201 +++++-
- arch/s390/kvm/arm64/arm.h                          |  14 +-
- arch/s390/kvm/arm64/exception.c                    | 109 +++
- arch/s390/kvm/arm64/feature.c                      | 178 +++++
- arch/s390/kvm/arm64/feature.h                      |  97 +++
- arch/s390/kvm/arm64/guest.c                        | 268 ++++++-
- arch/s390/kvm/arm64/handle_exit.c                  |   1 +
- arch/s390/kvm/arm64/inject_fault.c                 |  80 +-
- arch/s390/kvm/arm64/mmu.c                          |  74 +-
- arch/s390/kvm/arm64/qaaf.c                         |  85 +++
- arch/s390/kvm/arm64/qaaf.h                         |  12 +
- arch/s390/kvm/arm64/reset.c                        |  75 ++
- arch/s390/kvm/arm64/spectre.c                      |  51 ++
- arch/s390/kvm/arm64/sys_regs.c                     | 804 +++++++++++++++++++++
- arch/s390/kvm/arm64/trace.h                        |  50 ++
- arch/s390/kvm/gmap/dat.c                           |   2 +-
- arch/s390/kvm/gmap/kvm_mmu.c                       |   3 +-
- arch/s390/kvm/s390/pv.c                            |  16 +-
- arch/s390/kvm/s390/s390.c                          |  21 +-
- arch/s390/kvm/s390/s390.h                          |   4 +-
- arch/s390/tools/Makefile.arm64h                    |  11 +-
- arch/s390/tools/opcodes.txt                        |   3 +
- drivers/s390/cio/vfio_ccw_drv.c                    |   3 +-
- include/kvm/arm_arch_timer.h                       |   3 +
- tools/arch/arm64/include/asm/sysreg.h              |  12 +-
- tools/testing/selftests/kvm/Makefile.kvm           |   2 +
- .../testing/selftests/kvm/include/s390/processor.h |   7 +
- tools/testing/selftests/kvm/s390/cmma_test.c       |  69 ++
- tools/testing/selftests/kvm/s390/vsie_esa_test.c   | 180 +++++
- .../selftests/kvm/s390/vsie_validity_test.c        | 435 +++++++++++
- 79 files changed, 4094 insertions(+), 271 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-firmware-aef
- create mode 100644 arch/s390/include/arm64/kvm_hyp.h
- create mode 100644 arch/s390/include/arm64/sys_regs.h
- create mode 100644 arch/s390/include/asm/aef.h
- create mode 100644 arch/s390/include/asm/insn-common-asm-emit.h
- create mode 100644 arch/s390/include/asm/sae-asm.h
- create mode 100644 arch/s390/kernel/aef.c
- create mode 100644 arch/s390/kvm/arm64/exception.c
- create mode 100644 arch/s390/kvm/arm64/feature.c
- create mode 100644 arch/s390/kvm/arm64/feature.h
- create mode 100644 arch/s390/kvm/arm64/qaaf.c
- create mode 100644 arch/s390/kvm/arm64/qaaf.h
- create mode 100644 arch/s390/kvm/arm64/spectre.c
- create mode 100644 arch/s390/kvm/arm64/sys_regs.c
- create mode 100644 tools/testing/selftests/kvm/s390/vsie_esa_test.c
- create mode 100644 tools/testing/selftests/kvm/s390/vsie_validity_test.c
+      Arnd
