@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872286;
-	b=u4LCv/n+4JY9ae3C87hR2M3x4pUIp8DiNoM74irbVH0eU7AiKEmRcFtrUmbtxRjB6p8K
-	 GrCCFuWRM8Q4/mZLr/O4tnekn/aCeONthMBnRBl5NlimlcTdxvb2KYELvXnBrDeQME9Gv
-	 DMxy7SFTgrpxE01KkTwCe9HUgwXYmLvybHHen5QstPPkC66IkObxXxy2UnUW0/8OB/wD0
-	 9Vty17M6CyryZ7GIsesdz39n/yL37k7zdNk8S65GNGtB6/rXhaOz2LN/v0OruFvFIIoo7
-	 WTIFR/KCf0Aerg/G4WGu2mG9MBFI0cmgmBZtxsS7OfPeWUC6JV8TBJVchq8H8iHsmWw==
+	t=1796875211;
+	b=F3j8FZeU3Q0yA0lnPNTriMxaLk+FfCd27fk7H/778Z2M4nC7MGlDpkI2P5YA6wZJHzMj
+	 ul8Q2PgW9BYcO6Uh/6cr8QzVXikPQzw00PFZQfTinvx1o/UxMIWYNkih69RaKE2SBLxsu
+	 8D8QxvPg+gAVCibFmpOko3xrLty1658GGVZbdlnV/TnlJ9PKnAamXho18CagK6wAVuJaQ
+	 D8/qad+83GJkcIhEL0S1+3fh6Lp1uDJCpSVVpGd3cnLWNU1rNd9Fa+HW8AdeHyiAbjLNL
+	 bdp5OMfvAPYJbAuQoPoebvTsTH7QkDySCraJ/LQ7KlIX3S50tKAkTcKLjRXJsEN9PbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872286;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GhHEzvOxLRfWCDgBY5JmuKqp4/KPW8MIc7OdVe3qfKY=;
-	b=gHl1fQNmCcy7oMfmGqTduecjYQD+ZOuodqK23EuYu6mfv0jAEq4kT92xUqJL0vzDZoZc
-	 z4GZhASk48H1CtTXclV44VnSZaARaen25TwsPXJE6xIIeTizwsSromnpCmFnI7m/h2AYS
-	 dgyPD2h0yK8HIs4FAm8Ol/pwgLBMObGZk5c39irGZcGE6f1QhtiARBvGIodJRD0qpGgGn
-	 jyD5HxIkwydo7uwOQeaOxj9CaLf+3RRDEGcKCHwQgwAsHOCvM0k9HEf+KmpWr6AyVQVHI
-	 FyBx/m8duuCESjnvJ59siJZ7NTQNiKbjdEoZfiQwGptVrrdEcgl7xu2W37MEKWrG+MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875211;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KSvmJ8q/sftrdXXbOJhr3hQvvy18w9a2vX2lIJHk1Xo=;
+	b=YlyHfm/NLudIM1AfSeIp9LsI2wQtF33EYIoytBE5jhVEvvYmt9oRynsi0LFJa6SV3Fyv
+	 GsBTYlOJBZy7wV4FRGfFe2aIZkvTywUqSge/TpEE3mvGpOXkIvYqSGZNdugifvBbjV+oh
+	 NablbRVS4NFHTOQl9C4528GObkUn4pQKLHqv5U6NZXn95c5o1cDtv6UlgTpXzpqyrZC93
+	 aLZDPdQiQzyU+8rd1DsKzcX0Bag7/jMYE729ibOCD+1KFuj8uCM+dqYfpej4RmDKYngAv
+	 F4juvYU2Qn9bl1VIxcq11FGLNgMQuvQrjPDqirJq0UwGYYprVwMYoLjqiy4KiTXwEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llmXbLUZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CO5g9Kvq;
+	arc=none smtp.remote-ip=91.218.175.239
+Received: from mta0.migadu.com (out-239.mta0.migadu.com [91.218.175.239])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710C4606A31D;
-	Thu, 10 Dec 2026 03:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3C5606A31D
+	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 04:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3C5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llmXbLUZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E8A1F0092B;
-	Thu, 10 Dec 2026 03:11:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872286;
-	bh=GhHEzvOxLRfWCDgBY5JmuKqp4/KPW8MIc7OdVe3qfKY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=llmXbLUZg/oU3us7+UQariIAJqDfngyxr4X1bM//E85onKHMKmsovyNLPOu/1MirR
-	 G1PIjuc8qPpI08PV9NB+t3FrVL5xb+21XdnOYN8aLp1znVksfoDt9eauKXDvpqYXEr
-	 EmWRQUxFKZkL6hjckJQtQ5QeDYA7T5nZcyLYPlZTNPjDk15/jvbPkzLBCWUG+VGnx1
-	 M/7W3ZJ3ObwVYtf7NZBTRXnEZtAf2DhM7DY0c/Yaqczx9Ssi/6TgtHabDMH3uj9W5Q
-	 0mmuWYCPy3tMRFpRX82X74xm2Gi1Njj9BN360NWYkVY/ultYkEQJxWRVJHp57+NXj+
-	 bzZMOC0HKSEPw==
-Message-ID: <sashiko-outbox-260048@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/smc: validate peer CDC cursors to prevent
- sndbuf overflow
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zizhen Liu" <pointerliu@126.com>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261209031014.909327-1-pointerliu@126.com>
-References: <20261209031014.909327-1-pointerliu@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CO5g9Kvq
+X-Envelope-To: linux-s390@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6edamfl5pefVPjSihSyv77FVo0AVzLcRFmecQF8ebUg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796875208; v=1; x=1797480008;
+ b=CO5g9Kvq/3r3CFzIFvW2yMNP6fL0lgbI9lm5tT9jBRrgvw0m0T3G7LN+GfCYF7jVyUDIg3Z8
+ zaWFx89O0c2xXe2Qdd07N1QDLywRX0Vt6keEfUkOsIRjza3V6beTXTRYQEf92Ol7nQaCho16luu
+ wwGF+xyO94nAawn8M8lzBXcQ=
+X-Envelope-To: linux-s390@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id efdadb4e38e348e5;
+	Thu, 10 Dec 2026 04:00:06 +0000
+X-Mizu-Trace-ID: efdadb4e38e348e5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
+Date: Wed, 9 Dec 2026 23:00:01 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,206 +58,115 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 03:11:25 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
+ re-enable HVO on s390
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador
+ <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+ <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
+ <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
+Content-Language: en-US
+From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+In-Reply-To: <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] net/smc: early CDC in smc_cdc_msg_recv_action() aborts
-  handshake
-- [High] net/smc: follow-up CDC clears peer_conn_abort set by out_abort
-- [Medium] net/smc: diff_cons check falsely aborts SMC-R during link
-  failover
-- [Medium] net/smc: peer_rmbe_space check races with smc_switch_cursor()
-  on failover
-- [Low] net/smc: duplicate calls and cursor copies in
-  smc_cdc_msg_recv_action()
---
 
-commit 1e9553c9270d12426ad358d5f8d1572cea630a74
-Author: Zizhen Liu <pointerliu@126.com>
 
-net/smc: validate peer CDC cursors to prevent sndbuf overflow
+On 12/9/26 9:27 PM, Muchun Song wrote:
+> 
+> 
+>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
+>>
+>>
+>>
+>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
+>>> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
+>>> HVO code performs live valid-to-valid kernel page table entry replacements
+>>> using plain stores via pmd_populate_kernel() and set_pte_at().
+>>> On s390, modifying a live valid translation entry directly into another
+>>> valid entry via plain stores violates architecture rules and leads to
+>>> stale TLB entries, translation errors, and crashes.
+>>> This series introduces overridable architecture hooks for live page table
+>>> replacements in the generic HVO code, reuses the existing set_memory()
+>>> primitives for s390 kernel page table updates, and re-enables HVO.
+>>> Side note: the second patch is identical (except for context diff) to
+>>> [1], since it is also required for other page table updates in kernel
+>>> address space.
+>>
+>> It seems you might need to do changes according to Muchun's review, but
+>> I went ahead and did some testing given the work we did for
+>> 64e2f60f355e.
+>>
+>> I tested the following on a small s390 KVM guest:
+>>
+>> - MM selftests with HVO disabled
+>> - MM selftests with HVO enabled
+>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
+>>
+>> The original reproducer for 64e2f60f355e was running the hugetlb
+>> selftests with HVO enabled in a similar guest so that's covered.
+>>
+>> All tests passed. I'm getting the WARNINGs below while running selftests but
+>> this is also reproducible without your patches so:
+>>
+>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+> 
+> I guess you only test HVO at runtime, right?
 
-This patch validates incoming peer CDC producer and consumer cursors
-against buffer sizes and remaining space in smc_cdc_msg_recv_action(),
-aborting the connection on invalid values, and clamps writespace in
-smc_tx_sendmsg() to conn->sndbuf_desc->len.
+You're right.
 
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..21cc81d670c62 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -332,14 +332,52 @@ static void smc_cdc_msg_recv_action(struct smc_sock=
- *smc,
->  {
->  	union smc_host_cursor cons_old, prod_old;
->  	struct smc_connection *conn =3D &smc->conn;
-> -	int diff_cons, diff_prod, diff_tx;
-> +	int diff_cons, diff_prod, diff_tx =3D 0;
-> +	struct smc_host_cdc_msg rx_ctrl;
-> =20
->  	smc_curs_copy(&prod_old, &conn->local_rx_ctrl.prod, conn);
->  	smc_curs_copy(&cons_old, &conn->local_rx_ctrl.cons, conn);
-> -	smc_cdc_msg_to_host(&conn->local_rx_ctrl, cdc, conn);
-> +	rx_ctrl =3D conn->local_rx_ctrl;
-> +	smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
-> +	smc_curs_copy(&rx_ctrl.cons, &cons_old, conn);
-> +	smc_cdc_msg_to_host(&rx_ctrl, cdc, conn);
-> +
-> +	if (rx_ctrl.cons.count >=3D conn->peer_rmbe_size ||
-> +	    rx_ctrl.prod.count >=3D conn->rmb_desc->len)
-> +		goto out_abort;
+> What if you configure
+> 
+> 	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
+> 
+> in the cmdline? Did you test this scenario?
 
-[Severity: High]
-Can an early CDC message arriving during the server handshake trip
-rx_ctrl.cons.count >=3D conn->peer_rmbe_size and abort a valid connection?
+I hadn't test it. I see the Sashiko review now. So, I tried this now and
+voila:
 
-In smc_listen_work(), the server registers the connection for incoming CDC
-delivery and sends SMC_CLC_ACCEPT while conn->peer_rmbe_size is still 0,
-then waits for SMC_CLC_CONFIRM under lock_sock() before calling
-smc_conn_save_peer_info().  In smc_connect_ism(), the client enters
-SMC_ACTIVE right after queueing TCP SMC_CLC_CONFIRM and can immediately
-send data with cons.count =3D=3D 0.  Because smc_cdc_msg_recv() only takes
-bh_lock_sock(), smc_cdc_msg_recv_action() runs concurrently, evaluates
-0 >=3D 0 as true, and spuriously resets the connection with ECONNRESET.
-
-> =20
->  	diff_cons =3D smc_curs_diff(conn->peer_rmbe_size, &cons_old,
-> -				  &conn->local_rx_ctrl.cons);
-> +				  &rx_ctrl.cons);
-> +	if (diff_cons > conn->peer_rmbe_size -
-> +			atomic_read(&conn->peer_rmbe_space))
-> +		goto out_abort;
-
-[Severity: Medium]
-Does this diff_cons check falsely abort healthy SMC-R connections during
-link failover?
-
-In smc_switch_cursor(), failover rewinds conn->local_tx_ctrl.prod back to
-conn->local_tx_ctrl_fin, resets conn->peer_rmbe_space via
-smc_write_space(conn), and queues conn->tx_work to resend unconfirmed
-bytes.  If data sent on the failing link already reached the peer before
-local TX completion, peer_rmbe_space is temporarily inflated up to
-peer_rmbe_size.  When the peer's consumer-update CDC arrives on the
-surviving link before tx_work retransmits, diff_cons exceeds
-peer_rmbe_size - peer_rmbe_space and resets the connection with ECONNRESET.
-
-> +
-> +	if (diff_cons && conn->lgr->is_smcd &&
-> +	    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
-> +		if (rx_ctrl.cons.count >=3D conn->sndbuf_desc->len)
-> +			goto out_abort;
-> +		diff_tx =3D smc_curs_diff(conn->sndbuf_desc->len,
-> +					&conn->tx_curs_fin, &rx_ctrl.cons);
-> +		if (diff_tx > conn->sndbuf_desc->len -
-> +			      atomic_read(&conn->sndbuf_space))
-> +			goto out_abort;
-> +	}
-> +
-> +	diff_prod =3D smc_curs_diff(conn->rmb_desc->len, &prod_old,
-> +				  &rx_ctrl.prod);
-> +	if (diff_prod > conn->rmb_desc->len -
-> +			atomic_read(&conn->bytes_to_rcv))
-> +		goto out_abort;
-> +
-> +	conn->local_rx_ctrl.common.type =3D rx_ctrl.common.type;
-> +	conn->local_rx_ctrl.len =3D rx_ctrl.len;
-> +	conn->local_rx_ctrl.seqno =3D rx_ctrl.seqno;
-> +	conn->local_rx_ctrl.token =3D rx_ctrl.token;
-> +	smc_curs_copy(&conn->local_rx_ctrl.prod, &rx_ctrl.prod, conn);
-> +	smc_curs_copy(&conn->local_rx_ctrl.cons, &rx_ctrl.cons, conn);
-
-[Severity: Medium]
-Can publishing conn->local_rx_ctrl.cons before atomic_add() on
-conn->peer_rmbe_space race with smc_switch_cursor() and trigger a spurious
-abort on the next CDC message?
-
-smc_cdc_msg_recv() holds bh_lock_sock(), whereas smc_switch_conns() holds
-conn->send_lock:
-
-CPU0 (bh_lock_sock)                 CPU1 (conn->send_lock)
-smc_cdc_msg_recv_action()
-  diff_cons =3D smc_curs_diff(...)
-  diff_cons <=3D peer_rmbe_size -
-               peer_rmbe_space
-  local_rx_ctrl.cons =3D rx_ctrl.cons
-                                    smc_switch_conns()
-                                      smc_switch_cursor()
-                                        reads new local_rx_ctrl.cons
-                                        atomic_set(&peer_rmbe_space,
-                                                   smc_write_space(conn))
-  atomic_add(diff_cons,
-             &peer_rmbe_space)  <-- peer_rmbe_space > peer_rmbe_size
-
-Because the diff_cons > peer_rmbe_size - atomic_read(&peer_rmbe_space)
-check runs even when diff_cons =3D=3D 0, the next CDC message sees a negati=
-ve
-right-hand side and resets the connection with ECONNRESET.
-
-> +	conn->local_rx_ctrl.prod_flags =3D rx_ctrl.prod_flags;
-> +	conn->local_rx_ctrl.conn_state_flags =3D rx_ctrl.conn_state_flags;
-> +
->  	if (diff_cons) {
->  		/* peer_rmbe_space is decreased during data transfer with RDMA
->  		 * write
-> @@ -355,12 +393,6 @@ static void smc_cdc_msg_recv_action(struct smc_sock =
-*smc,
->  		 */
->  		if (conn->lgr->is_smcd &&
->  		    smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
-
-[Severity: Low]
-Can this hot path avoid the redundant calls and cursor copies added to
-smc_cdc_msg_recv_action()?
-
-smc_ism_support_dmb_nocopy() is an out-of-line helper in smc_ism.c that
-makes an indirect ops call, so caching its result in a local bool avoids
-calling it twice when diff_cons is non-zero.  Copying all 48 bytes of
-conn->local_rx_ctrl onto the stack and running smc_curs_copy() on
-stack-local cursors also adds four extra atomic64 cursor copies per CDC
-message, which doubles hashed irqsave spinlock acquisitions on 32-bit
-CONFIG_GENERIC_ATOMIC64 builds.  Finally, guarding the diff_prod check
-with if (diff_prod && ...) avoids reading conn->bytes_to_rcv on pure-ACK
-CDC messages where smc_rx_recvmsg() may be dirtying that cacheline.
-
-[ ... ]
-
-> @@ -421,6 +450,17 @@ static void smc_cdc_msg_recv_action(struct smc_sock =
-*smc,
->  		if (!queue_work(smc_close_wq, &conn->close_work))
->  			sock_put(&smc->sk);
->  	}
-> +	return;
-> +
-> +out_abort:
-> +	conn->local_rx_ctrl.conn_state_flags.peer_conn_abort =3D 1;
-> +	smc->sk.sk_err =3D ECONNRESET;
-> +	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort =3D 1;
-> +	smc->sk.sk_shutdown |=3D RCV_SHUTDOWN;
-> +	smc_sock_set_flag(&smc->sk, SOCK_DONE);
-> +	sock_hold(&smc->sk); /* sock_put in close_work */
-> +	if (!queue_work(smc_close_wq, &conn->close_work))
-> +		sock_put(&smc->sk);
->  }
-
-[Severity: High]
-Can a malicious peer defeat out_abort by sending a follow-up valid CDC
-message before conn->close_work runs?
-
-out_abort sets conn->local_rx_ctrl.conn_state_flags.peer_conn_abort =3D 1
-without latching the abort state or blocking later CDC messages.  A second
-valid CDC with peer_conn_abort =3D=3D 0 overwrites conn_state_flags back to=
- 0
-before smc_close_passive_work() executes, skipping
-smc_close_passive_abort_received(), allowing active smc_tx_sendmsg() loops
-to keep sending, and leaving a locally closed socket stranded in
-SMC_PEERFINCLOSEWAIT instead of SMC_CLOSED with its RMB pinned.
-
-In addition, out_abort mutates
-conn->local_tx_ctrl.conn_state_flags.peer_conn_abort under bh_lock_sock()
-without conn->send_lock or lock_sock(), racing with bitfield writes to
-adjacent flags in smc_close_* helpers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209031014.9093=
-27-1-pointerliu@126.com?part=3D1
+[    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc6.hvo+ #4 PREEMPT(full)
+[    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
+[    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 (__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
+[    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:0 PM:0 RI:0 EA:3
+[    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 0000000000000000 00000308a3f4e920
+[    0.273002]            c010fff03e9be350 ffffffffffffff00 0000030800000040 0000000000000001
+[    0.273004]            0000027e00000002 00000288a2a03c20 00000308a42f4b08 c010fff03e9be348
+[    0.273005]            00000000802a9600 00000308a4022270 00000308a2fad114 00000288a2a03a78
+[    0.273010] Krnl Code:
+[    0.273014]            00000308a2fad120: e3b04ff8ff71 lay	%r11,-8(%r4)
+[    0.273016]            00000308a2fad126: ec9400298064 cgrj	%r9,%r4,8,00000308a2fad178
+[    0.273018]            00000308a2fad12c: ec78ffd2007c cgij	%r7,0,8,00000308a2fad0d0
+[    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm	47(%r11),16
+[    0.273022]            00000308a2fad136: a7e4ffcd     brc	14,00000308a2fad0d0
+[    0.273024]            00000308a2fad13a: 5810a020     l	%r1,32(%r10)
+[    0.273026]            00000308a2fad13e: e300b0000004 lg	%r0,0(%r11)
+[    0.273028]            00000308a2fad144: eb56100000df sllk	%r5,%r6,0(%r1)
+[    0.273029] Call Trace:
+[    0.273030]  [<00000308a2fad132>] __hugetlb_vmemmap_optimize_folios+0xd2/0x200
+[    0.273033] ([<00000308a2fad114>] __hugetlb_vmemmap_optimize_folios+0xb4/0x200)
+[    0.273036]  [<00000308a404ceea>] prep_and_add_bootmem_folios+0x2a/0x190
+[    0.273041]  [<00000308a404dc90>] gather_bootmem_prealloc_node+0x2a0/0x2c8
+[    0.273044]  [<00000308a404dcea>] gather_bootmem_prealloc_parallel+0x32/0x50
+[    0.273047]  [<00000308a4043da4>] padata_do_multithreaded+0xac/0x490
+[    0.273050]  [<00000308a404e904>] hugetlb_bootmem_struct_page_init+0xa4/0xc8
+[    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
+[    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
+[    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
+[    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
+[    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
+[    0.273070] Last Breaking-Event-Address:
+[    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
+[    0.273075] Kernel panic - not syncing: Fatal exception: panic_on_oops
