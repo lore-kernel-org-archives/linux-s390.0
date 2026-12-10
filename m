@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894323;
-	b=hkxHL4poEzaTdG6MB/EZFWysjkXq/Moz2KH9ZgrNcnXUkDbb6tkebkUEiwky9Qjdi7/B
-	 QECW6eqGzx2oN0NuxU7sbeh8zjZqDSXNBc2VEloBbnmcd7rzhumFOB4plljUkI52Sg00N
-	 T2mgMOrM9CQdvo7HC+ppupju4Mj3GAO73j5mTh+UH51HJ2gcEZOeSHYhW4/P8ZirsHCSl
-	 4HhnRst3bKq8xjbWv1X3d/tPD1DoB8eCUfxH+KO6jTOFRjYdkYloi68UlzbxPnXap5rZG
-	 iCGTIB3pU7r0d4XD+fIG+PBJ0VH42tleY4U4AKOD9bwkkixqROy+JwXmp1BPSFjddbw==
+	t=1796896366;
+	b=KhBFaw4rZzIeknrPhpjfLB+HZKVWo7tMVNpzXBwE77RVOQFy0xEsuejxeDCelvWcuO+a
+	 e5Ml2d+8xmx39HLFu+3p197/w4pGD+Jiig7wWiFCipCnjdAqJ8XUyCb1xfcpxzcaQwIi5
+	 4AgasVO80dHeFflajoPGp14sZlsITkCuMf5/qDlYqeYVXHKmd0//y52wpv9VOxTW4dTey
+	 ihyf1lEyQ37w15E+uLfuFHrJGHVp7/Xe9dVk32rt8CcCKxKsNi7SJJ0MRMps9vTj6Urf+
+	 QIkkIWfaScKfH1hNJUNhBfHPMlY8ax1h0b8torhfrjW2JZzkXvphY1EbjcCOMoyw8CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894323;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	b=QpXTOqNbzOex9M/7XZ1QsJp64z9zgyMf6xZGkw9KagJW+gq40AuGlGRVNcgrJR5SXFFy
-	 UPNpLuwekMPjLfnuIK/Thk6VR1yDpGAnkoRiNJ1ijQDTkDDU0bjOS4LcETb2vMCEYpqvp
-	 FhjQNbNcOY8jec8Blwkln/l6dhixnhz+FO+ak6e1EUgr8JG49CugMV3Pl07IZpf+P99U2
-	 VMM/pGuf5WhpbgKqxY7+n/ZCFzrLsmjWeRjvQgMBtvOP2B3GMfmAhcAyYpcVXsUV/5m3F
-	 bkanMGHTtuGbGPd28WkDgajLjiumLQxcwJfm2lGrJY0gt/hC7PD+tKC3+7K2f6n4dkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896366;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=GgoARYC15xa7ecvqxd1WfcF2vfMklMSiOpqG/43Qw78=;
+	b=fvCGp8sFHIHVKlBrFkp1lvKKcvTxNf8sFWS7/3nSpVgTFcXtynjgSB8anov29qPkc+OB
+	 mx2nO5QQ/AG2ToRs8/Rp21KUIvigQhgl983snZHDGqWCZ/0GY3EtOfeiLc5zq6Hc3JG6y
+	 VYihwcEbLLP1V9s32Tw7mPFSFK5wXQ+MhTq2ZdX4eJ3Hq0LM/ZZ1ugpVUwItBpyDafF1S
+	 YfDXmASCjaM/KriIOo7J7SGzUS6IbVEboJpDllv4uJ8XEfzMJ4/t0WfS2eu9jpncuUCdV
+	 HlyJs/5woOg98E2CkRU+UJ4rNYZ7LjE2o55a3FMDkn3dws/P6LXXGJup07wLdj71oPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BAMPc3g5;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670C6606A31D;
-	Thu, 10 Dec 2026 09:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B3A606A323;
+	Thu, 10 Dec 2026 09:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B3A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2181B1F00A10;
-	Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894323;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=k17qC2QVtZ0jpAR9EXqgXAc5bFhJ/KcWWOmM8OGEnRXa1a8FxURO19XswGtei98HR
-	 oOffw1vfxAOeC4I7atpCceK9bLI5pFxGwJWl3Dvvy07h1j/cCPZgIt1pfbn4u3bkF9
-	 ZUVe7mMfm6Y8+bhLvFIA63si7+4dNwc/zkXw8mlL0Wu4WEl+1yr6FJO5tHjlIMObZg
-	 nEvke1CmMF4Wz7VfEpuKV8iJk0b/pewPE2kJo6Sm1a+2ccQdBG282dWMGBKFfAOfll
-	 Fya1RyuYavKS/7Do1DbakWaSpg/4oDILZETO7ZjbYxd+6sgmQrkccqP6T/qvqwov6U
-	 +mXe/1weECVMQ==
-Message-ID: <3d18b632-d634-4923-8831-63c062e5c11b@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BAMPc3g5
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9N28GR3645478;
+	Thu, 10 Dec 2026 09:52:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=GgoARY
+	C15xa7ecvqxd1WfcF2vfMklMSiOpqG/43Qw78=; b=BAMPc3g5qe1sf9Is2dUTVt
+	sac7wXkmA3mdlEmbziDyV7otX+cfojs2CYezkWc0yN5hVLGbO2KdIsWsgVyPShIl
+	gvGHfegCut4M6HhP9WytOHiOC+/TAZaoYObzpzF+oCXbzAeDVny5xKIpwfbq9bME
+	uFJXXVAlSJy83Fqh7xkFHw6VBIJe56lcJYLxmFb1ZiG5Zxko1HnU3dXRBxz02cqP
+	2QzOQa998AVcnmSRwnA81G+tNpce6OxFBEbQ3ctuHmvIG7m6gw1876DH3mCsm6s9
+	2YXO/cNX57jg/tvW8zK94muqELM1/x2R17xT+IhTpER7vVaW0PNoqG13QFrsuPMQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43gmhf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 09:52:36 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6s8sG655960;
+	Thu, 10 Dec 2026 09:52:35 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84pjyh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 09:52:35 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA9qXVv64684496
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 09:52:33 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EE83458090;
+	Thu, 10 Dec 2026 09:52:32 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 75AFF58059;
+	Thu, 10 Dec 2026 09:52:26 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 09:52:26 +0000 (GMT)
+Message-ID: <48144d1f-e575-4e81-a5b7-b5f4eccaf582@linux.ibm.com>
+Date: Thu, 10 Dec 2026 15:22:24 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -51,136 +85,216 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
- SO_LINGER
-Content-Language: fr
-To: Christian Brauner <brauner@kernel.org>
-Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
- linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>,
- netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- virtualization@lists.linux.dev, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
- <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v9 6/6] net/smc: bound the link failover cursor
+ advance to the send buffer
+To: hexlabsecurity@proton.me, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>,
+        "D. Wythe" <alibuda@linux.alibaba.com>
+Cc: Ursula Braun <ubraun@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>,
+        Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+        Hidayath Khan <hidayath@linux.ibm.com>
+References: <20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me>
+ <20261112-b4-disp-0287c16e-v9-6-e5e8fa688177@proton.me>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261112-b4-disp-0287c16e-v9-6-e5e8fa688177@proton.me>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfXw9E8V8MruUP5
+ Bx8N6amNprBNQYaBVizTTIGbNpztIQFwXg96lrfSClYEoLcQmtXMjuyD7p5OYij8fTJGRBQ2bdn
+ t8k60HTR/yaUckH5lKOVeVZ+V4KSi6r9DWKvHhSW3jxTSg4OD3rXeSg2Vx5IcwUfvpLx2n81N66
+ 2+gMoV2Z8T+8wZTJPcBzhDG5vBUHfHGTiqcviLHOLfa4UR/lztcvClSnT5WXAZKt0reCYA+HPwi
+ TQPcugpISFCa1I8S0zd678uHlxpU8h5w2VXs9islYqi2Hkn+JQwCF3pl2CgXL+9srjG+a7hAhot
+ YwN5+ZCsUq6xToSqg7cx2pFGM59EgnTYDyu+xtH0AGdi9KvvhCL0kiy1AkO4cOcFE3uJyX2hkUV
+ cJo9XqE/qNYLLZaTQzNpStDHqVyqq3NLlXL983XEcLhJaGe4PoGmMJfm5+zEQq0DtHIA2pZnV4r
+ Kvlnh4Iv4IY3I7cNobA==
+X-Proofpoint-GUID: 2jUuMwj9pJjCQt_b52UnAzrzb35QNT4V
+X-Proofpoint-ORIG-GUID: DyU3CYLMqLf5tM5aETVv00nIK_L4_MW4
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1a7666 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=BWBHUgkusWZkuyUG_JMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX+UGvPhB4xMZs
+ ZJP8vw7CcQ4q5xC5h5+Y8R9ajYGGYlPRXgaMxhShnylOE/YWSIu9eOFp0UlrWeTUal+8P1AGjE/
+ zZisSrh4U549yDsWadaC58sk63CCNXM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100037
 
-Hi Christian,
 
-On 09/12/2026 23:47, Christian Brauner wrote:
-> Add tests for TCP, MPTCP and SCTP sockets that have queued more data
-> than the peer takes:
+
+On 12/11/26 6:29 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
 > 
-> - a socket that a kernel thread releases doesn't hold up other files
-> - the queued data still arrives then (TCP only)
-> - a linger time of zero aborts the connection, from a kernel thread too
-> - close() waits for the peer (TCP only), the linger time or a signal
-> - an exiting task doesn't wait
+> On SMC-R link failover, smc_switch_cursor() rewinds the send and
+> producer cursors to the last completed CDC send, then advances them by
+> the distance the peer's consumer cursor is ahead. That cursor comes
+> from the wire: a forged one adds an arbitrary amount to sndbuf_space
+> and to the cursors, and the next RDMA write takes its source past the
+> send buffer.
 > 
-> A kernel thread gets to release the socket by leaving it in a cycle of
-> SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
-
-Thank you for working on that!
-
-(...)
-
-> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
-> new file mode 100644
-> index 000000000000..36f3dc1b3538
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/so_linger.c
-> @@ -0,0 +1,557 @@
-
-(...)
-
-> +/* MPTCP and SCTP need seconds to get the data through the small window. */
-
-(For MPTCP, that's strange, I thought I fixed that.)
-
-> +static bool slow_transfer(int protocol)
-> +{
-> +	return protocol != IPPROTO_TCP;
-> +}
-
-(...)
-
-> +/* The data that was queued still arrives when nobody waits for the close. */
-> +TEST_F(so_linger, kthread_close_data)
-> +{
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
-
-(...)
-
-> +/* close() waits until the peer has taken the data. */
-> +TEST_F(so_linger, close_waits_for_peer)
-> +{
-> +	pid_t pid;
-> +	int done;
+> Advance only for a count inside the peer's RMBE, and no further than
+> tx_curs_prep; a conforming peer's cursor is inside both. For any other
+> count the write that follows can end past the peer's RMBE and needs
+> "net/smc: keep an RDMA write inside the peer's RMBE" to bound it. Set
+> tx_curs_fin and local_tx_ctrl_fin from the advanced cursors instead of
+> adding to them: smc_cdc_tx_handler() can rewrite both while the switch
+> runs. The switch is still not serialized against the handler: a
+> completion handled inside it is still credited more than once and can
+> make the next write hand the peer bytes it has already read.
+> 
+> Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+> Cc: stable@vger.kernel.org # see patch description, needs another patch
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
+> v9: tx_curs_fin and local_tx_ctrl_fin are copied from the advanced
+> tx_curs_sent and local_tx_ctrl.prod, which change only under send_lock,
+> instead of being added to (second point of [1]). The write past the
+> peer's RMBE that v8 introduced for a count past the RMBE is bounded in
+> 5/6. The cap is tx_curs_prep and not the pre-failover tx_curs_sent: an
+> earlier failover may have rewound that one below the peer's cursor.
+> 
+> rxe, two links (v7.4-rc2 plus d7900fa51642, KASAN), send buffer 64K,
+> peer RMBE 16K: one byte and then 4096 confirmed; 12000 and 5000 sent and
+> not confirmed, the 5000 in two writes, 287 up to the end of the RMBE and
+> 4713; all read by a conforming peer. A hook holds the pending
+> completions and hands the first one to smc_cdc_tx_handler() inside
+> smc_switch_cursor(), after it has read tx_curs_fin and
+> local_tx_ctrl_fin: unpatched and v8 leave local_tx_ctrl_fin at count
+> 16713 (the RMBE is 16384 bytes) and tx_curs_fin 12000 bytes past
+> tx_curs_prep; v9 leaves tx_curs_fin on tx_curs_prep and
+> local_tx_ctrl_fin on prod. Without the hook, v8 ends the same run with
+> the cursors v9 leaves.
+> 
+> The first case of the note under v8's 4/4 (cursor forged one wrap
+> ahead at count 64, with 4096 bytes unconfirmed in one run and corked
+> in another) gives on v9 what that note reports for v8: the advance
+> stops at tx_curs_prep and nothing is written after the switch. v8 and
+> unpatched were not rerun for it.
+> 
+> Not changed: the switch is not serialized against the handler. The
+> handler takes send_lock inside the socket spinlock (smc_tx_pending())
+> and the switch holds send_lock only, so keeping it out means taking the
+> socket spinlock around send_lock in smc_switch_conns(). What remains,
+> on unpatched, v8 and v9 alike unless noted:
+>   - a completion handled inside the switch is credited to sndbuf_space
+>     by the handler and again by the advance: in the run above
+>     sndbuf_space is 77536 after the switch, for a 65536-byte send
+>     buffer. The old-link completions that follow set tx_curs_fin back
+>     and credit 4713 bytes once more: 82249. 3/6 keeps send() inside the
+>     buffer, but send() can then overwrite data the peer has not received
+>     (by inspection).
+>   - a completion between the first two cursor copies of the switch
+>     leaves tx_curs_sent behind local_tx_ctrl.prod. The next write starts
+>     at tx_curs_sent and lands at prod, that far past its place in the
+>     RMBE, so the peer is handed that many bytes a second time. In the
+>     first case under 4/6 the peer reads 600 bytes twice on all three. In
+>     the fourth case under 5/6, where the peer has read across the end of
+>     its RMBE before the resend, unpatched and v8 have the write refused
+>     and the connection lost; v9's goes out and the peer gets 600 bytes
+>     twice there too.
+>   - v9 only: the first case under 4/6 ends with sndbuf_space 1200 bytes
+>     over the buffer, against 600 on unpatched and v8. v9 sets
+>     tx_curs_fin back to tx_curs_sent, and the next old-link completion,
+>     when it is handled before the validation message's, credits those
+>     600 once more. Handled after it, all three end 600 over (by
+>     inspection).
+>   - the completion of the switch's validation message carries
+>     tx_curs_sent and steps tx_curs_fin back to it whenever a completion
+>     handled before it left tx_curs_fin ahead; across the end of the ring
+>     that step is credited as more than a whole ring (the mechanism is in
+>     3/6's message). In the fourth case under 5/6 it is credited 124472
+>     bytes for a 65536-byte send buffer on every variant, and on v9,
+>     where the last write goes out, sndbuf_space ends at 3x the buffer.
+>     v9's smc_curs_copy() removes one route to that state, the switch
+>     itself leaving tx_curs_fin ahead (by inspection); late old-link
+>     completions are still one.
+> 
+> [1] https://lore.kernel.org/all/179364387382.3131.13471253186660322977@kernel.org/
+> ---
+>  net/smc/smc_core.c | 26 ++++++++++++++++----------
+>  1 file changed, 16 insertions(+), 10 deletions(-)
+> 
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index 0edbe6106c1a..b5625f1a8792 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1034,7 +1034,7 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  			     struct smc_wr_buf *wr_buf)
+>  {
+>  	struct smc_connection *conn = &smc->conn;
+> -	union smc_host_cursor cons, fin;
+> +	union smc_host_cursor cons, fin, prep;
+>  	int rc = 0;
+>  	int diff;
+>  
+> @@ -1043,16 +1043,22 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  	/* set prod cursor to old state, enforce tx_rdma_writes() */
+>  	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
+>  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
+> -
+> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+> -		/* cons cursor advanced more than fin, and prod was set
+> -		 * fin above, so now prod is smaller than cons. Fix that.
+> +	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
 > +
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
+> +	if (cons.count < conn->peer_rmbe_size &&
+> +	    smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+> +		/* cons cursor advanced more than fin, and prod was set fin
+> +		 * above: catch up. cons comes off the wire, so only for a
+> +		 * count inside the peer's RMBE and no further than
+> +		 * tx_curs_prep. smc_cdc_tx_handler() is not excluded and can
+> +		 * rewrite the fin cursors meanwhile: set them, do not add.
+>  		 */
+> -		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+> +		diff = min(smc_curs_diff(conn->peer_rmbe_size, &fin, &cons),
+> +			   smc_curs_diff(conn->sndbuf_desc->len,
+> +					 &conn->tx_curs_sent, &prep));
+>  		smc_curs_add(conn->sndbuf_desc->len,
+>  			     &conn->tx_curs_sent, diff);
+> -		smc_curs_add(conn->sndbuf_desc->len,
+> -			     &conn->tx_curs_fin, diff);
+> +		smc_curs_copy(&conn->tx_curs_fin, &conn->tx_curs_sent, conn);
+>  
+>  		smp_mb__before_atomic();
+>  		atomic_add(diff, &conn->sndbuf_space);
+> @@ -1060,8 +1066,8 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  
+>  		smc_curs_add(conn->peer_rmbe_size,
+>  			     &conn->local_tx_ctrl.prod, diff);
+> -		smc_curs_add(conn->peer_rmbe_size,
+> -			     &conn->local_tx_ctrl_fin, diff);
+> +		smc_curs_copy(&conn->local_tx_ctrl_fin,
+> +			      &conn->local_tx_ctrl.prod, conn);
+>  	}
+>  	/* recalculate, value is used by tx_rdma_writes() */
+>  	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
+> 
 
-FYI, the Netdev CI rejects new tests introducing new SKIP: this "skip"
-status is usually used when the kernel doesn't support a feature or a
-(new) dependence is missing. When validating net-next, the CIs should
-have all required dependences, and testing a kernel supporting all
-required features.
+Bryam,
 
-Is it possible not to use "SKIP" here (nor printing "SKIP"), please?
+This conflicts with the failover cursor switch series (v4) and is
+superseded by it. v4 3/8 rewrites the same smc_switch_cursor() hunks
+(the `cons, fin` locals, the `local_tx_ctrl.prod = fin` pre-copy, and
+the catch-up block), so 6/6 no longer applies on top of v4.
 
-Maybe printing something like: "Not tested, too slow"
-
-Cheers,
-Matt
+v4 4/8 already caps the catch-up at tx_curs_prep, but on the signed
+cursor distance (smc_curs_sdiff()) and smc_curs_advance(), so it also
+fixes the u16 wrap rollover this patch leaves to smc_curs_comp().
+Please drop 6/6 when the two series meet; 1/6-5/6 still apply cleanly.
