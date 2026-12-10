@@ -1,89 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921582;
-	b=WLDPxJ95pvin9fJ3hmFU3HH1Iv6IjwNrbwlpJ1Gy4D7qRXFuMerSvZdgpJMD0UwZfPBr
-	 SdD6vMEeOvABc3tttCH7n09JV+fMV0PwZlleiuuo5letmtlfXkigMEYKoxMgHYN/86RSj
-	 6CsAtpndilyt6pKJlCsOizOBTEbcXYtaNBv1oDS45IPDJFmYSYUuQPDAspikYLiT4iH4k
-	 M7psXvNhHxxXMzJRA0NZJZ1TmiLaf6rclL6OVwfOy/a87UPTKcHM9UYvlvn0esJqZt/m6
-	 jTk4senXUvEhrMbcZoKSHMI2urEOSnet09oXUMPOJOscL8WL93DIOC5V5waWUux9ILg==
+	t=1796921687;
+	b=FFJMqHWS/Hd9GMpaQWyjUwaLdYQzdjumCuELa0GPku4he6qdgo/gSAAK8x1P8ETrZ0q9
+	 Pw+UVGjFsCtONWhM+GNbdPvjEHyGxjrUK1S0FO9UpSf54AfXmVo/9aGKe7d+GG07pJNHf
+	 byGhB9j6WVmDtL/WfdaYPxC/0SK013PTyz6ontuhzdAIkEueWa3OWyc0vWsq/X0ONyMBk
+	 BwuzmZOAt72zOO393XqGVDAPf7HJH5zf3Iy6ZzewuEf3G8T0wG/iq7jCgucZan8wvhj/X
+	 nMOCtVnRvvY3kPTQz8BwFMRlpQ+RJ7OLt9dQA8sC4k1BjvFWxLp+frFmRkGQO7THrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921687;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SZoqDO/noSmn0eyGE1FBX4EbcNPuPRoVr6aSLTDtMKM=;
-	b=J/+ctoPLmlrJbQz+8GtXiAzLnAAI8RZx/dsbwNto3A3pzG0FxXRQN5opklax42nlp9Kj
-	 0AjRuzpWfnRxmznq5hAZBAz87p2ga/UWt38CBdm1oerJJtxRlrU/FNVEajrfGlj2Js02c
-	 chUGESVz3f/9g81iB1KX4XBADhf00yumiBFrQ7fAYkdMGOocil8GjFfVMQ6qHXfHl5KOD
-	 obpwJvhdHiKeWYvvC33uSrPWNp42YBRDG1VUIPOtA3utA7znKZ03yxTAN6+zR3XEFVJjS
-	 efLGt+SPzprDK46C7jgcpjbIpNSDUhGAsgb/b20O11hDAohNLkzd6X9FD4+zHEJNl6w==
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=msOmyV8+wnVhMcbrzMShs3zRJSqcO/fcgNm9J2nMsJk=;
+	b=jzOGvPhzix7vWB1YYhNd3QG9Notm3/nYEtq8AIpEd31Knf3Na6GSKmoXq6Yym4mvQb7d
+	 0YvsAF5HKhqA8eJFeh+oAQL1jdlJ+rVLYdR7Ae3tzMPVEJudwqccpinIBZQSvJXoAucnm
+	 l7ADhNlAsT2XlccsGcFIe2V1B9PIJnCPj6vcz9Hddfzbqq9BLL0QSfd4fw1XykvG7wU0M
+	 3zEUGfr2GtALAjRz4CnkCWqW8xQ3nElTvAJhAn96KZn2U4ehr23RzUAI7Dt94iyI8V7wU
+	 htEhg3hsYpXgjsxGqNHXF03Dc+olFums68hJ1Kmkq4+E/G+cPrtBt+KnR/jEK/y5u9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gYv2az0R;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3718606A31D;
-	Thu, 10 Dec 2026 16:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3718606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A31D;
+	Thu, 10 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E106606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gYv2az0R
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADwfb73495083;
-	Thu, 10 Dec 2026 16:52:55 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAE309k3495474;
+	Thu, 10 Dec 2026 16:54:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=SZoqDO/noSmn0eyGE
-	1FBX4EbcNPuPRoVr6aSLTDtMKM=; b=gYv2az0RxaZCsgk2sT6LU3xs2A7F4BYDb
-	VvwR36HInNFiG7hsCALD/bNu4r9k01vrfguG17bvGjaD3QGV1egpF9oUF7ZIXh/n
-	iOpAp5nc/XLokZKMCMifwrgbFOm73y61YJTXWebo7qubydvkjVUdfDJBS1+3E+xM
-	k4wr55Ipdmpd7OjiQpfxiESrfEc93i49eUY2emaHz+P9MRV5Goo35MmRBvBf7MU8
-	Uukw3UMyXkK7Wy6znvOwIoQCiSfw+/f4IAcZnhjrWVmJTiVWRCFZLsAvV5+VIhEJ
-	sZXBr6nFDP41bl5EgnGByVE+EnzBshys7NkWg/s8NCQdX2rVWo2ug==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qpse5-1
+	:mime-version:references:subject:to; s=pp1; bh=msOmyV8+wnVhMcbrz
+	MShs3zRJSqcO/fcgNm9J2nMsJk=; b=VHawKHQxMb84s6EgXMdZLMwDbXlYf5iVg
+	o1mn6xIef3UutT2SggByJCu+0nHFLinjElaqaDGxEYhdnk2ph7XJRLS/c2sVxU47
+	84+sTHWBul4ZBJrsmkKY0rhtmeeGX9fQjHm7vJ6BHoMD8PzQWkWD3IG73ekGx2RR
+	bpsg4k9OMcUvir3OJfhrBz0WTf+8udtOJuModBvHY028dQwhlA3PVK8lpJ6JfQvN
+	Hdkz4r9ou8t/LTpJELdBDdpnllUCLxU6FVLUQ2p6MQdSKxGOJ03OF8SBAQhFzhwS
+	xvAk5bbLu6EtYdKJ7qNxsbGRB11ocAhYBwoyFxi2VduNz6tlKarig==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78upbkd-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:52:55 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGNUfl3523612;
-	Thu, 10 Dec 2026 16:52:54 GMT
+	Thu, 10 Dec 2026 16:54:32 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGTT9u1052802;
+	Thu, 10 Dec 2026 16:54:32 GMT
 Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxutsn9-1
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6epfs-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:52:54 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGqqOH8324074
+	Thu, 10 Dec 2026 16:54:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGsTOE47645070
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 16:52:53 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A218058060;
-	Thu, 10 Dec 2026 16:52:52 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 75DEF5805A;
-	Thu, 10 Dec 2026 16:52:50 +0000 (GMT)
-Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 16:52:50 +0000 (GMT)
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
-        borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: [PATCH v1 7/7] KVM: s390: Fix noinstr for sie64a()
-Date: Thu, 10 Dec 2026 17:52:33 +0100
-Message-ID: <20261210165233.277957-8-imbrenda@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210165233.277957-1-imbrenda@linux.ibm.com>
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
+	Thu, 10 Dec 2026 16:54:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D78F758056;
+	Thu, 10 Dec 2026 16:54:29 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C76B258052;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+From: Jens Remus <jremus@linux.ibm.com>
+To: Ian Rogers <irogers@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>
+Cc: Jens Remus <jremus@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Dylan Hatch <dylanbhatch@google.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>, Weinan Liu <wnliu@google.com>,
+        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        Arnd Bergmann <arnd@arndb.de>, Indu Bhagat <ibhagatgnu@gmail.com>
+Subject: [RFC PATCH v1 01/10] unwind_user: Drop old_sp and rename new_sp to sp
+Date: Thu, 10 Dec 2026 17:54:22 +0100
+Message-ID: <20261210165420.4052566-13-jremus@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210165420.4052566-12-jremus@linux.ibm.com>
+References: <20261210165420.4052566-12-jremus@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,125 +106,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: Z95ipIwn1_Jn1rv7KJY-lIzBmamwq94A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX191d8yv9gN5P
- 3K4txchogIKjq6Dnnl2mXqvjvpl3/wi6SxlZMRi99bi2CnTAIg8qbbx9Qd6JGlLWF3/yU1tqzqQ
- Ymz0BNIJnOnSo26b8Geo2Bb7s9TXn4g6cQSbXwMlc+cCfMMa2kcVxkxk6BEJnL0qXAo1N8NAO8g
- 1AoN9kiMcbZf7PzOeq6PlU3tupyg/bGIUORO4HTpXM3+r8EfpqTI9XOgkfgEBF1uW+u3w9aTwU9
- La4K3rxTH092s7OBc6hR7mdsPI29xkLisoK8OF07dx2je8MkIv+PBcNHQsPo/THYJl8kKmJbiu5
- BmzbB8TUH/bz2puJvm0TdvV7XPmc4SmZZJ25V3kvpQ5sgRckBMpFGUjY3NbyHuKu45mNcZaCyJ3
- q7vtF4P8YNkjy463SkwzPwcmxLuD/yrP70S4BRu+NC2OeUG6B9NoV2x6DWM7nKAldzv556/cvDL
- /xTMDzoZHITFIRCXs9g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXxJV5dqty0T+h
- x4dYl56O7w0Ml34gIDRT1LE9npU4ZCRgKtPb0+dOUdI32jK4fOZOHfir6vho+RU+CNKcPy49N98
- It/2vrq10LJWrz85Cb7AgMNaoiSSbtw=
-X-Proofpoint-GUID: Z95ipIwn1_Jn1rv7KJY-lIzBmamwq94A
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1ad8e7 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6BVbYiCr6/rx
+ EOWCPsJxCoJr7fRjjumzaogaHKyppvx857Lj88BEKBjwdUUs4fkWyN2wWv0HTv5FS/Wd2KAzNYe
+ 8iKhGLaiAxEFTFsKR8Hw17GorjcRVND6cPjZOVbiwSlsYf0yMF1OchXcy86IafQABSk7YysNS9p
+ gQE/ueEUrO1+KOfrQBhj8pAbG/EIlfsUPOiH2qBJXDWfDrAhr9kHPAzIF1XzFVb5r//m2sWWAjt
+ w8ehCLTCphF1YEycOB7Qo272blC0jZLH+tvUZYTzF6OKsWkn5xlarpvWuyFv5nIG0gyWn3v0dHq
+ 7avs/XCBGQVeJBv1iczRLqhAXT+8JuS9U3MEumFXUt5jzd4r/ueqn1ZdaOYBYF8PsUFjfWakuVN
+ Z3ytoLXiPyq1rEmMWQVM20z0h5j5aO8Y202j4WExvTnKiBDyPR+7PR7IkQPMrzGYq62D39k9Z9L
+ qci9F4Y98ayPPgAZtKg==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1ad948 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=oxuyj0iXHyiLZNJSF8IA:9
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=mLNrsNOBbRrHRWsDM90A:9
+X-Proofpoint-GUID: 5rdFRqFZ_uGK6AuWr5DDO9vPzd5RWG21
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX9ORQVVjXm4eN
+ AchFsPZ2YT+BSFYbvGBkqh/qpCJsVSQQVWPnWXHZcukgMDsyji07MRNDvFg3nUv+LYlRUSW7LPJ
+ qgfIfvuI4SuZwfCPOjiK9V/TgBmDf4w=
+X-Proofpoint-ORIG-GUID: zbVhaEt57iasrZLJxVmLCek7ALcIMmfd
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100065
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-The sie64a() wrapper for __sie64a() converts the virtual address of the
-state description to a physical address using virt_to_phys(), and is
-called by kvm_s390_enter_exit_sie(), which is marked noinstr.
+unwind_user_next_common() keeps a copy of the SP of the current frame
+in old_sp, while the CFA computation and the stack direction check
+use state->sp directly.  state->sp is only updated at the end of the
+function, so both always hold the same value.  The recovered SP of the
+caller is named new_sp, whereas the recovered RA and FP are named ra
+and fp.
 
-But virt_to_phys() is not inline, is not marked noinstr, and calls
-common code that is not marked noinstr.
+Use state->sp consistently for the SP of the current frame, drop old_sp,
+and name the recovered SP of the caller sp, like ra and fp.
 
-Fix by passing the physical address to kvm_s390_enter_exit_sie() as
-parameter, so it can be evaluated with instrumentation.
+No functional change.
 
-The wrapper is now useless and can be removed, since __sie64a() is now
-called directly.
-
-Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 ---
- arch/s390/include/asm/kvm_host_s390.h | 7 +------
- arch/s390/kvm/s390/s390.c             | 7 ++++---
- arch/s390/kvm/s390/vsie.c             | 3 ++-
- 3 files changed, 7 insertions(+), 10 deletions(-)
+ kernel/unwind/user.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
-index f7802600b3fb..c439bea102b1 100644
---- a/arch/s390/include/asm/kvm_host_s390.h
-+++ b/arch/s390/include/asm/kvm_host_s390.h
-@@ -696,17 +696,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
- int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
- 	     unsigned long gasce);
- 
--static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
--{
--	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
--}
--
- extern char sie_exit;
- 
- bool kvm_s390_pv_is_protected(struct kvm *kvm);
- bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
- 
--extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
-+extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
- 				   u64 *gprs, unsigned long gasce);
- 
- extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
-diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
-index a18a40631a8f..3727643a13f9 100644
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4742,7 +4742,7 @@ static int vcpu_post_run(struct kvm_vcpu *vcpu, int sie_return)
- 	return vcpu_post_run_handle_fault(vcpu);
- }
- 
--int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
-+int noinstr kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
- 				    u64 *gprs, unsigned long gasce)
+diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+index fe4c1726e23a..fd45773002df 100644
+--- a/kernel/unwind/user.c
++++ b/kernel/unwind/user.c
+@@ -55,8 +55,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 				   const struct unwind_user_frame *frame,
+ 				   bool signal)
  {
- 	int ret;
-@@ -4754,7 +4754,7 @@ int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
- 	 * tracing that entry to the guest will enable host IRQs, and exit from
- 	 * the guest will disable host IRQs.
- 	 */
--	ret = sie64a(scb, gprs, gasce);
-+	ret = __sie64a(sie_block_phys, scb, gprs, gasce);
+-	unsigned long old_sp = state->sp;
+-	unsigned long cfa, new_sp, fp, ra;
++	unsigned long cfa, sp, fp, ra;
  
- 	guest_state_exit_irqoff();
+ 	if (signal && state->nr_signals >= UNWIND_USER_MAX_SIGNALS)
+ 		return -EINVAL;
+@@ -94,22 +93,22 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	/* Get the caller Stack Pointer (SP) */
+ 	switch (frame->sp_rule) {
+ 	case UNWIND_USER_REG_SAME:
+-		new_sp = cfa;
++		sp = cfa;
+ 		break;
+ 	case UNWIND_USER_REG_VAL_OFFSET:
+-		new_sp = cfa + frame->sp_off;
++		sp = cfa + frame->sp_off;
+ 		break;
+ 	case UNWIND_USER_REG_OFFSET:
+-		if (get_user_word(&new_sp, cfa, frame->sp_off, state->ws))
++		if (get_user_word(&sp, cfa, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&new_sp, old_sp, frame->sp_off, state->ws))
++		    get_user_word(&sp, state->sp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+-		if (get_user_word(&new_sp, state->fp, frame->sp_off, state->ws))
++		if (get_user_word(&sp, state->fp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	default:
+@@ -118,13 +117,13 @@ static int unwind_user_next_common(struct unwind_user_state *state,
  
-@@ -4804,7 +4804,8 @@ static int __vcpu_run(struct kvm_vcpu *vcpu)
- 		guest_timing_enter_irqoff();
- 		__disable_cpu_timer_accounting(vcpu);
- 
--		sie_return = kvm_s390_enter_exit_sie(vcpu->arch.sie_block,
-+		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(vcpu->arch.sie_block),
-+						     vcpu->arch.sie_block,
- 						     vcpu->run->s.regs.gprs,
- 						     vcpu->arch.gmap->asce.val);
- 
-diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
-index 3ce133f20fa2..c23ddf81b9f3 100644
---- a/arch/s390/kvm/s390/vsie.c
-+++ b/arch/s390/kvm/s390/vsie.c
-@@ -1193,7 +1193,8 @@ static int do_vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page, struc
- 			goto xfer_to_guest_mode_check;
- 		}
- 		guest_timing_enter_irqoff();
--		sie_return = kvm_s390_enter_exit_sie(scb_s, vcpu->run->s.regs.gprs, sg->asce.val);
-+		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(scb_s), scb_s,
-+						     vcpu->run->s.regs.gprs, sg->asce.val);
- 		guest_timing_exit_irqoff();
- 		local_irq_enable();
+ 	/* Make sure that stack is not going in wrong direction */
+ 	if (frame->ra_rule == UNWIND_USER_REG_SAME) {
+-		if (!state->ra_valid || (!signal && new_sp < state->sp))
++		if (!state->ra_valid || (!signal && sp < state->sp))
+ 			return -EINVAL;
+-	} else if (!signal && new_sp <= state->sp) {
++	} else if (!signal && sp <= state->sp) {
+ 		return -EINVAL;
  	}
+ 
+-	if (!signal && (new_sp & (state->ws - 1)))
++	if (!signal && (sp & (state->ws - 1)))
+ 		return -EINVAL;
+ 
+ 	/* Get the Return Address (RA) */
+@@ -138,7 +137,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&ra, old_sp, frame->ra_off, state->ws))
++		    get_user_word(&ra, state->sp, frame->ra_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+@@ -173,7 +172,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&fp, old_sp, frame->fp_off, state->ws))
++		    get_user_word(&fp, state->sp, frame->fp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_UNDEFINED:
+@@ -184,7 +183,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	}
+ 
+ 	state->ip = ra;
+-	state->sp = new_sp;
++	state->sp = sp;
+ 	state->fp = fp;
+ 	if (signal)
+ 		state->nr_signals++;
 -- 
-2.56.1
+2.53.0
 
