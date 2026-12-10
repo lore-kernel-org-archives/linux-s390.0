@@ -1,77 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920569;
-	b=5FHgLWNhlocPomTlD+iSfZNPZaCkKn97VkzXD875rdin+ZzD4GydncEq9mWPgY4aHj3u
-	 lkVCEHIGN4UbVlvqooQYVx1BjM9l2Pmjj9oaX0sGUrOLHlwScqlyPB9vy3sVWGPxeRrVJ
-	 hU3Wg2f2CF7U88YijxodgikKeU0oELvZlPe3gStTbyoR+bzF1FMUhbKk/KXDUm2Af2xNU
-	 l4m+XZf9+EbEAMPJrnT2fWCI3lcFbZNVKT73SxVRHUT9sP45TdMab3HlV77bxgfmKRYDE
-	 b5FoJk9orv4VTfghNx2pbZcYdprpka2G+Hv0fa+1Y38ejYGveK7/fDIRLwTalUMGF/Q==
+	t=1796920930;
+	b=S1qv91DupI+95GwLCUNeq1yXlpxIcUAXmlbiQ2ZaRZCpmX1Fsh6DR5VMSMdIJQZ8Uh/5
+	 0xT8RO8MM0cIUDhp1teCaTUNmxSTTo0PGUP47RoahxB3eZwcMNG78TgSTIYGG4ljZ+Huf
+	 9I9kSTCXn+5p5e+3aPHu0nXfM4xZTuGi9kuX4IhVIKZEK+S0rUCD0tP9BS5s1M5DrMJXp
+	 srM6ctQ+a2UjMv6lwfz0k9E+aUEWrURV1awlcMqDoC3dTAM7fhJUDzXDjMIdJHsrU/C5L
+	 qYXmegvrdW2WvLAfjod+ycfkrjwdQr/ToUT5YHj2GX+877Y+R2Kr68IhJhz+ZAMVX+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920569;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	b=zgGD1XSMdsPtCvWL+1c+a1l3oD3B1WZQ9SOqvhhEVgKjFBqsRVVMjl+n7TvZB8U/ftVw
-	 F0cuDVipJb7WYjPgh7qQw8TEXnvPsFSSjLrT1EjJvHWJ00CeINXB1cLxP3utgDV0ytrqA
-	 JVlL+O8bNNBFZ9vNO3AMnNnNpqACBZmNjXA8u7EOw3gxE1kl5Y+0sPZxHyAH2uqAu9mNo
-	 sBlrw2FT2UO2j2pL2hhw1vLhZMnVDhFXIbIBe6nVnEIg2HpktTBQsMNmj7VAD8t9ndNlf
-	 XDlpEOCPBo502YkIaPmKqqVjwUhT40SKPKfBKQlSwcCwdiMBan6YQeBsEMJb/5eaDxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920930;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=NUkhma4xjOEjM6bXEBEeuiTd7IJXli1ezDdqGsQRjwU=;
+	b=h3jQT3hIM2uqCePN9gAGZlh3gGkKR4ZIqxQJppyvxqvBExBvKdPGLThJTQMfpwmfFDV9
+	 gmBDr1/+DiNFzqjQwlGSaUo1jwY37X4VZ0k59pxgrIWPgrQkhFspSb/iLUx2KfO8QRJds
+	 YmVpBvyL6DQDoQvhaXKuHNqmVuRlrJThZXXZGn9ftVcYcm+WhbrpRlHUvkNQMY8VxIlbo
+	 sYNWOM+AoXU9EXrebb1BLEYTqQHbd4jzXzBPxdC0CDReCuIPE5YVN7rTwIrHENfB4Fcpq
+	 S50OGYiQgMh7gjod1u9RiHudo3OV98BXYsUn296uxKHhA92gDnWT/C7RxIwrdsqJAhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JEIc/oyf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsLy0MDb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E735F606A31A;
-	Thu, 10 Dec 2026 16:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AA5606A680;
+	Thu, 10 Dec 2026 16:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEIc/oyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD911F00936;
-	Thu, 10 Dec 2026 16:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsLy0MDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE131F0092B;
+	Thu, 10 Dec 2026 16:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920568;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JEIc/oyfNjn0/FIglwEYmRY1Ew0d03OlHjVGFg95/zqZk7t+cvYK5NvKXmzxF0T39
-	 WotQg1VPonFvHBBc9wAvW8y9Y+iDJnEFTq4bvtxN55wuUXhgUc15oADGBAqn3M/rKU
-	 gIQMkK6O6LcsBGbc8ZV+mdwUPwGGox/IZM6bI5oKzlwdLVzoBCXI7FQBsmuiJq+PE1
-	 4PoW6UgrsxJYAAu1hLQDqDkwuR8LOC3/cKl5PMRH5BQoZALGZVOl5J4kstapOnJZGc
-	 JL5aqjPgxy9gVyMwx/ah8hH2h6clsPtfkDgUNV244dj4bhTNN7FTCNHMPNHcCeNyWC
-	 +LchsNituGprA==
-Date: Thu, 10 Dec 2026 16:35:46 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axrTVeU4vOf4hM33@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
+	s=k20260515; t=1796920930;
+	bh=NUkhma4xjOEjM6bXEBEeuiTd7IJXli1ezDdqGsQRjwU=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=OsLy0MDbuZ+Hl0n3PIJgFLY8Kp1GNN4ETiG5vXs43PNZmNSg6FyWpG8v1TTj3bxSP
+	 XKZhp44J3L+rQeBRlZ5s4tPaSkK0s2YGTzUz6iCtm3b6Q39+srrJdA2uo75PI5HAKu
+	 +QD+zrRMju+OUiyXZirimTnQRYEFtuTluIgeFJTxTRhSF1y0+e9TL8/2j4ecFUPQv/
+	 Xd4ZWgSiZpdEudqHLqlsQo13qXci6NNIaQPsA1Nn1Vpw3MWK3j9sXzpXO+7j7kP0WR
+	 D67pzNSDsd7VBcE6AWGV3vtOJTOIFVjk3qQBOklBVtZtmMtP9FxvsyDRBCT1Kl3pj8
+	 YjZhfpJNvpPyQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1569838068C5;
+	Thu, 10 Dec 2026 16:42:10 +0000 (UTC)
+Subject: Re: [GIT PULL] s390 fixes for 7.4-rc7
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261210162224.3350178A59-agordeev@linux.ibm.com>
+References: <20261210162224.3350178A59-agordeev@linux.ibm.com>
+X-PR-Tracked-List-Id: <linux-s390.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261210162224.3350178A59-agordeev@linux.ibm.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.4-4
+X-PR-Tracked-Commit-Id: 7c102427a00a2521b5a43bd4c9024de6d90b53c5
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 15e8f9651c2027eaee7a0db01a8a219876f47287
+Message-Id: <179692092874.3254094.892706262832176158.pr-tracker-bot@kernel.org>
+Date: Thu, 10 Dec 2026 16:42:08 +0000
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -80,39 +67,16 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
 
-On Wed, Dec 09, 2026 at 07:32:52PM -0500, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
->
-> v4:
->
-> - Drop the warning on unmapping the uprobe trampoline instead of checking
->   whether it's sealed (Oleg, Jiri)
->
-> v3:
->
-> - Trim the series to the boot parameter (and mandatory infrastructure for
->   that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
->   selftest changes to follow separately in order to make it easier to
->   review (Andrew)
+The pull request you sent on Thu, 10 Dec 2026 17:22:24 +0100:
 
-Andrew? :) I don't see anything on-list about this, so presumably an off-list
-request.
+> git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.4-4
 
-This to me is a key part of the change. This is an mm feature and belongs
-to mm, I'd not like to see e.g. this made default-enabled or having the
-warning stripped away without mm being aware.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/15e8f9651c2027eaee7a0db01a8a219876f47287
 
-Can we not just have that change be part of this series?
+Thank you!
 
-Likely we're not looking to take this until next cycle anyway.
-
---
-Cheers, Lorenzo
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
