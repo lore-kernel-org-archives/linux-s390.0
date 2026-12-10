@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921460;
-	b=Bbfcn0dzcG0WIBv04rdwyFoD4JANAg6yls/jcHTLhTeuy1l7b1DvThQf+IvgGVkkSnct
-	 FTK784Y6YGFq5nKVjzrYyQ+xUZjR6At7pVgs94IQKkFfJ/GsJwUV+UNCsJeffhzHAQNNR
-	 NJy4HP2asAqhVWtrs66Dx65y4BHlWM6pGueCAw52qxNC18aVjDI/hXFWUJD3vQrpKScrr
-	 oyEzc1OJWXjDrx/8hBl/+eY/MuufdhAIGf4c8nLMN/ynZSvg0UGsbQfNO08VsXvEQiNxE
-	 /ndOkJn1zCEOC/Ihl4hQLPOqHPw9mO5Tmqotz6B7e8r9QtNa7pjuKxIPaNV//2proSA==
+	t=1796921462;
+	b=sc3XQigAh/IuSbnqpBJjObnz5ulv06NOmPYv6TF40vcitKetZ9QUDUuJyfWRzmClsQBq
+	 UndbGyswTBQ/xJl5g/nXFC+ZK52nOffwBt9iTG9XnrzUA8Ac7SHb0Nz/NGKrNUzO0avV0
+	 tt4/DBw8qDW+nqy/7zFawAVmPJiFYhbo24PzuKe0NINYjnM2f4gBqlKCwzfGgKwRBtoFL
+	 sUYv20MoplXnkl+ijpHcOdSYaKFIDd6NO5yqmBQNyyqy0l25shQF/85J5jHbZ0bfjuPK9
+	 ULmO07KIYJE9006rxOs9xml50z1qP7Quak44HIl3EfEHPmtJtBxAkxm0PrjML1q1F4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921462;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=gHze3Q7eWJ5Zh0RE3dLQ1nuwZwYh3aRlZNE12dXAhyE=;
-	b=xCs7LVbW8btiMyagx/3CU25wfyV+FJN5RFat1nCXgLoeokb7suhJL97m7PvAxuZVkfqq
-	 T5ZVFhI5WdL0+dhaf5WDQ3TZCxrK/OmkJzZJjSYWAXCZQV3TQsbPc9dMgtupTB3ZcRDOw
-	 R88aRAnifSGa3Pv9IMjDHb2odaIZx/9Qi+tO9ZG+1+1XQ1mV8A9DkN9gYQ/zI7tMESITe
-	 KPAt4cqgZPeWHMmgjmInfl5X38AFbP1veUM6APjKpHDJr58hKj+LC84c4VwM1zd8kRCuR
-	 CO5WsANsEmMDTjsNgb3QnCVcgu0uWiba6h6rTq5mhJIzlsu4P9OhomVc5Bp0D3PIMyQ==
+	bh=yW+e175+NCyigudkPX9vR+m3eedaMoAEOjXF5UbTJ88=;
+	b=GDXeVgY8QVvyXdNmJiJJ9ORpwYeabL6Xp6Ke1hoa/va4jFUlyzGDe9yTGcYn8qXlMZQR
+	 PQ813o/jJXgjIV0YAgwDAU3AnBMYM1DsJ/vBJhnh0rCjIFIeuxzbOxLqphVOFDlAH4scE
+	 KGq+GT/uSCpNm+1Fx4mWh0Ozw4O3wXj1KBFK0CQWqToTgYeljC/i6ofdUnEQUNR8LCMU0
+	 I+8XkDeV7/X2MA/M+HHvDDkzNnPXVRxNH+imqrruFbjaKIlY29RmtIinBUn+H//VLcQNX
+	 xBcl/QAP9s+UIM/hwsIIU6xxnRm2ImnbFJ7x/enLzjyeEm2RWCsWynKiFsGDNRD7C8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTP91Sty;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz6nlYDm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BEC606A33F;
-	Thu, 10 Dec 2026 16:50:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C6C606A685;
+	Thu, 10 Dec 2026 16:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTP91Sty
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B541D1F0092B;
-	Thu, 10 Dec 2026 16:50:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz6nlYDm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB211F00A13;
+	Thu, 10 Dec 2026 16:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921459;
-	bh=gHze3Q7eWJ5Zh0RE3dLQ1nuwZwYh3aRlZNE12dXAhyE=;
+	s=k20260515; t=1796921462;
+	bh=yW+e175+NCyigudkPX9vR+m3eedaMoAEOjXF5UbTJ88=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CTP91StykEhOgw+mptdX23DjdbHgxUbqIYk83hnJgYN3CdlAZMsZTZdIMyY3KaCFM
-	 uXkfVVQYYlYvJTok3Bo2xhI+1nPRawe1qhK8KwAqAYNhpvdGm51f9xQHHnh6Po8fxQ
-	 o0rufFDew/mHyby2sP0q20M6iNevXXltX46lm3s/kZRmjmRN7QKwwM53onB9wBCQOz
-	 WujkmUEv3CJGRDLRX/8yQNMoROuTqGh/t1EhQAIgB53XA3kmYnWHWrAtDDxAWr8Ahj
-	 CENooIpdBtBJ9tmILggpWqaumuD3eQzRw2x4twY8M3LC2QAcGN3SUkgBou9/jiDqne
-	 aKZ5xyq0DN7rA==
+	b=fz6nlYDmezaZ7lKuXNVLznOTy+j2lIQEDpiTtshTygLvKUpvRbntJnfoG053HUzk9
+	 WW3BxJZ/bmyf0G4X/y5TmYMp6pFgC+r9nq8OEC2VMMuuAhINwouOxqGdu8KcZlYotU
+	 TGJpXPEcXr58eMmf/SBZ+0oTVrbPaeIoQIcHP3t53F5BCu2kPNuch8RXbOJ1naceog
+	 GIC1uA9RpJ/+GEeKHrhegt+VjFsPuKuN4MH5c5bb41lAp6YCAV6i3OgEan2pBIDze2
+	 O6gJV9oJ6NKSsGz3RHQRuqKy+1M1y5eMoD3XOcXocC2gcALGKrcxOp/cB8RONUpPzk
+	 rdH2X3R4rjAqw==
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 18/19] s390/execmem: Add EXECMEM_FTRACE range
+Subject: Re: [PATCH v3 19/19] s390/execmem: Select ARCH_HAS_EXECMEM_ROX
 From: Mike Rapoport <rppt@kernel.org>
 To: Heiko Carstens <hca@linux.ibm.com>
 Cc: Alexander Gordeev <agordeev@linux.ibm.com>, 
@@ -60,22 +60,21 @@ Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
  Mike Rapoport <rppt@kernel.org>, 
  Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
  linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-In-Reply-To: <20261207150127.1701117-19-hca@linux.ibm.com>
+In-Reply-To: <20261207150127.1701117-20-hca@linux.ibm.com>
 References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-19-hca@linux.ibm.com>
+ <20261207150127.1701117-20-hca@linux.ibm.com>
 Date: Thu, 10 Dec 2026 18:50:48 +0200
-Message-Id: <179692144864.4191794.13684210808794148862.b4-review@b4>
+Message-Id: <179692144864.4191794.13294049200697541999.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
 
-On Mon, 07 Dec 2026 16:01:26 +0100, Heiko Carstens <hca@linux.ibm.com> wrote:
-> Add an EXECMEM_FTRACE range with PAGE_KERNEL_ROX protection, so that
-> execmem_alloc(EXECMEM_FTRACE, ...) returns ROX memory. This makes the
-> explicit set_memory_rox() call for the module ftrace hotpatch
-> trampolines obsolete. Remove it.
+On Mon, 07 Dec 2026 16:01:27 +0100, Heiko Carstens <hca@linux.ibm.com> wrote:
+> Select ARCH_HAS_EXECMEM_ROX and use the execmem ROX cache for module
+> text, kprobes and ftrace allocations if EDAT1 is available. This allows
+> executable memory in the module area to be mapped with large read-only
+> pages.
 > 
-> All supported machines support EDAT1. For hypervisors which do not
-> pass through EDAT1, EXECMEM_ROX_CACHE is disabled, and the direct-map
-> alias is left writable for the sake of simplicity.
+> Add the required execmem_fill_trapping_insns(), which fills memory with
+> invalid opcodes.
 > 
 > [...]
 
