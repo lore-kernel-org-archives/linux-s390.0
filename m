@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923323;
-	b=ZtJ1/UrVga2AhMH+2MewQdhMHZz/SIPHkX/pPgqS6/8o8BPH5ey/g1TaK+4nE8MgLvon
-	 HL0TsrgapD0pBzwq1cvuvaiuHSLOwiUYuQ4YLQQkQMtdkAXCsmmMiprgqJ4BY5j8L9e06
-	 epVMPdr7iZcFkuKzQ0D/hC1HF+CgGaPxpPw+9gBfWjP/+mRZ2FXG8pFfrrQ2vhRLPkzby
-	 rvuopvKsNaPnmlryXPq91M2MjWKIQz57aFKBjWQbKL6Jb52ua4m9bWSrp/DoMqWYUdPy6
-	 iph4Nk1qJEPP6GDJjVcf7Npa5R0ah9mniAybKUQgjEcY+DeH6g9N4GBWuqX9/Fmup+A==
+	t=1796923455;
+	b=rc66EWWAklkeMqAB48IR2D6L9IJsaT5fPvMnYwKlCYCywlJqTrjh7BHwwR0avSNqmKze
+	 iMkkICnyCuywP8gfr+zXHnJ83yA+U2A0o+3l/Y3outyM5DDIYo4rC7BhAiv73ySf/sAYp
+	 JqSri9dlJIIduu+TJ3JOFx5YqwEbcp1c/xjbtpO6EPFftMtt8LTm7WsdDyFvIKvE6jsdg
+	 ENUfwXPYWMyVFahbSfJMgo3cL98PNDgU/js6H6kauMCwauGKBHdxRsMZAn85c5jQH4KW8
+	 thX0kQEvgaYKLAjLzfJh64HDp9vdkq3byEEFmjxrST/+K7aFRhlcUwC5f4S7iDfrAVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923323;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fWHD7F5FGgiY297+XvrUurQ/sF/mLg9fwkdDFYc281Q=;
-	b=AGCvORP9Z0dta1z8F3rawIcBOXh1+S4Y/i9737hl0vHOMx83w2/96F0SCiUdpJAbJ5Kc
-	 bn8lMdo4I7KCKldIPF77or8ogSz5Cxxso2SqLk1a4EexxsnxmAPnrAY4H/Xh5YJFClcoA
-	 nCwIrFBtf/NDQOICJSLmExYiJoFZ9bGmgFfCtR2pVrnn8ddxyu/9FIzuH9AbEh73BBtOU
-	 qQktQ9c1Jn8b1L7X8Ug7YKY4abldK6nxwc5b+3ujgRGWZ5csau+uiQRaQRivxFVCbAXuB
-	 JJX+acP1fP6bOsOU07NVr9Y6B7F36AcCup7u9uTvKUcY7q2O6lNraAK4hcuTxH2ZKsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923455;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wKLFMfQLd6bJbwMppncaMm8FnpCr4CFAin6/7zPA1Bk=;
+	b=N37rRiVpez241yJTh1lw7dYOHGFVU4tPdvZQv4qunqyjCujmSYZRFHSXmFW1Td7dxs9Y
+	 zGFPR/Pa1S9904y85Yuy8y4tnEe89gP1tnsmF/KUEBoz5RHJ3Dpt1+9NrV80cUaHETVRX
+	 ArvpyRMujH3/sVarzPNeaVSH/EiU9GmY7ia0r8qG9qlZO9I/vXTs0PDQ9pIvy1xe6cN/T
+	 ERhkMoQ6s9GebgTjWEnhTWTAkzGZyiVTcTdRCKljzwn9NOLG3axFX0eonLHlAwJh7ZKhB
+	 PH+yDt2Ct6uwyipIn7kzT7chdeV8Rt8p+Xgmbte1L9Pd/mu0YbrD63I4XoIOw8kM+SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DWDyX/FZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09EB606A31A;
-	Thu, 10 Dec 2026 17:22:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DBDDPnPJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DD7A606A31D;
+	Thu, 10 Dec 2026 17:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD7A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWDyX/FZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 072841F0092B;
-	Thu, 10 Dec 2026 17:22:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923323;
-	bh=fWHD7F5FGgiY297+XvrUurQ/sF/mLg9fwkdDFYc281Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DWDyX/FZmvWCI9Qiy8pSwkGCZLei6073FLzemHeaZJlRfDIj1Jf5H3CMT21Y7DIUG
-	 kNe8zSUq9QCJ0ziaJg2BgjSJH5CzNuB+Pqdh7U2Wwyu27xjG6kTWZ4uI45a8xC44os
-	 Xnbbp0JsxfhQN/O7uEWfi+jAN/+m4RhJuK/lZ5uqRhS32PrVqzBpIKmf2yaAQPk5+8
-	 3HwlXOpZVwN+eOxXnvBpL3I7FOo5GbWOl+iqZCCpon2YX1KYIQHNsRDtODQwteix8m
-	 vFaV7dIZac25v/gr/3UmpNf6aXH7ltOYFVsF92O0qBhUL5CvNdSBI5agOYVIYnzM+N
-	 +5DkInrlBm/7w==
-Message-ID: <sashiko-outbox-261739@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 5/7] KVM: s390: Fix NULL ptr dereferences in case of
- gisa race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261210165233.277957-6-imbrenda@linux.ibm.com>
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
- <20261210165233.277957-6-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DBDDPnPJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D3229143D;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
+Received: from [10.57.54.4] (unknown [10.57.54.4])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 156913F7B4;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796923453; bh=ukHI7g6reOhO939Yo1eFp3dJFCk1WYmSW8oZ5JQx2b8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DBDDPnPJHY5rH7P7PYJEywWmPB1lq49fcvcl3BBwlYHgIxWtxzf0a0/xR1EPUo2VX
+	 HTgVc4o/B7+bwpjSlOHX6ypgp5LkGArc9plOm6Jd4r5N5KRQWciMp3rvY7klrIa6Qs
+	 DzTTIox1qpRtkwEyAa3mw1ub0m9OlJLqA4DDfTUo=
+Message-ID: <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+Date: Thu, 10 Dec 2026 17:24:09 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,73 +53,120 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:22:02 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: s390: unused struct kvm parameter in get_top_gisa_isc()
---
+On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>> From: Arnd Bergmann <arnd@arndb.de>
+>>>
+>>> On devices that are tightly integrated with the CPU and use the regular
+>>> page tables for synchronous commands, the PASID is ignored and the
+>>> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+>>
+>> This is unhelpfully vague - how does a device "use" pagetables for
+>> "commands"? What is "the PASID"? From an Arm perspective, "devices that
+>> are tightly integrated with the CPU and use the regular page tables..."
+>> immediately brings to mind features like SPE, TRBE or especially the new
+>> CLA thing[1] - which it sounds like this kind of is but not - that don't
+>> have any obvious association with SVA or PASIDs at all.
+> 
+> The driver in patch 3 exposes an MMIO area that is accessed using
+> st64bv0 to pass command descriptors into a device. The device itself
+> is not connected to an SMMU and only accesses memory synchronously
+> while the CPU is executing the st64bv0 instruction, so it is able to
+> use the ttbr0 page tables and not need a PASID.
 
-commit 23f941af7a0588c62af2855983149489bb4a0795
-Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Right, but that sure sounds like one very specific thing, far from 
+"devices" in general ;)
 
-KVM: s390: Fix NULL ptr dereferences in case of gisa race
+>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>> drivers install an iommu_mm object in an mm for such devices.
+>>
+>> Why? The first paragraph has just gone to pains to explain that whatever
+>> this is neither needs nor can even use a PASID, so why on Earth do we
+>> now need to do all this hackery to set up fake SVA just to allocate a
+>> fake PASID to then not use?
+> 
+> The idea is that st64bv0 can only safely be enabled in a process that
+> has a valid PASID, because the same process can in theory use another
+> device over PCIe that does use the SMMU PASID feature.
 
-This commit caches gi->origin with READ_ONCE() in several s390 GISA
-interrupt paths so a concurrent kvm_s390_gisa_disable() clearing it to
-NULL cannot cause a NULL pointer dereference.  It also marks the clear in
-kvm_s390_gisa_destroy() with WRITE_ONCE() and fixes a shift width issue in
-get_top_gisa_isc().
+But why? Sure SVA (currently) depends on PASIDs, and it is logical that 
+using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to 
+hold the one true PASID for the process, but what exactly is "unsafe" 
+about using ST64BV0 in a process with _no_ SVA attachment, with 
+ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
 
-> diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrup=
-t.c
-> index 9b3c9a8443629..080d75880b4d4 100644
-> --- a/arch/s390/kvm/s390/interrupt.c
-> +++ b/arch/s390/kvm/s390/interrupt.c
+I will of course readily accept the argument that it would not be safe 
+to expose ST64BV - not 0 - (which it seems that this thing could 
+otherwise use) in the presence of other devices which _are_ expected to 
+consume a PASID from the first word, but that's not one that anyone 
+seems to have made here.
 
-[ ... ]
+> iommu_sva_bind_device()
+> ensures that all devices that successfully call it are able to share the
+> same PASID.
+> 
+> I'll update the patch description to clarify this.
+> 
+> My original version (not posted in public) did this differently
+> and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
+> an IOMMU. This would be fine for the IBM accelerator case, but ended
+> up being more complex to implement and artificially limits
+> processes to access either PASID-based devices or this device.
+> 
+>>> As before, multiple SVA devices can be used by the same process as long
+>>> as all of them are able to use the same PASID. When a device without
+>>> an IOMMU enables SVA, the process will still allocate a PASID that can
+>>> be used for any other devices accessed by the same process after a
+>>> successful call to iommu_sva_bind_device().
+>>
+>> The code appears to imply quite the opposite of that, since it
+>> apparently allocates the fake PASID from a range many orders of
+>> magnitude larger than the largest real PASID could be (in PCIe at
+>> least), and that's before we even consider that devices may not even
+>> support that much. Thus if anything it appears to have the maximum
+>> possible likelihood of _not_ being usable by "any other device".
+>>
+>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>> explained properly.
+> 
+> The allocation should normally get a small number that would work
+> for any type of IOMMU (or none). Unless I intentionally pick
+> the IOMMU_NO_PASID case, any limit would be artificial, though
+> maybe limiting it to a 20 bit number would make sense since that
+> is the largest that any PCI device can do.
 
-> @@ -1712,25 +1718,23 @@ static struct kvm_s390_interrupt_info *get_top_io=
-_int(struct kvm *kvm,
->  	return inti;
->  }
-> =20
-> -static int get_top_gisa_isc(struct kvm *kvm, u64 isc_mask, u32 schid)
-> +static int get_top_gisa_isc(struct kvm *kvm, struct kvm_s390_gisa *origi=
-n, u64 isc_mask, u32 schid)
->  {
-> -	struct kvm_s390_gisa_interrupt *gi =3D &kvm->arch.gisa_int;
->  	unsigned long active_mask;
->  	int isc;
-> =20
->  	if (schid)
-> -		goto out;
-> -	if (!gi->origin)
-> -		goto out;
-> +		return -EINVAL;
-> +	if (!origin)
-> +		return -EINVAL;
-> =20
-> -	active_mask =3D (isc_mask & gisa_get_ipm(gi->origin) << 24) << 32;
-> +	active_mask =3D (isc_mask & (unsigned long)gisa_get_ipm(origin) << 24) =
-<< 32;
->  	while (active_mask) {
->  		isc =3D __fls(active_mask) ^ (BITS_PER_LONG - 1);
-> -		if (gisa_tac_ipm_gisc(gi->origin, isc))
-> +		if (gisa_tac_ipm_gisc(origin, isc))
->  			return isc;
->  		clear_bit_inv(isc, &active_mask);
->  	}
-> -out:
->  	return -EINVAL;
->  }
+Sure, but "should normally" is still a long way from an unequivocal 
+"can" - all it takes is for someone to tweak the IDA internals if it's 
+found that some other kind of allocation pattern works even better ;)
 
-[Severity: Low]
-Can the kvm parameter be dropped from get_top_gisa_isc()?  Now that
-origin is passed directly, kvm is unused in this static helper (which
-triggers -Wunused-parameter under W=3D2 builds) and kvm_s390_get_io_int()
-is its only caller.
+I'll also point out that "SVA without PASID" is an actual use-case of 
+interest for IOMMUs (i.e. just attaching an SVA domain as the whole 
+device's regular iommu_domain), so in general we don't really want to 
+conflate that with a different "not-SVA without IOMMU" notion either.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210165233.2779=
-57-1-imbrenda@linux.ibm.com?part=3D5
+Thanks,
+Robin.
+
