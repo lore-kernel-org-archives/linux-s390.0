@@ -1,87 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926180;
-	b=GvZ2GuStbhncDl6uzZ44/qBX4YGVUR6Z6rfWYWt4tpaJ2Nig95rLFIaG8QL7kB0fqkNq
-	 w6la0FeH+VZTO7jpj7LCnogCHXHSJEu4dM5mZ7Eqp6o88ZrZnL4FhZZUPWbEo2+zwdTMs
-	 Q5WBbGxfj7g1XDSEEPuHUSuzuiLlV0dRXZPI3E8/UANgFrLQc20q1IY5U3NkQicpk65Wv
-	 Q+XWV0PDWc/SSt6J9z+HRLk5tgi6HIEoq+sweABUsdB1B0ENWIQT2Q8Irxv/bD4H7Lqtf
-	 eMe2a35B6nc2R7y0NCsQcZNmTMl5MEeNiAom5qq0jPilfsSVzK+4QgK+2alq8NufIhw==
+	t=1796926437;
+	b=JEtDp3XUscJ0YZrINbSHCLG/xEoviTqr+4tkRL1z/nC82j5koi0N6lpO4nbZ316kQE3E
+	 psM2+YiPX8gtnwak+P1mrLLzU9KEg5tKdxgqEOs36NT7ydwArKi8DxBpi4CpqSOSMQ+cR
+	 jJntFWVbZw4RUc1Mey9laLkQ0T3vUTQ46T/XCHBO2OczOtArtdyuUPLYSl238sN2cE0li
+	 tp2jpr1fHrY3a6fgwMpthAlWp5qrgplklp02y5Vci8Zr1tn0Ar228Zs57TOAv4lHDIavN
+	 i0+FBpRlLhS0Qd5sIZ8wx9ZaAOdSu/2WenkgmmaWP92trLyaiGCsp2ACXMmKSni7Veg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926180;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+lCWZ9rTywWZxZjZH1auVMDoKf6LKwpCA8+j+LPKoHU=;
-	b=JQtErKEcbZMQFC2iSiitoYtIV40De+QR6cr48bP5wA3ensSVkYglXrmQkk1XHI9EfKHc
-	 yacLrcbJFEUCg/9pXO17zUnfI862/oUe+uUakfu0QBcwhiHfNZ37DiG8AR9VYrrCDCiYE
-	 MKA4CVzBFg3xh81+BihwcFTlmlrzMzvwF8YX2e04SC53bmoUE7C8drIlTRnuCXE+KoYip
-	 6O92I5ikPBDy4HwyBb8xHm8u1PcE14BgTjRLhYO+ho1vjugkAt+7LxIqnqK/YS5VdjrtC
-	 fsYLU4xiXdmX30DsQULI9AZo/iRN5TO3B5icLQfFK61DZF3Q1Nz40cXip6AaDr9mBiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926437;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=m6u8H6nh+opL6nBHXh9tWVHn+2mYo9mANQ6CTiekCw4=;
+	b=qwCJTAaYb06/qO4IAdPYWqRZ9ZJZwD7adllteGcxYAeoeEEcMFlbA0CfC9w6Jqz8Jq9M
+	 UopA2ncfo7IHkGIqYYbH/adIw/WHd547p036+RvHo+72ua/b7S5YglMle5gnX4qLfg82t
+	 eagnpswmlr5Wo6KfqaOcIbOMpGC+EBjvtbEk8w/QbPAjBG5OrUnMYK5emgIGl1ap/D7Ys
+	 FOEVa67zVyF3gXd2KUQuNYybQVVwzY8RW1ix1yw0AgsqkVMs92a6GzxI7X+nDwRQ3ktlo
+	 FlaB589i7a8ObDKPx5WxU/A8rKsYhpIkW3BUSW6MY27VAXb52DslXU1VkdsD4OjngsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTz5blWS;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdsOgQVg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2B7606A6AB;
-	Thu, 10 Dec 2026 18:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2B7606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F11F606A330;
+	Thu, 10 Dec 2026 18:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTz5blWS
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAD9cEg2219746;
-	Thu, 10 Dec 2026 18:09:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=+lCWZ9rTywWZxZjZH1auVMDoKf6LKw
-	pCA8+j+LPKoHU=; b=OTz5blWSKeD9QEsZ7KWvVK89tvbFWjhnvy+m7mqmkQn1XQ
-	xFVo+6HvGUQAB5z0/Z/ChyAan9j1EDMA83sil05CVEvM6wqgJtJt35OxCIH80PwJ
-	PWxTU28WJzauQBLhltBA9wb0G9qHdxQiBxGENl3S9CGtwNk1F1IsUDa1hvw6dnbn
-	a+lH6oojVU7qpxeQ4tvSafSUJ+sMD5HmUViiFs62F6uEtkoTX6ZjZaF1Pv1ty2i6
-	9pqaClVfMTfqSfbQTBy3P/jQS1+oPaMNJC6SpzLsojlnXT3zJa39p/J4SvtnSn8r
-	HhFm93Wkm/jypZRBy6m5Y2TLQRyEK7gZJk9TKdOg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ykw3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:09:31 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGNPxW3523618;
-	Thu, 10 Dec 2026 18:09:30 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuu61v-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:09:30 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAI9RlI45482246
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 18:09:27 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3167358059;
-	Thu, 10 Dec 2026 18:09:27 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3E1B458055;
-	Thu, 10 Dec 2026 18:09:25 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.87.148.124])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 10 Dec 2026 18:09:25 +0000 (GMT)
-Date: Thu, 10 Dec 2026 19:09:22 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Tristan Madani <tristmd@gmail.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Stefan Bader <shbader@de.ibm.com>, linux-s390@vger.kernel.org,
-        stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2] s390/tape: cancel delayed work on device removal
-Message-ID: <bef2e912-f42f-4c4e-87f5-555cd9e5e4ca-agordeev@linux.ibm.com>
-References: <20261019225606.1864082-1-tristmd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdsOgQVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32E91F0092B;
+	Thu, 10 Dec 2026 18:13:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796926436;
+	bh=m6u8H6nh+opL6nBHXh9tWVHn+2mYo9mANQ6CTiekCw4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GdsOgQVgPTAFqRHsAsHgawVQG6ZC/nna5F+LvcknSfm36X9b9xr/nk/j/e9FchTfZ
+	 NAiNxxMzPRQ1ja7gXE490ZX5XDYCf1owveZKNvyihKK0J8e3wU9T8HvZRSveaS/F/E
+	 gVw2ECBhvjcRC9YXXAMB5DDjiDWHSGQ+lrCbcybD7FiYVQWxhvA5YgyUntYl6mgUnj
+	 OL7qbA+jun5mVfraB13sh0q5uryY37ElBXndmyIVWr7x3bbQvSUkh+KSQKYxFFrjKi
+	 hmS/8oHZgBcct3se6J/74j0bK6Y6D4A8TpQT5FizeFs9hUUrT6+VDpiyeDQKdZfetJ
+	 u4n2rvK14gKtw==
+Date: Thu, 10 Dec 2026 18:13:37 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
+Message-ID: <axrjE_5ZiEKI-twA@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -93,71 +83,219 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261019225606.1864082-1-tristmd@gmail.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX8vpbZT6TzNMn
- S7ddPb6UaZQ975wyxxPCPFpjPsT1WuYpsuEmEcddL9UToN/GvKElxHcCrcAXUcNkf0EW064ItNY
- FRRUG3pDHARK0v72Zk8Hwib/TatLOaS0yH/Jldju2X5t8ceQ9IJ8bydScT6zLpgaI4l2SS7H2Oa
- 9pr5CfV9UkHlqsfw6TWEoFABN+1oQacMQsGDLYtATJPCSyt05MP9T3NS3WMmtX9KqNhd17KvdQP
- I6SIXAFzMwii3fG3KlcddfhOUs++Vy3macDmShtGarso9gNx2NiOhJm2ISzD0+NNOAHSNifzfMP
- dcm/QROOabVmdaVUOjCNPv/YohSdKN6qQU//MYQP6QwLy6+FG3M5nxHmyfAyYWX1pP6IaluBG+l
- l+SfXLSx7sAfkTVvAhISudymLGU480q8eAzQdWS7hj0IUzvj1IwOOKQsgVLfvdxph/3cm7mGkgJ
- +g5CPzBNAht3JsDDQ2w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX/GCq0wLzrqcP
- sndcstaEaPxrEjS1YehVMRd6CeKJG0SjxY+FBlWqoKzoUtkTbeZDDrp737ZyXmOnKBoNEJOeINX
- HCRbaQJQKIgUxFUGlB8UscJ0mOHFuQI=
-X-Proofpoint-GUID: hSrvsGq5w8J9NEZ715jDt2znTxAhF-rT
-X-Proofpoint-ORIG-GUID: ieEFZQVLFBZL3tm_pOyIHUbnGJDTRA45
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1aeadb cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=J_-Nd1mkAAAA:8
- a=VwQbUJbxAAAA:8 a=yz48tl7roECV0Z0XeD8A:9 a=CjuIK1q_8ugA:10
- a=n8ForQn92ZFaZtFqRdMw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
+In-Reply-To: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
 
-On Mon, Oct 19, 2026 at 10:56:06PM +0000, Tristan Madani wrote:
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> tape_generic_remove() drops the device reference without cancelling
-> the pending delayed work tape_dnr. If tape_delayed_next_request() is
-> still scheduled or running when the struct is freed on the final
-> reference drop, the work function dereferences freed memory.
-> 
-> The cancel cannot go in tape_put_device() because that function is
-> called from atomic context (under get_ccwdev_lock with interrupts
-> disabled) and from within the work function itself, both of which
-> would deadlock or sleep in atomic context with cancel_delayed_work_sync().
-> 
-> Add cancel_delayed_work_sync() in tape_generic_remove() after
-> dev_set_drvdata() clears the device pointer and before dropping the
-> final reference. At this point the spinlock is not held and the device
-> is no longer reachable for new operations.
-> 
-> Fixes: 4111796d89b8c ("[PATCH] s390: channel tape fixes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+On Wed, Dec 09, 2026 at 07:32:59PM -0500, Chris Down wrote:
+> CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
+> as the vDSO, when they are created. These are read-only or execute-only
+> mappings which every process trusts, so sealing them means that a memory
+> corruption bug which can pass a bad pointer to mprotect(), mremap() or
+> munmap() can't be used to make them writable, or to move or replace
+> them.
+>
+> However, sealing can only be chosen at build time, and it breaks
+> software which moves or modifies these mappings. This is not ideal,
+> since hosts which want sealing and hosts which run such software then
+> can't share a kernel.
+>
+> For example, at Meta, we build sealing into the kernel for our VM hosts,
+> and we'd like it on as much of the rest of the fleet as possible. The
+> problem is that the rest of the fleet also runs things which it breaks.
+> As one example among many, Reverie (which our deterministic execution
+> tool, Hermit, is built on) patches the vDSO of the processes it traces
+> by injecting an mprotect() [0]. So right now the hosts which want
+> sealing need their own kernel image, and this option is one of the
+> things which forces that.
+>
+> So, to improve this, let's add no_mseal_sys_mappings. That way one
+> kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
+> by default, and turn it off only on the hosts which need it. Kernels
+> built without the option are unchanged.
+>
+> Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
+> no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
+> default and already documents that it breaks CRIU, so let's drop the
+> dependency. For the same reason, the documentation no longer needs to
+> say that it can't be enabled universally.
+>
+> Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html [0]
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
-...
-> diff --git a/drivers/s390/char/tape_core.c b/drivers/s390/char/tape_core.c
-> index bd8e3deb11993..cb5db2cabd21a 100644
-> --- a/drivers/s390/char/tape_core.c
-> +++ b/drivers/s390/char/tape_core.c
-> @@ -662,6 +662,7 @@ tape_generic_remove(struct ccw_device *cdev)
->  	if (device) {
->  		sysfs_remove_group(&cdev->dev.kobj, &tape_attr_group);
->  		dev_set_drvdata(&cdev->dev, NULL);
-> +		cancel_delayed_work_sync(&device->tape_dnr);
->  		tape_put_device(device);
->  	}
+>  Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
+>  Documentation/userspace-api/mseal.rst           |  9 +++++----
+>  mm/mseal.c                                      | 12 ++++++++++++
+>  mm/vma.h                                        |  5 ++++-
+>  security/Kconfig                                | 12 ++++++++----
+>  5 files changed, 36 insertions(+), 9 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index 62868c746143..95f6a2eaa840 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -4606,6 +4606,13 @@ Kernel parameters
+>
+>  	nomodule	Disable module load
+>
+> +	no_mseal_sys_mappings
+> +			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
+> +			seal system mappings such as the vDSO. Sealing them
+> +			breaks software which moves, unmaps or modifies them,
+> +			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
+> +			See Documentation/userspace-api/mseal.rst.
+> +
+>  	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
+>  			shutdown the other cpus.  Instead use the REBOOT_VECTOR
+>  			irq.
+> diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
+> index 060c9829306b..0efdc5469085 100644
+> --- a/Documentation/userspace-api/mseal.rst
+> +++ b/Documentation/userspace-api/mseal.rst
+> @@ -143,12 +143,13 @@ Use cases
+>
+>    If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
+>    the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
+> -  architecture.
+> +  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
+> +  turns this off.
+>
+>    WARNING: This feature breaks programs which rely on relocating
+> -  or unmapping system mappings. Known broken software at the time
+> -  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
+> -  this config can't be enabled universally.
+> +  or unmapping system mappings. Software known to break with it
+> +  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
+> +  and rr.
+>
+>  When not to use mseal
+>  =====================
+> diff --git a/mm/mseal.c b/mm/mseal.c
+> index 7a8ac66dc215..271b44e628c5 100644
+> --- a/mm/mseal.c
+> +++ b/mm/mseal.c
+> @@ -7,6 +7,7 @@
+>   *  Author: Jeff Xu <jeffxu@chromium.org>
+>   */
+>
+> +#include <linux/init.h>
+>  #include <linux/mempolicy.h>
+>  #include <linux/minmax.h>
+>  #include <linux/mman.h>
+> @@ -16,6 +17,17 @@
+>  #include <linux/sched.h>
+>  #include "internal.h"
+>
+> +#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
+> +bool mseal_system_mappings_disabled __ro_after_init;
+> +
+> +static int __init early_no_mseal_sys_mappings(char *buf)
+> +{
+> +	mseal_system_mappings_disabled = true;
+> +	return 0;
+> +}
+> +early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
+> +#endif
+> +
+>  static bool range_contains_unmapped(unsigned long start, unsigned long end)
+>  {
+>  	VMA_ITERATOR(vmi, current->mm, start);
+> diff --git a/mm/vma.h b/mm/vma.h
+> index 5107c29e92e8..bcd7fa5e2b21 100644
+> --- a/mm/vma.h
+> +++ b/mm/vma.h
+> @@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
 >  }
+>  #endif
+>
+> +extern bool mseal_system_mappings_disabled;
+> +
+>  static inline bool mseal_system_mappings(void)
+>  {
+> -	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
+> +	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
+> +	       !mseal_system_mappings_disabled;
+>  }
+>
+>  #if defined(CONFIG_STACK_GROWSUP)
+> diff --git a/security/Kconfig b/security/Kconfig
+> index a773985726a3..3af1b94665fb 100644
+> --- a/security/Kconfig
+> +++ b/security/Kconfig
+> @@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	bool "mseal system mappings"
+>  	depends on 64BIT
+>  	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
+> -	depends on !CHECKPOINT_RESTORE
 
-Applied, thanks!
+As noted on 2/4, if you do this you break x86 if this feature is enabled.
+
+It's because of our friend the prctl()
+
+prctl_map_vdso()
+  -> map_vdso_once()
+    -> map_vdso()
+      -> < _install_special_mapping() fails >
+
+Which is gated on CONFIG_CHECKPOINT_RESTORE:
+
+#ifdef CONFIG_CHECKPOINT_RESTORE
+static long prctl_map_vdso(const struct vdso_image *image, unsigned long addr)
+{
+	int ret;
+
+	ret = map_vdso_once(image, addr);
+	if (ret)
+		return ret;
+
+	return (long)image->size;
+}
+#endif
+
+It's one thing breaking the assumptions of userland software (which already
+makes the feature dubious as a whole), but this makes kernel code
+do-the-wrong-thing.
+
+Obviously the unconditional munmap is already kind of problematic anyway :(
+
+So can we retain it, please :)
+
+Also there's another issue - allmodconfig and allyesconfig would enable this and
+break userspace unexpectedly for people, so without the !CHECKPOINT_RESTORE
+dependency you'd need a !COMPILE_TEST to fix that.
+
+But you really do need to reinstate !CHECKPOINT_RESTORE + those configs set
+CHECKPOINT_RESTORE=y anyway so you avoid it there.
+
+You might want to also set !COMPILE_TEST to be explicit about this, though.
+
+>  	help
+>  	  Apply mseal on system mappings.
+>  	  The system mappings includes vdso, vvar, vvar_vclock,
+> @@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	  No specific hardware features from the CPU are needed.
+>
+>  	  WARNING: This feature breaks programs which rely on relocating
+> -	  or unmapping system mappings. Known broken software at the time
+> -	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
+> -	  this config can't be enabled universally.
+> +	  or unmapping system mappings. Software known to break with it
+> +	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
+> +	  and rr.
+> +
+> +	  With this configuration option set, the feature can be disabled
+> +	  with the no_mseal_sys_mappings boot parameter.
+>
+>  	  For complete descriptions of memory sealing, please see
+>  	  Documentation/userspace-api/mseal.rst
+>
+> +	  If unsure, say N.
+> +
+>  config SECURITY
+>  	bool "Enable different security models"
+>  	depends on SYSFS
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
