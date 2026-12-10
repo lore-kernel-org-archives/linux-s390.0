@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915239;
-	b=rHXdra2Auro5Fe6NrByOtWdQOBXYzegAAEYNi0CSeOU+N6HAAPlD3ay2QvrB04gsGKok
-	 xdD4DAj0GQEKFrfxfQIZxz1CtyGSTObIHh68nK1Am0qXG6P8JXjBogFGExMLX3VlSvoHr
-	 MBt4xiEQ6cabtu/2ebqGl0fGV4jSFg4rFoRqSIWLuQ7RJUtq3e64gf/9VKPVFMHu72h3r
-	 8EyrLUXk1HX/2uIVUnbcHwWDg6Hkl4osEQGRaRSuqTFBUE/Z9KevGWLTwu0IV7QkEATkh
-	 yOVnv7PfeoXZQEdIB3VfY7T4sqk2iX1K9u42s7TlvJRuiPCdZe25SWf5erj5KHMM4uA==
+	t=1796915322;
+	b=luqnpbWrR5C3jgcyXsrq0qEYEt4wbSfHxQyF8b2jhj5hz6AJzBNyBmw4HsU/v04+g7Vq
+	 yGabgJlO66BjTA+wILvnrFLFbC2EltweRcSLC6a+PEhAbT5chSO4CppKbqYsi0OmhMqZo
+	 ZMMnqxAbx/sNag+vg5hIrseufDEbi148oE6EUj0QR3qHi/n51DuBxPJOfBK4Lbz3EHpaz
+	 2LnTi5h4zVzEnKbGmX1nWk+3G2dsjk+kCgg8uZPHXnhf0X14e8MTwqeIJMeS0qoeoBUep
+	 AW1OZ8nO8gVS4m2GoE3uuVTMu+mJmzH8akEpCAxUSUwV8I786L0oEbcYbTrgqWVcESQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915322;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4bmzL6SFvWRQJWGYxtNlGsDSaIpJZECBsjkaeFBagSo=;
-	b=tGuCWveuWy4SlMTx3Wqh4NgOPUXmo2ZV7Or3J0DMKJNkbWfSuYxdcwjSfhHrlbneCM9Q
-	 82eS26YC6o4nekMv9Kaw0PV+AsihUodemphDY9T80tKVH350GsVvPECeJX42zYjOzwn5x
-	 G0bNeq7GEuecg95MsSZ/Iagk6DIvaL0rSAfIoOs0hAprVCy9kcX4TdGMBcvanu8jsBjUR
-	 AMxuwGBQxb0yjl5DpyM2R0Bo2q/ryv9JqnWtl0nNIy3rKHL1scgESZnQ+maNshmyOj6Wo
-	 23gO9TvxZnWoDOKlQszrDtaDc80k1SFDNCkVXmfig1JqV3CM2M5oQlsNwxhvNqwE+nw==
+	bh=eEc8M1mk3q3Z7lXnKt/Hq1DnUczEJ8nYdCY4ZQOrXy0=;
+	b=sqwe8MhL/bHethUCsaCR6XBG1vZTjfyRQr+YtsML4Xk3JxIRhEimcjGAgJU83bP7PspY
+	 c8xIMwUMgB8SCe6DkKe7NHRnRZiiET7q+iHAoCXV75ojNCzrZb/C2siu5dR15L/k7n2oT
+	 z7lkQ6zTGpOb+UCmv2fUkPGKnkpb8hzn6SadMsUSZ4mKZk/xKgzP8LUpyNfNZTNEuIW/K
+	 QNSXUIcyb0Zp/Rl2C5kBzF1qXEChZLlhSUJze30lc/dojIfcQXsNNtNVGsNGJK0BgX7P1
+	 66ova4VdEjN9XLOK8y+oO0ZvkAhogQv7G8gBZS2tihm4H+yKqTKdjN2mjeCzfNUCEEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEr0pfh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgfXolHn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9823D606A331
-	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 15:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712DB606A32E
+	for <linux-s390@vger.kernel.org>; Thu, 10 Dec 2026 15:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEr0pfh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1299C1F00936;
-	Thu, 10 Dec 2026 15:07:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgfXolHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BC11F0092B;
+	Thu, 10 Dec 2026 15:08:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915239;
-	bh=4bmzL6SFvWRQJWGYxtNlGsDSaIpJZECBsjkaeFBagSo=;
+	s=k20260515; t=1796915322;
+	bh=eEc8M1mk3q3Z7lXnKt/Hq1DnUczEJ8nYdCY4ZQOrXy0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aCEr0pfhGfjG2z2mbhEyQEJdmdeCBoGLdu/TMmP588fzRtof3Kdm95vVDgAZPa2hr
-	 SlOWixn4T0t9DAkKZ8pDpia0ztstBR5VNHpcib/zZH+xpY+lWK62mGsD8TdlxRRuXx
-	 sOXRcWnOiLsGZ+B3o8WT3wSYfI40/9c29lJmK1XJ2LXzncyOil6B8NnDXKc3mmrlRr
-	 xqx+1DOs5WxNarWyN7YALPxpzXjQTZ2w/In+uyVy9slQyLZXDCXGYA0sehC0cprRvk
-	 rAbXzmrDrV0iER518tF3o81fdelq6LX9HKfABgoAz7VwBuKV1uhLgQUDvYNw+dMP28
-	 AWVe/C1qPy0fA==
-Message-ID: <sashiko-outbox-261392@kernel.org>
+	b=PgfXolHnRQGpqx5j6fpRqcLsEsUeIjF/zRCmKI6Q3fKIXxNa5mazOOHGJCw69VYJG
+	 +tSXgHqgfNu92l6i0S3QAAYgwvBYUxPBhQ/SvY+HCs+MBCpYtlbLOIBDyEolwY986j
+	 IBtmVSFGLd3gtFCPKl9JVdyl/zhls99e3VD6Kv/6W96CaN03qWVQE6OBY2oV3/hSHz
+	 GRAFGL7dNVlhiG9SUgxEczPQpLOUvZ/UCIbhUKIVapNgk5dZED9ZnXjqpShiE87K/c
+	 FsTVI9HPgTjhxmx9FwYHR4+fqKfHBVEa95eYyb48nnP33zg/fVZwvOJw95m5WLLF+V
+	 IcSDuVIeDylyQ==
+Message-ID: <sashiko-outbox-261397@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
+ driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sven Schnelle" <svens@linux.ibm.com>
 Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261210144240.351272-2-svens@linux.ibm.com>
+In-Reply-To: <20261210144240.351272-4-svens@linux.ibm.com>
 References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-2-svens@linux.ibm.com>
+ <20261210144240.351272-4-svens@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -62,225 +63,347 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:07:18 +0000
+Date: Thu, 10 Dec 2026 15:08:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] iommu/sva: AB-BA deadlock between mmap_lock and iommu_sva_lock
-- [Medium] iommu/sva: unlocked dev->iommu dereference races with
-  iommu_init_device()
-- [Medium] iommu/sva: IOMMU_SVA does not select IOMMU_API and stays
-  under IOMMU_SUPPORT
-- [Low] iommu: iommu_alloc_global_pasid() exceeds 20-bit PASID limit
-  when !dev->iommu
-- [Low] iommu/sva: missing dev->iommu check in
-  iommu_sva_bind_device_no_iommu()
+- [High] firmware: platform-accel: 3-lock deadlock between open() and
+  mmap_prepare()
+- [High] firmware: platform-accel: missing arm64 EL0 st64bv0 enablement
+  and cap check
+- [Medium] firmware: platform-accel: Kconfig selects IOMMU_SVA without
+  IOMMU_API
+- [Medium] firmware: platform-accel: missing mm check in
+  platform_accel_mmap_prepare()
+- [Medium] firmware: platform-accel: mmap_prepare() races with
+  platform_accel_remove()
+- [Medium] firmware: platform-accel: probe() exposes dev->present before
+  misc_register()
+- [Medium] firmware: platform-accel: remove() gap races with probe() on
+  static singleton
+- [Medium] firmware: quadratic unmap_mapping_range() loop in
+  platform_accel_remove()
+- [Low] MAINTAINERS: platform-accel entry references nonexistent
+  ibm,arm64-accel.yaml
+- [Low] firmware: platform_accel_open() mixes guard(mutex) with goto
+  error handling
 --
 
-commit 97a81bfb9bb37ece0779aee6f42220dc6554762a
-Author: Arnd Bergmann <arnd@arndb.de>
+commit 389be9c5bd486355d6e7a60cfbb0b55cd454dea7
+Author: Sven Schnelle <svens@linux.ibm.com>
 
-iommu: sva: allow SVA without PASID
+drivers: firmware: add ARM on s390 accelerator driver
 
-This commit adds iommu_sva_bind_device_no_iommu() so drivers for devices
-without an IOMMU can allocate and attach an iommu_mm_data object to an mm,
-and updates iommu_alloc_mm_data() and iommu_alloc_global_pasid() to handle
-a NULL dev->iommu.
+This commit adds a platform driver that exposes misc devices for s390
+ARM guest hardware acceleration, allowing userspace to mmap the
+accelerator memory region and issue st64bv0 instructions on it.
 
-> diff --git a/drivers/iommu/iommu-sva.c b/drivers/iommu/iommu-sva.c
-> index 9a825fac61a5f..aa9aa96c18288 100644
-> --- a/drivers/iommu/iommu-sva.c
-> +++ b/drivers/iommu/iommu-sva.c
-> @@ -30,7 +30,7 @@ static struct iommu_mm_data *iommu_alloc_mm_data(struct=
- mm_struct *mm, struct de
->  	iommu_mm =3D mm->iommu_mm;
->  	/* Is a PASID already associated with this mm? */
->  	if (iommu_mm) {
-> -		if (iommu_mm->pasid >=3D dev->iommu->max_pasids)
-> +		if (dev->iommu && iommu_mm->pasid >=3D dev->iommu->max_pasids)
->  			return ERR_PTR(-EOVERFLOW);
->  		return iommu_mm;
->  	}
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 6aff15c96b08d..b9d68271debc6 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24915,6 +24915,7 @@ M:	Sven Schnelle <svens@linux.ibm.com>
+>  L:	linux-s390@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/firmware/ibm,arm64-accel.yaml
+> +F:	drivers/firmware/platform-accel.c
+
+[Severity: Low]
+Should the existing binding entry right above this line be updated to
+Documentation/devicetree/bindings/firmware/ibm,platform-accel.yaml?
+
+The earlier commit "dt-bindings: firmware: ibm,arm64-accel: add yaml
+documentation" created ibm,platform-accel.yaml rather than
+ibm,arm64-accel.yaml, so scripts/get_maintainer.pl will not match the
+binding file.
+
+> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+> index 43e2e2a645945..e5cfa4325720e 100644
+> --- a/drivers/firmware/Kconfig
+> +++ b/drivers/firmware/Kconfig
+> @@ -299,6 +299,17 @@ config TURRIS_MOX_RWTM_KEYCTL
+> =20
+>  endif # TURRIS_MOX_RWTM
+> =20
+> +config PLATFORM_ACCEL
+> +	tristate "Acceleration driver for arm64"
+> +	depends on ARM64 || COMPILE_TEST
+> +	depends on IOMMU_SUPPORT
+> +	select IOMMU_SVA
 
 [Severity: Medium]
-Can this unlocked read of dev->iommu race with iommu_init_device() and
-cause a use-after-free or NULL pointer dereference?
+Can selecting IOMMU_SVA without IOMMU_API break COMPILE_TEST builds?
 
-Previously iommu_alloc_mm_data() and iommu_alloc_global_pasid() only ran
-for devices with dev->iommu_group set, where __iommu_probe_device()
-returns early.  When dev->iommu_group is NULL, a concurrent
-iommu_device_register() -> bus_iommu_probe() scan calls
-iommu_init_device() under iommu_probe_device_lock, transiently allocating
-dev->iommu and freeing it immediately via dev_iommu_free() without RCU
-when no IOMMU matches:
+IOMMU_SVA only selects IOMMU_MM_DATA, and IOMMU_DMA auto-selects
+IOMMU_API only on ARM64, X86, and S390.  On other architectures with
+COMPILE_TEST=3Dy and IOMMU_SUPPORT=3Dy, enabling PLATFORM_ACCEL builds
+drivers/iommu/iommu-sva.c without CONFIG_IOMMU_API, which fails to
+compile on missing struct dev_iommu fields and fails to link on
+iommu_attach_handle_get().
 
-CPU0                            CPU1
-iommu_sva_bind_device_no_iommu()
-                                iommu_device_register()
-                                  bus_iommu_probe() -> iommu_init_device()
-                                    dev_iommu_get()  /* sets dev->iommu */
-  iommu_alloc_mm_data()
-    if (dev->iommu &&
-                                    dev_iommu_free()
-                                      dev->iommu =3D NULL;
-                                      kfree(param);
-        ...->max_pasids)  <-- use-after-free / NULL deref
+Should PLATFORM_ACCEL (or IOMMU_SVA itself) select or depend on
+IOMMU_API?
 
-The same unlocked dev->iommu reads happen in iommu_alloc_global_pasid().
-Even if CPU0 finishes the read before kfree(), it sees max_pasids =3D=3D 0 =
-and
-spuriously fails with -EOVERFLOW or -ENOSPC.  Since
-iommu_sva_bind_device_no_iommu() already knows the device has no IOMMU,
-the no-IOMMU path could avoid inspecting dev->iommu altogether.
+> diff --git a/drivers/firmware/platform-accel.c b/drivers/firmware/platfor=
+m-accel.c
+> new file mode 100644
+> index 0000000000000..a7a8983cd4d34
+> --- /dev/null
+> +++ b/drivers/firmware/platform-accel.c
+> @@ -0,0 +1,204 @@
 
 [ ... ]
 
-> @@ -157,6 +157,37 @@ struct iommu_sva *iommu_sva_bind_device(struct devic=
-e *dev, struct mm_struct *mm
->  }
->  EXPORT_SYMBOL_GPL(iommu_sva_bind_device);
-> =20
-> +/**
-> + * iommu_sva_bind_device_no_iommu() - Bind a process address space to a =
-device without iommu
-> + * @dev: the device
-> + * @mm: the mm to bind, caller must hold a reference to mm_users
-> + *
-> + * Allow the use of shared virtual addressing on devices that transparen=
-tly
-> + * use the CPU's page table instead of an IOMMU. A global PASID is alloc=
-ated
-> + * in case the same process uses another device with an IOMMU later.
-> + *
-> + * Must be called in from a driver that owns the device, typically from
-> + * ->mmap_prepare() or ->ioctl(). The iommu_mm permanently bound to the =
-mm
-> + * and does not need to be freed separately.
-> + *
-> + * On error, returns a negative error number, or zero on success.
-> + */
-> +int iommu_sva_bind_device_no_iommu(struct device *dev, struct mm_struct =
-*mm)
+> +static int platform_accel_open(struct inode *inode, struct file *filep)
 > +{
-> +	struct iommu_mm_data *iommu_mm;
+> +	struct miscdevice *misc =3D filep->private_data;
+> +	struct platform_accel *dev =3D container_of(misc, struct platform_accel=
+, misc);
+> +	struct platform_accel_file *priv;
+> +	int ret;
 > +
-> +	if (dev->iommu_group)
-> +		return -EINVAL;
-
-[Severity: Low]
-Should this guard also reject a non-NULL dev->iommu?
-
-A bound device can still have dev->iommu set while dev->iommu_group is
-NULL, for example after acpi_iommu_configure_id() allocates dev->iommu via
-iommu_fwspec_init() without attaching a group.  Because
-iommu_alloc_mm_data() and iommu_alloc_global_pasid() branch on dev->iommu
-and see max_pasids =3D=3D 0, such a device bypasses this check and fails wi=
-th
-a misleading -ENOSPC or -EOVERFLOW instead of -EINVAL.
-
-> +
-> +	mutex_lock(&iommu_sva_lock);
-> +	/* Allocate mm->iommu_mm->pasid if necessary. */
-> +	iommu_mm =3D iommu_alloc_mm_data(mm, dev);
-> +	mutex_unlock(&iommu_sva_lock);
+> +	priv =3D kzalloc_obj(struct platform_accel_file);
+> +	if (!priv)
+> +		return -ENOMEM;
+> +	guard(mutex)(&dev->lock);
+> +	if (!dev->present) {
+> +		ret =3D -ENODEV;
+> +		goto err_free;
+> +	}
+> +	ret =3D iommu_sva_bind_device_no_iommu(&dev->pdev->dev, current->mm);
+> +	if (ret)
+> +		goto err_free;
 
 [Severity: High]
-Can calling iommu_sva_bind_device_no_iommu() from ->mmap_prepare() cause
-an ABBA deadlock between mm->mmap_lock and iommu_sva_lock?
+Does calling iommu_sva_bind_device_no_iommu() under dev->lock create a
+three-lock deadlock with platform_accel_mmap_prepare() and
+iommu_sva_bind_device()?
 
-The kernel-doc recommends calling this from ->mmap_prepare(), which runs
-with mm->mmap_lock write-locked.  Meanwhile, iommu_sva_bind_device() holds
-iommu_sva_lock across iommu_sva_domain_alloc() -> ops->domain_alloc_sva(),
-and all three in-tree implementations call mmu_notifier_register(), which
-takes mmap_write_lock(mm):
-
-CPU0                              CPU1
-----                              ----
+CPU0                      CPU1                      CPU2
+----                      ----                      ----
 lock(&mm->mmap_lock)
-                                  lock(&iommu_sva_lock)
-lock(&iommu_sva_lock)
-                                  lock(&mm->mmap_lock)
+                          lock(&dev->lock)
+                                                    lock(&iommu_sva_lock)
+lock(&dev->lock)
+                          lock(&iommu_sva_lock)
+                                                    lock(&mm->mmap_lock)
 
  *** DEADLOCK ***
 
-CPU0: mmap_region() -> call_mmap_prepare() -> ...
-        -> iommu_sva_bind_device_no_iommu()
-CPU1: iommu_sva_bind_device() -> iommu_sva_domain_alloc()
-        -> ops->domain_alloc_sva() -> mmu_notifier_register()
+CPU0: __mmap_region() -> platform_accel_mmap_prepare()
+CPU1: misc_open() -> platform_accel_open() ->
+      iommu_sva_bind_device_no_iommu()
+CPU2: iommu_sva_bind_device() -> arm_smmu_sva_domain_alloc() ->
+      mmu_notifier_register()
 
-A driver that holds a lock shared with ->mmap_prepare() across
-iommu_sva_bind_device_no_iommu() forms the same cycle.  Once deadlocked,
-the global iommu_sva_lock remains held and stalls all SVA bind/unbind
-operations system-wide.
+Because misc_open() holds misc_mtx across platform_accel_open(), wedging
+on this cycle also stalls all misc device opens and registrations
+system-wide.  Calling iommu_sva_bind_device_no_iommu() outside dev->lock
+would break the cycle.
 
-Either allocating mm->iommu_mm needs a dedicated inner lock that never
-nests outside mmap_lock, or callers must be forbidden from invoking this
-under mmap_lock (or any lock taken in ->mmap_prepare()) and
-->mmap_prepare() removed from the documentation.
-
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index 2dbf691dfb581..9a30b9893066c 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -3843,17 +3843,24 @@ EXPORT_SYMBOL_GPL(iommu_detach_device_pasid);
->  ioasid_t iommu_alloc_global_pasid(struct device *dev)
->  {
->  	int ret;
-> +	unsigned int max_pasid;
-> =20
-> -	/* max_pasids =3D=3D 0 means that the device does not support PASID */
-> -	if (!dev->iommu->max_pasids)
-> +	if (!dev->iommu) {
-> +		/* no IOMMU but capable of enqcmd/st64bv0: pick any PASID */
-> +		max_pasid =3D IOMMU_PASID_INVALID - 1;
+> +	priv->dev =3D dev;
+> +	priv->mapping =3D filep->f_mapping;
+> +	list_add(&priv->list, &dev->files);
+> +	filep->private_data =3D priv;
+> +	return nonseekable_open(inode, filep);
+> +err_free:
+> +	kfree(priv);
+> +	return ret;
+> +}
 
 [Severity: Low]
-Does setting max_pasid to IOMMU_PASID_INVALID - 1 allow allocating PASIDs
-above the 20-bit architectural limit?
+This isn't a bug, but platform_accel_open() mixes scope-based
+guard(mutex) with goto err_free cleanup.  Using __free(kfree) with
+no_free_ptr(priv) on success (or plain mutex_lock()/mutex_unlock() with
+goto) would keep the error handling style consistent.
 
-IOMMU_PASID_INVALID - 1 is 0xfffffffeU, which ida_alloc_range() sees as
-negative and clamps to INT_MAX (0x7fffffff), allowing PASIDs >=3D 0x100000.
+[ ... ]
 
-On x86 CPUs with X86_FEATURE_ENQCMD, try_fixup_enqcmd_gp() writes that
-value directly to MSR_IA32_PASID, where setting reserved bits [30:20]
-triggers an unchecked MSR access error on wrmsrq() and leaves the MSR
-unprogrammed.  Later iommu_sva_bind_device() calls on a 20-bit IOMMU for
-the same mm also fail with -EOVERFLOW.
-
-Capping max_pasid to (1U << 20) - 1 avoids both the signed clamping in
-ida_alloc_range() and out-of-range PASIDs.
-
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a365..131595da295f7 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -1663,6 +1663,8 @@ static inline u32 mm_get_enqcmd_pasid(struct mm_str=
-uct *mm)
->  void mm_pasid_drop(struct mm_struct *mm);
->  struct iommu_sva *iommu_sva_bind_device(struct device *dev,
->  					struct mm_struct *mm);
-> +int iommu_sva_bind_device_no_iommu(struct device *dev,
-> +				   struct mm_struct *mm);
+> +static int platform_accel_mmap_prepare(struct vm_area_desc *desc)
+> +{
+> +	struct platform_accel_file *priv =3D desc->file->private_data;
+> +	struct platform_accel *dev =3D priv->dev;
+> +
+> +	guard(mutex)(&dev->lock);
+> +	if (!dev->present)
+> +		return -ENODEV;
 
 [Severity: Medium]
-Can selecting IOMMU_SVA from a non-IOMMU driver break the build when
-CONFIG_IOMMU_API is disabled?
+Can a process map the accelerator region into an mm that was never bound
+by iommu_sva_bind_device_no_iommu()?
 
-In drivers/iommu/Kconfig, config IOMMU_SVA sits inside if IOMMU_SUPPORT
-and selects IOMMU_MM_DATA without selecting IOMMU_API.  If a non-IOMMU
-driver selects IOMMU_SVA on a config without IOMMU_DMA, Kconfig allows
-CONFIG_IOMMU_SVA=3Dy with CONFIG_IOMMU_API=3Dn.
+platform_accel_open() binds only the opening task's current->mm and does
+not record it in priv.  If the task then forks (where dup_mm() clears
+mm->iommu_mm via mm_pasid_init()), the child inherits the open fd and
+can mmap() the device MMIO region into its unbound desc->mm.
 
-In that configuration, drivers/iommu/Makefile compiles iommu-sva.o without
-iommu.o, failing to build because struct iommu_mm_data, struct dev_iommu,
-and iommu_alloc_global_pasid() are gated on CONFIG_IOMMU_API.  Systems
-with CONFIG_IOMMU_SUPPORT=3Dn also cannot enable IOMMU_SVA at all, leaving
-iommu_sva_bind_device_no_iommu() as the -ENODEV stub.
+Also, platform_accel_open() does not check current->mm for NULL before
+passing it to iommu_sva_bind_device_no_iommu(), which dereferences
+mm->iommu_mm unconditionally in iommu_alloc_mm_data().
 
-Moving config IOMMU_SVA outside if IOMMU_SUPPORT and selecting IOMMU_API
-(or decoupling iommu_mm_data and global PASID allocation from
-CONFIG_IOMMU_API) would fix both cases.
+Recording the bound mm in priv during open() and verifying desc->mm =3D=3D
+priv->mm (or mm_valid_pasid(desc->mm)) here would enforce the binding.
+
+> +	if (!vma_desc_test(desc, VMA_SHARED_BIT))
+> +		return -EINVAL;
+> +	desc->page_prot =3D pgprot_device(desc->page_prot);
+> +	vma_desc_set_flags(desc, VMA_DONTCOPY_BIT, VMA_DONTDUMP_BIT);
+> +	mmap_action_simple_ioremap(desc, dev->phys_base, dev->phys_size);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can an in-flight mmap() install live MMIO PTEs after
+platform_accel_remove() has already run unmap_mapping_range()?
+
+platform_accel_mmap_prepare() drops dev->lock as soon as it queues the
+deferred ioremap action, before __mmap_region() links the VMA into
+f_mapping and calls mmap_action_complete() to populate the PTEs:
+
+CPU0                              CPU1
+__mmap_region()
+  platform_accel_mmap_prepare()
+    mutex_lock(&dev->lock)
+    check dev->present (true)
+    mmap_action_simple_ioremap()
+    mutex_unlock(&dev->lock)
+                                  platform_accel_remove()
+                                    dev->present =3D false
+                                    misc_deregister(&dev->misc)
+                                    unmap_mapping_range(...)
+                                    devres releases mem region
+  __mmap_new_vma()
+  mmap_action_complete()
+    do_remap_pfn_range()          <-- maps released MMIO range
+
+Userspace is then left with writable MMIO mappings to a released physical
+region.  Re-checking dev->present under dev->lock in a vm_ops->mapped
+callback would let mmap_action_finish() unmap the VMA if the device was
+removed in the meantime.
+
+[ ... ]
+
+> +static int platform_accel_probe(struct platform_device *pdev)
+> +{
+> +	struct platform_accel *dev;
+> +	int err;
+> +
+> +	dev =3D (struct platform_accel *)device_get_match_data(&pdev->dev);
+> +	if (!dev)
+> +		return -EINVAL;
+
+[Severity: High]
+Will userspace st64bv0 instructions trap with SIGILL on arm64 because
+EL0 execution of st64bv0 is never enabled?
+
+EL0 st64bv0 traps to EL1 with ESR_ELx_EC_OTHER unless SCTLR_EL1.EnAS0 is
+set (and to EL2 unless HCRX_EL2.EnAS0 is set when Linux initializes
+EL2).  Neither INIT_SCTLR_EL1_MMU_ON nor the ARM64_HAS_LS64_ACCDATA
+entry in arch/arm64/kernel/cpufeature.c sets SCTLR_EL1_EnAS0,
+__init_el2_hcrx leaves HCRX_EL2_EnAS0 clear, and el0t_64_sync_handler()
+has no handler for ESR_ELx_EC_OTHER so it falls through to bad_el0_sync()
+and sends SIGILL.
+
+In addition, platform_accel_probe() does not check for
+ARM64_HAS_LS64_ACCDATA (despite including linux/cpufeature.h), so it
+registers the misc device even when the CPU lacks FEAT_LS64_ACCDATA.
+
+> +	scoped_guard(mutex, &dev->lock) {
+> +		if (dev->present)
+> +			return -EBUSY;
+> +		platform_set_drvdata(pdev, dev);
+> +		err =3D platform_accel_do_platform_probe(pdev);
+> +		if (err) {
+> +			platform_set_drvdata(pdev, NULL);
+> +			return err;
+> +		}
+> +		dev->present =3D true;
+> +	}
+> +	err =3D misc_register(&dev->misc);
+> +	if (!err)
+> +		return 0;
+> +	scoped_guard(mutex, &dev->lock) {
+> +		dev->present =3D false;
+> +		dev->pdev =3D NULL;
+> +	}
+> +	platform_set_drvdata(pdev, NULL);
+> +	return err;
+> +}
+
+[Severity: Medium]
+Can a stale fd from a previous probe map the new MMIO region before
+misc_register() completes, and retain that mapping if misc_register()
+fails?
+
+Because platform_accel_dev_cpacf and platform_accel_dev_dfltcc are
+static singletons and platform_accel_remove() leaves open entries on
+dev->files, setting dev->present =3D true before misc_register() lets a
+lingering fd call mmap() on the newly probed region.  If misc_register()
+then fails, the error path clears dev->present without calling
+unmap_mapping_range(), leaving active MMIO PTEs pointing at the released
+region.
+
+Even when misc_register() succeeds, lingering fds from a removed device
+are silently resurrected against the new instance.  Permanently revoking
+open handles on remove (or allocating per-probe refcounted device state)
+and only publishing dev->present after misc_register() would avoid both.
+
+> +static void platform_accel_remove(struct platform_device *pdev)
+> +{
+> +	struct platform_accel *dev =3D platform_get_drvdata(pdev);
+> +	struct platform_accel_file *priv, *tmp;
+> +
+> +	scoped_guard(mutex, &dev->lock)
+> +		dev->present =3D false;
+> +	misc_deregister(&dev->misc);
+
+[Severity: Medium]
+Can a concurrent platform_accel_probe() claim the static singleton
+between clearing dev->present and finishing platform_accel_remove()?
+
+If two matching platform devices exist, device_lock() does not serialize
+remove() on one against probe() on the other:
+
+CPU0                              CPU1
+platform_accel_remove(pdev1)
+  lock(&dev->lock)
+  dev->present =3D false
+  unlock(&dev->lock)
+                                  platform_accel_probe(pdev2)
+                                    lock(&dev->lock)
+                                    dev->pdev =3D pdev2
+                                    dev->present =3D true
+                                    unlock(&dev->lock)
+  misc_deregister(&dev->misc)
+                                    misc_register(&dev->misc)
+  lock(&dev->lock)
+  dev->pdev =3D NULL
+  unlock(&dev->lock)
+                                  platform_accel_open()
+                                    &dev->pdev->dev  <-- NULL deref
+
+If misc_register() instead runs before misc_deregister() completes, its
+INIT_LIST_HEAD(&misc->list) outside misc_mtx can corrupt the global
+misc_list while dev->misc is still linked.
+
+> +	scoped_guard(mutex, &dev->lock) {
+> +		list_for_each_entry_safe(priv, tmp, &dev->files, list)
+> +			unmap_mapping_range(priv->mapping, 0, 0, 1);
+> +		platform_set_drvdata(pdev, NULL);
+> +		dev->pdev =3D NULL;
+> +	}
+> +}
+
+[Severity: Medium]
+Does calling unmap_mapping_range() for every entry in dev->files repeat
+the same VMA walk N times?
+
+All open descriptors on the misc device node share the same
+inode->i_mapping, and zapping PTEs leaves the VMAs linked in
+mapping->i_mmap.  With N open descriptors and M mappings, this loop runs
+O(N * M) zap passes while holding dev->lock instead of unmapping each
+distinct address_space once.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210144240.3512=
-72-1-svens@linux.ibm.com?part=3D1
+72-1-svens@linux.ibm.com?part=3D3
