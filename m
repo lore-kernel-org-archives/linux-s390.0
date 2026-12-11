@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998774;
-	b=VUMIgq3JFtWc+2ZWy7vs/GEiFRY2ZRn5EioAmnfVK6exhfuiNAyM1mXmIpzpUUGWINfF
-	 /XER09goCHXEJdyq0mCM2SFgqp9A4pxbsy/GHdmXZbg8rs0PBs5swsdLGopN7qATYKYbo
-	 XB894M26O2Pf62j4VmsLNl2LxyK5QtKsx4UI7Kb9ty2DPlHaAqPRv1yK/N9zic70i20tg
-	 8EnjRb7d65fOTqWd89IgCZgC9rKSLH7HE9N7ZjIk1DpvAnOS2h2pOTcw25hZ5rid3qlCC
-	 a0YmS4yKn0oRULCKBMVbaWOnrpILYhqM076FO7/uE6ao4Ew74CHznefj1G5ArIS1Q/A==
+	t=1796998776;
+	b=qYYDR1hXKPwSwjirfnNl4HooxS+ZUDSqJ8exRsix3R4UVWVv1h1GcAIAxh5pMrFy/ZEv
+	 YCL0AHG5Z7UFbKJhFf4NmWAdiarSOmcLL5uq20Q6VidQ609yEGCqqGUOfz7jpTlacK7IT
+	 9bTvlqNfgEf6iLj4PEKPpEvbf85YrzD9uiejRGdoGVP3LqfDOVSSCBh22HsUnv67Ok8W5
+	 rdsDSxGU0LG5eWzyyAlzHdCpwj6cLWuZ3Zd0HxaHhnMGlLz10pZ/1mxnKQt+w/mh6blS2
+	 TxrToFm95fPrsbeZYLA1fWS7EQF4VPqqva9NhaXNU+45pu1Y4fnNXF5n4MyX7qRHGvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998776;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=I89qG1LXkhN08ppR2w73y4k2NROFa5GYUfX0VjYe/3E=;
-	b=pXy/Ad1wJFDBb8R1/pX91bP7VjF1cwM+iDRBAsfan30ykctDKH8/6GDbFhZwtRkd1fig
-	 l69RVJGNgYrMCI2oMZmPRVKgq761lsolNA3b39D2P7TlSx3TCrg8xxgcsOOkM3qdY0PNX
-	 5zfQjGx8+KgSmExAOpo5R/mLINirzpGkg5Hpv3prJUiXbZHYmeksV0smdrS/ZazQ+91Q4
-	 JWcftRD8q69Epg5YPy+GypKjnFsiYmizcI0KAYeXw1RyqjvIJbwDq8qgjRYtv4dP0mZAB
-	 3ZqDKKHkLBTZq7oxzSkLTmbETBUm41YJXzDlQS2yhk489Cw2sYmN+Z8y9kSBTmcZVtw==
+	bh=SZoqDO/noSmn0eyGE1FBX4EbcNPuPRoVr6aSLTDtMKM=;
+	b=EM9Rt/FL8kbZreRtxsmLgIG9MhvLsLM3y4ZnIpDZe4qbv5cUfZ92aJ+bqZDut+GcBCRI
+	 8M4srezlcWlp4RaDRBFUpE98slE1aEjm0FTv8263ePS/paO1+rt64IB0M9OLpjnPkAu1v
+	 lYggY8cadiOYFSeQ34HRQXVPg/2fS2JKtmUqUcAkLODaVmvCQQSzQ4ybx4fSmstsVbxzf
+	 Hb0IdjYTdbBXllcwaEY4Ql4DXfXJwUPhX/Zpemf40ADWRk2FCBVEg+Q1wrZG8TNUEEuHx
+	 Uc5AEWu7jZR4B3cq0h9dBoKzEoSmiu7oH4rDqD/sPP8vP0H1EPANPy/hSvsT2r6nEdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UgPzfKMU;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ssn70tZU;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6579606A32F;
-	Fri, 11 Dec 2026 14:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6579606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2B7606A334;
+	Fri, 11 Dec 2026 14:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2B7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UgPzfKMU
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90Ofa925960;
-	Fri, 11 Dec 2026 14:19:31 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ssn70tZU
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90M0b925770;
+	Fri, 11 Dec 2026 14:19:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=I89qG1LXkhN08ppR2
-	w73y4k2NROFa5GYUfX0VjYe/3E=; b=UgPzfKMU9+PkSvtXfHgBNMqASyRolW00a
-	lhYzLFK1I1GfM+G3iD2eOWx85bp27qnz0gij9t/tjCV2IQWoy5+y3h1bijzzr1Wv
-	eMOrVpxhF2Db50JxWKTuQqasDvM90yhJX3B4bsU+Xs9U/BWT0Ndz49I+9OUA9C1D
-	m51FFXV5m5UHrSVIPfNGsKDAU0h1hBQJZIP7ahXG+LSBwmt19gkjU/DAL5tO5LGb
-	k+Jx7Y56aRtU2D4VcbyKMSDlD7I6XEJP+63DankzRLOmUXJwqDIJGsFFxqMx5hVi
-	FGgiuNGlXdAhVUj5NvW4hj9Mw3xpVevYfCb+2aEh3nyXjO+isjydA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uu9sc-1
+	:mime-version:references:subject:to; s=pp1; bh=SZoqDO/noSmn0eyGE
+	1FBX4EbcNPuPRoVr6aSLTDtMKM=; b=ssn70tZUDi3tEMG8CpZ2FSFrg/YAlSVJn
+	vjAAHeztBanSZNF6AvDIMU6hBu/RWb67gKE/0YMQW8XMz/phOiHYMEuu5xXo/JSs
+	9UewHQ7mQHtYZv835xKiQZfEWELmcKp3NugLArcQPjPohEpyosn+JBmGSz9w3fZB
+	iTl5kcut/nW+LiFfWoJPOMwG3PtvBnCWqniXzGYipQYgBk0xN8+AogvL+tjj34Fm
+	1WDOn33VPYz4cgJIY96CW8viFd9hItUAfEF4wAG4jkORELYs2vFWBv9+cVkqCdl7
+	yxy3hcEkLe376k8BMgdoDvMXfUb+WznzUzItW2GQ1RrSoMdNsBalQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4fd1v-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:19:30 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBDkZPY268262;
-	Fri, 11 Dec 2026 14:19:30 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhed0x3-1
+	Fri, 11 Dec 2026 14:19:33 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBDwu5S1361337;
+	Fri, 11 Dec 2026 14:19:32 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuy5r3-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:19:30 +0000 (GMT)
+	Fri, 11 Dec 2026 14:19:32 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBEIZnw27656868
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBEJV4s27394646
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 14:18:35 GMT
+	Fri, 11 Dec 2026 14:19:31 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A041E5805C;
-	Fri, 11 Dec 2026 14:19:28 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4BC2558066;
+	Fri, 11 Dec 2026 14:19:31 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CAE335806A;
-	Fri, 11 Dec 2026 14:19:25 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 098505805D;
+	Fri, 11 Dec 2026 14:19:29 +0000 (GMT)
 Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 14:19:25 +0000 (GMT)
+	Fri, 11 Dec 2026 14:19:28 +0000 (GMT)
 From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 To: kvm@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
         borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
         seiden@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: [PATCH v2 5/6] KVM: s390: Prevent leak in dat_set_asce_limit()
-Date: Fri, 11 Dec 2026 15:19:10 +0100
-Message-ID: <20261211141911.286908-6-imbrenda@linux.ibm.com>
+Subject: [PATCH v2 6/6] KVM: s390: Fix noinstr for sie64a()
+Date: Fri, 11 Dec 2026 15:19:11 +0100
+Message-ID: <20261211141911.286908-7-imbrenda@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211141911.286908-1-imbrenda@linux.ibm.com>
 References: <20261211141911.286908-1-imbrenda@linux.ibm.com>
@@ -95,171 +95,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX1pTR4u2u0MHk
- 6oZBGc2HrB3UN5RrnjrQDYaMRLMNMs1cBw4Y2kyZWWNEg7LW//kKp2dLyPYyM0hlQlmxO6qHYi8
- 234kNn/nRhNw5g4xV2EVXpgQ3MuCHnWtTZEV3Kdi+ZaB0CrvEQ8zoFI2nRkro+y7s2J5Du+QBIG
- fbqGiX8EhQvecxVeJgoDSfVXHXe5nyhZQ0dLkURy3B7Gmza3xt5/IuQeeQap1ixDisFOo67pH35
- brthkkJJJyCzsNSpTFrhF7zBdK8Bz4nm+tnQaH1DkEKYkdkh7GJ+Mfqc/5URHrj5rQddlxxDmhb
- ivlGX/4N6jcaC9AF1II4Hh5+INpPk2Olq701bFHcjCXzwvktahO26VbqtI64armu5hys7g1MIea
- gMNwTv8QQylBVTz4Dv3Ah4uUpymC4DaHt6Frwg7rRrNaeaJnd8FmeHmBudSbgmcCgoswItMpiQb
- AafTMQ0aidCxPT7G0+Q==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1c0673 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX/sBszlCzXfT8
+ Ogvn4hBj4HfW2j8yvOymn0ffhJE0m52KJ52VyvMTbrkpkEa+DKfHCZrgID0fBuNRuHW1D+tT89O
+ 5xs35UiJkEbNoDpiMe88Eh0urlnCU7AI57SlFpNXgYCoOLDj2vQRWTrlxNbSyBboMvNOWLk6Sz6
+ ecCOW9QGc/RUaNw1w3URT6VKJpMqDZMCxCVdSogd4cQGAYfpJABai9DC8XeCPIZq6GwUQmHhR3/
+ hyIjY4qrqyRH6SRoA36OeWgLQA7+YX7JcutDOkiHrUYmJXClN8Ui+gcBFQVPedQG3NPIgP5dPb4
+ yNxIyy0Mr+7yt75Ir252sbWcCjz/xYn63SRlKencSJVSbzZqwRssUCrNlH4vYi2p2Up+IzwEA1K
+ UySqU7B09Z1T5N7lWawwKOEMAIX2Ydt0R8ascTuwrSeFJXIvVb4gCFv0J+mcXQ5jQmp6Kq4b2uz
+ U1bc7WgHyOiinXHM6Ig==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX3Lva3I0ybBTT
+ k27GTq7TqKpkh/DdOGe9fDcJA8Hb7Oquygn1iOsUQ2jHjq8egig2UICY/q0luiYe0KWPTQx3ha9
+ BmlZxaVyunkMWyMthNp4oBDiT93dPy4=
+X-Proofpoint-GUID: M-cUMgy_LC92Y2Pytu11PxdWpQCA7Sz7
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1c0675 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=4M4S7eHyrjQ_lpVBuW4A:9 a=vwmv-qQUdbp8eo_L:21
-X-Proofpoint-GUID: zYza8SKQxWOvHBsRzghohUmqcEwLjfwb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX35fsO7Nue5UL
- NdTkib9p/6smp9hAEfwYPQsvlPEbKW0DYGdXFtIieywZP/ffLxh9YzLSAPGsZLLo+r5I7w88HWA
- ZNEblXgL7tGxahVFpX8VXtx35IdvFZE=
-X-Proofpoint-ORIG-GUID: zYza8SKQxWOvHBsRzghohUmqcEwLjfwb
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=oxuyj0iXHyiLZNJSF8IA:9
+X-Proofpoint-ORIG-GUID: M-cUMgy_LC92Y2Pytu11PxdWpQCA7Sz7
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110055
 
-When dat_set_asce_limit() is called to shrink the address space, the
-first entry will become the new ASCE, and the old highest-level DAT
-table is simply freed, meaning that any child tables reachable from
-entries other than the first one are leaked.
+The sie64a() wrapper for __sie64a() converts the virtual address of the
+state description to a physical address using virt_to_phys(), and is
+called by kvm_s390_enter_exit_sie(), which is marked noinstr.
 
-Creating and then destroying a small memslot will leave behind
-lower-level DAT tables; if those tables are outside of the new smaller
-address range, they are leaked.
+But virt_to_phys() is not inline, is not marked noinstr, and calls
+common code that is not marked noinstr.
 
-Fix by ensuring that the new top-level table is allocated, detach it
-from the old tree, and recursively free the old tree.
+Fix by passing the physical address to kvm_s390_enter_exit_sie() as
+parameter, so it can be evaluated with instrumentation.
 
-Opportunistically simplify the code by removing -ENOMEM handling:
-dat_set_asce_limit() cannot fail because the mmu_cache it uses is
-guaranteed to be full. Also add comments and documentation.
+The wrapper is now useless and can be removed, since __sie64a() is now
+called directly.
 
-Fixes: 94fd9b16cc67 ("KVM: s390: KVM page table management functions: lifecycle management")
+Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
 Cc: stable@vger.kernel.org
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 ---
- arch/s390/kvm/gmap/dat.c  | 58 +++++++++++++++++++++++++++++++--------
- arch/s390/kvm/gmap/gmap.c | 12 ++------
- 2 files changed, 49 insertions(+), 21 deletions(-)
+ arch/s390/include/asm/kvm_host_s390.h | 7 +------
+ arch/s390/kvm/s390/s390.c             | 7 ++++---
+ arch/s390/kvm/s390/vsie.c             | 3 ++-
+ 3 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
-index c3cef509a7dc..9fc5c85eb109 100644
---- a/arch/s390/kvm/gmap/dat.c
-+++ b/arch/s390/kvm/gmap/dat.c
-@@ -102,32 +102,66 @@ void dat_free_level(struct crst_table *table, bool owns_ptes)
- 	dat_free_crst(table);
+diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
+index f7802600b3fb..c439bea102b1 100644
+--- a/arch/s390/include/asm/kvm_host_s390.h
++++ b/arch/s390/include/asm/kvm_host_s390.h
+@@ -696,17 +696,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
+ int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
+ 	     unsigned long gasce);
+ 
+-static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
+-{
+-	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
+-}
+-
+ extern char sie_exit;
+ 
+ bool kvm_s390_pv_is_protected(struct kvm *kvm);
+ bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+ 
+-extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				   u64 *gprs, unsigned long gasce);
+ 
+ extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
+diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
+index a18a40631a8f..3727643a13f9 100644
+--- a/arch/s390/kvm/s390/s390.c
++++ b/arch/s390/kvm/s390/s390.c
+@@ -4742,7 +4742,7 @@ static int vcpu_post_run(struct kvm_vcpu *vcpu, int sie_return)
+ 	return vcpu_post_run_handle_fault(vcpu);
  }
  
-+/**
-+ * dat_set_asce_limit() - Adjust the number of levels of the DAT tree
-+ * @mc: Cache to use to allocate dat tables. Must be full before calling this function.
-+ * @asce: pointer to the ASCE of the address space whose number of levels needs to be adjusted
-+ * @newtype: table type of the new topmost level, one of TABLE_TYPE_*
-+ *
-+ * Excessive DAT tables level are removed and freed, missing DAT tables
-+ * level are allocated as needed.
-+ *
-+ * Cannot fail if @mc is full.
-+ *
-+ * Return:
-+ * * 0 in case of success,
-+ * * -ENOMEM if running out of memory; only possible if @mc is not full.
-+ * Context: must be called holding kvm->mmu_lock in write mode.
-+ */
- int dat_set_asce_limit(struct kvm_s390_mmu_cache *mc, union asce *asce, int newtype)
+-int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++int noinstr kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				    u64 *gprs, unsigned long gasce)
  {
- 	struct crst_table *table;
--	union crste crste;
+ 	int ret;
+@@ -4754,7 +4754,7 @@ int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
+ 	 * tracing that entry to the guest will enable host IRQs, and exit from
+ 	 * the guest will disable host IRQs.
+ 	 */
+-	ret = sie64a(scb, gprs, gasce);
++	ret = __sie64a(sie_block_phys, scb, gprs, gasce);
  
--	while (asce->dt > newtype) {
-+	if (asce->dt > newtype) {
-+		union crste *crstep, *dummy_crstep;
-+		union pte *dummy_ptep;
-+		int rc;
-+
-+		/* get current topmost table; will be recursively freed at the end */
- 		table = dereference_asce(*asce);
--		crste = table->crstes[0];
--		if (crste.h.fc)
-+		/* get the crste pointing to what will become the new topmost table */
-+		rc = dat_entry_walk(mc, 0, *asce, DAT_WALK_IGN_HOLES | DAT_WALK_LEAF_ALLOC,
-+				    newtype + 1, &crstep, &dummy_ptep);
-+		if (rc)
-+			return rc;
-+		/* if it's a big entry, abort and return success; should not happen */
-+		if (crste_leaf(*crstep))
- 			return 0;
--		if (!crste.h.i) {
--			asce->rsto = crste.h.fc0.to;
--			dat_free_crst(table);
--		} else {
--			crste.h.tt--;
--			crst_table_init((void *)table, crste.val);
--		}
--		asce->dt--;
-+		/* go one level deeper, making sure that crstep points to an allocated table */
-+		rc = dat_entry_walk(mc, 0, *asce, DAT_WALK_IGN_HOLES | DAT_WALK_ALLOC,
-+				    newtype, &dummy_crstep, &dummy_ptep);
-+		if (rc)
-+			return rc;
-+		/* set the new ASCE to point to the new topmost table */
-+		asce->rsto = crstep->h.fc0.to;
-+		asce->dt = newtype;
-+		/* detach the new topmost table from the old tree */
-+		*crstep = _CRSTE_EMPTY(crstep->h.tt);
-+		/* recursively free the old tree */
-+		dat_free_level(table, true);
+ 	guest_state_exit_irqoff();
+ 
+@@ -4804,7 +4804,8 @@ static int __vcpu_run(struct kvm_vcpu *vcpu)
+ 		guest_timing_enter_irqoff();
+ 		__disable_cpu_timer_accounting(vcpu);
+ 
+-		sie_return = kvm_s390_enter_exit_sie(vcpu->arch.sie_block,
++		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(vcpu->arch.sie_block),
++						     vcpu->arch.sie_block,
+ 						     vcpu->run->s.regs.gprs,
+ 						     vcpu->arch.gmap->asce.val);
+ 
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index 3ce133f20fa2..c23ddf81b9f3 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -1193,7 +1193,8 @@ static int do_vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page, struc
+ 			goto xfer_to_guest_mode_check;
+ 		}
+ 		guest_timing_enter_irqoff();
+-		sie_return = kvm_s390_enter_exit_sie(scb_s, vcpu->run->s.regs.gprs, sg->asce.val);
++		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(scb_s), scb_s,
++						     vcpu->run->s.regs.gprs, sg->asce.val);
+ 		guest_timing_exit_irqoff();
+ 		local_irq_enable();
  	}
- 	while (asce->dt < newtype) {
-+		union crste crste;
-+
-+		/* allocate and initialize the new topmost table */
- 		crste = _crste_fc0(asce->rsto, asce->dt + 1);
- 		table = dat_alloc_crst_noinit(mc);
- 		if (!table)
- 			return -ENOMEM;
- 		crst_table_init((void *)table, _CRSTE_HOLE(crste.h.tt).val);
-+		/* the first entry of the new table should point to the old topmost table */
- 		table->crstes[0] = crste;
-+		/* set the new ASCE to point to the new topmost table */
- 		asce->rsto = __pa(table) >> PAGE_SHIFT;
- 		asce->dt++;
- 	}
-diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-index 505684ebebb3..7f0273960e17 100644
---- a/arch/s390/kvm/gmap/gmap.c
-+++ b/arch/s390/kvm/gmap/gmap.c
-@@ -130,7 +130,7 @@ struct gmap *gmap_new_child(struct gmap *parent, gfn_t limit)
- int gmap_set_limit(struct gmap *gmap, gfn_t limit)
- {
- 	struct kvm_s390_mmu_cache *mc __free(kvm_s390_mmu_cache) = NULL;
--	int rc, type;
-+	int type;
- 
- 	type = gmap_limit_to_type(limit);
- 
-@@ -138,15 +138,9 @@ int gmap_set_limit(struct gmap *gmap, gfn_t limit)
- 	if (!mc)
- 		return -ENOMEM;
- 
--	do {
--		rc = kvm_s390_mmu_cache_topup(mc);
--		if (rc)
--			return rc;
--		scoped_guard(write_lock, &gmap->kvm->mmu_lock)
--			rc = dat_set_asce_limit(mc, &gmap->asce, type);
--	} while (rc == -ENOMEM);
-+	guard(write_lock)(&gmap->kvm->mmu_lock);
- 
--	return 0;
-+	return dat_set_asce_limit(mc, &gmap->asce, type);
- }
- 
- static void gmap_rmap_radix_tree_free(struct radix_tree_root *root)
 -- 
 2.56.1
 
