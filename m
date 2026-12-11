@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014271;
-	b=FnSxFEdZ8qAZLeEDhYKQlDJNDH36hTWUQwts2csaFFOh8WDRGsdTdDPxcimH+JR6BnDt
-	 nO5IuYEgvAt8nS856aK+ea4p8VjJQvttRr6HansR47CP9VPc5528p6/zjNQk9kmN8sjny
-	 4YFP5C3zymqE9wceMUzt9oBkLN0l8fCztkPlHax4qHacfEYYLMRRMVvfXarJ8HQ/N6COf
-	 rrETGoSdeglOGR0dJj/Xqihx2jP02xNJRLvtyw9X42OLKT6RMPL39haJ1jERUjsfXGZab
-	 AetkwaVd0vZzlO9qz7r7JAvGqsi+fESUQk5qfhxF6j85PAH9KOM8gw39IP4uhPhBk/A==
+	t=1797014274;
+	b=0GRKQXrEh6QWCzatePw2W7klvhW2dsp0+nU8nD8BSR0r7ZNznLS4MACZIT7FWCgRRC4j
+	 Bumvcc+zCQ0QcsRfBntDVQd84IjW+WH0CN5XlqdFfZ5dAVlVrbIhVHPc5dhR5aaow5oAO
+	 ZR/0IOPcfk3uTzzhoe48j67DMtdbLqhQU1Zpv1IXkSbuivZKDxB67wc7u5FsD3E7M81JF
+	 5Hpy3ju28ROapZ8Mbb/zXGv+cZ7K6JA8qOKpGK7xem10R4+RItBDkHmb1p5QAO7Wmyb2x
+	 XtOk47wd9kTnqM4ePIGyvrfYEYx9PxskTP9zGXRk1iJgvgokb4mDOU9JOm7SIg85h0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014274;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=TYmav0kqnPkx7W7hSOEF5HCIC+Q0/cMJADdVJc7VZYQ=;
-	b=dbQ/y/n4GSvQLZpUSCYD14skKQp0nPCtrZbde2qcWNTpb5p2PFB6+dC3CMy8Ut8FyrK1
-	 wuvBwth4YpR4W52X7uWmM7jlpweN341T3/KyulrCyvJCSW1MTV9+LOinVv/2mytFdlOIl
-	 tzs7lRZu0r6tni1Rq3NMo0b9yyWxU2t1RcLL9K6LxjQt0xV5BvOpC0PaEJosx1UxLXlf5
-	 4LK4efPGsqHU7m5Glv+ocwB/rVFXEPhSGJe0Dn+BrRbdxNw7WqYNBNCmN9YxLmmLgTyDp
-	 HDuYWBnYCh2PQiM4e+nOWYaiv54OG9V/vMN3fD9GhztMc4+GgTANJqPraAddJXhW6bg==
+	bh=pdeO++GBI+8ryh0hZTnFX1leBiFRGuOHgxBJPMz7s74=;
+	b=uNutRBf35VJ9KbckRn+h8TqHsusgjg48ZIyH1BtbgHzuY/CjfTwre5jLxZDIfMVO2EhO
+	 r4B364X2eR8vNCaXWkaF33fXQhYBcngzfrWUkwpd/lnauJAfAVPltnzv0ea9LS4uI8n21
+	 orS3jW+8D4o/X2gLRa/PqBREx65Cmhf/H7PLGgzKh7Plpysfx1UeMV6UsfmBc3cRw6ey3
+	 pWqzFCgaeEiWv3dH4QD4gbXFSNhvlleuaZIfAkV8yOff14gKA2tM/ewEmxowVBwxGiSkd
+	 wtLrGmo+NUldJuelTRGwpwg8rcAgpwxjFM0guiCGLveD82G3vz/BAlRnhECghL0lKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qXa62sBH;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JZImbVrt;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F003606A692;
-	Fri, 11 Dec 2026 18:37:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F003606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30231606A684;
+	Fri, 11 Dec 2026 18:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30231606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qXa62sBH
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0GEU1933849;
-	Fri, 11 Dec 2026 18:37:50 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JZImbVrt
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FF61909144;
+	Fri, 11 Dec 2026 18:37:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=TYmav0
-	kqnPkx7W7hSOEF5HCIC+Q0/cMJADdVJc7VZYQ=; b=qXa62sBHRZVaF6603nb3MU
-	IKLqxVgK3QMLVo9ZgBrTOhaRkLm5K0IYFw1gYA5uwbtHwnSZHN4/lhSc4FXBn8Fz
-	LGAcx7Xb0m6mrEzFZI15qcSec55SgudRAptyWga7+G/CW0jTVj1SAERzcT9TTbbl
-	qgVvkpdC99g1bYNfwgLmJrSj2ad7CwDIzF+j2NmzvsZ6ffOuhAc9qRD8aSfsbz8L
-	VFaBGjZFZ6j7m6DXeDEEQF+9LRlUeqj8i6pEakj82XELqhhfOE7pdCP84leY6RR6
-	0OE5pzkFJ7dMIINvjv3g0VbWyHG/FHZ8VzaJIEglhRHob/ssps362RyaZ2DXr82g
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pdeO++
+	GBI+8ryh0hZTnFX1leBiFRGuOHgxBJPMz7s74=; b=JZImbVrtBw08FMeMqPqBsq
+	UUAO87CqzAnOeJtj4591WTPFeWA03NRN2JXAY3OaLiBCphuo3aicCYEY6BAEy4Wq
+	lfleU0soaEbok2iuTUy2BJUpW3OsbQ0B8u2AXyNXPBaETZqmCQsfixzyEMNbJtbF
+	eP4slksYGL1o+IURGKXC708fcUSAO2h+TDxw0rX4ZB2pi9Kcotyd9D9jr+Ai5XdX
+	YImHN2XFtB9RubrlJhuxj8k7SXoJRLG7GQ5fUBFVczEupp+ur5Vt+FoXheiixOCy
+	FrFPLKmTVJRDaS7LRNWyN9snnCF6gs5E96E9wa3XVfZnIlo7vFtUGeDIcZgXtDCA
 	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qvtka-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uve0s-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:50 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4F44062374;
-	Fri, 11 Dec 2026 18:37:49 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6m023-1
+	Fri, 11 Dec 2026 18:37:52 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4HIn810042;
+	Fri, 11 Dec 2026 18:37:51 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhedxqc-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:49 +0000 (GMT)
+	Fri, 11 Dec 2026 18:37:51 +0000 (GMT)
 Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIbmlr34800298
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIbou925297638
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 18:37:48 GMT
+	Fri, 11 Dec 2026 18:37:50 GMT
 Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8EA6658053;
+	by IMSVA (Postfix) with ESMTP id EB07F58043;
+	Fri, 11 Dec 2026 18:37:49 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C2CB358059;
 	Fri, 11 Dec 2026 18:37:48 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5B4F358059;
-	Fri, 11 Dec 2026 18:37:47 +0000 (GMT)
 Received: from [9.61.88.95] (unknown [9.61.88.95])
 	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 18:37:47 +0000 (GMT)
-Message-ID: <6829dfc1-ea5e-4a61-9727-99ee0bf04fdf@linux.ibm.com>
-Date: Fri, 11 Dec 2026 13:34:37 -0500
+	Fri, 11 Dec 2026 18:37:48 +0000 (GMT)
+Message-ID: <6a8002d4-20b9-407a-b5a1-10a07fa20949@linux.ibm.com>
+Date: Fri, 11 Dec 2026 13:35:24 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,43 +95,43 @@ Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
         jrossi@linux.ibm.com, stable@vger.kernel.org
 References: <20261208103550.408508-1-jjherne@linux.ibm.com>
  <20261208103550.408508-5-jjherne@linux.ibm.com>
- <3208745c-d011-43e8-aeba-1f507611c1cc@linux.ibm.com>
+ <99dbab5c-6770-44cc-a3f5-1ae35e93d0da@linux.ibm.com>
 Content-Language: en-US
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <3208745c-d011-43e8-aeba-1f507611c1cc@linux.ibm.com>
+In-Reply-To: <99dbab5c-6770-44cc-a3f5-1ae35e93d0da@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfXx+hulY1eZRAl
- 78qPq6OCYfb3H2Cfpqk3BUwlrk/kMNkQW7kQW+GpA8bGfp7iONqcKkor/UbTd2K5C5coigLZk9R
- JL/MkVwmcg/bZhz7wu70392VvSGzhf4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfXwVT1bSqFXlTc
- CGArBMUbmSclLEszEAjlj0aRB1GIv5WQBLjZONWu26vzcBleSMclV51O5OkRd5uwk+u4MHLignv
- L2zcnSlMXpdsRzTppO8xI4cvcMRBUSUxMCMRovXqe1taykuBTrNx0Juf/vH9+drBdAyNGrQfRPV
- FuAnN7DdM+xKNbi3joBMkpjHH/b+qx94IGJDDkQg/FdyewLAUF3jpZMOcn3B018tEsIY6RvO9Ks
- Qq2Oom5WdxnQvwQy8JWH1uHr3LeaJhZ9/FlNDv1nuxXm6JF2CBYrkq2P6wEwT7aqI3Bbl21XWIx
- eVbyumLXgQYmnuVismhozH0n8K4UTZ7yn45pVM0cOuPNJRswZLH9ly81MXIvOT55l/H/L9u8gGP
- h9x/VfAbQ1T+rbpAYs+a03K05XNNAA==
-X-Proofpoint-GUID: F2eKt5GKNl6r5zzqCajCXDjx54kLcAUy
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c42fe cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfXx3MpM7fp4A/l
+ KGhElFitPORZV0aeaQ0fzyj6DlamN4ydc9Wov+7kuZ7jXFHzADw10vAYoLkrpOlhHRMAV6Nb5Gh
+ 0lOy/y5IJVzdqgIaI5S6SQmK4Ltp2o4Ae37DoBGItF4yeA+9UbZSp8iWQESa2+LCWkNv97wgt8w
+ Y9kgRSCJGbVkN1Z+ww7NLvU/lDori0Q7nARK6ACQp+68XjDS0Bd0BC5CMz/GtU1tyRKaKvKvkOh
+ eN64qv6SiwGs75qhbMbf5MnirnWbMOHd4Rui5oMUqlh0kkWsnI2tWM2tvXTKaQlE7m40H7sEwQf
+ GzvSXRj7QIs71bt+JGvMPATAr4YtcvcQV7A8uGGNVlneKKydOdorq0Adhthh69j/ah2OWCALA9E
+ vFIgJh8xjgb3BsARqap/MMqWJyQAnw==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1c4300 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=jBvvATPZ1wkNEO09_1MA:9 a=3ZKOabzyN94A:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=J4c090O3JSFGClPQT_MA:9 a=3ZKOabzyN94A:10
  a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: F2eKt5GKNl6r5zzqCajCXDjx54kLcAUy
+X-Proofpoint-GUID: DVcxRJPtknB-UR__MLN6OgFmCwHrxOZS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfXw6nDZxXYkFAP
+ o7TU3WKYU4nesGyImSEFGfNeeWTdtfBrk52Ac2NmTApKTwZYPUGf+C26xe5QrIrGN3tk0GalIIa
+ k5crmdoagyjpB/EYOQeB6CsIEJ6ar00=
+X-Proofpoint-ORIG-GUID: DVcxRJPtknB-UR__MLN6OgFmCwHrxOZS
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
- adultscore=0 suspectscore=0 classifier=typeunknown authscore=0 authtc=
+ phishscore=0 suspectscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 classifier=typeunknown authscore=0 authtc=
  authcc= route=outbound adjust=0 reason=mlx scancount=1
  engine=8.22.0-2612040000 definitions=main-2612110073
 
 
 
-On 12/9/26 8:21 AM, Anthony Krowiak wrote:
+On 12/9/26 8:47 AM, Anthony Krowiak wrote:
 > 
 > 
 > On 12/8/26 5:35 AM, Jason J. Herne wrote:
@@ -269,20 +269,62 @@ On 12/9/26 8:21 AM, Anthony Krowiak wrote:
 >> +static struct ap_queue_status vfio_ap_irq_disable(struct 
 >> vfio_ap_queue *q,
 >> +                          bool must_unpin)
+>>   {
+>>       union ap_qirq_ctrl aqic_gisa = { .value = 0 };
+>>       struct ap_queue_status status;
+>> @@ -338,6 +369,9 @@ static struct ap_queue_status 
+>> vfio_ap_irq_disable(struct vfio_ap_queue *q)
+>>       WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
+>>             status.response_code);
+>> +    if (must_unpin)
+>> +        vfio_ap_leak_aqic_resources(q);
+>> +    return status;
+>>   end_free:
+>>       vfio_ap_free_aqic_resources(q);
+>>       return status;
+>> @@ -493,6 +527,7 @@ static struct ap_queue_status 
+>> vfio_ap_irq_enable(struct vfio_ap_queue *q,
+>>           /* See if we did clear older IRQ configuration */
+>>           vfio_ap_free_aqic_resources(q);
+>>           q->saved_iova = nib;
+>> +        q->saved_page = h_page;
+>>           q->saved_isc = isc;
+>>           break;
+>>       case AP_RESPONSE_OTHERWISE_CHANGED:
+>> @@ -641,7 +676,7 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
+>>       if ((status >> (63 - 16)) & 0x01)
+>>           qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
+>>       else
+>> -        qstatus = vfio_ap_irq_disable(q);
+>> +        qstatus = vfio_ap_irq_disable(q, false);
+>>   out_unlock:
+>>       memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
+>> @@ -1874,7 +1909,7 @@ static void unmap_iova(struct ap_matrix_mdev 
+>> *matrix_mdev, u64 iova, u64 length)
+>>       hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
+>>           if (q->saved_iova >= iova && q->saved_iova < iova + length)
+>> -            vfio_ap_irq_disable(q);
+>> +            vfio_ap_irq_disable(q, true);
+>>       }
+>>   }
+>> @@ -1986,15 +2021,17 @@ static void apq_reset_check(struct work_struct 
+>> *reset_work)
+>>           if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+>>               /*
+>>                * Reset timed out. The queue could still be active so
+>> -             * leak AQIC resources rather than risk wild DMA write.
+>> +             * leak the NIB page rather than risk a write to memory
+>> +             * that has been reused.
+>>                */
+>> -            pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: 
+>> leaking NIB page to prevent host crash\n",
 > 
-> In vfio_ap_irq_disable(), if ap_aqic() returns AP_RESPONSE_NORMAL or 
-> AP_RESPONSE_OTHERWISE_CHANGED, it calls
-> vfio_ap_wait_for_irqclear(q->apqn) and then unconditionally jumps to
-> end_free; however, vfio_ap_wait_for_irqclear() returns void. If it times
-> out after 5 retries waiting for irq_enabled to clear,
-> vfio_ap_irq_disable() still executes goto end_free, which calls 
-> vfio_ap_free_aqic_resources(q).
-> 
-> vfio_ap_wait_for_irqclear() needs to return a status code (e.g., 0 on 
-> confirmed clear, negative on timeout/error). On timeout, it must leak 
-> the AQIC resources if must_unpin is true, or retain resources and return
-> busy if must_unpin is false.
+> This message was added in patch 3/7, so why not just use the message
+> below in that patch rather than changing it here. On the other hand,
+> it may be a good thing to notify that the NIB page is being
+> deliberately leaked.
 > 
 
-Good find. Fixing for v3.
+Yes, the two messages are different and this was an intentional 
+decision, for this reason.
 
