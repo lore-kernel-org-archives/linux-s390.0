@@ -1,55 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981637;
-	b=SwhhcR9KWfFRcc0bWSayfe4pmuLM706c+PmqI5VPnJZ573GphsXEochJ1ny2tSucSm0U
-	 lQj0aNX0UN2vWTVT01TZScUHETkq/CxEfic3fPj3IDcLMrUR1TQq1Lo8PyVyURORjiQzD
-	 r/zFPO4KGQ99/JBbS09oX3iOF8kCVY6u7Qph4HyYFmmfgEN+3/jN69PXVRkAK+3x109Wp
-	 VE7qN3t8SK8hbwySPiptGS1NxkowcWRhR87qg78UFXe2RTVDnYHBZjtx/Lh01gCyIXLkt
-	 q2F8D9JdtiuBixH8nOGShARc9QX4TA2ZWG6qnnZHnwtKA1rvZ2g2b4DnqD8JaBYTc4g==
+	t=1796982041;
+	b=xTpZG6ovLKhjHCwU0s7pJxqzGkb3FlItT6hvJ7LQSXXlf85k7ZwBteufeTzttdGTCp1v
+	 os3sIDERnchN+qgSOTJeOFAqUEthPnHeB8u8h/JXDmKur5eHCF/rcASPUrvK0is4XPdjw
+	 ZS7zQhPZ6oYGImkM4tE3wfqx5Prl9KWRb6Dmg4jBW+8HwggLNVwBmQ4hMJIBg4KjjGfWU
+	 /bJlMcN7HptA65ITDYBOqpzt1rkrPtt+4BcYWz1JAEbNjMpe9D6le7c2c2/R9fsQRt36H
+	 COihLY4BPeGb3FP63j895MjoqxHZDpQ8b7GoojYe7oM3P+zhpU3y2M6t5t15By8FiVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981637;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C3T01RW1YgdqmX/94c8Lvrle+NJ+9dJRt2g3j0JUswg=;
-	b=paKkk3JjAzthS7ZMJ+JViFdVh4gkZYdoJ0M6w4mlK/1ps3dpQ3TK46Xv30FOJNriaagv
-	 /B5O17PjvKB6qvXoucKukHq/3K/lLHlpWyQoeoIz+Wt3a+fbEXhz4Slc3gV9CPql26P5r
-	 Z07yeMqWZCMFwMeM7nM67zokKlsrZISBLm08qZTq6jXiKptals+ajpsiQJcNMmj2NAiT9
-	 sHxIP+Dh1E97V8JhoKoCaVi8O2aBGTplIT+SvY28TcL0//B2shh3TRQtuY82/Y3Y3JzX+
-	 ywQUCOr4UAicKgtjTLeau6HUW+0rV6Dz6Cn961but6b9k0kqpPF/TlTkicO56TLCnkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982041;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
+	b=ePfqLrGKwcbCfANuKebmM41sVSWZnuptXTxS8cjGR/ArtpqAlARMqm7asflL6/ou+Jv4
+	 X6hGlOKV9znbmEgn7fvVBJrlzR4B6ytiJIqKxPIfONfsUic/sZjD/78rHw7GS/2RkUQ+J
+	 f2nP8VoOqag8Tlf++8crYfOlcSfhD+yq/hKeUKx3EjVQdz6RmBQRAORvEdpA2sgESWoPs
+	 94fJ2bLFg6KqixZCJ8oMSqUIodl0zniTzbpA0u9Yin0wAKaDmtZ2F2X9/mVKl+Bm+cB/b
+	 jKa4YshpKQfQK6H6rq3z8Bn9eL3FLHieWji7qNyr7TideuAGcw6wvgPvRzuYQm+CqSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSVHhlv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1DA606A329
-	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 09:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D4D606A33B;
+	Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSVHhlv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F531F00A1E
-	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 09:33:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E621F0093B;
+	Fri, 11 Dec 2026 09:40:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981637;
-	bh=C3T01RW1YgdqmX/94c8Lvrle+NJ+9dJRt2g3j0JUswg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=baSVHhlvgU7VwVj7z0w8Modg5nnVJc05G93c7vaRTLnL5HY+cZSLtIkGgIsw2BKRk
-	 +Rotn9lCyJ9bgwNxce2ga02cgzyGkX24jta/YTZ0lmwpeUqKkBzxrk8oZD/x3j4nG0
-	 lj89TQjAmIkLOiDUCtcGDvEPRZoQG1cRn+/ZHaCFMppkSQHPMfv5XWcaqArxkr6Y3X
-	 xkEOUXXY6BZE4tQohH9YvRXvUbi1hR9gNURn6EkSidPC8IhBXyRkf5o3VrikdB0k3o
-	 uvNWCVAi1aU/axOH+EBHnJ6h8qVfr5horVSX5diDqmukvTQ2NeBWjOSFqiWNsApmRN
-	 Hd/nU0HOdZiYQ==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c516a574bffso125323666b.3
-        for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 01:33:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHU9sQRxOQ8I9VZV+ymRPpBM+9GXYKRl6yhATBZmjFY5kvMwz7RzYGgAqBx4Pukeb7w89FzVvFuORb+@vger.kernel.org
-X-Gm-Message-State: APuU4Z89JlNkjN/HVEGqaVeYvdd4GN/uCsJSVtV5m0xgE1BSatLs4Qqf
-	Ia3sLVQsQJ2vmtpnTrhgchR/5ol1ZQblJSlUY2Iadq0OGgB+G7X6W6cLOKOOKy9c7iu0cBcxL2B
-	3b6V0VcJpW8KmSEpDB4Kt/tKaNziqAtk=
-X-Received: by 2002:a17:906:478d:b0:c51:9abe:f3b4 with SMTP id
- a640c23a62f3a-c55d0cc2dd5mr132056966b.6.1796981635886; Fri, 11 Dec 2026
- 01:33:55 -0800 (PST)
+	s=k20260515; t=1796982041;
+	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FHHrTAgg3jsWyirf3ufMI3dodKEXBOjrYutAP+/pTTE36DpnTn0pmGXjhIFmR+Cnv
+	 aKTUZqe7Ct3EWuTyDuDNmXYwIkggbYFoY/cBPqxnuUzjl5IPBGxhYDugcCO5h3HUBt
+	 NlAX5g2Sg+Tzl27W1abMQuBKiTtYn96OhVEGNIGO+FrhE4DxOEc6I9QqZpvUBT0zme
+	 Z8kk7MdzcTtjHJSUnfchyph3n6/b9ru8SXT+6S28lRJJw/mG2/1Ay7CR1zEJRm52a8
+	 1U5HgWz0yeTojQ98rCKFXpvErm7DZ86Rgoc07g35aIm50fvv5wIxKpm64t42TEbKrK
+	 azIN7Ia0mazuQ==
+Date: Fri, 11 Dec 2026 09:40:23 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axu-35HvSjG3AN4u@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+ <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+ <axqUSAgGO8BFUKu3@gremlin>
+ <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+ <axrr8RUUPC7VEBL6@gremlin>
+ <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -59,196 +91,51 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com> <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 11 Dec 2026 17:33:44 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H5mx+d=+hz=wsTAvf0X00Ggi1QmXCDLkBS5L1PsSdCrSQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qcmHTqRTqce64917rG37lmg6Av2luDgpLOfn7joo_7havnWab5nAVB_7U
-Message-ID: <CAAhV-H5mx+d=+hz=wsTAvf0X00Ggi1QmXCDLkBS5L1PsSdCrSQ@mail.gmail.com>
-Subject: Re: [PATCH v6 2/4] PCI: loongson: Handle missing function 0
- explicitly not via isolated functions
-To: Niklas Schnelle <schnelle@linux.ibm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
-	Rob Herring <robh@kernel.org>, Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>, 
-	Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bibo Mao <maobibo@loongson.cn>, 
-	linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev, 
-	Farhan Ali <alifm@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Tianrui Zhao <zhaotianrui@loongson.cn>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
-	Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Gerd Bayer <gbayer@linux.ibm.com>, 
-	linux-pci@vger.kernel.org, virtualization@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
 
-Hi, Niklas,
+On Thu, Dec 10, 2026 at 12:10:28PM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > I agree with you wholeheartedly, as somebody who does
+> > disproportionately-more-review-than-most in mm, and who has been burned badly by
+> > the AI slop wave, I'd like to see more of a balance.
+>
+> Agreed 100%.
+>
+> > But sloppers in general are not going to do that. They're not going to do
+> > anything you want. They just need to be ignored, long-term, it's the only
+> > solution.
+>
+> Yap, doing it already. IDGF if someone is pinging. People need to understand
+> that this cannot work this way.
+>
+> > 'Write-only' developers need to step up though, especially now.
+>
+> Absolutely.
+>
+> > I already dropped my reviewerships because I simply don't have the bandwidth for
+> > this any more,
+>
+> Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
 
-Sorry for the long delay and thank you for your patch. It works
-generally but can still be improved.
+Yup :) I have stepped over this line too many times... not worth it :)
 
-On Fri, Dec 4, 2026 at 10:14=E2=80=AFPM Niklas Schnelle <schnelle@linux.ibm=
-.com> wrote:
 >
-> Since commit a02fd05661d7 ("PCI: Extend isolated function probing to
-> LoongArch") LoongArch indicates support for isolated PCI functions. In
-> later patch proposals it turned out however that the real use case for
-> LoongArch is actually a hardware quirk where a PCI device has function
-> 0 disabled. At the same time some Loongson systems can't handle
-> probing for PCI functions blind as seen at the link. This is however
-> required to handle arbitrary topologies of isolated PCI functions. Thus
-> interfering with the primary use case of isolated PCI function probing
-> on hypervisors that pass-through individual functions.
+> > I know many people who've stepped back from review who used to it
+> > more, it's really a time that people need to step up.
+> >
+> > The silently relying on the 'usual suspects' to do the work thanklessly is just
+> > not working any more.
 >
-> Detangle this mess by introducing an explicit PCI bus flag for the bare
-> metal use case of missing PCI function 0 which triggers the same
-> behavior as current isolated function probing. With the bare metal case
-> handled stop claiming isolated PCI function pass-through for LoongArch.
->
-> Cc: stable@vger.kernel.org
-> Fixes: a02fd05661d7 ("PCI: Extend isolated function probing to LoongArch"=
-)
-> Link: https://lore.kernel.org/lkml/CAAhV-H6qqppoX_G5KrWmPor16bXfvNTE2x8Xx=
-6yajAYPqxpigw@mail.gmail.com/
-> Link: https://lore.kernel.org/linux-pci/20251014074100.2149737-1-chenhuac=
-ai@loongson.cn/
-> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
-> ---
->  drivers/pci/controller/pci-loongson.c | 16 ++++++++++++++++
->  drivers/pci/probe.c                   | 22 ++++++++++++++--------
->  include/linux/hypervisor.h            |  3 ---
->  include/linux/pci.h                   |  1 +
->  4 files changed, 31 insertions(+), 11 deletions(-)
->
-> diff --git a/drivers/pci/controller/pci-loongson.c b/drivers/pci/controll=
-er/pci-loongson.c
-> index 6c0b7a3f4ba0..6241b8038fe1 100644
-> --- a/drivers/pci/controller/pci-loongson.c
-> +++ b/drivers/pci/controller/pci-loongson.c
-> @@ -252,6 +252,19 @@ static void __iomem *cfg1_map(struct loongson_pci *p=
-riv, struct pci_bus *bus,
->         return priv->cfg1_base + addroff;
->  }
->
-> +static int pci_loongson_add_bus(struct pci_bus *bus)
-> +{
-> +       /*
-> +        * Some Loongson systems rely on PCI devices with
-> +        * a disabled function 0. Tell common code to keep looking
-> +        * for PCI functions even if function 0 is missing.
-> +        * This does not drop the checks for ARI and multifunction.
-> +        */
-> +       bus->bus_flags |=3D PCI_BUS_FLAGS_MAYBE_NO_FN0;
-We can only set this flag for the root bus.
+> The networking people are doing something like a scoring system: whoever does
+> review, gets her patches reviewed first. I really like that approach. I am
+> trying it in a poorman's way, on a piece of paper.
 
-> +
-> +       return 0;
-> +}
-> +
->  static bool pdev_may_exist(struct pci_bus *bus, unsigned int device,
->                            unsigned int function)
->  {
-> @@ -317,6 +330,7 @@ static struct pci_ops loongson_pci_ops =3D {
->         .map_bus =3D pci_loongson_map_bus,
->         .read   =3D pci_generic_config_read,
->         .write  =3D pci_generic_config_write,
-> +       .add_bus =3D pci_loongson_add_bus,
-Put .add_bus before .map_bus is a little better.
+Yeah it's definitely interesting, but I fear such a system could be gamed or
+somehow create perverse outcomes/discourage fixes/etc.
 
-Huacai
+But broadly the idea of a balance obviously is something I agree with!
 
->  };
->
->  /* RS780/SR5690 only accept 32-bit PCI config operations */
-> @@ -324,6 +338,7 @@ static struct pci_ops loongson_pci_ops32 =3D {
->         .map_bus =3D pci_loongson_map_bus,
->         .read   =3D pci_generic_config_read32,
->         .write  =3D pci_generic_config_write32,
-> +       .add_bus =3D pci_loongson_add_bus,
->  };
->
->  static const struct loongson_pci_data ls2k_pci_data =3D {
-> @@ -441,6 +456,7 @@ const struct pci_ecam_ops loongson_pci_ecam_ops =3D {
->                 .map_bus =3D pci_loongson_map_bus,
->                 .read    =3D pci_generic_config_read,
->                 .write   =3D pci_generic_config_write,
-> +               .add_bus =3D pci_loongson_add_bus,
->         }
->  };
->
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 9a178e0e5f7f..bbce3756f8f8 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -2861,6 +2861,18 @@ static int only_one_child(struct pci_bus *bus)
->         return 0;
->  }
->
-> +static bool pci_stop_at_missing_fn0(struct pci_bus *bus)
-> +{
-> +       /*
-> +        * Function 0 is required unless we are running on
-> +        * a hypervisor that passes through individual PCI
-> +        * functions or the bus indicates that function 0
-> +        * may be missing.
-> +        */
-> +       return !hypervisor_isolated_pci_functions() &&
-> +               !(bus->bus_flags & PCI_BUS_FLAGS_MAYBE_NO_FN0);
-> +}
-> +
->  /**
->   * pci_scan_slot - Scan a PCI slot on a bus for devices
->   * @bus: PCI bus to scan
-> @@ -2887,14 +2899,8 @@ int pci_scan_slot(struct pci_bus *bus, int devfn)
->                                 nr++;
->                         if (fn > 0)
->                                 dev->multifunction =3D 1;
-> -               } else if (fn =3D=3D 0) {
-> -                       /*
-> -                        * Function 0 is required unless we are running o=
-n
-> -                        * a hypervisor that passes through individual PC=
-I
-> -                        * functions.
-> -                        */
-> -                       if (!hypervisor_isolated_pci_functions())
-> -                               break;
-> +               } else if (fn =3D=3D 0 && pci_stop_at_missing_fn0(bus)) {
-> +                       break;
->                 }
->                 fn =3D next_fn(bus, dev, fn);
->         } while (fn >=3D 0);
-> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
-> index ce5a173bdefb..d94cb3e020b3 100644
-> --- a/include/linux/hypervisor.h
-> +++ b/include/linux/hypervisor.h
-> @@ -39,9 +39,6 @@ static inline bool hypervisor_isolated_pci_functions(vo=
-id)
->         if (IS_ENABLED(CONFIG_S390))
->                 return true;
->
-> -       if (IS_ENABLED(CONFIG_LOONGARCH))
-> -               return true;
-> -
->         return jailhouse_paravirt();
->  }
->
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index aa3765a20a96..5cac6b6d4094 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -279,6 +279,7 @@ enum pci_bus_flags {
->         PCI_BUS_FLAGS_NO_MMRBC  =3D (__force pci_bus_flags_t) 2,
->         PCI_BUS_FLAGS_NO_AERSID =3D (__force pci_bus_flags_t) 4,
->         PCI_BUS_FLAGS_NO_EXTCFG =3D (__force pci_bus_flags_t) 8,
-> +       PCI_BUS_FLAGS_MAYBE_NO_FN0 =3D (__force pci_bus_flags_t) 16,
->  };
->
->  /* Values from Link Status register, PCIe r3.1, sec 7.8.8 */
->
-> --
-> 2.53.0
->
+--
+Cheers, Lorenzo
