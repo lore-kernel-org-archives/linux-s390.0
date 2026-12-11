@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995786;
-	b=QxtvhpK9eMKeiTl0lF9suioikji0/WXQy00cWNH9sGS387CZ5ZglxqB/uoTLYR47YGe9
-	 2/unkaamg0EbnBGFVQJJ7EPQKoZncMRTiVIvUJrZrVR34eDWw9Eb6OP+UKg6eDhO7oGdy
-	 ceAgqp3i83KGt9CTwWxyNV4i/BJg+PYMd2IPUiwRcUwuhUsvHOAbbHgTEoX7AmQDWJtgd
-	 pfDu5HwvYw5Wwln4Ebd+3kkg6mo9jJWZRHThIvuKs/rpM5UTNrZa2oGZ9UsAqM8mszSxn
-	 /BaGsfh5mx3N54mbKJL/LsLcRO8Y9DHMojuhtGKFf/AS+DSZU2YSDHXQgRL52NChd6w==
+	t=1796996456;
+	b=1u6B8SWyifrfiuHmOFd4RHQJnw3Jd40PjTSOgvRi+6v0WWW21kv6E3zIW+L2s4QAiWpq
+	 89+6h3noravJ6RCj4L58UMwJ/BK3bg+1SUXE4NgRj7/2/LJLdsvi9A56klmjM6DJQJt7J
+	 ele6VBnP+gDxAPxtMz6g3TTyBAmYLF2OwVskRsPq8bBU93d3w9+xkZ6p8/PaTLvjFsyfw
+	 0Vks51j0QwiNVqaCYTE6mePvFMQRpOzGa+o5OUSaWO4QrsuUmKTX6gWfDxHj/2txzfYqT
+	 xIaLLwdXbXvlxQydvXlSadhgPFyeEc3UynshEJ4exasu6CZz3d6cEmY1tP1FTdfnqlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995786;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yb3OiCB9x8jXKVI2zyJrg3sWgXk6HQdcvZcwJn6pPk8=;
-	b=4VPnywN2pEGxbhP9NjhCww+LsQiLa2rPwwMeU7LXzZBKHYcVDGAn32FUjx4M2a+/jV+o
-	 cjIgm9aS7gwVlNmSbZ8OeZaMr1VmU/5HXY38RTPSRfNIZZ0xNxcZLQ1djCOuaJ6DCv0Zb
-	 WmsSlw+i/HT60vNtyOQ7IeWz4gvscmmLtUVmxzhiNwRWc5z1bbxRAZFmsci5gEPoWC8pB
-	 L4YBJieRvplXv/J4NRQ4NttfyMsdoxGlB3zxiKj8Ldtru3uojFzYn5KV5R2d2mpxVAhkE
-	 5OCLvaHKUEfccGGllec5ZwSAdeZiqwVKPISlGeGNtOWQvz9jGfvpx/1jTpOuJXf7yzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996456;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ar77SOJ1opx9A4LqbATtG/92lbpofCUTVgbKgSpsVwg=;
+	b=g3JD5MRFtvuff2YkgkIiRcqRSwra2nWrKWenYTIX2A7bHQ3x1nPeefRTTzcqsIL0hS+h
+	 b/OZ97nLrDATGujAKPvi/A4EdHa8MrFjHkTgUcwfllD93K4LCHDiDnh1M9YEmEXS7y7KA
+	 yANzOR2eL70PYoXWxBF6+SEDl+TOEjSVNjHQ2qdowPU/djCWya8T0Nk919g1s7lgCwk91
+	 sKuXor+9Dm/O7Ixy3UsiejFIZKzeEIaTrTjFXcwCO5t2Zk6qz+mnQMG2N4LM1BLGUkt4g
+	 XcNuTGKLiM3nTEfxggmBGisEieUVWbGouGizVdBDQeMu/7T8izLpQHu9DNzPwaykh7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hnIrVQWH;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UODzSC2y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A62606A31A;
-	Fri, 11 Dec 2026 13:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A62606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14F1606A31A
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hnIrVQWH
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90ER1925699;
-	Fri, 11 Dec 2026 13:29:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=yb3OiCB9x8jXKVI2zyJrg3sWgXk6HQ
-	dcvZcwJn6pPk8=; b=hnIrVQWH3CdP163tgZCcrfpehKV4iKjRc5BVUDnQ/Tweft
-	xHgGwxASvtHB4i0rpgZQUe3BiX2I1SHKWQBinDLj4U2oYI91rSb1Vptkh7WdY4lt
-	Io3XmuPMR3L0wobjYBblcmgFp2CTdzlLmuvIeqgzwGTxhTEgfX95XkTugPHy7F7s
-	P7RvW3Le/e5w7sQb+j7d/jOqEQEcHpuBRdX5QpTjDqWTYWDZjNtIsx3Xm+JLh0PK
-	CjRMG1IquXjF+26O3qA8TalOIvOF5aDq7LMLFuYNoA9vbxRfQ62ghHWPwZYACU3h
-	Gn9F7CVMqlWzHDCsKNgJfROc1wzHL+CelLs6rzvA==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4f6f8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:29:43 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nIXX3318956;
-	Fri, 11 Dec 2026 13:29:42 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jg8vb1tku-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:29:42 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBDTfr914090790
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 13:29:41 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3184E5805D;
-	Fri, 11 Dec 2026 13:29:41 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3ADC35805A;
-	Fri, 11 Dec 2026 13:29:39 +0000 (GMT)
-Received: from osiris (unknown [9.111.26.166])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 13:29:39 +0000 (GMT)
-Date: Fri, 11 Dec 2026 14:29:36 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, david@kernel.org,
-        frankja@linux.ibm.com, borntraeger@de.ibm.com, nrb@linux.ibm.com,
-        gra@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: Re: [PATCH v1 7/7] KVM: s390: Fix noinstr for sie64a()
-Message-ID: <20261211132936.1087845-B-seiden@linux.ibm.com>
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
- <20261210165233.277957-8-imbrenda@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UODzSC2y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577761F00A07;
+	Fri, 11 Dec 2026 13:40:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996455;
+	bh=Ar77SOJ1opx9A4LqbATtG/92lbpofCUTVgbKgSpsVwg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UODzSC2yhj+yWmZA/jGUEMzUoXp9CEuQuqjxtLmIqBQnKpio9JWw3WGTH2W73efJB
+	 YrDx7TjGGVtYbsFQRvLYvjGrVPgDdkk0QFsE3So0P/yGBuNGryrkNr+wL7ru1jFHpk
+	 iyBECI8rY/Isv2FGyjJyrnv6pDHcJyVvo1NizCHRZ0qAUnE8bGoi3/BVlzxze+Fl46
+	 mtwOG6JtTqPDMlFohuMBdrkHIaXwxKpQ8UWb5MfcL8Ci2kmZ7K9yJoKJEybOAWqj+j
+	 I5Vkepr6RV6ZaFbf/tkTyUPeBD05FW3sEANWz0JVxs/wv6aOKgv2ym0sKygectnfAm
+	 Il2piyoi93U8w==
+Message-ID: <sashiko-outbox-263538@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] s390: Use static call trampolines
+ unconditionally
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Heiko Carstens" <hca@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261211131643.108858-3-hca@linux.ibm.com>
+References: <20261211131643.108858-1-hca@linux.ibm.com>
+ <20261211131643.108858-3-hca@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -92,83 +62,111 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210165233.277957-8-imbrenda@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX+3AxhTBIDYG4
- 9LEpjyPGnEDp8WNl4zl+f6/1SBQIth6PQG+SRFVtJ4gK+hrtHptMwkYZI7RwDMJcb9tMjnAdIgh
- QmUdg+UCM/o0FpU4/P43MjlEl/AYBgcgSNUukdP0D5LsWtrtYTb6TYfcEFxsPN9sVGspcAp6W2/
- 84GoHBDHEZ4Q4t81l6gxfjO0cJtK1jwGTzb+3GtU2siO9DnI5LvTGjtdgvjknSDS5vtcXb9rto+
- GEycRN9KXb4X5lfaZUBqFBX5zxrC4oxnUtiH8gC1t/2EvxQHHD19AlQ/fbEtB/ov2h4cLS0+GiB
- rnE/4SB90MQhy2ekc7GDSehjbQsWB6dEGVRdTy3NRLv02akswBvqyre6R0JcYnBbnP3Xf6IWN0O
- Hbby8GrMD61Ln1pRoKAbh80Zg6p+p+eEfpUZbZvk4HM5wWBtCsH23+/WdGHTsVlhMHV3HDe8kJH
- E4q5xzsKWZTRqFMJ4DA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX3I3o8fCCbumT
- 7+zt33qu0KhIkB7qng0oewuhTNGT+1xo8lvPnzXbVOIr+MoovSs7nc6YFa9P4DlyyIE9WMPY0lZ
- DtokHJQSgKugKLJMAJwbadDiAAFaokA=
-X-Proofpoint-GUID: 8Pk6yAEYqiE5D61oZ0H_LqZvrp6EsabJ
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1bfac7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=XBooYQPg_2egw_3BfyAA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: 8Pk6yAEYqiE5D61oZ0H_LqZvrp6EsabJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
+Date: Fri, 11 Dec 2026 13:40:54 +0000
 
-On Thu, Dec 10, 2026 at 05:52:33PM +0100, Claudio Imbrenda wrote:
-> The sie64a() wrapper for __sie64a() converts the virtual address of the
-> state description to a physical address using virt_to_phys(), and is
-> called by kvm_s390_enter_exit_sie(), which is marked noinstr.
-> 
-> But virt_to_phys() is not inline, is not marked noinstr, and calls
-> common code that is not marked noinstr.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] s390: unconditional HAVE_STATIC_CALL adds XDP trampoline
+  overhead
+- [Medium] s390/static_call: unnecessary text_poke_sync() IPI when
+  updating literal
+--
 
-FWIW: If I read the code correctly the later is only the case for if 
-CONFIG_DEBUG_VIRTUAL=y
+commit a3c46cfa83922e76e4024910a9073743248d15a7
+Author: Heiko Carstens <hca@linux.ibm.com>
 
-> 
-> Fix by passing the physical address to kvm_s390_enter_exit_sie() as
-> parameter, so it can be evaluated with instrumentation.
-> 
-> The wrapper is now useless and can be removed, since __sie64a() is now
-> called directly.
-> 
-> Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+s390: Use static call trampolines unconditionally
 
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+This commit selects HAVE_STATIC_CALL unconditionally on s390 and patches
+static call trampolines to a direct jg instruction when facility 85 is
+available, keeping the indirect literal path otherwise.  It also adds an
+alternative fixup for pc-relative branches and blacklists .static_call.text
+from kprobes.
 
-> ---
->  arch/s390/include/asm/kvm_host_s390.h | 7 +------
->  arch/s390/kvm/s390/s390.c             | 7 ++++---
->  arch/s390/kvm/s390/vsie.c             | 3 ++-
->  3 files changed, 7 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
-> index f7802600b3fb..c439bea102b1 100644
-> --- a/arch/s390/include/asm/kvm_host_s390.h
-> +++ b/arch/s390/include/asm/kvm_host_s390.h
-> @@ -696,17 +696,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
->  int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
->  	     unsigned long gasce);
->  
-> -static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
-> -{
-> -	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
-> -}
-> -
+> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+> index 2cfd7e60e2001..3a9e29439d6c5 100644
+> --- a/arch/s390/Kconfig
+> +++ b/arch/s390/Kconfig
+> @@ -264,7 +264,7 @@ config S390
+>  	select HAVE_SETUP_PER_CPU_AREA
+>  	select HAVE_SOFTIRQ_ON_OWN_STACK
+>  	select HAVE_STACKPROTECTOR if CC_HAS_STACKPROTECTOR_GLOBAL
+> -	select HAVE_STATIC_CALL if CFI
+> +	select HAVE_STATIC_CALL
+>  	select HAVE_SYSCALL_TRACEPOINTS
+>  	select HAVE_VIRT_CPU_ACCOUNTING
+>  	select HAVE_VIRT_CPU_ACCOUNTING_IDLE
 
-This would be a good time to rename the asm function to sie() (or sie64a
-if you really want to)
+[Severity: Medium]
+Does selecting HAVE_STATIC_CALL unconditionally add permanent overhead to
+XDP packet processing on s390?
 
-	Steffen
+With CONFIG_HAVE_STATIC_CALL, __BPF_DISPATCHER_CALL() routes XDP through
+a static call initialized to bpf_dispatcher_nop_func().  Because s390
+does not override arch_prepare_bpf_dispatcher(), bpf_dispatcher_update()
+always fails with -ENOTSUPP and never replaces that nop wrapper.
 
+Every packet in bpf_prog_run_xdp() then goes through the static call
+trampoline and bpf_dispatcher_nop_func() before making the same indirect
+bpf_func() call.  On machines without facility 85 this adds an extra
+indirect branch or expoline thunk per packet on non-CFI BPF JIT builds.
+
+[ ... ]
+
+> diff --git a/arch/s390/kernel/static_call.c b/arch/s390/kernel/static_cal=
+l.c
+> index eee3592def7b6..7604ef7905f92 100644
+> --- a/arch/s390/kernel/static_call.c
+> +++ b/arch/s390/kernel/static_call.c
+
+[ ... ]
+
+>  void arch_static_call_transform(void *site, void *tramp, void *func, boo=
+l tail)
+>  {
+> -	struct insn_ril *insn =3D tramp;
+> +	struct insn_ril insn, *lgrl;
+>  	void *literal;
+> +	s32 ri2;
+> =20
+> -	guard(mutex)(&text_mutex);
+> -	literal =3D tramp + insn->ri2 * 2;
+>  	if (!func)
+>  		func =3D __static_call_return0;
+> -	s390_kernel_write(literal, &func, sizeof(func));
+> +	guard(mutex)(&text_mutex);
+> +	if (!cpu_has_seq_insn()) {
+> +		/* lgrl follows brcl nop, its operand locates the literal. */
+> +		lgrl =3D tramp + sizeof(struct insn_ril);
+> +		literal =3D (void *)lgrl + (s64)lgrl->ri2 * 2;
+> +		if (*(void **)literal =3D=3D func)
+> +			return;
+> +		s390_kernel_write(literal, &func, sizeof(func));
+> +	} else {
+> +		/* jg is within an aligned doubleword: atomic update. */
+> +		insn =3D *(struct insn_ril *)tramp;
+> +		ri2 =3D (func - tramp) >> 1;
+> +		if (insn.ri2 =3D=3D ri2)
+> +			return;
+> +		insn.ri2 =3D ri2;
+> +		s390_kernel_write(tramp, &insn, sizeof(insn));
+> +	}
+> +	text_poke_sync();
+
+[Severity: Medium]
+Is text_poke_sync() needed in the !cpu_has_seq_insn() branch, where only
+the .rodata literal is updated?
+
+Without facility 85 no executable instruction is modified, and
+__s390_kernel_write() already runs sync_core() locally after storing the
+8-byte literal.  Remote CPUs only read the literal as a data operand via
+lgrl, so they do not need cross-CPU instruction-fetch serialization.
+
+Falling through to text_poke_sync() broadcasts a synchronous all-CPU IPI
+while holding text_mutex on every static call update, such as enabling
+tracepoints in tracepoint_update_call().  Moving text_poke_sync() into
+the else branch would limit the IPI to jg patching.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211131643.1088=
+58-1-hca@linux.ibm.com?part=3D2
