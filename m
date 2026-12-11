@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998180;
-	b=0usS8UzSK6mLNvOPFVPFYM7Ry8xf5f9k+nUUmUUxrzNfLzizuHE9NpDGF7o5nmSxdPLI
-	 I69bEhHK8PlYQS61Imr+7ZHPyjRbmq/lMdD/s/DeMBuXHs1BjNMDLfCpXMB2Fyjl7vOja
-	 RsTx4yqelfWIKbAJxVQrgiQMnBW8dKkGrY5z2p/z/vydP57ifyrvvhgbxNQ3Q2QicwRqB
-	 JQPCd1gwNrQxQWMnwmwfqd7UnYXXsRhzl4eQiodgJL4tf9vofjlco+IzlIFjfggK/ivG4
-	 qhS1Kkw22dwweTfSw3+X1W7Y2QsWj0VwhUKi7Vr6I5s7zdkykbJktkJ6AyPa3HPulrw==
+	t=1796998346;
+	b=U0YW7P4WlxRt/99dPHrm5PKZGXPD9t/NyR2k4hKTfc68bJ0HjFP+Dbzs4kQx0zUpmvB5
+	 LZOi39i+1aQuiOyAVVfE6GqWKjK+n2mnVB8eJsmp6T7fmZDQEiFbBIGw96I86iqVfaTB4
+	 7tub7T+pWFAeuo1+2MkpHJqlAfRPuQ1Ze1w8+NkjcfKI9qYWpdRW45vjL9lcUZwe5SPKD
+	 HvW2pL0DZqN1HJ/LZDXfPibNc+bucWn4ZLLd9Ib8K7zrPG5Q5/P3hXs3oCeEHa/Nn1I3V
+	 uOHwmsC5VYsOI6mgyJSain3nFZQTViTXid1HAuLOL5chRtbt2dpj9Ky9Dr6Gx8edWJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998180;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+FjHZHtWzKdaTzm56lwD6uuxEuNVPaVEFmW+SRYPhRQ=;
-	b=A7j2CWKD54YZAK1+n+EWG5oSEQiIarTM3s1yXI8Twtvs53dbGA+yQfUlUUoU6W0e2wOn
-	 W/SOa58Dp5CJ0BX0YOf9FStErpIuQB+u+gAqmcjUyeIQ07wM7PbbnxlaBt06XQHtPL5MM
-	 m0VzGX4/IxtQ6ei5WeYKlR9++1sdemewxtZ5Fnv2kKeKlMe61N/6xnz0CKqRSk+eDPgfs
-	 epU97DJu1S+rMGCiq2sN79IOgzoPqQOQ/haBXNneLikFaWJGmvdRtShQRklEg6NjK1iP6
-	 mTKBnLT+lU6N+kXUBLhXvgmITbmpcsVfwImnh2mHxbM+07fW6U/3Hhw8bDdwwwIUacg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998346;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
+	b=L09i8l4VGAwvyTxlqx1B701XrBXb82cfAYGLi3G6GmzsZCN1Va7tYWMl/9fjDGO0Y7tn
+	 OykxJECh7NbGAE0e9sSctf1muc+RVK5PpQF9w8B2aur0NLM+3ufi/shO9JixsfdqKnpTa
+	 mTA2uFW4ex5p4jU1nq1riS3M/KQgj0ipefs7rTI+KMjD8ykSpCeLlvjYV9AIYpwqDdby+
+	 Ajj6tqarDKepKNpYpuc26/qL+/yxGlwi7v3iJU9fuCyqA24IbMBDYDcD4d52dn1f5dgL4
+	 EjkbGWHXw66x/8aPEEUbbzDt4qnT+LMt7h6VhTSbTdwW8FLSNyx7dmHsLhdJRQFgGYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RRUOiPew;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635C5606A68F;
-	Fri, 11 Dec 2026 14:09:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635C5606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
+	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RRUOiPew
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90Feu925470;
-	Fri, 11 Dec 2026 14:09:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=+FjHZHtWzKdaTzm56lwD6uuxEuNVPa
-	VEFmW+SRYPhRQ=; b=RRUOiPewqWUfos2bvPVk3XrdgstLsb4PUsjL6RBLtQIX6O
-	kqHWx735qsN+gibph3e4v8xyJKNQwzuWazCzDMc3zh1zJ591dIT63fuMQ1gzCppU
-	V76PSJPlA+w448+2U5Uc4ceJhBkefU6I+E8pevkSwgIAunyLhaBQP9pQ4yd0Buoi
-	suyj71Pyip38+rqz20Rk5fA94WEHsyDeKF6npXqLi8sLKXtgQIaec/ppqvoIXzs+
-	G19DMBIlwht/AcIbB7023ahaCXRKeW9xIv6c+mFVUMuMou4ep8QZ5ABWVM6ZmrRm
-	BA/2tk7Yrr4SuuMocJiw1E5RzKf9t3DR7MF2G0sg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uu8mg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:09:39 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBDuZmW1361419;
-	Fri, 11 Dec 2026 14:09:38 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuy4um-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:09:38 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBE9b0A25756398
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 14:09:37 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 309055805D;
-	Fri, 11 Dec 2026 14:09:37 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 08D525805A;
-	Fri, 11 Dec 2026 14:09:36 +0000 (GMT)
-Received: from osiris (unknown [9.87.134.173])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 14:09:35 +0000 (GMT)
-Date: Fri, 11 Dec 2026 15:09:33 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH v3 2/2] s390: Use static call trampolines unconditionally
-Message-ID: <20261211140933.9023Ab6-hca@linux.ibm.com>
-References: <20261211131643.108858-1-hca@linux.ibm.com>
- <20261211131643.108858-3-hca@linux.ibm.com>
- <sashiko-outbox-263538@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
+	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998346;
+	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
+	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
+	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
+	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
+	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
+	 LwCtQoc4fDIjQ==
+Date: Fri, 11 Dec 2026 14:12:12 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -93,44 +101,51 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
+Content-Disposition: inline
+In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+X-Cookie: Never trust an operating system.
+
+
+--4qABrX7afTOc4xD7
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-263538@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX+35d92jPzy3k
- AxUSvwpKdejkza/eIvbaDAgoXTgXcWIc02KdNrNTxGunQVyoTDcB8oZXtxOYlhqwgU8BAGQ4NBu
- VvjDQz2WD25BTACdgigPZMSnqMOlSTQpzWHE+XuCnPzJx9BCja0yTK3gVUyrUaPJWfLuW4jxIUx
- cvA7p3zV0H6IrmSGB6ZV3Mpp6INx2rmKGCEbSfm0DyulxCTeuzEGJmsKUdusy657VO4UD7jqyis
- eVpdfl4T4i1O/1BBVdtPlGfLW0cWAmswTGDr2bATjcTWbltrOhQdrnguGAnbWZeKqpY2miqqE5Y
- r+qOEPtENns8OL6XqdKBsXFyr0Sm4oV/tEdsVLzcX2G5wi5eVmSzlZ5QgxBztk//CgeEtmUf2rv
- kft4KLbNwXVY8kFKsTHq1IdQQsEzloDJqjTbIZO5IeTk5uXL6OkEtgh6VfGdSJcgGOYKh/qrqoI
- ieAW+gwm3Q3C5KBNR0A==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1c0423 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=8XssLH8fCXxv22H4g2sA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: wG6lBTVj3WGofZ-nucsQoQbPbF599eAb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX24AcYsZ7xXgv
- HO61kvWe4qb2U0u8SN8+WCgrJRdFWLGblQqLMGKlTTZ9SxgQl1PS1UNTgHpd0G8TQOAHj02VSnB
- P5CUrT3l7FVMT+UH2y0Knpoq9CGTvPs=
-X-Proofpoint-ORIG-GUID: wG6lBTVj3WGofZ-nucsQoQbPbF599eAb
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110055
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 01:40:54PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] s390: unconditional HAVE_STATIC_CALL adds XDP trampoline
->   overhead
-> - [Medium] s390/static_call: unnecessary text_poke_sync() IPI when
->   updating literal
+On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
 
-As written in the coverletter: the first potential issue will not be
-addressed with this series, and the second one is not correct.
+> We have an internal Sashiko instance which lets people talk to it and do
+> a back'n'forth with it until the patches are ready for human review. I'd =
+like
+> to have that for LKML too so that we don't need to pay attention to early
+> submissions, where the silly stuff still needs cleaning up.
+
+This probably varies with the typical contributor profile for each
+subsystem but I do find we often need a design gate early on in the
+process.  You see submitters wasting huge amounts of time polishing
+something that's going in completely the wrong direction which is
+frustrating for all concerned once there is actually human review. =20
+
+I do also see issues with people spending time addressing bogus Sashiko
+stuff, usually understandably so due to lack of familiarity with the
+area in one way or another.  Sometimes it's issues in the "valid but
+nobody cares" bucket (one case was polishing the UI on a debug tool like
+it was and end user tool) and people get reasosnably frustrated.
+
+--4qABrX7afTOc4xD7
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
+h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
+c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
+sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
+oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
+2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
+1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
+=FMFO
+-----END PGP SIGNATURE-----
+
+--4qABrX7afTOc4xD7--
