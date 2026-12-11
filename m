@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017738;
-	b=JRt3x2sefqBGUJK1rFpmM1GOcVnD2we8wky/+Lx7EYHxlvoPVvWGQmoYRNDiiWyK3yzU
-	 qJTo1kMNUPb6bR/ScG+4VPHPDwvtBk/cmdOzl0OxuH5YJN70EtSbcZ2NUdfOZMBfnxpsP
-	 gZn6rU4tZtSwILGt0ixtnKwOJ1T5pHijsX1EpMpZV5rx+jWhax1k07kyyI78KM6yDYgvn
-	 0Ekvljht5xWpOhZ5uQ938zqWA+SFPKh8POjGa5eYmAAsvMgETfrFqhtpUM7uf2Af7yCsd
-	 Zop0mqk3jdf6IK8U69jkBEllqmXf64ZP3XngZISGGQrbnn6P48KUJxqPxV5t8Tf8L+Q==
+	t=1797018827;
+	b=hD8AjuvAV0yzcgobfs+E/nahPOvZk/2ugQIwevovpV/D5E5CRWTcZBAV8SqdQsUx9kVU
+	 VQawT5hRB8W4am99IDP5upRU+b0wv/AufIOJWCoTM2tZNSjtDPboSnhiNkP7gG0ZAe/f6
+	 bYOTkS7IPbiiu77Droa58g0eD3R81oASEvDV8KHfRV+vKHDRCAGxj9KWR6xV4qWK+H1/H
+	 kK9aSiB8Qn9qbidipF4M6a23fGGnsBOLYh3Ob1oUUfG8Rq+MOfFnggDto5RFJyE0ayJvT
+	 8E2U+xnk7yU3O6byrGhT4fxVltDCTMO6IU/DHpKysrva/zRMndNuPR5wEiT3f9HRSpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017738;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Kb0pXxwYQcMxxwiComgW6UQUci74XHe3zEiaRUMfI44=;
-	b=p+N0qfAoELrYVE/5vH77504K913ZLrmjTenVyAYIsbkqRqjlVOj/kKNz+FSYHnmOqPLh
-	 xTZDNZbkqej5rp9VBlpIGn1zYLoA2Vz80J6NxTok2v8tSGq/nxCuPUTRbMQ44iXoSO+Fo
-	 FnkGYpi2cyWWfh7aA/WlQYNl0YL5e6IKH3ql/bYqffLvM+IQ8IcTbxYLzlbZk+nWnqxlr
-	 oep0bg1Q0mJZfvoAwtmEhppfzh8hOCH6mpqi6vzQHhkYWENa/6tdnG+zEDKqSflmAPIi1
-	 vPK6t4Z/OXjizVrxfxwdPSsSF/zq3LozqbdzKwhrWfzXzgtQ4LY8PcXLCzod9T0ftkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018827;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LZ474+YAb6CVqpxqhHAVQ5H+r1XaH4CYfB2EbgtxEig=;
+	b=c7sSlK7tEd1mv+2XwwPLaCOuUkEk0Vj0IABkh8IKy8LQ4am38UU6mUFrV5RSzRXKyK8u
+	 6J7hiZvlZKLyJTU64p4Ph3bonVh14V/5aOIkMY5BlctB4seXTOEx4P4ss6F3aR7V+ZpWY
+	 481hAU/e4TmkxFbJ1Aqp+9+VZgMXTvh0W1etibyR3kF+aMzIvzon+2syXOxotxbDKBeR3
+	 usM+k+1RwYHUlAX4AjGjrml5qYZp0mKi/t0kQoio6q/cclfTqeAecxUMTcQFOBK5aWVqX
+	 jDDi2XB+JtHcQeRy8omhRNZfycyJ+jYgsO31pYtNj+giNVz+Olxr4ctRJAS9iRHNiQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PXKE0G3a;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aasC64MA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A33606A31A;
-	Fri, 11 Dec 2026 19:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A33606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA657606A31A
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 19:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PXKE0G3a
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0G981933842;
-	Fri, 11 Dec 2026 19:35:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=Kb0pXxwYQcMxxwiComgW6UQUci74XH
-	e3zEiaRUMfI44=; b=PXKE0G3aj2JCMc/wrOeaWQM/it2o79fVFOSX/TuSHJ4mVd
-	FHmSsX6LwRbdYTE5moZcqWNS1ZZ+M0SlvBAbk6W9ayY2xpQdkS/63rWmJsec6K1W
-	XHQj3L38UI3D8nrtmrnOJ1pwpAVzJcd4qjJ2fe2PKjlxR2oxB4sCxhji1E+BH4Kb
-	lCVdX4Un8SHkMXqjgfT3aXobOZZzYvwZBWEaCBJe3Edanjsm6mbg3+17P8OICPYu
-	MnRs6yvKcAI0z+3dZkiw5lAD3h++nzOND9SNsyW1IJHJ9pSZU/sULMToz+P4mCqZ
-	+qusY2Glvie0QazPRjSG6ARjGPSjLx2PGQu9XRiQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qw0hv-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:35:08 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4FVN3861770;
-	Fri, 11 Dec 2026 19:35:07 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jg8vb33xh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:35:07 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBJZ5Il3146646
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 19:35:05 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6D8EE58051;
-	Fri, 11 Dec 2026 19:35:05 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E1795805A;
-	Fri, 11 Dec 2026 19:35:02 +0000 (GMT)
-Received: from osiris (unknown [9.111.53.232])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 19:35:02 +0000 (GMT)
-Date: Fri, 11 Dec 2026 20:35:00 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Muchun Song <muchun.song@linux.dev>
-Cc: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Oscar Salvador <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
-        kasan-dev@googlegroups.com, linux-mm@kvack.org,
-        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-Message-ID: <20261211193500.17564Bed-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
- <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aasC64MA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2063A1F01563;
+	Fri, 11 Dec 2026 19:53:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797018827;
+	bh=LZ474+YAb6CVqpxqhHAVQ5H+r1XaH4CYfB2EbgtxEig=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aasC64MA/tCqHJ2IIRFjNNfH27aXAoA/VjtFHFIrhFuVkJx9wt7s1EkN7hVCZwFYz
+	 FtORxsB/EWdNr5N0IVowHmJkxBKObRguq/R8xakIS29ylv42G2snVF5yHT8ttZ7Lz9
+	 U5/lxRJvHFf4isB/UOKvQ6lwUR4DELe2kDtzpOQZF8Hq2pD1URdKsfFoC0lOors4ms
+	 EoLXMSc99War+Zo/9PwNppRCmKMYU95Uf1Y6qGDYCHhlswEu6rMMGrAYb1SLHL3ire
+	 Uia1CppDQMw09VzeZJsE2x1FDKCRq/IzKUt8F2J9uLJd4kJK9ns9vQ2YNy11E55Fg+
+	 ZDBGDznvxNIpA==
+Message-ID: <sashiko-outbox-264467@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/7] s390/vfio-ap: Hold a private NIB page reference
+ when a reset is unconfirmed
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261211183954.526982-5-jjherne@linux.ibm.com>
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-5-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -105,82 +62,171 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: CQCtdeWXNGtbWBsoaMgO9dYR-tov2llo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX2OVI6yuOS54w
- f1TwTSNN4dZBxcedxuCXQTKyoN/27rl4YaFZlXT0FWkbNKl69BFajBW9okjR3Uj5WPGVwsZgNKp
- /N5gWBQ2givb1dDpNtI0kGhc+jFvPJyxWkcrMLxpd/cU5trrhJWmR8In3c1Ib5kb8Yq2amyCygi
- aZ3q9WpF3bjWacv1vx0ciWjI43lpZoEgc5lmArwKp8CFg5q/4lofCica/8KZucWyux+mN8SrfQj
- rOSwLOM21nlOT4gjS74+295Gqg+zObhS/YJ+hjlFMAEsmE72JKYAdYMN1bL2jp25QBd0Iv4n7xJ
- a91BIltNAGiHHsVQn03d8Gn0XfH2AMz3sLm6iquKIJwPJuFq1qXdNJGFSaLrAd4ViDs5f4gp3AH
- DmU5xFXbJ/yzfxcKQcdaHY4Le7CQqEr56Z4jfmFr+TE1aBswlkdkljAEsQ2Xtje4k3vLrZy4Chp
- H0gBXUmpDwCzGMkVDDA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX8KMSs0pNypy/
- B1S+8spuuZzo+dEsniO+enVdGgde8HZA4Wt7o6aNQYQzljkOaaGdxgX+wbAi862uQogp/03aeQw
- RuD6eyBJT+ye6xWHg13bpAd5u7791eg=
-X-Proofpoint-GUID: CQCtdeWXNGtbWBsoaMgO9dYR-tov2llo
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c506c cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=0wNg0oAOgrxNKFKyFL0A:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110077
+Date: Fri, 11 Dec 2026 19:53:46 +0000
 
-On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
-> > On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
-> >> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
-> >> mm selftests. Everything seems to work as expected.
-> >> /sys/kernel/debug/kernel_page_tables also shows the expected 4k vmemmap
-> >> mappings.
-> > 
-> > I performed similar tests:
-> > 
-> > - 1M run-time all mm selftests (HVO enabled & disabled)
-> > - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for this
-> 
-> Thanks for your testing.
-> 
-> > 
-> > All passed now, with the exception that I'm getting this new WARNING
-> > even when HVO is disabled. It doesn't happen on mm-new w/o this series.
-> 
-> The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
-> population").
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] s390/vfio-ap: unbounded folio leak via VFIO_DEVICE_RESET and
+  unmap_iova()
+- [Medium] s390/vfio-ap: apq_reset_check() ignores retried ap_zapq()
+  error codes
+- [Medium] s390/vfio-ap: get_page() in vfio_ap_leak_aqic_resources()
+  drops FOLL_PIN
+- [Medium] s390/vfio-ap: vfio_ap_leak_aqic_resources() leaves GISA
+  sie_page2 unprotected
+- [Low] s390/vfio-ap: get_page() called on unrefcounted PageReserved
+  page
+--
 
-...
+commit a120298ab698642cc6706f04577a05f0544877b1
+Author: Jason J. Herne <jjherne@linux.ibm.com>
 
-> It is unrelated to HVO, which is why it also shows up with HVO
-> disabled.
-> 
-> Minimal fix is to restore the check in vmemmap_populate():
-> 
-> int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
->                                struct vmem_altmap *altmap)
-> {
-> +       /* The vmemmap area ends below the absolute lowcore. */
-> +       if (WARN_ON_ONCE(end > __abs_lowcore))
-> +               return -EINVAL;
-> +
-> 
-> This keeps populate and free in sync and restores the previous
-> behavior (the out-of-range chunk is rejected at memremap time).
-> 
-> Please note that this will still trigger a warning, now at memremap
-> time instead of memunmap time.
+s390/vfio-ap: Hold a private NIB page reference when a reset is unconfirmed
 
-I believe this needs to be revisited when I'm back from vacation -
-initially I though this would be just a trivial patch set, but.. :)
+This commit takes a private reference on the NIB page before unpinning it
+from VFIO whenever a queue reset or DMA-unmap IRQ disable cannot be
+confirmed, so VFIO can complete unmaps while the page stays out of reuse.
+It also keeps the VFIO pin when a guest-initiated PQAP(AQIC) disable cannot
+be confirmed so the guest can retry without leaking host memory.
 
-Thanks a lot to both of you for helping.
-This is highly appreciated!
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio=
+_ap_ops.c
+> index 14c2d630d5930..bd0c6fe686c6e 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+
+[ ... ]
+
+> @@ -286,28 +290,61 @@ static void vfio_ap_free_aqic_resources(struct vfio=
+_ap_queue *q)
+
+[ ... ]
+
+> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
+> +{
+> +	if (q->saved_page) {
+> +		pr_warn_ratelimited("vfio_ap: APQN %02x.%04x: leaking NIB page to prev=
+ent reuse while the queue may still write to it\n",
+> +				    AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
+> +		get_page(q->saved_page);
+> +		q->saved_page =3D NULL;
+> +	}
+
+[Severity: Medium]
+Does taking a plain folio reference with get_page() lose FOLL_PIN protection
+once vfio_unpin_pages() runs?
+
+get_page() only increments the folio refcount and leaves the DMA pin count
+unchanged, so folio_maybe_dma_pinned() becomes false after VFIO drops its
+pin even though the AP queue may still write to the NIB page.  Under reclaim
+on file-backed guest memory, shrink_folio_list() then bypasses its
+folio_maybe_dma_pinned() check and calls filemap_release_folio() before
+__remove_mapping() checks the refcount, stripping filesystem metadata from a
+hardware-writable folio.  Anonymous memory similarly loses DMA COW
+protection on fork() and UFFDIO_MOVE protection.
+
+Calling folio_add_pins() (guarded by folio_maybe_dma_pinned()) before
+vfio_ap_free_aqic_resources() would keep FOLL_PIN active across the unpin.
+
+[Severity: Low]
+Can get_page(q->saved_page) run on a zero-refcount PageReserved page under
+legacy VFIO type1?
+
+For a VM_PFNMAP PageReserved mapping (such as s390 dcssblk FS-DAX pages
+mapped via /dev/mem when CONFIG_STRICT_DEVMEM=3Dn), vfio_iommu_type1_pin_pa=
+ges()
+returns pfn_to_page(phys_pfn) without taking a folio reference while the
+idle FS-DAX page has _refcount =3D=3D 0.  get_page() -> folio_get() then hi=
+ts
+VM_WARN_ON_FOLIO(folio_ref_count(folio) <=3D 0, folio) and leaves _refcount
+stuck at 1, tripping later DAX warnings and leaving dax_busy_page()
+permanently true.
+
+Guarding the pin/refcount with !PageReserved(q->saved_page) or
+folio_maybe_dma_pinned() avoids touching unrefcounted reserved pages.
+
+> +	vfio_ap_free_aqic_resources(q);
+> +}
+
+[Severity: Medium]
+Does vfio_ap_leak_aqic_resources() leave the GISA page unprotected after VM
+teardown?
+
+vfio_ap_irq_enable() programs the queue with both h_nib and
+virt_to_phys(gisa) >> 4, where gisa lives inside kvm->arch.sie_page2.
+vfio_ap_leak_aqic_resources() only holds a reference on the NIB page and
+then unregisters the GISC and unpins from VFIO, allowing VM destruction to
+proceed and kvm_arch_destroy_vm() to kfree(kvm->arch.sie_page2).
+
+If the unreset queue later delivers an interrupt after sie_page2 is
+reallocated from slab, hardware or millicode can overwrite the reused page
+and, if linked onto gib->alert_list_origin, cause process_gib_alert_list()
+to dereference a wild struct kvm pointer.  Because sie_page2 is slab memory,
+get_page() cannot be used on it directly.
+
+[ ... ]
+
+> @@ -1874,7 +1921,7 @@ static void unmap_iova(struct ap_matrix_mdev *matri=
+x_mdev, u64 iova, u64 length)
+> =20
+>  	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
+>  		if (q->saved_iova >=3D iova && q->saved_iova < iova + length)
+> -			vfio_ap_irq_disable(q);
+> +			vfio_ap_irq_disable(q, true);
+>  	}
+>  }
+
+[Severity: High]
+Can unprivileged VFIO userspace still leak unbounded host memory and bypass
+RLIMIT_MEMLOCK via VFIO_IOMMU_UNMAP_DMA and VFIO_DEVICE_RESET?
+
+vfio_ap_leak_aqic_resources() takes a permanent reference on the whole
+backing folio (including 1MB or 2GB huge pages) and immediately calls
+vfio_unpin_pages(), which refunds RLIMIT_MEMLOCK in
+vfio_unpin_page_external().  Because KVM only intercepts PQAP(AQIC) and not
+PQAP(RAPQ) or PQAP(ZAPQ), a guest vCPU can keep the queue busy or resetting
+across the ~100ms retry window in unmap_iova() -> vfio_ap_irq_disable(q,
+true), or across the 2-second timeout in apq_reset_check() during
+VFIO_DEVICE_RESET.
+
+Neither path clears the queue from shadow_apcb or the guest APCB, so a
+non-root VMM can map a new folio, re-enable AQIC, and repeat until host RAM
+is exhausted.  While earlier discussion noted this as deferred to follow-up
+work, both paths remain reachable without elevated capabilities, and
+VFIO_DEVICE_RESET is not subject to the VFIO DMA-unmap unpin requirement.
+
+[ ... ]
+
+> @@ -2009,22 +2057,23 @@ static void apq_reset_check(struct work_struct *r=
+eset_work)
+>  		    q->reset_status.response_code !=3D AP_RESPONSE_STATE_CHANGE_IN_PRO=
+GRESS) {
+>  			/* Tapq rc is 0, and the last zapq was accepted. */
+>  			memcpy(&q->reset_status, &status, sizeof(status));
+> -			if (q->saved_isc !=3D VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> +			vfio_ap_free_aqic_resources(q);
+>  			return;
+>  		}
+
+[Severity: Medium]
+Can apq_reset_check() treat a failing or unrecognized response from a
+retried ap_zapq() as a completed reset?
+
+Unlike vfio_ap_mdev_reset_queue(), the retried ap_zapq() at the end of
+apq_reset_check() stores status into q->reset_status without checking
+status.response_code.  If that retried ap_zapq() returns an unrecognized or
+non-retryable error code and the next ap_tapq() returns AP_RESPONSE_NORMAL,
+the negative exclusions above pass.
+
+apq_reset_check() then overwrites q->reset_status with AP_RESPONSE_NORMAL,
+making an unreset queue passable to a later guest, and calls
+vfio_ap_free_aqic_resources(q) instead of vfio_ap_leak_aqic_resources(q),
+unpinning the NIB page while the queue may still write to it.  Validating
+the retried ap_zapq() response code as in vfio_ap_mdev_reset_queue() and
+requiring q->reset_status.response_code =3D=3D AP_RESPONSE_NORMAL here would
+close this gap.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211183954.5269=
+82-1-jjherne@linux.ibm.com?part=3D4
