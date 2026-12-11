@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016049;
-	b=GYnxyHq+ECk0YKFQTsajTu2zVlWStRBcwbB4GeJRakZ/oh5MYg5OTYUbckDaeo/d83dP
-	 VKTPDf/2OI+DgUrDJ45Wq5yoKrqNcBP22FKPPDqDLNDLTDPowfvL0r5vtFrb1h0LZBga+
-	 nnJ5nwV/enWZMDilZr16B2RACt8YR8Bt77ePKBCaS3LyScdeJxlHfxqiJ7ILDZrSeFa87
-	 PYY02Q+02uk9BlPmv12stqSzYYw7OI3EAzwM+1krwMW2F9//tVjpMW5YCQdTiH7DgP476
-	 eG7b+C/XsdRJ6RgRyfMncry4vjTz/Xo+5yOVZq+vmqR9Mb0i8vjJwaEUbTLyDfBaNpQ==
+	t=1797017279;
+	b=eOJLAMdH8T+JtX738346pXfpak25eoUrl17V067vGauDttDTfgvGHX5VWinflmWNoyMp
+	 ZTUCQf9fNbmgVtBT2ZkyK8U37jFpHkZ7ag4zIvK/yBaWGw+WGPxnyh3bSJiGn5uXb+etK
+	 yt9FZBEGx5NAGpvxR3+Q4b5arYDG18aF6Vyv+9eYZu8qAE98wkE3NX53jx11Y7eImjWDt
+	 ZfcIDxJpIn/E5HsahXiHmWsAbIhUGhekEEOIs7lhIw7gtobhyUh5eKTflblyn1D7F95Cw
+	 U0h1a1ku0nKslb8s6LpzdzcRYiPD5irUcb6ltxLIId6+ckpOuRFLRG027dJhyI+wlJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016049;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=;
-	b=ro7JDIMZzkN1WOeE9Ho5OLeYOgPHkxQr7l1rICUrOfennRdnEjVj9t5DhdV+zL98u/sj
-	 FgNnqwFgtYDeIfz47Y/EgwDcO+vb/ujwAnfGEt1TkqfoF8luoHS0MDqXaKvnrV2T0XSUy
-	 LDJfDtY9+BzoqALw0yZmZ2MwH8xdA8jkaMEscNRNTXDMK6mYq9lB2Mng+B7iwDBoiE3A1
-	 NISsgUKmqGb28Om7N+v5AsMeHdq1NqI9UU2+W+Pbta45jexY6i94gz5BmI05c1iJQ79Aj
-	 SWLHnMYB68qRnUltNh8z1Hy7V5drf7TsFLe0b0J4QC/et+CcreRO0nrgr/a7CoyufVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=cRTOA67JXfXqZ817EZAccqNjPIZ2sSSB/mzfTvYUA9o=;
+	b=Gl4STOet2ex2+fJ9P6U+I71vIBAMSAuVMLjFNZjw7hlJip19pptmQd1ViixC8ZC9r3ti
+	 qMQzB7QpIUEpUblpQin6j+GEZt+fA1jRKBfhp+SaZ52cBg+OD12wrsHMIzmMVW6romGBA
+	 M2y+0JOUlP0fiU4DU1Tvz3SaYt2/5PO+SajCYUqfE0iZxDljmpBGQpcf1SflZt+pzYdFV
+	 jOWZq0ckYgXG4HjBUPUurBV3cYvQZvNCGgUwgnfssVc65Unoxq3hpXFk1TvoSJWgDiLPa
+	 XjJSDTe8YDuBStuO2dVERmBruvLUDy5hpRmBjWTPPdKdU1FJcoKtZtWcqy6dVm3GlzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37C0606A31A;
-	Fri, 11 Dec 2026 19:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D37C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pe4VLbgG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E213E606A325;
+	Fri, 11 Dec 2026 19:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E213E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 92D82A8893;
-	Fri, 11 Dec 2026 19:07:26 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 5D9F718;
-	Fri, 11 Dec 2026 19:07:06 +0000 (UTC)
-Date: Fri, 11 Dec 2026 14:07:04 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
- <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
- <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
- <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211140704.755b7980@gandalf.local.home>
-In-Reply-To: <axw2Y8yWLYpODdz-@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-	<20261209203133.6942f991@robin>
-	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-	<20261210092313.78d1a4a0@gandalf.local.home>
-	<axq_lF4hftlq50IK@gremlin>
-	<20261211114524.5ce24fe2@gandalf.local.home>
-	<axw2Y8yWLYpODdz-@gremlin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pe4VLbgG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3111D15A1;
+	Fri, 11 Dec 2026 11:27:54 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 196B13F9AB;
+	Fri, 11 Dec 2026 11:27:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797017276; bh=dBDbWGySWxVnFvMDsfnlDkOMR6hJ+RCe5DsEVJDs0VY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pe4VLbgGGbKHuntro1K4qWtZPvNdxwz2iNBXmz2HHnoZ81rn9Y1W+ed8jm2kgkCQR
+	 EnxmJIU5pwN0EjzR3NgfJdA1whnxFUXWfvQzONwwtdOKABEpPxp6tgcqm4ENO5N58m
+	 7ZuruC2i1byFTfPAFKhvedMRXBwhjd8Ycoi9vICw=
+Message-ID: <d7f271af-be7b-4925-8249-304aa9497637@arm.com>
+Date: Fri, 11 Dec 2026 19:27:51 +0000
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -96,55 +53,169 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+ <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+ <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 5D9F718
-X-Stat-Signature: squz6719pzgj1u3pqa4xjkam5j91bzcf
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+0fGlMXllk5FM2E1NuNzdbQ2Nn2uxi9Ec=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=; b=Jwl4BPB7tey2/9tEPttqPN5yWyiBepJvtdpgwctqaYQ7vSWGvhYgWyoUHKcBM+xh4P0YDWgvUo63IShpH3skMTmkwScGlH5svl2qChjpBWNkyDLkUoZdCkMo3kn0QfKjDOIAhd1628f0MuGmqO/sZyIM/2c52J8toTbpDBwwzZQ=
-X-HE-Tag: 1797016026-25317
-X-HE-Meta: U2FsdGVkX19gg7caFpWiDwEH1V8yn1RU7vHh6umHvunRRRVh5tQJC+r0BKBlhge6rq4kxErsg3aaI8uKnPzC6Cug2H92m57J0C9aa91j8rDjGoG0I0Gua8VDI423yDPfdV/gZ/nuxaRQ2izLpfjvblharhJ5/Agh1oT2E4EtVe1ilM7sfQ1E4rbRBdIukhdxSNR++V/KBZfkH6FzF/Xd3ocsmfFqrgbX0NoAI7a1ulSXmFEbjcNyZ3nHklUGLdH+GLoVXAHLxdTuJxJ5e5ULQW9nMEyH3y/acsHLl5GV9zd+zo619h7BcFAOa/VxCEU0qN0ESzRy7eqNI5hDQnL+TetR2QGm8qYd
 
-On Fri, 11 Dec 2026 18:19:26 +0000
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-
-> > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> > been a very good reviewer on those. Because what happens is that the bug
-> > fix being sent to me can cause another bug, and Sashiko usually catches
-> > that.  
+On 11/12/2026 1:53 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 18:24, Robin Murphy wrote:
+>> On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+>>> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>>>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>>>> drivers install an iommu_mm object in an mm for such devices.
+>>>>
+>>>> Why? The first paragraph has just gone to pains to explain that whatever
+>>>> this is neither needs nor can even use a PASID, so why on Earth do we
+>>>> now need to do all this hackery to set up fake SVA just to allocate a
+>>>> fake PASID to then not use?
+>>>
+>>> The idea is that st64bv0 can only safely be enabled in a process that
+>>> has a valid PASID, because the same process can in theory use another
+>>> device over PCIe that does use the SMMU PASID feature.
+>>
+>> But why? Sure SVA (currently) depends on PASIDs, and it is logical that
+>> using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to
+>> hold the one true PASID for the process, but what exactly is "unsafe"
+>> about using ST64BV0 in a process with _no_ SVA attachment, with
+>> ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
 > 
-> Yeah that might explain some of the difference in experience
-> here. Obviously get plenty of those too in mm, but also feature series as
-> well.
-
-mm is also a much bigger subsystem than tracing is so I can imagine you see
-a lot more crap than I do. I've been very lucky as it's basically 3 to 1
-signal to noise for me with the AI patches. The bugs they find are
-legitimate bugs. That's probably because there's a lot of rarely used
-tracing features that have a lot of bugs in them when used excessively.
-Specifically the histogram and synthetic events (which really need a full
-rewrite, and I may even use AI to do that! ;-)
-
-I usually send Linus fixes in two or maybe three release candidates. Now I'm
-sending a list of fixes *every* rc release! That has never been the case
-before.
-
-It does make my workload higher, but I actually like the fact that bugs are
-being fixed. Even if they are for rarely used features. I'm working on making
-them more known and using them more.
-
-
-> > Please take some time off and relax. You deserve it. It really sounds like
-> > this is taking a toll on you and I do care about how *you* feel.  
+> It's not necessarily unsafe, but it requires the architecture code to
+> know about it when enabling st64bv0 for a process.
 > 
-> Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-> irate, but at the schloppers more than anything/anybody else...
+> There is a risk in enabling st64bv0 without a valid PASID if a
+> combination of things happen:
+> 
+>   - One driver provides user access to an MMIO area for use with
+>     st64bv0 without a PASID
+>   - A second driver provides access to another MMIO area on st64bv0/DMWr
+>     capable hardware that requires a PASID but the driver does not
+>     allocate a PASID or enable SVA.
+>   - A malicious userspace process manages to get access to both devices
+>   - The contents of the ACCDATA_EL1 are interpreted by the IOMMU
+>     as valid and allow the device to access physical memory somewhere
+> 
+> You can argue that this would be a bug in the device driver, in the
+> device, or in the iommu implementation.
+> 
+> The way I implemented it should at least avoid that specific attack
+> vector even when those bugs exist, by ensuring that any device that
+> accepts st64bv0 transactions can only go back to the address space
+> of the process it was called from.
 
-Hey no problem, I fully understand your frustration.
+Which is why I suggested defaulting ACCDATA to 0 would be a pretty good 
+first choice (to be fair I probably shouldn't have brought the ASID 
+thing up at all). PASID 0 is conveniently already considered invalid by 
+the SVA layer and never used (due to common architecture limitations 
+that are unlikely to disappear). The way we configure any real Arm SMMU, 
+if a device sends a transaction with PASID 0 it would always be aborted 
+without ever getting anywhere near a translation process.
 
-BTW, completely off topic, but I did order your book and received the
-digital copy of it, but when am I supposed to get the hard copy?
+But in general it's also pretty hard to reconcile "driver does not 
+allocate a PASID" with "[PASID is] interpreted by the IOMMU as valid" - 
+you would need an extra step where the driver which exposes a 
+(completely unusable) PASID-dependent command interface for which it has 
+neither allocated a PASID nor arranged appropriate configuration of 
+ACCDATA, has _also_ actually allocated and enabled a valid PASID on the 
+same device for yet another non-SVA (or at least more-privileged 
+process) context B, whose value is lucky enough to match the ACCDATA of 
+process A. That's more than a "bug" in my eyes - it would seem to need 
+conscious effort to design a driver usage model so implausibly bad to 
+even have scope for such security weaknesses.
 
--- Steve
+Also beware that non-global PASIDs for non-SVA (or even just 
+non-ENQCMD/ST64BV0, e.g. [1]) usage are another thing of interest, so 
+whatever might be mitigated by reserving global PASIDs today might not 
+last long anyway.
+
+>>>> The code appears to imply quite the opposite of that, since it
+>>>> apparently allocates the fake PASID from a range many orders of
+>>>> magnitude larger than the largest real PASID could be (in PCIe at
+>>>> least), and that's before we even consider that devices may not even
+>>>> support that much. Thus if anything it appears to have the maximum
+>>>> possible likelihood of _not_ being usable by "any other device".
+>>>>
+>>>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>>>> explained properly.
+>>>
+>>> The allocation should normally get a small number that would work
+>>> for any type of IOMMU (or none). Unless I intentionally pick
+>>> the IOMMU_NO_PASID case, any limit would be artificial, though
+>>> maybe limiting it to a 20 bit number would make sense since that
+>>> is the largest that any PCI device can do.
+>>
+>> Sure, but "should normally" is still a long way from an unequivocal
+>> "can" - all it takes is for someone to tweak the IDA internals if it's
+>> found that some other kind of allocation pattern works even better ;)
+> 
+> This is a problem we already have if there are multiple PASID capable
+> devices that can be mapped into the same process but support a different
+> number of PASIDs. If the first one gets a PASID that is out of range
+> of the second one, iommu_sva_bind_device() fails with -EOVERFLOW.
+> 
+> I also realized that a malicious user may be able to deplete
+> the available PASIDs by creating a lot of processes and have
+> each one go through iommu_sva_bind_device().
+
+Sure, I'm not suggesting SVA doesn't already have issues, just pointing 
+out that the implication that this fake-SVA scheme could somehow be 
+immune to them clearly cannot be true.
+
+>> I'll also point out that "SVA without PASID" is an actual use-case of
+>> interest for IOMMUs (i.e. just attaching an SVA domain as the whole
+>> device's regular iommu_domain), so in general we don't really want to
+>> conflate that with a different "not-SVA without IOMMU" notion either.
+> 
+> Makes sense, though "SVA without PASID" is also barely "SVA" depending
+> on your definition if that is independent of CONFIG_IOMMU_SVA.
+
+It would still very much be CONFIG_IOMMU_SVA, with all of the same fault 
+handling machinery etc., the only difference is that at the IOMMU driver 
+level we'd be installing the process pagetable directly as the IOMMU 
+context for that device, rather than via a PASID table, which at the API 
+level looks like regular iommu_attach_device(sva_domain), as opposed to 
+iommu_attach_device_pasid() which is all that iommu_sva_bind_device() 
+can do right now.
+
+> Any suggestions for what you would call a device that uses st64bv0
+> to access a process address space without an IOMMU and needs the
+> instruction to be enabled? I can try to come up with a different
+> interface for enabling that, but it seems that the naming is the
+> hardest part here.
+
+Yeah, I'm rarely great at naming either, especially at this time on a 
+Friday... but it seems fairly clear that if we have known interest in 
+SVA-without-ENQCMD/ST64BV0, and now also ENQCMD/ST64BV0-without-SVA (or 
+indeed actual PASIDs), then the first step is probably making those two 
+things a bit more orthogonal. And I guess a catchy name for "the ability 
+for userspace to use the ENQCMD/ST64BV0 instruction at all as a 60-byte 
+store", as distinct from "the need for programming 
+IA32_PASID/ACCDATA_EL1 to virtualise a real PASID".
+
+Cheers,
+Robin.
+
+[1] 
+https://lore.kernel.org/all/20260520150743.727106-1-joonwonkang@google.com/ 
+- I'm sure the topic has come up a couple of times before that as well, 
+but I don't feel like digging through archives.
+
