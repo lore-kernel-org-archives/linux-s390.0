@@ -1,104 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994757;
-	b=UuDMRInXHuxc8KS7X/h0ow0MfVpCOiq9Ipgi0NquyfiQN7yXH3D+adlKVnG9/9Ng57E/
-	 mPPSSM0YgPxzSBxEqq9V3ccIYSJbkZTfA3OtSXl4yR0aKrA8VhSQ4cv2Ht52mS6M17DjJ
-	 972UyC/d1aSydDOIJVC9C6sv4GCcdcCAttQngt7C8AyPW+xjdvzqL0fiASwCw2Au6iodT
-	 iKXOK73XAguZYneCdAxRxJvR+jqIdR2ZF0EsnjoSzCDxgO7odQ6YyuqNF8zpqkEuHGrnp
-	 S9Q4NmjJ3Yn69U/We72/25swPqyJXcdCLhreAS2jRUjC6dd5jK0GFutCxVrscYHGV+w==
+	t=1796995009;
+	b=qgLS48moO74JQ4pMC2XigyOOlyoOobJXLHRwEoXJ78KraWX2whSes/Wq7CoYIquYIkX/
+	 dofRKaYt87wIUcElnNFdIszgfAE4/dgzeV6/KehVk+cDbGcj3z5Qox+OrdwVe4cfvJpBc
+	 NCVp7TUd+7V5cF28VqVodSpx/8IyNW2s7G3wbnbzEkSBSVm0zDSxsVwlqwJQsMbe/dpdc
+	 ITLiFlsTyIkI357K572RzWfIAA8fIcwIPokp8AxEI9FYJMFoW7py4XEsrOXPgYQVi5Dua
+	 0Y1LsXLLaLxowhYL66rzNVbKGZ5tqKo35j8lJ60PwDhOj5ZYw9MHAmvFcP5x6IbkFCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995009;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=B/gR5fLC+4FYJaGdil6CKho/NiQREbzuNL8MzNqgnIM=;
-	b=sCO8dwq5/fQUmMx4zE8DT5sF8tmx7Z3Wt12AnF97pns5pxFqTDkOixmZCW4CFmxNMUF4
-	 ULlxazeoPWwCg5GTAyZy7BKR6/bym21MWJEoVCV5q73zbXAFZPSBOdcBw5nWmIoh8ynqs
-	 cmq9LCSRlmYAK1c2QLW0Bhot5x4ye3jWZqBnnbn5uJ+vz6Xw/zgObGq2m+6MiQJAZk3O+
-	 egviyjDTaal/NC3AxQiYiHjVMiZylM1MKiB98n+etJzegICN3MRh7M9vlGgVl/tL7uezi
-	 kwgGKcEYlv+gYmhacsLTLa/RmjHMdHa4VmJuv1BmLPpllC+m3YCm4lXEdDNKxPVCjcA==
+	bh=IcOAlAcTDg6yWVoFSnjjq72DMjLIQ0Ucq1bE3igTfZk=;
+	b=RwFBMaaClpmVgLrKi/Qw95JjPJxCewqhc6lcJpynorUuFwsX0ckM8OYYcSIpc9dUHkH4
+	 zYbj9PXSp6QA+xwBt/kE6NV2XxZqLCvrIeRjMgyvzXNoT4fSmFE6FxSe5kRkz9dY2nFEB
+	 C8V3wDZtWGsAwtQQ2xZCrp1s4pS1rHX5qPHzkpe8YdlMp1ttBBt2ZRLfWMaaEeBGf3Dqw
+	 u0iAvwBwUZjS/S4oN5Lc7pJKk16IIYn4vgAhfQh0ltKzSWpFcCkIJAtNqC/UGpGor2xlU
+	 R2kQA1Al84py7zuCl/ohRlP6FbfBXO5fMk4Izsp/npGymFc26GjZipLXNsU62aQrkcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mLr7vS+D;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CRgWDdd0;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6809F606A338;
-	Fri, 11 Dec 2026 13:12:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6809F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE2C606A31A
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE2C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mLr7vS+D
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90CBv925658;
-	Fri, 11 Dec 2026 13:11:08 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CRgWDdd0
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90JcI3856680
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:16:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=B/gR5fLC+4FYJaGdil6CKho/NiQREb
-	zuNL8MzNqgnIM=; b=mLr7vS+DL1kvQGH1MLOtwL1oO/9llvr1d9FfFBXZu73t0i
-	vl0ZSzQESV5jJ48hxm1qmiuSR5t7/MUV8LlJMWMT5lqwMzr7w7cVwLz3QxTkSiNc
-	KWGtkBss+6Ldr5wUsg+cRajPzIENwva90jk2XHrJAeFN884+pN+l6z+SraDWXehw
-	aUpE3XiBWoL1iRtQoQrb6yzyKjSSL/ycFdLq+zl2jYaH7x5rwvUEW+NpMf/7VA+D
-	KnzZAjgBgMH0G7iSkIu2tNr2bza9FDygjLWzeEaHshAwYdiBlyJTo2yYai1C2vnu
-	/9IHzzOTVdTRtaVWhACnkjJJ065StbNg433oURFQ==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4f4k6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:11:07 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nY7E147300;
-	Fri, 11 Dec 2026 13:11:06 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxndvg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:11:06 +0000 (GMT)
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=IcOAlAcTDg6yWVoFSnjjq72DMjLIQ0Ucq1bE3igTf
+	Zk=; b=CRgWDdd0Q2ls7G0tYKomvBgz4Dy+O6Q6oXFySgm5WB7AsyMWw+H8nFjVk
+	Hz2APUns8imtR4H32YDHN/QE5Fef1xi1JKEjOBuU1nzb4zdAqeeYFNrBMUjDn8pv
+	uvztD7I22IS9hXoVJYLaUMTmDXFaoWYmh3x7MCnXSmWiMtV4DJKmrRedCbEx5HHr
+	8ZRLe8z8ishgS2lDytL24Ju3E2j/2daMZMAlvtg24QgD4h3k3M/V/DJt9TxlOZeB
+	836+Rbl3KXvCrO2ygPIUIGg2rYT2CGEto93EzRpA6wJQwuH+4OosUD621J0U3Z0c
+	CItuIfSeMsJaarDyP2FQGi3kvrhzw==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy83uh9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:16:47 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nIVm3318956
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:16:46 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jg8vb1sp8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Fri, 11 Dec 2026 13:16:46 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBDB5ME18678482
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBDGjXk6881820
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 13:11:05 GMT
+	Fri, 11 Dec 2026 13:16:45 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 53B0658057;
-	Fri, 11 Dec 2026 13:11:05 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id A35BB5805D;
+	Fri, 11 Dec 2026 13:16:45 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8419C58062;
-	Fri, 11 Dec 2026 13:10:59 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.68.17.117])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 13:10:59 +0000 (GMT)
-Date: Fri, 11 Dec 2026 14:10:57 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>,
-        Baolin Wang <baolin.wang@linux.alibaba.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
-        Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
-        Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
-        Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-        Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
-        Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
-        Kyle Zeng <kylebot@openai.com>,
-        Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-        linux-s390@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v3 05/10] s390/mm: always clear _SEGMENT_ENTRY_READ in
- pmdp_invalidate()
-Message-ID: <2f6b4d86-7ae8-49f4-92b8-350e8b5a144e-agordeev@linux.ibm.com>
-References: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com>
- <20261207-anon_vma_uaf_fix-v3-5-1f2bc85c5583@nvidia.com>
+	by IMSVA (Postfix) with ESMTP id 9C70F58059;
+	Fri, 11 Dec 2026 13:16:44 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 11 Dec 2026 13:16:44 +0000 (GMT)
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Ilya Leoshkevich <iii@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org
+Subject: [PATCH v3 0/2] s390: Use static call trampolines unconditionally
+Date: Fri, 11 Dec 2026 14:16:41 +0100
+Message-ID: <20261211131643.108858-1-hca@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -108,99 +91,117 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-anon_vma_uaf_fix-v3-5-1f2bc85c5583@nvidia.com>
+Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX/X0kIP4VkiX1
- GiSG6wBm9SRd6L7ReWrPfYtR9trBnAGFDCWdWeGmxRTTBSFawZzlIcodyWHGPckuu2UT7bAUa6N
- Jnm9UeYcgESAqE73R85SHudx9Z9itW9A4tVfnIfnAorbhSUAVb0bTw7ywpkYAwJGzyZWSeweS9B
- ZspbM8Ls7sH+o5496hmCsXbVlgKy+f4wmGrzAz0ATyxRlJDuwVWRVF2lHa6oikQiabQoXtHToyZ
- QC1/WJXVe/nz1eu3+v/Rw6xC3Lj0YZZZS1xEHd/tAWaC03JqTNG9WsCGfShizgaKUBQvce5/ITw
- na2lFITHAjzgw3M8C0HaJA9OTDaWkr5Wbc60bA7O53WbCvPgTOygcdvP2XH7e+l540ZDKe48++d
- Nq2oJijwy2/l1Pd4ZaD6uf291mQ4nLyhc1+U334aC0BD7ybPfMmp5HJCVzMvP9S22rG0urYSZqn
- p3i/ypkLDMn25RE2Acg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXyRQ/+rMYhSOA
- tYTo4Nm5DUQ6eLfNPN/IVkDU2PbHnPMs9WTphY4OSt64AkjLVFYfFxq9zfArrD1eCmbzDZhrH4O
- RaY8fWzZarBiL7nbqbDMIja8X3yoH+I=
-X-Proofpoint-GUID: V-g1aAOWwOy21T5ihSA2AKgRAvO1QDb5
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1bf66b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=Ikd4Dj_1AAAA:8 a=20KFwNOVAAAA:8 a=VwQbUJbxAAAA:8 a=lPEmKpTIdCjOw--0eMcA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: gzIukcAguuKqeoX4eIiVUqoJKfl7N33G
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXwyZuikpMMIPU
+ aQ6VoYXOdSAM+uw5yxbtkU1JmTvULkXT1vM2NltIojSRSqIrFegJ74lH2SHk6Iu5p2cqmWGn182
+ tMPSFavi66G+S26cVCul1ZradeCPpewgEnFjXktQjBx2hJD2MpC93VRuahz5hAiU1d6KNnCruRb
+ BP2e0ahiO1tSa0ZBnDXho76OiupS//8S4/75Dd+XIcDgrJSRlgaIxMc6XZRWYwSiQXqDLJeB/n0
+ sBECeyz8uQ27LpS+V8MvyiUcfILlOdeQa0Shrv/XJWyc297jRrAknmfOr+rcVRnjHUDkHrTOhnS
+ /T2MAs8JKy3RnmfQTvqwk45zFIyY7lGTg8hNi8Qvs3kLnzvZL33+3+1LdhVhVGP6FSjdBAmps8O
+ NOQqr6P0QkapjFhq3ztozfZHyYdNarQcQbLVm0fGBVqx1SXXZWU6s+BgLdVgZCbR3N3ULVjP3mE
+ oKFuY3eoq73uwjNkf+g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXx0byispNwAt9
+ bP01j60HOtAMf8OCjB5gXEKQ3xRRdWp/NdR6/E8ab+v64yfbJw61kmaK5N9pYErUP5d+LwgmK7R
+ Po5hVUqkemZUXQSlJc8t13pQ8xuA2vM=
+X-Proofpoint-GUID: Lz9ELhLxyLrJgNU_F73EBs_xmVFPl6-j
+X-Proofpoint-ORIG-GUID: Lz9ELhLxyLrJgNU_F73EBs_xmVFPl6-j
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1bf7bf cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=44WVxeqLPzVoPRLHwBoA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
 
-On Mon, Dec 07, 2026 at 04:38:06PM -0500, Zi Yan wrote:
-> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does
-> not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
-> bit to achieve it, so that GUP-fast can no longer grab a reference on the
-> folio mapped by the invalidated pmd.
-> 
-> Code can invalidate a PMD and then based on folio refcount decides
-> whether it may drop the mapping. That relies on GUP-fast backing off
-> from an invalidated PMD, as it does on x86, arm64, and powerpc.
-> For example, lazyfree THP discard is about to use pmdp_invalidate() to
-> prevent GUP-fast before dropping a lazyfree folio.
-> 
-> With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
-> _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fast
-> does not follow it. Do that unconditionally. As noted in commit
-> 7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"),
-> an invalidated PMD that is pmd_protnone() is fine for the remaining
-> pmd_protnone() users, which run under the page table lock or are
-> lockless walkers that should not follow it anyway.
-> 
-> To: Alexander Gordeev <agordeev@linux.ibm.com>
-> To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> To: Heiko Carstens <hca@linux.ibm.com>
-> To: Vasily Gorbik <gor@linux.ibm.com>
-> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Cc: Sven Schnelle <svens@linux.ibm.com>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: linux-s390@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Reviewed-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> ---
->  arch/s390/include/asm/pgtable.h | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-> index 2d5c2ab06de98..fe1ba746203ab 100644
-> --- a/arch/s390/include/asm/pgtable.h
-> +++ b/arch/s390/include/asm/pgtable.h
-> @@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct vm_area_struct *vma,
->  	pmd_t pmd = *pmdp;
->  
->  	VM_WARN_ON_ONCE(!pmd_present(pmd));
-> +	/*
-> +	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entry,
-> +	 * which lockless walkers like GUP-fast may follow. Clear
-> +	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protnone()
-> +	 * and is not followed, and page table check does not count it.
-> +	 */
->  	pmd = set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
-> -#ifdef CONFIG_PAGE_TABLE_CHECK
->  	pmd = clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
-> -#endif
->  	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
->  	pmd = pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
->  	return pmd;
+v2->v3:
+Address Sashiko review feedback of previous version [2]:
 
-As the whole series is not making it into 7.4, I pick this one for s390.
+- Call text_poke_sync() inside of text_mutex to address a potential race.
 
-Applied, thank you!
+v1->v2:
+Address Sashiko review feedback of previous version [1]:
+
+- Drop the _ASM_NOKPROBE macro (v1 patch 1). Instead of adding one kprobe
+  blacklist entry per trampoline, blacklist the whole .static_call.text
+  section of the kernel and of modules via arch_within_kprobe_blacklist().
+
+- Fix modules build with CONFIG_EXPOLINE=y and CONFIG_EXPOLINE_EXTERN=n,
+  where __s390_indirect_jump_r1 is not available to modules: let the
+  trampoline contain its own thunk in that case.
+
+- Skip rewriting the literal / jg displacement if the target is
+  unchanged, and call text_poke_sync() outside of text_mutex.
+
+Not changed:
+
+- Unconditionally enabling HAVE_STATIC_CALL adds some overhead to the
+  XDP receive path, as reported by Sashiko. This is considered minor
+  and will be handled separately.
+
+- Furthermore Sashiko suggested to skip text_poke_sync() if only the
+  literal is updated (no facility 85). This is not correct:
+  serialization only affects the CPU which performs it. Other CPUs
+  may keep using an already fetched value of the literal until they
+  execute a serializing instruction themselves (z/Architecture
+  Principles of Operation, Chapter 5, "CPU Serialization", Programming
+  Note 3). Therefore keep the IPI in both cases.
+
+v1:
+Currently s390 only selects HAVE_STATIC_CALL if CFI is enabled.
+Otherwise static calls are plain indirect calls, which with expolines
+also means a thunk.
+
+Use the static call trampolines unconditionally. On machines with the
+sequential-instruction-fetching facility (facility 85) the leading nop
+of each trampoline is patched at boot to a direct jg to the target.
+A static call then consists of a direct call to the trampoline and a
+direct jump to the target, instead of an indirect call. There is no
+indirect branch left whose target can be mispredicted, and no expoline
+thunk.
+
+Without the facility the trampoline still branches indirectly via a
+literal, which costs one additional direct branch compared to the
+generic implementation.
+
+Changing a static call target does not require stop_machine() in
+either case: only the jg displacement or the literal is rewritten.
+
+This affects about 3200 trampolines in a typical config, of which
+roughly half are tracepoints, and the rest mostly LSM hooks.
+
+Applies on top of linux-next 20261210.
+
+Thanks,
+Heiko
+
+[1] https://lore.kernel.org/r/20261209164114.2978771-1-hca@linux.ibm.com
+[2] https://lore.kernel.org/r/20261210172735.355391-1-hca@linux.ibm.com
+
+Heiko Carstens (2):
+  s390/alternative: Define ALT_INSTR_MAX_LEN
+  s390: Use static call trampolines unconditionally
+
+ arch/s390/Kconfig                   |  2 +-
+ arch/s390/boot/alternative.c        | 16 ++++-
+ arch/s390/include/asm/alternative.h | 11 +++-
+ arch/s390/include/asm/module.h      |  4 ++
+ arch/s390/include/asm/sections.h    |  1 +
+ arch/s390/include/asm/static_call.h | 90 +++++++++++++++++++++++++++--
+ arch/s390/kernel/alternative.c      | 22 +++++--
+ arch/s390/kernel/kprobes.c          | 23 ++++++++
+ arch/s390/kernel/module.c           |  5 ++
+ arch/s390/kernel/static_call.c      | 30 +++++++---
+ 10 files changed, 180 insertions(+), 24 deletions(-)
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.53.0
+
