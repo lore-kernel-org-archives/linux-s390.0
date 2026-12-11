@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014273;
-	b=fte2GUhCtXbhDy0ruKaylnL/DxjYeah6+NB4+fboGdUoOyeYLrVmB7Kejs4W8BWS2nVS
-	 W1qwv6+RYKNABsb521OffDqblescYst0Pihp2b6kJSqPuqUUxhJMVEhq8pZK8pIIvqcqR
-	 O3RqZazpsN7llJhSsLb8lQZz6XzdwlcsRdDjPDn0ozhu+cktYD70/BjgNOCayK7RKQWem
-	 4pr00jM4Rl1hhkx1X8Jx7AlQuPGyLHYK8q6q1Lw5qETbjAfx7hFJWtk8077Rl5PolrJjj
-	 lgN2cG4DLw60ddoGjD7QGLjSEGxotuq1wr2CJ4Ym+NEasqASwi1dW+49AIzmez21+eA==
+	t=1797014284;
+	b=VcTBWCTxmS2zxLCKTnmtudnSqYWpGW4Geqz26tO6q3XbxGm0sZNHJSakmbl7Loj4+e8v
+	 Y+UH3vHhIORZiB4nXaAfh44F0gp302XN/37/LSoXRdIIPyxNoS3pS6IyCB6i/8Fw8sEUM
+	 nffK81FFF2HoxpOBSmUXSml6k+1dzG13FZI/wwdkjv1lfaB1oVgItM3JR8dfBoRSKduMy
+	 2QFT223cWgohLhjUT6XWea/NhDF4GvBexwMOCO9oDIcsKGTxgeYa/ZSRF3VthJtPls9c/
+	 C4qtd6+zyeDfpa6U2SRd8PfL2uG7IaPyO9xk70u1o3YFdmHiLpFpcvfcWN9aS9ktafw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014284;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OZ4JTmEebfecusDibZHWxii0CCTe0LifSbGvLOApFO4=;
-	b=b7yGIB1OYl7JMQRQ5jclSjWQJosBOyq2ZQPUqdGAtNJPViSz2FsoBdM/ccleLoJQfLOu
-	 Z3uooi3MYOWaH7tx2Cijr9rGvsWvE1moQ7gB4B4ZUQbp/ZXJVXZw+JpdYsZa1Y2H+p+1c
-	 L7vIwyxOSvw12vd9yL2dg/ln8S5/LT7+zTaTEPbyaVT5RgrlA9iOQi63O/zEuFPOu9hBV
-	 NJHq46MEnw5r0puFYvzZsBT302Xfd4660SebK+Z8oR/ozcUPweQNvGWYfhh9qpDijLyWF
-	 5LvyThVyPxiTC/XNrb6WfVgoZQyEwBsKm5mYVLCeGb3qXNt2IQVpOv0OHJ51I+T9gfA==
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WWz6/tFdE3IzaQ062MraQKzbHYvOW2eFWA/0132zrMc=;
+	b=CzQGUlAKbLfKkj8DxyCZaw1UvM3oTYiX4xgN8hwCgC+KwJM9FofsAn54vG32ZQBlw1Ub
+	 kRgcxNPuyDIW9eHyAz4663wjhmsg20UvDYaHkynwaNx1OALFayen3D6H/qxA53WM10COH
+	 JTAlfHeHhyZEhToSwkmmxzJUiPHa/I1kjrAhjZpnpG+95lAvG2H+2qxHTwJPmqmCWC2OL
+	 q27EKJR0lAVZRMSVjzXZL7AUEGXmI93dpZCSinp08Al77prlRPmOIjsoEVYgMjZD25Jym
+	 hB071Wq4lmRWySg4WMVvkKKvRSFkTwiBwA2nqZbSMtjfxDF5zsfph9A9pwUhnmRL4HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q54EztJQ;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RF9N03Xn;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7047A606A69B;
-	Fri, 11 Dec 2026 18:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7047A606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F7C606A31A;
+	Fri, 11 Dec 2026 18:38:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F7C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q54EztJQ
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0Epf1933652;
-	Fri, 11 Dec 2026 18:37:49 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RF9N03Xn
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0FMw243648;
+	Fri, 11 Dec 2026 18:38:03 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=OZ4JTm
-	EebfecusDibZHWxii0CCTe0LifSbGvLOApFO4=; b=q54EztJQHqMxwfZehjaTHo
-	7/kUC32hOAOHBFa9hMtvlytAGyOnaUxP+8jn7jtddupypqseUSTr5nZQRadT+dVj
-	TcRgCXvwszDm/RbWnqRV8MDWKyKtlB8PRsTmJAKhaHY0Mml7BF4Tpvnzs09tesMs
-	8EIBHD5Vd6t4rUnx+x3U1BnSWiE/qel5cYNyLGuRVCvAwFoRddXyB384xfwguXON
-	IG1iAA3rJEtSsxozq7aMrp5rbokCTL4cHOvoADNDe02Eng1FQWZm1b8I28fr5dyk
-	s+6rnj32D43CDFlv0tmdbW1KHahFkuWp6skGMynXQzvmWl3pkmJjz9Nq7aDqKKHQ
+	:message-id:mime-version:references:subject:to; s=pp1; bh=WWz6/t
+	FdE3IzaQ062MraQKzbHYvOW2eFWA/0132zrMc=; b=RF9N03Xn6FOwz3OUPZczSD
+	4wBsh5N6uOag9S/GHH/qY711XJbArWxbz08Qh+AR2+lLA0tGQ8PwXB1v/yMixSwS
+	hlgI5GwrgGGm7J2EWP84HC4ekzKxpn1fGpt4sVV8OWcwK7H6/HOtKWchc4de+OW0
+	QLzjw+B18RoszseQ49v2uP9JzdQV0IC59onl2Skal7CZWtVIbiplxSiSZECJpSxT
+	KpoTidoHwHpvbJ1hAYyZPvUwi0zR9ZF2UoIIh3JYTu6poVR6xCI6HcnvEEuCQ1Rf
+	n8ejbbVd66ieDIAxG9JW+0/ZvN3kHYis1uecGOb7lPf1cd8VbTu7rtWD41+L2ulQ
 	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qvtk8-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r8mj6-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:49 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4HRH688425;
-	Fri, 11 Dec 2026 18:37:48 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxpjfm-1
+	Fri, 11 Dec 2026 18:37:53 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4Oh22232765;
+	Fri, 11 Dec 2026 18:37:52 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfsmj6sh2-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 18:37:48 +0000 (GMT)
+	Fri, 11 Dec 2026 18:37:52 +0000 (GMT)
 Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIblEp41484912
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBIbpqv31654558
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 18:37:47 GMT
+	Fri, 11 Dec 2026 18:37:51 GMT
 Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2855E58059;
-	Fri, 11 Dec 2026 18:37:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 599C158053;
+	Fri, 11 Dec 2026 18:37:51 +0000 (GMT)
 Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 00D6658053;
-	Fri, 11 Dec 2026 18:37:46 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 28FBC58043;
+	Fri, 11 Dec 2026 18:37:50 +0000 (GMT)
 Received: from [9.61.88.95] (unknown [9.61.88.95])
 	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 18:37:45 +0000 (GMT)
-Message-ID: <cab0e311-568c-4edf-9f27-fe20d6185a5b@linux.ibm.com>
-Date: Fri, 11 Dec 2026 13:33:48 -0500
+	Fri, 11 Dec 2026 18:37:50 +0000 (GMT)
+Message-ID: <35b8bb25-d73d-41cc-871b-c806d309c9e5@linux.ibm.com>
+Date: Fri, 11 Dec 2026 13:36:07 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,168 +87,124 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/7] s390/vfio-ap: bound the wait for queue reset
- verification
+Subject: Re: [PATCH v2 5/7] s390/vfio-ap: Reject PQAP(AQIC) for queues
+ filtered from the guest's APCB
 To: Anthony Krowiak <akrowiak@linux.ibm.com>, linux-s390@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
         agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
         mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
         jrossi@linux.ibm.com, stable@vger.kernel.org
 References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-4-jjherne@linux.ibm.com>
- <02be0cc7-335a-4bf0-bb10-2dfc26066fc6@linux.ibm.com>
+ <20261208103550.408508-6-jjherne@linux.ibm.com>
+ <77d6a434-c18f-44ff-aed0-69a5eaf191d0@linux.ibm.com>
 Content-Language: en-US
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <02be0cc7-335a-4bf0-bb10-2dfc26066fc6@linux.ibm.com>
+In-Reply-To: <77d6a434-c18f-44ff-aed0-69a5eaf191d0@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX32UfzYaXii/p
- y1ZD4aGVjDV28YXmuOZJkLYL9if7jwdjKvZlp8pZvCpFgnusY4C4Kv9E8agLYgTD5xGmuo5Rkg8
- hRs1wimRD+hGfz5rcCHvoJthi1oZHnQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX8Q2K5E7hZsIn
- WiFX4wppLg2eCtC/vq4JDANStvHpmbrW234Im0pCLjZxNeMK/EAc90vRLSxG8k5vi9PT906LM0W
- 0ah54eutZIUlFD5z4jm3Q2S0OqqFxXp9AGj92pgLmig92f6BDsLHkDwBfgfGO67mbXtf887JIIB
- Re7q9HGhTt9L8wFj9hae6atq0KLEfikCBhyUHkCNbUF0CZIBXJFjMZ4zDjDfelSQ1jlhMMPPF4F
- j0BSswsP8RGSsdY5yQ59FoEeOOoyMRobBptIfK1lnDVr9kQLQVDxqY2Bj1tYzF7ohrDqyEZXGnM
- WSLDiXSJc9+s69DFmJ5tjPgKfuz9B5yVNYHy0l6AhgH/Wl7vKpNbQK1gPqvNkV+AL+w01vrIWsj
- plBan4oZFjegArUepL1U43x50Ht7SQ==
-X-Proofpoint-GUID: OngPyLiKtAiFtyWLM4m2OJvE4yJUVRDj
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1c42fd cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-GUID: nlGYUmhOVty_oyVU9_W8HD6tc0YZZCSN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX8JWtL0up2Fb5
+ 629FD7cOBhXhCZyBeFDQ9c4DOnfT/33CmCgJSa/FzopfDmYAEbSW4iuHXZgh//F4yRvIq0y0wjG
+ bI1wanI5kh6XdsZRBLRPF/vZtfbnse4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MyBTYWx0ZWRfX2jxdgb5wnSeC
+ KTbqd0qRav1JhpfuC2S4ZlSlx8mg73/PtceSvTlyWGlOg/2OWDgjXrsgwys/6rfDPTfI2bppX2b
+ GYwKvAOXHOWHCUh6ng3ZWw23v7cl51jTuukEgK6uyw6YGKnelaYb2TH90dT6I5MQEvktrOQVSXD
+ imh3kcmTiR0knpUWNZ2GCEcXardUbX64z1qKbHlaaTKGLfN4HjkItyiHbUtannvIU/JuSFPExu2
+ Km5iwmH1q4w9wWEKh5R77HBGAZhFRoRuLXCfu0enGtVKKnmjcM2CU+Hxi1Ta4lQs6InAWcbOpAO
+ eoI9eiG4iMJ9luR6awOG+qCC3cnxXq8CleaafETAf65mNfz2Sk7JIGWl4Mwz5cZwrmDHd99LJAm
+ 4ZQFC1zCFTercKSlROM4T346HJK8lg==
+X-Proofpoint-ORIG-GUID: nlGYUmhOVty_oyVU9_W8HD6tc0YZZCSN
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1c4301 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=eaHSZy1arOJnCgee4bUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: OngPyLiKtAiFtyWLM4m2OJvE4yJUVRDj
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=3aXtYLzb7K9jT30W0gMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
- adultscore=0 suspectscore=0 classifier=typeunknown authscore=0 authtc=
- authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612110073
+ spamscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ bulkscore=0 adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110073
 
 
 
-On 12/8/26 5:29 PM, Anthony Krowiak wrote:
+On 12/9/26 9:00 AM, Anthony Krowiak wrote:
 > 
 > 
 > On 12/8/26 5:35 AM, Jason J. Herne wrote:
->> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
->> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
->> reset to complete") removed the time limit, because the architecture
->> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing 
->> the
->> AQIC resources could let a still-active queue write to a reused NIB page.
+>> handle_pqap() looks up the target queue in the mdev's queue table but
+>> does not check whether the queue is in the guest's shadow APCB. A queue
+>> that has been filtered from the APCB stays in that table, so a guest
+>> can still issue PQAP(AQIC) against it, pin a NIB page, register a GISC
+>> and arm interrupts.
 >>
->> That left the loop with no exit if the reset never completes. This can
->> happen when TAPQ keeps returning a busy/reset-in-progress response, or
->> when the ZAPQ is repeatedly rejected with reset-in-progress or
->> state-change-in-progress (or the queue keeps reporting an asynchronous
->> association failure) and is reissued on every pass. The work item then
->> spins forever, and anything that flushes it, such as
->> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
->> forever with it.
+>> A filtered queue is not available to the guest. Fail the request with
+>> AP_RESPONSE_Q_NOT_AVAIL, as is done for a queue that is not bound to
+>> the vfio_ap driver. This also ensures that a filtered queue holds no
+>> AQIC resources that later paths would have to clean up.
 >>
->> Give up after 2 seconds. A timeout does not confirm the queue was
->> reset, so do not free the AQIC resources, which leaks the pinned NIB page
->> rather than risk a write to memory that has been reused.
->> Record the last TAPQ status in q->reset_status, substituting
->> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
->> considered passable and the reset callers report -EIO.
->>
->> This keeps the original safety property (never free resources for a queue
->> whose reset is unconfirmed) while removing the hang.
->>
->> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for 
->> queue reset to complete")
+>> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering 
+>> AP resources assigned to mdev")
 >> Cc: stable@vger.kernel.org
 >> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 >> ---
->>   drivers/s390/crypto/vfio_ap_ops.c | 15 +++++++++++++++
->>   1 file changed, 15 insertions(+)
+>>   drivers/s390/crypto/vfio_ap_ops.c | 15 ++++++++++++++-
+>>   1 file changed, 14 insertions(+), 1 deletion(-)
 >>
 >> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/ 
 >> vfio_ap_ops.c
->> index dfb3928d4dc2..39bf15480437 100644
+>> index aac457eb5256..0e4ed7ee88b0 100644
 >> --- a/drivers/s390/crypto/vfio_ap_ops.c
 >> +++ b/drivers/s390/crypto/vfio_ap_ops.c
->> @@ -31,6 +31,7 @@
->>   #define AP_QUEUE_IN_USE "in use"
->>   #define AP_RESET_INTERVAL        20    /* Reset sleep interval 
->> (20ms)        */
->> +#define VFIOAP_RESET_TIMEOUT        2000    /* Max wait for reset to 
->> complete (2s)    */
->>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev 
->> *matrix_mdev);
->>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
->> @@ -1982,6 +1983,20 @@ static void apq_reset_check(struct work_struct 
->> *reset_work)
->>       q = container_of(reset_work, struct vfio_ap_queue, reset_work);
->>       memcpy(&status, &q->reset_status, sizeof(status));
->>       while (true) {
->> +        if (elapsed >= VFIOAP_RESET_TIMEOUT) {
->> +            /*
->> +             * Reset timed out. The queue could still be active so
->> +             * leak AQIC resources rather than risk wild DMA write.
->> +             */
->> +            pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: 
->> leaking NIB page to prevent host crash\n",
->> +                        AP_QID_CARD(q->apqn),
->> +                        AP_QID_QUEUE(q->apqn));
->> +            memcpy(&q->reset_status, &status, sizeof(status));
->> +            if (!q->reset_status.response_code)
->> +                /* Record BUSY status so queue is not passable. */
->> +                q->reset_status.response_code = AP_RESPONSE_BUSY;
->> +            return;
->> +        }
+>> @@ -611,7 +611,8 @@ static void vfio_ap_le_guid_to_be_uuid(guid_t 
+>> *guid, unsigned long *uuid)
+>>    * REG[2]: NIB
+>>    *
+>>    * Response.status may be set to following Response Code:
+>> - * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available
+>> + * - AP_RESPONSE_Q_NOT_AVAIL: if the queue is not available or is not 
+>> in the
+>> + *   guest's APCB
+>>    * - AP_RESPONSE_DECONFIGURED: if the queue is not configured
+>>    * - AP_RESPONSE_NORMAL (0) : in case of success
+>>    *   Check vfio_ap_setirq() and vfio_ap_clrirq() for other possible RC.
+>> @@ -670,6 +671,18 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
+>>           goto out_unlock;
+>>       }
 > 
-> I still have a concern with placing the timeout check at the top of the 
-> loop.
+> Just a suggestion: Maybe move the block below to just after the
+> matrix_mdev = container_of... above to circumvent all of
+> the code below that?
 > 
-> Consider what happens when apq_status_check() returns -EAGAIN
-> on the timeout iteration:
-> 
-> If the code re-issues ap_zapq() and it succeeds, it sets
-> q->reset_status.response_code = 0 (initiated).
-> It hits continue, looping back to the top where
-> elapsed >= VFIOAP_RESET_TIMEOUT is immediately triggered.
-> It exits without ever calling msleep() or ap_tapq() to verify the
-> new ZAPQ completed successfully. Because reset_status.response_code is 0
-> from the ZAPQ, you have to artificially override it with
-> q->reset_status.response_code = AP_RESPONSE_BUSY. Furthermore, an
-> asynchronous zeroization was just initiated, but the worker exits
-> immediately and leaks the AQIC resources.
-> 
-> I think checking for timeout after evaluating the TAPQ status, but 
-> before re-issuing ap_zapq() is cleaner and resolves the issue
-> of freeing AQIC resources when a ZAPQ succeeds. I suggest:
-> 
-> 1. Call msleep(), ap_tapq() and apq_status_check() at the start of the
->     loop.
-> 2. If ret == 0 or ret == -ENODEV, free the AQIC resources and return
->     immediately.
-> 3. If ret == -EIO, record status and return immediately.
-> 4. If ret is -EBUSY or -EAGAIN, check
->     if (elapsed >= VFIOAP_RESET_TIMEOUT):
->     * If timed out, record the actual TAPQ error status and return
-> 5. If time remains (elapsed < VFIOAP_RESET_TIMEOUT) and ret == -EAGAIN,
->     re-issue ap_zapq() and continue to the next iteration.
-> 
-> This ensures:
-> 
-> * A reset that completes on the final cycle is always recognized.
-> * No orphaned ZAPQ is initiated right as time expires.
-> * reset_status always holds the real TAPQ status
-> 
-> 
-> 
->>           msleep(AP_RESET_INTERVAL);
->>           elapsed += AP_RESET_INTERVAL;
->>           status = ap_tapq(q->apqn, NULL);
+> Other than that:
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 > 
 
-I was attempting to minimize code changed here, but after actually 
-making this change I believe the little bit of extra churn to be worth 
-it. This is a better algorithm. Fixed in v3.
+Moving the new check before `vfio_ap_mdev_get_queue()` would mean that 
+if a guest issues PQAP(AQIC) for an APQN that is neither in the APCB 
+_nor_ in the queue table, you'd hit the APCB path and log "not in 
+guest's APCB" when the more accurate message is "not bound to the driver."
+
+>> +    /*
+>> +     * Don't allow the guest to operate on a filtered queue. Filtered 
+>> means
+>> +     * the guest doesn't have access to that queue.
+>> +     */
+>> +    if (!test_bit_inv(AP_QID_CARD(apqn), matrix_mdev- 
+>> >shadow_apcb.apm) ||
+>> +        !test_bit_inv(AP_QID_QUEUE(apqn), matrix_mdev- 
+>> >shadow_apcb.aqm)) {
+>> +        VFIO_AP_DBF_WARN("%s: Queue %02x.%04x not in the guest's 
+>> APCB\n",
+>> +                 __func__, AP_QID_CARD(apqn),
+>> +                 AP_QID_QUEUE(apqn));
+>> +        goto out_unlock;
+>> +    }
+>> +
+>>       status = vcpu->run->s.regs.gprs[1];
+>>       /* If IR bit(16) is set we enable the interrupt */
+> 
+
