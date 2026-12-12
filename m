@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058676;
-	b=Z887gL/Q/jKtLN22pIGBttKlo4uIx7yIwgD49n1/K9oiSigJm+35Yc0fmcf11PazHaaI
-	 XU59tWZOKYpbSNS8kFp7Hx5KdZOgMxx7nhUiJN7HtCFbCdpPITNo89W/ocJMhcdSyqAPe
-	 mQ+j45MFxQJEsGuIdTxbsxrMacGh9x2d//I9LabbzlQw6endkoY6/+DivFy9v6XvZL0a+
-	 GYNLy3Jlb2qAaiSoID1nrDKMvGtRfB+ZwX9XqFVATeAhad90IHce673QzEVJiUB3f4D1x
-	 jt9bfupKKV+Fn/Le69gb8yG0XKwKBay6W2vx2T0B8C3Qs5mWp2SpOopqu/iggf4I92w==
+	t=1797060113;
+	b=AlVGMVO2n6ODOoiWXwelOEHPphA2IzpFDLvMkxZEA1DadHV38HdNa+RKUevef3cRG8IA
+	 G71c8yr3AMbzAGvjjWMa1XN5iPVaBuZw1yJU5wB7+T5BdGgfXcfob4lqVgIV9tC8//3gL
+	 DNWEO+Yj2yXNcyx0wM3E+RETswMyqt/NwKFWay2xbC1aT+bd0mDR8rguzEslDwMvnCwYM
+	 fAVGE7QNv3BMvkh5O4oSKrTPoMIe9hVEqiJu82Eur5TEmcVBVioVa8/tOANP2B3bRfMAr
+	 iFA7MA0lXzDVfUUzHowV0Es/kWe1k2yBQbStlWxuClcTRUyxz6CmR1dlWiKNsMVcuCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060113;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q49yLnJofFP1MH0YHMr9AJGY3CIbW/2gQHL+e2lcMz8=;
-	b=dytRsbK8LMtlr169OSpjy8jetImneOomXngdcyAwRQX9Lt4kUVKmkAcrFBKRkvyY3pUR
-	 10emcj/xWTLWVMNRWkxUHNqRwcEhzfZO6qLurpBdi7giw+/V8APgcEWaN4U32Vby2WfAU
-	 iTMTnWLZdf5Qz8IGCgOq71+N5ywbwJyHcfIB/4T6COPpUF7G8GMjNBgsNaZU7O8Hr8KeV
-	 oRVFAN6Q4AbOYgk0zu+pVY97APY6Na0sROSAY+BUZHnnz9dXuuccSBNySnG/xe+0WgX8r
-	 Z6znOGKZqe31z/RKmU2l6yeDf0mO+ATa0v2ez2j7p2tbGqW3p5PJ4M1DpPhMUIc2Etw==
+	bh=1np0xRBBaSszaLHXVPRE1SyzOPTGSPc9DV9z0/COqBM=;
+	b=l0iqHAtLg2+vkUkTGuf7gn+Mu+vlWeKA7oGdG8cBsNdcfVCmtjVoWsC2ukI36ICmn89M
+	 IwFsMzYd4XD9X5apvz/wR0uXvM0CEe0DLHMkcEgEO/j1jGtPZFmAsKj4U0sCSCrzeMJRP
+	 Yn6iJaGGumP8EvQ9+Xhi1v9T1ehXlcicRUn0db/6sNHYxS6DmThQZ64B9DyRd9vX8oVkH
+	 0/QzyISMXpIHFuzG5yL23irX4zdthW9+clu9n0YMCWgMLkiRymi3QnvsQyL1lkf3drZYk
+	 Xbl8Blked9qp/wPAmL0rge74SXP5iQCKJA0pktf0j0Y4DmlzwuwFm0YLHH7ixU6uSiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+4OXLjk;
-	arc=none smtp.remote-ip=91.218.175.232
-Received: from mta0.migadu.com (out-232.mta0.migadu.com [91.218.175.232])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xVP3wpD+;
+	arc=none smtp.remote-ip=95.215.58.26
+Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9FD606A31D
-	for <linux-s390@vger.kernel.org>; Sat, 12 Dec 2026 06:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9FD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0F0606A329
+	for <linux-s390@vger.kernel.org>; Sat, 12 Dec 2026 07:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0F0606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+4OXLjk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xVP3wpD+
 X-Envelope-To: linux-s390@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=L592qmodmDpwI0K0YT/4XPpRcbc1x5Zb7MHVNvx3HUU=;
+DKIM-Signature: a=rsa-sha256; bh=1np0xRBBaSszaLHXVPRE1SyzOPTGSPc9DV9z0/COqBM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797058673; v=1; x=1797663473;
- b=o+4OXLjkCSTDP+4M7/TnU+PNUqFejhA4lFLmfiLwBgMg2p3LlZYA8Vp6lGsOST/L/PI+M+FF
- vitjnxrZ+L0pDZeRL8yRGREJSnQomPQvSxtXTSUKV/wHoj/D5rZyhQSCR5h/rLD4bjUQZUJi6kK
- Oa/YyDwoqwiKK1vPZ/8i1/cU=
+ t=1797060110; v=1; x=1797664910;
+ b=xVP3wpD+r362ha/ZDaHjmtQWiw48J+/2Ydj0QQk7QZQz+UzHauP8Fz4t7sD3t6LMbae6dGaH
+ UM06kkCLIVhHb6Nt5SAawUJUwWsc4px/gB8+c2n2qT72UC9dq1jqw9/MUJaQu/7r/k53Cl4sN2z
+ fro/w3w5dStbzMoYm2Qys86A=
 X-Envelope-To: linux-s390@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8b73e6953f7ea8dd;
-	Sat, 12 Dec 2026 06:57:53 +0000
-X-Mizu-Trace-ID: 8b73e6953f7ea8dd
+Received: by smtp.migadu.com with ESMTPS id adf6b558e55db7ad;
+	Sat, 12 Dec 2026 07:21:49 +0000
+X-Mizu-Trace-ID: adf6b558e55db7ad
 X-Migadu-Flow: FLOW_OUT
 From: Lance Yang <lance.yang@linux.dev>
-To: hca@linux.ibm.com,
-	muchun.song@linux.dev
+To: hca@linux.ibm.com
 Cc: akpm@linux-foundation.org,
+	muchun.song@linux.dev,
 	osalvador@suse.de,
 	david@kernel.org,
 	gor@linux.ibm.com,
@@ -68,12 +68,12 @@ Cc: akpm@linux-foundation.org,
 	linux-mm@kvack.org,
 	linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/7] mm: make page-table allocation orders generally available
-Date: Sat, 12 Dec 2026 14:57:44 +0800
-Message-ID: <20261212065744.40528-1-lance.yang@linux.dev>
+Subject: Re: [PATCH v2 3/7] mm/kasan: honor page-table allocation orders
+Date: Sat, 12 Dec 2026 15:21:42 +0800
+Message-ID: <20261212072142.54579-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261210115613.2684136-2-hca@linux.ibm.com>
-References: <20261210115613.2684136-2-hca@linux.ibm.com>
+In-Reply-To: <20261210115613.2684136-4-hca@linux.ibm.com>
+References: <20261210115613.2684136-4-hca@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -87,33 +87,23 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, Dec 10, 2026 at 12:56:07PM +0100, Heiko Carstens wrote:
+On Thu, Dec 10, 2026 at 12:56:09PM +0100, Heiko Carstens wrote:
 >From: Muchun Song <songmuchun@bytedance.com>
 >
->PMD_TABLE_ORDER and PUD_TABLE_ORDER describe the allocation that
->backs a page-table level, but their defaults live in
->asm-generic/pgalloc.h. Generic page-table users outside that header
->therefore cannot rely on them.
+>The pre-slab KASAN shadow population path allocates one base page for
+>every intermediate page table. This does not follow the generic
+>page-table contract for architectures whose tables occupy a
+>higher-order allocation.
 >
->Move the defaults to linux/pgtable.h, add the corresponding P4D order
->and initialization hook, and make the generic P4D allocator honor both.
->Architectures that need multi-page tables can now override the orders
->and initialize the complete allocation, while the default remains
->order zero.
+>Allocate PMD, PUD and P4D tables using their respective orders and
+>initialize new P4D tables like the lower levels. Architectures with
+>order-zero tables retain the existing behavior.
 >
 >Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 >Tested-by: Heiko Carstens <hca@linux.ibm.com>
 >Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 >---
 
-We now have:
-
-    Level   Allocation order   Initialization
-    PTE     0                  kernel_pte_init()
-    PMD     PMD_TABLE_ORDER    pmd_init()
-    PUD     PUD_TABLE_ORDER    pud_init()
-    P4D     P4D_TABLE_ORDER    p4d_init()
-
-I like the symmetry, nice work!
+Handy that early_alloc() already aligns to size :D
 
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
