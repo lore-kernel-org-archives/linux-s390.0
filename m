@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116424;
-	b=qqm3OQ8d0j80Oao9UCG4SYTJul2bEbz034Ynr8mOxs8mlb5/wYkimShHWPSJ6JBh/NfK
-	 IDSnrbG7vpJ36u6QkDETU2gQ4klumVyzPOTfVqPBZ2ZsiiIGZuD0YplribztFnK5HGzru
-	 scOvscvhvwZkWomsj95aQNo629Bs/foG0PQSkS0lOhUW8+XvtXZS4cpcNBemgfjgIkrWD
-	 m2IYRx7qySOTBo+usLdhgUVDQaKvp1MKFjlniDcFr/3Mgo7IGWJqHlO6Jbn/38a18E1F9
-	 tAf8YWMLUOcCcxDVwES67h8Q8qo+RuneRtFkYXuJgjy39LMEc297pqf7av30eO7dvkA==
+	t=1797116428;
+	b=rZNXXIm4RBRY3kS882+/K7elBrdD6pYQpnvUxc8MymwgNqY6vV5IGdgJ9Q6IoSj1sEVb
+	 mD5JVP3heyyjpE2sCDx5l0OsdK2B0Cpne4eaV7BSs1zQ/lL9ziIH8JF6hAh3t1r+/lBfD
+	 FHD/r4TeshDltJ+qIhIJt1KuNqwDp4TaWP+s+ffPBzsYi5gagn1nsEeUi93c6RK9Mk31+
+	 wuJMiY+jllI+VBFtdAwmLP/lH1Z2oTrFeRmPcn4oF0g06hLy8ZmMmu7Wt/EDFwc4BUGrp
+	 hNqnf4zCKzeaMZs/xOST8p2JXd6JA9UoKejky84e+7VN+puBxzwkw4bsyYmf1QMe7/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fvuOEJqnyWvJ9//Fbz9/qXp2mYltSWg11AXDzXrOJyk=;
-	b=GIa1hr9zfKVVjq2KKGB5TLB6ZZccZ1kNMVJ/sQtXHsMayrP1Fpgop15TGutbgjw6AvyS
-	 adoSl91QqYMnYOsJduThl5QRrNDv1ZkQyyq00yH2vA1rE2KQmhne0ujzh6PMfh6gOtrFU
-	 i6tn9Vj/QjpJ3ixl1gZtc1nCBTLUfNPSkG/zK5tSc2xpZZ6XPEHNu/ngCAT3A3t+QfndS
-	 4qpNH6F9pZdDDOMz7BzXWjCSyWNQbfXCJb/tEvIwFAyxBoAA0UClAfPn9aFnL7wfbw0cb
-	 bf11LDc+V4TYcGirWWWdhPW5VjnhFDze6pMz/uyhXuGi+Y6nsyI7CQ0daI/T10LuO5g==
+	bh=AEuV+f/zed5U4SaGcXJE3wzYOBdnWLhlRJhLmSrtnu0=;
+	b=jgKbdCot2X79F0yfIsNwR1xCCZxW46GOpYj9byGW342LC85BkD4z0LKwX87frZ9hUo+Q
+	 SKn+agDqjuMUFPbTYeDOX5zs2WyiEuvqsG8WpvBNI35vl0skEYltSQFg9t8o/7VZboQ+m
+	 ub+d5rqUFuA2FwvS79ulu1k2CdeJv6NR4ZMsFHVswAgkZIcwrdcPeBEfH8pm6jLvQwYvU
+	 PRT8Vpdklsw8uS0EU2ktYeSvAK7Wxbm7KNZ4ZMT5rMCZS8RsfbNbv1wD0QecrfGp+/+fN
+	 Fis605vk5qJdWe/gl0+7lHXJWwgZA6fPQDyebVn3AFU63lumgkJeNfczwP1+Wf95Sjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPKPm0x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcVJofKa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EC291606A334;
-	Sat, 12 Dec 2026 23:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0A904606A688;
+	Sat, 12 Dec 2026 23:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPKPm0x
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1A4491F01566;
-	Sat, 12 Dec 2026 23:00:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcVJofKa
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF9511F01567;
+	Sat, 12 Dec 2026 23:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116423;
-	bh=fvuOEJqnyWvJ9//Fbz9/qXp2mYltSWg11AXDzXrOJyk=;
+	s=k20260515; t=1797116427;
+	bh=AEuV+f/zed5U4SaGcXJE3wzYOBdnWLhlRJhLmSrtnu0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QyPKPm0xeFfGNNvZtqOfFvnnnGnCr/Od5zBhnKjuUWKDXxfrd4y5XrzQqNKEm8fwZ
-	 n67U7Kml9ns+T8Rimqwxc3fRFPTWFOdYohq1HgygIaLe+N4qEEzWiPb1J82ywdAhXW
-	 d3SGBbEFQjApMQNjj8BXGJtoAVTbvmpnPzXjoyHL7v45XisufSC3cpRZyQ/LzueIYr
-	 HFnhZ/J9y8MbRRNwmznugHGeTcvdwHkRDI7ygRiJsq8Id8TRB3cVkeYbknPtG+M1om
-	 p4XRkCBqXATJjoa26SozjMJbXL3YXiTe60EM1IbfvwzQgqVW+L2HlQzByyFgab4rPL
-	 LPFP6XMMVbRnQ==
+	b=hcVJofKaw2hpY3KpOnyojGjShgPSRK50n8duOsxHVzzfUWFcxWI896agL2uvpZmJk
+	 NljGqE4k4SEnkKp1kLkG8oRK2uvfNXgwAs3loq7SxY9VuKYXWprsYOIcLzMY6HPekh
+	 m76iYSd/z0C9m0wM/4kOLofvYvcO9HOSfm/Br948CcjFxieDDf4E7iiqNedm6dvzKI
+	 RA9MYuT4zRsy6RyBboSwSY6spL3EBFMZ0aynFBgHQzixb1v2bi6XDRDJOI07APgD8n
+	 fU20iN6xLEUBjcbLtk0Xv8g9UShXl+q3uDA7LZfXnaylWHZkdFH9xunMbt9k/MlJ68
+	 pakGmelzQPodw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -87,9 +87,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v8 06/14] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
-Date: Sun, 13 Dec 2026 00:56:44 +0200
-Message-ID: <20261212225653.4053928-7-jarkko@kernel.org>
+Subject: [PATCH v8 07/14] s390/cert_store: Start tracking subsystem keys
+Date: Sun, 13 Dec 2026 00:56:45 +0200
+Message-ID: <20261212225653.4053928-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
@@ -104,224 +104,331 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CIFS caches cifs.idmap and cifs.spnego keys in module-owned keyrings
-that are only destroyed in module_exit().
+cert_store falls back to unregistering and re-registering
+key_type_cert_store_key to purge keys when keyring invalidation fails.
+Once unregister_key_type() stops reaping live keys via key_type_dead,
+that fallback can no longer clear extant certificates.
 
-Once keys pin the kernel module of the key type, the cached entries will
-retain CIFS pinned after the last SMB session has been torn down.
+Register key_type_cert_store_key once during init before creating sysfs
+attributes, and track subsystem-created keys explicitly so that the
+refresh operation unlinks and invalidates previous entries directly.
 
-Clear the idmap and SPNEGO cache keyrings via a work item when the last
-session is freed, flushing synchronously from normal process context
-while keeping workqueue and noreclaim socket-demux session releases
-non-blocking and reclaim-safe.
+Unlink the old keyring from its parent before invalidating it so GC
+cannot remove the link first. When GC removes links to invalidated
+certificates from other keyrings, refund the quota for those links.
+Otherwise, invalidating 50 keys leaves 200 bytes charged to an empty
+keyring.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/smb/client/cifs_spnego.c | 14 +++++++++++++
- fs/smb/client/cifsacl.c     | 14 +++++++++++++
- fs/smb/client/cifsfs.c      |  4 ++++
- fs/smb/client/cifsproto.h   |  9 +++++++++
- fs/smb/client/misc.c        | 39 +++++++++++++++++++++++++++++++++++--
- 5 files changed, 78 insertions(+), 2 deletions(-)
+ arch/s390/kernel/cert_store.c | 178 ++++++++++++++--------------------
+ security/keys/keyring.c       |   1 +
+ 2 files changed, 73 insertions(+), 106 deletions(-)
 
-diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
-index 44c407275680..8072f7b9811d 100644
---- a/fs/smb/client/cifs_spnego.c
-+++ b/fs/smb/client/cifs_spnego.c
-@@ -15,6 +15,7 @@
- #include <linux/key-type.h>
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 6e518ff38322..2e855c3c53eb 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -17,6 +17,7 @@
+ #include <linux/key.h>
  #include <linux/keyctl.h>
- #include <linux/inet.h>
-+#include <linux/ratelimit.h>
- #include "cifsglob.h"
- #include "cifs_spnego.h"
- #include "cifs_debug.h"
-@@ -190,6 +191,19 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
- 	return spnego_key;
+ #include <linux/kobject.h>
++#include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/rwsem.h>
+ #include <linux/seq_file.h>
+@@ -317,6 +318,18 @@ static int check_certificate_valid(const struct vce *vce)
+ 	return check_certificate_hash(vce);
  }
  
-+void
-+cifs_spnego_clear_cache(void)
-+{
-+	int ret;
++struct cert_store_key {
++	struct list_head list;
++	struct key *key;
++};
 +
-+	ret = keyring_clear(spnego_cred->thread_keyring);
-+	if (ret)
-+		pr_warn_ratelimited("Failed to clear SPNEGO cache: %d; cache pins remain\n",
-+				    ret);
-+	else
-+		key_gc_flush(&cifs_spnego_key_type);
-+}
++static DEFINE_MUTEX(cs_refresh_lock);
++/* Owned references, protected by cs_refresh_lock. */
++static LIST_HEAD(cs_keys);
++static struct key *active_cs_keyring;
++static struct key *cs_keyring_parent;
 +
- int
- init_cifs_spnego(void)
++/* Return an owned reference to the user session keyring. */
+ static struct key *get_user_session_keyring(void)
  {
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index fd5a0b72f574..2d656acfeb3c 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -13,6 +13,7 @@
- #include <linux/string.h>
- #include <linux/keyctl.h>
- #include <linux/key-type.h>
-+#include <linux/ratelimit.h>
- #include <uapi/linux/posix_acl.h>
- #include <linux/posix_acl.h>
- #include <linux/posix_acl_xattr.h>
-@@ -539,6 +540,19 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
- 	return 0;
- }
- 
-+void
-+cifs_idmap_clear_cache(void)
-+{
-+	int ret;
-+
-+	ret = keyring_clear(root_cred->thread_keyring);
-+	if (ret)
-+		pr_warn_ratelimited("Failed to clear idmap cache: %d; cache pins remain\n",
-+				    ret);
-+	else
-+		key_gc_flush(&cifs_idmap_key_type);
-+}
-+
- int
- init_cifs_idmap(void)
- {
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 3ff7295908f4..59fdd0a50fe0 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -2293,6 +2293,7 @@ init_cifs(void)
- 
- out_clean_proc:
- 	cifs_proc_clean();
-+	cifs_cancel_session_cache_clear();
- 	exit_cifs_idmap();
- out_cifs_swn_init:
- #ifdef CONFIG_CIFS_SWN_UPCALL
-@@ -2341,6 +2342,9 @@ exit_cifs(void)
- 	unregister_filesystem(&smb3_fs_type);
- 	cifs_proc_clean();
- 	cifs_release_automount_timer();
-+	flush_workqueue(serverclose_wq);
-+	flush_workqueue(cifsiod_wq);
-+	cifs_cancel_session_cache_clear();
- 	exit_cifs_idmap();
- #ifdef CONFIG_CIFS_SWN_UPCALL
- 	cifs_genl_exit();
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 15123c7b9373..9304a85a8ab9 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -58,8 +58,17 @@ do {									\
- } while (0)
- int init_cifs_idmap(void);
- void exit_cifs_idmap(void);
-+void cifs_idmap_clear_cache(void);
-+void cifs_cancel_session_cache_clear(void);
- int init_cifs_spnego(void);
- void exit_cifs_spnego(void);
-+#ifdef CONFIG_CIFS_UPCALL
-+void cifs_spnego_clear_cache(void);
-+#else
-+static inline void cifs_spnego_clear_cache(void)
-+{
-+}
-+#endif
- const char *build_path_from_dentry(struct dentry *direntry, void *page);
- char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
- 					       void *page, const char *tree,
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index a0e7818d3c8d..38b6758a97c5 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -9,7 +9,10 @@
- #include <linux/slab.h>
- #include <linux/ctype.h>
- #include <linux/mempool.h>
-+#include <linux/mutex.h>
-+#include <linux/sched.h>
- #include <linux/vmalloc.h>
-+#include <linux/workqueue.h>
- #include "cifsglob.h"
- #include "cifsproto.h"
- #include "cifs_debug.h"
-@@ -33,6 +36,11 @@ struct tcon_list {
- 	struct cifs_tcon *tcon;
- };
- 
-+/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
-+static DEFINE_MUTEX(cifs_session_mutex);
-+static void cifs_cache_clear_workfn(struct work_struct *work);
-+static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
-+
- /* The xid serves as a useful identifier for each incoming vfs request,
-    in a similar way to the mid which is useful to track each sent smb,
-    and CurrentXid can also provide a running counter (although it
-@@ -74,7 +82,6 @@ sesInfoAlloc(void)
- 
- 	ret_buf = kzalloc_obj(struct cifs_ses);
- 	if (ret_buf) {
--		atomic_inc(&sesInfoAllocCount);
- 		spin_lock_init(&ret_buf->ses_lock);
- 		ret_buf->ses_status = SES_NEW;
- 		++ret_buf->ses_count;
-@@ -86,10 +93,31 @@ sesInfoAlloc(void)
- 		spin_lock_init(&ret_buf->chan_lock);
- 		get_random_bytes(&ret_buf->enc_nonce_high,
- 				 sizeof(ret_buf->enc_nonce_high));
-+
-+		mutex_lock(&cifs_session_mutex);
-+		atomic_inc(&sesInfoAllocCount);
-+		mutex_unlock(&cifs_session_mutex);
+ 	key_ref_t us_keyring_ref;
+@@ -326,139 +339,79 @@ static struct key *get_user_session_keyring(void)
+ 	if (IS_ERR(us_keyring_ref)) {
+ 		pr_dbf_msg("Couldn't get user session keyring: %ld",
+ 			   PTR_ERR(us_keyring_ref));
+-		return ERR_PTR(-ENOKEY);
++		return ERR_CAST(us_keyring_ref);
  	}
- 	return ret_buf;
+ 	return key_ref_to_ptr(us_keyring_ref);
  }
  
-+static void
-+cifs_cache_clear_workfn(struct work_struct *work)
-+{
-+	mutex_lock(&cifs_session_mutex);
-+	if (!atomic_read(&sesInfoAllocCount)) {
-+		cifs_idmap_clear_cache();
-+		cifs_spnego_clear_cache();
-+	}
-+	mutex_unlock(&cifs_session_mutex);
-+}
-+
-+void
-+cifs_cancel_session_cache_clear(void)
-+{
-+	cancel_work_sync(&cifs_cache_clear_work);
-+}
-+
- void
- sesInfoFree(struct cifs_ses *buf_to_free)
+-/* Invalidate all keys from cert_store keyring. */
+-static int invalidate_keyring_keys(struct key *keyring)
+-{
+-	unsigned long num_keys, key_index;
+-	long keyring_payload_len, rc;
+-	key_serial_t *key_array;
+-	struct key *current_key;
+-
+-	scoped_guard(rwsem_read, &keyring->sem) {
+-		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
+-		if (keyring_payload_len <= 0)
+-			return keyring_payload_len;
+-
+-		num_keys = keyring_payload_len / sizeof(key_serial_t);
+-		key_array = kzalloc_objs(key_serial_t, num_keys);
+-		if (!key_array)
+-			return -ENOMEM;
+-
+-		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
+-	}
+-
+-	if (rc != keyring_payload_len) {
+-		pr_dbf_msg("Couldn't read keyring payload");
+-		rc = rc < 0 ? rc : -EINVAL;
+-		goto out;
+-	}
+-
+-	rc = 0;
+-	for (key_index = 0; key_index < num_keys; key_index++) {
+-		current_key = key_lookup(key_array[key_index]);
+-		if (IS_ERR(current_key))
+-			continue;
+-		pr_dbf_msg("Invalidating key %08x", current_key->serial);
+-
+-		rc = key_unlink(keyring, current_key);
+-		if (rc)
+-			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
+-		key_invalidate(current_key);
+-		key_put(current_key);
+-		if (rc)
+-			break;
+-	}
+-out:
+-	kfree(key_array);
+-	return rc;
+-}
+-
+-static struct key *find_cs_keyring(void)
+-{
+-	struct key *us_keyring;
+-	key_ref_t cs_keyring_ref;
+-
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
+-						&key_type_keyring,
+-						CERT_STORE_KEYRING_NAME,
+-						false);
+-		key_put(us_keyring);
+-		if (!IS_ERR(cs_keyring_ref))
+-			return key_ref_to_ptr(cs_keyring_ref);
+-	}
+-	return NULL;
+-}
+-
+ static void cleanup_cs_keys(void)
  {
-@@ -101,7 +129,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+-	struct key *cs_keyring, *us_keyring;
++	struct cert_store_key *entry, *tmp;
++	int rc;
+ 
+-	cs_keyring = find_cs_keyring();
+-	if (!cs_keyring)
++	if (!active_cs_keyring)
+ 		return;
+ 
+-	pr_dbf_msg("Found cert_store keyring. Purging...");
+-	/*
+-	 * Remove cert_store_key_type in case invalidation
+-	 * of old cert_store keys failed (= severe error).
+-	 */
+-	if (invalidate_keyring_keys(cs_keyring))
+-		unregister_key_type(&key_type_cert_store_key);
+-
+-	keyring_clear(cs_keyring);
+-	key_invalidate(cs_keyring);
+-	us_keyring = get_user_session_keyring();
+-	if (!IS_ERR(us_keyring)) {
+-		key_unlink(us_keyring, cs_keyring);
+-		key_put(us_keyring);
++	/* Invalidate even certificates unlinked or linked into other keyrings. */
++	list_for_each_entry_safe(entry, tmp, &cs_keys, list) {
++		key_invalidate(entry->key);
++		key_put(entry->key);
++		list_del(&entry->list);
++		kfree(entry);
+ 	}
+-	key_put(cs_keyring);
++
++	rc = keyring_clear(active_cs_keyring);
++	if (rc)
++		pr_dbf_msg("Couldn't clear cert_store keyring: %d", rc);
++
++	/* Unlink before invalidation can schedule keyring GC. */
++	rc = key_unlink(cs_keyring_parent, active_cs_keyring);
++	if (rc && rc != -ENOENT)
++		pr_dbf_msg("Couldn't unlink cert_store keyring: %d", rc);
++
++	key_invalidate(active_cs_keyring);
++	key_put(active_cs_keyring);
++	key_put(cs_keyring_parent);
++	active_cs_keyring = NULL;
++	cs_keyring_parent = NULL;
+ }
+ 
++/* Return a borrowed reference; cleanup_cs_keys() owns the keyring. */
+ static struct key *create_cs_keyring(void)
+ {
+ 	struct key_restriction *restriction;
+-	struct key *cs_keyring, *us_keyring;
++	struct key *cs_keyring, *parent;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+ 	cleanup_cs_keys();
+-	us_keyring = get_user_session_keyring();
+-	if (IS_ERR(us_keyring))
+-		return NULL;
++	parent = get_user_session_keyring();
++	if (IS_ERR(parent))
++		return parent;
++
+ 	restriction = kzalloc_obj(*restriction);
+ 	if (!restriction) {
+-		key_put(us_keyring);
+-		return NULL;
++		key_put(parent);
++		return ERR_PTR(-ENOMEM);
+ 	}
+ 	/* Reject all links, the kernel bypasses the restriction. */
+ 	restriction->check = restrict_link_reject;
++
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   restriction, us_keyring);
+-	key_put(us_keyring);
++				   restriction, parent);
+ 	if (IS_ERR(cs_keyring)) {
+ 		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+-		return NULL;
++		key_put(parent);
++		return cs_keyring;
  	}
  
- 	unload_nls(buf_to_free->local_nls);
--	atomic_dec(&sesInfoAllocCount);
- 	kfree(buf_to_free->serverOS);
- 	kfree(buf_to_free->serverDomain);
- 	kfree(buf_to_free->serverNOS);
-@@ -117,6 +144,14 @@ sesInfoFree(struct cifs_ses *buf_to_free)
- 		kref_put(&iface->refcount, release_iface);
- 	spin_unlock(&buf_to_free->iface_lock);
- 	kfree_sensitive(buf_to_free);
-+
-+	if (atomic_dec_and_test(&sesInfoAllocCount)) {
-+		schedule_work(&cifs_cache_clear_work);
-+		if (!(current->flags &
-+		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-+		       PF_MEMALLOC_NOIO)))
-+			flush_work(&cifs_cache_clear_work);
-+	}
++	active_cs_keyring = cs_keyring;
++	cs_keyring_parent = parent;
+ 	pr_dbf_msg("Successfully allocated cert_store keyring: %08x", cs_keyring->serial);
+ 
+-	/*
+-	 * In case a previous clean-up ran into an
+-	 * error and unregistered key type.
+-	 */
+-	register_key_type(&key_type_cert_store_key);
+-
+ 	return cs_keyring;
  }
  
- struct cifs_tcon *
+@@ -496,6 +449,7 @@ static char *get_key_description(struct vcssb *vcssb, const struct vce *vce)
+ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 			       struct key *keyring)
+ {
++	struct cert_store_key *entry;
+ 	key_ref_t newkey;
+ 	char *desc;
+ 	int rc;
+@@ -504,6 +458,13 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (!desc)
+ 		return -ENOMEM;
+ 
++	/* Reserve cleanup tracking before the key can be linked elsewhere. */
++	entry = kmalloc_obj(*entry);
++	if (!entry) {
++		rc = -ENOMEM;
++		goto out;
++	}
++
+ 	newkey = key_create_or_update(
+ 		make_key_ref(keyring, true), CERT_STORE_KEY_TYPE_NAME,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+@@ -515,10 +476,12 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 	if (rc) {
+ 		pr_dbf_msg("Couldn't create a key from Certificate Entry (%d)", rc);
+ 		rc = -ENOKEY;
++		kfree(entry);
+ 		goto out;
+ 	}
+ 
+-	key_ref_put(newkey);
++	entry->key = key_ref_to_ptr(newkey);
++	list_add_tail(&entry->list, &cs_keys);
+ out:
+ 	kfree(desc);
+ 	return rc;
+@@ -738,13 +701,13 @@ static int fill_cs_keyring(void)
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+-	rc = -ENOMEM;
+ 	cs_keyring = create_cs_keyring();
+-	if (!cs_keyring)
++	if (IS_ERR(cs_keyring)) {
++		rc = PTR_ERR(cs_keyring);
+ 		goto cleanup_keys;
++	}
+ 
+ 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
+-	key_put(cs_keyring);
+ 	if (rc)
+ 		goto cleanup_keys;
+ 
+@@ -757,7 +720,6 @@ static int fill_cs_keyring(void)
+ 	return rc;
+ }
+ 
+-static DEFINE_MUTEX(cs_refresh_lock);
+ static int cs_status_val = -1;
+ 
+ static ssize_t cs_status_show(struct kobject *kobj,
+@@ -829,14 +791,18 @@ static int __init cert_store_init(void)
+ 	if (!cert_store_kobj)
+ 		goto cleanup_dbf;
+ 
+-	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	rc = register_key_type(&key_type_cert_store_key);
+ 	if (rc)
+ 		goto cleanup_kobj;
+ 
+-	register_key_type(&key_type_cert_store_key);
++	rc = sysfs_create_files(cert_store_kobj, cert_store_attrs);
++	if (rc)
++		goto cleanup_key_type;
+ 
+ 	return rc;
+ 
++cleanup_key_type:
++	unregister_key_type(&key_type_cert_store_key);
+ cleanup_kobj:
+ 	kobject_put(cert_store_kobj);
+ cleanup_dbf:
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 851fedb047a5..6f2a819fe094 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -1672,6 +1672,7 @@ void keyring_gc(struct key *keyring, time64_t limit)
+ 			WRITE_ONCE(index->nr, index->nr - 1);
+ 			call_rcu(&link->rcu, keyring_link_free_rcu);
+ 		}
++		key_payload_reserve(keyring, index->nr * KEYQUOTA_LINK_BYTES);
+ 	}
+ 
+ 	up_write(&keyring->sem);
 -- 
 2.47.3
 
