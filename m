@@ -1,58 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116645;
-	b=5plUgR/iiM+E3pmMteqTG9S4bHLk1pE7IGI63FPOSfy1LPY63s24WamJLHTwI6RkljYe
-	 jk/RBnXVmb/Aj9D6X4yjG1u+FQVU9AsMaHKc2uszIYQTxbbANX4nOlP0jfOm3G+ybgV17
-	 kE8gWE15Qu1wyaPJBXYTearZ267mfmLFxgmjX/WmEArJUt/TN9/T+it6GHzKCy6n1y+gf
-	 ZX1A8ppSFZHz6FGWliGxaw1RyUq1hYektOy+JNxwE+JAY5uTlFPWepY2xYvwQ/Jpj3chJ
-	 fM0JQrbYr21zOq0xidCaBvp8PMwZ89QFYdpTJEvfIdLLnA8q8wSZZOwoqbiH365MDMg==
+	t=1797116935;
+	b=eoz3XcgPUB9CzJZ9vUCn7hF50YwL1hfaMcafivWwHs8uFWZivsMoOKqK4Yu79pk4DacA
+	 K+mrGKgQb5LPI6vCwD7ft1BhIL+2JrAFJH/Pmigh6eKL7eST+eA5j4zF5ipx2cO9jDYnG
+	 xRqENl1ohTb9G6DaiZmAZcke1AwnjfL7R3+NkEXzfyXIRT85iYYu5QJl08pgdry2+Stey
+	 rDH4oT7rjgUxgxY6jCNq7tCexjaxBJ6RaF3usSTBmyiMat+ZFZQ9+y27BI5pi2geyq1IU
+	 55gz1hh9vGi27/KrA7wGcRB7cMMrQYtsfQh36iz3j0tnl2ZHhKv3+6x9jhItxq8OXWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116645;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bWv4+xqvoGFyIi5NGsn0rcRGYhDjQBxys1JhbdUiEuo=;
-	b=tD7WUDjuuMVSa4XmN4DqlaLApo1TL4E5InpJTypfWovheA79BLrBKMsIR4ezuPehM/Nz
-	 ygSApJZJJ0+Gz2+bXP94uxwgiGtmqeIIuSe6MzVNRs6+oRo9LFC3+vaAeZ++Zowyolxyn
-	 r6q5o/egtfSLRp1u1tTzuaMfmrHD+UN/DwKPSxwt2af38G2sia0SIsn01CnY93prHMLXY
-	 t+N3baC9YNBGqolDG13jRLrFCCKNxk9YpmnBHBCuU6GGnb5g9TaIYHW0/tIevM4b7wPWe
-	 QM+xQwSSLRAmaZIQCHEjjVcc17dEXXcYsOq2iagjh8JDiN1P5tDW3CuTE05Wlk0zyUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116935;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
+	b=e39g/GzZ5uAl/1mz6rsDxvrapAg89iAJDZz3xD6aDlBdTwMdtsmeNVh5aXrXUwhzsqC2
+	 v+btLCB3tDD44oHnI1iR9noIBQqGp64vKoNj2U8Ui/hoV0oR8zyKKOGS/EYU6IrZFd69P
+	 jQgLIAZOXgnNMHHgZJ8A6FPFkgdOykK01UeVLCMwhS9qDmxGaudZM8xYm6Y75R+bNRkJC
+	 D09MXkT2isQYlyEX6BjaXJA7A1kxAKRQycU9VrsSMNhM4oz5miOtwSh2Wqo/NGyoUvswr
+	 ALtVRoFkSsOL9OT5SdC3u2p4ZKCrGr3UlHRjEMY8ECOc8gLU/+8SZpcOOaI1O7/qokQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7sknuxB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E91606A31A;
-	Sat, 12 Dec 2026 23:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C77D9606A31A;
+	Sat, 12 Dec 2026 23:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7sknuxB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779EE1F00936;
-	Sat, 12 Dec 2026 23:04:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMCER+NK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 994C61F00936;
+	Sat, 12 Dec 2026 23:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116644;
-	bh=bWv4+xqvoGFyIi5NGsn0rcRGYhDjQBxys1JhbdUiEuo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O7sknuxBgH2agb8fGYCGHLVlXA5VsHRdyDbGMEMfyiAHe1AaMleGDqxtsJ5/I3o34
-	 c0S8XmR7Pzu8vDZXw9h5hPOL9kjLiQh+IPVYmRoG5w6Uw9kAVZQIG6Nu193ReccAFq
-	 f7+05dlrAw3cVPR+ALWZ2k7rOLqKWz1DGJNWSMricJY6o2l6N5ncbmabCmwTRerlgP
-	 pFzBlXEU8PVM1BMRkTdBOJRcc2d8Ai/74AMzAKUsSGrtMnXeAooVbmACV7s72ON9OL
-	 P2A25ccsXU2XNm9YTFvg68MVNME0MroLaDSxizOfJGgDoEEMDMpXzWRq8ausrRkxNn
-	 +AEp14IX0OFoA==
-Message-ID: <sashiko-outbox-266117@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/smc: bound the wire-controlled producer cursor
- to the RMB
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bryam Vargas" <hexlabsecurity@proton.me>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
-References: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797116935;
+	bh=aG+MND21yb9QVTTTLRuuv0kdaYObQt7reU9WFIR15Kw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JMCER+NKnm/Vv7GS4cgwDj2RjPsxUEMS2aTkBt5GMGrXuBY0KTMbhW6i29jlIi9Xo
+	 eCPjak/yszl4/pwXMLxdUvwuwdRkWblFeXQEzlkL378lsXU0LUP2A1gFFNLnZC9VX7
+	 GxDVbLXBcGNvYCcizHcLodQuclxvFqcR23ErV/X0mSHz/9rIxPTnFVA/DbJg+vdmDD
+	 hi9Yk/2FdUj4xldzekFqSIb7kRxRpbuP2553uT3PsrEodsofKo/AXTpsJ8qxfIhWYw
+	 3hdHoPaMNaoX7roQv1qvxzSnT4NgDptYoub2oBbkGZfzx+iOIaLJFGHMBMTg+APpUK
+	 w1kX+7L41iUjg==
+Date: Sun, 13 Dec 2026 01:06:10 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>
+Subject: Re: [PATCH v8 02/14] KEYS: key_garbage_collector(): process in chunks
+Message-ID: <ax3TYjli7KkRP-TC@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <20261212225653.4053928-3-jarkko@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,29 +90,48 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 23:04:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212225653.4053928-3-jarkko@kernel.org>
 
-> From: Bryam Vargas <hexlabsecurity@proton.me>
->=20
-> smcr_cdc_msg_to_host() and smcd_cdc_msg_to_host() import the peer's
-> producer cursor from the wire into conn->local_rx_ctrl.prod without
-> bounding it to the RMB. smc_cdc_handle_urg_data_arrival() then uses its
-> count as a raw index into the RMB, so a producer cursor past
-> rmb_desc->len makes the receive tasklet read past the RMB, and
-> recv(MSG_OOB) hands that byte to the application.
->=20
-> Bound the producer cursor count to rmb_desc->len when it comes off the
-> wire, for SMC-R and SMC-D. Leave the consumer cursor alone: it indexes
-> the peer's RMB, which can be larger than ours, so clamping it to our
-> RMB would under-credit peer_rmbe_space and could stall sending to that
-> peer. Conforming peers are unaffected.
->=20
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+On Sun, Dec 13, 2026 at 12:56:40AM +0200, Jarkko Sakkinen wrote:
+> key_garbage_collector() scans the entire serial tree and destroys all
+> unused keys in one work item. As the tree grows, a single invocation
+> can occupy a worker for seconds and trigger workqueue lockup warnings.
+> 
+> Limit each scan and destruction batch to 64 keys. Save the cursor and
+> the collection state in key_gc_work and requeue the work to continue.
+> Resume destruction without waiting for another RCU grace period, and
+> remember requests for a new pass that arrive during collection.
+> 
+> A previous sweep of chunk sizes from 1 to 1024, with three runs per
+> size, found that processing one key at a time reduced variance by 97%
+> relative to 64 keys but increased total task time by 133%.
+> 
+> With identical kernel configurations and default key quotas, keygcbench
+> on x86-64 KVM with two vCPUs measured the following GC work item times
+> in ms (variance in ms^2):
+> 
+>                   min       avg       max        variance
+> Before
+>   unused      111.998   372.831   811.786       97481.035
+>   expired       0.001  1374.340  2450.068     1045055.435
+>   combined      0.001   873.585  2450.068      822023.313
+> After
+>   unused        0.007     0.023     6.187           0.019
+>   expired       0.002     0.289   700.700          83.489
+>   combined      0.002     0.101   700.700          24.504
+> 
+> Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
 
-Sashiko has reviewed this patch and found no issues.
+Will drop (mishap).
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-disp-a5=
-2c9954-v1-1-b71830deda05@proton.me?part=3D1
+> Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/tree/br2-external/package/keygcbench
+> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+> Tested-by: Guicai Ma <maguicai@kylinos.cn>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+
+Other than that it makes sense to do also this change in order to have a
+more stable teardown when draining cached keys.
+
+Br, Jarkko
