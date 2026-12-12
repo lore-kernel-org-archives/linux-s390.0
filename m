@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116145;
-	b=DwK2Ji3UgNQCQoivhwIE13mazld62elf4xwYN7h/G4hEdoS6G7xqOT03KVc03B5T72Rj
-	 +APd5gkiNPhpZjEqMBWYIkmY351G9ggWIQmiJ/NgKgEArI92AcIPIr7IRvXvRQgVDDOw6
-	 or011JvPDD9wyH5/y5gKkMT/D6JpLu+bbZwDfshfCdpcTtUklhAShDHLvV84M//4izBlf
-	 3XRAdeAT8pvAt5KRx3iEgw88GXZbXY70U5OTqdWGrd0aFYS1WwCixWUWz6KzV9uO3NdUd
-	 U5E6eEMyu/JxV+65W0FhLGimWkwhi7Y3HiRROqDhaxyR4sOXTohALj5cpvVnQKpKuKg==
+	t=1797116152;
+	b=KCjYF9EAbIfc2KOcFk5FHXGMyGD+2W1f+bNg26XLXujZmH56P64XO38nJifI6Kw2xYFE
+	 3FwBs+yF4geXt+7d1fHfPYCfaEcwboBqidbkmBnwVYCQg6raDdm6Cfpoy1tBGkNh3DlYc
+	 52w6irgYUXc/7aehz0d8o4YejdA60lfi12rw1bDYq2rnYfLvK1RnkP+QAWsFrv3IfJRsu
+	 CNSiDwNJd1jj69hfL5T1ym10QFykv88FCoCyt2gtFdiL3QVUjQfeF6Ud8hx0shlljI733
+	 PYmU5KLDyq+UmXf+yTGi5w4xRPIFjCspUlWUpRiwk95OEySsbdEfD8NQSf0cvJfJPAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116152;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EcVdUbK+rAgfakVVWiCuAP6+0U4nTJFpca7p4R1KXbc=;
-	b=d+KTfCJuamE8syyZQ817Jh/BVuwpJD32GeEs/ncMnbfYSuVp6n4HGv0/nFR4TMUqwVrM
-	 UYaRLOqwZ3JhmeqIXOsUr62rnMA/mSODt07kuTnOMp+EODucISEmjmQM6izGtQWE5jR8W
-	 dxFhKEgt2TXHFbnC5z6bhRXYKZHmnMEZnuFG6Y9g1g9ILU7EqdarMwojzim2a0Qd6f2qU
-	 ZDIUOv5qB2qtkjTV/pq6YAfWb558/MLqNvZJ998re8STz++1zT5f8CSIh4WxuORu+KNkm
-	 DiMxx/lgI3w9LOKR7eqWdq9llhNDzYKy0GkgN7faHiK4RUIWf87UDLwxQi52n2+acVg==
+	bh=n79Fg9BAD2PHu0Zt8w3AJl+Sq9ePP+3JUWNArId4jFo=;
+	b=nH3OtmllqGkX7twx6CnO/G2bMazHU5uxLLhKwvZT4IujzHpe5wPWhj6W1kzqUre3U65N
+	 vP0yv2t1fGLXSzi88olZj8XuacZRWQ10Ie7dRWY9XKfMhyae2aeSwwo5JKK1IJXLElF3J
+	 iSG0GFlh6DpU5wC4w8rwYFuMn2tL8DVS74XG4C1rmQDWdGz/icXoVaXu94xNOyQBiiIim
+	 mXExxvtBl0CAl0HL/QPXF6R6j128inWyBNqPTZNSCb/wJmLKeUiRawsnbfp0lNWTr14g2
+	 gddbcMeLiWnGTUoi1tEl+XPfYgMWK9PKyTdbQX7CFr7z4GBfepwsuBcgEgiqF91N1Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h1Djbr0x;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GZnl0vXs;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A18606A329;
-	Sat, 12 Dec 2026 22:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A18606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E21606A338
+	for <linux-s390@vger.kernel.org>; Sat, 12 Dec 2026 22:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E21606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h1Djbr0x
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GZnl0vXs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797116142; x=1797375342;
-	bh=EcVdUbK+rAgfakVVWiCuAP6+0U4nTJFpca7p4R1KXbc=;
+	s=protonmail2; t=1797116148; x=1797375348;
+	bh=n79Fg9BAD2PHu0Zt8w3AJl+Sq9ePP+3JUWNArId4jFo=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=h1Djbr0xA4SbiDfx/6oVxDVayvcFw2dExIxq1BDIB/U93unEGEypw2gfHYMql9Set
-	 19uK+4X9fEwMe4VWCex99Sb3AmtHc79bh5CV3k4oXzmY0uLjrKuaoFBT2bjLiDuX1J
-	 doDD9SpyREdQjBjnKtTHq3OlVHnv5rslnwf40ZLWIeu3N9HBIcKWeERHi7OJ5Luqw8
-	 hdd3QAijqZ6J4U5IjmTg3DpZHsY1ZB4rmnneXBn/GtdNi/4mpHwTcVq60XZc+dApRM
-	 QPFD5LAPYr7I3j+IwlCXyJq59FLki0b2C3TZ+nhMz+vJGVuX2hgqkPR5M3OaecpcCN
-	 ctacJFJUvFeaQ==
-Date: Sat, 12 Dec 2026 22:55:34 +0000
-To: Sidraya Jayagond <sidraya@linux.ibm.com>
+	b=GZnl0vXsYSqIPJhk/RR/jG3iT2AiJVfIbO0tFj9fXVGXMLW2/1UpwSX8tQOP9LV27
+	 BhJifHPdLMVvFr50cpIk2rfEX2rEc8X04Q7wScmL+1FBCwbHX5QjVJUMUICKX0iRBT
+	 sPX9V0+LILFjd9KvjHMd4TPPD1G+1TK1f+4pgFwlYFmK/tVfUPToIpPS4Gft6NlW1I
+	 ryQfR1cBe2eOIza6hSc4KG+SluKAyvdQoZzWuI/ro52luGsf3I7VpsfDHYJKdwcARe
+	 T1BGx7iYNFg93l2Tg5LmxlOyxOF8vpKM3FLrlNoem9NLEoRaZSiwBo7YIkq/wuPaSS
+	 tnuuUxtNeWrGg==
+Date: Sat, 12 Dec 2026 22:55:42 +0000
+To: Hidayath Khan <hidayath@linux.ibm.com>
 From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, "D . Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>, Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>
-Subject: Re: [PATCH net v9 6/6] net/smc: bound the link failover cursor advance to the send buffer
-Message-ID: <20261212225527.1457675-1-hexlabsecurity@proton.me>
-In-Reply-To: <48144d1f-e575-4e81-a5b7-b5f4eccaf582@linux.ibm.com>
-References: <20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me> <20261112-b4-disp-0287c16e-v9-6-e5e8fa688177@proton.me> <48144d1f-e575-4e81-a5b7-b5f4eccaf582@linux.ibm.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Willem de Bruijn <willemb@google.com>, Alexandra Winter <wintera@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets receive path with the socket lock
+Message-ID: <20261212225537.1457731-1-hexlabsecurity@proton.me>
+In-Reply-To: <859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me> <859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com>
 Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: da875720a7f5be9db4023cb06be47e1b8dd7bfc2
+X-Pm-Message-ID: 3acc68660702bbd83a6dd0c527b982e356fb2793
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -67,15 +67,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 15:22:24 +0530, Sidraya Jayagond wrote:
-> This conflicts with the failover cursor switch series (v4) and is
-> superseded by it.
-[...]
-> Please drop 6/6 when the two series meet; 1/6-5/6 still apply cleanly.
+On Wed, 9 Dec 2026 19:43:34 +0530, Hidayath Khan wrote:
+> So 10/10 does fire on
+> real hardware, and the retry it gives back works.
 
-Agreed, 6/6 is dropped. 1/6 is now posted on its own, as Dust Li
-asked, so this series is down to 2/6-5/6.
+That was the part I couldn't get from an emulated adapter, so 10/10
+stays. Thanks for the full pass on both setups.
 
-Thanks,
 Bryam
 
