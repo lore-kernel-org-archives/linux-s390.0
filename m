@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190958;
-	b=OwMQtzNVzwZpmiH78wMgvu7oiDue9Wc7T/6yAhe4xNtFDvkF0Hg5TadOXCVP0i+euC+j
-	 IyUBkB4alL9/Zy3VcLt97BjGvzEQUCZAVpYr47YXQMTZLbxcy+Wb4Xf2EpfmJPP7GB99w
-	 xNDDNJQqagOhIdsTyJIVvII43WDRi586SUPY6TGEWg/tgSt9C4MeYvy+28VK7z7XJEkUu
-	 e7KNfGp1gy+4t3lHlbVgckllgXTbH+npvL50AdfHUFye7coiB0cb+OHETgNYz7js2iAun
-	 PZutszvO3PP+jgo+AWgeVBk9mLx1gv9a03xyW43j/Da/75aZyMzIgEBKK73vQqfgpXw==
+	t=1797191566;
+	b=HwG/vuDd5VITqNh378Ghvw06guxQ224JL4z8GIBATJ5CG2aTmoNFzow/UXfbD4vI1Ngt
+	 eDwCBLOIcHHNscOLdmATQ2GEnG7ecKm+/B5vbNUBiyfRH0URcvSmGlZdhYV91Z4vBz2CU
+	 LD38jmqTqNcoQRFMfAoem3iTp4Vd0tdsam9zLjy+IsIEVn/ZAwWCOsDAMV1Va4MNSXeQY
+	 d+F2GGEV/om3/wIn+35AlF0u6kKSeEeRnuuBbsmWKmymHJ38BN7THwV8Ivx2XQSIz93rX
+	 RWXorWHAhZOJwkkn/9sC6RD2mpUgGZz40ZEmQ7ZB5h3vyxWwhp1axBnTrXkap3y6IpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191566;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
 	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8hQvx+DcvDWs6Y8KsOZhFpihPd1GHnQnCoyLLAFU9eI=;
-	b=JaxUBj14Xa4Mc3rjCm+3K7kXnhr+UXQjWS4ea/zpy3Dlxe8/A7j5JzvzF0b4aMv6+gGn
-	 LC2ku1WlFflKqfu4y5KH75L/lx2QZV6tv60vv38LSEyZm2tRhj/l4AOJ10079XERTcbKf
-	 +G75/EZn2zIKENLK4iDcQLj3Sse5ScUuZgesY9aNB5sfXsrhiQDLvlHT17zcqyfVb132G
-	 WmP3jbm06bcaYVu299hvAugI8PSQzdGOGOohIpaFwFh5Nj/2Jpus29zUY7Yx0XP7zuZ3r
-	 BmXh09ThIMcBGS1Xxr9JGTPIPuHLU4GFIe816fDDTiR0mS7ce9xKOxaLLfvsE2IE++g==
+	bh=QKTGxwZMSD5E+VNWlJFi+EoxJufvWodapOEwGHwnles=;
+	b=m0GsoaivixESswC/adHJMoaZTZyS0T+XFVp71ONIpwYUd3BIKt99ekOHTE4dnOSq1sDk
+	 k50X4Q3q6hi6E+Hv2yf3zthZS5cJMHAhLpICekMuVeBveKVvbIb6kcfGTDJsxm8aJdEJ7
+	 XmDyGoWQUKG+1B1hs5fxYRu7JoXn3AH00+fGAZA9o1d3/WkieCZab2Sn/qmkxm9s9GLxa
+	 tsw1VcqavGOlHUUoeKyWJnQbwBX9ftrgYod3jzp/BV1qxmhGQ3t/yVjk3rFKAKusgqrtG
+	 CM97OG7nsgtD6q54xt3B9pNwlizv3ugCj6a6wOQVoRuWb9uskBt299V0k4UQpvHAkVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=E3lLJdHe;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qsJo64rJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E63606A31D;
-	Sun, 13 Dec 2026 19:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAE4606A31D;
+	Sun, 13 Dec 2026 19:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=E3lLJdHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D51A1F01562;
-	Sun, 13 Dec 2026 19:42:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qsJo64rJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFD21F00936;
+	Sun, 13 Dec 2026 19:52:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797190957;
-	bh=8hQvx+DcvDWs6Y8KsOZhFpihPd1GHnQnCoyLLAFU9eI=;
+	d=linux-foundation.org; s=korg; t=1797191566;
+	bh=QKTGxwZMSD5E+VNWlJFi+EoxJufvWodapOEwGHwnles=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E3lLJdHe9Y5nQwdnEvL16GQR/BCqssLJh12MhnRZIMzWqb6tbIvjNtIf/2qEDmCVs
-	 vxf5tMWzReXVP0Kx4nt7RMWm132n6NbOJ7Gw30Uw9qO3Gp/0aX4w+Mb+SvwjnKyeaB
-	 2IbWuP7LrOyzVkJhdyldViYGkn6LX7cKwHcs0Lg0=
-Date: Sun, 13 Dec 2026 11:42:36 -0800
+	b=qsJo64rJdUO1NS20WEVeHqzIGb7eXC9jNuqBooMMTAMlet2/sEr0py+O+fPyJ0x8f
+	 +BBifO81kpu9JN+hbuoa1G+5NGbjbYqTeJdPCyNMcyJ5Immb9ZTP3ot6RpHedrVWNX
+	 iV4dVHOiu369QPJsLFZieXfArgpom8Sksc4QIZUQ=
+Date: Sun, 13 Dec 2026 11:52:45 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
 To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Muchun Song <songmuchun@bytedance.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, Luiz Capitulino <luiz.capitulino@linux.dev>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- stable@vger.kernel.org, muchun.song@linux.dev
-Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
-Message-Id: <20261213114236.d927c84803683ed273442ade@linux-foundation.org>
-In-Reply-To: <20261213174714.10198B51-hca@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, "Luiz Capitulino (Red Hat)"
+ <luiz.capitulino@linux.dev>, Oscar Salvador <osalvador@suse.de>, David
+ Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+ <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Arnd Bergmann
+ <arnd@arndb.de>, kasan-dev@googlegroups.com, linux-mm@kvack.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+Message-Id: <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
+In-Reply-To: <20261213174504.10198Ac4-hca@linux.ibm.com>
 References: <20261210115613.2684136-1-hca@linux.ibm.com>
-	<20261213033405.3936029-1-songmuchun@bytedance.com>
-	<20261213174714.10198B51-hca@linux.ibm.com>
+	<51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+	<1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+	<20261211193500.17564Bed-hca@linux.ibm.com>
+	<DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+	<20261213174504.10198Ac4-hca@linux.ibm.com>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
@@ -67,50 +73,29 @@ Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 18:47:14 +0100 Heiko Carstens <hca@linux.ibm.com> wrote:
-
-> On Sun, Dec 13, 2026 at 11:34:05AM +0800, Muchun Song wrote:
-> > The identity mapping and the vmemmap only cover ident_map_size.  Since
-> > s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
-> > (1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can exceed
-> > ident_map_size, so mhp_range_allowed() may accept and
-> > request_free_mem_region() may allocate physical ranges above it.
-> > vmemmap_populate() and vmemmap_free() then operate on vmemmap addresses
-> > outside the vmemmap area.
-> > 
-> > Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
-> > physical address for which the kernel can create struct pages, so that
-> > the pluggable range stays within the area covered by the vmemmap.
-> > 
-> > Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using ZONE_DEVICE")
-> > Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename physmem_end and PHYSMEM_END to direct_map_physmem_end
-> > Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-> > Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> > ---
-> >  arch/s390/include/asm/page.h | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> > 
-> > diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-> > index 56da819a79e6..32a13d6d4358 100644
-> > --- a/arch/s390/include/asm/page.h
-> > +++ b/arch/s390/include/asm/page.h
-> > @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
-> >  #endif
-> >  #define ident_map_size		vm_layout.identity_size
-> >  
-> > +/*
-> > + * The identity mapping and the vmemmap only cover ident_map_size.  This is
-> > + * the maximum physical address for which the kernel can create struct pages.
-> > + */
-> > +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
-> > +
+> > >> This keeps populate and free in sync and restores the previous
+> > >> behavior (the out-of-range chunk is rejected at memremap time).
+> > >> 
+> > >> Please note that this will still trigger a warning, now at memremap
+> > >> time instead of memunmap time.
 > 
-> Ah, just replied to the other thread. But I think this should be
-> max_mappable instead. Guess Alexander can adjust this.
+> Andrew picked the series already up,
 
-I'm hitting a boot-time oops in test_hmm (s390 qemu).  Due to your
-[4/7] "s390/vmemmap: Use the generic vmemmap population".
+Well, not officially ;).  That's why I suppressed the added-to-mm email
+storm.  I added it to mm-new then forgot to comment the series out when
+rebuilding and pushing.
 
-LLM suggest adding Muchun's
-https://lore.kernel.org/all/1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev/
-to your [4/7].
+It's super late in the cycle but this series seems important.
+
+I'm planning on getting all of mm.git's MM material over to David in
+the next few days.
+
+It's presently looking like I'll have to accumulate a little pile of MM
+material for the second week of the merge window so we can squeeze this
+material into that, if you feel it's important?
+
+> I don't want to cause more curn
+
+Churn is a way of life ;)
+
+I do think a v2 series is needed, please - something which does oops at boot!
