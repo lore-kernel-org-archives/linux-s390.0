@@ -1,85 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197138;
-	b=xtlVwNOtSuxBeaCY7CVQg1tHW/nW1VXz04dzuFoEXRswy3+dAWRRuj8u7zCUoJ8rND8l
-	 fFQqXO05peZJR4jkPcoz0TfrdeaXzZgwHl4mMxbPOLds8mCijiz4MGcdbfnkFVyJrrLjd
-	 tuPdwT5N9SvF/cOTSgRmpEbtcY17di1nMhw9I7STR6C88c1f0IzlVNjTSNaHSUYKwbljr
-	 LJ5FRXH+Q8itzjxNEOUOtNMq4c4Yfz45nufxCOkE0uPELflXhZ45lLYFhrJyifT/re9/Y
-	 k74ecUarI9AJn4Fd3tKNpMFHNeKFjcXxClcrNUZ2OzJK8tmyjX65LWzhPeoMN1TNYYw==
+	t=1797197589;
+	b=b6lfk2EC83lIRMty8X2pa4HL/OcciWQQTLrKObsgZEMT5KqhhppnSaLRDqLBnGJRu+gD
+	 vtJRS7Y3STp+3QNi4HQUlx6FOo48WhFv7hsVW21/X7/6sg9VBZ5qP9Tv3up5n0ltyAqio
+	 j3dp2BeA5MUX7KVOd9HKHzxzauZeItbF94IkL+aZpAZpoZ8vPIHSVz+Kri8zuQlJtkPnY
+	 DqD0F2XOe4J0Ae80HiHegzERtMsGzqyw02Gu8KleWDJF59j9ZKqx9mCv0ACXA4/zkAKI/
+	 hgkMcohTLxYMQOPJe1NaoLIy261+3/srcEnnbVuSFZRHeNciE3fJXpRkpfA0LxTkCbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197138;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
-	b=2RB11W76BknuJcKwmhczR9KfLAcxDrCsFwVWdY5pGSMfERUWSoW1bNSU97YxlTGS6Eol
-	 c5wLiYOHe5hV8uMhBoRvcNHb5FsOBjQJ4MBuLu3IhSD3Df+6h8oa7V/sBeRJPAutOH3UR
-	 EcxqjcngAUBbvw3WtFJ0gempI0sWsTvQA5JpfMQxSI/RU59LdV/MaBuulBv7YBOm4WyH8
-	 KFxKpPsiY1nz9ZtMCkr+uNvOOUeXMhEbNj7vuYaZs8xhLMgaj8UijlXzNu2UjwAV2DUmZ
-	 BlnDYylqfUcgcMiPqieuIjHH1tRNP4i8GTRl8DsegAdHV+w4aE+fcLWoG3ZZX6NnEUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197589;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9jmVY6I1i7Gz8f3vltr+H5nn4Lfj6huC+9EMcaQRXII=;
+	b=YkBmWrq08H8p170N/J/g1q+czWKdV4nnLNjuLm+/+zio5+7yzzKS4EzwMOzdoozR4QaJ
+	 CBD24ehaOY5SG69Hq4LvymZsGaG280cSger/ZK2NkdkSOCug6O9RNPWAZd5aQy16E7qGX
+	 sQ+//iR+Q8sKTMbVo9FMGtNZcKrrYOTfDeCVm2I+fQz58Cxe5A60xSt6Cj4KogJjMFTHh
+	 MCSloFXumxcmGJpR8o9NIO98Biq2+UmyaYPuuHliiAxY7UmbsGXtgwH/9pP7ZBxoMCs7D
+	 pIvP/2Q7VjsflUBTEw+fIGYFa39xh/+Q7hivBOPWPJarHOPFOP0IUi0uh53JbuIlwLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1YN/Uq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="h/aeIp5b";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 75633606A327;
-	Sun, 13 Dec 2026 21:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9B7606A31D;
+	Sun, 13 Dec 2026 21:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1YN/Uq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95E941F00936;
-	Sun, 13 Dec 2026 21:25:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197138;
-	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AT1YN/Uq/QeAsfhgQLRpPiQkd/nkH13ztGvLVB8NK9y6ywUkALRfQSLtrtJsF/d1u
-	 oW0157+v+XRIx0+UC+XrzxvBaQJ0KDPIeNY3rp0+rXHGu1qBNbQQerZOodQ/u53MSC
-	 lkjGf/k/RaREd/OjxcbKIcyS5DxnUYoMNs+HS/vlGaeuli9Akk1M9flj7UOwumFP3w
-	 rzk3vkiH2/FbNmtNN6ValWAHY3qMZjJzHWYbechLkJPCSzL0OiROnilj1Ai2azLGet
-	 +yFmkgJJsX8/bVT+CLnSEC3xjyKqdBywUnPf8FDY/7ZfVSJoIsH2f0Coc82W6MM1uN
-	 o6GGi0pXvGl9w==
-Date: Sun, 13 Dec 2026 23:23:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ax8M1BdQYIepnxeh@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h/aeIp5b
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BD9h1AW2450464;
+	Sun, 13 Dec 2026 21:32:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=9jmVY6I1i7Gz8f3vltr+H5nn4Lfj6h
+	uC+9EMcaQRXII=; b=h/aeIp5bLy8OEDnDuuOZlKcKjDtLjTr84a6zNR409uuan6
+	90cwC7VA8wcARghEkCiFeMAkLP5+GGb00PtCzdPY+gGHm7Am57s1ke+HjULP7lUf
+	R4a2LW/8qf3Wsqv1X8kPBst95aQn+fXWGrMzgLz9SJadRZRmCW7y9ij8VY/DIYMV
+	l8DCDBtRQMUtDIbNGAxHzTin/aVFSywf1C+tnNt1Hlj0XKVjMl9l1yd5HIShghFT
+	wshrIl6j3JH+o/bwHv5+8bVjgf/G1YS5oxRAtHTTtV9WY48EQDWna6KBveelKS39
+	VwHJxSqVA9tQpfJyXp0RmLnlX8wYKV52H2AQ3Rfw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb5u7a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 21:32:42 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDGuEje3004655;
+	Sun, 13 Dec 2026 21:32:42 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yabsh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 21:32:42 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BDLWePv25690756
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 13 Dec 2026 21:32:40 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2F81D58059;
+	Sun, 13 Dec 2026 21:32:40 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4678958058;
+	Sun, 13 Dec 2026 21:32:37 +0000 (GMT)
+Received: from osiris (unknown [9.87.133.177])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Sun, 13 Dec 2026 21:32:37 +0000 (GMT)
+Date: Sun, 13 Dec 2026 22:32:34 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+        "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>,
+        Oscar Salvador <osalvador@suse.de>,
+        David Hildenbrand <david@kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
+        kasan-dev@googlegroups.com, linux-mm@kvack.org,
+        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+Message-ID: <20261213213234.13603Aeb-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+ <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+ <20261211193500.17564Bed-hca@linux.ibm.com>
+ <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+ <20261213174504.10198Ac4-hca@linux.ibm.com>
+ <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -91,34 +111,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax3ZG8D_fQjmP_ui@kernel.org>
+In-Reply-To: <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: RVMs61ZIRi18-m8PDHyIv0E4RhoJlEO_
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1f0efa cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=B9Ex7STjvZiVA8O2eBAA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4NCBTYWx0ZWRfXzfXIkJste+AG
+ omBlDYhBsXHXvroFQqfZLib5Tqmo2XhEB6t8hjaNTbfRWq3D32TpC0ti0mEl3BXo0ApAJkJKbRO
+ dt1VQPPsWVvtohimAa7ZRjBG5syqYS1D19phQ2XtQXURZLwsHx2tob5vTMwE4zL3u1HzunqAtlo
+ Jn/zkaoJXnAiRTGHGvpGud9shfZGvqXU6DV0Ho2R2pXtdJsfA7TG00likBKnGqNS9Ikw7UTBc/s
+ DfFzLgrgqyyjEqGnj1pHm9gVcv67elTC6E6TWAsVno9cvg5g2D2lMf+HID8KXWKTQRs5/Ob0Swd
+ UQBG65lgN5Yg1EQVYzqe2/W/mONBmJvE2WAW7m2A6oVhqrC0F5xx2vYkSQ8YOA8dX7crjwR/WiG
+ IXNhGDyrV7AiosduDTqA1xk4SBWEuZVoLBtFyr5TfutadpDzjH27ku9x4DLLWom/ttNJnARQ/yO
+ hb2yWOXUlDE+xaeNoKg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4NCBTYWx0ZWRfX+nf38LqJSKNZ
+ rtVhWlgddcbih3kTJZETHMf3SAVh4Py4HxGJdpXwYukFDZ8bfrlvyIuFmZO8FCMmfsbLtYxmes6
+ ZBqpg/aLh9swKFG5X/A2j+QlHUPkQIQ=
+X-Proofpoint-GUID: RVMs61ZIRi18-m8PDHyIv0E4RhoJlEO_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130084
 
-On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > When an LKM unregisters a key type, the garbage collector makes multiple
-> > passes over the serial tree for collecting live keys of that type, changes
-> > their type to key_type_dead and destroy the payloads.
+On Sun, Dec 13, 2026 at 11:52:45AM -0800, Andrew Morton wrote:
+> > > >> This keeps populate and free in sync and restores the previous
+> > > >> behavior (the out-of-range chunk is rejected at memremap time).
+> > > >> 
+> > > >> Please note that this will still trigger a warning, now at memremap
+> > > >> time instead of memunmap time.
 > > 
-> > Let  keys and keyring restrictions pin the module that provides their key
-> > type until the garbage collector releases them. This removes the need for
-> > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > rmmod fails while keys or restrictions still pin to the module.
-> > 
-> > Subsystems caching their keys need to release them before module unload.
-> > For keys that can outlive their users, move the key type into a disjoint
-> > LKM so that the keys do not pin the client module. Reviews of the
-> > individual subsystem changes would be particularly helpful.
+> > Andrew picked the series already up,
 > 
-> I went through Sashiko issues and they are mostly. I'll update this
-> probably couple of weeks from now.
+> Well, not officially ;).  That's why I suppressed the added-to-mm email
+> storm.  I added it to mm-new then forgot to comment the series out when
+> rebuilding and pushing.
+
+Just when I was about to prepare a v3 on top of mm-new :)
+
+> It's super late in the cycle but this series seems important.
 > 
-> No need for separate review better to fix those issues first. It's
-> important this is now rebased and they are visible (and totally
-> fixable).
+> I'm planning on getting all of mm.git's MM material over to David in
+> the next few days.
+> 
+> It's presently looking like I'll have to accumulate a little pile of MM
+> material for the second week of the merge window so we can squeeze this
+> material into that, if you feel it's important?
 
-I got the issues fixed I think. Surpsingly much had happened since last
-rebase and this caused many mishaps but there were also mistakes of my
-very own. I think I'll send an update after I have cross-checked the
-issues one more time.
+This has to wait then. I think there seems to be quite some confusion
+which shouldn't be resolved last minute. The warning (or better: the
+warning from the previous code) should have been there too for Luiz
+and you, but both of you seem to report this as something new.
 
-Br, Jarkko
+I guess we first need Muchun's DIRECT_MAP_PHYSMEM_END fix, and then
+try again.
+
+> I do think a v2 series is needed, please - something which does oops at boot!
+                                                             ^^^^^^^^^
+That shouldn't be too hard :)
+
+Please drop (or don't pick up) this series then, I will try again next year.
