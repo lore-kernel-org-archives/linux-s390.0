@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159704;
-	b=BlI2bgMtaPoRsHw/fA8R+LWlLTfn+dR2HV99yaJr61emKYSeTVYTq3OjzaKN6983rkgB
-	 Y8OAt7GL+F514nPj/mmY52or0Yih2mHCmwPuGeuKuAe7FgNfcQYVHrE7osxkT+OegxR3l
-	 hFpwbrvON2yPs2TZpc96FFBlAjICdjZO4KFnr/DnN2G3d04l+E+zH4yYGPtTMLz6f9i4k
-	 CHdBRiZU0iVzk7zCns7E16ZfWXSbSarSeEwJzqGccgFjdVlLHVH1g26UPwfmcBWwVI7FT
-	 TmSpAdNgitkZ0nbSWTr6rmrsUmtmCpz2cvFoX361mFx2O2hxn4Un0oHbMOjo5eEK3+g==
+	t=1797160692;
+	b=X3HBq7q9fj1S+TImpKw/LgBvC9g+xfUoGpn11+3K5FlcmlfAw820I40Tj1hyqgX7ULaR
+	 c5dwP360Obf/PMXn5R0+0lTo4Wo5aGCS/KHx5fl6c3EqKcJZ/fx34h9XPJzAYcYoRLwR0
+	 xgKlv75DToNX6StFgZSN6KZxH9HRxF6kJ3JptvJzVBVPuv4bVgm7/wluYOuv5fDxzwStK
+	 zJxnhdSOyvCWgvAUW+C85nlF/UfCKmyA7If22g9a9N2jlzN0LU0DMI9t3S3fCX8Jb3mpM
+	 zJ6CJG6SRhF3vLpGbBH/cT+LQm9gIfV9SPFf7hQrrgPRcXonXOj4EJB9X5SStlqdq7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159704;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jI1YE7mZ+S5a+i30frh3aBYLP4gmODccPkw6IFH+g9o=;
-	b=dE93XEAAfwk2Bdwp6DmNpe8atcL2Y8y8gzuEpvKYsM2+VelZCofM9GfstNhzGQmd0pVg
-	 jH9cCJBJ71P9PcCsujW7g0a5edAykdfD4b8ei6tTBufYX8155zxfQd3kaY7NpV/ox6wPW
-	 usa4PbzSJM70nLQ8NIL5RlxfA3YgwzYapHQWIic9AnMmsz0ElpbgcpSDeMLv9SPUfa52l
-	 Z0BK9uxg1oB+mxQPiJ+XrLZ89ErD7MtSaQ0nzqmcDj3bI4Xpf6PUJ3qeGN0cj87qg9wDn
-	 HAtbXaA9nfyYpa/Yj//vAJTQ8Zagnq/l+i3cjGQszESwRumsztcrJb/eeRE3Wud8FAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160692;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
+	b=qDVePL1RVPa5s2Kk8wlGfuCYILna/QpNuffJfJPSVwIoTmfPdxSe+OWZqssJAZti5ykR
+	 F6BBJbZjpp20W6wtngDZ334vF9zGxrbItAnkKGR2ZwtnIJLRSc+7F4BwopQlWXyFCo7Rg
+	 RWU7FZifTKv3TrWkgzKeqGX810w/pBsoiY58s/FiaTyWsNUzKmMdRuOK+QElGRQJxqW2r
+	 XCLpjsrwd8gyBvjMO9yiDHFI383RgI/0UuQGoPz0m9qD010UByatKrBG1tI02XHpLeRcl
+	 r10JPO91R9kvZA/EExqfEz+MTOuPAQ2ZaZ+Wzpiizl1EL/L/h3q14eD+4Xz2BzaQgRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDbN0saY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737EB606A31D;
-	Sun, 13 Dec 2026 11:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AE4606A31D;
+	Sun, 13 Dec 2026 11:18:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDbN0saY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF6A1F01562;
-	Sun, 13 Dec 2026 11:01:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjnbLusc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7F41F01562;
+	Sun, 13 Dec 2026 11:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797159704;
-	bh=jI1YE7mZ+S5a+i30frh3aBYLP4gmODccPkw6IFH+g9o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gDbN0saYggObrVpklR9maRnSwNNCZdOMaYexp/JYuL99WYFrH6ns7p+5miuAHgdVp
-	 VtI3meEn3a46h6PRSIrDJ9ZDaRAK7sEEZc/H+fvZV3603lQBwmFrSkIglmCLDcggAP
-	 CJdA6hQveAMa4Pt8lcrlUFToEDsxbsAg/OsBuq6hhqplVgbfu1W/m9MZ0P4jFyaLaM
-	 FxU2+V41K/Oo9Y1MPs+6+bi868E0smPcTNRhsWHp/q8ntc7pTacMEEYBCg9SfCKtJj
-	 CTiAsIIDFIVhbMTDxT33yNl2zoXthhxJUkvMh9NussBUw2d7rR2jrFx2o6I0Ua+XCP
-	 GlNvDrZD8FDWA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] rethook: link the node before replacing the return address
-Date: Sun, 13 Dec 2026 20:01:38 +0900
-Message-ID: <undine-1797159698278533907-42e146e25637b123@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
-References: <20261211015502.55084-1-evanfengff@gmail.com>
+	s=k20260515; t=1797160692;
+	bh=433TJxq9IbuXxY4cd/7XT+Tg8EiQoNuELTrCV3gp+Lo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hjnbLuscaCOsufgKgZcfFUn+ercKFOzePLrvbR+qYRmpi9Nyr8cFASY1mNUsgcJB2
+	 L8YGJCEdX8387LqPow/qPely807AxPJbGP9rM/505RdTCLzkm9xUgguwAOSkSr83L/
+	 VSjzwsMUFr6GbEA+kcuNIwbAzqYFMZje037KH2nHbIC0xkQsibp6u1TOM6dThHFlYF
+	 XKywYBP0vz7LHVMTG+VO0dUrA3IOkYiPdrEUeMJDGbqu1rp4bJCzRYEryZ0manLTsD
+	 4lp23wHaEjk0lmwMIvRo5QwkajH+8sAAEG89V9yYk/2+n5N0pVWiYvbVa6rWNBDnW2
+	 nyJKEGtG9NmQg==
+Date: Sun, 13 Dec 2026 13:18:05 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
+ for vmem page tables
+Message-ID: <ax5-7Xrok9Iq7WnD@kernel.org>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-8-hca@linux.ibm.com>
+ <179692144863.4191794.15200932864109670458.b4-review@b4>
+ <20261211145847.9023B0e-hca@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -58,55 +64,61 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211145847.9023B0e-hca@linux.ibm.com>
 
-On Thu, 10 Dec 2026 17:55:00 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
-> rethook_hook() replaces the return address of the probed function with
-> arch_rethook_trampoline before the node that holds the real address is
-> on current->rethooks.  A stack unwinder that runs in between, from an
-> interrupt or an NMI, finds the trampoline address but no node for it,
-> and the stack trace ends at the probed function.
+On Fri, Dec 11, 2026 at 03:58:47PM +0100, Heiko Carstens wrote:
+> Hi Mike,
 > 
-> The fix follows the order that Masami Hiramatsu asked for [1]: save the
-> real return address in the node, link the node with ordered stores, and
-> only then replace the return address.
+> > > +static void __ref vmem_crst_free(unsigned long *table)
+> > > +{
+> > > +	if (slab_is_available())
+> > > +		crst_table_free(&init_mm, table);
+> > > +	else
+> > > +		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> > > +}
+> > 
+> > My bot found this:
+> > 
+> >   The slab path here is missing pagetable_dtor(). Every table freed through it
+> >   leaks CRST_ALLOC_ORDER pages of NR_PAGETABLE accounting. This happens when
+> >   try_free_pmd/pud/p4d_table() run during memory hot-remove or DCSS unload, and
+> >   after patch 15 also on every collapse_pud_page().
+> >   
+> >   crst_table_free() can also receive a reserved boot-time table that was never
+> >   constructed, so the destructor must run only on the non-reserved path. For
+> >   example:
+> >   
+> >   	if (!slab_is_available()) {
+> >   		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> >   		return;
+> >   	}
+> >   	ptdesc = virt_to_ptdesc(table);
+> >   	if (pagetable_is_reserved(ptdesc))
+> >   		free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
+> >   	else
+> >   		pagetable_dtor_free(ptdesc);
+> > 
+> > and I think it's right.
 > 
->   Patch 1 adds __llist_add_local() to llist.h.
->   Patch 2 is the fix.  It moves the store of the trampoline address out
->           of arch_rethook_prepare() into a new arch_rethook_set_return(),
->           on the five architectures that have rethook, and links the
->           node between the two calls.
+> Any chance you applied this series on a tree without:
 > 
-> Testing, on v7.4-rc5 without and with the series:
+> commit fb1f52bca3cc18ab9b78c3d2144e59eb964c1ae1
+> Author:     Muchun Song <muchun.song@linux.dev>
+> AuthorDate: Fri Oct 30 16:37:59 2026 +0800
+> Commit:     Andrew Morton <akpm@linux-foundation.org>
+> CommitDate: Tue Dec 1 20:10:48 2026 -0800
 > 
-> x86-64 (KVM guest): return probes on 44 functions, call chains sampled
-> by a cycles perf event for 60 seconds.  Chains cut short in
-> rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
-> The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
-> give the same results without and with the series.  A KASAN and lockdep
-> kernel with the series reports nothing under the same load.
+>     mm: remove pagetable_dtor_free()
 > 
-> riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
-> (TCG).  The kprobes KUnit test passes without and with the series.
-> riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
-> kprobes.o and the arch rethook.o compile to the same code with v3
-> there.
-> 
-> loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
-> QEMU that I have.
-> 
-> Changes in v3:
-> - Patch 1: the helper is renamed to __llist_add_local(), has a
->   kernel-doc comment that states its rules, and returns bool like
->   __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
-> - Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
-> - __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
->   which the comment of the helper asks of a reader.
+> With that patch your bot should be wrong. I was looking for
+> pagetable_dtor_free(), and couldn't find it, that's why I ask :)
+>
+> This series is based on linux-next 20261204.
 
-Looks good to me. Let me pick those to fixes branch.
-
-Thank you!
+For me b4 applied it on an earlier tree that didn't have Muchun's commit.
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Sincerely yours,
+Mike.
