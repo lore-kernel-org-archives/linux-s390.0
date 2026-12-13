@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150451;
-	b=xWyAAa9lH2OzDL/ebPPPlSv4yToeLXGrXN1BlU4xQA1VzrB5nKIrI8i71rINnj53XS1D
-	 jaq7YG/vaZgUBP6ekkPdW2g+Zeyytumut/6o3eh4jTFnc7+UdGrcVIOAIZDdxQo8+dGK3
-	 8WAarQqE2xYcJkHJpowKtRygeYcAxUVwJK3mfseUsfIUYWmGQjtKaph4xwF0aS55Qj3wi
-	 ZMcp3o1m0aB6VhLMvvdnBuSil6bvdPIzAJBqcaq922md8mle1x9gjt3m3abCc/szMCWEv
-	 fXRYUWOswOKIAaADD0TJQ5xhKzhhIdS9BnlWLb9TgJ8RLCexBf5dxKokc4nwU07UL2w==
+	t=1797159704;
+	b=BlI2bgMtaPoRsHw/fA8R+LWlLTfn+dR2HV99yaJr61emKYSeTVYTq3OjzaKN6983rkgB
+	 Y8OAt7GL+F514nPj/mmY52or0Yih2mHCmwPuGeuKuAe7FgNfcQYVHrE7osxkT+OegxR3l
+	 hFpwbrvON2yPs2TZpc96FFBlAjICdjZO4KFnr/DnN2G3d04l+E+zH4yYGPtTMLz6f9i4k
+	 CHdBRiZU0iVzk7zCns7E16ZfWXSbSarSeEwJzqGccgFjdVlLHVH1g26UPwfmcBWwVI7FT
+	 TmSpAdNgitkZ0nbSWTr6rmrsUmtmCpz2cvFoX361mFx2O2hxn4Un0oHbMOjo5eEK3+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150451;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VNM+qkgclERkkewkJVLLZAa2zXSZxWEUd8x7wx0wSuo=;
-	b=pf5/aNddPfWn1GtfXs/QF+GPImo9d2wQYDQJZQAAGW0D4qW5EpQYDlWPXg6z6K5qZsw0
-	 2ahadJfifgx8unjey2FUwvs7sEbJ/iEuSSgOxsyPDePnD5YnHZshA3R+b5IryiItar6Ds
-	 qvbj5JO4qlTehpJO35okP1scL1JU5UJqBVIK21pzWv17yZyUBzd1WF3BYOQmYUmTrTvI9
-	 ATpkzNP++Ow49iY4SaCzRD8qQ/uZww4Y5bQRYDy7PzIR6U7T93A6HLe70roMycJehLMpj
-	 PNnYP0wt6pYu5kTRB2DySH7jX1bU448VSXJjzDgSN6EYt3u1dMv2ffpFVyZg3Ah+U3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159704;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jI1YE7mZ+S5a+i30frh3aBYLP4gmODccPkw6IFH+g9o=;
+	b=dE93XEAAfwk2Bdwp6DmNpe8atcL2Y8y8gzuEpvKYsM2+VelZCofM9GfstNhzGQmd0pVg
+	 jH9cCJBJ71P9PcCsujW7g0a5edAykdfD4b8ei6tTBufYX8155zxfQd3kaY7NpV/ox6wPW
+	 usa4PbzSJM70nLQ8NIL5RlxfA3YgwzYapHQWIic9AnMmsz0ElpbgcpSDeMLv9SPUfa52l
+	 Z0BK9uxg1oB+mxQPiJ+XrLZ89ErD7MtSaQ0nzqmcDj3bI4Xpf6PUJ3qeGN0cj87qg9wDn
+	 HAtbXaA9nfyYpa/Yj//vAJTQ8Zagnq/l+i3cjGQszESwRumsztcrJb/eeRE3Wud8FAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L0n/d33c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDbN0saY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CE6606A31D;
-	Sun, 13 Dec 2026 08:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737EB606A31D;
+	Sun, 13 Dec 2026 11:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0n/d33c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FBD1F00936;
-	Sun, 13 Dec 2026 08:27:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDbN0saY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF6A1F01562;
+	Sun, 13 Dec 2026 11:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150451;
-	bh=VNM+qkgclERkkewkJVLLZAa2zXSZxWEUd8x7wx0wSuo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L0n/d33cojtBfGh6Vnmyn2KKClfSN7BAuIID3yqejs5lV3p+SVx3LjBwphO2UTaAS
-	 uv+9ooWJLRDv55TnAYv7ZF3LZ6Qph/H6tc0Goq8awr2R2mDEuLrotCRIdIPEYQxYaf
-	 EUc6aZ8RP6Gxfk2UGW/tcxg8Y+a+kI6v9/kL9aJBoPSIyPoZSpHkk26+aBWfwDYgHd
-	 r1i6u10ZKojojqMCBeNk3SxzB66tZ6kECPrk0T76wsG06lZyu6/GLYmSIdmyaQiRWl
-	 BFobD0VCFR4ga2rR4vmV16CNilbt3W198zqbB4zxCsaHhzjHdsEUicqWxDP32f8eyc
-	 XAUJBh2hx1t7g==
-Date: Sun, 13 Dec 2026 10:27:24 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
-Message-ID: <ax5W7LOWYK4qoN-K@kernel.org>
-References: <20261207103311.3071224-1-hca@linux.ibm.com>
+	s=k20260515; t=1797159704;
+	bh=jI1YE7mZ+S5a+i30frh3aBYLP4gmODccPkw6IFH+g9o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gDbN0saYggObrVpklR9maRnSwNNCZdOMaYexp/JYuL99WYFrH6ns7p+5miuAHgdVp
+	 VtI3meEn3a46h6PRSIrDJ9ZDaRAK7sEEZc/H+fvZV3603lQBwmFrSkIglmCLDcggAP
+	 CJdA6hQveAMa4Pt8lcrlUFToEDsxbsAg/OsBuq6hhqplVgbfu1W/m9MZ0P4jFyaLaM
+	 FxU2+V41K/Oo9Y1MPs+6+bi868E0smPcTNRhsWHp/q8ntc7pTacMEEYBCg9SfCKtJj
+	 CTiAsIIDFIVhbMTDxT33yNl2zoXthhxJUkvMh9NussBUw2d7rR2jrFx2o6I0Ua+XCP
+	 GlNvDrZD8FDWA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] rethook: link the node before replacing the return address
+Date: Sun, 13 Dec 2026 20:01:38 +0900
+Message-ID: <undine-1797159698278533907-42e146e25637b123@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
+References: <20261211015502.55084-1-evanfengff@gmail.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,57 +58,55 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207103311.3071224-1-hca@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
-> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+On Thu, 10 Dec 2026 17:55:00 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> rethook_hook() replaces the return address of the probed function with
+> arch_rethook_trampoline before the node that holds the real address is
+> on current->rethooks.  A stack unwinder that runs in between, from an
+> interrupt or an NMI, finds the trampoline address but no node for it,
+> and the stack trace ends at the probed function.
 > 
-> Concurrent page table modifications, e.g. via set_memory(), can lead to
-> use-after-free races when page tables are collapsed / freed.
+> The fix follows the order that Masami Hiramatsu asked for [1]: save the
+> real return address in the node, link the node with ordered stores, and
+> only then replace the return address.
 > 
-> This was reported by Sashiko [1] on a patch series which enables large
-> vmalloc mappings for s390:
+>   Patch 1 adds __llist_add_local() to llist.h.
+>   Patch 2 is the fix.  It moves the store of the trampoline address out
+>           of arch_rethook_prepare() into a new arch_rethook_set_return(),
+>           on the five architectures that have rethook, and links the
+>           node between the two calls.
 > 
-> "
-> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
-> -> aligned_vread_iter() -> vmalloc_to_page() without taking
-> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
+> Testing, on v7.4-rc5 without and with the series:
 > 
-> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-> __set_memory()                     read_kcore_iter() -> vread_iter()
->   mmap_write_lock(&init_mm)          aligned_vread_iter()
->   ...                                  __vmalloc_to_page()
->   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
->                                          ptep = pte_offset_kernel(pmd, addr)
->     pmdp_replace_kernel(pmdp, ...)
->     vmem_pte_free(pmd_deref(old))
->                                          pte = ptep_get(ptep)
->                                            <-- use-after-free
-> "
+> x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+> by a cycles perf event for 60 seconds.  Chains cut short in
+> rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
+> The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
+> give the same results without and with the series.  A KASAN and lockdep
+> kernel with the series reports nothing under the same load.
 > 
-> Address this by acquiring a write mm_lock of init_mm in vread_iter().
-> This is similar to a recent fix in mm/ptdump [2].
+> riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+> (TCG).  The kprobes KUnit test passes without and with the series.
+> riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
+> kprobes.o and the arch rethook.o compile to the same code with v3
+> there.
 > 
-> The "Fixes" commit introduced acquiring init_mm lock on huge vmap.
-> Therefore select that commit to make it more complete.
+> loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+> QEMU that I have.
+> 
+> Changes in v3:
+> - Patch 1: the helper is renamed to __llist_add_local(), has a
+>   kernel-doc comment that states its rules, and returns bool like
+>   __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
+> - Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
+> - __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
+>   which the comment of the helper asks of a reader.
 
-Maybe use 41d88484c71cd ("x86/mm/pat: restore large ROX pages after
-fragmentation") for Fixes: so this fix gets into v6.18.y?
+Looks good to me. Let me pick those to fixes branch.
 
- 
-> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-> [2] commit 27c32e553834 ("mm/ptdump: always stabilise against page table freeing using init_mm")
-> 
-> Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Thank you!
 
 -- 
-Sincerely yours,
-Mike.
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
