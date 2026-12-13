@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797138101;
-	b=JMbAdYvGXZXsA5o8sHkHow+d/tKdOjxR4i2Y8qCi9omXcUxPbxduJMMcyiWw1sgR3Ubt
-	 rQGowb8j7C/PIlUJ45P7sagMPbFt8me+CrPCb1sBgirbrYzZTDUikWHNdEoGGvK2tYT7i
-	 HrctSTWaWocUYCPwO62xNUCttngEBb46CeISoGBqpFn2XIETmWYfMsPBAmf8BluQRUtM2
-	 HrQ9jDO6TfrwavnJJcWEelevL3f+ZWE3ZatXjgICygzsgX/yI13K/53b6m+QzNI/3P1pZ
-	 3lmAYo7IMKC0ebD7SWDwvuBaBiId8G4KpXuRpOzlyLetuE4GNrso3kUG3aZzHhHLPEQ==
+	t=1797138764;
+	b=LvYEP9MEfvgkfi9loDvYpusYjhFfkx2lUXGckijMAxoiHHMUAYi/v1knN38kANanlSys
+	 PqYg7rlbk2aA8IAsG9ep1T6R4jHMqTFt56T2sdBZi5Nqnk4th0/Jhbl8XC2HTlIXUQpZG
+	 ui2EfMz7X5UXGUKAomsg0bUwLihMUzMHDj1n79vdafbzmImcQkGhJyD3FzhB+eyn9VCib
+	 JunjV+XNmaamwW0NIzdYCyG8z4C+0ttSoifgsEVnOtPLsP1wfcptML2dG4Ls4fuKRw8Ff
+	 QnchUXEp895Jvylt3b592EhOocePgjwDVorI7cbqmGf/AKgaI8oRAJaTp+wjVsOCxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797138101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797138764;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TEr4Q2xubAOM/gsjIIGr31P4vAefEmFlXn98Qyq2X4A=;
-	b=jV8E4ensmju/KB6r4qT+2adL4VK16ENzx/HX3OWXsowAYEpoLG39MONhaBjqSjOV1BhH
-	 DO0+ttbicOTW8Wn31/XnfLxVtUgC2EQLENiLX3lvZL3JvzgViA76uOqn7+b/v2CvtpB9y
-	 V5jZbYpbaF/Pk+N1ZuH1jzp1hD2gyTeLK3gLZmfeY3jO/QdqYJLhxjD7raqvuuQBfc5UZ
-	 Oydjd4+Imh/+34SPf22AnadX74LkYtnfX3rNIWKrqBrgIP5KovuVoh7ND97C4vyyGiEPC
-	 jdJVNocXw3ZFS68Tl/U1ps5LxDgAcox+OroIYnHyu8bPi77g1RzRU+cZ4VNvG9l+7aQ==
+	bh=L0xI8mHw9GxTDyv7w+bMSUMk+eviu56QpTYbNVhdRMc=;
+	b=ixl4n/IGQmfOP0EIlvHnc1YpENfuaVtrWlbgVqsKtepeq4hr39OpI5JWDYOEP2aJsg+K
+	 5woIEePPWeenvrs47t/d78Bn+aQnCZ3lkdmzmta5aRHgjyco2Vvnh0Za5Rs2saALmmdTy
+	 cUzEZrVDKdjXUawlyTHlXbTYrB3eJqCoHuC8AYpEzRvhgJl0a0aNn7oFGiS95HV03X0lH
+	 91fndsrkwAisro9NqF3Xu74L0H+XgNopc1QnpJvIIWHGG9T/sxONM+RczDeXUmFGz8bJ8
+	 hJQebCkcC1BKai6INqoT4fXJPdSguAPQwCgFtoOBUDh7TSMYgdFqw3FPykx1fc6AXFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZdsZzniG;
-	arc=none smtp.remote-ip=91.218.175.15
-Received: from mta0.migadu.com (out-15.mta0.migadu.com [91.218.175.15])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XIzT3hG7;
+	arc=none smtp.remote-ip=95.215.58.140
+Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5A9606A327
-	for <linux-s390@vger.kernel.org>; Sun, 13 Dec 2026 05:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5A9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67419606A327
+	for <linux-s390@vger.kernel.org>; Sun, 13 Dec 2026 05:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67419606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZdsZzniG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XIzT3hG7
 X-Envelope-To: linux-s390@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=82GZO50Xd98RnNUfaCMR5aVZtZXNlvvCsKJM8Pv9iLE=;
+DKIM-Signature: a=rsa-sha256; bh=zKHmCSuziXIf9TKnbZdCT6nEs0KM0vgh/MtWBsPiIZ4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797138097; v=1; x=1797742897;
- b=ZdsZzniGTuZSzjm6fOMc7t3iDiyQEtn2G9oiUx6LndKkoY/3C32PZtVI8MeQPunsg/K24z93
- 7ZjV+gc7/GfRGsKmXTYUTzUC6KOvRSmk+CtnAJIJeOUfiIpWW8eX/nDUg5M+FeYhODeJVa+mxRq
- NTogVlACIWuzfd5DjLXsxoUk=
+ t=1797138761; v=1; x=1797743561;
+ b=XIzT3hG7mBBvtoGn+OzqJeZxVp7DBof2dfM4fUGon0LNVZvNfBs4sYMbvw8IUpCM5EolRKIP
+ g0939XSqaDkxTbYwMbpTZIp/MI7ifcc/jxTpNvc1tqihzi2HdBIMJDrIb4FS7FdKcmC3BYYD1Gz
+ ITduGdoLSSClSrURohdrd7A8=
 X-Envelope-To: linux-s390@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1d385c1f7167704c;
-	Sun, 13 Dec 2026 05:01:37 +0000
-X-Mizu-Trace-ID: 1d385c1f7167704c
+Received: by smtp.migadu.com with ESMTPS id a95ce490c0c75224;
+	Sun, 13 Dec 2026 05:12:41 +0000
+X-Mizu-Trace-ID: a95ce490c0c75224
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <d3c30bfe-8b67-40dd-8cc6-e87af1557552@linux.dev>
-Date: Sun, 13 Dec 2026 13:01:23 +0800
+Message-ID: <ef662947-6630-4ea3-89f6-ca8bd2aaf1c4@linux.dev>
+Date: Sun, 13 Dec 2026 13:12:31 +0800
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -59,8 +59,8 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] mm: make page-table allocation orders generally
- available
+Subject: Re: [PATCH v2 2/7] mm/sparse-vmemmap: honor page-table allocation
+ orders
 To: Heiko Carstens <hca@linux.ibm.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
@@ -75,9 +75,9 @@ Cc: Luiz Capitulino <luizcap@redhat.com>, "Liam R. Howlett"
  Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
  linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261210115613.2684136-2-hca@linux.ibm.com>
+ <20261210115613.2684136-3-hca@linux.ibm.com>
 From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261210115613.2684136-2-hca@linux.ibm.com>
+In-Reply-To: <20261210115613.2684136-3-hca@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
@@ -86,25 +86,54 @@ Content-Transfer-Encoding: 7bit
 On 12/10/26 7:56 PM, Heiko Carstens wrote:
 > From: Muchun Song <songmuchun@bytedance.com>
 > 
-> PMD_TABLE_ORDER and PUD_TABLE_ORDER describe the allocation that
-> backs a page-table level, but their defaults live in
-> asm-generic/pgalloc.h. Generic page-table users outside that header
-> therefore cannot rely on them.
+> The early sparse-vmemmap page-table path allocates one base page at
+> every level. Architectures whose intermediate tables occupy a
+> higher-order allocation cannot use this path even when they provide
+> initialization hooks.
 > 
-> Move the defaults to linux/pgtable.h, add the corresponding P4D order
-> and initialization hook, and make the generic P4D allocator honor both.
-> Architectures that need multi-page tables can now override the orders
-> and initialize the complete allocation, while the default remains
-> order zero.
+> Pass the required order to vmemmap_pgtable_alloc(), use it for the
+> allocation size and alignment, and initialize P4D tables like the lower
+> levels. Runtime allocation continues to use the standard page-table
+> allocators once slab is available.
 > 
 > Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 > Tested-by: Heiko Carstens <hca@linux.ibm.com>
 > Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 > ---
->   include/asm-generic/pgalloc.h | 11 ++---------
->   include/linux/pgtable.h       | 24 ++++++++++++++++++++++++
->   2 files changed, 26 insertions(+), 9 deletions(-)
+>   mm/sparse-vmemmap.c | 18 +++++++++---------
+>   1 file changed, 9 insertions(+), 9 deletions(-)
 > 
+> diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+> index 7c41b751cc03..310951f4ff3e 100644
+> --- a/mm/sparse-vmemmap.c
+> +++ b/mm/sparse-vmemmap.c
+> @@ -317,12 +317,11 @@ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+>   	return 0;
+>   }
+>   
+> -static __ref void *vmemmap_pgtable_alloc(int node)
+> +static __ref void *vmemmap_pgtable_alloc(unsigned int order, int node)
+>   {
+> -	void *pgtable = memblock_alloc_try_nid(PAGE_SIZE, PAGE_SIZE,
+> -					       __pa(MAX_DMA_ADDRESS),
+> -					       MEMBLOCK_ALLOC_NOLEAKTRACE,
+> -					       node);
+> +	phys_addr_t size = PAGE_SIZE << order;
+> +	void *pgtable = memblock_alloc_try_nid(size, size, __pa(MAX_DMA_ADDRESS),
+> +					       MEMBLOCK_ALLOC_NOLEAKTRACE, node);
+>   	if (!pgtable)
+>   		panic("Failed to allocate page table for vmemmap\n");
+>   
+> @@ -335,7 +334,7 @@ static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int
+>   		return pte_alloc_kernel(pmd, addr);
+>   
+>   	if (pmd_none(*pmd)) {
+> -		pte_t *pte = vmemmap_pgtable_alloc(node);
+> +		pte_t *pte = vmemmap_pgtable_alloc(0, node);
+
+Ah, PTRS_PER_PTE * sizeof(pte_t) is always exactly PAGE_SIZE, so a PTE
+table never needs an order.  That is also, I guess, why there is no
+PTE_TABLE_ORDER.
 
 Acked-by: Qi Zheng <qi.zheng@linux.dev>
 
