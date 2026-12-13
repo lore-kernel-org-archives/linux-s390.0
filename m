@@ -1,68 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199932;
-	b=GkyY3qJoZQWNPBNW/dev3oZPL1FkiXbuQuqwosfB3KUM+1jT4FnJSn6rA06h5Y5KQtqC
-	 H690J9Rh66NmwbjDXsOCNatB1S9HuhTg8r/cl9UU2CPJOkUXWl7YoXtLtjvFZ4i27TB21
-	 iuI4JvI1XJ4wXX6h0Vu6BR6NpR7rmxXpjh5b/rxVWbi0Hp900cu3ZLndA1pSPTcyI5z5H
-	 uGvvuUahnsbH3C48UjyV2QNT6amLwrh6zMa0zhlYT798dgqvJxt93VNQ94F0rlaIYbev9
-	 dlcMX76jB+AgSH2ibT51cVyp0oOqae6Z65MgEF4ZguXsUWFJnwp5aRPseZarz6l9tJg==
+	t=1797202875;
+	b=cXUrepk7DFJ5yonicUm1HDNDkPwuyPvSIF2fZbT3HVQQxWpbZCGlu3nmvanR/TzIoIYi
+	 ZdjXwbbNy2NDE+ww0SA1zKT7dRFWPs5o5eep3Xx1ENW9AHCJYaGbyy9yxh3krbDbMgsgH
+	 y/SZVbT3X/WFHE5zIyBhozINitJst3Hvb6/T8wVr0/KNvvJjgOs4Djz+Jo+v7gDjtCd0c
+	 as27gcolqrTOYkUPeKP2pDcZ8MrU5+Dm7DhVbY+SGJJJmzsgStouz0exJpVltw4z131Lw
+	 3f338yu9zI7vRjLk0w9VVcq//A5L/Hhpn/LKiCV5ZdH42fBw73U9lQUs+6zfe+JX6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199932;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hL8wFy29VEd2mQuUHUU/XKLtClr8kuHsbtDnZPBOx/o=;
-	b=fg+1z8URlbWkEAQInXLiDw6tmMcbOxW6z7MgDEqe46dJTpGcVnwfKsWISl3ZXKN+eS5P
-	 oae+4AZi79dM/ZuiK4tPViXCvGH0yiXVqjrOpoDY2IEaBdzbxbzeov6urFTZdeqTRToPz
-	 onqan8/fqW/lFxdpuaJ8aomayJVNiUakMmmCrv+UjvQsVcKb0jOT0RP4adC3OTnUWJI0n
-	 r7/iVITT8mXvTGjiTaLYYeJk8GELoyhHSRNKx41pF5Vv3oqQEKTh8Nat1FgT8QIohAHdK
-	 1DeHi5etwj8tgXwk75rEuCFSERAKPCl2+Y2MUIgXF51GL8a2TL+UIKafpSzaCnKurAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202875;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=T5OTeIOAiKfm8MTIyjMsluJdCiZbeOW+Yeo2D1XkxSw=;
+	b=HW21QLiwpxKvb4Nkrd7//oIH6G/DeE8JiGKSdR4iTnhMS+DYJGkRaSsNNb0gSI1VXI4X
+	 zaSulAAkPBknmCuyD826zshkgNpv4iDnSoI61jZ9995XF+6AhH8znOELFBKKfBqqnzUUs
+	 QcKMaIokr5gi5Wj61wUMM1mqwpr3rTyk6ZesYqHAxjvNlTsSbwIkbt3xsNxw2HJDw/ngP
+	 sSv2OxwzekF5S5oxxTfnS51DNob3rRlxVnBxgN7v9p0zeMYwU2n5hwaTuegbOusbT8N++
+	 LIYfggrM8JSazHCZL1gx6brekZJUTgqDiVMOlitV8cUcY6+PfSSx+b8/MT5Heq+2Zcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xDawojFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NobCaJq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156D7606A31D;
-	Sun, 13 Dec 2026 22:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ADB606A31D;
+	Sun, 13 Dec 2026 23:01:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xDawojFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A13F1F00936;
-	Sun, 13 Dec 2026 22:12:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797199931;
-	bh=hL8wFy29VEd2mQuUHUU/XKLtClr8kuHsbtDnZPBOx/o=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=xDawojFKkc8zcpcoiow4lhnovuL/ffHC0llk0rWlFv6UIX1O1/IbfZggzyHr/6f0O
-	 0AvnM396NSBoFw9Xf8ezyHeeFlXk/Afo6CGcizzP/+Q7+NqdwafrqjvXLtaTm73ifp
-	 T/+UMUZ1ehniHoHbA3SxXlhRWVQefV4kfC8ismUs=
-Date: Sun, 13 Dec 2026 14:12:10 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>, "Luiz Capitulino (Red Hat)"
- <luiz.capitulino@linux.dev>, Oscar Salvador <osalvador@suse.de>, David
- Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
- <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Arnd Bergmann
- <arnd@arndb.de>, kasan-dev@googlegroups.com, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-Message-Id: <20261213141210.92d30d146f433655d6c4b7fc@linux-foundation.org>
-In-Reply-To: <20261213213234.13603Aeb-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
-	<51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
-	<1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
-	<20261211193500.17564Bed-hca@linux.ibm.com>
-	<DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
-	<20261213174504.10198Ac4-hca@linux.ibm.com>
-	<20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
-	<20261213213234.13603Aeb-hca@linux.ibm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NobCaJq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B06E1F00936;
+	Sun, 13 Dec 2026 23:01:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797202874;
+	bh=T5OTeIOAiKfm8MTIyjMsluJdCiZbeOW+Yeo2D1XkxSw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NobCaJq39R6RFFMcrslxPAXH7Xc2xaNj6Mn1BQdxbjtbau6FV1mQ3q5cRI18t/Hmg
+	 TPqy1b9OZZBLI9cTOCATtE4c0kfPa2oIiZI5RDYBVTqqrjjVwqEblZrzuL+R/jZHki
+	 m7L1LaxO0VfiJxC6lhZ4Rjivs0AdpiesZJTMR583kIANqS4kYmvX6L/ivaaYP3WuHv
+	 OQQY59lTwxEB6rMmdNkcowEkzsaET+Lf/sNxtnVxv+dJ6tMgyG47x1muJ9bqd8Tn73
+	 LiRh0KAC/P7GxI9O64ortoYKyqdvmdX1IP1pH63bhld5PrgOXLARqN9kUwxIsN5Hog
+	 5gLr81DxjTxzg==
+Message-ID: <sashiko-outbox-267395@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 02/14] KEYS: key_garbage_collector(): process in
+ chunks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
+ Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
+ Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>,
+ =?utf-8?b?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Namjae
+ Jeon" <linkinjeon@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Paulo Alcantara" <pc@manguebit.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Ronnie Sahlberg" <ronniesahlberg@gmail.com>, "Sagi
+ Grimberg" <sagi@grimberg.me>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Shyam Prasad N" <sprasad@microsoft.com>, "Simon
+ Horman" <horms@kernel.org>, "Sumit Garg" <sumit.garg@kernel.org>, "Sven
+ Schnelle" <svens@linux.ibm.com>, "Tom Talpey" <tom@talpey.com>, "Trond
+ Myklebust" <trondmy@kernel.org>, "Vasily Gorbik" <gor@linux.ibm.com>, "Willem
+ de Bruijn" <willemb@google.com>, "Guicai Ma" <maguicai@kylinos.cn>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+In-Reply-To: <20261212225653.4053928-3-jarkko@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <20261212225653.4053928-3-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -71,57 +79,108 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 23:01:11 +0000
 
-On Sun, 13 Dec 2026 22:32:34 +0100 Heiko Carstens <hca@linux.ibm.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] keys: cacheline false sharing in key_gc_work during
+  key_garbage_collector()
+- [Medium] keys: redundant key_gc_flags CAS and per-chunk pool lock
+  contention
+--
 
-> On Sun, Dec 13, 2026 at 11:52:45AM -0800, Andrew Morton wrote:
-> > > > >> This keeps populate and free in sync and restores the previous
-> > > > >> behavior (the out-of-range chunk is rejected at memremap time).
-> > > > >> 
-> > > > >> Please note that this will still trigger a warning, now at memremap
-> > > > >> time instead of memunmap time.
-> > > 
-> > > Andrew picked the series already up,
-> > 
-> > Well, not officially ;).  That's why I suppressed the added-to-mm email
-> > storm.  I added it to mm-new then forgot to comment the series out when
-> > rebuilding and pushing.
-> 
-> Just when I was about to prepare a v3 on top of mm-new :)
-> 
-> > It's super late in the cycle but this series seems important.
-> > 
-> > I'm planning on getting all of mm.git's MM material over to David in
-> > the next few days.
-> > 
-> > It's presently looking like I'll have to accumulate a little pile of MM
-> > material for the second week of the merge window so we can squeeze this
-> > material into that, if you feel it's important?
-> 
-> This has to wait then. I think there seems to be quite some confusion
-> which shouldn't be resolved last minute.
+commit 4014d9238e53eff251d156e6130ba029f9816a4f
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-OK.
+KEYS: key_garbage_collector(): process in chunks
 
-> The warning (or better: the
-> warning from the previous code) should have been there too for Luiz
-> and you, but both of you seem to report this as something new.
+This commit splits key_garbage_collector() tree scanning and key
+destruction into 64-key chunks, storing the scan cursor and pass state in
+key_gc_work and requeuing the work item between chunks.
 
-The hmm_test warning was there prior to this series.  After this series
-it became an oops.
+Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-te=
+st.git/tree/br2-external/package/keygcbench
 
-> I guess we first need Muchun's DIRECT_MAP_PHYSMEM_END fix, and then
-> try again.
-> 
-> > I do think a v2 series is needed, please - something which does oops at boot!
->                                                              ^^^^^^^^^
-> That shouldn't be too hard :)
+> diff --git a/security/keys/gc.c b/security/keys/gc.c
+> index a095e5d485296..e38ee48398856 100644
+> --- a/security/keys/gc.c
+> +++ b/security/keys/gc.c
 
-n't!
+[ ... ]
 
-> Please drop (or don't pick up) this series then, I will try again next year.
+> @@ -21,7 +18,21 @@ unsigned key_gc_delay =3D 5 * 60;
+>  static void key_garbage_collector(struct work_struct *work);
+> =20
+>  struct workqueue_struct *key_gc_wq __ro_after_init;
+> -DECLARE_WORK(key_gc_work, key_garbage_collector);
+> +
+> +static struct {
+> +	time64_t start;			/* expiry range start */
+> +	time64_t end;			/* expiry range end */
+> +	struct rb_node *cursor;		/* serial tree position */
+> +	u8 state;			/* state flags */
+> +	struct work_struct work;	/* work item */
+> +} key_gc_work =3D {
+> +	.work =3D __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
+> +};
 
-np, thanks.
+[Severity: Medium]
+Does packing the scan state and work into key_gc_work introduce cacheline
+false sharing while key_garbage_collector() holds key_serial_lock?
+
+On 64-bit builds without lockdep, start, end, cursor, state, and work.data
+sit in the same 64-byte cacheline.  In key_garbage_collector(), the scan
+loop writes gc->cursor =3D rb_next(gc->cursor) on every tree node under
+key_serial_lock.
+
+Meanwhile, remote CPUs calling key_put() -> key_schedule_gc_work() ->
+queue_work() atomically modify work.data via
+test_and_set_bit(WORK_STRUCT_PENDING_BIT, ...).  Bouncing this cacheline
+inflates key_serial_lock hold times and increases key_lookup() contention.
+
+Caching the scan state in local variables across the loop or placing work
+on its own cacheline would avoid this.
+
+[ ... ]
+
+> @@ -48,6 +60,21 @@ struct key_type key_type_dead =3D {
+>  	.name =3D ".dead",
+>  };
+> =20
+> +/*
+> + * Schedule a new GC pass or re-schedule an ongoing GC pass.
+> + */
+> +void key_schedule_gc_work(bool expired)
+> +{
+> +	unsigned long flags =3D BIT(KEY_GC_REAP_REQUESTED);
+> +
+> +	if (expired)
+> +		flags |=3D BIT(KEY_GC_KEY_EXPIRED);
+> +
+> +	/* Publish all request flags together, after the caller's updates. */
+> +	set_mask_bits(&key_gc_flags, 0, flags);
+> +	queue_work(key_gc_wq, &key_gc_work.work);
+> +}
+
+[Severity: Medium]
+Can key_schedule_gc_work() avoid the global try_cmpxchg() on key_gc_flags
+and repeated queue_work() calls when KEY_GC_REAP_REQUESTED is already set?
+
+Every final key_put() now calls set_mask_bits(&key_gc_flags, 0, flags),
+which runs a try_cmpxchg() loop even when the requested bits are already
+set.
+
+Because key_garbage_collector() requeues itself every 64 keys,
+process_one_work() clears WORK_STRUCT_PENDING_BIT once per chunk instead
+of once per pass.  Remote key_put() callers can then repeatedly win
+test_and_set_bit(WORK_STRUCT_PENDING_BIT) and enter __queue_work().
+
+With IRQs disabled, those callers contend on the GC CPU's per-CPU
+worker_pool->lock, which is shared with system_wq.  Skipping the update
+and queue_work() when the requested flags are already set would avoid both
+sources of contention.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212225653.4053=
+928-1-jarkko@kernel.org?part=3D2
