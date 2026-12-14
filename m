@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245799;
-	b=1T8xCfn0TEWTECA9796ubrgPflXiuQ762hBuJB1HyZOIGMPUg2XsfNEIfBftKSrw2xq5
-	 IbIEuodm/u/pXS1zxcxerQxj7+UZNUyJuqia8eUBiWzTExNKm1LM3ap+zhTeeucKcvLpv
-	 cbzlTpR06zkmqi5keuyjZi+wn+E91GtzlZ5tyPIGDUp2f9uXWXyxWHl+Bq25o8N5a4d3t
-	 or8T1wr9fcOCumrLV+Wo3Ws0Oxk8ho/4k1b5XpX52It440nm9sTM4l2XZbcwhJBwWXVtS
-	 3qayPvHBXg/9sX84sN4AfAZYyS0mUXy6arFapAshG0AZl8T28kZ4XHIF9y+oLPRPNCQ==
+	t=1797249202;
+	b=iLddy04ix5gh5SHhiStRWrU62ybEKBXsUvk4jhbamJalI88ukfnftzEZSV0/9I3SNecP
+	 btCoa9u8ETKQ6qleEEu5FntE/rrxcmxyr5ObkK9oer4Rco+ySJVv/GQKoYv5W68QBmE7v
+	 wY6zukS7aiErk3/WCsbD+MhCr3Dhp0kcDL90HnUfJXQFR5fJnwqYwavcmn3n10fQd9h4s
+	 FhJpIFLkwvyhtkc75EknW2vKrste78+lqunczwSQwZHU/LanMN5kUHkRERBdXSeQ//7KC
+	 fPrl28Kc1fbjq3x0W27DAoukFBOOuRrJtiVm0Aq8hEuH1S1ucihJt4wElCfMyTqJW8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245799;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TeGQ0F85OI7KEeN5rqpVN1/mHknzpNx8qGehpeYvMKg=;
-	b=K8h6hdU3p+iCB+rTf5851Bv34YXgA9QEkoEQh20uT4TmBBAp7s13e5+PIgnJBYpzlp3x
-	 Ab6RlWvK1iV5uoYr/tdv/53RYw2QHeJIgC8PuT66+QS1wp1g8I614xAMG2qOflIlt3J+6
-	 I0YeBflG2QQoDqyousf2YYV3+HI8qgTfbb73+ZixhDm6q1pkD/rr6ZTcwFAAUSZnUG76m
-	 7ftZu7ID+fUZnoUhTvy9Uy07CbXcnIZjaLdxnECbQRuh4qsrj29ncVcMDPY9j0cCE0Q+Y
-	 l8Qu5xL4c2xRcykeGbcw5RGIydaTJDYyB0pznRJ0Vl9rKn2ptaTJzDJnK5xTdGi12lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249202;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TGdMS925WYW6zb5I0bxhbdiO+0eSVCcW+3N2nrclhTY=;
+	b=e5PVT6jdXaKjGrncxUIl7GfdRwoJ489Hmc5ZhBTag7lH0n6n0ap+4H5qkW3WA2YoB0zB
+	 CxFRn7uCwD+D6ck0kEGWY0bnsyxSI63Gw/Dz1dviUmwTFtA194zoQfFU63yiC5p5OnJRl
+	 E7bY0+Sc3eaGBeYVscnvYJ2rxkM8UZs7f6Z8klt1xN65H4eRG7gtUYEGAdTNhBCLp1i1h
+	 df+6Aycs4t+dAUSDpt+mrwHr3NiLCPuiPT3msiRoK7WZsaRHXTkVEVsU5sWLbo/h1Tg6J
+	 RkpmOyX2aJmyPqY1eEBSzxou3XPBhkfpdXwUuWrH3EtJvqwl4hKDkEVmGJ4dOPMwphw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkMIUg1b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1aKYmOq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306C8606A31D
-	for <linux-s390@vger.kernel.org>; Mon, 14 Dec 2026 10:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90830606A31D;
+	Mon, 14 Dec 2026 11:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkMIUg1b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1521F00936;
-	Mon, 14 Dec 2026 10:56:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1aKYmOq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433F41F01563;
+	Mon, 14 Dec 2026 11:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245798;
-	bh=TeGQ0F85OI7KEeN5rqpVN1/mHknzpNx8qGehpeYvMKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HkMIUg1bWFQv51ukSrtixOIIsu+ENrVveQ/YPgPa56hD5pyVoDmImB0O3MVr2Cku+
-	 wGTMnZjnkf8McLNngBzk3YyYG65zXjoy+hhKeCx0FPP4BbI3/OLgl/l+hmeQ0VeNyp
-	 mhFPbdiT/elTrl3H828eXI6dKCn0xMM19MY3GVG/E6tbDHC30fXAnhT4LssvkSe6+e
-	 Gc/gD8mtcCgCKJJsbPrecewgDWg/PiTBt3kMIJxSMujPu/unlSUCIKBIBAGpkBrsd3
-	 EelKbsBeSTJRf/pVvvb85kJtrZYm+dHnpe3t/kkT9VAGWDGOHPmdIZ8y/t64kwnU50
-	 GZexEie5Li31Q==
-Message-ID: <sashiko-outbox-268351@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] cpu/hotplug: Reject hotplug state changes for
- non-hotpluggable CPUs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mete Durlu" <meted@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261214-fix_target_state_hotpluggable-v2-1-df7e4dad4472@linux.ibm.com>
-References: <20261214-fix_target_state_hotpluggable-v2-1-df7e4dad4472@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797249202;
+	bh=TGdMS925WYW6zb5I0bxhbdiO+0eSVCcW+3N2nrclhTY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j1aKYmOqI9VfwCuI+ZVgG/UdKXEvvfuuXJAYmTkYLUjLMAzqjeaPQgp6WHhafvJ9a
+	 xEH5O2mm/THT8YB3oksCi00brzzJN/7XbCb29XF9zqUdsG9NwFWP4HzwpMUh3A/j4C
+	 rKMs3+ZXBGAGCENV1FvnI+flTJq9/UoB9EHjAM+xekK6ScsI/dcYx2OSa7zF+Ip/Xv
+	 tPlcL2cpq9O0pDobeTJD7ZaNckDHd2h0Wggfz3LDCCQ5dIii9D/MXdGn0J1Gk9s6ZD
+	 Z277CclC41imlGxyOjOTWRZR3k3/YkzlBzH1PUxPdtZuoS1gCKOizazTKqX//KG0rO
+	 sBBXegctXebzg==
+Date: Mon, 14 Dec 2026 11:53:17 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
+Message-ID: <ax_YMWOA9qWFuaB2@gremlin>
+References: <20261207103311.3071224-1-hca@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,58 +59,84 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:38 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207103311.3071224-1-hca@linux.ibm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cpu/hotplug: target_store() blocks bringup/no-ops on
-  dev_offline_disabled()
+On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
+> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
+> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+>
+> Concurrent page table modifications, e.g. via set_memory(), can lead to
+> use-after-free races when page tables are collapsed / freed.
+>
+> This was reported by Sashiko [1] on a patch series which enables large
+> vmalloc mappings for s390:
+>
+> "
+> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
+> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
+> -> aligned_vread_iter() -> vmalloc_to_page() without taking
+> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
+> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
+>
+> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
+> __set_memory()                     read_kcore_iter() -> vread_iter()
+>   mmap_write_lock(&init_mm)          aligned_vread_iter()
+>   ...                                  __vmalloc_to_page()
+>   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
+>                                          ptep = pte_offset_kernel(pmd, addr)
+>     pmdp_replace_kernel(pmdp, ...)
+>     vmem_pte_free(pmd_deref(old))
+>                                          pte = ptep_get(ptep)
+>                                            <-- use-after-free
+> "
+>
+> Address this by acquiring a write mm_lock of init_mm in vread_iter().
+> This is similar to a recent fix in mm/ptdump [2].
+>
+> The "Fixes" commit introduced acquiring init_mm lock on huge vmap.
+> Therefore select that commit to make it more complete.
+>
+> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
+> [2] commit 27c32e553834 ("mm/ptdump: always stabilise against page table freeing using init_mm")
+>
+> Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
+
+What Mike said :) 41d88484c71c please.
+
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+> ---
+>
+> Based on linux-next 20261204.
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+>
+>  mm/vmalloc.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index aeb1cd4a5385..873ca016bd79 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -4917,7 +4917,12 @@ long vread_iter(struct iov_iter *iter, const char *addr, size_t count)
+>  	if ((unsigned long) addr + count < count)
+>  		count = -(unsigned long) addr;
+>
+> +	/*
+> +	 * Avoid use-after-free by concurrent kernel page table
+> +	 * modifications, e.g. page table collapsing.
+> +	 */
+> +	guard(mmap_write_lock)(&init_mm);
+
+You don't need a write lock here, a read lock suffices.
+
+>  	remains = count;
+>
+>  	vn = find_vmap_area_exceed_addr_lock((unsigned long) addr, &va);
+>
+> --
+> 2.53.0
+>
+
 --
-
-commit 41207535f3f4d3fbec13719d9742373b5c287de5
-Author: Mete Durlu <meted@linux.ibm.com>
-
-cpu/hotplug: Reject hotplug state changes for non-hotpluggable CPUs
-
-This commit rejects writes to the per-CPU hotplug/target sysfs attribute
-with -EPERM when dev_offline_disabled() is true for the CPU device.
-
-> diff --git a/kernel/cpu.c b/kernel/cpu.c
-> index b3c8553d7bd6c..fdc5273668c6e 100644
-> --- a/kernel/cpu.c
-> +++ b/kernel/cpu.c
-> @@ -2754,6 +2754,10 @@ static ssize_t target_store(struct device *dev, st=
-ruct device_attribute *attr,
->  	ret =3D lock_device_hotplug_sysfs();
->  	if (ret)
->  		return ret;
-> +	if (dev_offline_disabled(dev)) {
-> +		unlock_device_hotplug();
-> +		return -EPERM;
-> +	}
-> =20
->  	mutex_lock(&cpuhp_state_mutex);
->  	sp =3D cpuhp_get_step(target);
-
-[Severity: Medium]
-Can this unconditional dev_offline_disabled() check block bringing a
-hotpluggable CPU back online via hotplug/target?
-
-On arm64 with allow_mismatched_32bit_el0, enable_mismatched_32bit_el0()
-runs at CPUHP_AP_ONLINE_DYN with no teardown callback and calls
-dev_set_offline_disabled() on a hotpluggable secondary CPU mid-bringup.
-If a later startup callback fails and rolls the CPU back to CPUHP_OFFLINE,
-the flag stays set and subsequent writes to bring the CPU up fail with
--EPERM.
-
-This also turns st->state =3D=3D target no-op writes from commit 64ea6e44f8=
-5b
-("cpu/hotplug: Make target_store() a nop when target =3D=3D state") into
--EPERM on non-hotpluggable CPUs, whereas device_online() does not check
-dev_offline_disabled().  Limiting the check to downward transitions
-(st->state > target) would prevent offlining without breaking bringup or
-no-op writes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-fix_target=
-_state_hotpluggable-v2-1-df7e4dad4472@linux.ibm.com?part=3D1
+Cheers, Lorenzo
