@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202899;
-	b=pVg8XHv7hbGwq7j1PBLLr4c/2vCWEjt5K/3st36RCgPDqpGNBBECwQ/U5PrhWaWpAQqZ
-	 zj4F/RP9jvvAy2nZfww4Nq3TN1PEhsWPUbluHwVBFbWnEA3yBmYqzEP09qq4adidLUXGM
-	 Mn5SdO/Mizk5D9s21hijfXL49INMi9aLnWO8I2oEO6RM743wn51ZufQcMUFpHW6Xpcl5d
-	 /bpLq1Er1lrgDnaiU0FRjpH/AlQ/YI+QhGEQih+OL1N+K2gVpm5vE1DKIfm+/DfD/98Qy
-	 njk07S+HsN2GvqCcge2d5yx1N/qpfhd5ubg2epCVt35gfwn5eA/WtfU79CYNSqn3tLA==
+	t=1797219263;
+	b=aqV1mNi1EfPz0rZN+wLyFPy8ibdFY/do0nhxrMb2h9MAr7zwie2doocI/SOCBxu9qTZr
+	 tSbAm/HC5kMiMyj5ltagY/cPx2rrRVsfhAZn4v3244IUVoxfDXLP6EP0vSKGFYear3QmV
+	 /WFcEV6eX3tlp7REU/lRlGvetawk4NC5eve9lP1ZhDPgDlGrRm2V105oxthIkUYLsbedr
+	 Mcdziu2abuvjDC5L01fDiqKUDmxsZHUZJ7UW9Kn+yNxio2avCRSbGZTM6r4RprXWu8MzE
+	 m/EE5GR3VXegwCP4Jk5ItHGBmIqyDz+8Wjz3DmVo2RQLRuz/qLwjPconh+DopcA582Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219263;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VmU/x/e7ONFEfhYx6ULHR+/CUDG2MRKWKhonH6rP6VU=;
-	b=sEo0M+jw8agdh+u53af+VDgKfP7L43exfrqVzg1/ttezAdBUzOgxXCrBEIaz/whgPDMu
-	 T+wf9mIgbsu5aXjbWTvBB4B2EnySfjkKC36olXJ6Eo3JW9YS3990DPExg+A0R/Vrx+/yp
-	 kTpFvWnmFJjNZiXv9qwQNOG3yy4XU5blwQkWB/tQq7KJmXl5kgwBgdzYfAlHTnzgXfc7y
-	 NYM+iyLpzKo+jWeQZx+0qiXlVb3+X+ogASYStL41A2w3Ulsl//07E/22OS/BJZR6Ewf/L
-	 5IDTjPe8xfVv4FPkJ3HidGRW28zibU8GgjzgfmgogAMcN68GvAW8KVZhAtQDJPMp6WQ==
+	bh=t2t7oICCBO82rpXIWItnCGxdzB9pTHhUyv4RBlyD/eY=;
+	b=2yvacjVwUhG+kViONE3OXbSl5O0GrFd37lwWby63DkVyLs8/PUDiDC3rWoIvxEXAZxvb
+	 zkGjq63GO6MXfjHgepXgbMkPjWrupjM9ozIq9grTo7kY3bZraGvNWK14FDxhdQYqILNDf
+	 d9EcQ9uih5eQzrtPHU2ZwPvCofWXYk3VFrDxBThnSFz56k0mRPmmKSr3sRWJPi4LFqMkg
+	 Fx3Tqpn79YMATLYpM44TXc23u0vdKJIcQTuo5tyRKepXDR+QCPRBU9Yvan2Kv1DsIPe5H
+	 U+NyXSgdqmzI2uDeNsoQJb1A2cjnE9SqkEg/M258BypC5e5nnc3L6O3SJ57+CGYcBYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHECKbJx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5RRZTHm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D506D606A329;
-	Sun, 13 Dec 2026 23:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D313F606A31D
+	for <linux-s390@vger.kernel.org>; Mon, 14 Dec 2026 03:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHECKbJx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DFC1F01562;
-	Sun, 13 Dec 2026 23:01:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5RRZTHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77931F00936;
+	Mon, 14 Dec 2026 03:34:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202899;
-	bh=VmU/x/e7ONFEfhYx6ULHR+/CUDG2MRKWKhonH6rP6VU=;
+	s=k20260515; t=1797219263;
+	bh=t2t7oICCBO82rpXIWItnCGxdzB9pTHhUyv4RBlyD/eY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZHECKbJx5bAFHNn7oRJH1uMmKM5PArpwo+/faWkvVR/B2U9UXMFqlOg6FtN+teeN2
-	 i8Xa1LuG0zkCkjl086R36DajP2HW2y6noQ+TQqPK2CMM3wyYKc+R3gnjtfF1h9fLvd
-	 WN0RQCEXPELm6JX5ZckcnlL1KWCS5wx/B8LBEnhllRx3FN4ui5Ra9OimUNnvBGqbjD
-	 olCZfoaDsI1SNiHfGwAKWtfvwK24nC3gm27/dd77cEAE69ok7nQcAf6Rnpfk/fzuHf
-	 K8uP7c4sh6EOpo5bw212wBmn/fehzZJM21gc71tBk2dgRMFUeRCPnSO5m7+eMiyk5B
-	 JKyxIj3uNufZA==
-Message-ID: <sashiko-outbox-267409@kernel.org>
+	b=X5RRZTHmY3eAQDgqjiRhRu0sSobCRruoq3VUzx42Gdot+8Z6HbQf7iR/bk0L5oDBq
+	 l4//xlm+Jw/qefpvF4WxSPgev48ynz1Cfe7n3Bo4NSeFnJQkS8QZGPgnatmStGR5Ex
+	 yXQXR/YCArGu/bSMBZpJiQCZLgOB1R2y3sLZ0VDaY74EZB2DYDEpRFmsbz3JBZigJd
+	 OgMpUBJ+eC8RuVKXrsBCGe6d6YKt6xE8DuaYTytDMytEnlIO5cXK62E8rklliYhZPb
+	 rSZPkXiMAIeUjTLnKDjQEmCXazFoy84ypt2yPfvTRUMd6bOteP/nnvzCdDdAVBXXjm
+	 RcBhe9fYmLF7w==
+Message-ID: <sashiko-outbox-267737@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
+To: "Muchun Song" <songmuchun@bytedance.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, linux-mm@kvack.org, "Luiz Capitulino" <luiz.capitulino@linux.dev>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Gerald
+ Schaefer" <gerald.schaefer@linux.ibm.com>, "David Hildenbrand" <david@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, muchun.song@linux.dev
+In-Reply-To: <20261213033405.3936029-1-songmuchun@bytedance.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261213033405.3936029-1-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -61,37 +64,100 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:01:39 +0000
+Date: Mon, 14 Dec 2026 03:34:22 +0000
 
-Sashiko has finished reviewing this 14-patch series:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] s390/mm: DIRECT_MAP_PHYSMEM_END breaks dcssblk above
+  ident_map_size
+- [High] s390/mm: DIRECT_MAP_PHYSMEM_END starves
+  request_free_mem_region()
+- [High] s390/mm: DIRECT_MAP_PHYSMEM_END crashes kdump reusing OLDMEM
+  crashk_res
+- [Medium] s390/mm: unaligned ident_map_size breaks gfr_start()
+  alignment
+--
 
-- Patches 1, 8, and 9: no issues found.
-- Patch 2 ("KEYS: key_garbage_collector(): process in chunks"): 2
-  potential issues (2 Medium)
-- Patch 3 ("KEYS: Add key_gc_flush() for draining RCU callbacks"): 5
-  potential issues (1 High, 3 Medium, 1 Low)
-- Patch 4 ("dns_resolver: Move the key type into a separate module"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 5 ("NFSv4: Clear idmap keyring cache when the last clien..."): 4
-  potential issues (4 Medium)
-- Patch 6 ("smb: client: Clear idmap/SPNEGO caches when the last..."): 3
-  potential issues (3 Medium)
-- Patch 7 ("s390/cert_store: Start tracking subsystem keys"): 3
-  potential issues (1 High, 1 Medium, 1 Low)
-- Patch 10 ("nvme-keyring: Move the PSK key type into a separate..."): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 11 ("platform/cznic: turris-signing-key: Flush key GC on..."): 1
-  potential issue (1 Medium)
-- Patch 12 ("KEYS: trusted: Unregister key type on module exit in..."):
-  1 potential issue (1 Medium)
-- Patch 13 ("KEYS: Pin the backing kernel module for a key type"): 2
-  potential issues (2 Low)
-- Patch 14 ("KEYS: Remove key_type_dead"): 2 potential issues (1 High, 1
-  Low)
+commit 91c4cb9a35e4eea9d49e1b3ca7ac028d2977ae2d
+Author: Muchun Song <muchun.song@linux.dev>
 
-Detailed reviews have been sent as separate replies to patches 2-7 and
-10-14.
+s390/mm: fix vmemmap for memory above ident_map_size
+
+This patch defines DIRECT_MAP_PHYSMEM_END as ident_map_size - 1 on s390
+to cap the pluggable physical address range and free memory region
+allocations.
+
+> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+> index 56da819a79e6d..32a13d6d43587 100644
+> --- a/arch/s390/include/asm/page.h
+> +++ b/arch/s390/include/asm/page.h
+> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+>  #endif
+>  #define ident_map_size		vm_layout.identity_size
+> =20
+> +/*
+> + * The identity mapping and the vmemmap only cover ident_map_size.  This=
+ is
+> + * the maximum physical address for which the kernel can create struct p=
+ages.
+> + */
+> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
+
+[Severity: High]
+Does capping DIRECT_MAP_PHYSMEM_END at ident_map_size - 1 break attaching
+2 MiB-aligned dcssblk devices above guest RAM?
+
+DCSS segments cannot overlap System RAM in iomem_resource, so on z/VM
+guests with under 512 GiB of RAM they sit above ident_map_size up to
+MAX_DCSS_ADDR.  setup_kernel_memory_layout() reserves space up to
+max_mappable for them, which arch_get_mappable_range() exposes.
+
+Because mhp_get_pluggable_range() clamps arch_get_mappable_range().end to
+DIRECT_MAP_PHYSMEM_END, dcssblk_add_store() -> devm_memremap_pages() ->
+pagemap_range() -> mhp_range_allowed() will reject every 2 MiB-aligned
+DCSS segment above ident_map_size with -EINVAL and abort device creation.
+
+[Severity: High]
+Will this cause request_free_mem_region() to fail with -ERANGE on
+contiguous-RAM s390 systems?
+
+On systems without standby memory holes, setup_resources() fills all of
+[0, ident_map_size - 1] in iomem_resource with System RAM.  Because
+get_free_mem_region() searches below DIRECT_MAP_PHYSMEM_END for a
+disjoint range, MEMORY_DEVICE_PRIVATE callers have no free space left.
+
+setup_kernel_memory_layout() already reserves [vmemmap, __abs_lowcore)
+for struct pages and modify_pagetable() checks end <=3D __abs_lowcore, so
+deriving DIRECT_MAP_PHYSMEM_END from the vmemmap window capacity (capped
+by MAX_PHYSMEM_BITS) would avoid starving request_free_mem_region().
+
+[Severity: Medium]
+Can an unaligned ident_map_size cause request_free_mem_region() to return
+misaligned ranges?
+
+parse_boot_command_line() rounds mem=3D down to PAGE_SIZE, so
+ident_map_size is not guaranteed to be SUBSECTION_SIZE (2 MiB) or
+SECTION_SIZE (128 MiB) aligned.  gfr_start() computes end - size + 1
+directly from DIRECT_MAP_PHYSMEM_END without aligning down to align.
+
+When a free hole exists below a non-2 MiB-aligned ident_map_size,
+passing the returned resource to memremap_pages() -> __add_pages() hits
+check_pfn_span(), triggering a WARN(1) and failing with -EINVAL.
+
+[Severity: High]
+Does lowering DIRECT_MAP_PHYSMEM_END to ident_map_size - 1 panic a kdump
+kernel that reuses OLDMEM for crashk_res?
+
+In kdump, setup_ident_map_size() caps ident_map_size to oldmem_data.size
+(<=3D oldmem_data.start).  With a crashkernel=3D size below ident_map_size,
+reserve_crashkernel() reuses OLDMEM for crashk_res and setup_resources()
+adds it to memblock.memory above ident_map_size.
+
+mminit_validate_memmodel_limits() then fires WARN_ON_ONCE(1) and skips
+section setup for crashk_res without removing it from memblock.memory.
+sparse_init_subsection_map_range() later walks memblock.memory and hits a
+NULL pointer dereference on ms or ms->usage, panicking during early boot.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212225653.4053=
-928-1-jarkko@kernel.org
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213033405.3936=
+029-1-songmuchun@bytedance.com?part=3D1
