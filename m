@@ -1,89 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243443;
-	b=wj/5TfMBnCh8zLUlvVe9VOjwgh/ldG1eR1hvgepFdwB12t3r0ppqbE9hWrkmjI8t2scG
-	 e0soLuJbTgMD/zVt8GEI+5q5bGqlmtF3EUcg88zLq/E36nMpBIeRIQ6bfWfA+/6nIpR0w
-	 G5Twz5skl8qxG+vMnv8dP+NclMcYBL2ta7/APIdF9gcny8c2Y9T6V/IqSYNdkaOU2Pszv
-	 qBqYN3xzbqLZt1CSPuyGLecaTNbDZkD3FmzxzWzgE6Rk3xzQQ6lRdO5JkFBFL8A77PhEJ
-	 a/U2A7tFIL3BkcDIO81Wq3l8X3aXfO+iRzsiAVOsAK3Wg0eux5Pm3tkNZ3cx/wZsY0A==
+	t=1797245154;
+	b=4ZWl0CuAsvmR0Fmp8KYqSOVwj5hev77NjVBbf4POCFBcL8BOK7GQngecBjFYA5blTM5Q
+	 zmkmku9uFiR7kZl2KGnPgSPkrbLbyqbA8dTI4ADAnbQt9+PgnZnq/FU2saJitZUt4oba2
+	 iwEr4g8pA/H3G/ao9TM2fJSZ+NI68KanWuE+F/Eb4f+zul7xSpH5j6quhdOnBSW54u40o
+	 c3N/ScC0DlNUJXWBR8kiQmZCF3lzA8ZLIfQzUoaLAF41rsF2igRPAbjpKMGP0XKThV54U
+	 3/RTb7Uak3yA3AJOIOGxFbQFvW1F+ZN8SgU6YTdxnCU7tWUHJoiVYY3QRQTHaHRh44g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5JwePI8HBAyCQbgs6qZaY2gmJa5/b4OrFDXXlU5Atwc=;
-	b=azE6awmh9Q11+8W2wIFaNJryQwH+dIQcESONRo1Awn6zWXqaQKSyoV7YNgW5ENmu2wOB
-	 Ly40xwasVECScUNGZuk7amTD+eWoSuzOAffqJWjoxYhR9hXBVAaxLPHg2wiQap3NdC7gR
-	 livBMN8bnTg8B4pNYSlnRlKiOSI+by1sZdDX76rzjWxszu4Ek17yqMd5I3qKni4IGvc7Q
-	 6kngl0PbTWeTVivYOj0An/ffwd/U07mGI5onepuD1Ab2mvKnvHzzrXc9MMmNfFpcDOJLv
-	 HwqE61vCfTRLrNtTHBXLlPh5KoBjsHokOQ4TfaZmc8Mm2WZrWqfNnpvWHFT+krE7KCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245154;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QnpYjIQdPL8zfrHVM0WctqvS5kYUG9uwaBKACINIlm8=;
+	b=cmK9Rcx3lCg8z4IOrMbcogQaZeMeSk2zWoq3r9/x58QDdccZS602x9e75sa9RpHdTHhB
+	 D/dVQJw+pL6OMtJSncjVqsvfCqc4e6mYpmvI7j2WI97Y5AtkflW8/5cB0uJsp9ujuK3km
+	 mFcm3kSP8qQ/zEe/4rAAIfhJVX55+FAQABtwbdqjNgMDm6qoM59Z6aFKPBhQehWrBZE12
+	 X3K2hROyYjda3euCxBIJMXGggz8LEXfm2i8YTRMx19jXkQrTBDr5ns/TW6EhJqlQooLuf
+	 aNXsLX+/yiv+tDl3vGdwdT9gzSw3woE7XRq9Ki+aCvX+/NbNhAWcteAevT7OO/Na2Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HOlsujK9;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fx0NPpW+;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687EE606A327
-	for <linux-s390@vger.kernel.org>; Mon, 14 Dec 2026 10:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 687EE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F290606A685;
+	Mon, 14 Dec 2026 10:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F290606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HOlsujK9
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so10737105e9.3
-        for <linux-s390@vger.kernel.org>; Mon, 14 Dec 2026 02:17:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797243441; x=1797848241; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5JwePI8HBAyCQbgs6qZaY2gmJa5/b4OrFDXXlU5Atwc=;
-        b=HOlsujK9ViKYD+xDKUzf1f5Qe8IZZ8U3ynCaUW3NelC5AGB9jOHQLJWm9d/DFWZvj/
-         CFGHRoF/NG0co/+ZPcGyPCUTFsqAZ3CY04iDMkSCh5KCHe4MYxFEf5uMkIBQIP5ApaL5
-         fVJX/xlamgIIdM+kBSzZHaTqc/afMdcfAY/mQ7V2dTHPEy7wHNlRT8dRN3fB5+LtM7fv
-         tG24x6LmTwZjunwfs4Lh9zKHa3kQiPf4R3Vb1+ppXmvEfFK3Ec8NDm2ijDr0vdE4X9zD
-         cJ8E2YzbJ+JH2s13OHKxv4ovWkgmdvTtpTKlf49E4JfGMZmQq6oBTdGgrhIPHdErWu8X
-         qqPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243441; x=1797848241;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5JwePI8HBAyCQbgs6qZaY2gmJa5/b4OrFDXXlU5Atwc=;
-        b=OdsPRcTz1mSRRvfH9nFzbyD2zrecbjYiSKKQhveBwCs+5CbKrbCGdPZSrgUsT8jC06
-         Ft2K0zFGRuxwFhQwaXL9tOGpTBdM8QGNmRruLKIO3ClfxcIX3krZ0SOf9N3ACMFNjozl
-         KugtFCRZNjKkS9ACfyYtN8dvg+xt+Xo+amRq2vzimT+V8lT3LFB241Y4pTFzjGRddEZX
-         cRj7kowptOxZjqZki+H3wEeDnLP8rciSThXh/rFC5JxQmrep8odYEGB8AHQll5v41HNA
-         YcjqJURMf7qk5GZ2/qcDsgz6ufCLNAU2e7uhcjCTPVcNtRCISkbccBnIOlqYXhvBlvcX
-         9SbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKxrdvXE9+CgrSDsU2/MFiLt9O9n3MvWJ8bg3rWNWdD7dnn98cC51+cv/mMv9y7e6uuvlk8VyKYrcE@vger.kernel.org
-X-Gm-Message-State: APuU4Z8T0cVi4G9fCsqGO0WjNllPu0FjrTjH2O/2uMlZcbnytAm9cOVm
-	flKPM7P4xx3iZAuwIJs/2A4YJQnYqJDY9dFo8v2glv3mVcp59P+qp3XBuh6icrtGlp0n1QHPFf4
-	XyElvBLU=
-X-Gm-Gg: AZFdTZdTOgCG4/RZWoDDKWI1WZkYnj30jFb/4XyaZtJ7U69cloCh/mACrvH9/EwOfVi
-	1Gtt6rk3/lViZ4MuXrwKmfZUIYdgAUx12Y6VXtxhy5W9XIgtAAGldJbKEG5M1wGWMnuVrij89HQ
-	1R/Tvb9EBqvBz5H6pXSPdl1OJAhb9l3tfXUZPdm8J5UIxbgEjzdretjJ2K1EPL6GYLnYMG8lwm8
-	PCxR395CBwdYz0B3P1kI2sBgPZbQD3/ImCPhg9oBnAVdpLnFWOwyq2/+kL5soOmV33aJ6p+tHov
-	ZHooyLeOp45NcEUsKewtSkkm1AJPgXwdyPic80REWER8Yn2axgFa0ZVBPncYOlTgurKkyrqSU/x
-	t3Hu0QpP5ILDbqcTIu0OXodKKwiCdS9IuUnuPs6+Br/nVk2pSXWpY2e3D51L0Z1GoyEls6TvOI9
-	d0SG+57lrLbIbjAO2QOVPWUGO5I5/+ltnqdVmxDjSUimUMknu6eJ/+6j4+Ftvp55o2rluiu/Ym1
-	DZppxYQdigSmpucEDF5zWGRs3pl+Klg/4G8wQlwKF1qjp/4U0msVdDoHTzRDIH4gmujzfJuWSTq
-	5+drdadiDQaImdXnDhTuQixMrdTPI8mjeqSyT0S2LVNUWCLdPG79LzYwMqNMEX5dSg==
-X-Received: by 2002:a05:600c:c093:b0:4bc:9068:fc57 with SMTP id 5b1f17b1804b1-4bc9068fe53mr61960765e9.14.1797243440456;
-        Mon, 14 Dec 2026 02:17:20 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a3f92aasm258291135e9.2.2026.12.14.02.17.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 02:17:20 -0800 (PST)
-Message-ID: <2e258f4c-adef-4f4d-bd85-75e6510dee0b@suse.com>
-Date: Mon, 14 Dec 2026 11:17:19 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fx0NPpW+
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7URxR900833;
+	Mon, 14 Dec 2026 10:45:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pp1; bh=QnpYjIQdPL8zfrHVM0WctqvS5kYU
+	G9uwaBKACINIlm8=; b=fx0NPpW+UgpVrc8D/BWmS4sqZ2tYfEkuHY00CwpBz+uH
+	WevKwgd+fKl7V1WiknV3p5AZUQVQS3UEEgdInfASDWJijvUCyNifQ3kNZ/cEeG38
+	udVFQCTHuRgHB3l7i0ShPi+3nbQXL1kvZEeZrlssJvmQNskAJZQ+BAzmxLfrfECO
+	qb4AwB1nukpZwx/IMdK8zCzuzXkJClQKbg/E3j2B9NVJYzSa2Oc53hC9O6WwTRQB
+	wEH3oFmsnkLGStoRGdpMnkiW8HJfGYZU3MZRr2ZD4KAlAc0kxs7b0evx8jGFekDy
+	77hlgOBm0sOuICwJsiOr+P9SfgB6pCuKYbe8MlGTSQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw0rfq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 10:45:41 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YHjM1671473;
+	Mon, 14 Dec 2026 10:45:40 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3gvf88-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 10:45:40 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEAjdGu27001434
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 10:45:39 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1AC3558059;
+	Mon, 14 Dec 2026 10:45:39 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DA6A75805B;
+	Mon, 14 Dec 2026 10:45:35 +0000 (GMT)
+Received: from [9.68.17.252] (unknown [9.68.17.252])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 10:45:35 +0000 (GMT)
+From: Mete Durlu <meted@linux.ibm.com>
+Date: Mon, 14 Dec 2026 11:45:21 +0100
+Subject: [PATCH v2] cpu/hotplug: Reject hotplug state changes for
+ non-hotpluggable CPUs
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -93,446 +86,141 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] module: drain external refs before freeing a
- failed-init module
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: mcgrof@kernel.org, da.gomez@kernel.org, samitolvanen@google.com,
- atomlin@atomlin.com, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
- pasic@linux.ibm.com, wintera@linux.ibm.com
-References: <20261207114202.3068-1-mjambigi@linux.ibm.com>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261207114202.3068-1-mjambigi@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-fix_target_state_hotpluggable-v2-1-df7e4dad4472@linux.ibm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQqDMBBFryKzbsQJKqar3qOIRB3jgBpJoljEu
+ zf1BF2+B//9Ezw5Jg/P5ARHO3u2SwT5SKAb9WJIcB8ZZCZLlJiLgY8maGcoND7oQM1owzptxuh
+ 2IoG56lCV1ZBRAbGxOoqDu/+uI4/sg3Wf+27Hn/23vKNAkVclqaEvikqp18TLdqTczmlnZ6iv6
+ /oC6vKMjM4AAAA=
+X-Change-ID: 20261214-fix_target_state_hotpluggable-149c1968f0e5
+To: Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        "H. Peter Anvin" <hpa@zytor.com>,
+        Szabina Korbai <szkorbai@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org, x86@kernel.org,
+        Mete Durlu <meted@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b1fc8d5 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=umlpnNU4YDgEFAVOk8AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: M3ZFzD7r1Bh-RoyKZElviIQXnRFEAMYr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfXwktQ35++f2yc
+ 2mwniENO1KW0bdBIp9EQ/SiYYWMWbtt/apM0ckTMoLRdEhubj3vZtRoPYzgiBU2gTKCDKaI4Vzr
+ 8IUnKxWK3mqdou2Wwqaod8bLNgebeMw=
+X-Proofpoint-GUID: M3ZFzD7r1Bh-RoyKZElviIQXnRFEAMYr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX8GkBSqsgJNPl
+ BxsOa4FaoA4fJYe6/1ooS6suwInA40yRVPQzWmKHeCcJVWepM95TfcaascSfVmKMG4dNbHPOfUe
+ Cz/FTMTMLL+IoKfJ8hjfgktDfTiDBGn3uJRFw1CPkvaMX3uXsfxRvZtoRUHWbfkqwdxONWpTCSI
+ MHDqYgRNu7yIJfnJyYkveHcjHrKLRkrV3rEfbAaGZFWbmZ+odLY9p7Uqsj4ZYR4S/rMtm36+FRi
+ 4MSn1/EVfd746crRrQchErSDuzO2ERFdYHa0AwZW2TZ8uqOqHaY3VvvPhGIuRTprAviDLhmnbTs
+ d4nUpScq3TpDNXMGzGLY10WLIz2uARyEBl8bUXs2slaMBY/X+0K/6yc+zYX+Wr3SsYdDthAsWaY
+ gTT7Pj9pljj7ZVr1kerqlyMswiRCqBvkEOpJ3gxbAkyQ2/t2dX6lk7ETL/BKOJuTSJX1P5IJaFB
+ 8n9C877LfnMU431Wk8Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140041
 
-On 12/7/26 12:42 PM, Mahanta Jambigi wrote:
-> When a module's __init makes it externally reachable and a later __init
-> step fails, do_init_module() frees the module while callers that entered
-> through that interface and called try_module_get() may still be running
-> module code. The normal unload path in try_stop_module() refuses to
-> proceed while references are held; the init-failure path has no such
-> check.
-> 
-> Drop the base reference and wait for the remaining ones to be put before
-> the GOING teardown and free_module() run, as the unload path does; a
-> getter that raced the state change is either counted and waited for, or
-> finds a zero count. If references have to be drained, idempotent loads
-> of the failed module are released before the wait, so only the loading
-> task is delayed.
-> 
-> The base reference is dropped with atomic_dec_if_positive(), so a buggy
-> init that put more references than it took leaves the count at zero
-> instead of underflowing it; a getter then cannot revive the module. The
-> drain reads the count with acquire ordering, pairing with the fully
-> ordered module_put(), so the teardown that follows cannot miss a
-> reference holder's earlier work.
-> 
-> The wait is not interruptible and has no timeout. It sleeps idle and
-> freezable, so it neither contributes to the load average nor blocks
-> system suspend, and it polls once a second. A reference that is never
-> put keeps the module in MODULE_STATE_GOING and the loading task waiting;
-> after 10 seconds the loader warns once with the remaining count and
-> keeps waiting. A module that loads successfully and then leaks a
-> reference like this cannot be unloaded either, where rmmod returns
-> -EWOULDBLOCK. A dependent load waiting for a symbol from the failed
-> module does not wait indefinitely: resolve_symbol_wait() gives up after
-> 30 seconds, so a long drain shows up as that error.
-> 
-> The missing check predates the git history, so there is no Fixes: tag.
-> 
-> Link: https://lore.kernel.org/linux-modules/85cb4573-32dd-44fd-a034-12372a362aa0@linux.ibm.com/
-> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
-> [...]
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 34e0204ea37c..5ae04d9977fc 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-> @@ -29,6 +29,7 @@
->  #include <linux/rcupdate.h>
->  #include <linux/capability.h>
->  #include <linux/cpu.h>
-> +#include <linux/jiffies.h>
->  #include <linux/moduleparam.h>
->  #include <linux/errno.h>
->  #include <linux/err.h>
-> @@ -3095,13 +3096,17 @@ void flush_module_init_free_work(void)
->  static bool async_probe;
->  module_param(async_probe, bool, 0644);
->  
-> +struct idempotent;
-> +
-> +static int idempotent_complete(struct idempotent *u, int ret);
-> +
+The per-CPU hotplug state attributes (state/target/fail) are created for
+every registered CPU device, regardless of whether the architecture
+marked that CPU as hotpluggable.  While the regular "online" attribute
+is only writable for hotpluggable CPUs, target_store() accepts writes
+for any registered CPU and invokes cpu_up()/cpu_down() on it, bypassing
+the architecture's decision and allowing non-hotpluggable CPUs to be
+taken offline or brought online.
 
-The module loader code is generally organized to avoid forward
-declarations. A patch can be added to move the idempotent logic (struct
-idempotent, idem_hash, idem_lock, idempotent(), idempotent_complete(),
-idempotent_wait_for_completion()) earlier in the file, before
-do_init_module().
+Check dev_offline_disabled() in target_store() and reject the write
+if the CPU cannot be hotplugged, mirroring the behaviour of the
+regular CPU online/offline interface.
 
->  /*
->   * This is where the real work happens.
->   *
->   * Keep it uninlined to provide a reliable breakpoint target, e.g. for the gdb
->   * helper command 'lx-symbols'.
->   */
-> -static noinline int do_init_module(struct module *mod)
-> +static noinline int do_init_module(struct module *mod, struct idempotent *idem)
+Fixes: 757c989b9994 ("cpu/hotplug: Make target state writeable")
+Reported-by: Szabina Korbai <szkorbai@linux.ibm.com>
+Signed-off-by: Mete Durlu <meted@linux.ibm.com>
+---
+Changes in v2:
+- Replace direct check to dev->hotpluggable with dev_offline_disabled()
+  under lock_device_hotplug_sysfs(). [Sashiko]
+- Link to v1: https://lore.kernel.org/r/20261214-fix_target_state_hotpluggable-v1-1-486e9fd55899@linux.ibm.com
 
-Since the idempotent instance is now propagated down to
-do_init_module(), I think it would be better to make it a regular member
-of the load_info struct, which is normally used to track temporary data
-that needs to be passed around while loading a module. However, this
-could be done later.
+Architectures can mark a subset of CPUs as non-hotpluggable,
+preventing regular hotplug operations involving those CPUs.
+In its current state hotplug state attribute "target" does not account
+for that criteria and allows non-hotpluggable CPUs to be (un)hotplugged.
 
->  {
->  	int ret = 0;
->  	struct mod_initfree *freeinit;
-> @@ -3229,6 +3234,58 @@ static noinline int do_init_module(struct module *mod)
->  	mod->state = MODULE_STATE_GOING;
->  	synchronize_rcu();
->  	module_put(mod);
-> +
-> +#ifdef CONFIG_MODULE_UNLOAD
-> +	/*
-> +	 * The state change refuses new references. Dropping the base
-> +	 * reference lets the count reach zero, so a getter that raced the
-> +	 * state change is either counted and waited for here, or finds
-> +	 * zero. Wait for the remaining references to go before the GOING
-> +	 * teardown, which assumes that no reference is held, as
-> +	 * try_stop_module() guarantees on the unload path. Until then
-> +	 * module_refcount() reports one less than the references held.
-> +	 *
-> +	 * module_put() can run under a raw spinlock with interrupts
-> +	 * disabled, so a regular wait queue cannot be used and the rare
-> +	 * failure path should not add a wake-up to that hot path. Poll the
-> +	 * count instead, and warn once if a reference is still held after
-> +	 * 10 seconds.
-> +	 *
-> +	 * dec_if_positive keeps the count from underflowing if a buggy
-> +	 * init dropped more references than it took; a count of zero then
-> +	 * stays zero and no getter can revive the module. The sleep below
-> +	 * is idle and freezable, so it neither contributes to the load
-> +	 * average nor blocks system suspend, and it polls once a second.
-> +	 */
-> +	if (atomic_dec_if_positive(&mod->refcnt) > 0) {
-> +		unsigned long start = jiffies;
-> +		unsigned long warn_at = start + msecs_to_jiffies(10 * 1000);
-> +		unsigned long delay = msecs_to_jiffies(1000);
-> +		bool warned = false;
-> +		int refs;
-> +
-> +		/*
-> +		 * Release idempotent loads before waiting, so a failed init
-> +		 * delays only the task that ran it.
-> +		 */
-> +		if (idem)
-> +			idempotent_complete(idem, ret);
-> +
-> +		while ((refs = atomic_read_acquire(&mod->refcnt)) > 0) {
-> +			if (!warned && time_after(jiffies, warn_at)) {
-> +				pr_warn("%s: init failed but %d reference(s) are still held after 10s\n",
-> +					mod->name, refs);
-> +				warned = true;
-> +			}
-> +			set_current_state(TASK_IDLE | TASK_FREEZABLE);
-> +			schedule_timeout(delay);
-> +			__set_current_state(TASK_RUNNING);
-> +		}
-> +		if (warned)
-> +			pr_info("%s: init failed, references drained after %lu s\n",
-> +				mod->name, (jiffies - start) / HZ);
-> +	}
-> +#endif
+Given that CPU 0 is unhotpluggable on both s390 and x86;
 
-The new wait logic can be moved into a separate function, since
-do_init_module() is already quite long.
+$ echo 0 > /sys/devices/system/cpu/cpu0/hotplug/target
 
-The code shouldn't depend on CONFIG_MODULE_UNLOAD. Otherwise, the
-use-after-free would remain present in builds with
-CONFIG_MODULE_UNLOAD=n. Instead, a preparatory patch should be added to
-make minimal reference tracking available in this configuration as well.
+On s390 this leads to unexpected memory free operations and dumps stack;
 
-As mentioned previously, I don't think polling for module::refcnt to
-drop to 0 is the best approach. The task can be made to sleep properly
-and be woken up by module_put() when the refcnt goes to 0. This was
-already implemented using a waitqueue in v2. However, the issue was that
-module_put() can be called in atomic context, where wake_up_all() is not
-allowed on PREEMPT_RT since the waitqueue lock can sleep. Instead of
-going back to polling, this can be addressed by scheduling a work item
-to make the wake_up_all() call. Alternatively, the approach in v1 with
-a per-module completion could be reconsidered, as the single-waiter
-complete() is ok in atomic context.
+[   48.605747]  [<0000037985f7aca0>] vfree.part.0+0x150/0x2a0
+[   48.605749] ([<0000037985f7ac9c>] vfree.part.0+0x14c/0x2a0)
+[   48.605750]  [<0000037985bd64ee>] __cpu_die+0x14e/0x1d0
+[   48.605753]  [<0000037985c1c4ce>] takedown_cpu+0xee/0x170
+[   48.605755]  [<0000037985c1d0dc>] cpuhp_invoke_callback+0x11c/0x510
+[   48.605758]  [<0000037985c1d55e>] __cpuhp_invoke_callback_range+0x8e/0x1d0
+[   48.605761]  [<0000037986c1902a>] _cpu_down.constprop.0+0x16a/0x4b0
+[   48.605763]  [<0000037985c1f322>] __cpu_down_maps_locked+0x32/0x40
+[   48.605766]  [<0000037985c3ce3e>] work_for_cpu_fn+0x2e/0x50
+[   48.605768]  [<0000037985c41dd0>] process_one_work+0x1d0/0x410
+[   48.605770]  [<0000037985c437f6>] worker_thread+0x1f6/0x3d0
+[   48.605772]  [<0000037985c4f7dc>] kthread+0x12c/0x150
+[   48.605773]  [<0000037985bbd008>] __ret_from_fork+0x48/0x180
+[   48.605775]  [<0000037986c247fa>] ret_from_fork+0xa/0x30
+[   48.605777] Last Breaking-Event-Address:
+[   48.605778]  [<0000037985c1afaa>] __warn_printk+0x10a/0x120
+[   48.605780] ---[ end trace 0000000000000000 ]---
 
-It would be good to add a comment explaining that this logic is a last
-resort to prevent things from going wrong. Ideally, when a failed init
-runs its unwind path and unregisters from a specific subsystem, that
-subsystem should ensure that the module is no longer referenced by any
-in-flight operations. It has more control over the situation and can,
-for instance, cancel these operations. The module loader cannot do
-anything smarter than wait.
+On my x86 laptop, offlining does not seem to be causing
+anything, but hotplugging CPU0 again caused a hang. Couldn't capture a
+dmesg output but journalctl shows;
 
-The code properly signals waiters on idempotent finit_module() loads.
-However, it should also handle duplicate init_module() loads by waking
-up waiters on module_wq. I realize that Sashiko found some issues with
-this, but they should be worked out.
+kernel: CPU0 failed to report alive state
 
->  	blocking_notifier_call_chain(&module_notify_list,
->  				     MODULE_STATE_GOING, mod);
->  	klp_module_going(mod);
-> @@ -3450,7 +3507,7 @@ static int early_mod_check(struct load_info *info, int flags)
->   * zero, and we rely on this for optional sections.
->   */
->  static int load_module(struct load_info *info, const char __user *uargs,
-> -		       int flags)
-> +		       int flags, struct idempotent *idem)
->  {
->  	struct module *mod;
->  	bool module_allocated = false;
-> @@ -3610,7 +3667,7 @@ static int load_module(struct load_info *info, const char __user *uargs,
->  	/* Done! */
->  	trace_module_load(mod);
->  
-> -	return do_init_module(mod);
-> +	return do_init_module(mod, idem);
->  
->   livepatch_cleanup:
->  	if (is_livepatch_module(mod))
-> @@ -3687,7 +3744,7 @@ SYSCALL_DEFINE3(init_module, void __user *, umod,
->  		return err;
->  	}
->  
-> -	return load_module(&info, uargs, 0);
-> +	return load_module(&info, uargs, 0, NULL);
->  }
->  
->  struct idempotent {
-> @@ -3695,6 +3752,7 @@ struct idempotent {
->  	struct hlist_node entry;
->  	struct completion complete;
->  	int ret;
-> +	bool completed;
+and
 
-idempotent_complete() also calls complete() on its own
-idempotent::complete instance. The function can therefore use
-completion_done(&u->complete) to detect whether it has already been
-called, instead of tracking this separately with idempotent::completed.
+kernel: watchdog: BUG: soft lockup - CPU#12 stuck for 22s! [ServiceWorker t:563977]
 
+Introduce a check for dev_offline_disabled() in target_store() and reject the
+write if the CPU cannot be hotplugged, mirroring the behaviour of the
+regular CPU online/offline interface.
 
-I'm attaching a slightly updated patch with some of my proposed changes.
+Not sure if this is the best way to tackle this, another option would be
+to fully remove the "target" from the attribute group for CPUs marked
+non-hotpluggable. I just chose the least invasive way.
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..3f541ef0f99f 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -61,6 +61,9 @@
- #include <linux/debugfs.h>
- #include <linux/execmem.h>
- #include <linux/error-injection.h>
-+#include <linux/jiffies.h>
-+#include <linux/timer.h>
-+#include <linux/workqueue.h>
- #include <uapi/linux/module.h>
- #include "internal.h"
- 
-@@ -960,6 +963,15 @@ bool try_module_get(struct module *module)
- }
- EXPORT_SYMBOL(try_module_get);
- 
-+static DECLARE_WAIT_QUEUE_HEAD(module_ref_wq);
-+
-+static void module_ref_wake(struct work_struct *work)
-+{
-+	wake_up_all(&module_ref_wq);
-+}
-+
-+static DECLARE_WORK(module_ref_wake_work, module_ref_wake);
-+
- void module_put(struct module *module)
- {
- 	int ret;
-@@ -968,6 +980,16 @@ void module_put(struct module *module)
- 		ret = atomic_dec_if_positive(&module->refcnt);
- 		WARN_ON(ret < 0);	/* Failed to put refcount */
- 		trace_module_put(module, _RET_IP_);
-+
-+		/*
-+		 * If this was the last reference, wake up the task in
-+		 * drain_module_refs() that may be waiting after a failed init.
-+		 * The wakeup is deferred to a workqueue because module_put()
-+		 * can be called in atomic context, where wake_up_all() is not
-+		 * allowed on PREEMPT_RT since the waitqueue lock can sleep.
-+		 */
-+		if (unlikely(ret == 0 && waitqueue_active(&module_ref_wq)))
-+			schedule_work(&module_ref_wake_work);
- 	}
- }
- EXPORT_SYMBOL(module_put);
-@@ -3095,13 +3117,79 @@ void flush_module_init_free_work(void)
- static bool async_probe;
- module_param(async_probe, bool, 0644);
- 
-+struct idempotent;
-+
-+static int idempotent_complete(struct idempotent *u, int ret);
-+
-+struct module_ref_warn {
-+	struct timer_list timer;
-+	struct module *mod;
-+	bool warned;
-+};
-+
-+static void module_ref_warn(struct timer_list *timer)
-+{
-+	struct module_ref_warn *warn = timer_container_of(warn, timer, timer);
-+	int refs = atomic_read(&warn->mod->refcnt);
-+
-+	if (refs > 0) {
-+		pr_warn("%s: init failed but %d reference(s) are still held after 10s\n",
-+			warn->mod->name, refs);
-+		warn->warned = true;
+Thank you!
+---
+ kernel/cpu.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 376d297a6292..09f0f8106a50 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -2754,6 +2754,10 @@ static ssize_t target_store(struct device *dev, struct device_attribute *attr,
+ 	ret = lock_device_hotplug_sysfs();
+ 	if (ret)
+ 		return ret;
++	if (dev_offline_disabled(dev)) {
++		unlock_device_hotplug();
++		return -EPERM;
 +	}
-+}
-+
-+/*
-+ * Wait for any remaining references to be dropped after a module's init
-+ * function fails.
-+ *
-+ * During initialization, a module can register itself with various subsystems,
-+ * which may in turn take references on it. This is normally fine and is
-+ * optimized for the happy path. The problem occurs if the init function fails
-+ * and the module must be freed. Ideally, unwinding the init should also drop
-+ * all acquired references. An individual module has better control over how to
-+ * wait for its references to be dropped, cancel pending work, etc. However, as
-+ * a general mechanism, the module loader also waits for all references to be
-+ * dropped. This prevents a use-after-free that would occur if the module were
-+ * freed while still in use elsewhere in the kernel.
-+ */
-+static void drain_module_refs(struct module *mod, struct idempotent *idem,
-+			      int ret)
-+{
-+	struct module_ref_warn warn = { .mod = mod };
-+	unsigned long start = jiffies;
-+	int refs;
-+
-+	/* Drop MODULE_REF_BASE (=1). */
-+	refs = atomic_dec_if_positive(&mod->refcnt);
-+	if (WARN_ON(refs < 0) || refs == 0)
-+		return;
-+
-+	/* Notify idempotent loads of the result so they don't have to wait. */
-+	if (idem)
-+		idempotent_complete(idem, ret);
-+
-+	/* Log a warning if the wait exceeds 10 seconds. */
-+	timer_setup_on_stack(&warn.timer, module_ref_warn, 0);
-+	mod_timer(&warn.timer, jiffies + 10 * HZ);
-+
-+	/* Wait for module_put() to wake us when the refcount reaches 0. */
-+	wait_event_state(module_ref_wq, atomic_read_acquire(&mod->refcnt) == 0,
-+			 (TASK_IDLE | TASK_FREEZABLE));
-+	timer_delete_sync(&warn.timer);
-+	timer_destroy_on_stack(&warn.timer);
-+	if (warn.warned)
-+		pr_info("%s: init failed, references drained after %lu s\n",
-+			mod->name, (jiffies - start) / HZ);
-+}
-+
- /*
-  * This is where the real work happens.
-  *
-  * Keep it uninlined to provide a reliable breakpoint target, e.g. for the gdb
-  * helper command 'lx-symbols'.
-  */
--static noinline int do_init_module(struct module *mod)
-+static noinline int do_init_module(struct module *mod, struct idempotent *idem)
- {
- 	int ret = 0;
- 	struct mod_initfree *freeinit;
-@@ -3229,6 +3317,8 @@ static noinline int do_init_module(struct module *mod)
- 	mod->state = MODULE_STATE_GOING;
- 	synchronize_rcu();
- 	module_put(mod);
-+	drain_module_refs(mod, idem, ret);
-+
- 	blocking_notifier_call_chain(&module_notify_list,
- 				     MODULE_STATE_GOING, mod);
- 	klp_module_going(mod);
-@@ -3450,7 +3540,7 @@ static int early_mod_check(struct load_info *info, int flags)
-  * zero, and we rely on this for optional sections.
-  */
- static int load_module(struct load_info *info, const char __user *uargs,
--		       int flags)
-+		       int flags, struct idempotent *idem)
- {
- 	struct module *mod;
- 	bool module_allocated = false;
-@@ -3610,7 +3700,7 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	/* Done! */
- 	trace_module_load(mod);
  
--	return do_init_module(mod);
-+	return do_init_module(mod, idem);
- 
-  livepatch_cleanup:
- 	if (is_livepatch_module(mod))
-@@ -3687,7 +3777,7 @@ SYSCALL_DEFINE3(init_module, void __user *, umod,
- 		return err;
- 	}
- 
--	return load_module(&info, uargs, 0);
-+	return load_module(&info, uargs, 0, NULL);
- }
- 
- struct idempotent {
-@@ -3731,6 +3821,9 @@ static bool idempotent(struct idempotent *u, const void *cookie)
-  * up completing the operation. We now need to walk the list,
-  * remove everybody - which includes ourselves - fill in the return
-  * value, and then complete the operation.
-+ *
-+ * Only the first call for a request walks the list, so entries of a
-+ * newer request for the same file are left alone.
-  */
- static int idempotent_complete(struct idempotent *u, int ret)
- {
-@@ -3740,6 +3833,9 @@ static int idempotent_complete(struct idempotent *u, int ret)
- 	struct hlist_node *next;
- 	struct idempotent *pos;
- 
-+	if (completion_done(&u->complete))
-+		return ret;
-+
- 	spin_lock(&idem_lock);
- 	hlist_for_each_entry_safe(pos, next, head, entry) {
- 		if (pos->cookie != cookie)
-@@ -3774,7 +3870,8 @@ static int idempotent_wait_for_completion(struct idempotent *u)
- 	return u->ret;
- }
- 
--static int init_module_from_file(struct file *f, const char __user * uargs, int flags)
-+static int init_module_from_file(struct file *f, const char __user *uargs, int flags,
-+				 struct idempotent *idem)
- {
- 	bool compressed = !!(flags & MODULE_INIT_COMPRESSED_FILE);
- 	struct load_info info = { };
-@@ -3810,7 +3907,7 @@ static int init_module_from_file(struct file *f, const char __user * uargs, int
- 		info.len = len;
- 	}
- 
--	return load_module(&info, uargs, flags);
-+	return load_module(&info, uargs, flags, idem);
- }
- 
- static int idempotent_init_module(struct file *f, const char __user * uargs, int flags)
-@@ -3822,7 +3919,7 @@ static int idempotent_init_module(struct file *f, const char __user * uargs, int
- 
- 	/* Are we the winners of the race and get to do this? */
- 	if (!idempotent(&idem, file_inode(f))) {
--		int ret = init_module_from_file(f, uargs, flags);
-+		int ret = init_module_from_file(f, uargs, flags, &idem);
- 		return idempotent_complete(&idem, ret);
- 	}
- 
+ 	mutex_lock(&cpuhp_state_mutex);
+ 	sp = cpuhp_get_step(target);
+
+
+
