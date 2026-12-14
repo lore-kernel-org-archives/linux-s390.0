@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262594;
-	b=fKu/Y7DmhRejgQkfXi6YcucM8oFXnt21E5wTQhjjvQ49E+oNPW2v5QNP003WFzcJqNv6
-	 35g9Vdhnuj5Kd12KjJpYj+IPVwwCI1wwQil79iVtENp+7DOj3bHdXYxgCN7lFJopcMS0V
-	 bgJ+kWPRPyKJLG9M+pjYLg5AV3Cvd8dg94s/OaO4K5Iz6tBmw0guI624yRkx9Pf9dCQtS
-	 ogo2poAlYh/JfTrhD2vIT7wmuCgV3GQxveoQneWKoe7uw7d6TQznQuOFIvxdXS+76Zzgp
-	 1jilKgTVEmC2j1KHdEOygqU+mTax0GUV6wb6lzhf79CqeJtjW4PA+Kr1yb9U2a2Efig==
+	t=1797264308;
+	b=ZYbpOtdVeRvn9rM8DM4UGHY1XeemzdUFuTHA6Tnxlqm7+WcwBo1BqxYtViFd82ySqQcs
+	 2907wnBghizSLh/AdLezJ4BUYg9/NRltFrYkrQb30sbhSzMPIjQQPAtMbjJB2rMfiQTAv
+	 j+vBmaKeUFKkKQjgI8YZRQpiAVlcegNvWOSJatxtHx8a3ovZVergl+/rnAFwUpZdE4xqj
+	 m0q0ssMRqrD/P5+MOP6L9zToybLIULJRrAluTnS9aAJeaMR3GkTIw8HLq8nmw5YhuyZxG
+	 t0OJK2nFsZFUSnvKtaPuRySFGNFGQJTwKbyHHVu50HkZoPw2COXp9SJB+3oRFsCNofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262594;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PMfWgTdPv24qeZMgS/Z8On7FKNZWnKUQcqTxzRq6XJE=;
-	b=4waTQSIEUvuUForMpe+sLiZjaVs40XZ7HPYXnzb7Jv1TW/Kd5wRq0agrJsQS7Ybp8l5C
-	 Tq8PlOkGKz3OpuxkmOceAVnyKYjl6dHHqHDItnpXaKQ84Sio5MkBR+Ogl1ZW84smbwi+0
-	 GfGsTHPulwPqrMx31HeMWq/RLTsmjVS/DREbGsIFgKdxSpa/WlcFYEH3KFG+UFeE4n3vS
-	 ZagWHqL16AqsuffQBbtRouM6SiNpZoMZyM+5nuECnMUOTAUsht5hLH5OU5Zju5SQjfrxx
-	 VbrEyF84xZ16HESIpPq3RmkVshZqnwGC/O3WYSwwCohsVVHNfDvTRSx6DFanqN2O97Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264308;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=unZ0AqTjE6bWiH5PCwyqKV8nGyLfBso+gnEmz5Uck4w=;
+	b=48ZgT08derIxf5nb/B++rtFeEv3tikYGXGeRND576MIiqAK5FJfHwpbN6OqZ5XhMrICp
+	 zG4ddQvZXJeycZEiznDTPXBoPk858FKVw2OCcTZ2QP/w8eVAtdnRmmYM6YM+MZSOwPFz/
+	 Lk2YrIA5b1YmvPtx49WxKSmTRK0FfklVByzdp0Y4z9pNl5pmBttaLTsQ1NqNZj1mJCD2K
+	 3jhm0prPxRGBxJogi43lxBWxqvpN6N2DklG8rhjhv7Uztxd0oc16ZVNjUUsqYZopYK6yi
+	 dB9UOJ/RZgC1TCoV92abzH8DUcdor4OSvfKKZ8G1np+L3yviD2TjJf3P4gI9kGjsjYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq0+R0bc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l096m+mD;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06E5606A31D
-	for <linux-s390@vger.kernel.org>; Mon, 14 Dec 2026 15:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D1F606A32C;
+	Mon, 14 Dec 2026 16:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D1F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq0+R0bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D131F01568;
-	Mon, 14 Dec 2026 15:36:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262594;
-	bh=PMfWgTdPv24qeZMgS/Z8On7FKNZWnKUQcqTxzRq6XJE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oq0+R0bcalPTMcnRUQ1tpTXJzB6RW1hT9BHplHn4J2/4KTYLRPKUR2l8lI3xqLmFl
-	 vw0EiH8X07xOKGQFW7ZPa7sIyqvbsG8314p9zlSs6EeyTSIGuCubZ2irOzdZY0C3vW
-	 J9Lod2x+5zNLay5KGoZHqPIWnnsijycvUqcabqJGwqmeEXNTJ+UC9lQ8Q3T/bJzezv
-	 qK9m6YJTghCR1oowlkrfKyB974yQT5OOhYhG0bmsLfj802GITg1V3rE/HlSXS1I81W
-	 BLmKJVd1kqGLc6N0/yjSq3Cp2yWRZ+xNFtm2RJOQDKYM4J8fH0XLc8jy903ZKMYy4j
-	 m6MeseTVCvsmw==
-Message-ID: <sashiko-outbox-268895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] s390/ap: Fix warning about sending uevent in
- non-sleeping context
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Harald Freudenberger" <freude@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261214152558.13097-1-freude@linux.ibm.com>
-References: <20261214152558.13097-1-freude@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l096m+mD
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEE0EI51782146;
+	Mon, 14 Dec 2026 16:04:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=unZ0AqTjE6bWiH5PCwyqKV8nGyLfBs
+	o+gnEmz5Uck4w=; b=l096m+mDSKVmj6tA+amHRGfJQ6zn161ALT8dxyQLK7QsqS
+	JwR2Gh4u2qf+BYmuqjlJ6t+EG2RShJMGpixkcs8cKZAFYNUiujLr1D/r8Vkbm16Z
+	DfouQpYxbqxqOcwxnkpqOZST3vPEh6CQmaszT/nkWTpKfTO0ljN7IroX3OKN3phy
+	l3f4htftFs53U19K4J7LLHPb0xtAV7pr5MKqWGoQgLEqM5CiuFDD526ovz1gkaIN
+	P9cMQwgLcjr+RcO3P5zzi+z/J7+0EIGKBM4PFgzO5DGQ4tz42+Q3zoXlUoqzN/i5
+	iW9qcsh5qJXb+Yfcw0fYkt3n0krd/aWiuxMP3i/w==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb9pw1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 16:04:48 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDnJsY976187;
+	Mon, 14 Dec 2026 16:04:48 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ydat5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 16:04:48 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEG4kdH4194978
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 16:04:47 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6002C58056;
+	Mon, 14 Dec 2026 16:04:46 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1AE2058063;
+	Mon, 14 Dec 2026 16:04:44 +0000 (GMT)
+Received: from osiris (unknown [9.111.82.64])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 14 Dec 2026 16:04:43 +0000 (GMT)
+Date: Mon, 14 Dec 2026 17:04:41 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Muchun Song <songmuchun@bytedance.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+        Luiz Capitulino <luiz.capitulino@linux.dev>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        stable@vger.kernel.org
+Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
+Message-ID: <20261214160441.13377A02-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261213033405.3936029-1-songmuchun@bytedance.com>
+ <20261213174714.10198B51-hca@linux.ibm.com>
+ <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,134 +100,58 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:36:33 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: txzWkemwYwULhlPAFwOq08QX05BX_iga
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2013a0 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=dUeycqnbWBjLxPCKCkMA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MyBTYWx0ZWRfX3bZ3KcmUGZaO
+ kg2HcKb0JovDpxGZl74Id9Aeanzy7M4lvvmxeKtqqXMhmSXX32dLpuVjLkImhuwiHMZlPtLrNDT
+ LBs6SHZjpATyWsmU9MjFyMU3vgycEf7ioBd0tyImJLTsZJUHsB2lrcgsKAYYP8ANYCXzB5ZVnUd
+ 5SDkz2HyRQEhLHOnVP8TfT+tPH7MgjNcQMRnsiOzMfJ95vk6X+82lsGmaw8ojcCa5jx9w1V/zhZ
+ 1ei6ZJvJBOW739SZzGlKtlienqEEM6FKVwbzGlJPK2zevzaHmw4oxBjrDgnVUesxUvgyAMCNoS5
+ hzWgm6rn3m6Y7pvwDqrckcAh3usfKXqCBDyO0cpx5Cs9gJ8FCMKNCaevoCHhT1MxWyuq309hdfQ
+ uH54E4ihgDjUd2sWgRZjGrDwpJg4Exnm51KyoM1sQq2qpeo2HsjSOX2gBR+m9JyNpRWK7cddFCw
+ /TO8JOHAsP2X5DEmOMA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MyBTYWx0ZWRfX5EgG6j33l9ky
+ Ch72sWkMF/xRMFoHJiuNdK8VXH3y2405nnSPD3Ha8Lc/W4lUUaRxEA5mzluO+Opyd7B5kJ8LTA5
+ G4F2gw/uFK4GPdGk09n5PRV+lMrEQf0=
+X-Proofpoint-GUID: txzWkemwYwULhlPAFwOq08QX05BX_iga
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140063
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] s390/ap: use-after-free of aq->card in
-  ap_se_assoc_uevent_work_fn()
-- [Medium] s390/ap: module unload UAF from unflushed
-  ap_se_assoc_uevent_work items
-- [Medium] s390/ap: stale or reordered SE_ASSOC uevents from untracked
-  async work
---
+On Mon, Dec 14, 2026 at 04:33:08PM +0800, Muchun Song wrote:
+> >> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+> >> index 56da819a79e6..32a13d6d4358 100644
+> >> --- a/arch/s390/include/asm/page.h
+> >> +++ b/arch/s390/include/asm/page.h
+> >> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+> >> #endif
+> >> #define ident_map_size vm_layout.identity_size
+> >> 
+> >> +/*
+> >> + * The identity mapping and the vmemmap only cover ident_map_size.  This is
+> >> + * the maximum physical address for which the kernel can create struct pages.
+> >> + */
+> >> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
+> >> +
+> > 
+> > Ah, just replied to the other thread. But I think this should be
+> > max_mappable instead. Guess Alexander can adjust this.
+> 
+> I honestly don't know much about the S390 at all, so I'm going to leave this issue
+> with you. Does that work for you?
 
-commit eabd0057c54221a672e90232354194a5704dff3d
-Author: Harald Freudenberger <freude@linux.ibm.com>
-
-s390/ap: Fix warning about sending uevent in non-sleeping context
-
-This commit moves the SE_ASSOC uevent emission out of ap_sm_assoc_wait()
-into a dynamically allocated work item scheduled on system_percpu_wq, so
-kobject_uevent_env() is no longer called from non-sleeping context.
-
-> diff --git a/drivers/s390/crypto/ap_queue.c b/drivers/s390/crypto/ap_queu=
-e.c
-> index bc03b2101e397..78ee35241c359 100644
-> --- a/drivers/s390/crypto/ap_queue.c
-> +++ b/drivers/s390/crypto/ap_queue.c
-
-[ ... ]
-
-> @@ -438,6 +439,45 @@ static enum ap_sm_wait ap_sm_setirq_wait(struct ap_q=
-ueue *aq)
-
-[ ... ]
-
-> +static void ap_se_assoc_uevent_work_fn(struct work_struct *work)
-> +{
-> +	struct ap_se_assoc_uevent_work *w =3D
-> +		container_of(work, struct ap_se_assoc_uevent_work, work);
-> +
-> +	ap_send_se_assoc_uevent(w->ap_dev, w->assoc_idx);
-> +	put_device(&w->ap_dev->device);
-> +	kfree(w);
-> +}
-
-[Severity: High]
-Can ap_se_assoc_uevent_work_fn() dereference a freed aq->card if the parent
-AP adapter is removed before the worker runs?
-
-ap_queue_send_async_se_assoc_uevent() pins only the child ap_queue device
-and does not take a reference on aq->card, which ap_queue_create() stores as
-a raw pointer relying on the driver-core parent reference.  Because neither
-ap_queue_prepare_remove() nor ap_queue_remove() flushes this work item, an
-adapter removal can drop the parent reference and free the ap_card before
-ap_se_assoc_uevent_work_fn() invokes ap_uevent():
-
-CPU0                            CPU1
-ap_sm_assoc_wait()
-  ... -> schedule_work(&w->work)
-                                ap_scan_adapter()
-                                  ap_scan_rm_card_dev_and_queue_devs()
-                                    device_unregister(&aq->ap_dev.device)
-                                      device_del() -> put_device(parent)
-                                    device_unregister(&ac->ap_dev.device)
-                                  put_device(&ac->ap_dev.device)
-                                    ap_card_device_release() -> kfree(ac)
-ap_se_assoc_uevent_work_fn()
-  ap_send_se_assoc_uevent()
-    kobject_uevent_env()
-      ap_uevent()
-        aq->card->hwinfo  <-- use-after-free
-
-device_del() leaves dev->bus and kobj->kset populated, so kobject_uevent_en=
-v()
-still calls ap_uevent() and reads aq->card->hwinfo from the freed ap_card.
-Even when only the queue device is removed while the card stays alive,
-userspace receives a spurious SE_ASSOC KOBJ_CHANGE uevent after KOBJ_REMOVE
-with a truncated DEVPATH.
-
-> +
-> +static void ap_queue_send_async_se_assoc_uevent(struct ap_queue *aq)
-> +{
-> +	struct ap_se_assoc_uevent_work *w;
-> +
-> +	w =3D kmalloc_obj(*w, GFP_ATOMIC);
-> +	if (!w)
-> +		return;
-> +	INIT_WORK(&w->work, ap_se_assoc_uevent_work_fn);
-> +	w->ap_dev =3D &aq->ap_dev;
-> +	get_device(&w->ap_dev->device);
-> +	w->assoc_idx =3D aq->assoc_idx;
-> +	schedule_work(&w->work);
-> +}
-
-[Severity: Medium]
-Can unloading the ap module while a work item is queued or running cause a
-use-after-free?
-
-CONFIG_AP is tristate, so ap.ko can be unloaded through ap_module_exit().
-This schedules an untracked work item onto system_percpu_wq without pinning
-THIS_MODULE, and ap_module_exit() unregisters ap_root_device and ap_bus_type
-without flushing pending work, allowing the worker to access an unregisteri=
-ng
-bus or execute freed module text.
-
-[Severity: Medium]
-Can scheduling untracked work items on system_percpu_wq deliver stale or
-out-of-order SE_ASSOC uevents?
-
-Because ap_se_assoc_uevent_work_fn() unconditionally emits the snapshotted
-assoc_idx without checking current queue state, an unbind and synchronous
-rebind can overtake a pending work item:
-
-CPU0                            CPU1
-ap_sm_assoc_wait()
-  schedule_work(&w1->work)
-  (assoc_idx =3D 1)
-                                se_bind_store(0) -> _ap_queue_init_state()
-                                se_bind_store(1)
-                                  ap_send_se_bind_uevent()  (SE_BIND=3D1)
-ap_se_assoc_uevent_work_fn()
-  ap_send_se_assoc_uevent(..., 1)  <-- stale SE_ASSOC=3D1 after SE_BIND=3D1
-
-Two consecutive associations queued on different CPUs can also be emitted
-out of order, and a GFP_ATOMIC allocation failure silently drops the uevent.
-Embedding a work_struct in struct ap_queue, canceling it on unbind or
-removal, and rechecking the association state under aq->lock would avoid
-stale or reordered uevents and remove the GFP_ATOMIC failure path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214152558.1309=
-7-1-freude@linux.ibm.com?part=3D1
+Perfectly fine, nobody expects to fix s390 breakage from you. That's up to us.
+Thanks a lot for your help!
