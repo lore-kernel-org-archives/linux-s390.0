@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292192;
-	b=jcs6z4F6SxRdWdjpndolAKTSyJeNEX4qBdRfmTov9OcSqq92beuZIOPATie6xcebuHOv
-	 JfP8wBSUhkT8xf4TiVF+B2Dt8Xm/n04GvHRwpBFUooJ/xyTcobps80ea4lrTl54WektaH
-	 z1vm9hMxkuK7n+b9w/cZxVbB/6LV707q/wCOmY0ufHRju00fgoAcnlPgKSDXP4wsRpuVB
-	 ZDB8n/8laeBj/b3F29VrYGgQeorVqormFLnj5xMPffDn/VY3uS8yGVTc9ypWBC+ojY8G+
-	 54o1ml2f6DR8fCbvxC00VUdFXfbKAl73zteMmDr4IUaXYNZxM701/lohFwSJSVT9aCA==
+	t=1797292239;
+	b=CBeFh/M0nkYFFYN5H7tCOaMq6DgU7DrLXSx3m8pVh2dKaCdkDTq3YYcsh5aT7ydq0wtS
+	 2tkdL+936bwSkth1Vkbu04m1Z6esJjgNjmOHZrRERPGoPcQGna+Q33n4akC5cbRnTx3fZ
+	 SKANrcuyt9fcH3+ooeGwasQN9Xz7x76+fhAD5qSgM2DqsuGLlCMTvNnSW/B6Ah8oCHiOF
+	 W468/TwWrEloGr7Fl9OCnQtYcKLGQQnOyirjOUzuDX/LcFYZbHcW3WNvzwcLlwSAdfpz9
+	 /OL19f22mBjuBSaNK9IP86w+EJTvFOtgMg2n6SZRAhJ23QAAs5ZMnscw1GD6xsqsXMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292239;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Khc31s3DA7tzyFFMFbEcj0/LYhffTde79Z08WFVe6t0=;
-	b=iF/2OMpXEcbM8oNaCgTtJuvsSdXNaHZELHSNkWWRXZ6XyzenFVVag8ZD7uSP/QECrFeS
-	 LFqEa1VEncMwQO2nQ3YzzvNVNpoDEIURfLZJP0vc0DKDx9S8PsVOOqY8riXZDa1Y6iMOb
-	 Gfeww/+20W2BG75P0ar8wJVqi2VT+dhjnY8DFsCbhdClAyl/x2Q2Q2l1KVDavwio9+c0H
-	 QPIdmoLHMnQN3MMxQ1G2xi4cOrIqcl4k0XKuPaQh843CVWfpuQjP+ZP3tZiat3BAl4EH4
-	 BvIBCgyQykYRcbJaa+umcjAdSFhF3tjMsrWBpgUvYmIquT/v3v+An0CG+4mlHBfbhgg==
+	bh=ErF7UaJp4ISNX1t18eFJclsbR0S+xM4IMo8Tdb53w2k=;
+	b=jRma4amD5jBasftxECvxTvwNs3IuHdzATyoHbvD0vmoXuxBdDlF5NVOpOAbHYAw53Kcp
+	 U4H2epoMM5vR3bU7TQWn9EDZrd1X3CZZUorOBYx5eJmYzIc06JVbsneb31aUndbj+yMeD
+	 UvurAVky9lroCmgQDYW/h34zHNKURxUXioWx099hS2luf7794PhJBr9jOqYMgGmQ7XG5C
+	 GNYlC0iSF8w4kXIzjFnkCWxIGW8wze7b91jKPIN837mXw4JNbuNxmUVx/D5zZUTO6QX7a
+	 CxznqSTu6f909b1oT2b6W81RJ2EoNi10TfQ2BBVFVIyZgtr1OMkKqejE4faaj5gTf/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K43J8Wpo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7g6NyC4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE1F606A31D;
-	Mon, 14 Dec 2026 23:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DDD606A31D;
+	Mon, 14 Dec 2026 23:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K43J8Wpo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FEFF1F00936;
-	Mon, 14 Dec 2026 23:49:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7g6NyC4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C691E1F00936;
+	Mon, 14 Dec 2026 23:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797292192;
-	bh=Khc31s3DA7tzyFFMFbEcj0/LYhffTde79Z08WFVe6t0=;
+	s=k20260515; t=1797292239;
+	bh=ErF7UaJp4ISNX1t18eFJclsbR0S+xM4IMo8Tdb53w2k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K43J8WpoFdzY1SD85CCe+u6/iOfHbIiZjbkolAloksng2KKwvt1/AZpSdpCLhJj+7
-	 Pvq+JCVKUXVYvofNZdiC3jBHtkAlKHLIvhKTr61GjIvme6sqBr/rmF18THxaiCQ+8l
-	 cb17XbYimXh/CiPJ1d8SuUZpKDfJEFazqg8snv0TadJ2JGA1cHT78IxCxqWygusjaw
-	 NG6QG98YeMParjKMqej6GhTIwMmrx9KmeN7xeWG/eT45EvlGl1XtViBqMjiG+Acuf+
-	 DnhTl5/IztXyanhuPCuCpq5BZSpjAsnLhSaE7iQbjpk5DBvvfqRzYv7gO1TkCe1WKE
-	 59Xi3sxhykvVQ==
-Message-ID: <sashiko-outbox-269641@kernel.org>
+	b=B7g6NyC4ubqVHbYUyC6NvIt1iiYCZJt332utKXMC9c8Sokj5YggkSJs62EGoJnR3o
+	 gmxmcmmM7Yh56KQAIqao2prN+CYloIZup30CVQW7uCQFOZ2k73gUI9tPZjneDiimyz
+	 IqOatYcytQrdQK+AUSvEf/KiI0OZwSRhiYaBgxu8sookFuNCXSXjb8aMv5xR+DjnG7
+	 MUaXK4VDBulxWIB+TpVKQFdR3ELBm/tik+1Dj2v8B8ysjjQap0y6e9wASsWLEWwwf6
+	 3oXpP0ty9R/NdXEaLFP5wxEEV3EsmVj0Uwtxthfp+iv0Z02xd8Uz3mQYuwYuGa974A
+	 9KAaH4GOJXRVA==
+Message-ID: <sashiko-outbox-269643@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v4 10/15] s390: unwind_user: Support Minimal DWARF
+Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF
  CFI user unwinding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261214233628.2800829-11-irogers@google.com>
+In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
 References: <20261214233628.2800829-1-irogers@google.com>
- <20261214233628.2800829-11-irogers@google.com>
+ <20261214233628.2800829-7-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,64 +63,127 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:49:51 +0000
+Date: Mon, 14 Dec 2026 23:50:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] s390: unwind_user_sigreturn() reads user .text via get_user()
-  on every frame
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] x86/unwind_user: missing 0xf2 bnd prefix handling in PLT stub
+  matcher
+- [Low] x86/unwind_user: x86_plt_is_pad() accepts 0x0f/0x66 without
+  checking p[7]
 --
 
-commit 8379cb86cd79ff01ee39e83212fef322fe8b2345
-Author: Jens Remus <jremus@linux.ibm.com>
+commit a6d6e1c7ff85a17ba639bac49a98299cf54cfc14
+Author: Ian Rogers <irogers@google.com>
 
-s390: unwind_user: Support Minimal DWARF CFI user unwinding
+x86: unwind_user: Support Minimal DWARF CFI user unwinding
 
-This commit selects HAVE_UNWIND_USER_CFI on s390 and implements the
-architecture hooks and unwind_user_sigreturn() needed for DWARF CFI user
-stack unwinding.
+This commit enables DWARF CFI user unwinding on x86-64 by providing the x86
+and IA-32 register mappings in unwind_user_cfi_arch() and adding a PLT stub
+matcher in unwind_user_cfi_plt_frame().
 
-> diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
-> index 70094d533866b..f01dac397239d 100644
-> --- a/arch/s390/kernel/signal.c
-> +++ b/arch/s390/kernel/signal.c
+> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
+> index 9412ac4ddf469..0e3acbf218e8c 100644
+> --- a/arch/x86/kernel/stacktrace.c
+> +++ b/arch/x86/kernel/stacktrace.c
+> @@ -127,3 +129,126 @@ void arch_stack_walk_user(stack_trace_consume_fn co=
+nsume_entry, void *cookie,
 
 [ ... ]
 
-> +bool unwind_user_sigreturn(struct unwind_user_state *state)
+> +static bool x86_plt_is_pad(u8 b)
 > +{
-> +	const _sigregs __user *sr;
-> +	struct unwind_user_regs regs;
-> +	unsigned long ip;
-> +	unsigned short insn;
-> +	size_t frame_end;
-> +
-> +	if (!state->sp_valid)
-> +		return false;
-> +	/* The ABI requires the IP to be 2-byte and the SP 8-byte aligned */
-> +	if ((state->ip & 1) || (state->sp & 7))
-> +		return false;
-> +	if (get_user(insn, (unsigned short __user *)state->ip))
-> +		return false;
+> +	return b =3D=3D 0x66 || b =3D=3D 0x90 || b =3D=3D 0x0f || b =3D=3D 0xcc;
+> +}
+
+[ ... ]
+
+> +	/*
+> +	 * .plt0: pushq GOT+8(%rip); jmpq *GOT+16(%rip) (64-bit / non-PIC 32-bi=
+t)
+> +	 * or pushl 4(%ebx); jmpl *8(%ebx) (PIC 32-bit).
+> +	 */
+> +	if ((code[0] =3D=3D 0xff && code[1] =3D=3D 0x35 &&
+> +	     code[6] =3D=3D 0xff && code[7] =3D=3D 0x25 &&
+> +	     get_unaligned_le32(&code[8]) =3D=3D
+> +	     get_unaligned_le32(&code[2]) + (is_64 ? 2U : 4U)) ||
+> +	    (!is_64 && code[0] =3D=3D 0xff && code[1] =3D=3D 0xb3 &&
+> +	     get_unaligned_le32(&code[2]) =3D=3D 4U &&
+> +	     code[6] =3D=3D 0xff && code[7] =3D=3D 0xa3 &&
+> +	     get_unaligned_le32(&code[8]) =3D=3D 8U)) {
+> +		if (off =3D=3D 0)
+> +			cfa_off =3D 2 * ws;
+> +		else if (off =3D=3D 6)
+> +			cfa_off =3D 3 * ws;
+> +		else
+> +			return -ENOENT;
+> +	} else if (x86_plt_is_jmp_got(&code[0], is_64) &&
+> +		   code[6] =3D=3D 0x68 && code[11] =3D=3D 0xe9 &&
+> +		   (s32)get_unaligned_le32(&code[12]) < 0) {
+> +		/* Standard lazy .plt: jmp *got; push $idx; jmp .plt0 */
+> +		if (off =3D=3D 0 || off =3D=3D 6)
+> +			cfa_off =3D ws;
+> +		else if (off =3D=3D 11)
+> +			cfa_off =3D 2 * ws;
+> +		else
+> +			return -ENOENT;
+> +	} else if (x86_plt_is_endbr(&code[0], is_64) &&
+> +		   code[4] =3D=3D 0x68 && code[9] =3D=3D 0xe9 &&
+> +		   (s32)get_unaligned_le32(&code[10]) < 0) {
+> +		/* CET/IBT lazy .plt: endbr; push $idx; jmp .plt0 */
+> +		if (off =3D=3D 0 || off =3D=3D 4)
+> +			cfa_off =3D ws;
+> +		else if (off =3D=3D 9)
+> +			cfa_off =3D 2 * ws;
+> +		else
+> +			return -ENOENT;
+> +	} else if (x86_plt_is_endbr(&code[0], is_64) &&
+> +		   x86_plt_is_jmp_got(&code[4], is_64)) {
+> +		/* CET/IBT .plt.sec or .plt.got: endbr; jmp *got */
+> +		if (off =3D=3D 0 || off =3D=3D 4)
+> +			cfa_off =3D ws;
+> +		else
+> +			return -ENOENT;
 
 [Severity: Medium]
-Does unwind_user_sigreturn() probe user .text via get_user() on every
-normal stack frame?
+Does unwind_user_cfi_plt_frame() miss the 0xf2 (bnd) prefix that GNU ld emi=
+ts
+in x86-64 CET/IBT PLT stubs?
 
-unwind_user_next() calls unwind_user_sigreturn() on every frame before
-unwind_user_next_cfi() while state->nr_signals < UNWIND_USER_MAX_SIGNALS.
-Since state->sp_valid and IP/SP alignment hold on normal frames, each
-frame executes an mvcos read from the caller's executable page.
+With CET/IBT enabled, GNU ld prefixes the PLT jumps with 0xf2: .plt0 uses
+f2 ff 25 at byte 6 (displacement delta 1 instead of 2), CET lazy .plt uses
+f2 e9 at byte 9, and CET .plt.sec and .plt.got use f2 ff 25 at byte 4 (as
+handled in tools/perf/util/symbol-elf.c:get_x86_64_plt_disp()).
 
-Normal CFI unwinding only reads .eh_frame metadata and stack pages, so
-probing state->ip on every frame pulls instruction pages into L1D and the
-D-TLB and can fault in reclaimed cold caller code.
+When a binary is linked with GNU ld and --no-ld-generated-unwind-info,
+returning -ENOENT on these stubs causes CFI unwinding to fail and truncate
+callchains on -fomit-frame-pointer code.
 
-Matching state->ip against VDSO_SYMBOL(current, sigreturn) and
-VDSO_SYMBOL(current, rt_sigreturn) first, as arm64 and riscv do, would
-avoid user reads on normal frames and leave instruction probing only as a
-fallback when no FDE matches.
+> +	} else {
+> +		/* Non-CET 8-byte aligned .plt.got: jmp *got + NOP/INT3 pad */
+> +		unsigned int half =3D off & 8;
+> +		const u8 *p =3D code + half;
+> +
+> +		if (off !=3D half || !x86_plt_is_jmp_got(p, is_64) ||
+> +		    !x86_plt_is_pad(p[6]))
+> +			return -ENOENT;
+> +		cfa_off =3D ws;
+> +	}
+
+[Severity: Low]
+Is x86_plt_is_pad(p[6]) too permissive for the 2-byte padding slot at p[6..=
+7]?
+
+On x86, 0x0f cannot start a 2-byte NOP (0f 1f requires at least 3 bytes with
+its ModRM byte), and 0x66 is a general instruction prefix rather than only
+the 66 90 2-byte NOP.
+
+Because p[7] is not checked, FDE-less code with an 8-byte aligned indirect
+jump followed by a 0x0f or 0x66 instruction falsely matches as a .plt.got
+stub, fabricating CFA =3D SP + ws and corrupting the unwind instead of fall=
+ing
+back to frame pointers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214233628.2800=
-829-1-irogers@google.com?part=3D10
+829-1-irogers@google.com?part=3D6
