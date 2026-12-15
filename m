@@ -1,89 +1,155 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350280;
-	b=mGR+OTYvDCO0ot9XKVot4y/ipWU1QPBnbaDQ3SYJDtm3m5QfKRoh8xzuaN1I+bhUIX/n
-	 JK6+kTYNL6D84tAZ1JIAhswAauAnxD/HjNGYwBQO638LNa02KaZKhFmllp8TBfxAw4jIy
-	 NnJwVoRfuwRiYueDtw6VHf2pKNpT6df8f1iKMavXs9I+y6EaOzPjd2wSCv2iS9RU8Ie0S
-	 3bnum5BkkP9FBNsv0IIXPRdDJIdW6wtwJp3/PL1/TjSKrN9g97KfSKykpcRJ0+SgHWbXn
-	 TW/yurFtDDi2mZpzHLieoHsapxs+q2W0I4//myBLuD9GbfAztaTRR7cL2PVa404rXog==
+	t=1797350939;
+	b=jQSTIulm+ayHU1i6iZw7fvWETtb345ZNLZ5bjPcVuCq7+HxQgDJ11ByveYafYT9XH7IB
+	 1NemsDw6UpGn5s6vF5QYD4gE8oIs+CS+ryuU+wQs4UacTCjNHNtBLqrcK0dDA27Pv3cTG
+	 GdJsxJIXPFBc462okzvWg52kUgtJDZ6z4GbTx++Se3oPItlDeBJ4qO7//R3miFxczPtnU
+	 9ZnZlLPDbzlDUSGkjBvvv5vBJNXCnzv/BvgxVMThTdasDPD3GAp26q03QtFA+7t6Lb5/E
+	 rOjZCPckmB0fzCq5/MA717OZdG83FSnVc6rzyY4/a7sbTxmLNMt6lK0zQY/8dlu6itQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350939;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SA6AFagd3tVor0rWoGPhD2lEnOsOK6YrclBfHalPvyo=;
-	b=iMFX4FKhGMrMDMbxgDRHzZpW/M7jQ3kFr6xMdgJrEQJLHnY/9VwB04LZ5YniAvCbztnE
-	 lOUHfejSDisJSvvtGE96c0PoR7H0wubU0ux0HqXbVCn6SsQ1Yh0KHSS+Jd84j/FCPIFqO
-	 01j5avxVw1QIbcuBVGsKmHL3BhvL3kaiedeJS2ZUIjoQ0G6BbeBW0tKuC8engP84OslIY
-	 D0GWb6GHUnI5TbPxgMXB6E3A/mqm5V/yMvLSoVt9mqqKosjxuNmIQ3IJrCKIWhySDPMI5
-	 Rv/j3Ch4Bxn4tRK4grFCg5+up2w5qE59YV4u36I4eDcEGlpoeLPzSNcXS0CkssN2jvA==
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:Date:MIME-Version:User-Agent:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=y4M0lpU8IwpngSJ+rE9VOhppC+W9QtOvvQF1wqYpEZ4=;
+	b=agiONQ9tFQaOkXg/7aiQwU9wztorz6Q13WMpNwhgci40wWD3umCjQLHFiXXU2Mc0d0as
+	 WT2E3ZuYmespU6MsFCKXPBMmbmieHdj9pBIXo63P0FSplRrGVkgs/E7P3WYUJNhgO8jRc
+	 cFD8OhMISuOO6s2Mg4RU4ETiWiy5c6g+BWGDjX413Km4RG1lzpn+mQiZopUHDl9YVM+LZ
+	 7I2mLwjtbBUx/LxHSq7sfPHZU4LUeQ5ZV8+NYgLw7P2UQhQEGcKfvQ4e64OCmY9wkn5zu
+	 LhbVYZUq5+BWzKnttncMxjcibbeDI61G9u9DB3cy0fXR7GkX0kUY1qJ7kFEPNcNEi9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L9v8o6K2;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZM0XIJvx;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9D2606A31D
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F44606A327;
+	Tue, 15 Dec 2026 16:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F44606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L9v8o6K2
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZM0XIJvx
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD08Jf3134461
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:59 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0CJD3134704;
+	Tue, 15 Dec 2026 16:08:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=SA6AFagd3tVor0rWo
-	GPhD2lEnOsOK6YrclBfHalPvyo=; b=L9v8o6K26kIIBKNHaNzTo4vnAFBBJwTzF
-	ESmGJyKC7H9fhh5Qli9tU3580adiAo20ct13o3G+J2Hh9vfxOGX7IT0Dc1RA4lX/
-	xvgSn2oDVygV0iYvUJnyye8n/vBsOMvjwWJtrWN/HCyyFY4l6kBk37xatCrsEFPE
-	11Az4uSrPOukStZMoeTznaVonguaBenMTwNOdR3ELPbdbLRpYnABWxWmEj4IuTh3
-	3rdCg+Gd5TuFxyWVRlJl+qDjvZsVJ7MMMIsP/ssAXxRKIEZl1J5qFADghDmqbN73
-	vfnk9KtTwv5vIKhWIYqwBtlmk2BvQNx9nFxbe4OXgedai1fq9hGOg==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemgbq4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4pUq3615577
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h21mx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFv2Uw24183480
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=y4M0lp
+	U8IwpngSJ+rE9VOhppC+W9QtOvvQF1wqYpEZ4=; b=ZM0XIJvxuy3KvrtMe2CamY
+	mA828/g1QuTWhMeE0UCsdjGyMRUI4o6iClylGyo6e/Can+cayHcyG3PiAzUJxlJI
+	vbS9G6xhVLTgwLmLXlgNI2l4ecGT2/A2Hew1kqCok1VeILSyerxegH1el1xqbjv2
+	Fcmk5SG9wQf9eGGw7ZzH9e3SaS+UPt5ztm4iuIfU5waBYfw7BxF8gHlRmL+w91uk
+	18sS4DJsvu+5pxHJit0ZWN1vNDK61kDaW1gFXjWB32jZt++id3y63fmeefbSB8/g
+	4Nb4SwkHad118InfDbRYeRNS5yyWmQ/D/IRKhQAMkPl6sCCnYpfndSmkGVhKyy4g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemgdt1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 16:08:55 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4HKm3958421;
+	Tue, 15 Dec 2026 16:08:54 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3196x-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 16:08:54 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFG8rk814221596
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 15:57:03 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 975AD58057;
-	Tue, 15 Dec 2026 15:57:56 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 678D55805D;
-	Tue, 15 Dec 2026 15:57:55 +0000 (GMT)
-Received: from freude-VirtualBox.ibm.de (unknown [9.111.143.148])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 15:57:55 +0000 (GMT)
-From: Harald Freudenberger <freude@linux.ibm.com>
-To: ifranzki@linux.ibm.com, dengler@linux.ibm.com
-Cc: freude@linux.ibm.com, linux-s390@vger.kernel.org,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH v2 1/1] s390/ap: Fix warning about sending uevent in non-sleeping context
-Date: Tue, 15 Dec 2026 16:57:53 +0100
-Message-ID: <20261215155753.41848-2-freude@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215155753.41848-1-freude@linux.ibm.com>
-References: <20261215155753.41848-1-freude@linux.ibm.com>
+	Tue, 15 Dec 2026 16:08:53 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3642F5805F;
+	Tue, 15 Dec 2026 16:08:53 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4AD5358055;
+	Tue, 15 Dec 2026 16:08:51 +0000 (GMT)
+Received: from [9.68.2.134] (unknown [9.68.2.134])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 16:08:51 +0000 (GMT)
+Message-ID: <c93acc0222c6a2b1e7bd3f9d76145c1afb035da5.camel@linux.ibm.com>
+Subject: Re: [PATCH v6 3/4] PCI: Fix isolated PCI function probing with ARI
+ and SR-IOV
+From: Niklas Schnelle <schnelle@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
+        virtualization@lists.linux.dev, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger	 <borntraeger@linux.ibm.com>,
+        "Michael S. Tsirkin"
+ <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+In-Reply-To: <sashiko-outbox-250050@kernel.org>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+	 <20261204-ari_no_bus_dev-v6-3-855e75237600@linux.ibm.com>
+	 <sashiko-outbox-250050@kernel.org>
+Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
+ keydata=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
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 17:07:49 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -93,26 +159,26 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX0Y3NQe+zkSoR
- mtkphsXMu0ojeJTnnUbGPN9BbmbR5CTplCWVA0dxNkxZTqcs3DeBt3CPKXDSjij7Ff/LYm1OAlP
- DrRNiC4aEBOoU2jcBuUSUZSZNP0Va40=
-X-Proofpoint-GUID: AA5RB-PiEJ_RIsur1JaxLtod4LWBHh_F
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b216386 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
- a=gfIABFua8H-zJ6v3SPkA:9
-X-Proofpoint-ORIG-GUID: AA5RB-PiEJ_RIsur1JaxLtod4LWBHh_F
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfXynuWhdPtLqfZ
- IXlP9z2WPqpJiVsf0y4BeKAQVqItnCxG1TXNJnWV0M8am42devKBpcw6kUPLSPyykyHoXigLOai
- 7FVzEkTjF3pFVBiaG5+K23p5+G1pu4kJt/v56l+lC7ufs5RA2ZrIh8DS2LzqHLNyEOfrwcnW9gN
- 2KzkCuX3xei8Pt+AejoVXLfcDAdXQVMdVsHnMbgJC8UE0L6hij0zWWWyydxatqx0FbXfPkaqbc/
- FqHFt6Msi+W3s1KgKhxgL9XEGEWROyAEYyfJw8KoO4TehvudSnhQycIrYmOh+15ky959xHzHynr
- ZYPugodJgVJVw1rFBhpP/dfZfT9yvveUgu/0L6ErC89Dg2nGK7zBYs8z9NoQKIvb+FMhQ7Plyy0
- BAyy5cDXqQPRE1WAqIg2Vvc0fTeHmJ26+O0Vs9GrWoC96SCq2iNGDMylu3lbiERUlRgE3eJG4Zm
- BPi2qwHvycQmtUYp1PA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX9GJ8YmkExiGD
+ UHoTX1t4oKEfpeWgxBKJndf/5KHnf+ARFbixrOnFU0DUunaVz00xuK9ZnXDdMAvoYmB3yqo6GXL
+ hSR/ICYo081ZEFanoM4ydZNUQ/i74RA=
+X-Proofpoint-GUID: gCl6-ONOpmS3GR8pGxADIvi2mckWh00J
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b216617 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=ilDjalkpLL1LvKMUQRoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: gCl6-ONOpmS3GR8pGxADIvi2mckWh00J
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX0RG55XUcrm+b
+ Ii9+fhK/Aw1tAar93oMpGgHJ+NteUpzScekNh0btgxRsIoby+Gd8EALPIKcxifxB+oJubjx98yn
+ T044KcJQ1Jbd5MZDBtbKvD6BptNreH3p8eF+OXK3iupCUcDWRaXdqfcR/Uo4H1xzQvqzrUp0Os3
+ IcMmm4G48lyQgtxn6UIyUSObV99MYIt2Wy5Y/eLH36XidqQbIyxhytKCbbP7KklFK8IieaVu+KH
+ 5a6M83B0ZAJxf7cBFEQQhBtWtuvozRkJv8/KgZ3BN+MEfQyyFECFSg6vdB5lEi0oKH7cc00hjUN
+ iEdxhWskKDT6g7QQ3mQKo19y0pDuo75JejkQHKzAepgo6+lQo+sCjKCezeZt96CctZY5E/TLtOy
+ C8u7Yf+JL1g7GbbhOZciuYskG7JopPlw7HsgYXQ7LZqRgDGPuPSJkwe1ZA8a5OrXHFm625sNnaY
+ hX9DO6P5FQyct73VonA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
@@ -120,138 +186,133 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
  suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150061
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150063
 
-ap_sm_assoc_wait() runs in non-sleeping context but
-ap_send_se_assoc_uevent() invokes kobject_uevent_env() which may call
-kmalloc and thus sleep. The result is a warning:
+On Fri, 2026-12-04 at 15:02 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] pci: next_fn() skips ARI functions 8..255 on downstream ports
+> - [Medium] PCI: unconditional hypervisor_isolated_pci_functions() adds
+>   scan overhead
+> --
+>=20
+> commit ae63abdc9ce8242a0676132ebc8d8a1f2843aa23
+> Author: Niklas Schnelle <schnelle@linux.ibm.com>
+>=20
+> PCI: Fix isolated PCI function probing with ARI and SR-IOV
+>=20
+> This commit updates pci_scan_slot() and next_fn() to probe all functions
+> sequentially when hypervisor_isolated_pci_functions() is true, bypassing
+> the ARI next-function chain and multifunction checks.
+>=20
+> Link: https://lore.kernel.org/linux-pci/d3f11e8562f589ddb2c1c83e74161bd89=
+48084c3.camel@linux.ibm.com/
+>=20
+> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> > index bbce3756f8f8a..404dce0a4f80f 100644
+> > --- a/drivers/pci/probe.c
+> > +++ b/drivers/pci/probe.c
+> > @@ -2825,16 +2825,19 @@ static int next_ari_fn(struct pci_bus *bus, str=
+uct pci_dev *dev, int fn)
+> >  	return next_fn;
+> >  }
+> > =20
+> > -static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn)
+> > +static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn,
+> > +		   bool probe_all_fns)
+> >  {
+> > -	if (pci_ari_enabled(bus))
+> > -		return next_ari_fn(bus, dev, fn);
+> > +	if (!probe_all_fns) {
+> > +		if (pci_ari_enabled(bus))
+> > +			return next_ari_fn(bus, dev, fn);
+> > =20
+> > +		/* only multifunction devices may have more functions */
+> > +		if (dev && !dev->multifunction)
+> > +			return -ENODEV;
+> > +	}
+> >  	if (fn >=3D 7)
+> >  		return -ENODEV;
+> > -	/* only multifunction devices may have more functions */
+> > -	if (dev && !dev->multifunction)
+> > -		return -ENODEV;
+> > =20
+> >  	return fn + 1;
+> >  }
+>=20
+> [Severity: High]
+> Does capping fn at 7 when probe_all_fns is true break enumeration of ARI
+> functions 8..255 behind a PCIe Downstream Port?
+>=20
+> For a PCIe Downstream Port, only_one_child(bus) returns 1 unless
+> PCI_SCAN_ALL_PCIE_DEVS is set.  During bus enumeration, devfn 0 now stops
+> at fn 7 and pci_scan_slot() immediately returns 0 for devfn 8..248,
+> assuming devfn 0 already scanned all 256 ARI functions.
+>=20
+> Similarly, pciehp_configure_device() only calls
+> pci_scan_slot(parent, PCI_DEVFN(0, 0)) once.  This is a regression for
+> intact ARI chains when hypervisor_isolated_pci_functions() is true, and i=
+t
+> leaves isolated ARI or SR-IOV functions at devfn >=3D 8 undiscovered.
+>=20
+> When function 0 is missing behind a Downstream Port, pci_configure_ari()
+> also skips setting ari_enabled while only_one_child(bus) still skips
+> devfn > 0.
 
-BUG_SLEEP_IN_INVALID_CONTEXT
-2026-12-14 02:43:19 kernel (3)BUG: sleeping function called from invalid context ...
-2026-12-14 02:43:19 kernel (3) in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 0, name: swapper/0
-2026-12-14 02:43:19 kernel (3) preempt_count: 503, expected: 0
-2026-12-14 02:43:19 kernel (3) RCU nest depth: 0, expected: 0
-2026-12-14 02:43:19 kernel (4) INFO: lockdep is turned off.
-2026-12-14 02:43:19 kernel (3) Preemption disabled at:
-2026-12-14 02:43:19 kernel (3) [<000003f56c236846>] schedule_preempt_disabled+0x36/0x50
-2026-12-14 02:43:19 kernel (4) CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Tainted: ...
-2026-12-14 02:43:19 kernel (4) Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE, [K]=LIVEPATCH
-2026-12-14 02:43:19 kernel (4) Hardware name: IBM 9175 ME1 701 (KVM/Linux)
-2026-12-14 02:43:19 kernel (4) Call Trace:
-2026-12-14 02:43:19 kernel (4)  [<000003f56b00924e>] dump_stack_lvl+0xae/0x108
-2026-12-14 02:43:19 kernel (4)  [<000003f56b0b6bde>] __might_resched+0x1de/0x2f0
-2026-12-14 02:43:19 kernel (4)  [<000003f56b4a9062>] __kmalloc_cache_noprof+0x3d2/0x810
-2026-12-14 02:43:19 kernel (4)  [<000003f56c204184>] kobject_uevent_env+0xd4/0x420
-2026-12-14 02:43:19 kernel (4)  [<000003f56bea2a38>] ap_send_se_assoc_uevent+0x68/0x90
-2026-12-14 02:43:19 kernel (4)  [<000003f56bea3784>] ap_sm_assoc_wait+0x144/0x220
-2026-12-14 02:43:19 kernel (4)  [<000003f56bea58b2>] ap_sm_event_loop+0x32/0x50
-2026-12-14 02:43:19 kernel (4)  [<000003f56bea2660>] ap_tasklet_fn+0x80/0xd0
-2026-12-14 02:43:19 kernel (4)  [<000003f56b071506>] tasklet_action_common+0x356/0x530
-2026-12-14 02:43:19 kernel (4)  [<000003f56b06fb36>] handle_softirqs+0x1c6/0x630
-2026-12-14 02:43:19 kernel (4)  [<000003f56b070156>] __irq_exit_rcu+0x1b6/0x1f0
-2026-12-14 02:43:19 kernel (4)  [<000003f56b070ee2>] irq_exit_rcu+0x22/0x50
-2026-12-14 02:43:19 kernel (4)  [<000003f56c22f982>] do_ext_irq+0x102/0x3c0
-2026-12-14 02:43:19 kernel (4)  [<000003f56c24766c>] ext_int_handler+0xec/0x118
-2026-12-14 02:43:19 kernel (4)  [<000003f56c22ed8c>] arch_cpu_idle+0x11c/0x140
-2026-12-14 02:43:19 kernel (4) ([<000003f56c22ed2a>] arch_cpu_idle+0xba/0x140)
-2026-12-14 02:43:19 kernel (4)  [<000003f56c233250>] s390_enter_idle+0x20/0x30
-2026-12-14 02:43:19 kernel (4)  [<000003f56c231a40>] cpuidle_enter_state+0x100/0x8c0
-2026-12-14 02:43:19 kernel (4)  [<000003f56be31da6>] cpuidle_enter+0x46/0x60
-2026-12-14 02:43:19 kernel (4)  [<000003f56b0ef26c>] cpuidle_idle_call+0xdc/0x240
-2026-12-14 02:43:19 kernel (4)  [<000003f56b0ef4c0>] do_idle+0xf0/0x1d0
-2026-12-14 02:43:19 kernel (4)  [<000003f56b0ef880>] cpu_startup_entry+0x40/0x50
-2026-12-14 02:43:19 kernel (4)  [<000003f56c233424>] rest_init+0x1c4/0x1c8
-2026-12-14 02:43:19 kernel (4)  [<000003f56d2a6982>] start_kernel+0x5f2/0x5f8
+This appears to be a real problem. As I hinted at in another mail part
+of the problem is the double meaning of fn as either an 8 bit ARI
+function number or 3 bit classic function number. My plan now is to
+make this more clear by pulling the pci_ari_enabled() check out of
+next_fn() and into pci_scan_slot() and then have both the ARI and non-
+ARI path support a blind probing "probe all functions" mode. That way
+we get two clear paths. It also takes care of pci_scan_slot(parent,
+PCI_DEVFN(0, 0)) at least when the ARI detection works. It also gives
+us a nice place to document the two meanings of fn in pci_scan_slot().
 
-So do the sending asynchronously. The ap_queue struct now contains a
-worker struct which is scheduled via schedule_work() into the
-system_wq. So a new function ap_asynch_se_assoc_uevent_work_fn() is
-then invoked asynchronously which finally ejects the SE association
-uevent. The system work queue runs in 'sleeping context' and thus it
-is valid to invoke kobject_uevent_env().
+Furthermore I think we can add a pci_ari_enabled() check to
+only_one_child() based on the knowledge that with ARI there is only one
+ARI device with up to 256 functions. This handles the case where
+pci_scan_slot() is called with devfn > 0 with ARI and a missing devfn
+0. It also takes care of the pre-existing issue that if
+PCI_SCAN_ALL_PCIE_DEVS is set and ARI is active one can end up with
+overflowing devfn.
 
-Reported-by: Ingo Franzki <ifranzki@linux.ibm.com>
-Reported-by: Alexander Gordeev <agordeev@linux.ibm.com>
-Fixes: 4179c3984227 ("s390/ap: Implement SE bind and associate uevents")
-Cc: stable@vger.kernel.org
-Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
----
- drivers/s390/crypto/ap_bus.h   |  2 ++
- drivers/s390/crypto/ap_queue.c | 20 +++++++++++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
+>=20
+> [ ... ]
+>=20
+> > @@ -2887,11 +2888,12 @@ static bool pci_stop_at_missing_fn0(struct pci_=
+bus *bus)
+> >  int pci_scan_slot(struct pci_bus *bus, int devfn)
+> >  {
+> >  	struct pci_dev *dev;
+> > +	bool probe_all_fns;
+> >  	int fn =3D 0, nr =3D 0;
+> > =20
+> >  	if (only_one_child(bus) && (devfn > 0))
+> >  		return 0; /* Already scanned the entire slot */
+> > -
+> > +	probe_all_fns =3D hypervisor_isolated_pci_functions();
+>=20
+> [Severity: Medium]
+> Can calling hypervisor_isolated_pci_functions() unconditionally here add
+> noticeable scan and hotplug overhead on non-s390 platforms?
+>=20
+> Previously it only ran when function 0 was missing, so populated PCI
+> slots, PCIe Downstream Ports, and pciehp_configure_device() skipped it.
+> Now every call invokes jailhouse_paravirt(), which is uncached.
+>=20
+> On non-x86 CONFIG_OF systems, jailhouse_paravirt() calls
+> of_find_compatible_node(), taking devtree_lock with IRQs disabled to walk
+> the full device tree and causing IRQ latency spikes during hotplug.
+>=20
+> On x86 guests with CONFIG_JAILHOUSE_GUEST under other hypervisors such as
+> KVM, jailhouse_paravirt() executes 256 CPUID VM-exits per call.  Caching
+> the result at boot would avoid this overhead.
 
-diff --git a/drivers/s390/crypto/ap_bus.h b/drivers/s390/crypto/ap_bus.h
-index fb4d678336e4..edab35c389b5 100644
---- a/drivers/s390/crypto/ap_bus.h
-+++ b/drivers/s390/crypto/ap_bus.h
-@@ -16,6 +16,7 @@
- #include <linux/device.h>
- #include <linux/types.h>
- #include <linux/hashtable.h>
-+#include <linux/workqueue.h>
- #include <asm/isc.h>
- #include <asm/ap.h>
- 
-@@ -196,6 +197,7 @@ struct ap_queue {
- 	ap_qid_t qid;			/* AP queue id. */
- 	unsigned int se_bstate;		/* SE bind state (BS) */
- 	unsigned int assoc_idx;		/* SE association index */
-+	struct work_struct assoc_uevent_work; /* asynch SE assoc uevent work */
- 	int queue_count;		/* # messages currently on AP queue. */
- 	int pendingq_count;		/* # requests on pendingq list. */
- 	int requestq_count;		/* # requests on requestq list. */
-diff --git a/drivers/s390/crypto/ap_queue.c b/drivers/s390/crypto/ap_queue.c
-index bc03b2101e39..bc11dbd6eabf 100644
---- a/drivers/s390/crypto/ap_queue.c
-+++ b/drivers/s390/crypto/ap_queue.c
-@@ -438,6 +438,20 @@ static enum ap_sm_wait ap_sm_setirq_wait(struct ap_queue *aq)
- 	}
- }
- 
-+static void ap_asynch_se_assoc_uevent_work_fn(struct work_struct *work)
-+{
-+	struct ap_queue *aq =
-+		container_of(work, struct ap_queue, assoc_uevent_work);
-+	unsigned int assoc_idx;
-+
-+	spin_lock_bh(&aq->lock);
-+	assoc_idx = aq->assoc_idx;
-+	spin_unlock_bh(&aq->lock);
-+
-+	if (assoc_idx != ASSOC_IDX_INVALID)
-+		ap_send_se_assoc_uevent(&aq->ap_dev, assoc_idx);
-+}
-+
- /**
-  * ap_sm_assoc_wait(): Test queue for completion of a pending
-  *		       association request.
-@@ -478,7 +492,9 @@ static enum ap_sm_wait ap_sm_assoc_wait(struct ap_queue *aq)
- 		pr_debug("queue 0x%02x.%04x associated with %u\n",
- 			 AP_QID_CARD(aq->qid),
- 			 AP_QID_QUEUE(aq->qid), aq->assoc_idx);
--		ap_send_se_assoc_uevent(&aq->ap_dev, aq->assoc_idx);
-+		/* trigger asynch SE assoc uevent via system_wq */
-+		if (aq->dev_state == AP_DEV_STATE_OPERATING)
-+			schedule_work(&aq->assoc_uevent_work);
- 		return AP_SM_WAIT_NONE;
- 	case AP_BS_Q_USABLE_NO_SECURE_KEY:
- 		/* association still pending */
-@@ -1195,6 +1211,7 @@ struct ap_queue *ap_queue_create(ap_qid_t qid, struct ap_card *ac)
- 	spin_lock_init(&aq->lock);
- 	INIT_LIST_HEAD(&aq->pendingq);
- 	INIT_LIST_HEAD(&aq->requestq);
-+	INIT_WORK(&aq->assoc_uevent_work, ap_asynch_se_assoc_uevent_work_fn);
- 	timer_setup(&aq->timeout, ap_request_timeout, 0);
- 
- 	return aq;
-@@ -1358,6 +1375,7 @@ void ap_queue_prepare_remove(struct ap_queue *aq)
- 	aq->dev_state = AP_DEV_STATE_SHUTDOWN;
- 	spin_unlock_bh(&aq->lock);
- 	timer_delete_sync(&aq->timeout);
-+	cancel_work_sync(&aq->assoc_uevent_work);
- }
- 
- void ap_queue_remove(struct ap_queue *aq)
--- 
-2.53.0
+The increased number of calls is real but I think it's something we
+have to accept if we want to keep pci_scan_slot() mostly working as is.
+One trivial fix would of course be to drop jailhouse support as the
+s390 use case with a compile time constant is free.
 
+Thanks,
+Niklas
