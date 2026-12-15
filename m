@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348423;
-	b=j/jPJ8+m+LCvKbCckXB7X8YD5w/xJhsQYodpuZQ/S9Ik/Mb0tmWdox44XyNzzPQuOiJK
-	 UfFnpzjwCENFlXqJsh0hh6XWZwJ0DW6n3cvrqdbOj/mXEsWlpHQH2EbgOgtoi5bI40YDk
-	 ebP3CgldVzTdyrEXt5+VWrhLSYbFaqnwTn5erQTuzwwcmT/f21IrLMnaL48DtmINS/lij
-	 C5rfhbfHqJeJx2Ffrv3OstBbuEO+Yt7XOjeQ5Cc/3M9NlHhvdnSkDRtKJqZqyMrZPyE7S
-	 Das5NFhRVnL10od6WfK1drXi/osUZmb1lXU0dkvNJa1oXXoPFJtwbYqH6kah9n9WZOQ==
+	t=1797348429;
+	b=ff333la4YXuWsHyjNveUG36ZHTtWQKbMN/Kf2I2DcUQ5J/Tl+7WeTVYZbN59qa0aT6b6
+	 kit8vtXslpwArI8Eu1rPFjoqVLkaaComE1GiyTVXe24krJX5EdqYTC7oD2usN1LRwoOEJ
+	 bI3ImEX9UMeE+9MwyoOh8BZ4HwfpoDzayVgR3UP6XPhh3Ak6yvyl8Q+Cg8zJ/OH8y7J6G
+	 sFqshpsizf3puIYLgJOzhPpo4D5X4fUIWPH2i5ICeMvjyHW1Qk1WRLL/wX+V0eeWMj8bf
+	 c8JOONjWewdJ0eQKQFuxM/mRbypTYLEeDe8WnNZ59AOy/y7i0f1+LZn6j93IL7ZFrhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348429;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
@@ -15,72 +15,72 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=z3wFkV3YMYGt+IPbISrd4o5KMCmUI4m0wuQqnpcy+Gc=;
-	b=N+1PfDakK+54fSazRKMx30Xzt7KkuJx+iNjlkgXc78XNZ8Kdm/OA45zzwWfe98cJLEUT
-	 ZIpFRiTYE9Q/NCBG0o3woyQrgrT9snVijomsxM0LdqFyYJD4I8JEOcwyfoglppjHJBE6Y
-	 5oD/RZnzc6+MAfm6T+tX0GgQliargA9lv1JC+co+rLBygMg2q5ivDVV+Ib/H+RhqjzDQN
-	 38MSTNEjM+fHGjuyG/PDkvL3NflhH/zxH4O2YpKQGT8SNayEmuvb4+Pd+TG7fCPlH4Fr7
-	 FWwrWF04d/kXD7QpU7TRpJ20BK3LjpNydqoSmaOwvM7ea6CrjYnuCL07bkbUWXmx0Qg==
+	bh=+FRSuRMAH0+UJevpmJaqC5ed13H2q1eyDynBUjjR6Eg=;
+	b=4b/QMBtKyAzmwHIm53SqOXvF4eohnVx/djajk5hXYCXT8upjFKoN2EMZTlrt0amR7Fkn
+	 LtBgcZDCJKvd+R5W4jxeoInMHAF3Q6vETN4zj3CTHbtXYmSdupxiPHzEA3jWux9xm+3qg
+	 YRUDi2Ud1oFky1K3QPE2mr1YPbBLDwWexyGado4kRV/7rra9+Ty0x4a3/bV7jqTfsH4xN
+	 9oyfjDrfptnKNYYHn7bO7zglSHuwK1SkWdpqgaO+2WM9sR1o4ruY7LobMbpaU6ocwJrqT
+	 BQ8A4ndWiXm2ols1qIHhUoLT/ibxF9gB+5JoPhMDvdaNHSkXfMRiwZ2vXE3jjvpDQTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M1G9E6dZ;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=b0zqPFQ3;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A52606A31F;
-	Tue, 15 Dec 2026 15:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65A52606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E3F606A31D;
+	Tue, 15 Dec 2026 15:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E3F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M1G9E6dZ
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=b0zqPFQ3
 Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0PYJ607547;
-	Tue, 15 Dec 2026 15:26:59 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0h2f607881;
+	Tue, 15 Dec 2026 15:27:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=z3wFkV3YMYGt+IPbI
-	Srd4o5KMCmUI4m0wuQqnpcy+Gc=; b=M1G9E6dZ3AYPJHgXHgdSXnXjN+gbeI35s
-	Pwwmp2ofsiySRbImQsC/kZ8+d3WUm3+P868oNi55zZKo7AXQd8opZRzSpNWECT+i
-	UAcfYHumaDjiC8XikyEMV+ej2wwa98G4vpa4cCibGrwfbZAan6rgmyY9B0dyqEsB
-	gc7QTFLnrH4OTMoPflbGJomf8QUqPXIoC7lKsQnXItgjBj3m11u6/V+u35qRV0+W
-	HGsl7ObtqNp42GxObUCFW2Oc8KGFxoN2z4WHeYbGa+HsNXIhVf6vNfzwnbpnLOlV
-	yc7OkrK8nR+x2zuoNyaXiQR+QUe7Z1r4HMEL68+AOsgooI/kcYCkg==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbfjaq-1
+	:mime-version:references:subject:to; s=pp1; bh=+FRSuRMAH0+UJevpm
+	JaqC5ed13H2q1eyDynBUjjR6Eg=; b=b0zqPFQ3CZJvpncmPB7ybZeP3yqcq68Hb
+	qLL0SVrYeuu90bLq2C3wr3se8r+F9gB/zG6VkpZTZAionmX4cMTdPVTIdLFV5ch7
+	upc7rBN2GhYz0kA0tACTZxmoB3HuwO3UYMj1nunNiPrOKX2lz4v5BbpFUYw1RWos
+	Yjjbjo1D/ugpZoSZWng3CTJIGUb4wAjxN7/YxwePhfdDGTzfO74VK8Sl3Zs3lFok
+	8Vxv7R3FA8g2m9D1e1rXHBG7yfSWcY30dAaiil2wnlKRnKreo1DGYrlJzyLp0nRw
+	9FI6IG7ihYa4SSmRuxgnM/Rp64kU8si11Ql7AbNT0qA0NenhObXqQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbfjay-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:26:59 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4Rsm1780499;
-	Tue, 15 Dec 2026 15:26:59 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvj34y-1
+	Tue, 15 Dec 2026 15:27:03 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4QBt1379109;
+	Tue, 15 Dec 2026 15:27:03 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtghtnt-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:26:59 +0000 (GMT)
+	Tue, 15 Dec 2026 15:27:03 +0000 (GMT)
 Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFQw8x64160220
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFR1YN19595846
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 15:26:58 GMT
+	Tue, 15 Dec 2026 15:27:01 GMT
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 37AD258050;
-	Tue, 15 Dec 2026 15:26:58 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id AD7E058054;
+	Tue, 15 Dec 2026 15:27:01 +0000 (GMT)
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3039658045;
-	Tue, 15 Dec 2026 15:26:57 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id B560C58045;
+	Tue, 15 Dec 2026 15:27:00 +0000 (GMT)
 Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com (unknown [9.87.128.15])
 	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 15:26:57 +0000 (GMT)
+	Tue, 15 Dec 2026 15:27:00 +0000 (GMT)
 From: Janosch Frank <frankja@linux.ibm.com>
 To: pbonzini@redhat.com
 Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
         borntraeger@linux.ibm.com, cohuck@redhat.com,
         linux-s390@vger.kernel.org, imbrenda@linux.ibm.com
-Subject: [GIT PULL 01/10] vfio/ccw: Flush notoper_work before returning from reset
-Date: Tue, 15 Dec 2026 16:21:40 +0100
-Message-ID: <20261215152630.555303-2-frankja@linux.ibm.com>
+Subject: [GIT PULL 04/10] KVM: s390: Fix race in _do_shadow_crste()
+Date: Tue, 15 Dec 2026 16:21:43 +0100
+Message-ID: <20261215152630.555303-5-frankja@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215152630.555303-1-frankja@linux.ibm.com>
 References: <20261215152630.555303-1-frankja@linux.ibm.com>
@@ -95,24 +95,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: iLuQdQYTjhD1Yd8gZ7DnFF_8lo4wKTxv
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b215c43 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-ORIG-GUID: SR_CoqiwBr9WEg0tCSiAvDs1-3BPHvRp
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b215c47 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=pGLkceISAAAA:8 a=VnNF1IyMAAAA:8
- a=4NTvZvrxldC5HbvolB4A:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX+uDYLJGRXJv4
- p8/hPGi6BeY9ReUIl5al3pqk5PF9IttOJVIWM35c/zXgMiH03NGV4qWk3W7wBpHy5xKlNcveUIm
- W+wUjBfMrJiwfQHtb7eIAy4CaYtcgKQLezoRPsR/bzoLeEoxj7pfh0NM5IeTCAqGbCqfKAAnicU
- FsL6smEbpJbOPTZixLkc+JDThj3931plL1Mt/K8Zy0ogGYZjhX71oYrUVR6ZRJ+shzluIybEC04
- PO2rLZQFtXmHVJ0+eEuNZvop3gLyvrm9fStNbHqKFE7fU47lxQOm0/o9SnMV4LpxDYwm3PG71pu
- Pu/Ydf4inSPaE1ad7uj8+q78224ZbwCAqRQH8JiB4qfKdMOTHKfQWSW9IXgtmh91klQ4xYSTEd8
- Vg5akSH6JBMVAqi3/9h6U1+Q3Lr4usYVwS3HHSEcgDAn0sOT75llBDYXDkcu8JKnijHhz772sKy
- M023FoklAzi19lnbZBg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX5LQ0RQAampBp
- jpdK1DmExTrOAOtvz4zJ9KgHwZkFIq+ChzMU/KRA6fHNEMpFaE+qtKfVrOM3miCI8jGqAMiKpIp
- V76CwgGsi+z9092+5MQ2AD75zANC5OE=
-X-Proofpoint-GUID: iLuQdQYTjhD1Yd8gZ7DnFF_8lo4wKTxv
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
+ a=s9Kynd8IFcQ5sGu6SdYA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX3yNUfMAPsGGT
+ iMPMAppEzQUXnu7zDhxJNbiDWHvZc+3WRSyROhN4/MWI0bWoZ0PkyBzXuTr46sQcFb/DzC/Fb4B
+ qaSgSEJoMdqjcgOubIzkL8cACkIUQi6FHDXpxdFB5EVAg0NbynejTmVDicWYMwYfl1nTnX/Vrvp
+ XGmqhJyixxPU+RiB0P9UJcJY+qsA2AkPZZGx0sG2O3N4CiYPcSTWiyaqeVbwm50ICnLig2CyQTD
+ MlNb36lGH90+YxsQRhp6xZa7EEHDDRB5LTOvZJ+4z7RzxhU1jGtOHjE2Drgo1LcJntIk1LOb5pH
+ rgVmUb1a82OWCF0AZ0n/dwzIiBuZS/zk6RU9ouVn0/lQ9gmgQ9xsuJVj05V4dQEqJ1DJm9B2ih6
+ FncFdLC/+XdjKdGhbJwRyaGlfbTzCBn6Qi/heBrms6JOrrqOBgrVGYAIUBIhFSjoo1cvcVUdXSL
+ 7Um6bWnAJYqLB7Uwghg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX2Y5nTkU53YLx
+ bk9K9Mr8j6ybf3L1J7/98bM4duPxzKG1qT4/B4qbwQtsl9D6VEKJGvXiS85flygjHjc0CXGIB4p
+ u/I/+V4h3SFW3f6QNz+o6AbXFCImHiQ=
+X-Proofpoint-GUID: SR_CoqiwBr9WEg0tCSiAvDs1-3BPHvRp
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
@@ -122,57 +122,36 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-vfio_ccw_dma_unmap() is the DMA invalidation callback, which must unpin
-the pages covering the range before it returns.  It calls
-vfio_ccw_mdev_reset(), which raises a CLOSE event.
+The compare-and-swap loop in _do_shadow_crste() does not check whether
+the large page being shadowed is still large. This can lead to a stale
+entry being installed in the host gmap.
 
-On the normal path fsm_close() calls cp_free() itself, so the pages are
-unpinned synchronously.  But if the subchannel cannot be disabled or
-quiesced, fsm_close() falls through to a NOT_OPER event.  Since commit
-0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational"),
-fsm_notoper() only queues notoper_work, which is where cp_free() then
-runs.  That commit flushes the work in vfio_ccw_mdev_close_device() and
-vfio_ccw_mdev_release_dev(), but nothing waits for it on the reset
-path, so the callback returns with the pages still pinned.
+Fix by checking if the entry is large, return -EAGAIN otherwise.
 
-Because notoper_work runs asynchronously, vfio_dma_do_unmap() can exhaust
-its 10 retries before cp_free() completes, hitting BUG_ON(++retries > 10)
-and taking the host down.  A further CLOSE cannot help either, as both
-CLOSE and OPEN are fsm_nop in the NOT_OPER state.
-
-Flush notoper_work after the CLOSE event, as vfio_ccw_mdev_close_device()
-already does.  The flush returns immediately when the work was never
-queued, so the normal path is unaffected.
-
-Fixes: 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Reviewed-by: Eric Farman <farman@linux.ibm.com>
+Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 ---
- drivers/s390/cio/vfio_ccw_ops.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/s390/kvm/s390/gaccess.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/s390/cio/vfio_ccw_ops.c b/drivers/s390/cio/vfio_ccw_ops.c
-index 5ce91285c7d5..8e0a2edbd34a 100644
---- a/drivers/s390/cio/vfio_ccw_ops.c
-+++ b/drivers/s390/cio/vfio_ccw_ops.c
-@@ -25,6 +25,14 @@ static int vfio_ccw_mdev_reset(struct vfio_ccw_private *private)
- 	 * and re-opening the mdev, return an error.
- 	 */
- 	vfio_ccw_fsm_event(private, VFIO_CCW_EVENT_CLOSE);
-+
-+	/*
-+	 * A failed CLOSE leaves the FSM Not Operational and defers cp_free()
-+	 * to notoper_work. Wait for it, so the channel program pages are
-+	 * unpinned before this returns.
-+	 */
-+	flush_work(&private->notoper_work);
-+
- 	vfio_ccw_fsm_event(private, VFIO_CCW_EVENT_OPEN);
- 	if (private->state == VFIO_CCW_STATE_NOT_OPER)
- 		return -EINVAL;
+diff --git a/arch/s390/kvm/s390/gaccess.c b/arch/s390/kvm/s390/gaccess.c
+index 158af3415e2d..505390a80786 100644
+--- a/arch/s390/kvm/s390/gaccess.c
++++ b/arch/s390/kvm/s390/gaccess.c
+@@ -1481,6 +1481,8 @@ static int _do_shadow_crste(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gpa_
+ 		if (sg->invalidated)
+ 			return -EAGAIN;
+ 		oldcrste = READ_ONCE(*host);
++		if (!crste_leaf(oldcrste))
++			return -EAGAIN;
+ 		newcrste = _crste_fc1(f->pfn, oldcrste.h.tt, f->writable, !p);
+ 		newcrste.s.fc1.d |= oldcrste.s.fc1.d;
+ 		newcrste.s.fc1.sd |= oldcrste.s.fc1.sd;
 -- 
 2.56.1
 
