@@ -1,87 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350278;
-	b=WyrZ9OvDr1dNhRQlPYwgLmVTr1kRU3NyTUCBOCNj8aXu5GqmYr3XiOKT/u/agF5N8GRt
-	 tIMa4ABcMG79NqpeyU32DW1rE8qaVa3cxRrXzXXW5r9upda08qf+EcyO5xpbfhLKh9BVG
-	 a5eJ+uTZSGOWhkyPt8Eli1dLMIhlKs4e6TNJmNdlJunHSIp9bHVRmqS1LMQTkL7IgYrmC
-	 DZKonhoOWwnOcdTCezV30I+tmo1jiC2BxXUIQ2w8A9ejPZjjhCd21VkaDrHq0XfDi/hQU
-	 OrhDfpDHokMslBuHtRneUQ5vYA7Az6nwm8yFIPI5dGBvkAfRpXSMSUS0jI95EXFYvmw==
+	t=1797350280;
+	b=mGR+OTYvDCO0ot9XKVot4y/ipWU1QPBnbaDQ3SYJDtm3m5QfKRoh8xzuaN1I+bhUIX/n
+	 JK6+kTYNL6D84tAZ1JIAhswAauAnxD/HjNGYwBQO638LNa02KaZKhFmllp8TBfxAw4jIy
+	 NnJwVoRfuwRiYueDtw6VHf2pKNpT6df8f1iKMavXs9I+y6EaOzPjd2wSCv2iS9RU8Ie0S
+	 3bnum5BkkP9FBNsv0IIXPRdDJIdW6wtwJp3/PL1/TjSKrN9g97KfSKykpcRJ0+SgHWbXn
+	 TW/yurFtDDi2mZpzHLieoHsapxs+q2W0I4//myBLuD9GbfAztaTRR7cL2PVa404rXog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350280;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=SB32O8eY02G7GlZWB+74IAXngOsCe5ogWqvKKf89i3Y=;
-	b=epLJAXqCQZsACFkDETu10aXHVn6X0O+7k0YMzZOiA+xtX9zQyhFxrk4pdTuPLxdyGoQi
-	 dpKpNeymDHBEtqpA8NrSLnelM1sl2baqEbF6P+hWlLzB7NA1fGTBXsK2cbtGv4yCE+UsT
-	 OohqRqRGshnWw19JFKYJTH4e+IBTN5mocWJvyMDE2kCX2U3hvKZJ4U14CnIn06USqP3In
-	 mjR92qEBf6cs2GBm2TdnjLMJtHEcD5KTKRfCFFEqp21k2jTPZXbsI5LKDyOqK9sISaCLu
-	 pontKNEVb+Zo5nxSW9s4SbRB1KQnTKD7LUR/3B9nhCIILyv1Ll5v5CdI+g2DnIDqIig==
+	bh=SA6AFagd3tVor0rWoGPhD2lEnOsOK6YrclBfHalPvyo=;
+	b=iMFX4FKhGMrMDMbxgDRHzZpW/M7jQ3kFr6xMdgJrEQJLHnY/9VwB04LZ5YniAvCbztnE
+	 lOUHfejSDisJSvvtGE96c0PoR7H0wubU0ux0HqXbVCn6SsQ1Yh0KHSS+Jd84j/FCPIFqO
+	 01j5avxVw1QIbcuBVGsKmHL3BhvL3kaiedeJS2ZUIjoQ0G6BbeBW0tKuC8engP84OslIY
+	 D0GWb6GHUnI5TbPxgMXB6E3A/mqm5V/yMvLSoVt9mqqKosjxuNmIQ3IJrCKIWhySDPMI5
+	 Rv/j3Ch4Bxn4tRK4grFCg5+up2w5qE59YV4u36I4eDcEGlpoeLPzSNcXS0CkssN2jvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lhX1g3HD;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L9v8o6K2;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354CB606A31D
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354CB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9D2606A31D
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9D2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lhX1g3HD
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L9v8o6K2
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0MBO3135298
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:57 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD08Jf3134461
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:59 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=SB32O8eY02G7GlZWB+74IAXngOsCe5ogWqvKKf89i
-	3Y=; b=lhX1g3HDPiADmy7xpsTurBDOI8ZDpdgPAcK+w9uQekseZ48jVPLvjtWU+
-	reJGxQlNedMJqs8YTJP20xtnLMjmTSA3F77GDGDFOTpyClZyexz21MgL39t8mAx/
-	HmpBFHWFN1pDpQGMe5qjAhjFExO5cDzRztHxCPHWH8p//AEDn/gxeHkQxRDij2gD
-	npDGy+3gnSaL22LNpezw6I6t8x3Wv0lDc75C4P/sBMtJUsMCZ30kaR24Ouf+GTc0
-	9ETnioL8llEdYJGavzc0VbQXyHDa7Gj93pPe+SqnilzdNCoaxzdy+CFH3EzIDlGV
-	nkKGFWTyf97B3nkq2mveDMphgrrnw==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemgbq3-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=SA6AFagd3tVor0rWo
+	GPhD2lEnOsOK6YrclBfHalPvyo=; b=L9v8o6K26kIIBKNHaNzTo4vnAFBBJwTzF
+	ESmGJyKC7H9fhh5Qli9tU3580adiAo20ct13o3G+J2Hh9vfxOGX7IT0Dc1RA4lX/
+	xvgSn2oDVygV0iYvUJnyye8n/vBsOMvjwWJtrWN/HCyyFY4l6kBk37xatCrsEFPE
+	11Az4uSrPOukStZMoeTznaVonguaBenMTwNOdR3ELPbdbLRpYnABWxWmEj4IuTh3
+	3rdCg+Gd5TuFxyWVRlJl+qDjvZsVJ7MMMIsP/ssAXxRKIEZl1J5qFADghDmqbN73
+	vfnk9KtTwv5vIKhWIYqwBtlmk2BvQNx9nFxbe4OXgedai1fq9hGOg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemgbq4-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4JEo2389057
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:56 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4pt90tj-1
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4pUq3615577
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h21mx-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:56 +0000 (GMT)
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 15:57:58 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFvtb354591900
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFv2Uw24183480
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 15:57:55 GMT
+	Tue, 15 Dec 2026 15:57:03 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 23D6D58061;
+	by IMSVA (Postfix) with ESMTP id 975AD58057;
+	Tue, 15 Dec 2026 15:57:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 678D55805D;
 	Tue, 15 Dec 2026 15:57:55 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EFEB65805D;
-	Tue, 15 Dec 2026 15:57:53 +0000 (GMT)
 Received: from freude-VirtualBox.ibm.de (unknown [9.111.143.148])
 	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 15:57:53 +0000 (GMT)
+	Tue, 15 Dec 2026 15:57:55 +0000 (GMT)
 From: Harald Freudenberger <freude@linux.ibm.com>
 To: ifranzki@linux.ibm.com, dengler@linux.ibm.com
 Cc: freude@linux.ibm.com, linux-s390@vger.kernel.org,
         Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
         Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH v2 0/1] [PATCH v2 0/1] Fix issue with sending uevent on SE associaton complete
-Date: Tue, 15 Dec 2026 16:57:52 +0100
-Message-ID: <20261215155753.41848-1-freude@linux.ibm.com>
+Subject: [PATCH v2 1/1] s390/ap: Fix warning about sending uevent in non-sleeping context
+Date: Tue, 15 Dec 2026 16:57:53 +0100
+Message-ID: <20261215155753.41848-2-freude@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215155753.41848-1-freude@linux.ibm.com>
+References: <20261215155753.41848-1-freude@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -93,23 +95,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX7YxUicMU7eXl
- a5S6S1dfuYMYx1FZipeI2Y4zgjOdptglgknGtu3tJgRgd+aGYonkSGw18gfDAjaP4xTHsCn5twy
- vp5TvVsDinka0KuVRQlB+9XvmiO+tdg=
-X-Proofpoint-GUID: euLIjOmqc8nIznzaSs0B_YHWFzmdu8nq
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b216385 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX0Y3NQe+zkSoR
+ mtkphsXMu0ojeJTnnUbGPN9BbmbR5CTplCWVA0dxNkxZTqcs3DeBt3CPKXDSjij7Ff/LYm1OAlP
+ DrRNiC4aEBOoU2jcBuUSUZSZNP0Va40=
+X-Proofpoint-GUID: AA5RB-PiEJ_RIsur1JaxLtod4LWBHh_F
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b216386 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=Nx3JNWwqNMO3gHGDJmYA:9
-X-Proofpoint-ORIG-GUID: euLIjOmqc8nIznzaSs0B_YHWFzmdu8nq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX4hu7U917gbJg
- 0GGcHDSx3Xg08gJ1szLMyhJOMuRs3K+M9XLX9NoIil0Xtknk45+gREiGk5KDfkGd4+XCNyUuinm
- 5fDiQC4XGl64JoPQi99FYNua1NKyKQjMqxjTdm0XZDv02y8UGCM2RD9KNpDZBaxT7hvYiGjgzNi
- 4b1pOqZrbkdR3TMQ9AdyehqXQNECcU7yCFMT/3CyN+PJMGtMXK9MVY42HyGadeB+TJ5CFw8DqlP
- e18Iae0XFRu+eo+2CYjHfQ9QI5KfrZifODDFIXgo9l5+TKLqH26rzCZmARKQ0eRvthYu9me0GVS
- YdCrXLhHPH5/seV37sTPylw+eQcAq//641Re7f2VJFPe5NX40zt0BcyQgeOZMiRIfl3HYhCQZA6
- RO/mt71p9sTf8ovV5VTRISA/3Ukh5BKAfoGdTE6VyIZpF8CBNEuPirG+F9w6hZrLKkSIo503Nk7
- OSSmMyR/nLFhCPHCc9g==
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
+ a=gfIABFua8H-zJ6v3SPkA:9
+X-Proofpoint-ORIG-GUID: AA5RB-PiEJ_RIsur1JaxLtod4LWBHh_F
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfXynuWhdPtLqfZ
+ IXlP9z2WPqpJiVsf0y4BeKAQVqItnCxG1TXNJnWV0M8am42devKBpcw6kUPLSPyykyHoXigLOai
+ 7FVzEkTjF3pFVBiaG5+K23p5+G1pu4kJt/v56l+lC7ufs5RA2ZrIh8DS2LzqHLNyEOfrwcnW9gN
+ 2KzkCuX3xei8Pt+AejoVXLfcDAdXQVMdVsHnMbgJC8UE0L6hij0zWWWyydxatqx0FbXfPkaqbc/
+ FqHFt6Msi+W3s1KgKhxgL9XEGEWROyAEYyfJw8KoO4TehvudSnhQycIrYmOh+15ky959xHzHynr
+ ZYPugodJgVJVw1rFBhpP/dfZfT9yvveUgu/0L6ErC89Dg2nGK7zBYs8z9NoQKIvb+FMhQ7Plyy0
+ BAyy5cDXqQPRE1WAqIg2Vvc0fTeHmJ26+O0Vs9GrWoC96SCq2iNGDMylu3lbiERUlRgE3eJG4Zm
+ BPi2qwHvycQmtUYp1PA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
@@ -119,12 +122,9 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150061
 
-The sending ouf of a SE association complete uevent is done in a
-function which is invoked via kernel tasklet. So in the end this is a
-non-sleeping context. But the base function actually processing the
-uevent is kobject_uevent_env() which may since some kernel versions
-call kmalloc() and thus is not adequate for sleeping context. So the
-result is:
+ap_sm_assoc_wait() runs in non-sleeping context but
+ap_send_se_assoc_uevent() invokes kobject_uevent_env() which may call
+kmalloc and thus sleep. The result is a warning:
 
 BUG_SLEEP_IN_INVALID_CONTEXT
 2026-12-14 02:43:19 kernel (3)BUG: sleeping function called from invalid context ...
@@ -163,28 +163,95 @@ BUG_SLEEP_IN_INVALID_CONTEXT
 2026-12-14 02:43:19 kernel (4)  [<000003f56c233424>] rest_init+0x1c4/0x1c8
 2026-12-14 02:43:19 kernel (4)  [<000003f56d2a6982>] start_kernel+0x5f2/0x5f8
 
-So this patch improves the code to send out this particular uevent
-asynchronously. The idea is to go via system work queue (system_wq)
-which then invokes a worker function which then can call
-kobject_uevent_env() because the system work queue runs in sleep-able
-context.
+So do the sending asynchronously. The ap_queue struct now contains a
+worker struct which is scheduled via schedule_work() into the
+system_wq. So a new function ap_asynch_se_assoc_uevent_work_fn() is
+then invoked asynchronously which finally ejects the SE association
+uevent. The system work queue runs in 'sleeping context' and thus it
+is valid to invoke kobject_uevent_env().
 
-Changelog:
-v1: initial version
-v2: reworked v1 as sashiko had serious findings especially about how
-    to deal with concurrent ap device or ap bus removal while a asynch
-    uevent is in the worker queue. Extremely unlikely but I do not
-    fight with an AI. So now the hopefully bulletproof version which
-    is total overkill and over-design but may fit to the AI
-    requirements.
-
-Harald Freudenberger (1):
-  s390/ap: Fix warning about sending uevent in non-sleeping context
-
+Reported-by: Ingo Franzki <ifranzki@linux.ibm.com>
+Reported-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Fixes: 4179c3984227 ("s390/ap: Implement SE bind and associate uevents")
+Cc: stable@vger.kernel.org
+Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
+---
  drivers/s390/crypto/ap_bus.h   |  2 ++
  drivers/s390/crypto/ap_queue.c | 20 +++++++++++++++++++-
  2 files changed, 21 insertions(+), 1 deletion(-)
 
---
+diff --git a/drivers/s390/crypto/ap_bus.h b/drivers/s390/crypto/ap_bus.h
+index fb4d678336e4..edab35c389b5 100644
+--- a/drivers/s390/crypto/ap_bus.h
++++ b/drivers/s390/crypto/ap_bus.h
+@@ -16,6 +16,7 @@
+ #include <linux/device.h>
+ #include <linux/types.h>
+ #include <linux/hashtable.h>
++#include <linux/workqueue.h>
+ #include <asm/isc.h>
+ #include <asm/ap.h>
+ 
+@@ -196,6 +197,7 @@ struct ap_queue {
+ 	ap_qid_t qid;			/* AP queue id. */
+ 	unsigned int se_bstate;		/* SE bind state (BS) */
+ 	unsigned int assoc_idx;		/* SE association index */
++	struct work_struct assoc_uevent_work; /* asynch SE assoc uevent work */
+ 	int queue_count;		/* # messages currently on AP queue. */
+ 	int pendingq_count;		/* # requests on pendingq list. */
+ 	int requestq_count;		/* # requests on requestq list. */
+diff --git a/drivers/s390/crypto/ap_queue.c b/drivers/s390/crypto/ap_queue.c
+index bc03b2101e39..bc11dbd6eabf 100644
+--- a/drivers/s390/crypto/ap_queue.c
++++ b/drivers/s390/crypto/ap_queue.c
+@@ -438,6 +438,20 @@ static enum ap_sm_wait ap_sm_setirq_wait(struct ap_queue *aq)
+ 	}
+ }
+ 
++static void ap_asynch_se_assoc_uevent_work_fn(struct work_struct *work)
++{
++	struct ap_queue *aq =
++		container_of(work, struct ap_queue, assoc_uevent_work);
++	unsigned int assoc_idx;
++
++	spin_lock_bh(&aq->lock);
++	assoc_idx = aq->assoc_idx;
++	spin_unlock_bh(&aq->lock);
++
++	if (assoc_idx != ASSOC_IDX_INVALID)
++		ap_send_se_assoc_uevent(&aq->ap_dev, assoc_idx);
++}
++
+ /**
+  * ap_sm_assoc_wait(): Test queue for completion of a pending
+  *		       association request.
+@@ -478,7 +492,9 @@ static enum ap_sm_wait ap_sm_assoc_wait(struct ap_queue *aq)
+ 		pr_debug("queue 0x%02x.%04x associated with %u\n",
+ 			 AP_QID_CARD(aq->qid),
+ 			 AP_QID_QUEUE(aq->qid), aq->assoc_idx);
+-		ap_send_se_assoc_uevent(&aq->ap_dev, aq->assoc_idx);
++		/* trigger asynch SE assoc uevent via system_wq */
++		if (aq->dev_state == AP_DEV_STATE_OPERATING)
++			schedule_work(&aq->assoc_uevent_work);
+ 		return AP_SM_WAIT_NONE;
+ 	case AP_BS_Q_USABLE_NO_SECURE_KEY:
+ 		/* association still pending */
+@@ -1195,6 +1211,7 @@ struct ap_queue *ap_queue_create(ap_qid_t qid, struct ap_card *ac)
+ 	spin_lock_init(&aq->lock);
+ 	INIT_LIST_HEAD(&aq->pendingq);
+ 	INIT_LIST_HEAD(&aq->requestq);
++	INIT_WORK(&aq->assoc_uevent_work, ap_asynch_se_assoc_uevent_work_fn);
+ 	timer_setup(&aq->timeout, ap_request_timeout, 0);
+ 
+ 	return aq;
+@@ -1358,6 +1375,7 @@ void ap_queue_prepare_remove(struct ap_queue *aq)
+ 	aq->dev_state = AP_DEV_STATE_SHUTDOWN;
+ 	spin_unlock_bh(&aq->lock);
+ 	timer_delete_sync(&aq->timeout);
++	cancel_work_sync(&aq->assoc_uevent_work);
+ }
+ 
+ void ap_queue_remove(struct ap_queue *aq)
+-- 
 2.53.0
 
