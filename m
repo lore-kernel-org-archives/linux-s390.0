@@ -1,155 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351702;
-	b=Y40wrOq+Bb/9kfBl4pWV76UbY6E232JHicA0jrRus9v/bJ8tdrA2PvDXMoyJmiMKw8OS
-	 USf+rObcCXGWhru4QlKjjAYnlQT7AttX/C34LVAr/n2jMhHyYupffm2Z1xiXZlWz/huM/
-	 qkteUVJjDz114AZ4rl+c/ZoJjsDj10WJgf2N6lbQcZLIeHLJsCOMIOw3MLrWrrwzr1jxn
-	 eSrxdsEN9Um85ZteVOKdTVjwXIwDcVDtlWFz0UiP6eiXQ3tlhnqdzTAqoYWQoiPsLCFvE
-	 UaMAIP7FiNMUqunBSm4t+Oi6135Ph8YVHfr8pDr6gmx/xXpXk5xq43KKKkFBHNJ+InQ==
+	t=1797360571;
+	b=Nj65LSHkJJTaKkQFbHwDIB0uwxFXMNWCESAE4e1ANsVREj3D7v5Hmj3G0cDJhu8jmPi2
+	 FFVlj6+FcCjkG3ex1Ch1YOGlzeGLF52oJQo0oCd4I3w6MNUZG+j9IAJOagAaeMgbVsUZl
+	 wV0iRDA6+RMATiptdfKiE1PYZ7l1iWbB9YsvlKoHaxhyarX2mP48uAd/E6w82sqR1GZJx
+	 A6yJBAfo4O81l50ECnud3xJ6bvEsIChZ/cv2omLsSwOSZteQ8z2e2cYStoS8CfG842h3j
+	 d4yO4TV+uWKu/aQqgnq9+L0tIb+D7nSu8vBjOfwd2Jtn3krNEDVPjCe8raWqd9upbAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351702;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:Date:MIME-Version:User-Agent:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iSsuFPQQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=;
-	b=t1kgY8yOi0JyQGROAS+ctj6A/Mawwzt8n8Yj/Uc9z7gBC7GwmJTyU3gyHoZduFx9OAIv
-	 PkiEy9xcdIO1eUDV+Wtx/JUAxvVMStc0iNC7YLp0qmokTuHKkcQHhWJZIMr2hNM/xT8F9
-	 zak9rZgMT8ymKHojcqnK1iQThpTEOIVlbWMdxZEprOLUUBIElxLXkIEfJfajxEawqj0Mh
-	 mnfBe7oieXoVt6t47AK+gyvhif3fkE5qr9OU2eN/PbsMixs5S3H0Y+IBJb8cxQJ7FmzKI
-	 4IIQRDbnAcR8jqWXRs9TpHzKCXHKexA5UoFiPSxMfvfBk7chHZ2Ga1Ul7D/UbikbCYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360571;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=1BRE8Ui01pBZrQFMh5vTv/vjEebDWuB/kUtl2DHe1ks+pMWzqniDL/OD9PtWamU+/BVc
+	 J0Xe7p8z89ZefOq928slF+mbIVazyt4CrDQE0upIkPCMMhQn5iQe/EQecGx2cT04Fohq6
+	 P+/F3iP6OVi5/c99Q7kO35ZCVKB1TJrPohqZ6roD5SdRzk771kkaHBZcJxuLnwohar4Wn
+	 ZRmHwsd2DwmoF8bl+WSiQtdygrGfXzcr3c2CoArSPvFTZ0MesdJMoNeOk+JRQuNYM5R7+
+	 /KAum1PqNm//AvGhJ+FpG7Cj+CyqyUk8n582Xs6/DO5zAl6VapAhVRgig8pu+bxV2og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="q1/1rIXw";
+	arc=none smtp.remote-ip=95.215.58.4
+Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272FF606A31D;
-	Tue, 15 Dec 2026 16:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8071606A32F
+	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 18:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8071606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0JR03555479;
-	Tue, 15 Dec 2026 16:21:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iSsuFP
-	QQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=; b=O2I8y6bUKaVuEmPzCUY0to
-	Fur7C/MGhmEdEP2JP2wksJOKcjbbAnRr3rsA07l+Lh5nNAWaLQ0BWc3gv4x310AO
-	xdQduKpQhnB2wK13rD9gXQO2/vOzF+GgU78khdjaH2tdNNs8Lg25RCRi/EjO0gMb
-	w5neRhuuTVMWSBFmFVLauS6lZH89v8zPUttGu7FtktVMhxDYYAlxP0jGXaqBAwyM
-	z+bWK4n3cT8EhzDM1sl4sDCfmdTh8uWT862rz8lyfyKxAkd3z5lfhWVLeSJstJ9r
-	+HFDs+hBpIlMbG96PP6boYvSNHW8Gg01EoGiby2PrXdgjESvONKs8LsdBcj8CI6Q
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfqrs3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:21:38 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFE8StA2581777;
-	Tue, 15 Dec 2026 16:21:37 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725rg49-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:21:37 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFGLaGm66847114
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 16:21:36 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1C4D958062;
-	Tue, 15 Dec 2026 16:21:36 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11E9E5805C;
-	Tue, 15 Dec 2026 16:21:34 +0000 (GMT)
-Received: from [9.68.2.134] (unknown [9.68.2.134])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 16:21:33 +0000 (GMT)
-Message-ID: <eb8171f0f91f90a0b8b4220b18029bf31950a6c9.camel@linux.ibm.com>
-Subject: Re: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
- struct pci_dev
-From: Niklas Schnelle <schnelle@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
-        virtualization@lists.linux.dev, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily
- Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger	 <borntraeger@linux.ibm.com>,
-        "Michael S. Tsirkin"
- <mst@redhat.com>,
-        Eugenio Perez <eperezma@redhat.com>
-In-Reply-To: <sashiko-outbox-250091@kernel.org>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-	 <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
-	 <sashiko-outbox-250091@kernel.org>
-Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
- keydata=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
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 17:20:32 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q1/1rIXw
+X-Envelope-To: linux-s390@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360568; v=1; x=1797965368;
+ b=q1/1rIXwriK0kophEYXZaSXzFIp+aMe2TzbZhegc8kTQiyevCJZypdeoyyB6IYk6JCyBaOaa
+ B67Tct3aGxO8L1+80WAnwhOgiEIoMBzKefv7Gn7YTzAw4pWTFaSoNtTWFiiNJ2QSSjS6L1Litcn
+ 8Ku93gnt5nnaat23dOHLKLFY=
+X-Envelope-To: linux-s390@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -159,197 +58,196 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX0xxY2pXotuUA
- nuZoxk4Bp7qPt1cCNTbPmfTywMszoFgLnDrBiqwW5tiFqyueMq5No1FsI2CoFtQDogaXKBld5PD
- 6+sV38ykjrpi/ftKzoctNYeTGb6GYp8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX2r1J17dJOBOr
- VFk0KdSisVn77HAcN53u8mh9EL8smFgs7D9cD7tIi9Bqb1QhnoTdgqCMxTzr+zoi6oNPZec8Z5O
- 3ln5GZAWnrnHGwD+6yK2wxpBhUND1if3aJx5dyxYrRqIS1UKHYb95PpP6V9klQ62UGEGiTprJTv
- 3c6R3FJbZasdWdZD7W0JJOtvuYDuC6S4KHCdr2gMba9GgtFS51P+6BmJCnzwD+fPyl3D77KTJLD
- CLE8ssIdsvMYBhA7UexZoklleR2of8nXkzZZWf9FO7FOo412DRcaWuFMSdn7+qMaljGrcUZKbam
- Wsph2PeCB9LXz7V3+6NoMkk5HQB7eOna/u7h47oE8mPRhgmYwiPVRd5EDBIGcHo1PzzE573GZJd
- YfcsdhBc7e1VA0Sh2m2pEQsYRUmvqTEnTSd4ghv0jBlHoKy1sqAjD3ikdSZLYX54i8QioAJSImF
- GxQxl29vxLNQJOOPgdQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b216912 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=4SVnw2w_rJAND3A-um0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150063
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-12-04 at 15:25 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] PCI: non-atomic bitfield RMW race on struct pci_bus
->   ari_enabled
-> - [Medium] PCI: s390: bitfield race on bus->ari_enabled in
->   zpci_bus_create_pci_bus()
-> - [Low] pci: pci_scan_slot() can overflow devfn on bridge-less ARI
->   virtual buses
-> --
->=20
-> commit 328c80a2ef503c6710f7c3ee7a2cb73d9659c2ec
-> Author: Niklas Schnelle <schnelle@linux.ibm.com>
->=20
-> PCI: s390: Handle ARI on bus without associated struct pci_dev
->=20
-> This commit moves the ari_enabled flag from struct pci_dev to struct pci_=
-bus
-> so that buses without an associated bridge device can report ARI status. =
- It
-> propagates ari_enabled to bridge-less child buses in pci_alloc_child_bus(=
-)
-> and sets it unconditionally on s390 root buses.
->=20
-> > diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-> > index 36a4807285fad..df2fa3de3e784 100644
-> > --- a/arch/s390/pci/pci_bus.c
-> > +++ b/arch/s390/pci/pci_bus.c
-> > @@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus=
- *zbus, struct zpci_dev *fr, s
-> >  	bus =3D pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->reso=
-urces);
-> >  	if (!bus)
-> >  		goto out_remove_msi_domain;
-> > -
-> > +	/*
-> > +	 * On s390 PCI buses are virtualized and the bridge
-> > +	 * devices are invisible to the OS.  Thus the normal
-> > +	 * ARI detection does not work. At the same time firmware
-> > +	 * has always enabled ARI. Reflect the actual state by
-> > +	 * setting ari_enabled unconditionally on the bus.
-> > +	 */
-> > +	bus->ari_enabled =3D 1;
-> >  	zbus->bus =3D bus;
-> >  	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
->=20
-> [Severity: Medium]
-> Can setting bus->ari_enabled here race with a concurrent sysfs bus rescan=
-?
->=20
-> CPU0                                CPU1
-> zpci_bus_create_pci_bus()
->   pci_create_root_bus()
->     device_register(&bus->dev)
->                                     rescan_store()
->                                       pci_scan_child_bus_extend()
->                                         read bitfield (ari_enabled=3D0)
->   bus->ari_enabled =3D 1
->                                         bus->is_added =3D 1  <-- data rac=
-e
->=20
-> During dynamic zPCI hot-add, zpci_bus_create_pci_bus() holds only
-> zpci_add_remove_lock, while rescan_store() holds only
-> pci_rescan_remove_lock.  Because pci_create_root_bus() publishes bus->dev
-> before returning and ari_enabled shares a 32-bit bitfield word with
-> is_added in struct pci_bus, the non-atomic read-modify-write for
-> bus->is_added =3D 1 can overwrite bus->ari_enabled back to 0.
->=20
-> Since bus->self is NULL on s390, pci_configure_ari() never restores
-> ari_enabled, leaving pci_ari_enabled(bus) false for all subsequent scans
-> and SR-IOV setup on that bus.  Setting ari_enabled before bus publication
-> (for example in pcibios_root_bridge_prepare()) or holding
-> pci_lock_rescan_remove() around root bus setup avoids the race.
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-For the next version I'm planning to use pcibios_root_bridge_prepare()
-as suggested above to eliminate this race.
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
->=20
-> [ ... ]
->=20
-> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> > index 404dce0a4f80f..fca0344957c88 100644
-> > --- a/drivers/pci/probe.c
-> > +++ b/drivers/pci/probe.c
-> > @@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct=
- pci_bus *parent,
-> > =20
-> >  	if (!bridge) {
-> >  		child->dev.parent =3D parent->bridge;
-> > +		child->ari_enabled =3D parent->ari_enabled;
-> >  		goto add_dev;
-> >  	}
->=20
-> [Severity: Low]
-> Can setting child->ari_enabled here cause pci_scan_slot() to pass a devfn
-> larger than 255 to pci_scan_single_device()?
->=20
-> When virtfn_add_bus() adds a virtual SR-IOV child bus, child->self is NUL=
-L
-> while child->ari_enabled is now 1.  A sysfs rescan via bus_rescan_store()
-> calls pci_scan_slot() for devfn =3D 0x08, 0x10, ..., 0xf8 because
-> only_one_child() returns 0 when bus->self is NULL.
->=20
-> If a non-conforming VF at devfn >=3D 8 exposes PCI_EXT_CAP_ID_ARI with a
-> non-zero Next Function Number, next_ari_fn() returns an absolute 8-bit
-> function number, and pci_scan_slot() passes devfn + fn (up to 503) to
-> pci_scan_single_device().  On controllers that shift devfn into
-> config-space addresses without masking (such as cfg0_map() in
-> drivers/pci/controller/pci-loongson.c), this overflows into the bus numbe=
-r
-> bits and scans another bus.
-
-In the next version this will be taken care of by the a check for
-pci_ari_enabled() to only_one_child() as I mentioned in my response on
-patch 3.
-
->=20
-> > diff --git a/include/linux/pci.h b/include/linux/pci.h
-> > index 5cac6b6d40944..f1e66205d21b4 100644
-> > --- a/include/linux/pci.h
-> > +++ b/include/linux/pci.h
->=20
-> [ ... ]
->=20
-> > @@ -744,6 +743,7 @@ struct pci_bus {
-> >  	unsigned int		is_added:1;
-> >  	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
-> >  	unsigned int		flit_mode:1;	/* Link in Flit mode */
-> > +	unsigned int		ari_enabled:1;   /* ARI forwarding */
-> >  };
->=20
-> [Severity: Medium]
-> Can packing ari_enabled into the same bitfield word as flit_mode cause a
-> data race between pci_configure_ari() and pcie_bwnotif_irq()?
->=20
-> CPU0                                CPU1
-> pci_configure_ari()
->   pcie_capability_set_word(...)
->                                     pcie_bwnotif_irq()
->                                       __pcie_update_link_speed()
->                                         read bitfield (ari_enabled=3D0)
->   dev->bus->ari_enabled =3D 1
->                                         bus->flit_mode =3D ...  <-- data =
-race
->=20
-> pci_configure_ari() writes dev->bus->ari_enabled in process context with
-> IRQs enabled while holding only pci_rescan_remove_lock.  Concurrently,
-> pcie_bwnotif_irq() updates bus->flit_mode on the same port->subordinate
-> bus in hardirq context with no locks held.
->=20
-> Because these flags share a 32-bit storage unit, a non-atomic
-> read-modify-write can overwrite bus->ari_enabled back to 0 after
-> PCI_EXP_DEVCTL2_ARI is set in hardware, causing sriov_init() to clear
-> PCI_SRIOV_CTRL_ARI and next_fn() to miss ARI functions, or silently lose
-> updates to bus->flit_mode.  Making ari_enabled a separate bool (or
-> synchronizing writes to the shared flags) avoids the bitfield race.
-
-This is the issue I'm currently hung up on. It appears real though the
-race window is quite small. But both solutions I can think of so far
-are somewhat ugly or invasive. Either we could put ari_enabled or
-flit_mode in it's own storage unit or we could replace the struct
-pci_bus bitfields with set_bit()/clear_bit() priv_flags.
-
-Thanks,
-Niklas
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
