@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400147;
-	b=jsLySxQVuYUf/tGiqZJx20pj6sK/O9WI+mjgzokf3Fp2WYVhAulMsTn9clwW832Mdf/W
-	 VO6FXi3i99yVfMjeZErufFTd0jSrCnbBO0Lo1PQ3HfIB/cuMQF5y3uD159kqYK0NxxQ3j
-	 +YHwx8TauB/txJLA3YBxm7c+htQXnuZDqaMm1JL8VtRk4oA6iNhdMqNXD7Rc3jgD0WijG
-	 nQJeLLVW/DiHnZxNshEpDoeDcpkpVmXKe5EvWE7Z8Hk9lJ/J78/RKwDEb22BoD3J7xK5u
-	 SaTfomJ4Olwz29kkoGkTpgSCKDc7aKBea41bB3L4XVDoaDxSy9jBUwAaKiD/X99he4A==
+	t=1797400239;
+	b=pyfHidkqgOf9quD5M2K/XO5TxTu4+MCk1A3IKz7bVyRcCITXEDZYL1BwhXeJBXO4s24y
+	 ng80tKB9+aq2SBYp8DcwOhlPgwjSFPw/pLmGH8eDX3g0Ny6vWqfahy1l2bwDl6tXV3VVS
+	 W5EM3lJ3M18TSJqAX3wEsABNqrwkrQ+DoLBxx01b8v9kcuyN/gP1uNSHfZilfl/TLJ8f0
+	 /jXtNgf+NwNAKYaSIYMN+tBG2aaJV+k6GIOrcKzIg5eCWKfWSqbrUfuJKQnu1nkWN4Xy7
+	 wgDBgMqEdkVWrAa40Osfe1nayoCMErl7HdaZNsdEfyW3Qv1qWffhCBdsieOvIxvQbjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400239;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MCcPza9kvpAdU6xDontXj0SUF/K2F1SCtL/wJi8VaXA=;
-	b=Hr83tkzA1ZUTyqwS1vp9ZB8ELYtl6BDr0DU7B0dbdwVjda385HbtXj1QjUNOM6N/yyNT
-	 cQUMN67b1Nu+Xqk2ykuBKOLocAGrkUJfbDHgEE+BByXv5aF/oQDS0XWeLq1thGA/d+hEU
-	 opoR0R0SEm/JpAXtKDHnm9V5ZbRUYgW+PyjTrhEu5DF3haPvwt/IQJQDOXxUFSw1vwrbJ
-	 JKOFWz2VpXstFExl2wIBUY5FbOsfRYOeLQrEBgqCEcmhjKdt8u7U04SBxW9LwMKQCrOAH
-	 JzsVf+TTCfcj0Xr0/lNxDp/UbXFbll7dyM5awXpVJ3UVYYc4ovZkw4T0M0inm6FZRcg==
+	bh=xoGNKWMTNLXyqH7GGZEIF3UcFCiGevbtkQRx/RyGO0Q=;
+	b=EyX2jmIcB0Y4hgbU9xtJTT8a+GbzMmCZT98Jj8XxWC2zdJ/ZiWA86RakGmxmsKR49iPB
+	 RNWfCLZC/uJ1hGuW2YA3zFo0owRxLfGAXokoeFDpfnB7u8UDT5SEj4NyHNlNTw+EDctFt
+	 aGhos4DM6QQ/OUup/Vx4wZvkqWHls+ZrZ7vxFTCKw/Hcl4wTidZOTdvzLZhSKcWihNm+k
+	 pHIUVXPzUf40z6CWC75yLHAbp0iHXBq/XmIsCXAprdODoYliUsFkV0kbpLvMjgeE2jjbX
+	 AVG2Gg7xaVejcha/1/RjjJWnwpCCo90Kq/yQkU1poOyzeMBqQBWYLvlF2JiFCNQlR7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F61fGD/s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YerqLbw1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08737606A32C;
-	Wed, 16 Dec 2026 05:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3801606A688;
+	Wed, 16 Dec 2026 05:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61fGD/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F8F1F01568;
-	Wed, 16 Dec 2026 05:49:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YerqLbw1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C9E1F01562;
+	Wed, 16 Dec 2026 05:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400146;
-	bh=MCcPza9kvpAdU6xDontXj0SUF/K2F1SCtL/wJi8VaXA=;
+	s=k20260515; t=1797400238;
+	bh=xoGNKWMTNLXyqH7GGZEIF3UcFCiGevbtkQRx/RyGO0Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F61fGD/sDTqDMhMelHSauFkZ899fUGdI7FE5ECJ2rY5gCDRZhjlyhUHW9jYh8sFXO
-	 UqNdZFoLP2QXXtL1iA444UqHSpN6Jc2xKWtgrAZEgC/QJCejenFYp5fdzTfXEtrfpO
-	 NqAYMetdbWTjKSao+FccMsZFUZeZ7PuU/LUOTiz4emHNyhvYZtqt6tj2bj0Gi2NI2K
-	 7Q8l3sWzPVCRsdme1IpW1PiorYP+C6cRY+HtMCSNJznZF8JsbUwVpCYHo+jF7/Ioxk
-	 OxiLm0ZZ6PaUASy19NtLu472UBzv8jAKxnZ+W8Xts1q3c/WVVOlmONyD/nvLDGJMT0
-	 BrEuTt0WVnE4w==
-Message-ID: <sashiko-outbox-272211@kernel.org>
+	b=YerqLbw1wNvoWi5qcIbEb8nKjzEiiH+nd4iC5Gq6vK2w4IPY/BXomz23a+naYdGLF
+	 xaZUqU9n5vG6TqKGo0+w1YIAE5YnxaH3aTCRw4fRzMyijzncKmkomChIhQaxE5weSt
+	 DjmTaqMI0AnFMWJ4BNyLH9888OYBOIaTGx3gpIexBraZoOX/677qI/y0vO2Z9vXu05
+	 1ee+B23FD388p9iYStRxhw7R3YcmQNxmeohMH2rL5jzsYnaXo7gC33pgy/UrN583+g
+	 ISGDaifx8AUUqURAn0M8qe3JjlZdEzZWWf/RrOf5azuZTkNiZPEgaRJy2emizSD/Mf
+	 AII1ch5vXMpZw==
+Message-ID: <sashiko-outbox-272212@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 01/16] unwind: Add Minimal DWARF CFI bytecode
- interpreter
+Subject: Re: [RFC PATCH v5 13/16] selftests/perf_events: Add Minimal DWARF
+ CFI deferred user unwind test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053228.145757-2-irogers@google.com>
+In-Reply-To: <20261216053228.145757-14-irogers@google.com>
 References: <20261216053228.145757-1-irogers@google.com>
- <20261216053228.145757-2-irogers@google.com>
+ <20261216053228.145757-14-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,83 +63,45 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:49:02 +0000
+Date: Wed, 16 Dec 2026 05:50:38 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] unwind: 32-bit FDE range overflow missed in
-  dwarf_cfi_eval_fde_streams()
+- [Low] selftests/perf_events: unwind_user_cfi omits kselftest_harness
+  isolation
 --
 
-commit 1b98e5e558b1a74e8ad676d6795835fc642e9a46
+commit da47c53ed7b57f3f431687f27702cc3de2305091
 Author: Ian Rogers <irogers@google.com>
 
-unwind: Add Minimal DWARF CFI bytecode interpreter
+selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
 
-This commit adds a bounded DWARF CFI (.eh_frame / .eh_frame_hdr) bytecode
-interpreter under CONFIG_UNWIND_DWARF_CFI for both kernel-memory and
-user-space unwinding.
+This commit adds a multi-architecture kselftest (unwind_user_cfi) to verify
+deferred user-space DWARF CFI callchain unwinding across SP-based, VLA,
+stack-realigned, shrink-wrapped, JIT, PLT, and perlasm leaf frames.
 
-> diff --git a/kernel/unwind/dwarf_cfi.c b/kernel/unwind/dwarf_cfi.c
+> diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tool=
+s/testing/selftests/perf_events/unwind_user_cfi.c
 > new file mode 100644
-> index 0000000000000..6d16462f4288f
+> index 0000000000000..8d2da9ae06dce
 > --- /dev/null
-> +++ b/kernel/unwind/dwarf_cfi.c
+> +++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
 
 [ ... ]
 
-> +static __always_inline int
-> +dwarf_cfi_eval_fde_streams(struct dwarf_cfi_stream *cie_s,
-> +			   struct dwarf_cfi_stream *fde_s,
-> +			   unsigned long pc,
-> +			   const struct dwarf_cfi_arch *arch,
-> +			   struct dwarf_cfi_row *out_row,
-> +			   bool is_user)
-> +{
-> +	struct dwarf_cfi_cie cie;
-> +	struct dwarf_cfi_row cie_row, row;
-> +	unsigned long init_loc, pc_range, end_loc;
-> +	int err;
-
-[ ... ]
-
-> +		init_loc =3D faddr + (long)rel;
-> +		if (arch->ws =3D=3D 4)
-> +			init_loc =3D (u32)init_loc;
-> +		pc_range =3D rng;
-> +	} else {
-> +		u8 range_enc =3D (cie.fde_enc & DW_EH_PE_FORM) & ~DW_EH_PE_SIGNED;
+> +#include <unistd.h>
 > +
-> +		err =3D cfi_read_encoded_ptr(fde_s, cie.fde_enc, arch->ws,
-> +					   /*datarel_base=3D*/0, &init_loc,
-> +					   is_user);
-> +		if (err)
-> +			return err;
-> +		err =3D cfi_read_encoded_ptr(fde_s, range_enc, arch->ws,
-> +					   /*datarel_base=3D*/0, &pc_range,
-> +					   is_user);
-> +		if (err)
-> +			return err;
-> +	}
-> +
-> +	if (!pc_range || check_add_overflow(init_loc, pc_range, &end_loc))
-> +		return -EINVAL;
+> +#include "kselftest.h"
 
 [Severity: Low]
-Can check_add_overflow(init_loc, pc_range, &end_loc) miss a 32-bit range
-wrap when unwinding a 32-bit compat task (arch->ws =3D=3D 4) on a 64-bit ke=
-rnel?
+Should this test use kselftest_harness.h with FIXTURE() and TEST_F() instead
+of raw kselftest.h and a single unisolated main()?
 
-Both paths constrain init_loc and pc_range to 32 bits for arch->ws =3D=3D 4=
-, so
-their sum never overflows 64-bit unsigned long.  A corrupt FDE such as
-init_loc =3D 0xfffff000 with pc_range =3D 0x2000 fails with -EINVAL on a 32=
--bit
-kernel, but on a 64-bit kernel it matches any 32-bit pc >=3D init_loc.
-
-Checking 32-bit overflow when arch->ws =3D=3D 4 (for example rejecting
-end_loc > (unsigned long)U32_MAX + 1) would keep validation consistent.
+The other tests in tools/testing/selftests/perf_events/ use
+kselftest_harness.h, which runs each case in its own child process.  Here,
+all three subtests run in main() before ksft_set_plan(3), so a fault or
+_exit(1) in plt_sigsegv_handler() aborts the binary before any TAP output.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053228.1457=
-57-1-irogers@google.com?part=3D1
+57-1-irogers@google.com?part=3D13
