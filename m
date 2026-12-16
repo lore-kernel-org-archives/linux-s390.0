@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399774;
-	b=19RBsr4c8zzWPXPlNg/eJ81SUnkFm76cTWhoAU3MfrpK05x5l3+YZG+RA/AuWJP85ZvV
-	 E3+CqV1yYCBNSAxFxOGd7PYWIFlLiKlj1Ra7cHbgxnZq/0Jyj3JebIvzOAxO2tp1YcXHa
-	 vizSBzjVeYXbNfqgbK8XNYfuip1jPs3SaiBneFR8A9wmb7B1HhJesh+2ZuUwse5m+L5vt
-	 9AteEQgmrZfcCyCjTp0ewji9fMIs+PpqjRs2gVDBxNCDbN3wW54UDH31MGYsOEuz6oiBc
-	 g+E9tNtaSs7EcAaxdbiTO7ecyk6ZlHrx9OW49V7SBVM7/JKVcriJ5vSE1TtjaNhDnAA==
+	t=1797399972;
+	b=qckVHxLOh9soW3RqjbUE8o5/KuF235dtryewAMKrzxgNqIpbyhf7G1asTcu8GeiEw4jR
+	 LEX2rnP4y9Jt+OM8XhXoocJ5oQSBe217WCLtYejjRGn+yK7gvdU3rl6pDCmpR97yf98fS
+	 SXu8FdetwaCw5CAakUg2BeHjpTJmgi+b+8cakL4v7GA2CjBF3RJVaeVATI4tyT/exf+Qr
+	 x/uUrjN4olWVV9zZdXhFdJpsnl2bCFxu5md0XlNmvwxaO/DoYTchFNGdEPLNc5eqQojUr
+	 Egb8zdDIOKdvVB4E81C3K4prOe/47YWryyNOJzCAUBH8KPhxfrhWdHqh2o/m6nARA7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399972;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2WPz9UdedHT+S7/JKm2OfKEFSWO0NIapsIK0o+15GW4=;
-	b=lgOLydY8BuX3QcYMAhWlBjWC3ZTogKdORs72u0Hr1vfaAuHxaIZkpV1kEB/CU6I7AUeB
-	 8uM5PwnQiVKvJXah2gjKc8hUFT+0L+wEQL2vbe6ciF542vJXOJlKlYPFNhkyQi+TxNxHX
-	 WWUxQZUtSk+3HwZSEmQyw6cnHFdNXrb6sy3AxnWIzw059KFSJR5ZW1zn1LQrfwYQFJwdJ
-	 GWGn7utJN66Be5deuUYsgeD/7PLnEiTKDDG1lLk+TMbDCDrymZX6/L6VEX53J7PdQ7i5B
-	 a2E4AwiMNFNC+kIm/JtpeAo7PlZ4ve3U9/3dEk8c9OBK9j4VNeNCuMm8iTD0n5cgCgA==
+	bh=ni6kAttE4bqpvvgU+odAFeAu0eUFi6VvAhLNFQU7JZc=;
+	b=nClhIvZysb/PYGaMg+9vGbF3q1SEEZpGqdtXzWPFuY4yLrg7LHg9x+peWjM4ThRlK4FW
+	 +LOldDgD1myXlJzz8NglsJsNvDPCSrcC8zYRxRV8YqmgYGQjkhaoRRILqN066mujFFVBt
+	 JecnM5RLS9S+24pU3g0jq7Gl8AappYLKkp3H+mUYmdyF+R8SMQm2m8+CXhxBfVyoa2JH5
+	 N2o3roMZvIZD5BLVMJLbijgtWzVBVyYuM3Aq9KJ0jAEFbBGCjmJw7lzCD5n5ElBDYe59e
+	 oRFWBZ3ziMXPCHjWGbSuRgNEZf1cwJETlB58tnMvsWg4F/S2uNJgtmzsaLHS4YHjaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQwz8lne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdWFBPE3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6A8606A321;
-	Wed, 16 Dec 2026 05:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEE4606A31D;
+	Wed, 16 Dec 2026 05:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQwz8lne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A944A1F01562;
-	Wed, 16 Dec 2026 05:42:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdWFBPE3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CDC1F01565;
+	Wed, 16 Dec 2026 05:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399774;
-	bh=2WPz9UdedHT+S7/JKm2OfKEFSWO0NIapsIK0o+15GW4=;
+	s=k20260515; t=1797399972;
+	bh=ni6kAttE4bqpvvgU+odAFeAu0eUFi6VvAhLNFQU7JZc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JQwz8lne+YH+cH9jvoP94yuscLMWcRAhicOo3IMQDZfzKd2vqkEMUpFcMAKY3BD5c
-	 ubMvPRKZMh4RNzLhdnucS6N1CeOUTysT1hUKKXzNXi+oFw041uOH7Pr8a6oWNFx65B
-	 wZA89apF0Ejr78NLbRdQQg1VyD17xVWMK9RaHKByA+Yp6KfT5oj9I921KqZy7Qkwrb
-	 YEfrQprB3hQUwokiPzKAEccWXOQLMJTUiQjub2Y4JY0vGRO005ePnHezrOgz19tIgq
-	 +ZMhKYvZibHKykaTu9iJG5GGbekTTpvhePYiL9geJt6nm0x5nL9nNfZyLuS/FX3MxK
-	 jqw2HVPDnRGGw==
-Message-ID: <sashiko-outbox-272196@kernel.org>
+	b=RdWFBPE39QiRtrJliV79gcHKep2XhhIdpsFGlUPlaVR0j1L3VW60wZ9AOCQkRmbOU
+	 NhxI2NPD0E7+ve6M1gvBuDS96x7AjxnOLc8GfV80loxbDel8uYDvzF/cbvAovpGZEq
+	 GWMpbki3Hc4Jbvksds5RGf2f9esAsz3hRdLgKNcPH83XiD1keVlp4KK4ZWkbJOXUU0
+	 B34H+w4BUPTrVtU2Q3PN3yHBtnjTNYYJ0tJ+hxa3DPmZxCbsog36GOSJmsUSqn8vK3
+	 waZmmetHjUC3TZQZOS6t4QZ/K7sHkboLY8gwVEbr/evk2dCGgNIOTsK1eJOLTUV3B5
+	 N65MivbOcghfA==
+Message-ID: <sashiko-outbox-272203@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 04/16] unwind_user: Support register rule for SP,
- FP and RA
+Subject: Re: [RFC PATCH v5 12/16] s390: unwind_user: Add lazy FPU save,
+ Spectre v1 guard, and PLT fallback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053228.145757-5-irogers@google.com>
+In-Reply-To: <20261216053228.145757-13-irogers@google.com>
 References: <20261216053228.145757-1-irogers@google.com>
- <20261216053228.145757-5-irogers@google.com>
+ <20261216053228.145757-13-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,78 +63,50 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:42:53 +0000
+Date: Wed, 16 Dec 2026 05:46:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] unwind_user: unwind_user_next_common() rejects unchanged SP
-  when !ra_valid
+- [Low] s390: unnecessary 264-byte stack zeroing per frame in
+  unwind_user_sigreturn()
 --
 
-commit 1148ae14b805f0b478b1407dded423656700729f
-Author: Jens Remus <jremus@linux.ibm.com>
+commit 7a933259097ff2d3b9be4e25afee3a6beae77ba9
+Author: Ian Rogers <irogers@google.com>
 
-unwind_user: Support register rule for SP, FP and RA
+s390: unwind_user: Add lazy FPU save, Spectre v1 guard, and PLT fallback
 
-This commit adds architectural register-state extensions and
-UNWIND_USER_REG_REGISTER handling to unwind_user so DWARF CFI register rules
-for SP, FP, and RA can be resolved in topmost and signal-interrupted frames.
+This commit defers user FPU saving in the s390 DWARF CFI unwinder until an
+FPR rule is evaluated, adds a Spectre v1 clamp for GPR indexing, and adds
+PLT stub matching for frames lacking .eh_frame FDEs.
 
-> diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-> index 16ba2246c38b8..37d806d38001c 100644
-> --- a/kernel/unwind/user.c
-> +++ b/kernel/unwind/user.c
-> @@ -183,6 +183,11 @@ static int unwind_user_next_common(struct unwind_use=
-r_state *state,
->  		if (!add_user_off(cfa, frame->sp_off, state->ws, &sp))
->  			return -EINVAL;
->  		break;
-> +	case UNWIND_USER_REG_REGISTER:
-> +		if (!state->regs_valid ||
-> +		    unwind_user_get_reg(state, &sp, frame->sp_reg))
-> +			return -EINVAL;
-> +		break;
->  	default:
->  		if (unwind_user_read_reg(state, frame->sp_rule, cfa,
->  					 frame->sp_off, &sp))
-> @@ -211,6 +216,11 @@ static int unwind_user_next_common(struct unwind_use=
-r_state *state,
->  			return -EINVAL;
->  		ra =3D state->ra;
->  		break;
-> +	case UNWIND_USER_REG_REGISTER:
-> +		if (!state->regs_valid ||
-> +		    unwind_user_get_reg(state, &ra, frame->ra_reg))
-> +			return -EINVAL;
-> +		break;
->  	case UNWIND_USER_REG_UNDEFINED:
->  		state->done =3D true;
->  		return -ENOENT;
+> diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
+> index f01dac397239d..59efcfb35b46c 100644
+> --- a/arch/s390/kernel/signal.c
+> +++ b/arch/s390/kernel/signal.c
+> @@ -497,7 +497,7 @@ void arch_do_signal_or_restart(struct pt_regs *regs)
+>  bool unwind_user_sigreturn(struct unwind_user_state *state)
+>  {
+>  	const _sigregs __user *sr;
+> -	struct unwind_user_regs regs;
+> +	struct unwind_user_regs regs =3D {};
+>  	unsigned long ip;
+>  	unsigned short insn;
+>  	size_t frame_end;
 
-[Severity: Medium]
-Should the SP monotonicity check in unwind_user_next_common() also allow
-sp =3D=3D state->sp when state->regs_valid is set?
+[Severity: Low]
+Does zero-initializing regs here zero 264 bytes on the stack for every
+non-signal frame?
 
-Between the SP and RA switches, unwind_user_next_common() checks only
-state->ra_valid:
+unwind_user_next() calls unwind_user_sigreturn() on every unwound user
+frame, and normal frames return early from switch (insn) without touching
+regs.  Because regs is later passed to copy_from_user() and copied as a
+whole struct, the compiler zeroes it at function entry.
 
-kernel/unwind/user.c:unwind_user_next_common() {
-	...
-	if (!signal && (state->ra_valid ? sp < state->sp : sp <=3D state->sp))
-		return -EINVAL;
-	...
-}
-
-On a non-link-register architecture such as x86, unwind_user_init_regs()
-sets state->regs_valid while leaving state->ra_valid false.  A topmost frame
-with an unchanged SP (for example, DW_CFA_same_value on SP) then fails with
--EINVAL, falling back to FP unwinding or truncating the user stack trace.
-
-Since unwind_user_next_common() clears state->regs_valid alongside
-state->ra_valid after one step, allowing sp =3D=3D state->sp when
-state->regs_valid is set preserves termination while supporting these
-register-rule frames.
+That adds 264 bytes of dead stack stores per frame, partially offsetting
+the lazy FPU save optimization.  Moving the initialization of regs past
+the switch (insn) check would avoid this work on normal frames.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053228.1457=
-57-1-irogers@google.com?part=3D4
+57-1-irogers@google.com?part=3D12
