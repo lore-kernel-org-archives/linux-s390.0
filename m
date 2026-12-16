@@ -1,69 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400357;
-	b=HWK9MSUm5auaL68hTpERhdtypjB8kV4lDrVziVApxOcGQG2Y1Ig7QZjW6yUPN10bIMTo
-	 PB0Ms5zJFJ/BzF59Yl+GqLSNQFMNomwYVW5bjEthEPn6dw0kv1vycgVurYfIFu/057/k8
-	 n0YX6F5Pms1PjabrLIkyE1lwq4WaevbGifYacX7JkJ9+RF2gAEN6xzHmDH3hzNoNquwFK
-	 qJBWIzM48D5oQAdsqFrPYO06/4EwIvpTn6LcXXlKLCwMTturL9nv81f49CL3IoVQyawzT
-	 RJ2k1eUlq1qQfyWxFlHNuBqJxbK86zRvkELiY3yFeDAA56W/G3QJxDR97yJsS8obhAQ==
+	t=1797405106;
+	b=EkxQHoGQLAJhtC6QXf9bErCbpYvCLAZQgB6ZLdYQ77SAc32VzMIUOGsogA3Osj3nI+Sk
+	 wH1ucaxOqsbbymEreZJ/1+cWq8m11gjBPR1puQXoW+sQv+I9PS2HQroY7uPyR6whPdJkr
+	 hMOwRw3WRSM+BJ9N4+mtqkRW1MKwt1/9FM5iZ9YJ/r4+vqU+aI6d+CrZmSIqFxEZTj7ei
+	 PEi63bRzPAmrWwWwO9oJu0nH86XCMM4vyRf8qp+CRRzRqhsZUDhVOg14gRNrg9t2JTyrY
+	 ZeOTo9VILqf6tciu2HXPQaMZS1gBR8D6NwXRyN6dWrRrlO6LQ5h9LEoXpAdLfqM6ImQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400357;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EZacpOOAfZSAwT+xPV43v8sLA0V8X6qx3RiVZZHp84A=;
-	b=hu4cwrtDZjSkIwvIuSrtqVy9bEJM5OQWbMzWucRr5F/hvGIXON7xTQOFDC1i4gRGkU7e
-	 nPaX+3KqzWacraEO43ka2S3kRqDZ3hReXWZ+pP4ZVzRDo2be7ewTdSkGo/sWr6yQdRgNF
-	 LCaq5LzSbsNsrWuVLMMnDWTO87tgbV+omR3ffeH/Ioml0JIWrjshs9H/ZbBb2OgX6MlJ8
-	 bfIQDiE/9CcwE7a67xq4gLBIi/iw9eQKQdAmjmX1sRtTGuRktDHvZ/2aDy331vtQC10z6
-	 Rx6vv/UuEcnmUeDkZpFXbpMiAX4B0Yx+Hs7hViZosPsBUqPmWw7rHTZtvOX/pYeYR2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405106;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HMrcSrMbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=;
+	b=m+t6FQSXkKnrvweWjSVdoImnXeeuAjwSU29zsQ5274SldzB/clbkdpfHvsWg2P8rTK0m
+	 QvW3HYfCXOL9cBHqowH+xc1koifQrCs/kVKPgXYiSwcVyCQxq+E/UYJRQ03hS4cWARzta
+	 HvaQznocuIapYhc3NMsSJDdBn4G9pF1hlRXy3O9RuH2AKJBup1lsqjVm9Xfu9h6YM/7yK
+	 wHNoUaTKKuU3IbO7q2O17neDzV+b20wdqOvUEEAz34S1cWgo6VOSwuvYdUlmA4s25A3t0
+	 0N7wRibbZPcu5k5O2dwEY7sQQxpzM/OX8rKG2P4AH+cwibIUeY9F9Y+odV5nxRhDyxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gNd63igU;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C947D606A31D;
-	Wed, 16 Dec 2026 05:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C947D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDF3606A31D;
+	Wed, 16 Dec 2026 07:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gNd63igU
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797400347; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=EZacpOOAfZSAwT+xPV43v8sLA0V8X6qx3RiVZZHp84A=;
-	b=gNd63igUCByThscqss/YF8CZDZNkaq0nV1WPiVoo7l7ZXvENOtDO5GjJ/uv5W8pvrYYbf+tfTPe8Ib+qxX8+yMF34itBQJWOKqFnb7SH9LJa+5HEAQAkHDgwjE1VAJ0IlQPpNzWaqWfNkhAAMKSkdf6iOM9eVI0MiHEdeprNI2g=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XHWubU1_1797400346;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XHWubU1_1797400346 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 13:52:27 +0800
-Date: Wed, 16 Dec 2026 13:52:26 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"D. Wythe" <alibuda@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: Simon Horman <horms@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org, hidayath@linux.ibm.com,
-	pasic@linux.ibm.com
-Subject: Re: [PATCH net-next] net/smc: make the SMC-R LLC wait timeouts
- configurable
-Message-ID: <ayInGvnFa-SpqxJA@linux.alibaba.com>
-Reply-To: dust.li@linux.alibaba.com
-References: <20261215053429.28527-2-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20PXs2335628;
+	Wed, 16 Dec 2026 07:11:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HMrcSr
+	MbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=; b=ETvguR8fBIrEzUNaF4MOt1
+	+qssAzB5Qp19dwAiq9DdxRPnqu5d6gYDX4i/NMkLWpRr1pDsIxr5coKtc7yzV1wF
+	AYH/RZck7rWThckmo9rWFO5Ssz6SHufZ1buuE8l+DvPGa9o0cpInytxppdGPbwAQ
+	yDswMaOpEJS/4f1TbuWx9HgNm67yApRT9E2pSeYB1jhek/yQJrm48TED7gURaWWT
+	vxNMjYMDI0P37IamnSf839Zb/a7jqqPJsUK5EQvWoK+oiz2GzdPc+nyMz2m5hjW0
+	Q0XbG1buP93lbBPejw34vlodgq8egz8kAEh9qKJQYBVvQB0OhHrSdO1WkUNARmyw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbkxeh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG70FeC2985633;
+	Wed, 16 Dec 2026 07:11:12 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf81fh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7B7BK44892520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:11:08 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C88252004B;
+	Wed, 16 Dec 2026 07:11:07 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1862720043;
+	Wed, 16 Dec 2026 07:10:51 +0000 (GMT)
+Received: from [9.39.28.209] (unknown [9.39.28.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:10:50 +0000 (GMT)
+Message-ID: <be130014-3796-4274-aff9-6ee9799d686c@linux.ibm.com>
+Date: Wed, 16 Dec 2026 12:40:50 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -73,46 +86,159 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215053429.28527-2-mjambigi@linux.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Z01Zk5EaBqxtK95FdiYbFzaYZfhqOhoI
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b223991 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=mEYHcMWIA2-6HVJa0OsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfX7UwOOt8Gyv1/
+ eVMM0ZX0msV5lJnVpxmvTfm0IeSu3Ytt1vGy2+MkMJbQi6piN0puXOs58FcbRfp3wMe2GCRbPGD
+ DEfSyQxiQeb7ZV4eQK4lBkNMPwzMKEfhi3y9GWSXaVz/a7S/fMtfIEKYUxuRkspcVhRSuRO4jkJ
+ +PD87vh8a1Gp1RA6C3qH/RPgkFI2PsTk+7WXUWyeJ+l6Ri9RhYbt/U2hpVOF5zVsPGrC90q9uv3
+ sUlH7uOmRh4MN/41MIX4EKXM1rY2NSwlaKbFq6Clu+bkf7IVD6D1T39tWSEn6bAjyks7NjDTyo3
+ Zk3cV3pFshQo094CzosQmZML2J293EyEaiswTlHmZ8EecJ1zxjLu6do07duodJc1rDTM1XJIBiI
+ KLUehAVt1GmiVk3u9VVz2q2mtqieI5ePMrfXySuQAWRrUNjhTzXD08M6HBOz1GIilTR30spRtTK
+ TBqROv4F0VvX1le+CxA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfXy6MG/Ki8WhWP
+ PhEZY/oloGKClAIJDrzM3ETIQFg4FPG7DLRTj4qW/lWajbCtouhMx48Na5x8wOjs/aFVXpHngLS
+ qRWnrCHRMeUh8d4enFAqDRaBA5j80fI=
+X-Proofpoint-GUID: 1GEhZzlpzntt3n3CFg9-cXsqyAE--Gfv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160027
 
-On 2026-12-15 11:04:30, Mahanta Jambigi wrote:
->The SMC-R LLC waits are hardcoded: the CONFIRM_LINK exchange that
->confirms an additional link waits 5 seconds and all other LLC exchanges
->2 seconds. On a busy fabric, or when the response is delayed beyond 2
->seconds (for example, by an intermediate virtualized environment), the
->wait expires before the response arrives, and the caller then deletes
->the link, or declines the connection and falls back to TCP.
->
->Expose both as per-netns sysctls, keeping the current values as defaults
->and allowing them to be raised to 30 seconds. The flow wait, which uses
->ten times the steady-state value, is capped at 90 seconds to stay below
->the default hung-task threshold; the client's first CONFIRM_LINK wait
->uses twice the steady-state value. A link group samples the values when
->it is created, so a change applies to link groups created afterwards;
->the values are used only on SMC-R link groups. The CLC handshake runs
->before the LLC exchanges, and after a failed LLC wait the server's
->DECLINE is already queued when both peers use the same value, because
->the client waits twice as long as the server. Log a rate-limited warning
->when a wait expires, naming the link group, the expired timeout and,
->when waiting for a message, the caller.
->
->Tested on SMC-R links with the default values and with
->smcr_llc_wait_time=10: a 5 second delay on the RoCE path made the SMC
->connect fail at the default value, and the application fell back to TCP;
->at 10 the connection was established as SMC-R. The timeout warnings were
->exercised by delaying and dropping the RoCE path.
 
 
-Hi Mahanta,
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
 
-I agree making those timeouts configurable provides more flexibility.
+I guess it is better to use set_cpu_preferred over the mask to avoid any
+data race or torn reads as we had earlier.
 
-However, I doubt whether a fabric with such delays is still suitable for
-SMC. Have you seen such cases in the real world? And even in those cases,
-would enabling SMC still be beneficial?
+(IIRC sashiko had warned of such cases when i had it as cpumask_copy
+and I see it has warned of similar one now)
 
-Best regards,
-Dust
+>   void set_cpu_online(unsigned int cpu, bool online);
+>   void set_cpu_possible(unsigned int cpu, bool possible);
+>   
 
