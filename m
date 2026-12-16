@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375299;
-	b=MZyiGZ6QK3z7vrTGzdMKULrdQpZB6wuRvu0cmuxALodCx4C82s2K55mGDDjEuzdfQLX0
-	 R6H19Fu5UEo7DEepmm4W18mL4ZjpmnxkxYWNuPOWKnfRMtd8ZileSTXcOqbyWbFgojztk
-	 SeC5aY8p6KrPFLCzt/gxvoEtoDGcJgxiuJ+YqcZdaGhiYQE0khD+fKFbwY3KFfnbmpaMF
-	 9sjm5Ln3RzN+ylymFB2ATxz66azlnt2AKqQuABmffxiUIHpDUQK+IQLBgPabBN1mP15p+
-	 3vF/e8oevPET6Puli3cYuOEjHS4zayDlRQjrwLG+LjHTLW9KY7/0x0NPdqnwfoNaLcA==
+	t=1797389410;
+	b=5WBiGRynqA7jr7F4WbJBYamjpMORF5KF4m4vko3ooYT+DaGhLPTCz1uebrn3qctlf16U
+	 V0esYon6AjK+5D1avx26eP/jBp4rFfLVko1hCralnz+hpiuyL2oSf1Hwulu6cyChX1UVH
+	 2qq2jmJNip8Ip22CVEBro306wmroujXyXM4axRhfe93KBUOoOzLwOapkY67Ex99DPWAsb
+	 eze+W7Iusp6X4NefjqnLtJHPa8AHkQNNoKK2nMTpJQmCyXSWuV7Kg61y3nvJnbSFnx0H8
+	 tIhbI2v5/Z5AGt4sTGQ9yFWkam0vVw51KPIdKzo9mdWPQp8gNKYoUZPWo25PGsGn4HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=8pZrpIaCBixwXTKT4oK5MVXbRtCR/Y/B4dQzhoZRK3I=;
-	b=BdbfOfHi39KdcliLAYBbDd9jvhWbsB4/uUOJU6z7EcPQRFiXAxtmXpWzZ3NBX4Sdeavh
-	 uu5qIZnnhJAkiVz70waLiQtBZ1jkvcq/fK0A0MkEBV3nXaRgDs6U4XtZDMu7x163dQLI4
-	 bTgD8YANf7P5NDQHkJDnZ1MDC6pQtUfJiCDRzabelvqkO/JDDKipqA8lqaB/kxrwQzRAK
-	 NxVEjiTbJmIDHidLj2qCigvGMW07PeR5a40wPB6SZozHnqDB5mIH6OZAmh2LtDh5jfbv0
-	 IJsY2xoV+ayvAENii777u94I4uVNOZNQ7YdjSflEVmIXCTAVScedGQ1UnWCoXSmdMqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389410;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=+SW6Ejkh9xp3u8/Fa6nOAVk2kXKJXzBKw9sWh6K74VA=;
+	b=Leges7gPOrRH7Eb6hlfrAWXEcZwgTU1SgJXT3ytA/1jvrnllUvVeuEQpDKiZ41xTVoM6
+	 NcSpNTTt9AbPqAyaodbNcaWJu+6+utVU6UR0Y1z6Ia+cnnGLye7Zfn6eR3DXDSz8d8Nfw
+	 FNX5q73ATf+vQXnYIxHbW95sPYb977iJquKiEsJBG7MKs++idVRESEG0TrNJzt1RWDTB2
+	 wER3oSIDnqFMFgYJJyAmVjmq5waqNv05nJuYgVmV0i5jiBmfYpguV2wjseOCLW0jl1EBT
+	 hkZoD2Gv6UcT3EseAxR8oDyQHQ/qTXMnoVQT/6uPPt0eGRzwubzJ7qW3tPraXE72dQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FUMSPy7G;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Df/zD9IQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93E5606A31F
-	for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 22:54:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C008B606A33E;
+	Wed, 16 Dec 2026 02:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FUMSPy7G
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f033dc37cfso14239845ad.0
-        for <linux-s390@vger.kernel.org>; Tue, 15 Dec 2026 14:54:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797375298; x=1797980098; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8pZrpIaCBixwXTKT4oK5MVXbRtCR/Y/B4dQzhoZRK3I=;
-        b=FUMSPy7GTEnwH7rVdOiazqwk+0geDJiEsWBF3zrHSqWpHtzHLqv4rd6GqbdQHd3GEy
-         uOpqSbVOl1QxjLjvzjzxf7WtVqCdXypvYPlTy94VNBGYQ2VBw70CkDpylF1oPN1d5GEW
-         Mvs+Eg5TVA/cv41ha0TReGut0vU1XEExMxTQyybKUiFpc7GluNWuacPC8mGZo40AAoPG
-         ByiLoiq3wcyenLnguE9sh8H9sh8uImD1YxfxuJ8cGG2OmcnhoPXzQXgoL5wW1qFG6x4s
-         zJk3/fDNjJiWzf+VH6Lx1ANBJaJPtevtvIRm1RIt88E5Tz3huMMQImCIRKc9RKGr22iT
-         BjMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375298; x=1797980098;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8pZrpIaCBixwXTKT4oK5MVXbRtCR/Y/B4dQzhoZRK3I=;
-        b=xAKLqPgsi16iD/yMatzewkIrZ6BZT91CGS5cT3sOi6jUOZEPVd5fTGs9io+2zgze0s
-         ws0fasyqRGXQHbRB0YVp5EIRDRYuiMPN8W/EPhPRa0rY6ZLfqO1V3B0fKWxJERoyfB8m
-         tMJO9EuApLrzLzENvos4DcHi+Dx8qgE1y2QqbfsG2DW+HvispYJ3Qa0Ow/d4YZiOf/qc
-         NLXUmv8/1asKCLtUrbboZpiojgB0vrazZHdGpaguKvYDiv4+/E3hvFCZ5f16BiFrFUjV
-         yIFFu1MHHoRDHv3p+F/vAt7ca6XwOTIknr2RgJ65qbI4q8Uh+/1zsPesogcxGiVHl/Dy
-         xfwg==
-X-Forwarded-Encrypted: i=1; AL+hErFQxUEYxr29v1g8N0698Boh9GOYK0KgDmB9EWzIdBKzxvh2Rr0WQV3bxRz04cO+YxXzZshrMC7ZdgFG@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwYuxt9qjenUkPL2Bof9yFZE7T0RmDGgCdhSZZ5Bys1i5XHCZ/
-	TzMGTiHKv45sBf+9PxkMVhGoIE4sAWbrvKy9ieyEtxxs6AKqHwaxbEATciUH6WkgJliEbALrL2p
-	Dy5druQ==
-X-Received: from pjje6.prod.google.com ([2002:a17:90a:6306:b0:3b4:119b:5835])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3d8f:b0:3b1:bee2:223d
- with SMTP id 98e67ed59e1d1-3b9461b920fmr718452a91.53.1797375297774; Tue, 15
- Dec 2026 14:54:57 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:54:53 -0800
-In-Reply-To: <20261207115051.152083-1-borntraeger@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df/zD9IQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62D991F01568;
+	Wed, 16 Dec 2026 02:50:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797389410;
+	bh=+SW6Ejkh9xp3u8/Fa6nOAVk2kXKJXzBKw9sWh6K74VA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Df/zD9IQUIg+fgAakZhLb0RlaO8ut9oclSr52D4lQ1XNoscfVpE4niYyhpZFsUX2Z
+	 6vt0NRnQ/wQ2K3bKI7awOFarJfdTmWdE+cuon/ibY2SU2JL+vEbB8wywTfy9ZcPG1a
+	 urey89hAdxa/Fr1J/itYaLf3quIUZw8pQWBtmdbuI3TqzxzNDk2KBEBUOIyC/pb1Vo
+	 L6UsKMrF78cjCT+Yi2LaNkMUQsbS8tfltBwQYt7+O933CDgmNwEunEdk7K4+bulZLT
+	 YyellZ34NhFcoA6rOzcHZ7OudxiVRj8jVD4weCea14Zi63PVonNN4pj1oGO/G4kwhi
+	 iWyaeyS+KMpKw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59989392ED3E;
+	Wed, 16 Dec 2026 02:50:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -78,36 +52,48 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207115051.152083-1-borntraeger@linux.ibm.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <179737525000.22753.6712548049480607864.b4-ty@b4>
-Subject: Re: [PATCH 0/2] fix new ioeventfd testcase for s390
-From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, KVM <kvm@vger.kernel.org>, 
-	Janosch Frank <frankja@linux.ibm.com>, Claudio Imbrenda <imbrenda@linux.ibm.com>, 
-	linux-s390@vger.kernel.org, Thanos Makatos <thanos.makatos@nutanix.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Halil Pasic <pasic@linux.ibm.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net/smc: deregister the MR when SG mapping fails
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179738940914.815513.3910995293194445275.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 02:50:09 +0000
+References: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
+In-Reply-To: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
+To: Suyuan Wang <shyckless@gmail.com>
+Cc: dust.li@linux.alibaba.com, mjambigi@linux.ibm.com, sidraya@linux.ibm.com,
+ alibuda@linux.alibaba.com, linux-s390@vger.kernel.org,
+ tonylu@linux.alibaba.com, pabeni@redhat.com, kuba@kernel.org,
+ guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ willemb@google.com, vulab@iscas.ac.cn, edumazet@kernel.org, horms@kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Mon, 07 Dec 2026 12:50:47 +0100, Christian Borntraeger wrote:
-> Sean,
+Hello:
+
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Wed, 09 Dec 2026 15:23:56 +0000 you wrote:
+> From: Wentao Liang <vulab@iscas.ac.cn>
 > 
-> this was a new failure in CI for linux-next and here is a fix and an LLM
-> created s390 variant.
-> 
-> The alternative would be to skip this test on s390 and write a
-> separate testcase for s390.
+> When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+> smc_ib_get_memory_region() returns -EINVAL with the memory region
+> still allocated and its pointer left in buf_slot->mr[link_idx].
+> The caller only undoes the DMA mapping and frees the SG table, and
+> because buf_desc->is_map_ib[] is set only after this function
+> succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+> MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
 > 
 > [...]
 
-For the record, applied to kvm-x86 generic (sometime last week).  Thanks!
+Here is the summary with links:
+  - [net,v3] net/smc: deregister the MR when SG mapping fails
+    https://git.kernel.org/netdev/net-next/c/78892b0723d1
 
-[1/2] KVM: selftests: Use UCALL_EXIT_REASON in ioeventfd_posted_write_test
-      https://github.com/kvm-x86/linux/commit/0038a05f9578
-[2/2] KVM: selftests: Test ioeventfd posted writes with virtio-ccw notify on s390
-      https://github.com/kvm-x86/linux/commit/5a6d05a6b8f3
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
---
-https://github.com/kvm-x86/linux/tree/next
+
