@@ -1,92 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438910;
-	b=YFA5QJ3UfWCjVqELjxLxBD5EIaolfnAZ8snKnF3gxvT5piZaeOTiRiaQOkZqujxNJCJz
-	 L8GDXhs1STIJqShzLaAh8jvGzofX9Dyh3Q/RtevlGEtd19n5+AdiQ5E15ifwqf5b2pzUm
-	 cPkKA/lzd04XROi3zEgKEKrXPLINXus0exAMcCncKbIb+8t3tfWx4dyZbY3xNo3g+hR+T
-	 fWr616GyEbypTncS8ODKmeKybJC4bqGIUmcxjE03P9AM+5+3Jugl3GnT9Vqs8yjnUraHl
-	 LCjaRBr0FpKrlyF4CoMlVBpgoxOeTZHGDNcMGOpc5J5czy/EzdYRVrsswy8baS6tnyQ==
+	t=1797439013;
+	b=BmZJyI/QU22eQdYNoKXLHcSYbW4H/FWil9thsWzeGPVqe+gCs26m04K2XZlNrsITjmwV
+	 IvjZjU4GH2owBg0W7Ns5JKTQcOtciwvMkDDbo8qaG09TSctKm3NsX38znn2d6SPh8AkiA
+	 CkyAH+1jmTcHwr8hIm2y6J+nR6og5nho1svV3FEqquvVmh1OSl65W4C9ZJcorqTQRbmvh
+	 2TqqJ0vhkvwqcHvoVc0VjNP4atcKrxVdtu/D7fkuUlrDMaBs7NpOjr2T6d6iJSw8ZkeSO
+	 Xn3wKpwotT4i79BQ6psNdfz/qtycht9J6593+2t5Y9wqtjGYeg2xUhxr82Bk6B4gsvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439013;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=i1hzSn6UVlm4eUGEnGkBk7UGFKXFSVOCjD4fgxUue7k=;
-	b=n+HAungDnIupL3dC0vjRNmp6+TQsRUeTP9ssWkqpKJUkKswAeoyIwbbdR6J7mwDA6eB9
-	 gF766Qj5Cb/9PGmlq/cuEkhXrdGoRSE1lQ1iQJPM7hExD+6KOwrjwAjK3i23CxVycTGn2
-	 knXToUYrajgNdoRhUbuVHspDHFeNQaorEDCEq34RV43+F7SlS9505SKu9lx6E2gnRrf6u
-	 9XciBmF85HJsdQRSLixlebnF3RSkVNfJZ827ZSeI4SJYxPFeeAYxMOxbrICXINPQBxUkP
-	 uJGK5HWdE5/LRtQ+fItJO8+Tah8rXUyviWTUU/THV5DnYbl9ZpOSo+8SRZMIE9tLNyw==
+	bh=21ZPKvh/3JUErghN0SaEmduldx0dZU0FV2RwHskGsI0=;
+	b=U0QTuEEGPHokeTuTDIt1wPGG49MBL51hJ0CHr/XwxukHiJIOMwAbZEwIN6ohEYKItvfk
+	 4741P3vQrYQ5TTLLGRSrS2nQai2cPsaBzOk5n21w+MXpJHMGWmwFCmIuILKaTJTiaVjxg
+	 xQGt3PhXMy2/BufuDM6Ah+9QTeNK2ScLkazycU51MUsi6N74ibWdaA79dNcO+AZiAW/LZ
+	 PVDs4rXNBwlRNFsrciXcuH1fxlYSHEVTDmjRZt6jsQy+GQIPnEmwiq6kcgAiMbXOM4ELh
+	 uj8CMa8wkTMxf/Lhamm1Us+l3opx+9Aw/h9qv2HlAhRoVq2tapLCXcRdWXD9q51vgQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QlB7AeQ3;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=spFTBqNu;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0E6606A321;
-	Wed, 16 Dec 2026 16:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB0E6606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16325606A31D;
+	Wed, 16 Dec 2026 16:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16325606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QlB7AeQ3
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0F4P2860136;
-	Wed, 16 Dec 2026 16:35:08 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=spFTBqNu
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0K624107607;
+	Wed, 16 Dec 2026 16:36:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=i1hzSn6UVlm4eUGEn
-	GkBk7UGFKXFSVOCjD4fgxUue7k=; b=QlB7AeQ3DRE8GYH7jBWtX0PHWH5Ojh7W/
-	26V1gNYzYmIJ/7JLL+T8jGjyayC1257Wtpzvg2ovkQwWbVQxPumtd6bXAqNvsudk
-	nWzmuAozlWESEW6SayEtGzzNivUUvb9vdg7YWc7TU0v4uQ5YWhKIhBZDfr6JC6mj
-	/ZM8G9jtJQg/9MUiJgNuA+ib0nYHOH76MMxjxuBEtKE277SD5uFTNeDVy/MVh6le
-	htYwyU8lWQkp+tnY9H24cRT+3nam2AnKAeUdeuF/Y2ocN30ROjcukiSDjVKupYP0
-	VTSXcX30RkPSV+4uVCGDrIDnNgc/vxSfFoDV7GE/R8JCBU3A+95Og==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfwyfm-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=21ZPKvh/3JUErghN0SaEmduldx0dZU
+	0FV2RwHskGsI0=; b=spFTBqNuD0FHGs1/Vdcu2mjaKQbbUofm3bk6Ui5QZzQth8
+	QRJGgFfCHoXq1dlO9qtNWicT41/RH3MVJ7vnAnMmTYL8LTtQDYA5GNCkg3+H2DpL
+	SZ28Mlfr4yvBCYcx67kJVZ+k0yd4/STNLMXTEDKADTRulsMAS4c4G4An832ZxY3W
+	iGEoqscsw1Bscq6rG6W+udgtddl8YsbPVTSGHRcZPVtANF31hU1TNQ6Xw2Z8newj
+	M3YfNoKuqHdaBwFCYMhdCnnp0Emxm1gnkbZyvip1u6nhdWFu3/aNqISu1d5qpQgF
+	zyvY0wcqNdS17GtBxhypQY0LlJNUgmWDU3LdFDxA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwequc-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 16:35:08 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnOXQ106402;
-	Wed, 16 Dec 2026 16:35:07 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725weuy-1
+	Wed, 16 Dec 2026 16:36:32 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnOsQ1210191;
+	Wed, 16 Dec 2026 16:36:31 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h72ux-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 16:35:07 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGZ6WQ28377832
+	Wed, 16 Dec 2026 16:36:31 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGaT0I852652
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 16:35:06 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 571A058056;
-	Wed, 16 Dec 2026 16:35:06 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C352D5805A;
-	Wed, 16 Dec 2026 16:35:04 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 16:35:04 +0000 (GMT)
-From: Stefan Haberland <sth@linux.ibm.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Jan Hoeppner <hoeppner@linux.ibm.com>,
+	Wed, 16 Dec 2026 16:36:29 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A77055805A;
+	Wed, 16 Dec 2026 16:36:29 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 35FE358052;
+	Wed, 16 Dec 2026 16:36:26 +0000 (GMT)
+Received: from tuxmaker (unknown [9.87.85.9])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed, 16 Dec 2026 16:36:26 +0000 (GMT)
+Date: Wed, 16 Dec 2026 17:36:21 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Baoquan He <baoquan.he@linux.dev>,
+        Pasha Tatashin <pasha.tatashin@soleen.com>,
+        Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>,
+        Han Gao <gaohan@iscas.ac.cn>, Han Gao <rabenda.cn@gmail.com>,
+        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev, kexec@lists.infradead.org,
         linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
         Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@de.ibm.com>,
-        Ellen McIntyre <ellen@linux.ibm.com>,
-        Volkan Unal --suppress-cc=all <vunal@linux.ibm.com>
-Subject: [PATCH 7/7] s390/dasd: Fix off-by-one in FBA dump_sense CCW print loop
-Date: Wed, 16 Dec 2026 17:34:44 +0100
-Message-ID: <20261216163444.1812752-8-sth@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216163444.1812752-1-sth@linux.ibm.com>
-References: <20261216163444.1812752-1-sth@linux.ibm.com>
+        Mikhail Zaslonko <zaslonko@linux.ibm.com>
+Subject: Re: (subset) [PATCH 0/5] riscv: kexec: fix kexec_file with
+ CMA-backed segments
+Message-ID: <20261216163621.768103A4e-agordeev@linux.ibm.com>
+References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+ <179630992111.2072530.6357324258898333104.b4-ty@b4>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -96,60 +106,73 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179630992111.2072530.6357324258898333104.b4-ty@b4>
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: neErxugJarb3KxzmpizlS-suuYJXCkl6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX++kH4sbAsF9q
- z5aJ8faxdB0nipun4UE5AWT1ZzLHEOXaUPhLN3zVo2TYXKTzgHGinXzTZ8w5afKS1FNN21NvXzs
- XVQQ7Yo7/pFMw+AxzA4SNe9YjisNPpU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9YUQgn2oVQLz
- MDg5lQud2YkK0PoOBVIY/1u3r8u+z9WbNIanbUy30GB3A0d6dB+ovJ8Pf8XkLfPg3VQitwnwjzt
- gGf9rhP3qSSujmZ23FBOXrT6uma3d468bKGl2XVPeQ+mzfps1SJld5xwxdr9h/R897NkXwyPoYs
- jSxcp+JXXwp54fpEKTSEfLufgMA2KWqwtinDcgTUs189xHnJXZ0FkcJ6NNQb6SzUrMdviPmUl54
- ALEF+8A+7HIkqMFsPPO8+pGguYatQ05zA6XWB6XEdbmA4QD/EIPe6Ru2+3J/DcQxtNCWEuc1Av/
- cDdO7RbMgKlDUe8hsHK4kCdxZg3tnHogSnooQA80pGB+4QgxG404UWDIRhu7kg4AC0v2hSfM9N0
- 692SniYmUgXoN5LUF2EpwbhDkzAPvqi78Bfij8HTqHBoCI43IuARw9SzUw9p1B0wmLuLcpkXdO0
- FaxNENvihehGE7mqe9w==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b22bdbc cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=R7jj_ABBSPiATaKYOEAA:9
-X-Proofpoint-GUID: neErxugJarb3KxzmpizlS-suuYJXCkl6
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b22be10 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=HJszuL_BHw2C4GnpqwkA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: taeaJW1b4IMF-_INn_AKvMbefLZMWDwQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXwhl3fJ1cTODW
+ 6+GU3k+/A3QZll/9BI37oDLluLmX/N+Iq0hNhrVQ9icZTjpmSm5iMvi9D6JdOr4ZiBW4qqPaEGv
+ UGBP+r6JhSHpHbhbxlXtt9VbaD6UaWM=
+X-Proofpoint-GUID: YGDeORb8YITtXD9UiscGAbSm4SrYCyCV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXwIxd+5oafxnV
+ jUYoY1WlCx8LREaFf+lo8JgbtQrWuRb8aSXI8TPmZ8xxIcIiRryr44D2GsQrc3KPV78SSLPCC4j
+ OolwRc9KyrOaj63lFei1ajta8bBOsDtrn2QeXk1tf63Vg5Zpp5pl8GxHiC+3bDQ6QxfP2nYeXeZ
+ wlmR9mb7WWFbH+ikaPuSES4dOfzH8mgVeEuR0l9QW8EPelneNwY1z3gRZ+5ia2Nj44XTY7ppeBs
+ kxNXlA6V5xMNTpbozffm8jr86tdbzqjoLUlQ0opLBtEOtpG+2SdIIgtA3yBFtUYxKjVP4F4R63H
+ Z1IVV24s/OT8VPkxif8eeClhO+OUVd5Td0VUbWTi3l68Pg5G76GCXsgXr73vgaIibkdp/+RNMz5
+ t1hNmPDz4lXt//4cwinLNgM6zKzMAvRbDFRkJmFpuoEP4fu5382vQFduSztgNiuLfm6jQnPwsg2
+ UW/x/+AeoxwQPLbKc4g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-From: Volkan Unal <vunal@linux.ibm.com>
+On Thu, Dec 03, 2026 at 04:59:53PM +0200, Mike Rapoport wrote:
+> From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> 
+> On Fri, 23 Oct 2026 15:33:13 +0800, Han Gao wrote:
+> > I ran into these while doing kexec_file reboots in a loop on a Zhihe
+> > A210 board. Things mostly worked, but every few rounds the next kernel
+> > would hang or purgatory would spin, depending on where the segments and
+> > the DTB happened to land. Most of it goes back to segments now being
+> > allocated from CMA, which exposed a few assumptions that no longer hold.
+> > They are separate bugs, so each one gets its own patch.
+> > 
+> > [...]
+> 
+> I'm taking kexec fixes via the kexec tree, they are relevant for !riscv too.
+> 
+> Applied to kexec-7.5 branch of liveupdate/linux.git tree, thanks!
 
-The comment says "print first CCWs (maximum 8)" but end is set to
-act + 8 with an inclusive loop condition (act <= end), which prints
-up to 9 CCWs. Change act + 8 to act + 7.
+Hi Mike,
 
-Reviewed-by: Stefan Haberland <sth@linux.ibm.com>
-Signed-off-by: Volkan Unal <vunal@linux.ibm.com>
-Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
----
- drivers/s390/block/dasd_fba.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+kexec-7.5 branch is the base for s390 crashkernel CMA support series in
+linux-next: 7f25ee99d571 ("Documentation: kdump: Add s390 to crashkernel CMA")
 
-diff --git a/drivers/s390/block/dasd_fba.c b/drivers/s390/block/dasd_fba.c
-index 3b8d15e9a2de..6efaedee77af 100644
---- a/drivers/s390/block/dasd_fba.c
-+++ b/drivers/s390/block/dasd_fba.c
-@@ -704,7 +704,7 @@ dasd_fba_dump_sense(struct dasd_device *device, struct dasd_ccw_req *req,
- 	act = req->cpaddr;
- 	for (last = act; last->flags & (CCW_FLAG_CC | CCW_FLAG_DC); last++)
- 		;
--	end = min(act + 8, last);
-+	end = min(act + 7, last);
- 	len = sprintf(page, "Related CP in req: %px\n", req);
- 	while (act <= end) {
- 		len += sprintf(page + len, "CCW %px: %08X %08X DAT:",
--- 
-2.55.0
+So far it looks like the branch is going to make it to 7.4, but in
+case you want to rebase or drop it, could you please let us know?
 
+Thanks!
+
+> [3/5] kexec_file: Honor the segment alignment for CMA allocations
+>       commit: 36a58e95fd36c4cf6b052210df5c7c20cb045b8f
+> [4/5] kexec_core: Clear the unused part of CMA segments
+>       commit: f37797b0fc77d9813bf935495bd5d9c025f54b9f
+> 
+> tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+> branch: kexec-7.5
+> 
+> --
+> Sincerely yours,
+> Mike.
