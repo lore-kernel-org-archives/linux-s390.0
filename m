@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399979;
-	b=pwVXvrfWpAcxUx10D63BYMmOVXm5rxhuC+vq9mzNoAOqndEish+chFo8kPfi6BnaYLuM
-	 ESimcKucZF5hdpyYCSrXtay96DJwoFBhJXelI3Sw6TkV6H1D2vfMtU2gQn24DHuarmN+y
-	 tSZiOm1ga6/kOPpMaFOa1JxRLqBS9hR2vryT9Xd1q30H1cw9UxhCaTylDUmawtc/vWApi
-	 3Y9K0Xve1pQWQ4XHPUZlbmzA19byHnthB+q/1pZjFC2wpXB6bAjELA7A2wqeQasL0qLPK
-	 l7dOo8BOJUiXq222kWiS4zijqUpaJkLq/mUn1ivM1iJswr/OhICJNr5C3Ah1Uti9LTg==
+	t=1797400024;
+	b=IZOAffldrUc/LR5WhYo+iIgTNX4H+2tiijv7bOt4eJBJMQzQg9EHXKBQv9NNkpF2Ygbd
+	 zGlvbKGbv6zYDXuhuYVCbyTegvtl6MkxvPQ0etegswx+msGDe7kDYhsEyzXCVwKSefmM0
+	 Lzy9ppEfQyKYEBoNzDj0bCKBFIGpyLPWJd7+5dwvJ9x2Zd9gbDHzNvl+C+ckaB1Z7zdEj
+	 3berf7Rsndz1j3HnVvNCU54bIPxpaMn86haukc6FAFsMv4UXbXIqbYET5VxKTuYbCgkUi
+	 q8J0y3URMoUTwpRWrZHT24qRSTmd1BzhfbbKABBQFc0Ia4gyEK1xzY/rC6XtthOowcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400024;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pBppFe2oOAzn0hQb7zuc18Cnrpx6VuEquFGOx5yb1Jc=;
-	b=vy2qM3yIGsuD/XW4ZlU9aoZrmJjowTK1SwxKBU8TDJwx8K/Yg8Lj+jWZkzjWWFFXpcoz
-	 QTZn8eNhCjtMNUhH5HnRgp9Kb2hzEHL/WHLYOtNtwixP73lK+yMEZwOdkMqyxVbT3748/
-	 8atZe1TDF/rHHrhDuUHqEjV/MFkA+qgvNTxK8Pw9I++nSp8fmvOZ0BeYPGDFrr3hZrV3c
-	 ulIsEMcfyp1UGTOtnsSWtAyWOpLSQTFg8PNIv+f7sJZKQS6f0v0VmLnKMRpUrHnKBgdJK
-	 5C5RGEj/bvEh2ir2kLW1J9uoKk4bXeeYp1Eh0l28glVCsNZyn8dEw8nY0P80LY87ihw==
+	bh=4nimck8LcpN27L/kPiN7ru8AfMdgtXmKeZc09Z3nJss=;
+	b=VpbxQIFf5MyorI8ouwtVGcege61nAQ6kXiBEDriNL4y6K5N80Zd/6k3p2rFdoxjN1jlr
+	 /2IcdCGp51xcfrepH19EH3i+o38cqt5ZrdhGvUBwp/9dTS32z26PgbqD52kD9e90reqzl
+	 3zrjaC/fm/9iWDYzn6/LfIaAu0KKDqklYwxHKTN/+elkky8lSS72betbTvwA2VJYVBT8S
+	 ssA7ZrpyfCzahpX6qxWi6GKBvmvZnFOOonbHiuKGzVt5+R/2KT7TRV1JRhbipvt5QZj9n
+	 gcYWsBQBguVjD79a9yFTfrZP8/dSUf+BNrkgW32CGDvQLwtFHcKFpVPElR4NdGvVIXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h0qjuVe/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnZ+9+6y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B4C606A31D;
-	Wed, 16 Dec 2026 05:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6620606A31D;
+	Wed, 16 Dec 2026 05:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0qjuVe/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 390391F01562;
-	Wed, 16 Dec 2026 05:46:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnZ+9+6y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53DC21F01566;
+	Wed, 16 Dec 2026 05:47:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399978;
-	bh=pBppFe2oOAzn0hQb7zuc18Cnrpx6VuEquFGOx5yb1Jc=;
+	s=k20260515; t=1797400024;
+	bh=4nimck8LcpN27L/kPiN7ru8AfMdgtXmKeZc09Z3nJss=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h0qjuVe/thY5J+2UcGOyuFg2zrIay7fVjhvssuc1JrBoKgQdnqfWpI/spSUviMBib
-	 gFAInZhwuw7ApYJI/2m4GjPBu+1LdmGAky8mnDcYITWTF5hzU6QPHbOr4OlALKz97h
-	 p73E6sOuVrE2hTo08xLB2rpITKuYEFo5GD4eEyoaiyDHkofNQpMHt+yJuY9Sn2wkry
-	 75FDxcFOTKQTnmvyC1MF3GLa+ZX7VVQ3015yrYhwjQz2exnWYAjOAyqjqXlTfgcwEK
-	 7cdRptG6gV5oNzbX+MaJGeNYeiXk9y6HMNynpCU1oKDQUGNIYOOxbz5w9ScA7mnL6c
-	 GLTp5fx814kgA==
-Message-ID: <sashiko-outbox-272205@kernel.org>
+	b=EnZ+9+6yUgsNApd4ZIj8u3a9ykSNa+AMmyuJKXcz2YGaiJPXXAnvEiw9o2et0tNnz
+	 nt+Y7VPdP0uI5IDSrXmcfGbvgdPwm/hOwSCkv3KgpqOYi7DFBHHecoICvPIvz5sc/e
+	 j3s99j7T6nZiRwdXNokGLv5qMQDuhWqfyjStElc+Ijbzmc2ZeDeXi3gDRjXr26e4Hm
+	 KrLatHibWyFrdeMLZ6N0oDlK4gcgz+GhSkK095syTjTXkJOiNkqR9SHTTcnTPr/u/c
+	 rokrW6Eaosa5IJcPl54FJxvd/g6Dw8TM+T4UQT3wTN1uIZ+ouEp59HmKPHCrbGzPvo
+	 +U2qVzYsG6vmQ==
+Message-ID: <sashiko-outbox-272207@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 07/16] arm64: unwind_user: Support Minimal DWARF
- CFI and FP user unwinding
+Subject: Re: [RFC PATCH v5 11/16] s390: unwind_user: Support Minimal DWARF
+ CFI user unwinding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053228.145757-8-irogers@google.com>
+In-Reply-To: <20261216053228.145757-12-irogers@google.com>
 References: <20261216053228.145757-1-irogers@google.com>
- <20261216053228.145757-8-irogers@google.com>
+ <20261216053228.145757-12-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,68 +63,122 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:46:17 +0000
+Date: Wed, 16 Dec 2026 05:47:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: arm64_plt_frame_32() fails to match canonical ARM32
-  .plt0 stubs
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] s390: unwind_user_sigreturn() matches opcodes before CFI
+  lookup
+- [Medium] s390: unwind_user_sigreturn() reads user text via get_user()
+  on every frame
+- [Low] s390: unwind_user_sigreturn() fallback to empty vDSO FDE at max
+  signals
 --
 
-commit bc88e53dd152361cbfadc7c587a101bc380c265b
-Author: Ian Rogers <irogers@google.com>
+commit b8910e6afe7e2f52204ecae5d2cf41625720f9ff
+Author: Jens Remus <jremus@linux.ibm.com>
 
-arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+s390: unwind_user: Support Minimal DWARF CFI user unwinding
 
-This commit wires up CONFIG_HAVE_UNWIND_USER_CFI and
-CONFIG_HAVE_UNWIND_USER_FP on arm64, adding DWARF CFI register mappings,
-sigreturn frame unwinding, and PLT stub recognition for AArch64 and
-AArch32 compat tasks.
+This commit selects HAVE_UNWIND_USER_CFI on s390 and adds the architecture
+hooks for Minimal DWARF CFI user stack unwinding, including signal frame
+unwinding in unwind_user_sigreturn().
 
-> diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrac=
-e.c
-> index 3ebcf8c53fb04..a85a12ba71044 100644
-> --- a/arch/arm64/kernel/stacktrace.c
-> +++ b/arch/arm64/kernel/stacktrace.c
-> @@ -619,3 +621,194 @@ void arch_stack_walk_user(stack_trace_consume_fn co=
-nsume_entry, void *cookie,
+> diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
+> index 70094d533866b..f01dac397239d 100644
+> --- a/arch/s390/kernel/signal.c
+> +++ b/arch/s390/kernel/signal.c
 
 [ ... ]
 
-> +#ifdef CONFIG_COMPAT
-> +static int arm64_plt_frame_32(struct unwind_user_state *state,
-> +			      unsigned long vma_start, unsigned long vma_end,
-> +			      struct unwind_user_frame *out_frame)
+> +bool unwind_user_sigreturn(struct unwind_user_state *state)
 > +{
-
-[ ... ]
-
-> +	/* .plt0: str lr, [sp, #-4]!; add lr, pc, #; add lr, lr, #; ldr pc, [lr=
-, #]! */
-> +	for (k =3D 0; k + 3 < n; k++) {
-> +		if (ip_idx < k || ip_idx > k + 3)
-> +			continue;
-> +		if (insns[k] !=3D 0xe52de004U ||
-> +		    (insns[k + 1] & 0xfffff000U) !=3D 0xe28fe000U ||
-> +		    (insns[k + 2] & 0xfffff000U) !=3D 0xe28ee000U ||
-> +		    (insns[k + 3] & 0xfffff000U) !=3D 0xe5bef000U)
-> +			continue;
+> +	const _sigregs __user *sr;
+> +	struct unwind_user_regs regs;
+> +	unsigned long ip;
+> +	unsigned short insn;
+> +	size_t frame_end;
+> +
+> +	if (!state->sp_valid)
+> +		return false;
+> +	/* The ABI requires the IP to be 2-byte and the SP 8-byte aligned */
+> +	if ((state->ip & 1) || (state->sp & 7))
+> +		return false;
+> +	if (get_user(insn, (unsigned short __user *)state->ip))
+> +		return false;
 
 [Severity: Medium]
-Does this pattern match canonical ARM32 .plt0 stubs?
+Does calling get_user() on state->ip here add a user-text read on every
+normal stack frame?
 
-GNU ld and ld.lld emit ARM32 .plt0 as:
+unwind_user_next() calls unwind_user_sigreturn() on every frame before
+trying CFI, so each aligned non-signal frame runs an mvcos read from
+caller executable text.  That pollutes L1d and dTLB with code pages and
+can fault on reclaimed cold caller code.
 
-  str lr, [sp, #-4]!   (0xe52de004)
-  ldr lr, [pc, #4]     (0xe59fe004)
-  add lr, pc, lr       (0xe08fe00e)
-  ldr pc, [lr, #8]!    (0xe5bef008)
+Comparing state->ip against VDSO_SYMBOL(current, sigreturn) and
+VDSO_SYMBOL(current, rt_sigreturn) first, as arm64 and riscv do, would
+avoid user-memory reads on normal frames and defer opcode probing for
+SA_RESTORER stubs to an FDE-miss fallback.
 
-Because arm64_plt_frame_32() checks for add lr, pc, #imm (0xe28fe000) and
-add lr, lr, #imm (0xe28ee000) instead, it returns -ENOENT when a compat
-AArch32 task is sampled inside an FDE-less .plt0 stub, cutting off CFI
-unwinding during lazy symbol resolution.
+> +
+> +	switch (insn) {
+> +	case S390_INSN_SVC_SIGRETURN:
+> +		frame_end =3D offsetofend(struct sigframe, sregs);
+> +		if (state->sp > ULONG_MAX - frame_end ||
+> +		    !access_ok((const void __user *)state->sp, frame_end))
+> +			goto bad_sigframe;
+> +		sr =3D &((const struct sigframe __user *)state->sp)->sregs;
+> +		break;
+> +	case S390_INSN_SVC_RT_SIGRETURN:
+> +		frame_end =3D offsetofend(struct rt_sigframe, uc.uc_mcontext);
+> +		if (state->sp > ULONG_MAX - frame_end ||
+> +		    !access_ok((const void __user *)state->sp, frame_end))
+> +			goto bad_sigframe;
+> +		sr =3D &((const struct rt_sigframe __user *)state->sp)->uc.uc_mcontext;
+> +		break;
+> +	default:
+> +		return false;
+> +	}
+
+[Severity: Medium]
+Can matching raw svc sigreturn opcodes ahead of CFI misidentify a normal
+return address as a signal frame?
+
+For a non-topmost frame ending in a noreturn call such as abort(),
+state->ip points at the first bytes of whatever follows the function,
+such as an adjacent SA_RESTORER stub or literal pool.
+
+If those bytes happen to be 0x0a77 or 0x0aad, unwind_user_sigreturn()
+interprets state->sp as a sigframe.  It then either corrupts the rest of
+the trace with stack data or hits bad_sigframe and sets state->done =3D tru=
+e,
+stopping the walk before CFI can unwind state->ip - 1.
+
+[ ... ]
+
+> +bad_sigframe:
+> +	/*
+> +	 * Avoid falling through to the empty vDSO sigreturn FDE when a
+> +	 * sigframe cannot be recovered.
+> +	 */
+> +	state->done =3D true;
+> +	return false;
+
+[Severity: Low]
+What happens when unwinding reaches UNWIND_USER_MAX_SIGNALS and the next
+frame is still at __kernel_sigreturn or __kernel_rt_sigreturn?
+
+Once state->nr_signals reaches UNWIND_USER_MAX_SIGNALS,
+unwind_user_next() skips unwind_user_sigreturn() and falls through to
+CFI.  In arch/s390/kernel/vdso/vdso_user_wrapper.S, vdso_syscall emits
+empty FDEs without .cfi_signal_frame for those trampolines.
+
+Because the FDE lacks .cfi_signal_frame, unwind_user_next_common() skips
+its signal-limit check and steps through the empty FDE using state->ra,
+emitting a bogus extra frame instead of stopping.  Annotating the vDSO
+sigreturn trampolines with .cfi_signal_frame would fix this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053228.1457=
-57-1-irogers@google.com?part=3D7
+57-1-irogers@google.com?part=3D11
