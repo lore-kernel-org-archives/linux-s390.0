@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431225;
-	b=FsDy5f7MTlXjzmXE8zNqmyrx1Mw6l5cMu4bVqxtNYRdEM4jJy7CSjxz3cE+2+5vrDYM3
-	 t2v7Z/v3EQU69bPMw6LCCUuOC9JWY9vt39tT3MLBoDnphOsDg0r0hAzdxuLKhC4h/7+Zc
-	 nRDb9SEL38O05DptvfAiwFlSSoK7Yjro0tcwF71kK7fxRWXBvCqwPIA9v+U45fm9Ti7ZO
-	 tJqm41zwNUyokRQaS6Ikx5ALhYainpuZvPzuLyGZ0EG/DQ5hjFFIhuM//4QpsgzMJFVPR
-	 jZk+nZYOa8Q5Lmwc8UsDXZlzASyfNAfMkhgT/SsH26yO7ZlObkHAxNFG7THuGjqUbeg==
+	t=1797431568;
+	b=qkHy0TPoq5zQtdWREpdnUc70M1x1OXDi2T9aahN/pmhNxdOaf8WvArmQ7XsfMr4GVbqU
+	 f6XN1TGAn4HjjTe/sycwNPUHq+ATUw4A0jez+QyepJ5pqrQIS9G87NKeK96uaYcwQscg+
+	 p4MIVlhFj8tHTDyZMVr0kxCNL8VBvDAGLFTPYSwcZn14K/a9L2RgfyPGyyGqzywAjhAwm
+	 G/CO/3GMVNOdTqU+aCihuNqMfpj89FFm7qH7dyDiwo2tD7u3PrKMsEZZLkg3WQIr2NQhq
+	 XI2XJRMy/PH/31dMj+H4wjLyDftySvu+5peqqzN4VLs0KP7i0TPIjbW4dHUSTNcXPDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431568;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
@@ -16,67 +16,67 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=MnI+40mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=;
-	b=bTJr3soZsH9k5PBPobwGSAi9fWmudpGcNjK/2j2YKKK5czOy4JSwNFy676zvLl9e3/Ds
-	 Eo/dq6Ivvstp34/TjiV6TpW/cvsvYgqyZoMKNROf6WFsM2Cic+fq5GEsOLPw+xj/AWZGP
-	 UI7NJsJjS2YDqd422JzliuchUddqu7vDkXbFQzMU+Td47CoBPDcSVbaRAuErjSS4UWi51
-	 z+ZEkDc/zK4vSCqli7I550bvf2/K/h1VUEoG6mDCSL4bI5C+bn3Eo/QJMGMyvMJ4YckMY
-	 p1v20X5OU8mnOExFS63iKgofBY+P2F1scfnTriuOZ46siv02aRlqZEXrksW5CxI6nMw==
+	bh=3bPZ33ZwIzJjkqIYyKpY6IY5C1ypX1fGPwRYNP89JEQ=;
+	b=iFFEZKZeHxb6fx3frdCEgmxUMGbnAZ1KfACGGyRpKKCcZXVtHWm9ghRlzsGwNfyUmg8/
+	 i98ZAZrOmnqNKH7/cxZfdzPq3vCiGvPe8lGEu2H09n37WWJ+CT8roYcw/nh8ieC82eAE3
+	 T+1Gp5zaexKleyAdRoa5SqTJU6IDCSWptwz3cwFDludkmyyqKtk0eX/pj6AgnPC2kn/qY
+	 bq6CK1r/loOTe92S5Ao2QZm116x2S5PbPjC+yivBNk/uxtPnLIO8qQk0phFFTUqkyTdbk
+	 ZbgyuEa+LKvUpd+k9JkjCDfKIe7QNWJkUDkyX4T7gnlC0/kOYz9rQy+KYy0XKFNKHsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ObI0/0Cq";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38048606A31D;
-	Wed, 16 Dec 2026 14:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38048606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0DE606A31D;
+	Wed, 16 Dec 2026 14:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E0DE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0HSm3672517;
-	Wed, 16 Dec 2026 14:26:35 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ObI0/0Cq
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0AIM3606534;
+	Wed, 16 Dec 2026 14:32:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=MnI+40
-	mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=; b=VrwhXbMqGdh+k4hIcoR7AQ
-	FwSEFqa0Uz7DJClvLKesr4Jo8gcqgJmevQfOnHEozkistYV/TmKR8h65DVwA1Pud
-	OynUFzUrtvH9qvXSb3HJwmqqEiH7DtiIR2r2zf7ZJj4BxEvewqiK3FXtphUr/ddA
-	nKKF+EC4OYJLgLT+zynPkgAcV+pnCQs1wWuELDcPoIn520+JrC9enlgBKHenACG5
-	u3G/lBb9k5h+356NG9MPnt+j1qQ/3ofe5BAKsGVUJLGmKiJQuHZy7NGNvHl9pxXI
-	sA0geL3GGJcqCQb4EhO0276mP7/yO6tRJ+1kZxU02FTd04ZravFCD4/gCka2rCYg
+	:message-id:mime-version:references:subject:to; s=pp1; bh=3bPZ33
+	ZwIzJjkqIYyKpY6IY5C1ypX1fGPwRYNP89JEQ=; b=ObI0/0CqVrVophstQmJ9qd
+	oe+m12p+2EIBeWKTSFo0w/KVniwKXyLrRWqyHBAwBUeN65tkjc6TD1kJDOTHHkN2
+	7fmNtpS3TV5SgcS2D20TUVFKh7TqUvx4U9y5Eie3wvCKj2Vm8TWUpkcSEjIMgNpC
+	wutJwzEnCWMGMgTmS/AON0lcVgzb3RlML0clk9NoXFHqAkJvfQSixlZv35vUc+ZJ
+	I8he3hY4oNWcRqbQsL6trUlfBDQHbcRc6Sz5/Q4KWRN+0SUbtfVW6+ai5mcDaV4J
+	3aDsnC4reqzBbcxUxdXAHBlspX3kWA2QY48eESknZG0lxP6fOYv51x/3vxKz0+pQ
 	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmng3u-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwe59g-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 14:26:34 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnW9H1297163;
-	Wed, 16 Dec 2026 14:26:33 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k35t2u-1
+	Wed, 16 Dec 2026 14:32:15 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnSTi4032652;
+	Wed, 16 Dec 2026 14:32:15 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725vyxj-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 14:26:33 +0000 (GMT)
+	Wed, 16 Dec 2026 14:32:15 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEQTod39453112
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEWBdp45547994
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 14:26:29 GMT
+	Wed, 16 Dec 2026 14:32:11 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7FC3820040;
-	Wed, 16 Dec 2026 14:26:29 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 1A29220043;
+	Wed, 16 Dec 2026 14:32:11 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F3E2D2004B;
-	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7534C2004B;
+	Wed, 16 Dec 2026 14:32:03 +0000 (GMT)
 Received: from [9.39.28.232] (unknown [9.39.28.232])
 	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
-Message-ID: <b6c3d9e4-7976-4916-83c7-a76959319c00@linux.ibm.com>
-Date: Wed, 16 Dec 2026 19:56:18 +0530
+	Wed, 16 Dec 2026 14:31:53 +0000 (GMT)
+Message-ID: <36b0adbf-931e-4bc1-b743-e8ca623cccb8@linux.ibm.com>
+Date: Wed, 16 Dec 2026 20:01:52 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -127,35 +127,34 @@ Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b229f9b cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b22a0f0 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=3Zp1zRyoByoizgxCIp0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: zQgdkm7HjKTFuemWQqD-f0Tww755JN1x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX1ryHps3Vnwzy
- YPzbLl3LUKEepU+hUMC4Nc7bNno6azrQ8Z+XFQocAdLsOV1PEyp37VFbGNhRnYv4EfjoR/b3lEp
- zukdwM9PyntwlOWzvipL7TKqb4wBPN4=
-X-Proofpoint-GUID: tQtNdJowbfhRvsVify38tYEqILrMS1oR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfXxq/F6ZMyDXwZ
- 8aU4zN0BEA+U5T1In8s3Yoh1U8JUnHRwGzyeI6CdLPOduzdpmONKsB7T8BgO9ArZJ7kpFKs3EB8
- OUXrbtYHNe36yv/9vdht3z1JcwZ/9twFEn6GXHmu7pfxns+nnNpQx1mcuig1htPX8m075cjaoSH
- j2tTUaUEa9taHL15s4VBACDH2fon/8bRa2I+SdDdLDg4LVwkIX1+GQ3LXgVcWsZKoeNDlDd917/
- sugZA6OGgtyIiahfbv7T6rfq08pFHvBfKH1o1PrB6GFCSJeQoCebCso3wwgw10+oDcapk3+vxvs
- bMy7QxOxC83e+CX+SQSUQXoQg7k4Om/BYyxYE/apZE5gPPqrHu3KGylxtZ0yyaOuSLCvFANTJhR
- YCDO4sNhjaUo77eXIkrzL6ydibgWEUOa3nKKQBdwyFKsubtV00YJE0fqquT+g/f1IVmQW0Wt6Eq
- Q1qWHf3YI1ijD6/osjA==
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Ikd4Dj_1AAAA:8
+ a=3Zp1zRyoByoizgxCIp0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: lQNhajbVf_TSXqNjiPmwqXA8eIaxP0nz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX+dV3aBwMUTFp
+ u+L3XWtP5iwwGEMGKWWgzCvNc2Sl+H6STbjI2rSA6I5q1Z2UXHpZ/asttFoFJA8fDomp/klKZc/
+ B8YBI+hbWcUSpR8IM5Wh+87h32zxI+E=
+X-Proofpoint-GUID: 6wq2LJ-JcW7GgdyEhpCsPvo7MwF9SVcP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX1G56DKJmv2+T
+ xtoE9OnAxq2PC/zeTYk7GDbJRusR+OL66w1WfaCv7Lamo1YQBaZfXCOYg4aJXPaFmGDHmC2/9vm
+ 7C8e13HieOwx7iYx2wwDPFaWRWHxTD7shCUYAY6NySC/BqrhhyQE6b+XhnRyBheIn2ksifiXDih
+ e0FvOKBXPj1PrG4NzLfzQPCnDjxv6cwKF+xOrWelDdA7E0CCIMlTvpklLi/YosjXoQEN8JQcBjy
+ hUT7voTpIJHeBfEmiFEWcUO0ByYmjqcXd4I8kNskYbwQSEoyxo4YqSUkDBTsMGZmKwCyjlpQeBy
+ W4tRGjm3EF0Hko7aaaZOo6+vmRxGrKTzXs1YX5VzGdax19UnrI9EZwfeWfghR1poP8juklGbOk2
+ +r3SX0gQZ0uqIxcwYZc+ggFCuQWhi/LOIcfxIGgF3MNAirXEuLOTe25gCkRSYISdWxNwOAFJsYv
+ 08Nh0HC/2YFWGoV0QZQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160055
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
 
-Hi Yury.
+
 
 On 12/15/26 7:54 AM, Yury Norov wrote:
 > CPU hotplug between samples can distort the calculated steal ratio because
@@ -207,19 +206,10 @@ On 12/15/26 7:54 AM, Yury Norov wrote:
 > 
 > The original governor dropped one of the two remaining preferred CPUs
 > in all five runs. With the fix applied, both remained preferred.
->
-
-That was temporary, on the next sampling it would restored the preferred CPUs.
-But ya, if one continuously does the same hotplug, it can get confused.
-
-though unlikely usecase, this hotplug race seems worth to fix and fix seems simple.
-
+> 
 > Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
-
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-
 >   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
 >   1 file changed, 36 insertions(+), 5 deletions(-)
 > 
@@ -256,6 +246,10 @@ Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 >   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
 > -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
 > +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
+
+
+nit: Should these be pr_err_ratelimited?
+
 >   		       cpumask_pr_args(cpu_preferred_mask),
 >   		       cpumask_pr_args(cpu_active_mask));
 >   		return false;
