@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539677;
-	b=cu/XutyaaIS/Ch+2UkhSlwJCggCBZeKmAucBY9D323JpKxq7Dtg0aDlInW+XH8/iwrRg
-	 bF3zeJNdLjBo16RlNjejdoBUPRC/pzTN8yzDsflp4yt/XdM/zWvZEBRuAjtboIl8roXPk
-	 pSjVZa5EaLekAj2Yucaen6r3/PcFUguEd4YKVx+xv8MPDXZT2y6K9zdp4ksrmuAcW71pZ
-	 iy3NKEWNjbLZxJjvOMSsxutBQzCyIXFUMRR6ku3IKZZiO3hqCMzE+ErDAdDWQRND/c3Xa
-	 9zmG+G/TR/h1gna6gbw28RhXKOtIS7XqpGi36A8rLMrp1iSq6JKqPxHa4JYbjxvV7Cg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539677;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xvmYfuxBUELF73vCc8+PA06U8wIKUnK29vFtPJ95okg=;
-	b=cwz7DzyXY3/mV7lQgFv/0AeZRVfyADNjUJp3WMpgL17b6NfYcqk6ui3zEPigMtuOxnOa
-	 9PRJIKZE+WOBX00X2150XfTFyZRykwWoG7RlqJcqSfR7PJT1L4X42IHG779AltTrXNB3J
-	 Vwz48QeEummF4Pz+g6vIBGfoJeZl5kXHlIZrjm17akDTLWgCvy4TLtCRmDXhpdKk6Cxrp
-	 gYVQdDTE146j9LYBUkyZISy3VBWFW57P9+RMtpkKZ+ZUbaVNY+meroVbJfoHElGMkqA4O
-	 j5Tt3j58JmUIkFgEcM/CBfC3KN5iSVtYXzGi+SXA6QPlnQqq6MKPI79ty6ge3TANcpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIe3s72Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797548840;
+	b=VJLzydFSHvO9Tq1sNzR1/fGuGaz4G2KhlfpMy6upjATRcTNF1bJAWZ+4cFpNHPsl6+es
+	 OpE5xyvmtsU4Xqx/MBYjklQbTUZRs4UidrJ7pAygRz0NVOf6cfegWihRogO2sjUPGcEdi
+	 IWDEI+yIWGuH/XB6WQr/0RqxVv07gNDI7LHGSSiYgxtfswyKUgkU85hWZH3hpKZsrZjJU
+	 rkcp+zQFPT3/tA02kAmWGZv2Bz77PAQ0F1demQZtcXqmVQoQLwfFR1t/Rb3iXOZ/41/82
+	 JNIdrymkLCA0zwNnLdia3yG/60ppOvx3Al4oEguBBkjHnCTxuch+rBYvcIi8eHgMQFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
+	b=zdG04HFCINDXLfAf/Nhq0Nt82qP5VdX5fTQd6wTgm2BrSLVWNB0DmzurEsJ2rn8wCOPv
+	 3wvenzwYMPp5ip5SKgSsdA/TimkQrqSqoK8u+pTeE/BMpBw7Bv3S75yjSOPA1HggPA3mj
+	 +WP9P+ivFieYbh2FTBWwe4AiV4GSIz4ZUPGAIFYaVujwtBT5/ArL2RN8NtVesREiGEGzw
+	 zHbydkqPS93kHltHNVTS+V+g+Om0FY7Un0Fg5UvqP/yWr2b09A9IcETxzBZS7Pv6t60bw
+	 3sTLrAGkBnq0A+GMWt2oG74jbPmh5IEmJRZzRkzzaUqAkZ7qWKpAOJ0Yx6jbEUf02WA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="gvv/cfsK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3C2606A31D;
-	Thu, 17 Dec 2026 20:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209E7606A329
+	for <linux-s390@vger.kernel.org>; Thu, 17 Dec 2026 23:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209E7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIe3s72Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514C61F000DA;
-	Thu, 17 Dec 2026 20:34:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539677;
-	bh=xvmYfuxBUELF73vCc8+PA06U8wIKUnK29vFtPJ95okg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MIe3s72ZacfkfFpvW1xTKDfOaF4S5D9vkEPfBEAvIsUtCV6B0CYgAbMQkL0ksCvW3
-	 chK+RAg6qAIPd3ra8+QonnO/S5YYGgN3Xch9yEU0hh/Y3TwJGuRF0grdOKL9m/iBDl
-	 ZfV5B10TA1k+ud0+nSFx7wDMODJQzo3uTQGZVA9WZcE0RU1z3iQfzjxi624U1Q9ASk
-	 5kReTvaeVXDtNW/SGFOjCSoRSmAJzEsYg+T2nFjqRZ+Osyrwrsp4WLvQHcGhdEKtMO
-	 3Pw0C+AsiMtUPtki91ojuK1SdLBexhZ7raWn+ii5VcaWGsJ3QkZHGiQZ2D+8Gu3El4
-	 0Yk6g4Je5GQxQ==
-Subject:
- Re: [PATCH net-next] net/smc: make the SMC-R LLC wait timeouts configurable
-From: netdev-bot+sashiko@kernel.org
-To: mjambigi@linux.ibm.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, corbet@lwn.net,
- alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
- horms@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org,
- tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, hidayath@linux.ibm.com, pasic@linux.ibm.com
-Date: Thu, 17 Dec 2026 20:34:35 +0000
-Message-ID: <179753967588.3147.1967061826145017153@kernel.org>
-In-Reply-To: <20261215053429.28527-2-mjambigi@linux.ibm.com>
-References: <20261215053429.28527-2-mjambigi@linux.ibm.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gvv/cfsK
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5605ae666fcso96351cf.1
+        for <linux-s390@vger.kernel.org>; Thu, 17 Dec 2026 15:07:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797548839; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LTx8EDLkYUDqs0yZ9vTs0bj/vw1uplwv+86UieL5pjMHFJIQQKKTwsHC6dBqMJwjJH
+         EQNW6ybaxbM5+BupWTQ6gR+kEGm+Wwp2CgH77aQQkTe8o7VERlvzwmDTJuBRnnMrXom8
+         gE03btw/1n4MKKd6toLz85VRyrhKoDuRmJ3rUJ3xGjEaA14uBMyNX+GNVSZPUcPIR2tK
+         16r+b98356XvhxKL4/V4ZTHzC4Kd5vxGebR1iVw7XiymfMHCe2nwAeShnuuj0ro5Ntl8
+         2T74rfSKjdHSQeGOmhq1jFhOY7rHFw9reGs6BYVxKrK/NnQjarP5EATozt6M1Qnj/eVo
+         HiHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
+        fh=W/3PzvmJ82qE8zbBkZiYxhgvTj3vIpyoKDlEdvYdNNk=;
+        b=UusLUILGNkZIRB8rOM1ZleXZN32D9je4qtauLeWAz5QlmPQPudv9IVY4hyTs8rbEzT
+         ZwRzpd7iT4yHQ5uiaHWQFb44CQHjo7vL9gaAhQXmxZYpiIFQLCeTQgdhTPsKxYnHZC9c
+         7ikh2P0RHdLFhPrIGudKFqsR8sV8h7apaF1foKXRxqYXNOfYW/BvYOCFIZq0TCQqTaie
+         KG4DAuHmoqtExdcMYpbE4bsJvUAMBuWN/UulCJGN7dhos5ufWYTLhWYOX1FJ7eVyA0wR
+         oevLsA4QyPtEXG51HD89aoUQuQjLBw193SVBsM4PNLSMltLibzUGit6JqeY3DZo54XLE
+         wqEA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797548839; x=1798153639; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
+        b=gvv/cfsKW8xdmh5CEqos8sLehFoQuPZ71RWym0pxZgIvO8ws3h0Q+BTZ9esFfPv2EM
+         spPyE/PgUxAOud7TsTddiDbCYtTwWPoROdENE8tlZwoiWUvntCiZw1aonXI8WReTHrt+
+         jU+5hxU6znS26E6W95SUs/klmYFQAOyQ0AvitoB55Xy8UX3/LkvTEZ3QehRYD0c70jDR
+         se7pEH1SSKkvia6IbU5QcDx6hPKrjfRbYdU1IDkfBrMCqnO5MuwK0nrxB9X/g1+DY3KB
+         EXmUYYCaRDGtsdtQaagAiqA9MkmopcSBP2aUXnuBgFLrpHz35obvLOwLkKqik0BjEm7Z
+         hsxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797548839; x=1798153639;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dCLREzGdu/9bQJEtqWhaLNQc2xWHN3k4eRHTXAVxbWM=;
+        b=Uj65vFb1BOaZzWjbO4+PhH9dYlfBeZIwT9XcmyFdYIGCyElmZ1oyn9VKMKwO8Z+6Od
+         vx6wzt01VcVISyjFF1m4ak90OHJlv+sB7NiRbQYpn20fTJuIvOKXDTW5VtVXndo23mL7
+         mY0OwT0TDC2XiDr2DEpq1U16UsmIu1/JZLVdyErFUpg73cvYBPpGOowWh+fJBlrj15SL
+         6j/AKmlxxrtyx7R6rnA5bHMQVW8HcNBi8/ww/DmVXDWzASseL+ENs4m6WZLE65ySN/4l
+         CwHTnYhLDSlUX2+xnmMSrGvJTuLJnQbb6h/4oYEupUz9ZPaE2Sr8oIKDBxus3hO3hx2j
+         aLvw==
+X-Forwarded-Encrypted: i=1; AL+hErEujhWoRSEb1LcLUCFC+ABqbGwmmxG+fHPOfnFXpiEHf2N4QM/Cs3wQTmjL73cFaKmPuhdow5ywlN23@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXpqhEJUEhxqnXQbyZDOrS4E4irvLNjGO6VgMn8KmxxiMop9Eh
+	8Ff9EX0xz03OHoxoY3dAqOzdpoMaOyk/NRwtJfhFWJ5SOp/usjJdsSZrbP85X8iMAW/nH0gzgCK
+	xeeW7bMUZecZBFAJvPh8hkabAa94hTn1oD9RaNehv
+X-Gm-Gg: AZFdTZd3Ici3sd2DLaBAVjGuD1DfzOSknZJFWLeqPjRqNsslsFn3iHs0Tw1o2/wQ5WY
+	bJD5uWia4Exad+iRzOsWnf+5PEYvzorvL4TF1NItOy74GsfCJzxE2vIY4ywMuNeUeitwixIRrgN
+	yWie34r1IXRW+BUIwhIs17yNaEJR4NOOIeYt5yv8wuF1rfQLcbamuccNB0vYI50OwQYF/hCGOb8
+	3h4ZfjuSzo0UYGXpCVyTvA8dcd6otaKv0UmFwQnOpi7jemZ9aRd7D8BwpmvC6+MX+PvFtJtUwhD
+	hDNedcMqTk5khvOH4nid/1GPF/YSvCjm5Xtw7HLpFlrH6jg2rMhf/V3qls3OkJxNk4KuOD9Ayp7
+	Z7zrmuidS1wRowaHXpwbe4DzWU13BvRgIK+/GTC5uffYAuYAUUNBOopuEsUn1kocuREN+vRBEYc
+	gmrnQakIXi6dlN
+X-Received: by 2002:a05:622a:8412:20b0:532:eff8:3491 with SMTP id
+ d75a77b69052e-5605c33329amr3480571cf.14.1797548838310; Thu, 17 Dec 2026
+ 15:07:18 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -67,244 +105,125 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261217054630.1711222-1-irogers@google.com>
+In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
+From: Ian Rogers <irogers@google.com>
+Date: Thu, 17 Dec 2026 15:07:06 -0800
+X-Gm-Features: Aa3M54roji017RTykC5_gWwkMaVdgQl1i_pr0SU4f9G0b8TQ7JMBesF8tlmGX2o
+Message-ID: <CAP-5=fUqyfM97Y4peZLE6kUQiHjTwRG+UKaw6cjhsdsnnB6E1g@mail.gmail.com>
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+To: jremus@linux.ibm.com
+Cc: dylanbhatch@google.com, Steven Rostedt <rostedt@goodmis.org>, 
+	Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>, linux-s390@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 9:46=E2=80=AFPM Ian Rogers <irogers@google.com> wro=
+te:
+>
+> Overview
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> This RFC v6 series introduces Minimal DWARF Call Frame Information (CFI)
+> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
+> deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
+> across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
+> compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 2
+Hi Jens,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+(Trimming the Cc list to keep inbox noise down.)
 
-- [High] net/smc: mid-CLC CONFIRM_RKEY breaks connections when
-  llc_wait_time >= 6s
-- [Medium] The patch makes every LLC wait configurable up to 30 s and
-  caps only the flow wait in smc_llc_flow_initiate() at 90 s.
-- [Low] The new field comments in struct smc_link_group
-  (net/smc/smc_core.h) describe the wrong role for each timeout: -…
-- [Low] The new smcr_llc_wait_time doc says "The link-group flow wait
-  uses ten times this value but is capped at 90 seconds", as if there…
+Sashiko finished reviewing v6 [1] with 0 Critical / 0 High findings. On
+the patches I wrote there are a few small Low items I can fold into a
+future revision (handling -EINTR in unwind_user_next(), adding
+array_index_nospec() on the s390 FPR path in patch 12, and x32/i386
+timespec/syscall portability in the selftest in patch 13).
 
---
+It also raised 4 questions on your patches 4 and 11 that I'd appreciate
+your input on before touching them, especially on the s390 specifics:
 
-net/smc: make the SMC-R LLC wait timeouts configurable
+1. Patch 4 (unwind_user_next_common() SP monotonicity check):
 
-This commit replaces the hardcoded SMC-R LLC wait timeouts with two
-per-netns sysctls, smcr_llc_wait_first_time and smcr_llc_wait_time. Both
-can be raised to 30 seconds, and the flow wait is capped at 90 seconds.
-It also adds rate-limited warnings when an LLC wait expires.
+   In kernel/unwind/user.c:
 
-> diff --git a/Documentation/networking/smc-sysctl.rst b/Documentation/networking/smc-sysctl.rst
-> index 93cc6244f6c85..479aa7c5c60a6 100644
-> --- a/Documentation/networking/smc-sysctl.rst
-> +++ b/Documentation/networking/smc-sysctl.rst
-> @@ -42,6 +42,27 @@ smcr_testlink_time - INTEGER
+       if (!signal && (state->ra_valid ? sp < state->sp : sp <=3D state->sp=
+))
+           return -EINVAL;
 
-[ ... ]
+   On architectures without a link register (e.g. x86),
+   unwind_user_init_regs() sets state->regs_valid =3D true while leaving
+   state->ra_valid =3D false. If a topmost frame has not changed SP
+   (sp =3D=3D state->sp) and recovers RA from a register via
+   UNWIND_USER_REG_REGISTER (for example an epilogue that popped the
+   return address into a scratch register with CFA =3D SP + 0), this check
+   rejects the frame with -EINVAL.
 
-> +smcr_llc_wait_time - INTEGER
-> +	How long all other LLC exchanges on an SMC-R link wait for the peer's
-> +	response before the exchange is abandoned. The value is in seconds and
-> +	ranges from 2 to 30. The link-group flow wait uses ten times this
-> +	value but is capped at 90 seconds, and the client's first CONFIRM_LINK
-> +	wait uses twice this value. A link group samples the value when it is
+   Since unwind_user_next_common() clears both state->ra_valid and
+   state->regs_valid after one step, should we allow sp =3D=3D state->sp
+   when state->regs_valid is set (or specifically when state->regs_valid
+   && frame->ra_rule =3D=3D UNWIND_USER_REG_REGISTER), or is there a reason
+   to keep strict sp > state->sp whenever !state->ra_valid?
 
-[Severity: Low]
+2. Patch 11 (per-frame get_user() on user .text in unwind_user_sigreturn())=
+:
 
-Does this text cover every flow wait? Two places wait on
-lgr->llc_flow_waiter for the local flow to become idle.
+   unwind_user_next() calls unwind_user_sigreturn() before CFI on every
+   frame, so on s390 every aligned normal frame executes
+   get_user(insn, (unsigned short __user *)state->ip) to check for
+   svc __NR_sigreturn / svc __NR_rt_sigreturn.
 
-smc_llc_flow_initiate() uses min(10 * llc_wait_time,
-SMC_LLC_FLOW_WAIT_MAX). The client branch of smcr_link_down() uses only
-1x llc_wait_time:
+   In setup_frame() / setup_rt_frame(), the kernel installs
+   VDSO_SYMBOL(current, sigreturn) or VDSO_SYMBOL(current, rt_sigreturn)
+   unless SA_RESTORER is set. How common are custom SA_RESTORER stubs on
+   s390 in practice, and do they typically carry .eh_frame FDEs? Could
+   unwind_user_sigreturn() match state->ip against the two VDSO_SYMBOL
+   addresses first (avoiding get_user() on every normal frame), and
+   defer svc opcode probing for non-vDSO SA_RESTORER stubs to only when
+   CFI lookup fails?
 
-net/smc/smc_core.c:smcr_link_down() {
-    ...
-			wait_event_timeout(lgr->llc_flow_waiter,
-				(list_empty(&lgr->list) ||
-				 lgr->llc_flow_lcl.type == SMC_LLC_FLOW_NONE),
-				lgr->llc_wait_time);
-    ...
-}
+3. Patch 11 (raw svc opcode matching before CFI after noreturn calls):
 
-The 1x factor was already there before this patch, but this documentation
-is new. Should it say that link-down handling waits only 1x
-llc_wait_time for an ongoing flow before it sends DELETE LINK and clears
-the link?
+   Related to (2): because unwind_user_sigreturn() inspects the 2 bytes
+   at state->ip before CFI runs, for a non-topmost frame ending in a
+   noreturn call (such as abort()), state->ip points immediately past
+   the call instruction into whatever follows in .text (an adjacent stub
+   or literal pool). If those 2 bytes happen to be 0x0a77 or 0x0aad,
+   unwind_user_sigreturn() would misread the normal stack as a signal
+   frame (or hit bad_sigframe and terminate the walk via state->done)
+   before CFI can unwind state->ip - 1.
 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index 912da20f5130f..3c61b9df01903 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -633,7 +633,7 @@ static int smcr_clnt_conf_first_link(struct smc_sock *smc)
->  	 * timeout by default can temporarily avoid decline messages of
->  	 * both sides crossing or colliding
->  	 */
-> -	qentry = smc_llc_wait(link->lgr, NULL, 2 * SMC_LLC_WAIT_TIME,
-> +	qentry = smc_llc_wait(link->lgr, NULL, 2 * link->lgr->llc_wait_time,
->  			      SMC_LLC_CONFIRM_LINK);
+   Splitting the vDSO address match (before CFI) from SA_RESTORER opcode
+   probing (after CFI miss) would seem to avoid this for any caller with
+   an FDE. Does that work on s390, or can non-vDSO SA_RESTORER stubs
+   also have empty/unusable FDEs that require running before CFI?
 
-[Severity: Medium]
+4. Patch 11 (empty vDSO sigreturn FDE at UNWIND_USER_MAX_SIGNALS):
 
-The 90 second cap in smc_llc_flow_initiate() limits a single sleep. Can
-several of these waits now run back to back while a global mutex is
-held?
+   In arch/s390/kernel/vdso/vdso_user_wrapper.S, vdso_syscall wraps
+   __kernel_sigreturn and __kernel_rt_sigreturn with CFI_STARTPROC /
+   CFI_ENDPROC without .cfi_signal_frame. When state->nr_signals
+   reaches UNWIND_USER_MAX_SIGNALS, unwind_user_next() skips
+   unwind_user_sigreturn() and falls through to unwind_user_next_cfi().
+   If the context is at __kernel_sigreturn or __kernel_rt_sigreturn with
+   state->ra_valid set, the empty vDSO FDE has row.signal =3D=3D false, so
+   unwind_user_next_common() bypasses the UNWIND_USER_MAX_SIGNALS check,
+   accepts sp =3D=3D state->sp, and steps using state->ra instead of
+   stopping.
 
-smc_connect_rdma() takes smc_client_lgr_pending and holds it across
-smcr_clnt_conf_first_link():
+   Would annotating __kernel_sigreturn / __kernel_rt_sigreturn with
+   .cfi_signal_frame in vdso_user_wrapper.S be safe for existing s390
+   userspace unwinders (libgcc / gdb), or would you prefer handling the
+   UNWIND_USER_MAX_SIGNALS limit inside unwind_user_sigreturn() (setting
+   state->done =3D true when it matches a sigreturn trampoline at the
+   limit)?
 
-smc_connect_rdma()
-    mutex_lock(&smc_client_lgr_pending);
-    ...
-    smcr_clnt_conf_first_link()
-        smc_llc_wait(..., 2 * llc_wait_time, SMC_LLC_CONFIRM_LINK)  60s max
-        smc_llc_wait(..., llc_wait_time, SMC_LLC_ADD_LINK)          30s max
-        smc_llc_cli_add_link()        under down_write(llc_conf_mutex)
-            rkey exchange rounds, llc_wait_time each, rmbs_lock held
-            smc_llc_cli_conf_link(), llc_wait_first_time            30s max
-    ...
-    mutex_unlock(&smc_client_lgr_pending);
+No rush on this given the holidays =E2=80=94 just wanted to capture these
+clearly on the thread while they're fresh.
 
-For connections that are not first contact, smcr_lgr_reg_rmbs() runs
-under the same mutex. It calls smc_llc_flow_initiate(), which can wait up
-to 90s per round with goto again, and then smc_llc_do_confirm_rkey(),
-which can wait up to 30s.
+Thanks,
+Ian
 
-On the server side, smc_listen_work() holds smc_server_lgr_pending
-across this chain:
-
-smc_listen_rdma_finish()->smcr_serv_conf_first_link()->smc_llc_srv_add_link()
-
-That chain includes the send completion, CONFIRM_LINK, ADD_LINK and rkey
-exchange waits, plus the CONFIRM_LINK wait that uses llc_wait_first_time.
-
-Other connect() callers and listen workers sleep in TASK_UNINTERRUPTIBLE
-inside mutex_lock() for the sum of the waits of every holder queued ahead
-of them.
-
-Take smcr_llc_wait_time=30 with a broken RoCE path. Each first-contact
-client then holds smc_client_lgr_pending for about 61 seconds: the 60s
-CONFIRM_LINK timeout plus CLC_WAIT_TIME_SHORT. Before this patch each
-holder kept the mutex for about 4 seconds.
-
-Would a third concurrent connect() then block in mutex_lock() for about
-120 seconds and trigger a hung task report?
-
-The mutexes are global but the sysctls are per netns. Raising the value
-in one netns therefore also lengthens lock hold times for SMC-R users in
-every other netns.
-
-The commit message says:
-
-    The flow wait, which uses ten times the steady-state value, is
-    capped at 90 seconds to stay below the default hung-task threshold
-
-Should that claim be qualified, or should the total time these global
-mutexes are held be bounded?
-
-[ ... ]
-
-> diff --git a/net/smc/smc_core.h b/net/smc/smc_core.h
-> index bff4c9e177929..a1f2e090f7bbf 100644
-> --- a/net/smc/smc_core.h
-> +++ b/net/smc/smc_core.h
-> @@ -359,6 +359,10 @@ struct smc_link_group {
->  						/* protects llc flow */
->  			int			llc_testlink_time;
->  						/* link keep alive time */
-> +			int			llc_wait_first_time;
-> +						/* first-contact LLC wait, jiffies */
-> +			int			llc_wait_time;
-> +						/* steady-state LLC wait, jiffies */
-
-[Severity: Low]
-
-Are these two comments the wrong way round?
-
-llc_wait_first_time is only used by smc_llc_cli_conf_link() and
-smc_llc_srv_conf_link(). Both are the CONFIRM LINK waits for an
-additional link, reached from smc_llc_cli_add_link() and
-smc_llc_srv_add_link().
-
-The first-contact CONFIRM LINK waits in smcr_clnt_conf_first_link() and
-smcr_serv_conf_first_link() use llc_wait_time.
-
-The new smc-sysctl.rst text matches the code. These struct comments
-contradict both the documentation and the call sites.
-
-[ ... ]
-
-> diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
-> --- a/net/smc/smc_llc.c
-> +++ b/net/smc/smc_llc.c
-> @@ -2299,7 +2340,7 @@ int smc_llc_do_confirm_rkey(struct smc_link *send_link,
->  	if (rc)
->  		goto out;
->  	/* receive CONFIRM RKEY response from server over RoCE fabric */
-> -	qentry = smc_llc_wait(lgr, send_link, SMC_LLC_WAIT_TIME,
-> +	qentry = smc_llc_wait(lgr, send_link, lgr->llc_wait_time,
->  			      SMC_LLC_CONFIRM_RKEY);
->  	if (!qentry || (qentry->msg.raw.hdr.flags & SMC_LLC_FLAG_RKEY_NEG))
->  		rc = -EFAULT;
-
-[Severity: High]
-Does the reasoning in the commit message hold for connections that
-reuse an existing link group?
-
-The commit message says the CLC handshake runs before the LLC
-exchanges. That holds for first contact. When the link group already
-exists, both peers run smcr_lgr_reg_rmbs() in the middle of the CLC
-handshake. That call ends in smc_llc_do_confirm_rkey(), which now
-waits up to lgr->llc_wait_time for the CONFIRM RKEY response.
-
-On the server, the CONFIRM RKEY exchange runs before ACCEPT is sent:
-
-smc_listen_work()
-    smc_listen_find_device()
-        smc_find_rdma_v{1,2}_device_serv()
-            smc_listen_rdma_reg()
-                smcr_lgr_reg_rmbs()
-                    smc_llc_do_confirm_rkey()    llc_wait_time
-    smc_clc_send_accept()
-
-Meanwhile the client waits for ACCEPT in smc_connect_clc() with
-CLC_WAIT_TIME, which is a fixed 6 seconds.
-
-On the client, the exchange runs before CONFIRM is sent:
-
-smc_connect_rdma()
-    smcr_lgr_reg_rmbs()
-        smc_llc_do_confirm_rkey()                llc_wait_time
-    smc_clc_send_confirm()
-
-Meanwhile the server waits for CONFIRM in smc_listen_work(), again
-with CLC_WAIT_TIME.
-
-With the old 2 second value the CONFIRM RKEY wait always expired
-first. The registering side then returned SMC_CLC_DECL_ERR_REGBUF and
-sent a DECLINE, and both peers fell back to TCP.
-
-With smcr_llc_wait_time set to 6 or more, the peer's CLC wait expires
-first. That includes the value of 10 used in the testing described
-above. smc_clc_wait_msg() returns -EAGAIN, and __smc_connect() turns
-it into -ETIMEDOUT. smc_connect_decline_fallback() then fails
-connect(), because the reason code is negative. On the server,
-smc_listen_decline() sees a negative code and calls
-smc_listen_out_err() instead of falling back to TCP.
-
-So for a second connection to the same peer, a CONFIRM RKEY response
-delayed beyond 6 seconds still fails the connection. A lost response
-now causes a hard connect() failure, or a closed server socket,
-instead of the TCP fallback that the default value provides.
-
-Was the non-first-contact case covered by the testing? Should the
-CONFIRM RKEY wait during connection setup stay below CLC_WAIT_TIME,
-should the CLC waits scale with llc_wait_time, or should the sysctl
-range be limited? The commit message sentence about the CLC handshake
-probably also needs to say it applies only to first contact.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215053429.28527-2-mjambigi%40linux.ibm.com
+[1] https://sashiko.dev/#/patchset/20261217054630.1711222-1-irogers@google.=
+com
