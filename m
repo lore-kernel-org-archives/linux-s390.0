@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486444;
-	b=dniX4btK2OZPXj9FLNYmi5bGZ/AHmns7f0Rj06NjH95QioOnBivOcrGd1F53RMXU9yDD
-	 aS4fqz3CyYeFVmCCxOQNoMdBbFF339dOQZjy/zYykmdVo8GP0XD9dQdy2wzvGBzD/+GUn
-	 M6g40lTANn37nk2rWSmhzc/rVTSm2yHebQAF/212gK8/eZx+OtOx3kwjGbg51IY2RRMvM
-	 TwPV6NbmItrWkDdw53BiX6ZoOkBKFel8ZWrrmivmLH6mlbFNVPK9Hadiq3IOPl+B76SPn
-	 chgKsbSBdTL5tQm2twS+l7HxO/lZlyjl2AvsxhpgclyCl/2aHyE650FNDkDhaAcWcnw==
+	t=1797486450;
+	b=ZdsG8kbB0q1nRvSRuG0Gh3vAWTqsUyvmRrpvmlrGtKArgyiwg5agj6fMNxtJ8XyNgNd6
+	 iZSEFZ3PigAI1bbLY5rj7Oe7k/QOvL3WpLTwhmL2O95nhrYx/SGWb4vRUPmWz7mDQuyzV
+	 +lU5vvGtZOPp+V3xkwHo+bgJPXfElHtGEfbtrfWA2DHFUoYH+BoS9DGUprpXdUyhG4orx
+	 XxLi6uJXPlkd6hRUhcH62lZKtTCVG2EukLgLvf3jwx7vj43rqQ/EpU6GkYu6YZj5uLE75
+	 LtOAzgjkz3hx+bCywcum8GoHIE94VnVFkmTUOgxo46Ot3eWkX3D4GDvG4v2IkafX1qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
-	b=1RC4ZoHa7tlvC8LJb292HnXcAVvccCHmhm0WX95kJ00QJ8Ni8bpcKnPcMx9QMlj8pskx
-	 zFxwS0OT7jVHl5zvPe05ShcsqY9EB7Ef8a0RSl4UhaJDNtNJFj1ylDDqsqJ0vhV6YG5h+
-	 BgVcRW2+ELl43pQy+4O3kNj7nFZzW0PhNdrYWyH9Gox8cSIVNS8gAf/xaHA97+/hpkqjj
-	 TXQ5+UCxlk08fGSE66CHzJZosZYLNJnoEkh50a0pAQkjUX76lyDQxd6uNkyRy0wjPeX7/
-	 kgm5iRyg/F13O0TzQknluDLKQ6nzLU0T8LbmKQpMhK6A0lhyWXOQOMsIED9VmwhHTlA==
+	bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=;
+	b=Lt+VNwisV/vyylRzdygrF0j67rpJEoNKjgYzNsTNLmeAmdKaQUGQc9LYg48cxx3Ukd52
+	 ejyTKDqB7UcFk7idd6ru+bULa375ao/8y0Qt29+eenNZ1niDWQvFzREFmxc5u/DLhKRki
+	 52zTq3LS0YD0nMngyhYTgeZsU0OqFdj68wTZsWZWsivrb8Km5LzESoHp9ic2DYf636qzv
+	 zlSkqn3uijgcJrU2MHr7PURx6GaoTgRdMae76XEavPW64GhK6BXz6iPtK6lfDyCl9Q5+s
+	 Marz4LuAlk+ImiuoIZr6uDuVUiyf0RZLZ7tKFhnK/Tb9o+jnMrNtrDLSDd2h+bI9org==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1l6KkpL;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awtxhZIk;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08701606A31D
-	for <linux-s390@vger.kernel.org>; Thu, 17 Dec 2026 05:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08701606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47704606A33D
+	for <linux-s390@vger.kernel.org>; Thu, 17 Dec 2026 05:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47704606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1l6KkpL
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a486ff73aso1197433eec.0
-        for <linux-s390@vger.kernel.org>; Wed, 16 Dec 2026 21:47:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awtxhZIk
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d6036854so1038961c88.1
+        for <linux-s390@vger.kernel.org>; Wed, 16 Dec 2026 21:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486442; x=1798091242; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797486448; x=1798091248; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
-        b=d1l6KkpLTgBMPd2Z4FU5gaSWc8rV043qcybkohjsgJNtlCxwPmwjPOx8jvpD6xJ7LH
-         ebbuRE9fmSoNeAWKh/gUwfy7Klw8bibZmRgp2+32+gvBvX4TOTCz1sdG1reKGG8YKOX5
-         4/GZ/CX+OR9OZCMZ5rY7S/UoJldYcfzhUu50C1ApiklEonjYBIGKszVXTht6Cu+y7UCW
-         ODB4ty/AYwq3RYYlaORzPMBKw3/h66ucQXbdjIKp2KXyU5uI0Gvkz4/g2I6takbKkERq
-         6ZoHJUpU3y6TBglFL7xhrSkaFZbz0CpNfEYuyujOwCULP5ACE1MFeLCxAnyjv83VLic0
-         r3tA==
+        bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=;
+        b=awtxhZIkjSjaz+a03cokP8y4gma8m8WBSeGlWcCBIX/b69QvTtl7FUtrzRAEgLqNke
+         N8twSAoxYjO9lUUNu7/FfYjlbxD5meA4dzwJ/iiRkDhalVOAnCsTJW1dwE0ji9avcHjS
+         eISP5bwMsbKi9WJJnLzJTugaJDQaa/wy1Oi/4VRqOf0esrsfOjYak75hjA5tKfXfb1j0
+         exG2uSKbIOiE+sB/294HA0VIrHuVPzDpAvui9b+GtoIocOUu70F5yD8vJfEVked2GqLd
+         hAo1vyqMKfKf2Fj3e5QD8qyB7rBDWqZbXv4PVNN8CrshA19MemzG3JScfl8bwN2ocJAF
+         vvSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486442; x=1798091242;
+        d=1e100.net; s=20260707; t=1797486448; x=1798091248;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJkQX2/U21OwQdFsz95g6ePYLQXFL01tfWLK/cW3rX0=;
-        b=Oy2dKopcHGPaEWi0DJzFUxGf8Ov6CIvh2WRa5PKXGYZ02ax7N6UwlBmdc9PrnfURuw
-         FsnCHuhcwMcKRvV948Ktxczj7lOzBMzgb6Nhk4AHmcl5K/HMx34++ZnRi9PY0NQHIv5F
-         9Yx7X1q8N69GYXuVwePVHC28X4KITOOGV0+qklr2XIXazRAJGZDLKnlrWupsVwhrXdlp
-         C0LhLNlz0cOcvZfez+xC4TQnldhphQpkA6YGnUPE7pQakvLwRRnrhBzo4EyRuClGVwDM
-         nhQhljv1JWGYQbXOOzpDtnucmqfBlSE8xI2OXcdLXAl0JHT7GGDYJ5hSIrcikgKB0ecO
-         SYYw==
-X-Forwarded-Encrypted: i=1; AL+hErGRhDcLoUEyBmu2m4UbyFlCWYkjWBBUmdQW1GNuwziqqlLf6+lNAF6iVkY0FJpd7CUhl0L9Nu041kim@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYGgs127ghcIQyWImz/r4bOc3ha9Mnlg8HdfNHi3JmOxAESqn+
-	Wke0MJ/bMyAAaNSFwOIaPBjdb+Wv+ONVw1Kdfa34FWozd+swCGxw2S5CmNONWN52L5ySeoUXMHr
-	uY785wXqnqg==
-X-Received: from dydn4.prod.google.com ([2002:a05:7300:7304:b0:386:2134:b328])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a2c5:b0:38a:45de:f6d6
- with SMTP id 5a478bee46e88-38a725f2b25mr916684eec.19.1797486441743; Wed, 16
- Dec 2026 21:47:21 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:46:24 -0800
+        bh=CWcKMBkYy5jQ+tQO9/tmSwQuASZJW7HrL0gndVdcH8I=;
+        b=JZc0gIwgTJZt4Z/DniKQviXIIIsq6uf1YUTJtfAxeN9XvOmJUlXYED2n7u8vJTFZps
+         DDmIOsRUC2ceuu/K7Z7Q2Mnxclsl9e1tHGYYpo07OULTY2XxZFist3OZD6ykSmmWyhUm
+         7WmySqRMZ+vIOouuITShTgyFA2iFhZL9Y+SD6kx2+gGG+nix+6oH1+S82ixSeRlwPmcN
+         oRBar4Gsvk0Jia5omItVA7Wer+LDJKyq3rBMZj+nMJSXGpSbP14PLKSCQq6A0CveC1Rp
+         9lJ41EANa73eAzjeqxHwCwlcEigkce2n2iJeA3aQfKRnoEy3ykU6Ths5NU98XNAeNonC
+         7Krg==
+X-Forwarded-Encrypted: i=1; AL+hErGKQvzfDguK1qNPv2dAh5yHQyNpZmrHcpfcokKn6415TcoVsK93WC6Ie5JCx8hn7oPb6iCp5RDyS2eV@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhKJgRcdFzkMODiFXRBPxmmhLoavfvdwweGW53GptWl408sSDT
+	18yaw7FFtOOA406Vb9+yMQJD5FTO9ycqc0hymAKh/dypMGVha7sU4JdfkK/Ao9poc5P6rdpaQwP
+	EQ+V5so3s7g==
+X-Received: from dlgx7-n2.prod.google.com ([2002:a05:701a:ccc7:20b0:1b6:2474:edbf])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:695f:20b0:1b7:8522:1de9
+ with SMTP id a92af1059eb24-1bc0a40d5efmr702912c88.7.1797486447189; Wed, 16
+ Dec 2026 21:47:27 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:46:25 -0800
 In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217054630.1711222-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217054630.1711222-10-irogers@google.com>
-Subject: [RFC PATCH v6 09/15] scripts/sbom: Treat objcopy -g and --strip-debug
- as flags
+Message-ID: <20261217054630.1711222-11-irogers@google.com>
+Subject: [RFC PATCH v6 10/15] s390/vdso: Keep function symbols in vDSO
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, rostedt@goodmis.org
@@ -101,67 +100,31 @@ Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-_parse_objcopy_command() lists the value-less objcopy options so the
-tokenizer does not consume the following positional argument as their
-value. -g (--strip-debug) is missing, so for
+From: Jens Remus <jremus@linux.ibm.com>
 
-  objcopy -g vdso.so.dbg vdso.so
+Keep all function symbols in the vDSO .symtab for stack trace purposes.
+This enables a stack tracer, such as perf, to lookup these function
+symbols in addition to those already exported in vDSO .dynsym.
 
-vdso.so.dbg is taken as the value of -g and vdso.so is reported as the
-input. CmdFile.get_dependencies() then drops vdso.so as a self-cycle,
-silently omitting vdso.so.dbg and the vDSO sources from the SBOM.
-
-The same already happens for arch/arc/lib/Makefile, which strips
-libgcc.a with --strip-debug.
-
-Add -g and --strip-debug to the flag options and cover both spellings in
-the savedcmd parser tests. The s390 vDSO strip rule switches from -S to
--g in a following patch so that function symbols are kept in vdso.so.
-
-Fixes: a1a248adf1b0 ("scripts/sbom: add command parsers")
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../savedcmd_parser/command_parser_registry.py         |  5 ++++-
- scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py   | 10 ++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ arch/s390/kernel/vdso/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-index a48040b2c13c..82ca0f6d91f7 100644
---- a/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-+++ b/scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py
-@@ -82,7 +82,10 @@ def _parse_compound_command(command: str) -> list[PathStr]:
+diff --git a/arch/s390/kernel/vdso/Makefile b/arch/s390/kernel/vdso/Makefile
+index 54bcf2984ca1..c8a1760d662a 100644
+--- a/arch/s390/kernel/vdso/Makefile
++++ b/arch/s390/kernel/vdso/Makefile
+@@ -52,7 +52,7 @@ $(obj)/vdso.so.dbg: $(obj)/vdso.lds $(obj-vdso) $(obj-cvdso) FORCE
+ 	$(call if_changed,vdso_and_check)
  
+ # strip rule for the .so file
+-$(obj)/%.so: OBJCOPYFLAGS := -S
++$(obj)/%.so: OBJCOPYFLAGS := -g
+ $(obj)/%.so: $(obj)/%.so.dbg FORCE
+ 	$(call if_changed,objcopy)
  
- def _parse_objcopy_command(command: str) -> list[PathStr]:
--    command_parts = tokenize_single_command(command, flag_options=["-S", "-w"])
-+    # Value-less options must be listed, otherwise the tokenizer consumes the
-+    # following positional (the input file) as their value. -g/--strip-debug
-+    # are used by e.g. the s390 vDSO strip rule.
-+    command_parts = tokenize_single_command(command, flag_options=["-S", "-w", "-g", "--strip-debug"])
-     positionals = [part.value for part in command_parts if isinstance(part, Positional)]
-     # expect positionals to be ['objcopy', input_file] or ['objcopy', input_file, output_file]
-     return [positionals[1]]
-diff --git a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-index 93787a1cd156..1b0b4371209c 100644
---- a/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-+++ b/scripts/sbom/tests/cmd_graph/test_savedcmd_parser.py
-@@ -234,6 +234,16 @@ class TestSavedCmdParser(unittest.TestCase):
-         expected = "vmlinux.unstripped"
-         self._assert_parsing(cmd, expected)
- 
-+    def test_objcopy_strip_debug(self):
-+        cmd = "objcopy -g arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
-+        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
-+        self._assert_parsing(cmd, expected)
-+
-+    def test_objcopy_strip_debug_long(self):
-+        cmd = "objcopy --strip-debug arch/s390/kernel/vdso/vdso.so.dbg arch/s390/kernel/vdso/vdso.so"
-+        expected = "arch/s390/kernel/vdso/vdso.so.dbg"
-+        self._assert_parsing(cmd, expected)
-+
-     # strip command tests
-     def test_strip(self):
-         cmd = "strip --strip-debug -o drivers/firmware/efi/libstub/mem.stub.o drivers/firmware/efi/libstub/mem.o"
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
