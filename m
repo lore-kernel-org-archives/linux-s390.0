@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487292;
-	b=02YloL/H6slaTHZV+I8PbwH98OzO8HavLsvVhBoirHGfWZ1GGLAZD5K6A6uLUylg9+Y+
-	 3TelloH7lqcVXPMZRkc7R54ZvR7xopC82GrsIukddoimGC2iZlPRAlSyY9758uOokcccE
-	 h70gWXFuq4OstI/Tefn5PuVN3cjowO25X/2nhVZAQW53tUsbBVz/MPRlBulePu1s4rKzd
-	 bYKDBd+/OJfwjRWwV8SwW/VdLjz5MIHzHFlc4tAZnPNfM5DwazeRJEkeThd3uPY5fgnLM
-	 0qNfbwfuyOnKZKWjCfM4rsT0uEKutPP5Yf4It6iJrP9/e8sh+eBpq7mw3wJvGCpW9ZQ==
+	t=1797487383;
+	b=w48rAErgs4DaP1Pt+p5MfYedohMCFKychUAYZ0GOH8MQcD6SBcMXhL+Yiwzay1fHFJK5
+	 l3kwd2X1aNCoxaf9dWiipYcJOWUTwfKo4SOQ0bXuv6kjHwTAEvj0VaI/9ydRYqpoCSWP2
+	 utTKJ1xgjTHjm0zUZzrWiMgLT3+7IBLSxJ7umeTi9yzccGukj5H3BqDuK46ntCDiq8jch
+	 gvB9SWxew7G+xh6vhRTog2+VuVOaLkMGf4mgDsswpBqScZrW3EIOV8KW/H6h9Qfr2xKI7
+	 Wh4K7rgyct1wpk0Rk7ehNpy3zETmnXx05b9lnJtIWSi8exfjUf1agcKdTBjsmRDdKZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487383;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=O4x6yQAUwl3F853GMSKz8o9BNeib6nbVBZWG/ZaDrS0=;
-	b=Nh0+gKzhEB11nQ+eiNLDKeagw0/5VWkfE4vVFK2NxYHeqxW4yySF0B6C69y+CDFrYj7S
-	 iuhwdCZj8Snk4DvkZtyrOXi7dvBiNtpRfWVG4kbqlnTB13ntAN9veiKOop+IaQW3KFK7P
-	 VrqCe2cHgw2G8GcJ/eVjO52GQzfVm8uoCrJXpy7A4qhL5fiv3qTQLNn6fF9i3vdSJqtZi
-	 uihh7ORaBxd0qYLaBtFe/M7bCxIsOzP4AQZjdrZPSCmwVTlRAB4t8tfMZEIXcLYQJU3W2
-	 ppYsdh4Cu36dePL0QaVVh/3Evx54LCe1qmhBf2ICY7GMWqBp3eccuPYLilWhG2iIitg==
+	bh=pyfNU0x9IfseM6R8XghQ6UZn8Q07Wt4NYl/RFsWjz6Q=;
+	b=vYcHUpZFNvr1QF/1RSD84PhStmv9gBA1cYi4OMj6i+5tt+FDzquOJ88gvXoltmorOuBO
+	 kTGD9Ph0xi5qUJbC8eQIVDvAK0Lx/EqGIN8sc8+R7M9qaFUESMUuBlcqzL9oIje1Ote6K
+	 4JrjmuG3RtNbUDwMI7jSpmgRgovRZ+r374GlxWSih6v6t4iUCluqhFdlqpV2K2PeqvV2h
+	 86WtnuBsn4GJRQJUERGTuFEK1wIckthdrOLBCpAPKQk2E0AW7V3JSrwtVo4JAfBlybexD
+	 j64MEeByZWZW4Y1y4354nCB7ILXHCIT9kYcp7TPgNybEHZ9SE70d/je2MUfzU8jAq1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isYS7L1E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6zaFZS4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2590606A320;
-	Thu, 17 Dec 2026 06:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D35606A31D;
+	Thu, 17 Dec 2026 06:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isYS7L1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B731F00936;
-	Thu, 17 Dec 2026 06:01:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6zaFZS4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1FB31F00936;
+	Thu, 17 Dec 2026 06:03:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797487292;
-	bh=O4x6yQAUwl3F853GMSKz8o9BNeib6nbVBZWG/ZaDrS0=;
+	s=k20260515; t=1797487383;
+	bh=pyfNU0x9IfseM6R8XghQ6UZn8Q07Wt4NYl/RFsWjz6Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=isYS7L1EjPg5hiU5/5tMJDEl/9jdK6lu/Mk6B7+03+8vfvH3nzgeP1JbuaBTSlGMF
-	 lQHgtMilqFJ+TPB9ITSyie4XzRbw+7AapdH6MjLLQ9Eline6nrSg3nsArhCzz1Wt/4
-	 8dbn3aOKl/eVJGwIUIUf+xB2NnAdJAa6A3MCaknbHU3fl2F+Zi09BsXrwqenBCOWOc
-	 VCe/0F5lxXF+kiNMVTTfayjs697uwzWEj0Dvr5uWd74p88fdk4FRPOB7ZJycEEncK/
-	 mdabkKjvPQyGHpMDdXkeAGo6bnZiksPLds0ldXPz4Z7X4G/j3c+vc2qV5t6EpGnq7a
-	 XjqIkVd0kvsxQ==
-Message-ID: <sashiko-outbox-274587@kernel.org>
+	b=d6zaFZS4AlIbrEum1Bxmt1mYU/8XWOYrkjcp7q6kHi3iT9DsfOL/W8ynIr5QB+Hn7
+	 C/FKN6wITvjDwXTV/79ecykHqxoTaj/pfxc59Dcms7vb2CLsVP5HDBVtmV+B+JFvkJ
+	 el9uDrgqBLi7HbvZXvyfSun9oNGTKJO0REj2UHcQxEiKXADgbyzm5SDvc31XbjE5Q0
+	 23H22vBPmK6RTVa/NEJMJIt1ESq9jagkR5keNX7qyLEhqJWy0uO+8IALoaVgP7L/M0
+	 32iiVlw0u1Ae0BAvHwPH2jzZnZh4HuU6qlwD7Tq+RCo9TrrYNDaUWkUhRdYXx8eNKX
+	 pzUzliIF7gBMQ==
+Message-ID: <sashiko-outbox-274591@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v6 03/15] unwind_user: Support Minimal DWARF CFI
- user-space unwinding
+Subject: Re: [RFC PATCH v6 12/15] s390: unwind_user: Add lazy FPU save and
+ Spectre v1 guard
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261217054630.1711222-4-irogers@google.com>
+In-Reply-To: <20261217054630.1711222-13-irogers@google.com>
 References: <20261217054630.1711222-1-irogers@google.com>
- <20261217054630.1711222-4-irogers@google.com>
+ <20261217054630.1711222-13-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,133 +63,68 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:01:31 +0000
+Date: Thu, 17 Dec 2026 06:03:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] unwind_user: unwind_user_next() swallows -EINTR and falls back
-  to FP
-- [Low] unwind_user: 32-bit mm_lock_seq wraparound ABA in
-  find_user_eh_frame_hdr()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] s390: unwind_user_get_reg() FPR path lacks array_index_nospec()
+  clamping
 --
 
-commit 9f45695ffb9cc1f005ffe6aac06ec1cb2f4e0f0e
+commit 485055e84ba46cbccfd5f99faa7cf5b3b6018a8a
 Author: Ian Rogers <irogers@google.com>
 
-unwind_user: Support Minimal DWARF CFI user-space unwinding
+s390: unwind_user: Add lazy FPU save and Spectre v1 guard
 
-This commit adds Minimal DWARF CFI user-space unwinding
-(UNWIND_USER_TYPE_CFI) to the generic user-space unwinder by resolving
-PT_GNU_EH_FRAME tables from executable VMAs with a per-task VMA cache.
+This commit defers saving user FPU registers in the s390 user unwinder
+until an FPR rule is actually evaluated, and adds array_index_nospec()
+clamping to the GPR lookup in unwind_user_get_reg().
 
-> diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-> index 90ab3c1a205ef..b77ba40589c46 100644
-> --- a/kernel/unwind/user.c
-> +++ b/kernel/unwind/user.c
+> diff --git a/arch/s390/include/asm/unwind_user.h b/arch/s390/include/asm/=
+unwind_user.h
+> index f172b988396fe..94e81a92dce36 100644
+> --- a/arch/s390/include/asm/unwind_user.h
+> +++ b/arch/s390/include/asm/unwind_user.h
 
 [ ... ]
 
-> @@ -90,11 +292,35 @@ static int unwind_user_next(struct unwind_user_state=
- *state)
->  	if (state->done)
->  		return -EINVAL;
+> @@ -111,12 +114,19 @@ static inline int unwind_user_get_reg(struct unwind=
+_user_state *state,
+>  		/*
+>  		 * Convert the DWARF FPR number (16..31) to the FPR number
+>  		 * (0..15): rotate the lower three bits left, keep bit 3.
+> +		 * The explicit bitmasks keep @fpr unconditionally in 0..15
+> +		 * even under speculation.
+>  		 */
+>  		fpr  =3D (regnum & 3) << 1;
+>  		fpr |=3D (regnum & 4) >> 2;
+>  		fpr |=3D (regnum & 8);
 > =20
-> +	if (state->nr_signals < UNWIND_USER_MAX_SIGNALS &&
-> +	    unwind_user_sigreturn(state)) {
-> +		state->sp_valid =3D true;
-> +		state->nr_signals++;
-> +		return 0;
-> +	}
-> +	if (state->done) {
-> +		state->current_type =3D UNWIND_USER_TYPE_NONE;
-> +		return -EINVAL;
-> +	}
-> +
->  	for_each_set_bit(bit, &iter_mask, NR_UNWIND_USER_TYPE_BITS) {
->  		enum unwind_user_type type =3D BIT(bit);
-> =20
->  		state->current_type =3D type;
->  		switch (type) {
-> +		case UNWIND_USER_TYPE_CFI: {
-> +			struct unwind_user_frame frame;
-> +			bool signal =3D false;
-> +
-> +			if (!unwind_user_next_cfi(state, &frame, &signal) &&
-> +			    !unwind_user_next_common(state, &frame, signal)) {
-> +				state->sp_valid =3D true;
-> +				return 0;
-> +			}
-> +			if (state->done)
-> +				break;
-> +			continue;
-> +		}
->  		case UNWIND_USER_TYPE_FP:
->  			if (!unwind_user_next_fp(state))
->  				return 0;
-
-[Severity: Low]
-Should -EINTR from unwind_user_next_cfi() abort the stack walk instead of
-falling back to UNWIND_USER_TYPE_FP?
-
-find_user_eh_frame_hdr() returns -EINTR when mmap_read_lock_killable() sees
-a fatal signal, and unwind_user_next_cfi() propagates it without setting
-state->done.  Falling through to FP unwinding can keep walking a dying task
-and record bogus frames; setting state->done =3D true on -EINTR would stop =
-it.
-
-> diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
-> new file mode 100644
-> index 0000000000000..7de53f0f53b78
-> --- /dev/null
-> +++ b/kernel/unwind/user_cfi.c
-
-[ ... ]
-
-> +static int find_user_eh_frame_hdr(struct unwind_user_state *state,
-> +				  unsigned long ip,
-> +				  struct dwarf_cfi_user_hdr *out_hdr)
-> +{
-
-[ ... ]
-
-> +	seq_valid =3D mmap_lock_speculate_try_begin(mm, &seq);
-> +	if (cache) {
-> +		if (!seq_valid) {
-> +			cfi_cache_reset(cache, /*mm=3D*/NULL, 0, 0, 0);
-> +		} else if (cache->mm !=3D mm || cache->exec_id !=3D exec_id ||
-> +			   cache->mm_seq !=3D seq || cache->ws !=3D state->ws) {
-> +			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
+> -		*val =3D state->fprs[fpr];
+> +		if (state->fprs_valid) {
+> +			*val =3D state->fprs[fpr];
 > +		} else {
-> +			for (i =3D 0; i < ARRAY_SIZE(cache->entries); i++) {
-> +				const struct unwind_user_cfi_cache *c =3D
-> +					&cache->entries[i];
-> +
-> +				if (!c->vma_end)
-> +					break;
-> +				if (ip >=3D c->vma_start && ip < c->vma_end) {
-> +					cache->referenced |=3D BIT(i);
-> +					if (!c->hdr.hdr_uaddr)
-> +						return -ENOENT;
-> +					*out_hdr =3D c->hdr;
-> +					return 0;
-> +				}
-> +			}
+> +			save_user_fpu_regs();
+> +			*val =3D current->thread.ufpu.vxrs[fpr].high;
 > +		}
-> +	}
+>  		return 0;
+>  	}
+>  	return -EINVAL;
 
 [Severity: Low]
-Can 32-bit wraparound of mm->mm_lock_seq cause a stale cfi_cache hit here?
+Can the compiler optimize away the plain C bitmasks here and leave the FPR
+path open to speculative out-of-bounds reads of state->fprs[] or
+current->thread.ufpu.vxrs[]?
 
-unwind_reset_info() keeps cfi_cache across kernel exits, and
-vma_end_write_all() handles 32-bit mm->mm_lock_seq wraparound after 2^31
-mmap write-lock cycles by resetting VMA seqcounts, without invalidating
-per-task cfi_cache tables.
+After the earlier GPR check returns for regnum < 16, the compiler knows
+regnum is in 16..31 inside if (regnum <=3D 31).  As noted in
+array_index_mask_nospec(), the compiler ignores speculation and may drop
+masking or lower the permutation to an unmasked table indexed by regnum - 1=
+6.
 
-If a thread populates cfi_cache, stays idle across 2^31 mmap write-lock
-cycles that remap a cached executable VMA, and then unwinds at the wrapped
-sequence number, find_user_eh_frame_hdr() reuses the stale entry and
-produces an incorrect or truncated stack trace.
+Clamping fpr (or regnum - 16) with array_index_nospec() prevents compiler
+range analysis from defeating the bounds check under speculation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217054630.1711=
-222-1-irogers@google.com?part=3D3
+222-1-irogers@google.com?part=3D12
