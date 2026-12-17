@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487529;
-	b=tlaCl4Z+EYyDsafco8hXe9c93QWFDvEHH7UqbpA3KUqqYIcfJVbSNrgWvmLjcc0qfXwo
-	 nKH6hHS9jC3deEKiLuNjOa22RUlJbYhNKQST9TMR4GcF4M6TEtomR0bz65BQ6RfrAGhIn
-	 +/p75CS8wd8fPpFxvFI3Sw80GU5SymPdlseLkdQ4wS4kG6Ylb5hpFT9IfXSMANgADIHxb
-	 iwQxiOBy9sVN54+tnttilfpS2poOEvsqDHM3K5S40BJcnkE2w/Br/OzRBfwZ8iVe4HI+N
-	 rHq1lCLQ5u8k4BF2rsT78/mtKz2iB9TpsUHgMap5eqdb1Azg6TsNPm86K3HL08o4RwQ==
+	t=1797487737;
+	b=LSO9rGyLUVoeF1w+xKq3/xirBwgL3CV2SCblPziaC43ayDWW65v8x5hHKIFNgs7jhcWK
+	 V3mIN56ngtKJy75Nw9bEOYg0fScLrQxehwKDguoPFyn+v0tN+xtSDCDE5kTcKqD6WJ6Sb
+	 rEmrbwbYPlMYY4y2vlX214KCryEypiV0+TQYulgxpVLN5K2XV7v+3MkVejnZcYryUNwep
+	 RaK9GWRyDuXmAwmSk0C8RCyO8I9CKu0KEW6k3b0T7ohue6MEFv29TdYr4nMiNSyYE/I3a
+	 NCw937wKMUIj7KjxiGCqnhXAR2pskz98ea26DMrRJMTToCDTjyRz7W2nM06PvMgDH6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487737;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dKy251yV7HMLs55l6xZywwSUYgbJvdPnHXOzDuTqg9A=;
-	b=wOwekJedPe1Wg7SNCcRFrFrt5eZy9iv3obzbX47TsyH3zIzQGHUZV9g2YGZ2Zb7TxSk0
-	 r0GusgXIQaGF+5w8xt04Fqqm9YE+ouz6cgE1lYH39+vPCn1LNiRoIZIoLDRHD14c1eNZz
-	 j6QhOaDeb2+lZq7FIdcwmskquSr41ikBgavXs/sRQfm+0ujpVS156U7/58bpIa8+/LNvC
-	 1MQDwoXBYk+Gv0Mifaid/faBelATlGwRXEFIseLpEm6SEILK3uBzA+K+2AP68IL4wgiZ6
-	 G5FumUnlts9iUtLI8qFQZI4QBTyr6OaKQDmzVrG0oAt4DBg3kDoAkGyBIRHHc4lE69A==
+	bh=Z9O+7b5Mez9wlMg/7errWZDGRCjBxlW5w+zUCRiuUck=;
+	b=kxgwriW2BwjyW3Gn01WXtW7iCw442KD2yOnQi31Qy/LuDXYCjqfy2x2zdPORhMV7pLii
+	 FYxgGwW0Evf0m0Lmbg8Yw3RoIjQIy3vYyINAolB6ojymUw8n7ta3tIbva7MMyzUdU/go2
+	 k0QQFCSVLWmCM3o3Y88DEvzbjvy+yE/gCStslVIQDjNOHK4nWqmmoTgJtNBPJX/vOWnRl
+	 wAeNuxcNXU9saADYvYp9sm5/D2v/Wgwyh6ZdwMe4jO00kIyI68/8OCB/X1T2kbo+x/Qp1
+	 2VFA6mLeTwFfpX3jFIP3aTd5Q3OUmqK1jX4qq/FzL57z1Vm1giOAYWOJ6mEwRGG/wbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8ZpItod;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPcDIBY3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F1F606A31D;
-	Thu, 17 Dec 2026 06:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1294606A31D;
+	Thu, 17 Dec 2026 06:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8ZpItod
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E831F00936;
-	Thu, 17 Dec 2026 06:05:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPcDIBY3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F471F00936;
+	Thu, 17 Dec 2026 06:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797487529;
-	bh=dKy251yV7HMLs55l6xZywwSUYgbJvdPnHXOzDuTqg9A=;
+	s=k20260515; t=1797487737;
+	bh=Z9O+7b5Mez9wlMg/7errWZDGRCjBxlW5w+zUCRiuUck=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L8ZpItodmflIIbNJ68V1gX1eHyIS3x+DM0+d6i3G3pAyfkRn0tSNK99RxGpfF1rkf
-	 FXmME9DFfWS4+UjhNJv26cZZmmFytfn/iXHoroVCcmJ7UcZHI/IEEOOF7+n7fvDa/T
-	 v50dRxgZm4QAQ3kSQVHbUj5rN6KwqGaaufOyN3OqfBVXyZw05gO1N4ZcbiiCLDzu9q
-	 n3z7LVTj9bUK7axtf53YlKFaAcdKcMFoo/yZyL8NTbZ1eHnHHQfQFgQiTlrz9Keioy
-	 M+6TWmrnvevWc55jzPg6ifpP8hi6STIUYP8oXVw4QidcD1bT3X+HxvliiwlM48c8yD
-	 EIRBfEESkmThw==
-Message-ID: <sashiko-outbox-274594@kernel.org>
+	b=WPcDIBY3oZjIRPljwT2JrohOlQisIBs3iFTTfThmX3Z5fpKcvsm/8EDqWBU8lTPGC
+	 PlVoGcHH6tUbpBSJxuLdv1/DrLt9Ri58gQ5PJW5PDMPOfAIJJW4ABsRZACGlB44/LM
+	 QE/XSxFz06fharRtBT/j9sBzrc+yKVMVEoOoO7xc2DcCaxGM5LraRNuJD/G1+5CXlv
+	 czI3K/vPBFQs1oo9T++nmTSEt6WqMmGh2Lrh/s4O+NT7F6sATxywymbpA8gfC9izID
+	 9+Ttkut7YoJIg0QJk5G29Gsg/F7JWuIoaDR7z2XVwEi80xzpmKxHfs8SXz6iwr8nM8
+	 qu8bVxQ2ofjjQ==
+Message-ID: <sashiko-outbox-274597@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v6 11/15] s390: unwind_user: Support Minimal DWARF
- CFI user unwinding
+Subject: Re: [RFC PATCH v6 13/15] selftests/perf_events: Add Minimal DWARF
+ CFI deferred user unwind test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261217054630.1711222-12-irogers@google.com>
+In-Reply-To: <20261217054630.1711222-14-irogers@google.com>
 References: <20261217054630.1711222-1-irogers@google.com>
- <20261217054630.1711222-12-irogers@google.com>
+ <20261217054630.1711222-14-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,138 +63,98 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:05:28 +0000
+Date: Thu, 17 Dec 2026 06:08:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] s390: unwind_user_sigreturn() reads user text via get_user()
-  on every frame
-- [Medium] s390: unwind_user_sigreturn() matches raw svc opcodes before
-  CFI lookup
-- [Low] s390: empty non-signal vDSO sigreturn FDEs allow fallback at max
-  signals
+- [Low] selftests/perf_events: i386 stubs fail when
+  CONFIG_COMPAT_32BIT_TIME is off
+- [Low] selftests/perf_events: struct perlasm_timespec is undersized
+  under x32 ABI
+- [Low] selftests/perf_events: unwind_user_cfi omits kselftest_harness.h
+  isolation
 --
 
-commit 6dbdbd03d9f6479202d444030bef423cd112b996
-Author: Jens Remus <jremus@linux.ibm.com>
+commit b7f4c28ddb35a06bf86454b4fcc0caf25e4aca5c
+Author: Ian Rogers <irogers@google.com>
 
-s390: unwind_user: Support Minimal DWARF CFI user unwinding
+selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
 
-This commit selects HAVE_UNWIND_USER_CFI on s390 and adds the
-architecture hooks and signal frame unwinder needed for generic DWARF
-CFI user-space unwinding.
+This commit adds the unwind_user_cfi kselftest under
+tools/testing/selftests/perf_events/ to exercise deferred user-space
+DWARF CFI callchain unwinding across SP-based, VLA, stack-realigned,
+shrink-wrapped, anonymous RX JIT FP-fallback, and x86 perlasm leaf frames.
 
-> diff --git a/arch/s390/kernel/signal.c b/arch/s390/kernel/signal.c
-> index 70094d533866b..f01dac397239d 100644
-> --- a/arch/s390/kernel/signal.c
-> +++ b/arch/s390/kernel/signal.c
-
-[ ... ]
-
-> @@ -470,3 +472,90 @@ void arch_do_signal_or_restart(struct pt_regs *regs)
-
-[ ... ]
-
-> +bool unwind_user_sigreturn(struct unwind_user_state *state)
-> +{
-> +	const _sigregs __user *sr;
-> +	struct unwind_user_regs regs;
-> +	unsigned long ip;
-> +	unsigned short insn;
-> +	size_t frame_end;
-> +
-> +	if (!state->sp_valid)
-> +		return false;
-> +	/* The ABI requires the IP to be 2-byte and the SP 8-byte aligned */
-> +	if ((state->ip & 1) || (state->sp & 7))
-> +		return false;
-> +	if (get_user(insn, (unsigned short __user *)state->ip))
-> +		return false;
-
-[Severity: Medium]
-Can this avoid reading user text with get_user() on every normal frame?
-
-unwind_user_next() calls unwind_user_sigreturn() before CFI on every
-frame, and normal s390 frames always pass the alignment checks above.
-Each frame then runs a secondary-address-space mvcos read of caller
-.text, polluting L1d/dTLB and risking faults on evicted cold code pages.
-
-Comparing state->ip against VDSO_SYMBOL(current, sigreturn) and
-VDSO_SYMBOL(current, rt_sigreturn) first, and deferring opcode probing
-for non-vDSO SA_RESTORER stubs to an FDE-miss fallback, would avoid
-per-frame user text reads.
-
-> +
-> +	switch (insn) {
-> +	case S390_INSN_SVC_SIGRETURN:
-> +		frame_end =3D offsetofend(struct sigframe, sregs);
-> +		if (state->sp > ULONG_MAX - frame_end ||
-> +		    !access_ok((const void __user *)state->sp, frame_end))
-> +			goto bad_sigframe;
-> +		sr =3D &((const struct sigframe __user *)state->sp)->sregs;
-> +		break;
-> +	case S390_INSN_SVC_RT_SIGRETURN:
-> +		frame_end =3D offsetofend(struct rt_sigframe, uc.uc_mcontext);
-> +		if (state->sp > ULONG_MAX - frame_end ||
-> +		    !access_ok((const void __user *)state->sp, frame_end))
-> +			goto bad_sigframe;
-> +		sr =3D &((const struct rt_sigframe __user *)state->sp)->uc.uc_mcontext;
-> +		break;
-> +	default:
-> +		return false;
-> +	}
-
-[Severity: Medium]
-Could matching raw svc opcodes at state->ip before CFI lookup misidentify
-a normal return address as a signal trampoline?
-
-For a non-topmost frame ending in a noreturn call such as abort(),
-state->ip points past the call into whatever follows in .text, such as an
-adjacent SA_RESTORER stub or a literal pool containing 0x0a77 or 0x0aad.
-
-unwind_user_sigreturn() then reads the normal caller stack as a signal
-frame, either overwriting state->ip and state->regs with stack data or
-jumping to bad_sigframe and setting state->done =3D true before CFI can
-unwind state->ip - 1.
+> diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tool=
+s/testing/selftests/perf_events/unwind_user_cfi.c
+> new file mode 100644
+> index 0000000000000..217bf2051fd82
+> --- /dev/null
+> +++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
+> @@ -0,0 +1,792 @@
 
 [ ... ]
 
-> +	state->ip =3D ip;
-> +	state->regs =3D regs;
-> +	state->ra_valid =3D true;
-> +	state->sp_valid =3D true;
-> +	state->regs_valid =3D true;
-> +	state->signal =3D true;
-> +	state->topmost =3D false;
-> +	return true;
-> +
-> +bad_sigframe:
-> +	/*
-> +	 * Avoid falling through to the empty vDSO sigreturn FDE when a
-> +	 * sigframe cannot be recovered.
-> +	 */
-> +	state->done =3D true;
-> +	return false;
-> +}
+> +#include "kselftest.h"
 
 [Severity: Low]
-Does the empty vDSO sigreturn FDE still get used once state->nr_signals
-reaches UNWIND_USER_MAX_SIGNALS?
+Should this test use kselftest_harness.h with TEST()/FIXTURE() instead of
+raw kselftest.h?
 
-If the 4th recovered signal context has ip at __kernel_sigreturn or
-__kernel_rt_sigreturn (e.g., a signal interrupting a prior return
-trampoline before svc), unwind_user_next() skips unwind_user_sigreturn()
-and falls through to unwind_user_next_cfi() with state->ra_valid true.
+All four existing perf_events selftests use kselftest_harness.h, and
+kselftest.h recommends using it when possible.
 
-In arch/s390/kernel/vdso/vdso_user_wrapper.S, vdso_syscall omits
-.cfi_signal_frame, so the vDSO FDE has row.signal =3D=3D false.
-unwind_user_next_common() then bypasses the max-signal check, accepts
-sp =3D=3D state->sp, and emits a bogus frame from state->ra instead of endi=
-ng.
+Running the CFI+JIT stub chain and the x86 perlasm assembly stubs
+sequentially in one unisolated main() before ksft_set_plan(2) means a
+fault in either low-level stub aborts the binary before emitting a TAP
+plan or reporting the other subtest.
 
-Annotating the vDSO sigreturn trampolines with .cfi_signal_frame would
-let unwind_user_next_common() terminate at UNWIND_USER_MAX_SIGNALS.
+[ ... ]
+
+> +struct perlasm_timespec {
+> +	long tv_sec;
+> +	long tv_nsec;
+> +};
+
+[Severity: Low]
+Is struct perlasm_timespec undersized for the x32 ABI?
+
+Under x32 (__x86_64__ && __ILP32__), sizeof(long) is 4, so this struct is
+only 8 bytes wide, while common x86-64 syscall 35 (__NR_nanosleep)
+dispatches to sys_nanosleep() expecting a 16-byte struct __kernel_timespec.
+
+get_timespec64() then reads 8 bytes past the stack local ts in
+cfi_perlasm_ind_caller() and cfi_perlasm_reg_caller(), causing the perlasm
+subtest to either fail with -EINVAL or hang on a bogus tv_sec/tv_nsec.
+Using struct __kernel_timespec (or 64-bit fields under __x86_64__) would
+match the kernel ABI.
+
+[ ... ]
+
+> +#elif defined(__i386__)
+> +asm(
+> +	".pushsection .text\n"
+> +	".p2align 4\n"
+> +	ASM_TEST_FUNC(cfi_perlasm_indirect_leaf)
+
+[ ... ]
+
+> +	"movl $" CFI_STR(__NR_nanosleep) ", %eax\n"
+> +	"xorl %ecx, %ecx\n"
+> +	"int $0x80\n"
+
+[Severity: Low]
+Will the i386 perlasm stubs fail when CONFIG_COMPAT_32BIT_TIME is disabled?
+
+On i386, __NR_nanosleep dispatches to sys_nanosleep_time32(), which is
+compiled out when CONFIG_COMPAT_32BIT_TIME=3Dn.
+
+Both cfi_perlasm_indirect_leaf() and cfi_perlasm_reg_cfa_leaf() hardcode
+__NR_nanosleep and ignore the return value, so they get -ENOSYS without
+sleeping or triggering a context switch, causing the perlasm subtest to
+fail spuriously.  Using __NR_clock_nanosleep_time64 would avoid this
+dependency.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217054630.1711=
-222-1-irogers@google.com?part=3D11
+222-1-irogers@google.com?part=3D13
