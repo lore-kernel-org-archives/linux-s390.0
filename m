@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621763;
-	b=s0gdVWcBGY4mUEK7/d/wO7Lb+LOyKWkuF/iOZniYUVScLy8fon7pmiNjGtyHqv5jjIAX
-	 4PMcQK7sc+W/FIgfbj4TqP7YjYfFNC7kiV/meVdfxHwrzB/mEjf81DpjJY/58Q1E2y13a
-	 rVEBVRq6Xv/2U7iH1IX+T97307QFB6gJLYgEfKVPRD6Rm+1GlrsuapKmrUz/X33A7uqeX
-	 FvJZZKp3Dx2miOKg2Sh6C2FTm6CMd4VEP7wH44e8y5vEK7IK7tmOEOGf/lf4AwzReNpKg
-	 ln4vp4lhpCb15c7m5XsrivsQa4XEnFYQyPtP7eKkpX19prUea18wkAa1InRZ9Wgs7XQ==
+	t=1797621777;
+	b=p/8xy/3nBCsOkVGz2vcPm3VSsJxuewFJ1Xk7JgEClnNJ7k4blnOZQNlc1acVyXqw/sj2
+	 9SNzSWh3XaxsOy8bk+7UZZlmpJ9iYOvEB2Mlikz3qZNcGeTH/qbBKS0X1Yi2Vay8z3Hah
+	 1/rQ3jkyFlJNZTX24xC9OHHD7cVpEzjNHZ3edEJ0mDstpEWHgExSXQU/eNwWHT/fH91nP
+	 qT7oBUrR0vkUio/hbh+U36MLU5uzhZbaQ6lCxWm6KFt3LFFvx9npMnPzPNrz6geDmLx0c
+	 AlV2m7c3TIg99ginFIcBV5sNyeQT4RqxM7P5elmDwD4dr/HdT9XhwErlhw5GZzTf1fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621777;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bdKfJPQS4Thb9VddVbAQMAycXWzhBffok/TbJ6GOPdQ=;
-	b=QlutIr0o2BGo3spoZHJ65CbxPHDR/2JMXKTUsah7UGzD9d51TzV20hOKplvua3dA8h7I
-	 N/Cm6i4+x7ve5eCMm9tOkoQE25Lrwp2yT3rrb76Fy/l11/WqExzwWw9qZvpZjCdExQ19y
-	 ERr9qXIhnNyj/tUy8LEs/cUPPqj5hRgwCNO2aEDeY6gLGjNma8fOX7NSngU8Oqd1e3+eJ
-	 +Qj0q3WId8KrbYTc1ptYoPvWlksg3vpo+uag2UO9qmxMxrnVl+lBtQLY0h7icQ7Rs9WdD
-	 LmM4UoDSf1iAYSAJ58TBYEbvRzFJWhRlmuSW989ZI53R0s8Z7v5qG1/JAy5pjSd8bGQ==
+	bh=0+cP9Foe1wooILRz9I7VlBVPY4LCIB6hqcBo76mPTDM=;
+	b=rlPshaa5zc2OxynHjsc65bYAi8+f6IjVEMpl1784viPXbQwXr/A5HLF8jSWj0IyYxz+w
+	 0OGXGTAY1YDs6wSd5hzYR5omLPATCXZ4elUsQgWrAz0Xi0HiEeFHi8LGNvg4SOzhdULXP
+	 LfVhVi+vTYTrkXCjilTd2gF3Gap7BakMJA7Mlba83AVWvkKU/8WKrFhsCdYGUiL9d3pxN
+	 4S49CMjj7b5drpdCnXI+bWofPmo/HO2KRKeKMQeCfzvjVW6mkLqqotGchPFMQFTz7q2U8
+	 7e6hR6MWyVhBtBRWFkW90h0Gv3v8bkxR9540UI67Pf9TfHKZBdTiuqiMG49bu5J11fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKa8Pn6k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpI6ACCG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB45A606AA81;
-	Fri, 18 Dec 2026 19:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94735606AABA;
+	Fri, 18 Dec 2026 19:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKa8Pn6k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20E01F000D9;
-	Fri, 18 Dec 2026 19:22:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpI6ACCG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC751F000DA;
+	Fri, 18 Dec 2026 19:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621763;
-	bh=bdKfJPQS4Thb9VddVbAQMAycXWzhBffok/TbJ6GOPdQ=;
+	s=k20260515; t=1797621777;
+	bh=0+cP9Foe1wooILRz9I7VlBVPY4LCIB6hqcBo76mPTDM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LKa8Pn6kvFipVWfzFAMZBYb27r3AXs5x5bBL9nVSbY0XeO5cYHaAMwjlE0XmCvkia
-	 quq7+NLNBpzMQF6zkTdGQ/sUEPZQLaZMufXFBH6gKN5/zJ9fKUNXd4rkaYWTB9qtfd
-	 ugcymN1s4q2Sxe19u3yi3+4zeITSzo8B/7UrDc4S1R13S6OHrz9BYt4bMfgZUEn0bX
-	 y+2Fq+z5yiloGCzIhBTL0frQdsEvPMYHzRr/5w11AOSP+cHFYBePSWZxVOUPoCENwq
-	 bW5WhGJfyccMyL741w3FYJFDoiDOLc464nomOEe0IxjThAFFWozm7mQ2nakOjBAlC+
-	 Jp5JiCkOVmb2Q==
+	b=KpI6ACCGaRgLlqQwYYpaeUdv6MyIEDjAVbaC1Qhf2ly4gORoA06+bnADTiOz4jLrR
+	 jtz1NULvwdg9f4vaxMm0KOaZQFpWhzXiU5lXt6VdAb29XYhOnaNnjLGTT2F5sChwe/
+	 4tn61NSojFlZ7kMrbQBAMnT7Kj2u1OEkyG9TuUir9xgPnwoZpXy8utCdOdT5pJ4y64
+	 BFBg+6U1+og2AeL8FvG7PJNBJnvacas5DKkaf4DwGca9m69GoAzw8EyZThaIA/tBIu
+	 rdFAwXfU2j+yx+vTmIwVGueWTkBeOBe+OAua4tYLUcUh7RjLVF1DFf3+1WNL4uM9C4
+	 mKIPejPul5GZg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:42 +0100
-Subject: [PATCH RFC 44/83] pipe: add anon_pipe_read_loss()
+Date: Fri, 18 Dec 2026 20:16:45 +0100
+Subject: [PATCH RFC 47/83] pipe: add anon_pipe_buf_init()
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-44-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-47-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,123 +70,84 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2769; i=brauner@kernel.org;
- h=from:subject:message-id; bh=rwN1Kj/xFHHJsRHk4rnV0PCX20dvAxmC5fUnb3Wly5U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYblqwaVknkLyWUB1D1/yA9GnPK4H8VuNmstp
- LTnLKW+FOKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG5QAKCRCOsFbVPuyx
- LRwBEACxC/sluwWx1yDBkxc7QS9nPUeKuDIlIGI+pwPF9Lbpyd/Af5spDrzi+S/Kz974wcS3Eu+
- yCPsm+qVgbrb+EfEqPgkK9kIaygf/bKjuyShhtSWwRUg4CLPQ3zx/HmAayirrzrJZwsZxFKrmTd
- W+yX2EMA4H2rpAXdo37/LCguKPG44bi8rLTAH0KRMb++yKgPqb/bBASmtHmA7gwsSM48hop5vft
- 5guVBbkz4KVf0ur30OFQ5ia45ioXxvXuGFEtG9BT8yu3b72TvO+YK5bokA7B+5tp8G+nQoQTAwX
- YY00TJbYHHaDe41M6ZR5Qs8j/T2GIoqiksvaTxPDE5Yj5hT9ryeUZLs8YdxD0N2qcUP7iHr4yQG
- 0ggldqBTlHaacFRQ3LuK2gWrKQPVOCLErS66i9laBN149yFymxntOsrL397bpzQWs7APD+86qQR
- 4YsUd6/4Z2a/ID6ApS1a8DHv3Qn6L3BwsSaFFlaPvSTkx1pRBq6gQxN6A5ypHHn9FibFI/kaL+P
- P50/PGRmxXick7QLjPaG8ugduf7DBm+5ouUMtdbQL+Sze8PI4oo0XosEIPh6wUY7GP/ngYMV3AS
- x0gQJwu9QAvYPYHpXv0f33SE1XMBLv8esGnITtOYZ16K+zt6JqiWS8hVYcQLmSgrWxXFMFoGJ+c
- bPbmF1fHeUnD/4g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1896; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=OZ4HZIpy/AgN5a/HRllJQu12E66N1Ot6quSdQKTr6rE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbqHFCxXA83D+I5BSrnKZDytA0Ex3+nfIixi
+ HJx5HFshzyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG6gAKCRCOsFbVPuyx
+ LbWiD/9Bv9RFL+PYEaTNnfYMogKMXPgWC/UI9IxXV0c77hw8jGhN6Rh0Xq3mTfumChbsmPZCl2z
+ Crx+2aZQLHmFPRqAGffSulkY9gSa6k7Ije7PsCd9HOgQzegWsT8P4hx6UItqtyfqvbH2IDhQ7W9
+ 0eMPQz33pquUrCZtoKt+JugCo8O3oqqOK4s5ahrZWYZfd50eqjuEXknTOhd/yo48aj8diQ5fyJy
+ vwJDOO/M72I5qtW6WTlppzY9+SFXsJBBKKLm/ziWHaZbKEq9XlfXiDG3xVyaz4tMaE3kdLn/onT
+ v0Moj8kcVduyCtvFvkGYDWIoMrxHBnYLyfTc1IDbIjwYH0LvCucISJIjcR5St3eP2s6449t0ze1
+ 5OP6QfqsQdPGtJDt1su07nBcITtMpvUOaKcCZBkhrXXTJAifJ5f+3yR7FR6QPukZQ8BpRlJnLRW
+ g/iD3SXiqTH0Cip+8odYgll3IWzlEUxffukQCWxLI9JZ9R7BpPpbbIdIyk0gH9fEF8jZvlFiH4Y
+ 0bG9ZrS6Bew4CQW21oR+qiIGo509PEv6rBLsAWyqbjPWuA7oRihQlBcNFrHRJmvngz6TNtCt7hE
+ ZYZDPwjuCeK4vdU8h3/nkuhrepSDn2XxYq2iqONsw9rjW89DYtIm7AClwUiU1pgXdqwEJc9GslC
+ R29dPlwj9seMc1g==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A read from a watch queue that has lost notifications puts a
-notification about that before the data. Move the code for that out of
-the loop of anon_pipe_read() into a helper. Without CONFIG_WATCH_QUEUE
-the helper is a stub so the loop doesn't need an #ifdef anymore.
-
-The next patch lets that copy drop the pipe lock if the memory needs a
-page fault.
+Split out initializing the pipe buffer for a page of a write into a tiny
+helper. We will use it in later patches for writes that copy into their
+pages without the pipe lock and only add them to the pipe afterwards.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 67 +++++++++++++++++++++++++++++++++++++++++----------------------
- 1 file changed, 44 insertions(+), 23 deletions(-)
+ fs/pipe.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index 9edc7a167209..ebbcd47f7ac5 100644
+index 171f22201127..3bd1863c1cbf 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -789,6 +789,48 @@ anon_pipe_consume(struct pipe_read_state *rd, struct pipe_buffer *buf,
- 	return tail;
+@@ -1140,6 +1140,19 @@ static bool anon_pipe_no_readers(const struct pipe_inode_info *pipe,
+ 	return true;
  }
  
-+#ifdef CONFIG_WATCH_QUEUE
-+/*
-+ * A watch queue has lost notifications so tell the reader first. Returns false
-+ * if the read is over.
-+ */
-+static noinline bool __anon_pipe_read_loss(struct pipe_read_state *rd)
++static inline void anon_pipe_buf_init(struct pipe_buffer *buf, struct file *filp,
++				      struct page *page, size_t len)
 +{
-+	struct watch_notification n;
-+
-+	if (rd->total_len < 8) {
-+		if (rd->ret == 0)
-+			rd->ret = -ENOBUFS;
-+		return false;
-+	}
-+
-+	n.type = WATCH_TYPE_META;
-+	n.subtype = WATCH_META_LOSS_NOTIFICATION;
-+	n.info = watch_sizeof(n);
-+	if (copy_to_iter(&n, sizeof(n), rd->to) != sizeof(n)) {
-+		if (rd->ret == 0)
-+			rd->ret = -EFAULT;
-+		return false;
-+	}
-+	rd->ret += sizeof(n);
-+	rd->total_len -= sizeof(n);
-+	rd->pipe->note_loss = false;
-+	return true;
++	buf->page = page;
++	buf->ops = &anon_pipe_buf_ops;
++	buf->offset = 0;
++	if (is_packetized(filp))
++		buf->flags = PIPE_BUF_FLAG_PACKET;
++	else
++		buf->flags = PIPE_BUF_FLAG_CAN_MERGE;
++	buf->len = len;
 +}
-+
-+static __always_inline bool anon_pipe_read_loss(struct pipe_read_state *rd)
-+{
-+	if (likely(!rd->pipe->note_loss))
-+		return true;
-+	return __anon_pipe_read_loss(rd);
-+}
-+#else
-+static inline bool anon_pipe_read_loss(struct pipe_read_state *rd)
-+{
-+	return true;
-+}
-+#endif
 +
  static ssize_t
- anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
  {
-@@ -819,29 +861,8 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 		unsigned int head = smp_load_acquire(&pipe->head);
- 		unsigned int tail = pipe->tail;
+@@ -1216,7 +1229,6 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	for (;;) {
+ 		head = pipe->head;
+ 		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
+-			struct pipe_buffer *buf;
+ 			struct page *page;
+ 			size_t len;
+ 			int copied;
+@@ -1239,16 +1251,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
  
--#ifdef CONFIG_WATCH_QUEUE
--		if (pipe->note_loss) {
--			struct watch_notification n;
+ 			pipe->head = head + 1;
+ 			/* Insert it into the buffer array */
+-			buf = pipe_buf(pipe, head);
+-			buf->page = page;
+-			buf->ops = &anon_pipe_buf_ops;
+-			buf->offset = 0;
+-			if (is_packetized(filp))
+-				buf->flags = PIPE_BUF_FLAG_PACKET;
+-			else
+-				buf->flags = PIPE_BUF_FLAG_CAN_MERGE;
 -
--			if (rd.total_len < 8) {
--				if (rd.ret == 0)
--					rd.ret = -ENOBUFS;
--				break;
--			}
--
--			n.type = WATCH_TYPE_META;
--			n.subtype = WATCH_META_LOSS_NOTIFICATION;
--			n.info = watch_sizeof(n);
--			if (copy_to_iter(&n, sizeof(n), to) != sizeof(n)) {
--				if (rd.ret == 0)
--					rd.ret = -EFAULT;
--				break;
--			}
--			rd.ret += sizeof(n);
--			rd.total_len -= sizeof(n);
--			pipe->note_loss = false;
--		}
--#endif
-+		if (!anon_pipe_read_loss(&rd))
-+			break;
+-			buf->len = copied;
++			anon_pipe_buf_init(pipe_buf(pipe, head), filp, page, copied);
+ 			ret += copied;
  
- 		if (!pipe_empty(head, tail) && !pipe_claimed(pipe)) {
- 			struct pipe_buffer *buf = pipe_buf(pipe, tail);
+ 			if (!iov_iter_count(from))
 
 -- 
 2.53.0
