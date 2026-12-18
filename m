@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621936;
-	b=tb+hC1SRkL1R72H0EUl2colF5sycEUKAFQLlcRT9l6pMLCv3h1wI7A3pgFmTlCheGzuy
-	 3TTaqGuB/AKhd4sdsvlZ6T4Lv0uarlf25SqnnDiHdowqxKOB06Uak0B8mXm1lEoGt2IUv
-	 PJa0lGzLfPoo85zqW6+pGq2UGt46D2D6qWNRjVCs1unTyXF/e85zQtaXK3gZ3dWld9RB9
-	 tutKpJOUW4VAePzQf1vyEPqQ5dwYwhcTKLPOvTJr+5wG8TCXycHrrwKF3G3LdygeZ0+p2
-	 RzMjwgVC6NuPavkbwg7UHo0x3bImL+cdlSEtkxWUYzxsRVw/pdjMmRvZoGH0d4fZ3MA==
+	t=1797621946;
+	b=Q2SBEb4I9Y/VP+q7GEers6KQm72g3NSx3bfMQuYBAPhnQhq0MWpgINvdp9pUnoOttUTT
+	 FnLDCWi5F/ADHy/HaPDkQjrY0NNc2PYv4KjCMiVyDs/pc9LJcTWFGhZh8dfQvBsI3Ybda
+	 hqugnmxLJxS06aEImUxx0KOCkRf9Y3eLWrzCxqsgqULeJMZPS5C8lRYhdQp4zeYn6nt7u
+	 FrI5KY8dOMvVu31oNN/dAzEtaU4crmi2KbpUB0gaTeoG04kcM+iDVzP7N58lHLYkC0k/B
+	 olpXrvXyUakxL5SPgUKZL1z4V6/czZybvv1rohQulhzxM11oU6H+q2yAYNFniUnyKmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621946;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xVQtOgTR/GjnuapoLS2DtgZseAsbUVTf6auXgwIUZwc=;
-	b=slD2DEQ4pK17ehvNWYsE98Cm6IpzvGrYQinj+jXkJE/RRb/MST4Vl1EfP0d0aMqR8Te0
-	 hpf976boiaTd4mfK2jutybOmKocaHVBxW5YghgPft4U0z69dC9kqVBaEeFVJWGuN5NdWp
-	 TNCsmX8C1FPOUg4I+kAAtyZieugPP95A3NaRbNxiEgeH6RZNB/CuyALi106q/6dluiP+5
-	 KuW6Kzvd7gO8oNqkKBXuB9XnjvVsdrVJQp6NhAR4qPwl8rnDCOB7Le+XsXjekT2lCZO0V
-	 eGmXFSsSm2XRXQOAZYH19hECMM84N63q7z0Yz0w2qtXDEUhNg33cRtXL9JliCai4h4g==
+	bh=vssdZV8yp4nWkIHgujmLY2f2iVPOZ1rZ2B9X4LT6K0E=;
+	b=kX17A4MgRUQpJVAsx696rjaoP1aQL6bd9LzAGHBx0lk0fRMvMOMOfDlEP7JX9LzsRDp2
+	 2k8YwruPUmhZ/dGQpFQ8vVY45qRHOGYAhrZSMHk5L8WmxmUqvnSek1+sjtreltnSJbAL6
+	 xI9kvoZ1Mjaru3D6gh7/MACNN5B+lCB+iVZylIpTQdTOVIiJMwnpk1rJzSvf3TGTmlUQc
+	 D1jVwajB1gB+j8oIOjfkLYGUR8oZv/zJDXuZ7C3yu02qzxoEp+YCqE/Gw3WthYeeRAZAV
+	 GInkGfF+PFpKEzGQGhHUvv3u4nA3m++OiKD+pvuan4ND/W4LKltqK9l4OWU8ykBbNwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty+Q6s08;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvoYk+tT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2DD606D066;
-	Fri, 18 Dec 2026 19:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F0C606C688;
+	Fri, 18 Dec 2026 19:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty+Q6s08
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE851F000D9;
-	Fri, 18 Dec 2026 19:25:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvoYk+tT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A931F000DB;
+	Fri, 18 Dec 2026 19:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621936;
-	bh=xVQtOgTR/GjnuapoLS2DtgZseAsbUVTf6auXgwIUZwc=;
+	s=k20260515; t=1797621945;
+	bh=vssdZV8yp4nWkIHgujmLY2f2iVPOZ1rZ2B9X4LT6K0E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ty+Q6s08pCxsHlosyWB0NZR7kzd/iBJsdgYljrqE0hnmKV35mivj1AAa8htUEgTeP
-	 qRUztSpJpn/6DR/GIcueKFDmGvQm8f3oGeU1C/0boqDjpQUlX3q23OUxMkJvu55Xot
-	 ga2XI/PqHf0bF1Fl0g/86ACvmvvnDm7j9oXUbrUq7bHWYl1j5+In8R1X2HCF3250nM
-	 OQC4c2TfCwawPu8K8ZtgMKfW7CVzFecBtxUBFYfzm5IKmIZA0eDwJY5F7CHuDjjJ8w
-	 JwWyqwryMWCBAoVg1uxcE+xv+NvVS6GzY7C15gPVuJY/JVu4yk9NN3vtfgr+psubyl
-	 NDAa7ezgLpqsw==
+	b=mvoYk+tT/7IbVw2c/B6vaoAVq8TMx/tfX+sLXPd0jkj5V14T7glknePbPVSplR4E/
+	 HcIGBJ+Ea3DnK1MstcaT3R7MFq/roGqxMjH/OPNGOldPKf5UMs/8gP2N5r2rAvHfxu
+	 +N3Js/fO72jl+NVIMjL0UfG3T9nEe+fn0b7C6hhvJQbO57wu1faEXIOo/YGUcy3EjQ
+	 s8pZMU803DF7G7GejESlFCWZrezcMVZN6YapylLKWHXeezG/FEO9cHXjkxXwm1Df1V
+	 kbKE7QmkuMXQUuayxBXziV4aWBJzstfkaCIQRIme34vZnbGBsAKQ37IrnsF1lxqa/f
+	 Uq0hD+g4IulDA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:18 +0100
-Subject: [PATCH RFC 80/83] selftests/pipe: test the limits on the pipes of
- a user
+Date: Fri, 18 Dec 2026 20:17:20 +0100
+Subject: [PATCH RFC 82/83] selftests/pipe: test splicing big replies into
+ /dev/fuse
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,326 +71,422 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8822; i=brauner@kernel.org;
- h=from:subject:message-id; bh=le/nQPxUIBXgp8STboEq2othR0tVC+HlZy4qJnAJQAE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcfRg6J9jnArXPgM9YTSmfqJe3w0YCxnPdaA
- e0hGK5sR8SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHHwAKCRCOsFbVPuyx
- LVXZEADTgDAO6yeOCMQQG8Jyv7Avda/r6UbG9Kkvqwch6S6yslrtS8zAKwwt7GT3Z5VaW/10e+R
- 1rr9+31hPansAZ56Mflse7GZORubmXum04KHNLhl4d6YwT6Vn62ajonhMLhLtiLO94mLQhWNz1r
- cvygSxicgosIzLfkTLbSFEgkfu0sG+dU3JyFXaMadOGshZWIq3MLCdPnj+4aSLLqvobDnOoEs+D
- 5p55ZGWrdlVrL4tpXqHTNBUCu1zF+pEtXLzKvPYGGiKj2LSST+Yi3PD0uwsNF/CXFiXE10o1AL0
- igkK7CdcXp9F5UtQdIJ/pdv33TWywqFX0v+CfFCudhzpSXGfr2drE+RDM0UZuhgXHvFSme9RMky
- OolBEPjwsuukfQqWO1Bi9ezVHPXNZz+uNHENzBtTA/EXVbEYLsnkl84sOSW63vWb1bgZ6jznbhk
- Zg346RYA8GoPDfjFcDKGT4kpT0KAS3Ej9fXz98UucurZpMEq32aWmu2r9YBtbNgRNDJuarvcF1o
- /V3MaB2kny/je1aROUmJqDIsOckfnmk1h/65kq7Mmf9opJfjNf6Zc60e0oXFpiIbuqRbPl4RV2N
- x21/5VCiCMTCgtzA1/qV6N1j7oHB7zLSUT03PZS5peRoTOdi7+fexP00gdvJQCEvZSA/BxfngT/
- Vn187mnfVAL3MqA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12219; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=8EiZWcrz5kJYbhs+Cxz0FCs1yt1AouR+eX5PYp++qOU=;
+ b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhyOhOppug5g6ALvB8pcvi5JK9hBT/T4qLry92A42y7lio
+ 4kCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYcjAAoJEI6wVtU+7LEtaRcQAJoj
+ OVRCTEe0/jzTKBFyiw6vr+nzec63M35Q3EVB1+zd6v/qDtYBCc1/MY57dwt+XEiZZrATGm3GUv6
+ awZAibsHonKqDb1ETg1pSeHVjdRAu665WNjcUr6S3l9+609xg63R1cwRYxCdfOdpc6Xc8ywIPNI
+ OuGTw/orkmq6GultniEP5BEsWHYrJfR2dydis5r/M6FshLIbYe76gbgAk0H8uNF4NoDXDCgC36e
+ +xL8zDGvoL+ZN7nQYZqPTre01GR2gAP7SjZJoL654DReQU1w0qO2qmaLtmOZIzWtY+KeAXXCrUZ
+ /2B+sjSmDovQElU96cxo5MbyMh9p148LGHNv/1vsfepiYCzJaFpVE5gebctMi+ye9L57SqBw9HC
+ 3wqqMCHBLzS3sjf405t72xCai8cmVAbxPU+Pn942U6+z5TnJ4bx8jgbwutQhUZxrk7BbAV1ih3G
+ gdLDERihNKBuXbRfeLHloMzibKTXXVbaSmy8p9hpsldHROfjPwzVQ28rZmR+D7UmcaH2FJL8L8G
+ 1PLbbPEECknv6O23OKyVWswONZ5D0RE8fjamN/d+Kpl3Qykmi/GQHgk+hVBvDQfajVTGCRNVxzA
+ ub4bLmrFgjQ/2h6b0lMOb1ELeZEBN3kl2Hb6L7oaOwgaesgW/pa6Yt+vgwxNuH7oSy9MrZUnTOk
+ tQyMq
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The pipe that a task splices through when it wasn't given one doesn't
-count against the limits on the pipes of a user. Check as a user that is
-at fs.pipe-user-pages-hard or over fs.pipe-user-pages-soft that:
+Verify that a reply with more buffers than one lock hold looks at (more
+than 256) is received as a whole and that a reader that waits behind the
+splice only gets what follows it. A pipe that holds less fails with
+EINVAL and keeps its data and a writer that waits on a full pipe is
+woken.
 
-- splice() and sendfile() from a file into a pipe work
-- sendfile() between two files works
-- a task that has spliced doesn't use up any of what the user may have
-
-The test needs root to set the limits and to become that user.
+Also verify that a splice() to a file that writes more buffers than one
+lock hold releases keeps the rest of them to itself.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/pipe/.gitignore         |   1 +
- tools/testing/selftests/pipe/Makefile           |   3 +-
- tools/testing/selftests/pipe/pipe_user_limits.c | 257 ++++++++++++++++++++++++
- 3 files changed, 260 insertions(+), 1 deletion(-)
+ tools/testing/selftests/pipe/pipe_fuse.c | 362 ++++++++++++++++++++++++++++++-
+ 1 file changed, 361 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/pipe/.gitignore b/tools/testing/selftests/pipe/.gitignore
-index 0e76a99b7c23..4396dd6946ce 100644
---- a/tools/testing/selftests/pipe/.gitignore
-+++ b/tools/testing/selftests/pipe/.gitignore
-@@ -3,3 +3,4 @@ pipe_fault
- pipe_fuse
- pipe_integrity
- pipe_splice_users
-+pipe_user_limits
-diff --git a/tools/testing/selftests/pipe/Makefile b/tools/testing/selftests/pipe/Makefile
-index 9a73116d8107..9c3d97381bdc 100644
---- a/tools/testing/selftests/pipe/Makefile
-+++ b/tools/testing/selftests/pipe/Makefile
-@@ -4,7 +4,8 @@
+diff --git a/tools/testing/selftests/pipe/pipe_fuse.c b/tools/testing/selftests/pipe/pipe_fuse.c
+index ce460c40c049..c3027aea9450 100644
+--- a/tools/testing/selftests/pipe/pipe_fuse.c
++++ b/tools/testing/selftests/pipe/pipe_fuse.c
+@@ -2,7 +2,9 @@
+ /*
+  * Test that a FUSE server that doesn't answer can't keep a pipe to itself
+  * as the source or the sink of a splice() or as what backs the memory that
+- * a read() or a write() uses.
++ * a read() or a write() uses. Also test that a reply that is spliced into
++ * /dev/fuse is taken out of the pipe as a whole no matter how many buffers
++ * it has.
+  */
+ #include "fuse_stall.h"
  
- CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
+@@ -13,6 +15,7 @@
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/syscall.h>
++#include <sys/xattr.h>
  
--TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_integrity pipe_splice_users
-+TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_integrity
-+TEST_GEN_PROGS += pipe_splice_users pipe_user_limits
- LOCAL_HDRS += pipe_util.h
- LOCAL_HDRS += fuse_stall.h
+ #include "../kselftest_harness.h"
+ #include "pipe_util.h"
+@@ -1832,4 +1835,361 @@ TEST_F(fuse, dev_splice_uring)
+ 		SKIP(return, "no io_uring");
+ }
  
-diff --git a/tools/testing/selftests/pipe/pipe_user_limits.c b/tools/testing/selftests/pipe/pipe_user_limits.c
-new file mode 100644
-index 000000000000..a05763e24f9b
---- /dev/null
-+++ b/tools/testing/selftests/pipe/pipe_user_limits.c
-@@ -0,0 +1,257 @@
-+// SPDX-License-Identifier: GPL-2.0
++/* Buffer that we read requests into when we serve a FUSE device ourselves. */
++static char dev_buf[2 * FUSE_MIN_READ_BUFFER];
++
 +/*
-+ * fs.pipe-user-pages-hard and fs.pipe-user-pages-soft limit the pages that
-+ * the pipes of an unprivileged user may hold. The pipe that a task splices
-+ * through when it wasn't given one is empty between any two splices. Test
-+ * that it isn't charged to the user and that it doesn't make a splice() or
-+ * a sendfile() fail.
-+ *
-+ * The test needs root to set the limits. The checks run as an unprivileged
-+ * user.
++ * Serve @dev until a request with @opcode comes in and return its unique id,
++ * or 0 if none came in time. FUSE_INIT is answered, everything else fails
++ * with ENOSYS.
 + */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <grp.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/sendfile.h>
-+#include <sys/stat.h>
-+#include <sys/types.h>
-+#include <sys/wait.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define HARD_LIMIT	"/proc/sys/fs/pipe-user-pages-hard"
-+#define SOFT_LIMIT	"/proc/sys/fs/pipe-user-pages-soft"
-+/* A user that has no pipes. */
-+#define TEST_UID	54321
-+#define FILE_SIZE	100
-+/* A pipe has 16 buffers, or 2 once its user is above the soft limit. */
-+#define PIPE_PAGES	16
-+#define PIPE_MIN_PAGES	2
-+
-+static int read_limit(const char *path, char *val, size_t size)
++static uint64_t dev_wait_request(int dev, uint32_t opcode)
 +{
-+	ssize_t n;
-+	int fd;
++	struct fuse_in_header *ih = (void *)dev_buf;
 +
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
-+		return -1;
-+	n = read(fd, val, size - 1);
-+	close(fd);
-+	if (n <= 0)
-+		return -1;
-+	val[n] = 0;
-+	return 0;
-+}
++	for (;;) {
++		struct pollfd pfd = { .fd = dev, .events = POLLIN };
 +
-+static int write_limit(const char *path, const char *val)
-+{
-+	ssize_t n;
-+	int fd;
++		if (poll(&pfd, 1, OP_TIMEOUT_MS) != 1 ||
++		    read(dev, dev_buf, sizeof(dev_buf)) < (ssize_t)sizeof(*ih))
++			return 0;
++		if (ih->opcode == opcode)
++			return ih->unique;
++		if (ih->opcode == FUSE_INIT) {
++			struct fuse_init_in *ii = (void *)(ih + 1);
++			struct fuse_init_out io = {
++				.major = FUSE_KERNEL_VERSION,
++				.minor = ii->minor < FUSE_KERNEL_MINOR_VERSION ?
++					 ii->minor : FUSE_KERNEL_MINOR_VERSION,
++				.max_write = 4096,
++			};
 +
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+	n = write(fd, val, strlen(val));
-+	close(fd);
-+	return n == (ssize_t)strlen(val) ? 0 : -1;
-+}
-+
-+FIXTURE(limits)
-+{
-+	char hard[32], soft[32];
-+	char in[64], out[64];
-+	bool saved;
-+};
-+
-+FIXTURE_SETUP(limits)
-+{
-+	char data[FILE_SIZE];
-+	int fd;
-+
-+	if (geteuid())
-+		SKIP(return, "needs root");
-+	if (read_limit(HARD_LIMIT, self->hard, sizeof(self->hard)) ||
-+	    read_limit(SOFT_LIMIT, self->soft, sizeof(self->soft)))
-+		SKIP(return, "no pipe-user-pages limits");
-+	self->saved = true;
-+
-+	snprintf(self->in, sizeof(self->in), "/tmp/pipe_user_limits.in.%d", getpid());
-+	snprintf(self->out, sizeof(self->out), "/tmp/pipe_user_limits.out.%d", getpid());
-+	memset(data, 'l', sizeof(data));
-+	fd = open(self->in, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(write(fd, data, sizeof(data)), sizeof(data));
-+	close(fd);
-+	fd = open(self->out, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(fchmod(fd, 0666), 0);
-+	close(fd);
-+}
-+
-+FIXTURE_TEARDOWN(limits)
-+{
-+	if (!self->saved)
-+		return;
-+	write_limit(HARD_LIMIT, self->hard);
-+	write_limit(SOFT_LIMIT, self->soft);
-+	unlink(self->in);
-+	unlink(self->out);
-+}
-+
-+/* Run @fn as the unprivileged user. Returns what it returned. */
-+static int as_user(int (*fn)(const char *in, const char *out),
-+		   const char *in, const char *out)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid = fork();
-+	if (pid < 0)
-+		return -1;
-+	if (!pid) {
-+		if (setgroups(0, NULL) || setresgid(TEST_UID, TEST_UID, TEST_UID) ||
-+		    setresuid(TEST_UID, TEST_UID, TEST_UID))
-+			_exit(100);
-+		_exit(fn(in, out));
++			fuse_stall_reply(dev, ih->unique, 0, &io, sizeof(io));
++			continue;
++		}
++		fuse_stall_reply(dev, ih->unique, -ENOSYS, NULL, 0);
 +	}
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
++}
++
++/* More buffers than one lock hold looks at. */
++#define REPLY_BUFS	300
++
++/* Word @i of the data of a reply. */
++static uint64_t reply_word(int i)
++{
++	return 0x7069706500000000ULL | i;
++}
++
++/*
++ * Put a reply to @unique into the pipe @wr: the header and then @nr words,
++ * each with its own vmsplice() so that it gets its own buffer. The memory
++ * stays as it is, the pipe refers to it. Returns the length.
++ */
++static ssize_t queue_reply(int wr, uint64_t unique, int nr)
++{
++	static struct fuse_out_header oh;
++	static uint64_t data[REPLY_BUFS];
++	struct iovec iov = { .iov_base = &oh, .iov_len = sizeof(oh) };
++	int i;
++
++	oh.len = sizeof(oh) + nr * sizeof(data[0]);
++	oh.unique = unique;
++	if (vmsplice(wr, &iov, 1, 0) != sizeof(oh))
 +		return -1;
-+	return WEXITSTATUS(status);
-+}
-+
-+/* The user's one pipe is all the hard limit allows. Splicing into it works. */
-+static int hard_into_pipe(const char *in, const char *out)
-+{
-+	int p[2], q[2], file;
-+	char c;
-+
-+	if (pipe(p))
-+		return 1;
-+	/* The limit is in force so there is no second pipe. */
-+	if (pipe(q) != -1 || errno != ENFILE)
-+		return 2;
-+	file = open(in, O_RDONLY);
-+	if (file < 0)
-+		return 3;
-+	if (splice(file, NULL, p[1], NULL, FILE_SIZE, 0) != FILE_SIZE)
-+		return 4;
-+	if (lseek(file, 0, SEEK_SET))
-+		return 5;
-+	if (sendfile(p[1], file, NULL, FILE_SIZE) != FILE_SIZE)
-+		return 6;
-+	if (read(p[0], &c, 1) != 1 || c != 'l')
-+		return 7;
-+	return 0;
-+}
-+
-+static int hard_into_pipe_twice(const char *in, const char *out)
-+{
-+	int p[2], file, status;
-+	pid_t pid;
-+
-+	if (pipe(p))
-+		return 1;
-+	/* Another task of the user with its own private pipe. */
-+	pid = fork();
-+	if (pid < 0)
-+		return 2;
-+	if (!pid) {
-+		file = open(in, O_RDONLY);
-+		if (file < 0)
-+			_exit(3);
-+		_exit(splice(file, NULL, p[1], NULL, FILE_SIZE, 0) == FILE_SIZE ? 0 : 4);
++	for (i = 0; i < nr; i++) {
++		data[i] = reply_word(i);
++		iov.iov_base = &data[i];
++		iov.iov_len = sizeof(data[i]);
++		if (vmsplice(wr, &iov, 1, 0) != sizeof(data[i]))
++			return -1;
 +	}
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
-+		return 5;
-+	if (WEXITSTATUS(status))
-+		return WEXITSTATUS(status);
-+	file = open(in, O_RDONLY);
-+	if (file < 0)
-+		return 6;
-+	return splice(file, NULL, p[1], NULL, FILE_SIZE, 0) == FILE_SIZE ? 0 : 7;
++	return oh.len;
 +}
 +
-+TEST_F(limits, hard_splice_into_pipe)
++/*
++ * getxattr() on the root of the FUSE mount at @dir in a child which closes
++ * @dev. It exits with 0 if it got the @nr words of a reply.
++ */
++static pid_t start_getxattr(const char *dir, int dev, int nr)
 +{
-+	char val[32];
++	static uint64_t got[REPLY_BUFS + 1];
++	pid_t pid = fork();
++	ssize_t n;
++	int i;
 +
-+	if (!self->saved)
-+		SKIP(return, "not set up");
-+	snprintf(val, sizeof(val), "%d", PIPE_PAGES);
-+	ASSERT_EQ(write_limit(SOFT_LIMIT, "0"), 0);
-+	ASSERT_EQ(write_limit(HARD_LIMIT, val), 0);
-+	ASSERT_EQ(as_user(hard_into_pipe, self->in, self->out), 0);
-+	ASSERT_EQ(as_user(hard_into_pipe_twice, self->in, self->out), 0);
++	if (pid)
++		return pid;
++	close(dev);
++	n = getxattr(dir, "user.pipe", got, sizeof(got));
++	if (n != nr * (ssize_t)sizeof(got[0]))
++		_exit(1);
++	for (i = 0; i < nr; i++) {
++		if (got[i] != reply_word(i))
++			_exit(2);
++	}
++	_exit(0);
 +}
 +
-+/* sendfile() between two files doesn't need space under the limit either. */
-+static int hard_between_files(const char *in, const char *out)
++/* Splice @len bytes of the pipe at @path into @dev in a child. */
++static pid_t start_reply_splicer(const char *path, int dev, size_t len)
 +{
-+	int p[2], src, dst;
++	pid_t pid = fork();
++	int in;
 +
-+	if (pipe(p))
-+		return 1;
-+	src = open(in, O_RDONLY);
-+	dst = open(out, O_WRONLY);
-+	if (src < 0 || dst < 0)
-+		return 2;
-+	if (sendfile(dst, src, NULL, FILE_SIZE) != FILE_SIZE)
-+		return errno == ENOMEM ? 3 : 4;
-+	return 0;
++	if (pid)
++		return pid;
++	in = open(path, O_RDONLY);
++	if (in < 0)
++		_exit(3);
++	_exit(splice(in, NULL, dev, NULL, len, 0) == (ssize_t)len ? 0 : 1);
 +}
 +
-+TEST_F(limits, hard_sendfile_between_files)
++/*
++ * Read the pipe at @path in a child which closes @wr and @dev. It exits with
++ * 0 if it got a page of 't' and nothing else.
++ */
++static pid_t start_page_reader(const char *path, int wr, int dev)
 +{
-+	char val[32];
++	char buf[2 * CHUNK];
++	pid_t pid = fork();
++	int in, i;
 +
-+	if (!self->saved)
-+		SKIP(return, "not set up");
-+	snprintf(val, sizeof(val), "%d", PIPE_PAGES);
-+	ASSERT_EQ(write_limit(SOFT_LIMIT, "0"), 0);
-+	ASSERT_EQ(write_limit(HARD_LIMIT, val), 0);
-+	ASSERT_EQ(as_user(hard_between_files, self->in, self->out), 0);
++	if (pid)
++		return pid;
++	close(wr);
++	close(dev);
++	in = open(path, O_RDONLY);
++	if (in < 0)
++		_exit(3);
++	if (read(in, buf, sizeof(buf)) != CHUNK)
++		_exit(1);
++	for (i = 0; i < CHUNK; i++) {
++		if (buf[i] != 't')
++			_exit(2);
++	}
++	_exit(0);
 +}
 +
-+/* A splice doesn't use up any of what the soft limit leaves for new pipes. */
-+static int soft_budget(const char *in, const char *out)
++/*
++ * A splice() into /dev/fuse takes a reply as a whole. One lock hold looks at
++ * up to 256 buffers. So a reply with more is claimed and taken out of the
++ * pipe in pieces. No other task gets any of it in the meantime so a reader
++ * that waits behind the splice only gets what follows the reply.
++ */
++TEST_F(fuse, dev_splice_whole)
 +{
-+	int p[2], q[2], r[2], s[2], file;
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX", page[CHUNK];
++	pid_t getter, splicer, reader;
++	int dev, status, avail = -1;
++	uint64_t unique;
++	ssize_t len;
 +
-+	if (pipe(p) || pipe(q))
-+		return 1;
-+	if (fcntl(q[1], F_GETPIPE_SZ) != PIPE_PAGES * getpagesize())
-+		return 2;
-+	file = open(in, O_RDONLY);
-+	if (file < 0)
-+		return 3;
-+	if (splice(file, NULL, p[1], NULL, FILE_SIZE, 0) != FILE_SIZE)
-+		return 4;
-+	/* Three pipes are within the limit, the fourth one isn't. */
-+	if (pipe(r) || pipe(s))
-+		return 5;
-+	if (fcntl(r[1], F_GETPIPE_SZ) != PIPE_PAGES * getpagesize())
-+		return 6;
-+	if (fcntl(s[1], F_GETPIPE_SZ) != PIPE_MIN_PAGES * getpagesize())
-+		return 7;
-+	return 0;
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only for a splice() that writes the pipe out");
++	if (fcntl(self->wr, F_SETPIPE_SZ, 1024 * CHUNK) != 1024 * CHUNK)
++		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
++
++	dev = mount_fuse_dev(dir);
++	ASSERT_GE(dev, 0);
++	getter = start_getxattr(dir, dev, REPLY_BUFS);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++
++	/* Behind the page that the holder works on: the reply and a page. */
++	len = queue_reply(self->wr, unique, REPLY_BUFS);
++	ASSERT_GT(len, 0);
++	memset(page, 't', sizeof(page));
++	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
++
++	/* Behind the holder: first the splice, then a reader. */
++	splicer = start_reply_splicer(self->rd_path, dev, len);
++	ASSERT_GT(splicer, 0);
++	ASSERT_EQ(wait_asleep(splicer), 0);
++	reader = start_page_reader(self->rd_path, self->wr, dev);
++	ASSERT_GT(reader, 0);
++	ASSERT_EQ(wait_asleep(reader), 0);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	ASSERT_EQ(wait_exit(splicer), 0);
++	ASSERT_EQ(wait_exit(getter), 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	ASSERT_EQ(ioctl(self->rd, FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
 +}
 +
-+TEST_F(limits, soft_budget)
++/* Mount a FUSE device that we serve ourselves, see mount_fuse_dev(). */
++static int mount_own_fuse_dev(char *dir)
 +{
-+	char val[32];
-+
-+	if (!self->saved)
-+		SKIP(return, "not set up");
-+	snprintf(val, sizeof(val), "%d", 3 * PIPE_PAGES);
-+	ASSERT_EQ(write_limit(HARD_LIMIT, "0"), 0);
-+	ASSERT_EQ(write_limit(SOFT_LIMIT, val), 0);
-+	ASSERT_EQ(as_user(soft_budget, self->in, self->out), 0);
++	if (become_mounter())
++		return -1;
++	/* Keep the mount to ourselves. */
++	mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL);
++	return mount_fuse_dev(dir);
 +}
 +
-+TEST_HARNESS_MAIN
++/*
++ * Test that a splice() into /dev/fuse of more than the pipe holds fails with
++ * EINVAL and leaves the pipe as it was even if it had to claim what it looked
++ * at to find that out. The reply can be spliced afterwards.
++ */
++TEST(dev_splice_short)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX";
++	int p[2], dev, avail = -1;
++	struct pollfd pfd;
++	uint64_t unique;
++	pid_t getter;
++	ssize_t len;
++
++	ASSERT_EQ(pipe(p), 0);
++	/* Before a user namespace takes CAP_SYS_RESOURCE away. */
++	if (fcntl(p[1], F_SETPIPE_SZ, 1024 * CHUNK) != 1024 * CHUNK)
++		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
++	dev = mount_own_fuse_dev(dir);
++	if (dev < 0)
++		SKIP(return, "can't mount a FUSE filesystem");
++
++	getter = start_getxattr(dir, dev, REPLY_BUFS);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++	len = queue_reply(p[1], unique, REPLY_BUFS);
++	ASSERT_GT(len, 0);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len + 1, 0), -1);
++	ASSERT_EQ(errno, EINVAL);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, len);
++	/* Nothing is claimed anymore, a claimed tail wouldn't be readable. */
++	pfd = (struct pollfd){ .fd = p[0], .events = POLLIN };
++	ASSERT_EQ(poll(&pfd, 1, 0), 1);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len, 0), len);
++	ASSERT_EQ(wait_exit(getter), 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * A splice() into /dev/fuse that takes a reply out of a full pipe makes
++ * space. Make sure that the writer that waits for it is woken.
++ */
++TEST(dev_splice_wakes_writer)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX";
++	pid_t getter, writer;
++	uint64_t unique;
++	int p[2], dev, nr;
++	ssize_t len;
++
++	dev = mount_own_fuse_dev(dir);
++	if (dev < 0)
++		SKIP(return, "can't mount a FUSE filesystem");
++	ASSERT_EQ(pipe(p), 0);
++	/* The header and the words of the reply fill the pipe. */
++	nr = fcntl(p[1], F_GETPIPE_SZ) / CHUNK - 1;
++	if (nr < 1)
++		SKIP(return, "pipe too small");
++
++	getter = start_getxattr(dir, dev, nr);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++	len = queue_reply(p[1], unique, nr);
++	ASSERT_GT(len, 0);
++
++	writer = fork();
++	ASSERT_GE(writer, 0);
++	if (!writer) {
++		/* Without readers the write fails once we are gone. */
++		close(p[0]);
++		close(dev);
++		_exit(write(p[1], "w", 1) == 1 ? 0 : 1);
++	}
++	ASSERT_EQ(wait_asleep(writer), 0);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len, 0), len);
++	ASSERT_EQ(wait_exit(writer), 0);
++	ASSERT_EQ(wait_exit(getter), 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++	close(p[0]);
++	close(p[1]);
++}
++
++/* Splice @len bytes of the pipe at @path to the file at @file in a child. */
++static pid_t start_file_splicer(const char *path, const char *file, size_t len)
++{
++	pid_t pid = fork();
++	int in, out;
++
++	if (pid)
++		return pid;
++	in = open(path, O_RDONLY);
++	out = open(file, O_WRONLY);
++	if (in < 0 || out < 0)
++		_exit(3);
++	_exit(splice(in, NULL, out, NULL, len, 0) == (ssize_t)len ? 0 : 1);
++}
++
++/*
++ * A splice() to a file writes a batch of more buffers than one lock hold
++ * releases. It takes them out of the pipe in rounds and keeps the rest of the
++ * batch claimed in between. Make sure that a reader that waits behind it
++ * while the server stalls the write only gets what follows the batch.
++ */
++TEST_F(fuse, splice_to_file_rounds)
++{
++	const int nr = 64;
++	char page[CHUNK], path[64];
++	pid_t splicer, reader;
++	int p[2], i, avail = -1;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only when the server sits on writes");
++
++	ASSERT_EQ(pipe(p), 0);
++	if (fcntl(p[1], F_SETPIPE_SZ, 256 * CHUNK) != 256 * CHUNK)
++		SKIP(return, "no pipe of 256 pages");
++	/* A buffer for each page, then a page that isn't part of the batch. */
++	memset(page, 'b', sizeof(page));
++	for (i = 0; i < nr; i++)
++		ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++	memset(page, 't', sizeof(page));
++	ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", p[0]);
++
++	splicer = start_file_splicer(path, self->fs.file, nr * CHUNK);
++	ASSERT_GT(splicer, 0);
++	ASSERT_EQ(wait_asleep(splicer), 0);
++	reader = start_page_reader(path, p[1], -1);
++	ASSERT_GT(reader, 0);
++	ASSERT_EQ(wait_asleep(reader), 0);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(wait_exit(splicer), 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	close(p[0]);
++	close(p[1]);
++}
++
+ TEST_HARNESS_MAIN
 
 -- 
 2.53.0
