@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555593;
-	b=xuuKdybyOHg6VJDnH7s/HTlgKqwmwIutjxi51iVE+TVl11LJ9dtUntGqbAW16gdX0pWt
-	 oo8CKM2tDyWzOize0OBGD7TIqtJnAC1VYxhfXzHa4WrfbghdLbjTKbUywJ49GiVThrw9+
-	 Zl6ZmAqH5v3Ts1KHvxQwFvPgfV8LjBuPQbozJ1mSsblGPCeK6RZk3IYDrjcbo52E6btNn
-	 RsTu0ErFv/GzrpR7ZVJHBECDEtcDi3CV347mjeN1maeKIkOsguKiRpIa8W+1vAmwMnCKK
-	 FPKM0TuC1+tU8bhOKwWaGQ3Dg6IVbR2vpA/0EXrvTPK8dtTrCDspDbxfAifNcIVaWkw==
+	t=1797575627;
+	b=Ub5KzO+VRx9r7kUkOGb1ZzxYGZ4KCq3OrnTX6fgSaT0SfpE4X184Xi8uu9C88cXGje4r
+	 9fjIunaqVnP8GWiJc+KkNDZtpig8X3bKz+idUSFegX5VeghzQk12m65LzSExZApjb5p9N
+	 KRXuUEAKPT3YNc/FJeKYFZzXZy/TR3B6ELlMstxf9cznBsr77uuWtHhqPExcd7DYjlpCw
+	 0PjBJnpwMmx1CEtRaz2iSE1JhPGlqnMdl/wJiHGJvx3VthoL+W0Sd+jkmD4t6sKQD8Duj
+	 ELPKXwN+8HQNkwLoHixJsW4vVZMeuMS0Pjj9foP9F2lFJ/N+D2MRkX4VErhoLif2I8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575627;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=StN716k6cKFn9oV5SHuU8JE085U5v6qAJvhj9ztclpw=;
-	b=YTaxVg1eGdG81ImpM690JQbViQkQTvqI7h+DGHs7Pq7XQ8zctflJIdrtx7ow147WGiqM
-	 ZtbieN/hTZYWAeGwIjhMPYEifajRbLZPUkEiBrmiVaFibGp/ksaUdTEUvq08j0h121ipG
-	 job88urpLnUL5KKMmrgjTI6stKIjDca6NrUEG4MwTjRD7GnNLmhkgxWyH6MGErvNVZskR
-	 xmiTunWTHdCSu98Xs7WSiQcvtf8qcN5UMR8fRCFXLhoDzO5YdXYhqWefFii1FLv/AhjZd
-	 LZPcoauCc4crmQNfw9oB9vtwVQ6BKtRTs3feZXjkV0FD72U/oYQYL7QjHHLc72v2r4w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J+Qj451c9MFjg0O0O7HiuznxkqXnhjcI0/ofxmvniZs=;
+	b=XodoaJ9J46fUeE58KavMR/mWXzW/AWlNTwHpEUY3b23Qg4rEZvmr8LTcvfd/yUMVIwaQ
+	 wGMG0uMd8w2H6Gvenlcb6aULyexFJ4m3n19Us3wA6W85xc7iDOSr9iKl45boiIyrOATGD
+	 YFlzQkNBS+6eLoJrUh2h4ajMVELnssmuzsfr7aJF9N086xek+IVOmGSr13wdPNhjBg46C
+	 ipzbPjg9WO8Ju/cDXQNqqC+pMhN9fzqQlYhDoRKfUQl0OGIKlGQ21ADHpg0JmFyWuow58
+	 cEQBDuKMdgKipNXxV1Qs2CDfrdoHn79b3FINMLanu9YD6FhugE+iMCWS0gxWeZi9A4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRaguBCI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8sZr4z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DAD606A32D;
-	Fri, 18 Dec 2026 00:59:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C262606A331;
+	Fri, 18 Dec 2026 06:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRaguBCI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF511F000D9;
-	Fri, 18 Dec 2026 00:59:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8sZr4z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8511F000D9;
+	Fri, 18 Dec 2026 06:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555592;
-	bh=StN716k6cKFn9oV5SHuU8JE085U5v6qAJvhj9ztclpw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eRaguBCIwO7YRPyh9ZgFFdPS5p1SOnGXige96kUQtIJgQhNS+WG20RbZ72MdDttwD
-	 9SrspOCDXAMRN0vp1v7+IPsy853ZVFqqijl7DrOzg6UQz0T469xfm6m/ZcvToGT0zN
-	 YnoeR3seN4Kptfc3HUynJ6nN//4mx7QaM2iFzMXXOEznqJjIvxyiR4T6ThmbP5kXnn
-	 DJnRBTvKIz1rX0zNv2OjBrisA/Y+u7TRN5AZQFcfC9qsUQCeFDScdrmybg22Uqg9Cw
-	 RyBrl0YG/NJVlA44nNz/6guhA+LG+HLsM8T0SFjnG9OWream1ATMKtOIUjrrtGTUZ/
-	 E9ae15L8KKLdA==
-Date: Thu, 17 Dec 2026 16:59:51 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, hidayath@linux.ibm.com, pasic@linux.ibm.com,
- horms@kernel.org, tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
- netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next] net/smc: validate smc_diag_req length before
- reading diag_ext
-Message-ID: <20261217165951.3da812f7@kernel.org>
-In-Reply-To: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
-References: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
+	s=k20260515; t=1797575626;
+	bh=J+Qj451c9MFjg0O0O7HiuznxkqXnhjcI0/ofxmvniZs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jf8sZr4zoOBOj0z8uviVOldjq633X8cJkBytq0kgtvtkuBR+euXyZm2oe6yotfujT
+	 3CR00m4BPxXYlo5fqtmoVoG8Cvymp2Gm44525aEolG0rX8H1nSJCeSx2NPc6dH+kFn
+	 UU8D1rxm9CBv0w0OUL8i9gF7V9e97zbhGapXaZ4p0nAedmE9Z0uB4rmZNjlZfAD/GP
+	 fNh8ew5FeD0m/EUoBCkJWIwx5nr4a8QGn1EJ4aotzT3gIErF8C9FahMriIOYFpgbFz
+	 u7tptQNE+0FtQX+CRQrv5qXNhlYSvrzlGyWc/W5qRDzxWlzwHFZL/I50wD2PjFRLlg
+	 fxjpdQuWy3GxA==
+Date: Fri, 18 Dec 2026 07:33:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Sven Schnelle <svens@linux.ibm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Hendrik Brueckner <brueckner@linux.ibm.com>, 
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] dt-bindings: firmware: ibm,sfa: add yaml
+ documentation
+Message-ID: <20261218-sweet-intrepid-millipede-fcc8ad@quoll>
+References: <20261214204250.1165227-1-svens@linux.ibm.com>
+ <20261214204250.1165227-3-svens@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,33 +65,77 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214204250.1165227-3-svens@linux.ibm.com>
 
-On Fri, 20 Nov 2026 12:37:08 +0100 Mahanta Jambigi wrote:
-> __sock_diag_cmd() only validates nlmsg_len against sizeof(struct
-> sock_diag_req) (2 bytes). smc_diag_handler_dump() schedules a dump
-> without a further check, so the dump path reads diag_ext at offset 3 of
-> struct smc_diag_req from uninitialised skb tailroom. Add the missing
-> nlmsg_len guard, matching every other sock_diag handler.
+On Mon, Dec 14, 2026 at 09:42:45PM +0100, Sven Schnelle wrote:
+> ARM guests on s390 provide a memory region which can be used to
+> perform cryptographic/compression acceleration. Add the yaml file
+> describing ibm,sfa. Also add the file to MAINTAINERS.
 > 
-> Fixes: f16a7dd5cf27 ("smc: netlink interface for SMC sockets")
-> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+
+A nit, subject: drop second/last, redundant "YAML documentation". The
+"dt-bindings" prefix is already stating that these are
+bindings/YAML/docs.
+See also:
+https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 > ---
->  net/smc/smc_diag.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  .../devicetree/bindings/firmware/ibm,sfa.yaml | 37 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 +++
+>  2 files changed, 43 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
 > 
-> diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
-> index 15485a08d9a0..ed578279dcd0 100644
-> --- a/net/smc/smc_diag.c
-> +++ b/net/smc/smc_diag.c
-> @@ -245,6 +245,9 @@ static int smc_diag_handler_dump(struct sk_buff *skb, struct nlmsghdr *h)
->  {
->  	struct net *net = sock_net(skb->sk);
-> 
-> +	if (nlmsg_len(h) < sizeof(struct smc_diag_req))
-> +		return -EINVAL;
+> diff --git a/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+> new file mode 100644
+> index 000000000000..9acb334496a8
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+> @@ -0,0 +1,37 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/firmware/ibm,sfa.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IBM Platform acceleration for ARM guests
+> +
+> +description:
+> +  A memory region available on s390 in ARM guests used to perform hardware
+> +  acceleration functions.
 
-Apologies for a (very) late review but I think it'd be more idiomatic
-to switch the code which actually accesses the data from nlmsg_data()
-to nlmsg_payload() ?
+Memory region as reserved memory? Then location should be
+reserved-memory dir.
+
+> +
+> +maintainers:
+> +  - Sven Schnelle <svens@linux.ibm.com>
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - ibm,sfa-v1.0-cpacf
+> +      - ibm,sfa-v1.0-dfltcc
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    accelerator@0 {
+> +        compatible = "ibm,sfa-v1.0-cpacf";
+> +        reg = <0x0 0x10000>;
+
+Odd address at 0.
+
+Best regards,
+Krzysztof
+
