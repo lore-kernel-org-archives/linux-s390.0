@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623049;
-	b=roiV4V9iqbhC/HCAqlvJdOiulg1vMo2Cxsb9Mmvo/FakeNWVDGPWwwlC/Ongwfrb8RJe
-	 3T5aBTpGn0z0y77o0v9nBdp8OGd0++2aImt0fQrMF9LsaZ/LhylrVoJDo9VjXyyB60cJU
-	 HdWsQ8q1g8mwPwAmu/fW3eq3Z4UUOW5mD2bnDnOWwO3EhbTTMdZMYqKTP/YooN7VVSZvf
-	 Pfg7Hh9FvJ7G0HFr4HG64Pu6++p1i6hPONyBA20PA5tZ73twWTs8za325ambHM2UP8ObJ
-	 URP4Q9tqEEJC04PWv6BfQhQCD3LNANd3k59D1tLVJMu8xgDCy8MAN+HC5CwUVeHyFEQ==
+	t=1797623137;
+	b=31pmywVyzbBOXwisdkdcDNkyGpjwcvYfrZJSIY6DKmBoDuHLZgwVWMSRZKGm7kJGNogu
+	 sqUpdWs7TXLFrPLaA9kMk4ikOGTiiuAPfpTuIFUMfb2MvoDbmoNqiIA5W+MYLMBHvNAp5
+	 TG4M+LepdfQSdvQxWrsrcB2UMurJNeH0qwDyxaohNjnYNe/6uJ0jVV0x2J0SdfQLuqm2p
+	 zolE45YxoscRPyySHksJ66Vv5FO8uFjBIsfIJocR7xEV4k+vvUrtnk4/M1czIk6KRxl4n
+	 RtG6Gr9rHy9U3Lzo7MdNBmZ/7FgmMXGdaVUDpMN2GfVC1OZOpmpiChqpKkNp8Tql0Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623137;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
-	b=qEcecuhmyaB4cYUdQo8PYbEXTBMujYmxDTSU1aYpaUCb33Xw0bc8aGRzXD0Tem89SE1H
-	 w49CQ5gH50dxSlH6vfsL4aNIegdCaOkR4ZgB9q8jXdSgv8WNLtlwbzcpuLgFkeT/dpczY
-	 VByBlHmL6skRwIa8Ay0N8e32SN4T/iIRzyz0PUAeidCZV6Y+LH8/CND0IxeXH3hZhZReu
-	 NxraTLkeYHvU4vdXNhBP396nyPzIERcl4RdZShOSqQrn+av3VBPpkJ7uJ1N9m8DSVj7dp
-	 ywzEHI4Fw5ZMZEDWkDRrMgVaccX1CygMt76AgpxbtwrOMgfpSjrj9nu/sJN1GpTO2dw==
+	bh=s/HOhkdx8DdV5OaEBwmwLoswH0raZPQH8iCHWaGzx+Q=;
+	b=oqr3AH1Zvytt8bm9pAM8zgBzoGitE381eU++v2PAf1XPCqV1gqDl3ZRzbmO2b/IoRAsJ
+	 daEffFlu1Rllm7iLTNMWT0gv6YSXdWQ9Q1qbadzagJLnbjqK0gYyBPm70bQdGun7gEKaN
+	 W/BQWKoo/CxouniB8883Nk1133sCwgmClMKD5iJRTrL7BatA9DgNwIRNEdo8WaCqej4RW
+	 dqCX9FkQmDQqcaeApB0JhP9EmnJqIIqS8IDWRMI51dBuE75U1nqiVelyVpGf+0rBcQe+9
+	 kmDsUokbKV5oc7jdKcRbk3UPPMTVkFwkToDhsxwy+aLuHXGBX4T0rAtgWNqWScE4Ygg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ+rXx3x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE99606A32D;
-	Fri, 18 Dec 2026 19:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677B3606A338;
+	Fri, 18 Dec 2026 19:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B911F000D9;
-	Fri, 18 Dec 2026 19:44:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ+rXx3x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182601F000DA;
+	Fri, 18 Dec 2026 19:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623048;
-	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
+	s=k20260515; t=1797623137;
+	bh=s/HOhkdx8DdV5OaEBwmwLoswH0raZPQH8iCHWaGzx+Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FDTOBz0q3H+KOTnids7XAtzx0iOy9szS09SL4ydNilz0dgeK2pFkBH95pOdbGpU0y
-	 /DipfzywYjRCpJ2mB0p2AbBBsFMu912tvVXAOU3wuW6zV/Xb0cBAAaX8Wzuf/Gv4Ni
-	 lel1E+cugbeh5ULi3Y64VXRpdmA2JVmO1HT3T+SkSUpGwHBGa6I1DIc4XsxowOFXyR
-	 tseVOOZ6rZUoQS7gQ3KufYydclIli0nRuIPXwmkUDWQ5QNbEAATCROSPhhfSDppON9
-	 xDTZWAH3Zftr4NVd8eCLx2NgwREDC9tB7fnR54jn49xzCEuVTChXBvRvIeh6NIP/zt
-	 w8HHV1ZsamCyQ==
-Message-ID: <sashiko-outbox-278566@kernel.org>
+	b=GZ+rXx3xZiP2bLaX2nk0uWxvFdnmGQH66Jmxetm5HSy2trLXf8vKs5nVH8f8Mr6hU
+	 CIRtSEE7tOZtjtkmwrPwpk69duEL/nDurz8UW6M2cRNRbBwE0AXNtEBpnj6Ker98iE
+	 F9daQi6OAH9CjVjRP3G3U74p4XJpOAXRkCy/oxF1Tuhj3weG3KAasyYeO+H6LbRTIR
+	 HS9aTdUqNVRX1Xbrl+P/guyAS0h1/6UKCZi8D28MivcQWFWvZCxpg3/4h9e40x3puP
+	 PV80o34oqqnwVMbi+/uTW1Rmku8a08IAnEg+xMc9RknpboW+XgLEXSxJMGM7CKPNce
+	 7WNJ05+pgjfTA==
+Message-ID: <sashiko-outbox-278570@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits
- for space
+Subject: Re: [PATCH RFC 10/83] net/smc: don't take the socket lock when a
+ pipe buffer is released
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -68,69 +68,209 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:44:07 +0000
+Date: Fri, 18 Dec 2026 19:45:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pipe: pipe_fill_slots() still exhausts free slots and starves
-  space_waiters
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] net/smc: deferred splice_work breaks SIOCATMARK and OOB skip
+  after splice()
+- [Medium] net/smc: smc_rx_splice_work() can block smc_close_wq workers
+  on lock_sock()
+- [Medium] net/smc: deferred splice_pending decrement defeats RMB reuse
+  on close
+- [Medium] net/smc: undrained splice_bufs in smc_rx_recvmsg() causes
+  poll spin and stalls
+- [Low] net/smc: smc_rx_consume_spliced() sends redundant CDC updates
+  per buffer
 --
 
-commit 61bb643389cadd83baa8624be997b7de8e217f33
+commit a5a523c1fb4d90ee4e2c7e8f0f3d3c6adf2c0a6c
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: leave a slot for each task that waits for space
+net/smc: don't take the socket lock when a pipe buffer is released
 
-This commit tracks tasks sleeping for pipe space in pipe->space_waiters
-and changes pipe_reserve() via pipe_fill_slots() to leave up to half of
-the free slots for those waiters.
+This commit removes lock_sock() from smc_rx_pipe_buf_release() by queuing
+released pipe buffers onto a lockless list in struct smc_connection and
+scheduling smc_rx_splice_work() on smc_close_wq to update the consumer
+cursor and conn->splice_pending.
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index cc459c682aa6f..8f2702de11c01 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-> @@ -336,10 +336,25 @@ static unsigned int __pipe_reserve(struct pipe_inod=
-e_info *pipe, unsigned int nr
->  	return nr;
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 788535872fb2a..113240df96dcd 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+
+[ ... ]
+
+> @@ -143,8 +144,9 @@ static bool smc_rx_consume_spliced(struct smc_sock *s=
+mc)
 >  }
 > =20
+>  /* The connection is freed and nothing is given back to the peer anymore=
+. What
+> - * the pipes have released is freed here, the rest when they release it.=
+ A
+> - * connection that has spliced anything is freed with the socket lock he=
+ld.
+> + * smc_rx_splice_work() has seen released is freed here, the rest when i=
+t gets
+> + * to it. A connection that has spliced anything is freed with the socke=
+t lock
+> + * held.
+>   */
+>  void smc_rx_forget_spliced(struct smc_connection *conn)
+
+[Severity: Medium]
+Can deferring the conn->splice_pending decrement to smc_rx_splice_work()
+defeat RMB reuse on close?
+
+When an application reads the pipe and immediately calls close() on the SMC
+socket, smc_close_wq (a normal-priority WQ_PERCPU workqueue) has usually not
+run smc_rx_splice_work() yet.  smc_conn_free() calls smc_rx_forget_spliced()
+under lock_sock(sk), which does not drain conn->splice_bufs or update
+conn->splice_pending.
+
+Right afterward, smc_buf_unuse() checks !atomic_read(&conn->splice_pending),
+sees it non-zero even though all pipe page references are already dropped,
+and takes smc_buf_discard() instead of returning the RMB to the reuse pool.
+
+That acquires down_write(&lgr->rmbs_lock) across the link group and
+unregisters and frees the RMB.  Draining conn->splice_bufs in
+smc_rx_forget_spliced() would preserve reuse.
+
+[ ... ]
+
+> @@ -162,31 +164,66 @@ void smc_rx_forget_spliced(struct smc_connection *c=
+onn)
+>  	}
+>  }
+> =20
+> -static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
+> -				    struct pipe_buffer *buf)
 > +/*
-> + * Returns how many of the free slots of @pipe, which is locked, a fill =
-may
-> + * take. We leave a slot for each task that sleeps for space, up to half=
- of
-> + * them.
+> + * The pipe is done with the spliced data on conn->splice_bufs. Update t=
+he
+> + * consumer cursor so that the peer can reuse the space. That needs the =
+socket
+> + * lock which smc_rx_pipe_buf_release() can't take.
 > + */
-> +static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
-> +{
-> +	unsigned int free =3D pipe_free_slots(pipe);
-> +	unsigned int sleepers =3D pipe->space_waiters;
-> +
-> +	if (unlikely(sleepers))
-> +		free -=3D min(sleepers, free / 2);
-> +	return free;
-> +}
-> +
->  /* Reserve up to @nr free slots of @pipe, which is locked. */
->  unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
+> +static void smc_rx_splice_work(struct work_struct *work)
 >  {
-> -	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
-> +	return __pipe_reserve(pipe, min(nr, pipe_fill_slots(pipe)));
+> -	struct smc_spd_priv *priv =3D (struct smc_spd_priv *)buf->private;
+> -	struct smc_connection *conn =3D &priv->smc->conn;
+> -	struct smc_sock *smc =3D priv->smc;
+> +	struct smc_connection *conn =3D container_of(work, struct smc_connectio=
+n,
+> +						   splice_work);
+> +	struct smc_sock *smc =3D container_of(conn, struct smc_sock, conn);
+> +	struct smc_spd_priv *priv, *next;
+>  	struct sock *sk =3D &smc->sk;
+> -	bool wake;
+> +	struct llist_node *bufs;
+> +	unsigned int nr =3D 0;
+> +	bool wake =3D false;
+> =20
+> -	lock_sock(sk);
+> -	if (conn->freed) {
+> -		/* Nothing goes back to the peer anymore so drop the entry. */
+> -		list_del_init(&priv->list);
+> -		release_sock(sk);
+> -		kfree(priv);
+> +	bufs =3D llist_del_all(&conn->splice_bufs);
+> +	if (!bufs)
+>  		goto out;
+> +
+> +	lock_sock(sk);
+
+[Severity: Medium]
+Can an unprivileged user starve smc_close_wq on a CPU by blocking
+smc_rx_splice_work() on lock_sock(sk)?
+
+smc_close_wq is a single global WQ_PERCPU workqueue with WQ_DFL_ACTIVE
+(1024) workers per CPU shared across all users and network namespaces.  A
+user can hold lock_sock(sk) across a blocking page fault in
+smc_tx_sendmsg() (via memcpy_from_msg(), e.g. with FUSE or userfaultfd) on
+1024 spliced sockets and release their pipe buffers on the same CPU.
+
+That pins all 1024 kworkers in smc_rx_splice_work() and stalls splice_work,
+close_work, and abort_work for every other SMC user on that CPU.
+
+> +	llist_for_each_entry_safe(priv, next, bufs, node) {
+> +		nr++;
+> +		if (conn->freed) {
+> +			/* Nothing goes back anymore so drop the entry. */
+> +			list_del_init(&priv->list);
+> +			kfree(priv);
+> +		} else {
+> +			priv->released =3D true;
+> +		}
+>  	}
+> -	priv->released =3D true;
+> -	wake =3D smc_rx_consume_spliced(smc);
+> +	if (!conn->freed)
+> +		wake =3D smc_rx_consume_spliced(smc);
+
+[Severity: Low]
+Does smc_rx_consume_spliced() still send a CDC update per buffer instead of
+coalescing the batch?
+
+smc_rx_consume_spliced() calls smc_rx_update_cons() ->
+smc_tx_consumer_update() on every entry in conn->splice_list.  Draining a
+multi-buffer batch can cross conn->rmbe_update_limit repeatedly and post
+multiple RDMA/ISM CDC messages under one lock_sock(sk) hold.
+
+This also contradicts the commit message's claim that the cursor is updated
+for all released buffers at once.  Advancing the cursor across the batch
+and calling smc_tx_consumer_update() once after the loop would coalesce it.
+
+[ ... ]
+
+> +static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
+> +				    struct pipe_buffer *buf)
+> +{
+> +	struct smc_spd_priv *priv =3D (struct smc_spd_priv *)buf->private;
+> +	struct smc_connection *conn =3D &priv->smc->conn;
+> +	struct sock *sk =3D &priv->smc->sk;
+> +
+>  	put_page(buf->page);
+> -	sock_put(sk);
+> +	sock_hold(sk); /* sock_put in splice_work */
+> +	llist_add(&priv->node, &conn->splice_bufs);
+> +	if (!queue_work(smc_close_wq, &conn->splice_work))
+> +		sock_put(sk);
 >  }
 
 [Severity: Medium]
-Can pipe_fill_slots() still exhaust all free slots and starve tasks in
-pipe->space_waiters?
+Does deferring conn->local_tx_ctrl.cons updates to smc_rx_splice_work()
+break OOB skipping and SIOCATMARK after splice()?
 
-When free is 1, free / 2 truncates to 0, so pipe_fill_slots() returns 1
-and pipe_reserve() lowers pipe->max_usage to leave 0 free slots.  When a
-reader drains a full pipe one page at a time, a looping splice() can take
-that sole slot before a woken writer relocks, sending it back to sleep.
+In non-inline OOB mode, if splice(N) -> read(pipe, N) -> splice(M) runs
+before smc_rx_splice_work() executes, smc_rx_recvmsg() computes the next
+offset as local_tx_ctrl.cons + splice_pending without skipping the urgent
+byte at offset N.
 
-Concurrent pipe_reserve() calls also drive free to 1 and then 0 on any
-pipe size, because each call lowers pipe->max_usage and the next
-recomputes free / 2 against only the remaining free slots.
+The urgent byte is then spliced into the regular stream, and when
+smc_rx_splice_work() later skips it and advances by M, the trailing regular
+byte at N + M is silently dropped.
+
+In SO_OOBINLINE mode, smc_ioctl() for SIOCATMARK likewise reads the stale
+conn->local_tx_ctrl.cons under lock_sock(sk) and returns 0 instead of 1
+after the pipe is drained.  Draining conn->splice_bufs under lock_sock(sk)
+in smc_rx_recvmsg() and smc_ioctl() would prevent both regressions.
+
+[Severity: Medium]
+Can leaving conn->splice_bufs undrained in smc_rx_recvmsg() cause
+poll()/recv() busy-spins and extra scheduling stalls?
+
+smc_poll() reports EPOLLIN whenever conn->bytes_to_rcv is non-zero,
+regardless of conn->splice_pending.  After draining a pipe, a task using
+poll() and non-blocking recv() spins in EPOLLIN -> -EAGAIN on the same CPU
+until the normal-priority WQ_PERCPU smc_close_wq worker preempts it.
+
+Blocking recv() also sleeps in smc_rx_wait_splice() instead of consuming
+released buffers in place, and single-threaded splice() loops delay peer
+cursor updates until preemption.  Draining conn->splice_bufs under
+lock_sock(sk) in smc_rx_recvmsg() avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D30
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D10
