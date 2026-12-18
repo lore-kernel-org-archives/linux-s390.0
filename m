@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624432;
-	b=BjhdrNMXyXWq6GnsjAsXo7WXjgdqcsHQT6E9ZxzqVw/x0oQ6yEGjkju01W4qNH7dWXx6
-	 0T5P1OHAFDiL/010BGO5wppc5zsWboHbtwZjt+EXIl1NSwdsqRXv3Jz+ZWSgpnGjuQeK7
-	 xITFXUwFkZf9zjDCcTaXAcy5FAm2yNO6oo73RemZWTUogmEL13knruU6k3vh8D8tspHci
-	 hxFTYK8FiV7mW+HYRi6asE0R0ppEHGByNX2k96scGhSVTuS4az+G83pYgzRJyiR4z/XvG
-	 R35iqhqUeBJhvtADcYKtyWquy1Hx3LYO/j17B8h06xzQ3OkbJPWvoghNsENueZrs8hA==
+	t=1797624448;
+	b=MoVkjOe6FTE9H6ec5JQ+pSkd2VcIRSGnP3/AIiqmvj+kS77R+pVvYUavSoi4X4v/D9jD
+	 DhP4KChzADboSXwvnF7zLGRZIaAFs+JaA06Nf34lDFCbhvn/h33mBUWBbV75rbUP6+1u8
+	 k3pVgxoSS3GUn8rMwJQYlAhRd+A72ykCgl6lygAIXR1Zu9+PU6YqxPEUfbGekWWeFZ1xb
+	 ag7IRqW3DXSrWJ1K3iDOoSMch8nRKhRLa+dX9CH6pFOq551Nj7e7Tnq4NsoXYDkD1e1AU
+	 ALbvW3db0l9fDiHGDZQSy+XMAVIxVvNJuKZfe6yaUW2fPHu5+/dX/74wWb6tgePG8bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624448;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
-	b=QtSprWQYje064REW3us8c6qABk5NrL5gvY8tBA1bVocqjvVjR4klaghmRwiFcAc2k103
-	 4FLuDzdbQaN7KF/OcomTcHA8USZri7sio42et9YbLEfAZdujV/3p6447qw1xYoT3K4ADv
-	 MiL0UCm/aYoLlWDdhgHWfLf1oFaFoGrT8falsIdEFcAG8p8q/+U2bEzKqPbekoFMlTZRc
-	 QsA3sQHVXper7ADLRrVxxuJU+kBl6bD6FIJyhol0W13UpXnixjTdfHN8ll/lorsa26oJR
-	 1OlDwFmpOcNdwUpasB6IJO0CUaTRfwaW9wrt5b/shYWgYMLTMXoedcsc3+jBj9u7iKQ==
+	bh=glkpRwCLSXMBPFj9qOcHjJz3WmNQHAlcpPuIf6iKFj4=;
+	b=aMGJdKJXg1b2dfz23fTzzYe85bBr0XCbSNnVxMZP/4q//XGUUV8wpzVTx5d01DGDkv+t
+	 02a8QjVFM6NwlIDk//Kzvb0jLYcwC0IeSsqGEepMW0f4LV7t7VWAcTg9uM3TiPRZNwHnQ
+	 1WMs03eQ9ttLCILforUv2wBRNsBmt9fQcoIYgrTUCP9NJApNtXsKFa4EiSQW2XwKlo9/K
+	 5DhV3d9RuGkdqwkbZ2vUXBTF/Y7kPxllQLS1J3yqjKnB3ig9xAv+fW89QsfeXINJUrGpX
+	 TeXhJZE8s6vi/HV8Li/9L5qx8RW22RjwtKt0e3DX0ljwaUhfIyzTgxWK4G305LP3psw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lurafdLm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJBXfD75;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599FE606A336;
-	Fri, 18 Dec 2026 20:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5140E606A32D;
+	Fri, 18 Dec 2026 20:07:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lurafdLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A5E1F000D9;
-	Fri, 18 Dec 2026 20:07:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJBXfD75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F81F000D9;
+	Fri, 18 Dec 2026 20:07:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624431;
-	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
+	s=k20260515; t=1797624448;
+	bh=glkpRwCLSXMBPFj9qOcHjJz3WmNQHAlcpPuIf6iKFj4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lurafdLmossnZbv0y7nQA+agTCisYjYd0wLqxcVeR3FL758ll35pjJVZ0R7Ka8weA
-	 b1k3GUko9awBpbyN5jmRyCK8mKpNYaDsLi/3GIn99enQP27VTu8yeNKyL/brzk084R
-	 1cYx5ZqF34sbikT3IkAXu0VVmiGW0GM/kL+wBpQX7fDMD0+PwRfYXXqnSUZ3wwzl+z
-	 tdpB7TiGNjFDPyncMk6oBNnZbq9fJqI11CC2o9x8e5iFyTJr6KOobhB8bKkSZdcFS1
-	 9NaCaDeslYQo4OsC0n72aOAKFrg3XNJRfyYVClG2+hIPe6ISXiC04dslX9b9wEc7eu
-	 v8DF/Pq9HY2DA==
-Message-ID: <sashiko-outbox-278616@kernel.org>
+	b=EJBXfD753xm05hPkahKDhj/OkOOpM5JSJFMqALbCNGgB5PFsKAdLIY11yfJNKadkx
+	 H7vfIRX+holu41oZmrbbKlOy6Mmh4cwo7DppipJlnx2Mz4A0Z/W6BHkc2KPDjtozdg
+	 oGhz/KuH0B8l4GMxL7ok0ZVkQ1wFB6opcvmoRKJ48Fxup0SRlAfhGaY7/irb6Ez2xy
+	 XCGkRnLFwf+F8RKS2T3WdOMZkip9+ypJLJDpWQLxpBGxj/YJWADA3jO2x3A/hjuGd7
+	 iHIpGo4wFYST+ORU4qvkHdHzsRiUQeeLttrjetB0JyFWu33eNQgdql0yn75Bxfh1ep
+	 UBNDcrkMl5J5g==
+Message-ID: <sashiko-outbox-278617@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 80/83] selftests/pipe: test the limits on the pipes
- of a user
+Subject: Re: [PATCH RFC 73/83] selftests/splice: test splice() from a socket
+ into a pipe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-73-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-73-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -68,190 +68,219 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:07:10 +0000
+Date: Fri, 18 Dec 2026 20:07:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] selftests/pipe: hardcoded PIPE_PAGES ignores fs.pipe-max-size
-  clamping
-- [Medium] selftests/pipe: child-side FIXTURE_TEARDOWN leaves global
-  sysctls altered
-- [Medium] selftests/pipe: predictable /tmp opens as root allow
-  symlink/fchmod clobber
-- [Low] selftests/pipe: hardcoded TEST_UID 54321 assumes zero existing
-  host pipes
-- [Low] selftests/pipe: missing fchmod() on self->in fails under
-  restrictive umask
-- [Low] selftests/pipe: FIXTURE_SETUP(limits) misses sysctl write and
-  UID checks
-- [Low] selftests/pipe: write_limit() and getpagesize() duplicate
-  pipe_util.h
-- [Low] selftests/pipe: FIXTURE_SETUP(limits) leaks /tmp files on
-  assertion failure
+- [Medium] selftests/splice: SMC UEID leaked globally on setup skip,
+  fail, or timeout
+- [Low] selftests/splice: assert instead of SKIP on pipe size or socket
+  family limits
+- [Low] selftests/splice: KCM lower TCP fd self->aux left open in
+  close_* tests
+- [Low] selftests/splice: rcvtimeo_second_reader() accepts spurious 0
+  return
+- [Low] selftests/splice: leaked fds and mmap on error paths in test
+  helpers
+- [Low] selftests/splice: orphaned child blocked in splice() on
+  reader_leaves() fail
+- [Low] selftests/splice: send_often() stalls 16-18s in
+  rcvtimeo_second_reader
+- [Low] selftests/splice: unaligned netlink reply buffer in smc_ueid()
 --
 
-commit f0c3786d38f93d6c1a1600f31b1216a0780c1f73
+commit ae5d297e9d729783e7120f3c4ab2fcc4f691c2d8
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test the limits on the pipes of a user
+selftests/splice: test splice() from a socket into a pipe
 
-This commit adds the pipe_user_limits selftest to verify that a task's
-internal splice pipe is not charged against fs.pipe-user-pages-hard or
-fs.pipe-user-pages-soft when splicing or calling sendfile() as an
-unprivileged user.
+This commit adds a kselftest covering splice() and sendfile() from sockets
+into pipes across Unix, TCP, UDP, MPTCP, SMC, TLS, and KCM sockets, along
+with shared task-waiting helpers in pipe_util.h.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_user_limits.c b/tools/test=
-ing/selftests/pipe/pipe_user_limits.c
+> diff --git a/tools/testing/selftests/splice/splice_socket.c b/tools/testi=
+ng/selftests/splice/splice_socket.c
 > new file mode 100644
-> index 0000000000000..a05763e24f9b6
+> index 0000000000000..200f0d2a5fe23
 > --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_user_limits.c
-> @@ -0,0 +1,257 @@
+> +++ b/tools/testing/selftests/splice/splice_socket.c
+> @@ -0,0 +1,1576 @@
 
 [ ... ]
 
-> +/* A user that has no pipes. */
-> +#define TEST_UID	54321
+> +	sv[1] =3D socket(family, type, proto);
+> +	if (sv[1] < 0 || connect(sv[1], (struct sockaddr *)&addr, sizeof(addr)))
+> +		goto err;
+> +	sv[0] =3D accept(ls, NULL, NULL);
+> +	if (sv[0] < 0)
+> +		goto err;
+> +	close(ls);
+> +	return 0;
+> +err:
+> +	len =3D errno;
+> +	close(ls);
+> +	return -len;
+> +}
 
 [Severity: Low]
-Can this fail spuriously if UID 54321 already holds open pipes on the host?
+Does inet_pair() leak sv[1] if connect() or accept() fails?  The err path
+only closes ls.
 
-All three tests assume user->pipe_bufs starts at zero for TEST_UID, so any
-existing pipe owned by UID 54321 causes pipe() to fail with ENFILE in the
-hard-limit tests or breaks the F_GETPIPE_SZ assertions in soft_budget().
-Selecting an unused UID at runtime or checking for a zero baseline would
-avoid depending on an undocumented hardcoded UID.
-
-> +#define FILE_SIZE	100
-> +/* A pipe has 16 buffers, or 2 once its user is above the soft limit. */
-> +#define PIPE_PAGES	16
-> +#define PIPE_MIN_PAGES	2
-
-[Severity: Medium]
-Does hardcoding PIPE_PAGES to 16 break when fs.pipe-max-size clamps
-unprivileged pipes below 16 pages?
-
-In fs/pipe.c:__alloc_pipe_info(), unprivileged pipes are clamped to
-pipe_max_size >> PAGE_SHIFT.  Because pipe_max_size defaults to 1 MiB
-regardless of page size, a CONFIG_PAGE_SIZE_256KB kernel clamps default
-pipes to 4 pages even with default sysctls (and the same happens on any
-architecture if fs.pipe-max-size is lowered).
-
-When pipes get fewer than 16 pages, hard_into_pipe() and soft_budget()
-fail, while hard_into_pipe_twice() and hard_between_files() leave headroom
-under the 16-page limit and can pass silently.  Deriving the effective
-default pipe page count from fs.pipe-max-size (or an initial unprivileged
-pipe's F_GETPIPE_SZ) and skipping if it cannot be distinguished from
-PIPE_MIN_PAGES would avoid this.
+The same pattern appears in tls_pair(), kcm_pair(), and stalled_page(),
+which return early without closing already-opened socket, bpf, or
+userfaultfd descriptors or unmapping the page.
 
 [ ... ]
 
-> +static int write_limit(const char *path, const char *val)
+> +static int smc_ueid(bool add)
 > +{
-> +	ssize_t n;
-> +	int fd;
-> +
-> +	fd =3D open(path, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +	n =3D write(fd, val, strlen(val));
-> +	close(fd);
-> +	return n =3D=3D (ssize_t)strlen(val) ? 0 : -1;
-> +}
+> +	char eid[SMC_MAX_EID_LEN + 1], reply[4096];
 
 [Severity: Low]
-Could this test include pipe_util.h and reuse write_file() instead of
-duplicating it as write_limit()?  The same header also provides page_size
-initialized via sysconf(_SC_PAGESIZE), which soft_budget() could use in
-place of getpagesize().
+Can reply be unaligned when genl_talk() and smc_ueid() cast it to
+struct nlmsghdr, struct nlmsgerr, struct nlattr, and __u16 pointers?
+
+reply is a 1-byte-aligned char array placed next to the 33-byte eid array.
+FIXTURE_SETUP(sock) calls smc_ueid(true) for the smc_native variant on
+every architecture, so strict-alignment targets can hit SIGBUS or UBSan
+alignment errors.  Aligning reply with NLMSG_ALIGNTO or using a union with
+struct nlmsghdr avoids this.
 
 [ ... ]
 
-> +FIXTURE_SETUP(limits)
-> +{
-> +	char data[FILE_SIZE];
-> +	int fd;
+> +	if (variant->smc_native)
+> +		self->ueid_added =3D !smc_ueid(true);
 > +
-> +	if (geteuid())
-> +		SKIP(return, "needs root");
-> +	if (read_limit(HARD_LIMIT, self->hard, sizeof(self->hard)) ||
-> +	    read_limit(SOFT_LIMIT, self->soft, sizeof(self->soft)))
-> +		SKIP(return, "no pipe-user-pages limits");
-> +	self->saved =3D true;
-
-[Severity: Low]
-Should FIXTURE_SETUP(limits) also check write access to the sysctls and
-whether switching to TEST_UID works?
-
-Both pipe-user-pages sysctls are mode 0644, so inside a container with
-read-only /proc/sys or an unprivileged user namespace where geteuid() is 0,
-read_limit() succeeds and the tests later fail on write_limit() with EACCES
-or EROFS instead of skipping.  Similarly, if TEST_UID is unmapped or
-setgroups is denied in a user namespace, as_user() exits with 100 and fails
-the test instead of skipping.
-
+> +	ret =3D sock_pair(variant->kind, sv, &self->aux);
+> +	if (ret =3D=3D -EAFNOSUPPORT || ret =3D=3D -EPROTONOSUPPORT || ret =3D=
+=3D -ENOPROTOOPT ||
+> +	    ret =3D=3D -ENOENT || ret =3D=3D -EPERM || ret =3D=3D -EINVAL || re=
+t =3D=3D -ESOCKTNOSUPPORT)
+> +		SKIP(return, "socket type not available: %s", strerror(-ret));
+> +	ASSERT_EQ(ret, 0);
+> +	self->rx =3D sv[0];
+> +	self->tx =3D sv[1];
+> +	ASSERT_EQ(pipe(self->pipe), 0);
+> +	signal(SIGPIPE, SIG_IGN);
 > +
-> +	snprintf(self->in, sizeof(self->in), "/tmp/pipe_user_limits.in.%d", get=
-pid());
-> +	snprintf(self->out, sizeof(self->out), "/tmp/pipe_user_limits.out.%d", =
-getpid());
-> +	memset(data, 'l', sizeof(data));
-> +	fd =3D open(self->in, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-> +	ASSERT_GE(fd, 0);
-> +	ASSERT_EQ(write(fd, data, sizeof(data)), sizeof(data));
-> +	close(fd);
-> +	fd =3D open(self->out, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-> +	ASSERT_GE(fd, 0);
-> +	ASSERT_EQ(fchmod(fd, 0666), 0);
-> +	close(fd);
+> +	if (variant->kind =3D=3D SOCK_KIND_SMC) {
+> +		bool fallback =3D smc_fell_back(self->rx, self->tx);
+> +
+> +		if (variant->smc_native && fallback)
+> +			SKIP(return, "SMC falls back to TCP");
 
 [Severity: Medium]
-Are these predictable /tmp opens as root safe against symlink attacks?
+Does this leak the KSELFTEST user EID in the kernel-global
+smc_clc_eid_table whenever FIXTURE_SETUP(sock) skips or fails?
 
-With upstream's default fs.protected_symlinks =3D 0, a local user can
-pre-create /tmp/pipe_user_limits.out.<pid> as a symlink to a root-owned
-file, causing root to truncate it and make it world-writable via
-fchmod(fd, 0666).  Creating a private directory with mkdtemp() (as the
-sibling pipe selftests do) and avoiding mode 0666, for example by
-fchown()ing self->out to TEST_UID with mode 0600, would close this.
+kselftest_harness.h leaves no_teardown set until setup returns with a zero
+exit_code, so SKIP() (for example when SMC falls back to TCP) or an ASSERT
+failure bypasses FIXTURE_TEARDOWN(sock) and never calls smc_ueid(false).
+A timeout SIGKILL also skips child-side teardown.
 
-[Severity: Low]
-Does self->in also need fchmod(fd, 0644) to work under a restrictive umask?
+Once leaked, the UEID persists after the test exits, breaks later sock.smc
+fallback expectations, and causes subsequent smc_native runs to get -EEXIST
+so self->ueid_added stays false and it is never removed.
 
-Under a umask like 0027 or 0077, open(self->in, ..., 0644) creates a
-root-owned 0640 or 0600 file, so open(in, O_RDONLY) as TEST_UID fails with
-EACCES in all three tests.
+[ ... ]
 
-[Severity: Low]
-Will the /tmp files leak if one of the ASSERT_* checks in
-FIXTURE_SETUP(limits) fails?
-
-kselftest_harness.h keeps no_teardown set until FIXTURE_SETUP returns, so a
-failure on write(), the second open(), or fchmod() aborts without running
-FIXTURE_TEARDOWN(limits), leaving self->in or self->out behind on disk.
-
-> +}
+> +	pid =3D fork();
+> +	ASSERT_GE(pid, 0);
+> +	if (!pid) {
+> +		close(self->pipe[0]);
+> +		_exit(splice(self->rx, NULL, self->pipe[1], NULL, SPLICE_LEN, 0) !=3D =
+sizeof(out));
+> +	}
+> +	ASSERT_EQ(wait_asleep(pid), 0);
 > +
-> +FIXTURE_TEARDOWN(limits)
+> +	/* The close may have to wait for the splice(). The sender doesn't. */
+> +	ASSERT_EQ(pthread_create(&thread, NULL, send_later, (void *)(long)self-=
+>tx), 0);
+
+[Severity: Low]
+Will the forked child stay orphaned and blocked in splice() if
+wait_asleep() or pthread_create() fails?
+
+kselftest_harness.h only kills the test process group on timeout, not on
+SIGABRT assertion failure.  Because the child keeps self->tx open, parent
+exit does not wake its splice().
+
+[ ... ]
+
+> +static void *send_often(void *arg)
 > +{
-> +	if (!self->saved)
-> +		return;
-> +	write_limit(HARD_LIMIT, self->hard);
-> +	write_limit(SOFT_LIMIT, self->soft);
-> +	unlink(self->in);
-> +	unlink(self->out);
+> +	long long end =3D now_ms() + 8 * RCVTIMEO_MS;
+> +	int fd =3D (long)arg;
+> +
+> +	while (now_ms() < end) {
+> +		send(fd, "s", 1, 0);
+> +		usleep(10 * 1000);
+> +	}
+> +	return NULL;
 > +}
 
-[Severity: Medium]
-Should this use FIXTURE_TEARDOWN_PARENT(limits) so host-wide sysctls are
-still restored if the test child dies from a signal?
+[ ... ]
 
-With FIXTURE_TEARDOWN, teardown runs only inside the test child.  If the
-child is killed by a signal after modifying the sysctls, the parent skips
-teardown and leaves fs.pipe-user-pages-hard at 16 pages (causing host-wide
-ENFILE for unprivileged users) or at 0 (disabling the limit), along with
-the /tmp files.
+> +	n =3D splice(self->rx, NULL, self->pipe[1], NULL, SPLICE_LEN, 0);
+> +	/* The braces are needed as an ASSERT is more than one statement. */
+> +	if (n < 0) {
+> +		ASSERT_EQ(errno, EAGAIN);
+> +	}
+> +	ASSERT_LT(now_ms() - t0, 4 * RCVTIMEO_MS);
+
+[Severity: Low]
+Should this also reject n =3D=3D 0?  send_often() never closes or shuts down
+self->tx, so a buggy splice() that spuriously returns EOF under a racing
+reader would pass both assertions.
+
+> +	pthread_join(sender, NULL);
+> +	__atomic_store_n(&sr.stop, true, __ATOMIC_RELAXED);
+> +	pthread_join(reader, NULL);
+
+[Severity: Low]
+Does joining sender before stopping the threads stall every variant of
+rcvtimeo_second_reader for the full 1600 ms send_often() loop?
+
+Across all ten sock variants that wastes 16 to 18 seconds of the 60-second
+runner timeout in settings, which risks spurious timeouts on debug kernels
+or slower VMs.  Passing a stop flag to send_often() and setting it before
+joining both threads avoids the idle wait.
+
+[ ... ]
+
+> +	close(self->rx);
+> +	close(self->tx);
+> +	self->rx =3D -1;
+> +	self->tx =3D -1;
+> +	/* A connection is torn down a moment after its last close. */
+> +	usleep(QUICK_MS * 1000);
+
+[Severity: Low]
+Should close_before_read, close_out_of_order, and close_then_reuse also
+close self->aux when it is >=3D 0?
+
+For the KCM variant, kcm_pair() stores the attached lower TCP receive
+socket in self->aux, so leaving it open until FIXTURE_TEARDOWN(sock) keeps
+that socket alive during the teardown sleep and pipe read.
+
+[ ... ]
+
+> +	/* Neither pipe gets full as the socket holds less than this. */
+> +	for (i =3D 0; i < 2; i++)
+> +		ASSERT_EQ(fcntl(wr[i], F_SETPIPE_SZ, 1 << 20), 1 << 20);
+
+[Severity: Low]
+Should stream_two_pipes and stream_two_readers SKIP instead of asserting
+when F_SETPIPE_SZ for 1 MiB fails, as unix_big_pipe does?
+
+pipe_set_size() returns -EPERM for unprivileged callers when 1 MiB exceeds
+pipe-max-size or user pipe page limits, causing false failures instead of
+skips.
+
+Similarly, the standalone tcp_urgent, unix_rcvlowat, and unix_big_pipe
+tests assert on inet_pair() and socketpair() directly rather than skipping
+on EAFNOSUPPORT when CONFIG_INET or CONFIG_UNIX is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D80
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D73
