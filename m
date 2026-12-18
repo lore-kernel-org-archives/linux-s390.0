@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623752;
-	b=NbcP5TCSOVSqASJ4ofyZ8J35mzpR6jwEBBNhTMRLIaPcn9Xlv2PeBe8pY/NDRZd8D9Gk
-	 1SBWtD1lTy10dUydIWPJHIRkBgcMc/sv0fkOs1qaW+/eP5woC9mMQCQCCO1+6UVtTz02o
-	 fD0LUXNb3jjS6n9Kfp9y9fdXgrDaufBt5NWwky/4ijzj1p/INuCwz9ASSKRjgGRU2kurR
-	 DAroFIwsBg2bNarzLpEreyUGpXaKkZqwdPQGR8h19ET7KPyEj5MwD6PYxOVfMQG2Nw6/D
-	 9fDrwXRnYQKtgSY+mlBjvtfmlPsMPNgI0jx1dpkbYNKH8l49g+jm4ORqNMOz8sCZBeQ==
+	t=1797623833;
+	b=yN7nkMt4be3qa/Dp27Q8Fkfa0PjacyMKn2MUazE5gQcBevO0I8cgLIDueKvZRJpy/ldP
+	 9oMwg22tyttJowtRMmrWLI+bbnpUdzuTA6GxSsIWt5TsY2RJaZDcQ6Ur5XYFc0TzS1tGi
+	 FGitEQm66IpO/oA1ARQey6EuN+3BgBlYDnv15c0I704C4lTdWbAuASs2NOu8JF2rk0zC7
+	 4Ct9lBFsI111tqD0DvIAZFgj3VzFd30gulW4YZtWQgVUUIuIktaOFS9g9yMIzRFn7bEv6
+	 pWKdU+842DWx6cFbS4BUz04MVZiIrN0LIiG9Ot0QZ8D4RQCvt9SP1hcjUOB3Wqux1SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623833;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ig/DziZNb9CFUQgb7wxASxHZrEuxphJo9kqSYuJ6jbQ=;
-	b=Y9+NtAhftFrbu5sK2x4lJlYK0z/Tg5GO5SiAeLXOUgJ5KaH9mXNwqMmSs5xkUZE/hNrf
-	 ZPpqADq0PcYvek4IqytVNMsBlr5uG69lvG+OTuFpA6+mD7DSi9vlD0GkeotmA3jbw6u19
-	 pXGUydPj21TVTmY0FSieXzZCaNE2NP5bt3FheLNTMTbEmqqMvUrAKKsC1Tq21mab6G90U
-	 OmY+aXyQ3nei33PG6AQEy6gmWVm5lhhQ8s6udeuQQYi2xcsu+QATkAmacivRHKfXNbXCp
-	 o6MExRHrtXwe/2qwqStZnj3xQooWMBSCXWyIkCvB0kbr20LKFlEkLq7egkyyqYLhcpQ==
+	bh=gXp3uixcPlwzeIKnj1wfe0qaU249B5ovSpaleWtuIqE=;
+	b=ufqa9AB1uEn/EZIw3+LU5Oj6nmhSiYErzcyaa5JEvLRasiAnSazCueuFrJSOM/CePy3/
+	 u5s7O8bFvpqknYe++xnsdguZbuB5iqcoC4vIsAKbP993Yu4igstaVY9r+jbGC5N4GOy1a
+	 +mn/xMfrLbYG1psm/nY7g8jfHHEhpJUhlLsOd+AXmtUk/5mqRtcvMPuZVqvllAQAJzf0s
+	 uoYJnC7clrn5IUom/czpM73C2wWqZF6n6vSfWSMdHIpa28F0W51Cx/lyY9WYhcgDPGOZj
+	 X4rLf/b8wMszGrJp1lHgrBgz+YL3WFASbtkjgjI9Ca899kTYrSZrCcgv05nH2WmoyfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSw6aShQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJslmpLW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F5F606A33C;
-	Fri, 18 Dec 2026 19:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370E2606A333;
+	Fri, 18 Dec 2026 19:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSw6aShQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C27D1F000DC;
-	Fri, 18 Dec 2026 19:55:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJslmpLW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE361F000D9;
+	Fri, 18 Dec 2026 19:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623752;
-	bh=Ig/DziZNb9CFUQgb7wxASxHZrEuxphJo9kqSYuJ6jbQ=;
+	s=k20260515; t=1797623833;
+	bh=gXp3uixcPlwzeIKnj1wfe0qaU249B5ovSpaleWtuIqE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oSw6aShQUbWNWat3KTFqC3DSg1/QmA2+Ixk4UY4WpBiJGrdWCIOjV4gWBxNsEGScK
-	 mRAJQ0BfzRz+CmafAOK+r743jrpJRNGr4hJkhBlYo/ijCXNreIJnbC1agiGZMrYmlG
-	 L8JpqH5nARsGB36RCBj8aT5hQ3VApAl6S/1MjmxEHleH90CExzXnAJl8ATDk+n9wA1
-	 bdGIe4Mf2k8IcmOO1xq2JBWK+JazKGn77MHDwT+KYCncb025gcUnhpMbNDHU/loJ3d
-	 9HJuxaO7wsrk3wFrba5EiyKLPEDx0NjOxUKM3rSwgua5OPQCPPad//KqbybQmU2LqQ
-	 0nBocdfLwGjjQ==
-Message-ID: <sashiko-outbox-278593@kernel.org>
+	b=DJslmpLWvZhS5xJCuN92/qV8Ng6X4CKngHEpIN/g4sf1hQNEVZ3y33BQv10B63bZh
+	 K6oGy6T3qV266C8syII2PrQ+tkB7Heq0EzJbphQ7UyBBRPi0QTuA2laPLN4GldE9iO
+	 JPscXQD3GemKRuagVJRmuClCRVBbsMNAo6yhJdNJk7WHmxAYE0+J1oQh5ip+Q+fK84
+	 hkbPn/IKA6Hzf1milfUn9KAcSOvVMCt4uY7T0cCpvuxh2GjVSBb5BSXrU7STPE+hSj
+	 nxQNd7plEbCDzwXftfqvOlfPlTy6h73KUD7VSKfGxg3pLdzKF1IKaGE1IIveC38UgM
+	 hUkwd26n1N1hg==
+Message-ID: <sashiko-outbox-278598@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
- locked in splice_write
+Subject: Re: [PATCH RFC 63/83] pipe: don't allow ->release() to sleep
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +53,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -68,130 +67,63 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:55:50 +0000
+Date: Fri, 18 Dec 2026 19:57:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] virtio_console: missing sg_mark_end() in
-  port_fops_splice_write()
-- [Medium] virtio_console: unbounded eager page pre-allocation in
-  port_fops_splice_write()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pipe: non_block_start() in __pipe_buf_release_nosleep()
+  breaks PREEMPT_RT
 --
 
-commit ae1cc17dd503f486b90e6f7e1c5ffd4571f41f4f
+commit 9f6173d179e058f57d224ae7c51baf09bbca4f00
 Author: Christian Brauner <brauner@kernel.org>
 
-virtio_console: allocate before the pipe is locked in splice_write
+pipe: don't allow ->release() to sleep
 
-This commit moves the port_buffer and page allocations in
-port_fops_splice_write() ahead of pipe_lock(), pre-allocating a page for
-each pipe buffer currently in the pipe and freeing unused pages after
-pipe_unlock().
+This commit documents that pipe_buf_operations->release() must not sleep
+and wraps its invocation in non_block_start()/non_block_end() when
+CONFIG_DEBUG_ATOMIC_SLEEP is enabled.
 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 36588f8cefd89..20a5d309d8972 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-
-[ ... ]
-
-> @@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_i=
-node_info *pipe,
->  	if (ret < 0)
->  		return ret;
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index e91b27c1dc2b1..e5758b750c61b 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -329,6 +329,19 @@ void generic_pipe_buf_release(struct pipe_inode_info=
+ *pipe,
+>  }
+>  EXPORT_SYMBOL(generic_pipe_buf_release);
 > =20
-> -	pipe_lock(pipe);
-> -	ret =3D 0;
-> -	if (pipe_is_empty(pipe))
-> -		goto error_out;
-> -
-> -	occupancy =3D pipe_buf_usage(pipe);
-> +	/*
-> +	 * Allocate a page for each buffer that is in the pipe now, without the
-> +	 * pipe lock.
-> +	 */
-> +	occupancy =3D pipe_buf_usage_lockless(pipe);
-> +	if (!occupancy)
-> +		return 0;
->  	buf =3D alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +	sg_init_table(buf->sg, occupancy);
-> +	for (n =3D 0; n < occupancy; n++) {
-> +		struct page *page =3D alloc_page(GFP_KERNEL);
-> =20
-> -	if (!buf) {
-> +		if (!page)
-> +			break;
-> +		sg_set_page(&buf->sg[n], page, 0, 0);
-> +	}
+> +#ifdef CONFIG_DEBUG_ATOMIC_SLEEP
+> +/* What pipe_buf_release() calls to check that ->release() doesn't sleep=
+. */
+> +void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
+> +				struct pipe_buffer *buf,
+> +				const struct pipe_buf_operations *ops)
+> +{
+> +	non_block_start();
+> +	ops->release(pipe, buf);
+> +	non_block_end();
+> +}
+> +EXPORT_SYMBOL_GPL(__pipe_buf_release_nosleep);
+> +#endif
 
 [Severity: Medium]
-Can pre-allocating occupancy pages without bounding by len cause quadratic
-allocation churn?
+Does calling non_block_start() around ops->release() break CONFIG_PREEMPT_RT
+kernels with CONFIG_DEBUG_ATOMIC_SLEEP enabled?
 
-Draining a 256-page pipe in 4 KiB splice() calls now allocates and
-immediately frees tens of thousands of unused pages instead of allocating
-pages lazily in pipe_to_sg().
+On CONFIG_PREEMPT_RT, regular spinlock_t acquisitions call
+rtlock_might_resched() -> __might_resched(), which rejects a non-zero
+current->non_block_count even for RTLOCK_RESCHED_OFFSETS.
 
-Using plain GFP_KERNEL after the first page can also stall in direct
-reclaim or invoke OOM instead of falling back to a partial splice.
+Routine ->release() paths take spinlock_t locks when freeing pages, such as
+anon_pipe_buf_release() -> put_page() -> __folio_put() ->
+free_frozen_pages() -> free_pcppages_bulk() acquiring zone->lock.
 
-Concurrent callers on the same pipe can also each allocate occupancy
-uncharged pages outside pipe_lock() while waiting on the lock.
-
-Bounding the pre-allocation by len (and a batch cap) and using
-__GFP_NORETRY | __GFP_NOWARN for n > 0 would avoid these regressions.
-
->  	if (!n) {
->  		ret =3D -ENOMEM;
-> -		goto error_out;
-> +		goto out_free;
->  	}
-> =20
->  	sgl.n =3D 0;
->  	sgl.len =3D 0;
-> -	sgl.size =3D occupancy;
-> +	sgl.size =3D n;
->  	sgl.sg =3D buf->sg;
-> -	sg_init_table(sgl.sg, sgl.size);
-> -	ret =3D __splice_from_pipe(pipe, &sd, pipe_to_sg);
-> -	pipe_unlock(pipe);
-> =20
-> -	if (likely(ret > 0))
-> -		ret =3D __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-> -	else
-> -		free_buf(buf, true);
-> +	pipe_lock(pipe);
-> +	if (!pipe_is_empty(pipe))
-> +		ret =3D __splice_from_pipe(pipe, &sd, pipe_to_sg);
-> +	pipe_unlock(pipe);
-> =20
-> -	return ret;
-> +	/* The pages it didn't need. */
-> +	for (n =3D sgl.n; n < sgl.size; n++) {
-> +		put_page(sg_page(&buf->sg[n]));
-> +		sg_assign_page(&buf->sg[n], NULL);
-> +	}
-> =20
-> -error_out:
-> -	pipe_unlock(pipe);
-> +	if (likely(ret > 0))
-> +		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-
-[Severity: High]
-Does buf->sg need sg_mark_end(&buf->sg[sgl.n - 1]) before __send_to_port()?
-
-sg_init_table(buf->sg, occupancy) places SG_END at occupancy - 1, and
-sg_assign_page() preserves that marker.  If alloc_page() fails partway or a
-concurrent reader drains the pipe before pipe_lock(), sgl.n is smaller than
-occupancy and the trailing entries hold NULL pages before SG_END.
-
-__send_to_port() passes buf->sg and sgl.n to virtqueue_add_outbuf().
-virtqueue_add_split() and virtqueue_add_packed() size indirect descriptors
-and num_free checks from sgl.n, but walk with sg_next() until SG_END,
-mapping NULL pages in vring_map_one_sg() and overflowing the descriptors.
+Every such release logs "BUG: sleeping function called from invalid context"
+and taints the kernel even when uncontended, and logs "BUG: scheduling in a
+non-blocking section" if contended.  Skipping the non_block_start() check on
+CONFIG_PREEMPT_RT would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D61
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D63
