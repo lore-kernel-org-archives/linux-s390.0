@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.136.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668829;
-	b=BCLnA1/BxCR9BtuVE8WY4qHNIEAdZ4QTFsxGjCFdwqpBlrp7LUV4JCmNmJNvGrvy14SX
-	 T5DbXdBXsLcjrkWQfT9iKkASlkHezWlMO1yLWGDxZxlBnWD9cd7rw1/JNWpRifWtr8q6a
-	 ELQSkuXB1rHa2Oc6Uh8sEiF+mwcqUsGmZY9Nl4PgqWapaTJbqCWqwjLgzxbPIHpH61362
-	 DP9Tzw0Qv/R8rKLqBTD4yfQ9i8eNh9zkc5QCbRrsHXu85TVBbjKF9I08k6ddr34LKNSN+
-	 dk6d9d3RCuHkKH6dw5xm7tjxiMSMltTWD/1LJqM/vb/06qXmVVkLfdZo731URXdn44Q==
+	t=1797684789;
+	b=nb9znKRHZjhtF+hhNSaBExmcVKUDEf1oduomWGWOfq2HW+W2MBLAnRtkSS9J4wBXR7of
+	 xENh2y6bow8YPREghgnn+SpfvCbZnZp/CYaXHt3SuM4EGX8AjsLlKuIlfGvjQYowawlJU
+	 4EbH6QZ2aaW3/+cGm2cmmm6aVVFil3RVTJjujwPEQi2WeWyIQcVYuplpGkspX1h4ztmk8
+	 bgBGbqLINk8OkclHtwC8jFhwOa934DIRKys+N4RmgPMEM/JwDK/NAfzD+27JCitx2da4S
+	 bTbBbPQ70z3+6QHR2y4V+d6U1xQGIJItc+3g9SVk1dRX2B1T49dF7PRxl1BmoW4RnRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668829;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=tbd/QjBKSA/miogOgNtFxIKJ4F0uvvpORPXNNJ65ZKI=;
-	b=ECF1ZFd4drgVf1XNbvA8LK5nLnKpCMLdCB3rC0rUbwnrukdjGC9V4WZvR0LR4+83xxCm
-	 yx80WJivvUjqs9oqRZAKFCxJHoWTphIJplZ6iL3xZrqHxiOCufpbFGnIrsd2FRCqYUoo0
-	 XqLZZmGZ6/Vm3HzkJv/fqKc4kVvq5kg3rK5KTXs0PDPO+z2eFFL2zy5BI+pCx9ovypGzU
-	 7wkTUQ8xtMG4r/FLkAJWFMYaDQKA6NByeE4yLonk1RBVr+C0AZMsaqqQHADogHV9WmVU7
-	 lcBHYocnpvMKgHH6B6IL6ODsB3YlVLFt6PZ7UZF086N8jLAwHjocDsSkbOBJ1If5ZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684789;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=;
+	b=EOj+9MEb5o7f47khE8qZR1EXec6XUjYgkcmFgZ8mmujBWv0FLSUqQsP7zFfW4O3Wh/k6
+	 C2LZjJwlPkcT0T4SX9wDJo5Pr4VGiPWihGcDkMEA3tyo8LvcfxZUbkRpYTIAivfcuF31i
+	 0XV8S6/Jlr7Bq0LWFxALxgEJTTStvL38EdpGgxNrjwiDNjg78tdrecLHo2itbdqpWN0lK
+	 sKG5UN2F5cyIo4V9zNifG2nWkEWZ1EO0nu91u/wv9Hc9erJwVJl94wz4+/F+eO2O52Es6
+	 6TL/oci4oIydbSpgZqGY+GwvwPv5qkhD7v0gdWr+M3607lay7e6m0hGo0uyrnim+i1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.unibo.it;
-	spf=pass smtp.mailfrom=cs.unibo.it;
-	dkim=pass header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=jSDrpuQ8;
-	arc=none smtp.remote-ip=130.136.161.50
-Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96950606A32F;
-	Sat, 19 Dec 2026 08:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96950606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unibo.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS0txXep;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47B7606A32F;
+	Sat, 19 Dec 2026 12:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=jSDrpuQ8
-Received: from cs.unibo.it (unknown [94.32.99.206])
-	by mail.virtlab.unibo.it (Postfix) with ESMTPSA id A5F6E1C017D;
-	Sat, 19 Dec 2026 09:26:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
-	s=virtlab; t=1797668820;
-	bh=4YtvWw/gxEHdc1D1cwh38rv2JgjyNmnOC+Q31ZfHTko=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jSDrpuQ8uaJszle1PtwmOdhSMPcYnUFbDA2Qz02xR1lK0BqgVats9+5+N0pxl5ipP
-	 rZXLDhjrqWnVGbvIQEGL1BHstFkgOheISmpF8Owo9WCN0WITw9bDcVCrdKwPHwIuLM
-	 CWTDuzOY93ADVQuYGQh1AX6DejugWWNvPdVKgDNI=
-Date: Sat, 19 Dec 2026 09:26:52 +0100
-From: Renzo Davoli <renzo@cs.unibo.it>
-To: Kees Cook <kees@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org,
-	Davide Berardi <berardi.dav@gmail.com>,
-	Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>, Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, "Dmitry V . Levin" <ldv@strace.io>,
-	Alexey Gladkov <legion@kernel.org>,
-	Eugene Syromyatnikov <evgsyr@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, strace-devel@lists.strace.io
-Subject: Re: [PATCH v11 1/3] seccomp: let the tracer skip a syscall
- independently of its number
-Message-ID: <ayY_ke1mn3BrQAWo@cs.unibo.it>
-References: <20261114181923.370930-1-renzo@cs.unibo.it>
- <20261114181923.370930-2-renzo@cs.unibo.it>
- <avyGylgRmpAHan9r@redhat.com>
- <aw7OeaUqwQr_Mfnu@cs.unibo.it>
- <axeprbAd7mIzOToG@cs.unibo.it>
- <1797489672.fe6a4231dfaf66cc@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS0txXep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B48F1F000D9;
+	Sat, 19 Dec 2026 12:53:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797684789;
+	bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VS0txXeprIRBQE8xexREjC/PiM0Z0NZSYFEaOOCJ1h5kV6mEyY0uvV00+STgiRNsf
+	 2CfeAUH8nf39KzepmiU+vhdxOQ3gqSZJfzfYJI4MTSolB9bfDIkPbc4emjDluuuKgJ
+	 S5tGcsOB19mNcwWgUjszb/HP24QC17arP5hslfkMyCbPxQSoqK6JAzKuUZnrcva2J1
+	 JD+lKCnkP7QsdezswGzwqCakLUfiF5KPoJY84ip/65o/r6Mc7VX9Rlmp9Lyume6to3
+	 2CUXioh/g8hDEBVwvsRgEmuW9vy5/Foo9VOcCuugqScEsn4/l/D3ley/End/zuVLYH
+	 I1GI36J46KsNQ==
+From: Christian Brauner <brauner@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Linus Torvalds" <torvalds@linux-foundation.org>,
+	"Jeff Layton" <jlayton@kernel.org>,
+	"Chris Mason" <mason@kernel.org>,
+	"Josef Bacik" <josef@toxicpanda.com>,
+	"David Hildenbrand" <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	"Alexander Viro" <viro@zeniv.linux.org.uk>,
+	"Jan Kara" <jack@suse.cz>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	"Jens Axboe" <axboe@kernel.dk>,
+	"Heiko Carstens" <hca@linux.ibm.com>,
+	"Vasily Gorbik" <gor@linux.ibm.com>,
+	"Alexander Gordeev" <agordeev@linux.ibm.com>,
+	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	"Eugenio Perez" <eperezma@redhat.com>
+Subject: Re: [PATCH RFC 01/83] net/smc: don't look at the buffers of a connection that was freed
+Date: Sat, 19 Dec 2026 13:52:49 +0100
+Message-ID: <20261219-bambus-skalpell-tauschen-e2b0bfb827f1@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-278552@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org> <sashiko-outbox-278552@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -76,27 +77,16 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1797489672.fe6a4231dfaf66cc@kernel.org>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=353; i=brauner@kernel.org; h=from:subject:message-id; bh=WYb9UrxaSeKuBkvj6LmKZnbflMdl1qMCZ2pfvSXvlSQ=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn4rCrg7RnORpI3laAUHIFZeWZW/tT/H+D0bF zh5NTZuMGKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ+KwAKCRCOsFbVPuyx LcIUEAC7aRFnNwmvEatg2JafpLGLJMraGyGhAp2DtJI7MWF4RV09Ey5r8/biHDmp6IR4SHR6z9x PNeyJMav3U1cBclVwWXs9qpdIXe7GZGAXuGIS+zasbeI/1NX/nOmdftyYGlm60d4tBnsxVmS/Se Tj9lQk4PKzdvOVWGoBYPTQRypK0rspyd4djoCoU56rsiwkGP8llwmbnuQ/J+0k0pDjUbGxUPH8i m97xnuOppxi1o/7R+Gs0dtvidnJ0Gsy/EQAN9uaVanjzsUbhYpso92M5dHxUR/PmCCbLmajqcLR +CoRDrttQArX1n5GFm8SztMy3bcyqKZWkHlcYWH7HZ/aFo3P7nMHOB7l3LINnEWlnDFK9yGmHjB hqwmmT6MhMZE1VfDA2mqF4ct0sgXeN6zrybZQmJUqH937nfLFYjBxO+47y0nr2TehjgbWWwkqvo O8GFHSPdWJF2ME1SkfhBcWHWxvRsjsi2w+RMyT12LCClt1HcGknEseZnTZVA3OBX3yZybba+eZD Jp7b1pZsc3G7NyPnMDKpCfaC951+u6EYKX3pCSV861k/1cgkLRfagLCjvzeF4mCo2d/hX5qx1Uv APqkj5D0rsIZaP7j1I8mRP3Q6aMhhYVVTLCukbR5ROH9IlkO2/mwM/s3q3FdJFSFUF9neYGacZV NQrRkc79ERI
+ JarA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Hi Kees,
-	 thanks for the review.
+On Fri, Dec 18, 2026 at 07:41:22PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can calling spin_lock_bh(&sk->sk_lock.slock) inside __smc_diag_dump()
+> deadlock on CONFIG_PREEMPT_RT and run softirqs under the global hash read
+> lock on non-RT kernels?
 
-On Fri, Dec 18, 2026 at 10:21:35AM -0800, Kees Cook wrote:
-> My one request is about its size. As a new last member, it makes struct
-> seccomp 8 bytes bigger on 64-bit, in every task_struct. "mode" only holds
-> 0 to 3, and only C code looks at it, so could it become a u8, with
-> ptrace_skip right behind it? Then the struct keeps its size.
-
-Sure, I'll do that in v12.
-
-> Also, while you do have a ptrace selftest (thank you!) can you add a
-> small check to the seccomp_bpf.c selftest too?
-
-Yes: a tracer that skips a system call at the PTRACE_EVENT_SECCOMP stop
-via PTRACE_SET_SYSCALL_INFO, with both a success and an error value.
-
-I'll send v12 after the merge window.
-
-	renzo
+The __smc_diag_dump() part isn't needed.
+d7900fa51642 already covers the dump.
