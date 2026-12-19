@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797643253;
-	b=aEV581ICZrOaD1m7g4wnz9gzuzsqLUCotAR1heAV1sTS0IQpa2jEQZ5sUl3/9wH7MHHI
-	 jLAMUmNX1yvwszeeb4mr2EPRD2byRu2iSxGNQhRm4Ys3UAAvEvWHtSCJ/ThOzXEmMbQCe
-	 oRQQapA+SKyDsU55hggWsJzkrgn+mN1BMrPu0vzFAZn8bSJ6u8VaoBlqYk+90BVMexpC/
-	 Xz1UmJpU+fBIQkjc889MnRY7JqaLylLCkbRyYLLFtSbKMQVYPxXIcexIxLAKwAUI3mgR1
-	 YCbYvMunm07OyMeachsxcUI/ZVOf+a68cXC/h0AMYWLvDDsgWmM0PKR/FpV0DT+AGUg==
+	t=1797647756;
+	b=hEGgyWaHobemFDz8BdLaC1kWgTujzYHmefyxFmZPl7q2FA9J+YcIEbOc8FcCMm8MiP79
+	 wwBS74SYEq0td1Wc9PGsXD0tyGTXVRJFb0fz/ebc9kpbrAOV4Gu4g2rfdwzJhQ9bN4wfR
+	 8Hem1+BwDiRAQyi2mCAs9oMrDboPtGoEvTyw5NZsm5WLW5QoqvRYx5UZBxDsf6xM8CssR
+	 c7wa0ssjvKrP8fmDEKHsY8sNxJYZnqYd0EAEfyt4GTGk8F8tdPehfV3C5ZZ3oWRlWUJx1
+	 wQRAdZybi0wQN/RhlBbfLpD06ISWPNrWtZbumjZ+uSJBXG8CFlRkJUOL+xrXk/ZMkeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797643253;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=d5WKWdc2vwqEBwNWwhTrP9PzASf14fhHHPBfGcNnkkQ=;
-	b=O4zZEtZFLDhskVmq6iORLSCiLUdoHSg74TxBg615k5pJr1qfzh/OLcxi52sQ8+ARqBz0
-	 pdyNbvl3aMvpumO7eCvQGgMwPsj1shO8lWqxpPeZxyvfLrYqJqLX0hRlvSxfHNkAs74gi
-	 sejUS+xl4bOSm4EZjx4zqW0hEXlv14z2e6KVYfvWDVGWwzMPSZ8fhqntFG3TsG/ZWGiWG
-	 x0rxacx7VJc+Kk7N+S+Y6JBEXT3gLwDXRBNLHFuvMCVeVNzCuMO4oR9A4VtPZWVCZfEvm
-	 VMHOY25MGeF/kP9RfAzygIInw9LWLep3Ph7cgQ1Bv4otOwH1cTZuX0Av1TiLZdM5C0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647756;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PBQePlJe5TiWn2ddgriNd21wWAkMjpdOWMb1lsXvFgg=;
+	b=Lqkkwatly2OPtCRQEBm+BW8dhsPVR1XKQYomrCqxLIm8LjOSI5p41h5XCk9SKy5VCdt7
+	 0ymFqNanILIDu5gWKHaxEn9FeK2HGrCVWJ4YRJsN7nz/A0ed5J+5BvWjyertRhlJuIA64
+	 3lqmdXw3895iQ99GSdnXhaeAQeTcgG7OeRKo7bdS0j5zaE7FxQ7nqn81rKiPHDXpSDtHT
+	 BSCpL9gmAs9cAWGHZ+CJ+n3wOHGfaUaTcH/N5Zhw0hxdAkxMNMq2FCJkuIC0i+obGqcbO
+	 7OvOHWPMQnMZjgxSpTvz9GpcT8lIxlqTCu3IkBp//UIykDJthvfu3vp7XoLW9zb6gKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDAcFagC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=uplnryl5xredbjr3iphuczyrtq.protonmail2 header.b=boTd0oDD;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF33606A32D;
-	Sat, 19 Dec 2026 01:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59AC606A32D;
+	Sat, 19 Dec 2026 02:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59AC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDAcFagC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECB631F000D9;
-	Sat, 19 Dec 2026 01:20:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797643253;
-	bh=d5WKWdc2vwqEBwNWwhTrP9PzASf14fhHHPBfGcNnkkQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YDAcFagC+LFjJ0MOMcoNC6hL/L9LOy626Fu0Qe+6OM9kwGeuIlJTrpTFRoOTiUL0H
-	 P2O2m1Mia+MnWdQcthuRqPWZhhs9PBq8HrOFTJg5NU3Ghk9YkbCwyjlaTI2FOMqlt3
-	 DiGhDUTmdYPJ5rj9PwcWg2IF9sziA8Sk93Do1fHiFdhhD+xg6Y029ORMefD/T/rBLo
-	 esfxoq3f0bHnqwu9x629uNB5lEfNjikP23EfXQTmkZD71CJfQekFf2S0trOTwCUfBJ
-	 +3/hDnCTwK6XXWyhdmmR6FkDMk4Jk1TenKUakNdCZPrf+psE9Iux4K6yNVgcwHmLkL
-	 9d0/JH7iGf0iQ==
-Message-ID: <sashiko-outbox-278887@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net/smc: keep the read of the urgent byte inside
- the RMB
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bryam Vargas" <hexlabsecurity@proton.me>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-References: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=uplnryl5xredbjr3iphuczyrtq.protonmail2 header.b=boTd0oDD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=uplnryl5xredbjr3iphuczyrtq.protonmail2; t=1797647752;
+	x=1797906952; bh=PBQePlJe5TiWn2ddgriNd21wWAkMjpdOWMb1lsXvFgg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=boTd0oDD1kf3dqvgD0+BxtlScUigclSwZ2AMI7mijvuk984GShDxoJzgUls/kxIGW
+	 QU9VIqIlZRA8YyXg4YTQTzw8/5JpQ2zEgh/IUkMb3k5nQtQ7QFFTETrVP+iLjEdaPv
+	 9Z9Chwj4v/sSCexQHT6tW4fSmnvZZGohL+4GYZomiCxiA14JpUE4i4qIWSdbUZiAl/
+	 F9eoC17XCmwzW6ltYD6Vql4avtXEal+V5n+fQDAaoW8TcSMISrlAYeYM7gvl2dBBUj
+	 CJC1i4c1oSgw6AygpFHHuiOdzEcv0Uc58eHesnrlxsV413pOoVDexNpKsP+JsSH97I
+	 k8+E3zLpF4bCw==
+Date: Sat, 19 Dec 2026 02:35:45 +0000
+To: Hidayath Khan <hidayath@linux.ibm.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Willem de Bruijn <willemb@google.com>, Alexandra Winter <wintera@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets receive path with the socket lock
+Message-ID: <20261219023536.3516158-1-hexlabsecurity@proton.me>
+In-Reply-To: <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me> <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com> <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: 011f437fb95cd2387596e2c29599b72c697a7f60
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -62,32 +64,65 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 01:20:52 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> From: Bryam Vargas <hexlabsecurity@proton.me>
->=20
-> smcr_cdc_msg_to_host() and smcd_cdc_msg_to_host() import the peer's
-> producer cursor from the wire without bounding its count.
-> smc_cdc_handle_urg_data_arrival() then uses that count as a raw index
-> into the RMB, so a count past rmb_desc->len makes the receive tasklet
-> read past the RMB, and recv(MSG_OOB) hands that byte to the application.
->=20
-> Bound the producer cursor count to rmb_desc->len when it comes off the
-> wire, for SMC-R and SMC-D. Leave the consumer cursor alone: it indexes
-> the peer's RMB, which can be larger than ours, so clamping it to our
-> RMB would under-credit peer_rmbe_space and could stall sending to that
-> peer. Conforming peers are unaffected.
->=20
-> This does not bound bytes_to_rcv. A peer that moves prod.wrap forward
-> can still grow bytes_to_rcv to many times the RMB length, and recv()
-> and splice() then read past the RMB. Those reads are not fixed here.
->=20
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+On Mon, 14 Dec 2026 12:04:42 +0530, Hidayath Khan wrote:
+> On 11/12/26 6:38 pm, Hidayath Khan wrote:
+>> 8/10 - in iucv_sock_recv_skb(), when the state is IUCV_DISCONN but
+>>     sk_receive_queue is not empty, please read what is queued before
+>>     returning -ENOTCONN. Your mdelay test shows a call that returns
+>>     -ENOTCONN while a byte is queued, and the next calls then return
+>>     the byte and EOF - the reader should get the byte first.
 
-Sashiko has reviewed this patch and found no issues.
+Agreed, the reader should get the byte first. The check that fits there
+is the one from your 4/10 point: whether an skb has come in since the
+last look at the queue. By inspection, with a plain "queue not empty"
+check, a blocking MSG_PEEK read would loop there forever, with the
+socket owned, if the z/VM race below loses RCV_SHUTDOWN while the
+queue holds only a zero-length skb that was already peeked.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-disp-04=
-cf85a6-v2-1-95ccd669d291@proton.me?part=3D1
+> 4/10: I agree with Sashiko's MSG_PEEK report on this patch: the wait
+> should end on a new skb, as in __skb_wait_for_more_packets(), not on
+> a non-empty queue.
+
+Agreed. 4/10 does not let skb_recv_datagram() wait, because that wait
+sleeps with the socket lock held. __skb_try_recv_datagram() hands back
+the tail of the queue as it found it, so 4/10's own wait can check
+queue->prev against that, as __skb_wait_for_more_packets() does. By
+inspection, on v5 only a z/VM socket can spin in 4/10's wait: a
+peeked zero-length skb stays queued without RCV_SHUTDOWN only when
+iucv_callback_shutdown() overwrites the bit, a race the v5 cover
+letter lists as still open.
+
+> 9/10: Please use the same pattern as TX_NOTIFY_DELAYED_OK:
+>
+>      if (atomic_dec_return(&iucv->pendings) <=3D 0)
+>          iucv_sock_wake_msglim(sk);
+>
+> so a sender waiting on pendings is woken (Sashiko's report on this
+> patch).
+
+Agreed.
+
+> On the Sashiko findings on the linux-s390 list, which I had missed:
+> the v1 to v4 findings about stage 1 are fixed in v5. On v5, apart
+> from the two above and the 8/10 one I already asked for in the
+> review, the rest are annotations or performance points, or need a
+> forged frame, so I would leave them out of stage 1.
+
+Agreed, with one note. Sashiko's 8/10 point on a premature EOF needs no
+forged frame, only the device going down or reporting a failed
+transmit while afiucv_hs_callback_rx() queues a frame. By inspection,
+net has the same race at the top of recvmsg(). On v5, the cause is
+that afiucv_netdev_event() and afiucv_hs_callback_txnotify() write
+sk_state with no socket lock. The v5 cover letter lists these writes as
+still open. Also by inspection, the 10/10 races give a peer on the LAN
+nothing it can't already do on net with a SYN|ACK, SYN|FIN, WIN or
+data frame of its own.
+
+pw-bot: cr
+
+Thanks,
+Bryam
+
