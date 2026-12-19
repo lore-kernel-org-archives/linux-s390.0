@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797667940;
-	b=v+BJ0DLkozFpzgdO0L/N9IyandrVKWOX7L4o9NamX9/b5lpd4J53dKRls3M2tUVzusFa
-	 mtLGN72hFgvS0wQfHPunlzYOTleSPHKWig2anVuJpN705K5G0Jv2sBFKDFOeRjdhMgRlg
-	 UVbI22LuJY+uSjoKP5s+JNedenGE564Duq//3I0RaEtYzdzQ9i3EUpGzovJHxhuYfxlqB
-	 SQZELoYV8lkA0TFkWYunz807q4JAjzdc9go/ZGMIVW2X7EKmv2HLdrw7p924Olj4QX6wP
-	 vIdUzdk8bb4N55zof1EFT9/LaCwtnUVeVxDl2G26iMYAm6pM/NvEUTi5vsTMzCYDBXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667940;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TvZmwPeimE668ikfbx96OJX4Cbj2SJIXQejMjnPFIbA=;
-	b=kEeKz2zmmn5tQPMAN+kZ01avTdP5sf2QH7O1YM6I5vPkjJ8KKdEETZZZNmnXmZhebl81
-	 wh9UXm9aF7H/3/Cdb+6xa4G84V7SCUYke3GuyhLZgx/qwwW9CZYcLrM9anWcYJ8fd38Wf
-	 bLu2TrAxSu/KJuyZ8iJPet3+9fNH0Ybtle7UkTK6EJ8ItUynurkxROoKn5QFufsK6FTv0
-	 a7XK3KDdxqclKnSyaVP55B1ACKRsg3Rc2i7cSXExpV1PIaDS6auxQ1oxKnmzzsXBPvkq3
-	 6QfE+9E5M2fRjLI/o0m2uMdbpe/OO/7CqymUegLuZc3Cptrv2CQpcXHzKsCOfyj2oNQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHUJuub;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC05C606A32F;
-	Sat, 19 Dec 2026 08:12:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHUJuub
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797667940;
-	b=LmQQFXMrvUJG2ACOSRuuep5jzvo1qbHbBE5eT3MDXWUIei2r6ZjkrKVRYLLDRV1bicTn
-	 RyJvYIZF6QtLH1/x2V3DM35PERWp+KD64pINCfQica+jd0F1K4y6qT1d1hQNGSNJJQxGa
-	 jksQMXfWWBkJ0Qwyz2W6HP5AXeJQZh+DaV5dLcXYb0hrQmZvk7hyzEqdNJ6+PTlOcNcTv
-	 /GVwGkB4z2P5KtTAfkc68RRKfKS2NqHD68KIj9fuGFWWEAZthk/vriLs+Bmg0dbjGlDlb
-	 5RMT9R+kZ1fK61FT+UHg7DxeNTVBCMAqbgnQe1LA+HDb5Rvh8miVT2SQyZIORDKI+2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797667940;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TvZmwPeimE668ikfbx96OJX4Cbj2SJIXQejMjnPFIbA=;
-	b=YVQhYTI8GcKwFgf1HsKSC8WSoXJotbjUXd/Ccke+7kZuwsz6GOAPb2UNufZJ7zfw1AJx
-	 dU/2VJfKCpT+LfzVqagkrMOLPwzcrkVlxmYnCpwBHjvo6nahB1VQ8vZZB3zlLw7q1hjPd
-	 R0nuYppbC0sT5qO+D0TQKuA87z9h3dCHoap2s0NDxxl1pGVLITEQXjf+y6y0/Mx1e5/7Y
-	 MLPAMAcALWSL/igOW/NFUogGGWeIVGx/vCpVQAVUHAc3KAVe2DnMmtnMjV1zzc/VUdK5O
-	 P2zlbzyl1cEULAsXwOalk8Wu6AJvS6i875odTZVzumfkAup9CIai6H5L4Qoa6TKmQGA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797668247;
+	b=vOZk/BJnhMetoyT3tQdGswLnaLwIFNcLYZyE0u3ZBtLydSd+KMrGSS/46khO4TN3EO6L
+	 i19Xts9e7rfTUsk9COqwSbJBP5omTRQdtui5Ex/RqX3sRd5NPZk0EzK9twjq/dqkuaas6
+	 7vN0vAQo8YgU+S1tIxDHU8DSQbtVXQgDrJRw4LfJqXG1pQytxuF7IVRjxxUC2HWm4QHD7
+	 11b0LOdzBMfriNJqwkabiGalgjqhI8rVLCqOwpb2eP9DYe42QnRF1L9/DhDt3zAWNBxjY
+	 7VLj1wzfiHc3kZZ5PSPi+R8t13oeDZ/g9KD6XuXB7o/Bre0AuwkHpjVgmk//Rfttv2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668247;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0Kb2YHZZpYT/5WVCwfnIK7n3FCb52BFxm9feu7UOb/0=;
+	b=rP0xCWz/ZRSBPoFlpPERaIbppJROyXtwYTAwQhAmhWqyEaWsfb6uwPXqLDivuhLnW9H5
+	 PVXuqgyQmCLI0L/tbje4cMu0+Ii+AYsQWicVaiGaRoZZi0KV7/96nyhMNne+Gj7PLoNXh
+	 y15FZqJ80tTjp4YethKCX4CLCbiFygnlmu0xlmfiBiihzdgtjoJgUqF207w00Lt5iy3vB
+	 VFXePjhtp4xF+5TDx0uRSB62GijIqm+a6H/2n+sIfRDYc3y5Ebv+j5NcWWH5DbUQOCQ8a
+	 gF/ePAZcomoQUmaInWbr3NaWHNQ3Ei/dCZ1PWtpSuCYZ2buLaB1qqrFk1ehfG1NOMSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6dmwpo74inh3boejyj3hkgadjm.protonmail2 header.b=Dre7xzz2;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7DF981F000D9;
-	Sat, 19 Dec 2026 08:12:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797667940;
-	bh=TvZmwPeimE668ikfbx96OJX4Cbj2SJIXQejMjnPFIbA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ftHUJuub1DBdfKoMpbMJy4Wbt1z+x+Es3Z4WmFUaJII8x8/McG0PIjUfAQnAf4USr
-	 GWLAvSK/CGFIC+Iu7f8mgj5iryWJcSPpidtx9fpyC4cO29qmBMBfZQXrP65Rj3we5s
-	 lR0zkcLBjuNiOpVLhQYBYbW3FzutcqpX+rTAPz5+c7C2couhygmFVYiMGW3FRVQqgm
-	 L1HfBRaG+3yE0em+OMMi9TBpnw7Ujw4L/nHJEz0FRxFESkVYTw7xX4pxSb6Ljm/zLe
-	 p3QUpYHEpHyERz5QsKZ8Ua9tqcPwBeooglgi+gOTU9p+XGOxbw7mLLgm/AGWVAcdK4
-	 T5wGYZUxLo6Lw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF36955758;
-	Sat, 19 Dec 2026 08:12:18 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 03:12:19 -0500
-Subject: [PATCH net v2] net/iucv: reconcile the socket state when connect()
- severs the path
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353C9606A32F;
+	Sat, 19 Dec 2026 08:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353C9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6dmwpo74inh3boejyj3hkgadjm.protonmail2 header.b=Dre7xzz2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=6dmwpo74inh3boejyj3hkgadjm.protonmail2; t=1797668243;
+	x=1797927443; bh=0Kb2YHZZpYT/5WVCwfnIK7n3FCb52BFxm9feu7UOb/0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Dre7xzz2Jr7xnMYvHVM4RxiYl/DnNgwtGz/Q2f/GXakW12nMx+4Opfxf9Fh9vpkLf
+	 hdstwIK66ptU2dQ4P9JEi0B59q/pYa3ITVbBhR0CoufCBcD3UGHZmn6C97/ct7HO0j
+	 m5YZnFlEWbhSJpOnezKiU61cPYXb/u4x/qds0rMMfobMtqNK/6rKnM3IcCcBnhnAgP
+	 J6uR0SHGHquhE3UCb07lVOXbEEUXDiUQ67FdDbXf+JJ7XehYUcC9F6FSGPZkfhl6ln
+	 VC7FiAnxzqKJwYsVueIiWCIaGVCdmnCN01VSDZadW6Y8J7R7d6Q6XoSBggXrPlzmeZ
+	 irB/rtPyEiovQ==
+Date: Sat, 19 Dec 2026 08:17:17 +0000
+To: Alexandra Winter <wintera@linux.ibm.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Thorsten Winkler <twinkler@linux.ibm.com>, "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-s390@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net v2 1/2] net/iucv: clear hs_dev before dropping its reference
+Message-ID: <20261219081707.3814233-1-hexlabsecurity@proton.me>
+In-Reply-To: <307b169a-6ac8-4ae3-aded-b40a86608d01@linux.ibm.com>
+References: <20261028-b4-disp-dd3e4ebb-v2-0-3747658d59bd@proton.me> <20261028-b4-disp-dd3e4ebb-v2-1-3747658d59bd@proton.me> <307b169a-6ac8-4ae3-aded-b40a86608d01@linux.ibm.com>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: b53ba2b9958bbabe32f0edb2be47a69d43d435c4
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -83,124 +64,83 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCQAwAf6XkbCANu334K+LBpmkbD2vZVBFK/
- 91VjzMws4NrNnU4VztkfZnbIxXgUwWy3NKsaGNhYOKm5rrHIeBoviJLpK6NAUWEQkdKsZ+gZGv
- Wyd6/5QWSbnD9S38Od5XtO4Pj+ABiAa67eQAAAA==
-X-Change-ID: 20261219-b4-disp-2c508754-ccc0480e059f
-To: Jakub Kicinski <kuba@kernel.org>, 
- Alexandra Winter <wintera@linux.ibm.com>, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, 
- "David S. Miller" <davem@davemloft.net>, 
- Hidayath Khan <hidayath@linux.ibm.com>
-Cc: netdev@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, 
- linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>, 
- Thorsten Winkler <twinkler@linux.ibm.com>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797667938; l=4180;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=dU2b7mxJzHxxefPTkSlRZ/zxknLT7uD+/wyEhD6REE4=;
- b=Cx8P3z/ItrBRfzqdZ0dIFHC8GCrl5MAid4Gp7J6Jmx4ltrLIJe/NLJ9ARvPMRsCAwqhWgEo7o
- 9D6GIJAccWjC6uPvrQCX0OUePQ5+v/FZEaDKfQ1qtxSeaHqJ30Z4C2j
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Alexandra,
 
-A connack can land between iucv_sock_wait() returning an error and the
-sever at the end of iucv_sock_connect(): iucv_callback_connack() writes
-IUCV_CONNECTED from the iucv tasklet with no socket lock, and
-lock_sock() does not exclude it. The sever clears iucv->path and leaves
-the state, so connect() fails on a socket still claiming a connection
-it no longer has. A later sendmsg() or poll() reads iucv->path->msglim
-through the NULL pointer in iucv_below_msglim(). The sever runs on
-every failed classic connect that set up a path, O_NONBLOCK included.
+On Wed, 4 Nov 2026 17:14:40 +0100, Alexandra Winter wrote:
+> On 29.10.26 05:46, Bryam Vargas via B4 Relay wrote:
+>> iucv_sock_close() drops the socket's reference on its HiperSockets
+>> device and only then clears iucv->hs_dev,
+[...]
+> Could you add an excerpt of the KCSAN report to the commit message?
 
-Reconcile the state only if it is IUCV_CONNECTED after the sever, so
-an ordinary failed connect still returns the socket to its pre-connect
-state. Once the sever has returned, the iucv tasklet runs no callback
-for the path: iucv_path_sever() takes it out of iucv_path_table[] under
-iucv_table_lock, which iucv_tasklet_fn() holds across dispatch.
+Hidayath's mails give the function pair and a count (22 reports in
+the v4 run [1]), not the raw lines. All my numbers are from QEMU TCG
+with an emulated HiperSockets adapter, not from hardware. This report
+showed up in one of the 27 boots of my KCSAN run, on a kernel with two
+patches of the locking series that touch neither function:
 
-Fixes: 18becbc5479f ("af_iucv: avoid left over IUCV connections from failing connects")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-v2: commit message only. The sentence on the sever is limited to the
-iucv tasklet's callbacks (AI review of v1 [1]), poll() is named, and
-the sever is said to run only on a failed connect that set up a path.
-v1: https://lore.kernel.org/all/20260815-b4-disp-e1faf4b7-v1-1-2a8a143a0055@proton.me/
+  BUG: KCSAN: data-race in __iucv_sock_close / afiucv_hs_rcv
 
-Run on s390x under QEMU TCG (two vCPUs, -icount) with a model of the
-z/VM side of IUCV and two emulated HiperSockets devices, not on z/VM
-or hardware. Kernels: net at 9287b6bb221d with and without this patch,
-KASAN and lockdep on; neither reported anything. For the cases below,
-both carry test-only delays that open each window every time, and
-test-only prints.
+  write to 0x... of 8 bytes by task 1 on cpu 0:
+   __iucv_sock_close+0x2cc/0x520
+   iucv_sock_release+0x4e/0xd0
+   __sock_release+0x74/0x140
 
-I made connect() fail with the connack in the window four ways, two
-boots per kernel: O_NONBLOCK, a signal, SO_SNDTIMEO, and O_NONBLOCK with
-the connack held in the iucv tasklet. Without the patch, each left the
-socket IUCV_CONNECTED with iucv->path NULL. poll() and send() then read
-msglim through NULL; here that lands in lowcore and does not fault.
-shutdown(SHUT_WR) read the path id the same way and sent an IUCV SEND on
-path 0. No path 0 was open, so CP answered rc 1. With the patch the
-socket was IUCV_DISCONN, with no read through NULL and no SEND. With the
-connack held, the sever waited for the callback, which set
-IUCV_CONNECTED before the sever returned. No callback ran for the path
-after that. An ordinary failed connect() ended IUCV_BOUND on both.
+  read to 0x... of 8 bytes by interrupt on cpu 1:
+   afiucv_hs_rcv+0x2ba/0x6f0
+   __netif_receive_skb_list_core+0x43c/0x460
+   netif_receive_skb_list_internal+0x4fa/0x6e0
 
-A SYN|ACK aimed at a bound classic socket left it IUCV_BOUND with and
-without this patch, one boot each: since 80230a18c164, the lookup in
-afiucv_hs_rcv() skips it. With that commit's check taken out, the same
-frame made it IUCV_CONNECTED with no path. Without the test-only
-changes, my 17 other tests of the z/VM transport end the same on both.
+> Would it be a simpler alternative to clear iucv->hs_dev  in
+> iucv_sock_kill after iucv_sock_unlink? then it also would help for the
+> afiucv_netdev_event() issue (read still needs to be put under lock).
 
-No NULL check of iucv->path is added: by inspection, a reader can still
-load the path before a sever clears it and use it after the free; a
-check would not stop that.
+I ran your form (dev_put() moved with the clear) against my reorder
+on net at 9287b6bb221d, each with 2/2, KASAN and lockdep on, with
+test-only delays that hold one side:
 
-[1] https://lore.kernel.org/all/20260820193752.1074271-2-kuba@kernel.org/
----
- net/iucv/af_iucv.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+- A lookup in afiucv_hs_rcv() that has matched the socket: with your
+  form the reference goes after the lookup ends; with my reorder, as
+  on net, it goes while the lookup still runs.
+- afiucv_netdev_event(), held before its FIN: if a read over the
+  window closes the socket meanwhile, the FIN finds hs_dev set with
+  your form, NULL with mine, and gets -ECONNRESET with both. If the
+  socket is released meanwhile, KASAN reports "slab-use-after-free in
+  iucv_send_ctrl" from afiucv_netdev_event(), on net and with both
+  forms, in all six boots. On RFC v5 the FIN after the read's close
+  still runs: -ENODEV, or with your form a second FIN. So yes, the
+  walk needs the lock, as in Nagamani's two-pass patch (by
+  inspection).
+- An orphan (the child of a SYN that arrives while the listener
+  closes) holds, on net, the listener's device (by inspection) or
+  nothing: in my run it copied hs_dev after close() had cleared it,
+  held nothing, and an unregister finished in about 60 ms. With my
+  1/2 and with your form it held the device, and the unregister had
+  not finished after 25 s.
+- The cost of your form: once recvmsg() has closed a socket over the
+  window, an unregister waits until its fd is closed. On net and with
+  my reorder it does not. If the socket was not closed, it waits on
+  all three.
 
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index ce13fe3c85b5..654056c6a05c 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -789,8 +789,16 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 	if (sk->sk_state == IUCV_DISCONN || sk->sk_state == IUCV_CLOSED)
- 		err = -ECONNREFUSED;
- 
--	if (err && iucv->transport == AF_IUCV_TRANS_IUCV)
-+	if (err && iucv->transport == AF_IUCV_TRANS_IUCV) {
- 		iucv_sever_path(sk, 0);
-+		/* A connack may have landed while the wait was unwinding; the
-+		 * path is gone, so the socket must not still claim it.
-+		 */
-+		if (sk->sk_state == IUCV_CONNECTED) {
-+			sk->sk_state = IUCV_DISCONN;
-+			sk->sk_state_change(sk);
-+		}
-+	}
- 
- done:
- 	release_sock(sk);
+> It's hard to discuss this with an AI, while the locking series is still
+> missing. I would still prefer to fix that first.
 
----
-base-commit: 9287b6bb221d039c444faf4176187fcbf09e8bf8
-change-id: 20261219-b4-disp-2c508754-ccc0480e059f
+Then 1/2 waits for the locking series. v2 1/2 should not be applied
+as posted: it leaves a matched lookup the same as on net, and it
+makes the orphan pin the device. Neither form closes 2/2's two-reader
+race (see 2/2) or the UAF in the walk. RFC v5 closes that race and
+makes no orphan, with or without your form. On v5 with your form,
+the reference also went after the lookup ended, and once the walk
+takes the list lock, a clear after the unlink needs no marking (by
+inspection). So after the locking series your form is the simpler
+one, at the cost above (on v5 by inspection).
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+[1] https://lore.kernel.org/netdev/38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@lin=
+ux.ibm.com/
 
+Thanks. Merry Christmas and happy holidays,
+Bryam
 
