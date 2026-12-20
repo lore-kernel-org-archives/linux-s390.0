@@ -1,79 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755962;
-	b=xT9ezaoj8lvCKAKmCd+vsNF/XjXVdav4e6qeCiYvp88c+2SuYkYEPJF8Dbp5ntPtz8Te
-	 2ZR14YOXpezasAsYUb1mpnTC8wJUwAxEEPFN1yJaJlGoLM01KH+x2Cr6fEd3WMUu1AJv/
-	 b6N6hFP19Tp+h9eezofhRzBD0zCCLt/1e4gPmtN16/HEhmy54J2DLVZmZztlv1BLHClY8
-	 Qwpt+H6BpDue1jlkeufIPrdOa8nS2xKUTrpyjmSYzn62Y3IQezcfVrv/Rr9l+clWY+kb7
-	 45Csv1213OGIDxW39x1TbpQ/vgUJlztO7Oof+8MxpDVCbopYWY2n6XW2rLqD87hw5HQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755962;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
-	b=IuX5IglZjpVVVSHOPT1aHawpHCeHpH3BfqoKj8qUZtO0LyLJs2VXqpAx8SgZTcVMuzV4
-	 oef1Pn6DmicNl6inm7S8kGo8GMkIdcnXI9cF1iM79IgumjR8xbXsYhFuY8mZ1qDZzxkpj
-	 OIlr9kMybLr2oLmRNvmVStisXjnyOFdK9V5QifSD37lvrRefr2XqMZwVoMMsrTFUT35zP
-	 WWibpgHcl1YdiVAzvPlgiiDoBw/p52OlcJ9sjcqmCG4Yadx3zBv44Sddg+ZZM3frXD0Ee
-	 U6ePAKwCooyXcgBdKlAyC9y+0m1hDx2rqhK9I0nNCDXVMDa4Hi74kiXZdyCasJtw0+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEpKQbpp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2EA606A6BE;
-	Sun, 20 Dec 2026 08:39:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEpKQbpp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755961;
-	b=29bpaCZgbRHRF/e1kLIZSjMLmx+FjjI0NQdVk22+GfC9IEz+VACoRJuVasq1ZLRKctoT
-	 mK+xb+pM1LO35XEpKG526WnwL6HO6blFKn/7rycRN/34/77JWzijFomAcxJ+v/OVF/ZWE
-	 Z2Dekca8bMfr6AaIfjwRkzpjX1LhXd+kHjYnGES9hAFz/0lIO/SyPioKN6l6e2gp49ZkN
-	 gZfTULpFmdtsY1McNbXFtzFBKQRxjotH9jyltZPxOXwA9ALFdjEcVymPUfuCMhMzZktff
-	 r2OVA/5KFr8e/V8mViKegNpAghDVdoTV6LpxaHSPTAY67guMoY8fEH/qIqksed3DgRw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755961;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
-	b=0bh3mERcM8ks5tYDp7R2T+vxlGHSYFGDKQmLMKkNhGI2NXD+6jaBjbbGwx4aZA/je29/
-	 cTg4baG4m+9xzzcfMr0b3LujmUn182y3iCtE3PELlI+kywZtrZFRSZbgWxHQQ2DDgk8HS
-	 bstNrNKurxieN2J6/Qb+wY4SgpdQl8ynuZjBfukM8qWZWuclOFwg4be+hNhbFzuZIJFTm
-	 SP1fmcBvwJq4PXm9qka3BnM8OFcbmfTXl4tjGubOvx2Wj9YL3wGZScNCL8b7RSnXYLyk2
-	 BhVUS6pcJlc5klBUyTe9APgWCYtrztB5nc7YvDWtRRqCHd8hGnu0Hzq+s0VQtB0g5Pg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797782777;
+	b=cNBhcphkFcPauIu7EIlmOQ2I+DuCGrRNiPUYpJHfHbUEd/cZoRRifw8KITFyZU2//Lqk
+	 nGg7jpIsPPMCRy6GQT7huHDh1UM9zVzF1LYtaOSskUWqagCW/eR1LS5RCFiSIzgpl5qk9
+	 YYOBqJ6BIVn752jN7PxDGBLdzHABPDBs+Ggq87qH3nPZXlFjLt/2uMK4EnMe9qOfiyuGe
+	 DU8BLusKX9KduBOeU6ifEq7Y+AgyHpmnfOCbRTcb8AF7GbBJgn+CdQlbR6JTYCXb+OBkD
+	 U4/ZwrxaJKCirhPRsJqvP/eQqHHbHxtrXo5tX5BuQPzLIGneiVu3zvbrUNoMvb9GfSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782777;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+	b=LY+j+fK+Vf+SOhOYn11mxYjUkp4gg16FRHoxJy13/t3HIISutGUSkN+HtkeIdj6bqffs
+	 bi0NlFWdlGgpTeWK21VGIZKmVIESo5wN0ugyUzDqA6dQmiyINqVZE2ZROXQHoQJquo00T
+	 VfAVmJby/DWLUFSCfETjOSsDVOA4tmuV8pA8WWUPBpmULJowoEyCzxZozDwP9jP4Mz7fq
+	 lvj9suAruQe5CgnCbg3s00kItVhcNUboUvelj4CfUB2Fe7hKh4PtQeBMxXyfmSYQXNaBT
+	 4NWYYAqENJvWzBmetGfW2cJ4D1ftWz92ddYkhC7A2PTerQ/kSnAv4OhY7aJCqKzGr+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GydHCw82;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0EE21F000DB;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755961;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YEpKQbppOFx1P4uzT4n3VlDybZlKsZqHroa4u5GmPCSt133FTXiin6o96McXPwNEK
-	 vMGdnIoMmsdNOO0A2uYQva85I3OhkWDthPKL86aZk2KxDSFwYEUR7DDuQ2Qhz0ux2C
-	 ums/2JxlVP+0oAi0zt8GN+Qssc4UmUJno19WZtKEpvg2HI+HDdyeYXperLgAhAvMhK
-	 KwHW2dPLg9sagGfCYhdfaFtEaYn/jlj6jNepUmua4ziZahrMf0JUqFtccT4oD8dp4T
-	 unHccJ5jW0bx94dy+wiMWr8j3DyWqFdgC3AhGGLoNxD5/WMBgR4PBU3Fy5tT3m8hz6
-	 i5aPeyBN8QmOw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DAFAF55BDA;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:22 -0500
-Subject: [PATCH RFC net v6 07/10] net/iucv: set RCV_SHUTDOWN under the
- socket spinlock
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03E9606A333
+	for <linux-s390@vger.kernel.org>; Sun, 20 Dec 2026 16:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03E9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GydHCw82
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so35464395e9.3
+        for <linux-s390@vger.kernel.org>; Sun, 20 Dec 2026 08:06:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797782775; x=1798387575; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+        b=GydHCw82YDNi73P8CQ5Vg6M1vuqszKCD1iEVNTDPk1F+CJpTJ0XYq7a67qBTMeoHQH
+         1e3AKNcG/TI2ucqTAUbOZFAdiiD0xRUzM58lByOJHvwwxq+FKIhTHHzJi7vFqgaRCx11
+         rXOBehiayG1IknIMUVR9PZO+qadc9B+8jd7lE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782775; x=1798387575;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+        b=r+zx694T/m8HeYddYbnJhO+dCH0EDJo0f390lRURFCNe8457QIo1Rxhc/85xkiLfiC
+         nQx5SQ09Tsw6LSQM4FbgWxe4dEYirQPUgSpvCicnvkItLq1zXLtb9pRv65hQs2TVJ3cQ
+         Yx24pMr6uPdKi2hAJ5KROACeUY0WWu7RaHNG1G04ajoi7RT5zUPIy+x1Ii9EY/gZ3ZCi
+         rIV2rf6vs9F46KRs7G1nZEF+tl9/c1BE4K1JC32ZvUc76/Hf69BpVsJnQ+rJkdmz4aqx
+         kbrUq6/8rH6d0QxB1sT1hZGWz5pVRyLCbvi1s1UZ9e9SxndCJsaS5XjV02ZF71WIyNi6
+         GaZQ==
+X-Forwarded-Encrypted: i=1; AL+hErG3EnCLE6FpP3oBskBeEAFJDmRf7fy/mb7ntMHzlgDYp8eNhA+3zGw/Jf2hOhGn6Ob8DiFy8k9lxNIH@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBYmPc3dn10wAa4H2izDBRuicZUyBgkPqkdZAPIAcX2JfSBcCt
+	I2UwstuyTERMQrC+GzPOeAIhqp3qzgrS73+fWgW2DjYVJbV3Gb2E6OrNyVruVlBHKl0=
+X-Gm-Gg: AZFdTZfPncN/vAXTmmV3hNdKpf4OmgPh+CATEzI12R8HwyLvArWQ8iHszna7TOOTW6X
+	G2p1P9BqZFdre9h82z35ejN4RK0LWrncOYDlUZata/UStyk3y0CC2Q0smRIcuLHlWTKtTRzF4Bn
+	iNa0MlwFh7XFneSFVa/SH7PeIlc/iWi+YduwboDS/LZFSs6JjjrKK8Aagbuf+/6piPU/XpQw3Lh
+	DOVmeiT589WuYZM7bk5fWtcOfjiKG3jr+VOtaIg77xRU7GH3FoeUHJgICpqxJgHyviPKo4tg+gM
+	N3mgaJeNSZPfH6xqy9rdzndw5QGCP+PCEYvbEMDKSrJo9MUuF0WizTQzaoWSa28VrKsBgvTsZca
+	0qyhiE33glJ3jYUSMjpTO1rL9pzGf9+KWgA4JhXUAheteOtF1VeHJM9Wfcwum9BhLc5c4IH5hjr
+	1pTvpL70MJ3z3l2wadEmGHHC+LHQDVbB4apUFV2LGb1C6GXrFB+BVjiuOrmSONgwqPSfZydHgVY
+	+2X2qcEs+bPJaumkvI9r1iUAWUYOaQLwAJ3ncxjnL0D9RF9Te9jmVZP4O62MnZP+NP+Hr8aeFPs
+	B9Jr9pfG2AiBwyTNGF9TCdJER0Xpwr1yc3Fk/I90hiAIuP02l3KJ/ylwom2IWrFAmh1pCr5oTDC
+	cIyTMV2sxao/rzGY9cTZF4QZjEyIdmjgXgyKkAgdN1ku2Q/PAYUQKML00TYiBYnyrB9MO4hdtFB
+	da3MaNafwp9rYZ6Hy6gMuHkNdSl3Ova4kPZt6ptLYE5WdJFXPBsEK5f/aLXDimstExxaKGKdlN4
+	xOyj0NsVJjhB9z8ILd2+ceUjJduIKeK3thS7/1N9aQdH7MJtuuaa7mFvUSZUlEFiw==
+X-Received: by 2002:a05:600c:4e91:b0:4bd:bf11:c3cf with SMTP id 5b1f17b1804b1-4bdbf11cab5mr28171825e9.16.1797782774562;
+        Sun, 20 Dec 2026 08:06:14 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm117593885e9.13.2026.12.20.08.06.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 08:06:13 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:06:10 -0800
+From: Chris Down <chris@chrisdown.name>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <ayf88sLKTwsm7NuD@chrisdown.name>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <axrTVeU4vOf4hM33@gremlin>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -83,149 +135,25 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-7-fdf21043a3b3@proton.me>
-References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-To: Willem de Bruijn <willemb@google.com>, 
- Hidayath Khan <hidayath@linux.ibm.com>, 
- Alexandra Winter <wintera@linux.ibm.com>, 
- "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, 
- Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- linux-s390@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=5008;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=T+mzLARt5k19G9uL4PIBE2RZFi+bTcZgIGRuZnM1ff4=;
- b=Oz/24y93rywkdjCeySs7P1BBPsK9mXk0aE74e+zMyHZrbGyKWfmZxEebFnEJxoWxtT9NBjrbp
- aV4GdjQfC4kB7qyLtEBpia3cuAu9UFc7KYk++yz3qwOkfzLmykdLwDs
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrTVeU4vOf4hM33@gremlin>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Hi Lorenzo,
 
-shutdown(SHUT_RD) sets RCV_SHUTDOWN and purges the receive queue under
-lock_sock() alone, and nothing orders that against a HiperSockets data
-frame: a frame that tested RCV_SHUTDOWN before the bit was set is
-queued after the purge, and recvmsg() returns its data after
-shutdown(SHUT_RD) returned.
+Thanks for the review!
 
-Since the previous patch such a frame is received under sk_lock.slock,
-also while a task owns the socket; one that waited for the owner runs
-when it releases the socket, which shutdown() does only after the purge.
-On HiperSockets, set the bit and purge under that lock. recvmsg() sets
-the same bit under lock_sock() only, when it reads a zero-length record,
-which is how the peer's SHT arrives; that write and the frame's test are
-marked WRITE_ONCE() and READ_ONCE(), and only a frame the peer sent
-after that record can race with it. The z/VM branch is unchanged, less
-a line that was commented out.
+Lorenzo Stoakes (ARM) writes:
+>Andrew? :) I don't see anything on-list about this, so presumably an off-list
+>request.
 
-Without the previous patch this one changes nothing: the frame then
-takes no lock that shutdown() could share with it.
+Yes, that one was off-list, sorry for the confusion.
 
-Fixes: 82492a355fac ("af_iucv: add shutdown for HS transport")
-Reported-by: Hidayath Khan <hidayath@linux.ibm.com>
-Closes: https://lore.kernel.org/netdev/b3fea2ca-25ff-42c0-812c-f8cc6bb6667e@linux.ibm.com/
-Cc: stable@vger.kernel.org # 6.18.x, with the previous patch only
-Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-v6: no change; Tested-by from Hidayath [8].
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-7-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-7-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-6-35677b68e697@proton.me/
+>Can we not just have that change be part of this series?
 
-This is the first of the two races KCSAN reported on v1 in the mail the
-Closes: tag points at: afiucv_hs_callback_rx() against
-iucv_sock_shutdown() on sk_shutdown. The second, on hs_dev, is fixed by
-1/2 of the two net fixes from 28 Oct [11], which are not in this
-series.
+Sure, I'll put the move back in for v5.
 
-On Hidayath's z/VM guest, net-next read data after shutdown(SHUT_RD) in
-62 of 354 cycles and v5 in none of 243; on the LPARs v5 read none in
-59779 [8]. v5's notes (link above) have the tests of this patch. Its
-code is the same in v6, and v6 gives v5's result in v5's default, z/VM
-and opt-in tests (cover letter), the shutdown(SHUT_RD) test among them.
+Thanks!
 
-The z/VM branch is unchanged; what stays open there is under "Still
-open" in the cover letter. The AI review of v5 [5] points out that the
-purge now runs under the spinlock: a cost once per shutdown(SHUT_RD),
-left as it is.
-
-[n]: the references of the cover letter.
----
- net/iucv/af_iucv.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
-
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index b21b5c8b4ffc..060d1be15205 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -1520,7 +1520,7 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 	rlen   = skb->len - offset;		/* real length of skb */
- 	copied = min_t(unsigned int, rlen, len);
- 	if (!rlen)
--		sk->sk_shutdown = sk->sk_shutdown | RCV_SHUTDOWN;
-+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
- 
- 	cskb = skb;
- 	if (skb_copy_datagram_msg(cskb, offset, msg, copied)) {
-@@ -1722,16 +1722,28 @@ static int iucv_sock_shutdown(struct socket *sock, int how)
- 			iucv_send_ctrl(sk, AF_IUCV_FLAG_SHT);
- 	}
- 
--	sk->sk_shutdown |= how;
--	if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK) {
--		if ((iucv->transport == AF_IUCV_TRANS_IUCV) &&
--		    iucv->path) {
--			err = pr_iucv->path_quiesce(iucv->path, NULL);
--			if (err)
--				err = -ENOTCONN;
--/*			skb_queue_purge(&sk->sk_receive_queue); */
-+	if (iucv->transport == AF_IUCV_TRANS_HIPER) {
-+		/* Set the bit and purge under sk_lock.slock: a frame handled
-+		 * on arrival tests RCV_SHUTDOWN under it, also while this
-+		 * task owns the socket, and one that passed the test would
-+		 * be queued after the purge. A frame that waited runs when
-+		 * the owner releases the socket, not in between.
-+		 */
-+		spin_lock_bh(&sk->sk_lock.slock);
-+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | how);
-+		if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK)
-+			skb_queue_purge(&sk->sk_receive_queue);
-+		spin_unlock_bh(&sk->sk_lock.slock);
-+	} else {
-+		sk->sk_shutdown |= how;
-+		if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK) {
-+			if (iucv->path) {
-+				err = pr_iucv->path_quiesce(iucv->path, NULL);
-+				if (err)
-+					err = -ENOTCONN;
-+			}
-+			skb_queue_purge(&sk->sk_receive_queue);
- 		}
--		skb_queue_purge(&sk->sk_receive_queue);
- 	}
- 
- 	/* Wake up anyone sleeping in poll */
-@@ -2272,7 +2284,7 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
--	if (sk->sk_shutdown & RCV_SHUTDOWN) {
-+	if (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
-
--- 
-2.56.1
-
-
+Chris
