@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797755961;
-	b=uVyvdQ1S9xHt6j/5iJDQsz944eFYEvZGL24KlCe/+oBJzH2mM5AvkAoXdhmsAHQLqJpr
-	 Pug2nr2YY0rMmqzg7FWIXrXLzf3VFNAFvvU6qP5UC6RQQeNuJpl/Lgf79n6fhLx6zuUL1
-	 /xxDrJ0tl4PqwroTZnZ6ve0/Eqkc+b+YoNd8xCf3sw0Neg9xE0cYtaW6aHGv+n80M5DaU
-	 Fycrw5LB8OXVjb89fUOsJQNL+n6qHTBKWte9lqqRKI+oiDgx1FOaIqTr8IahBORNlArc0
-	 sPL3tIi4MjkJFE8XpEDG0YI2xOWCrdvWIcNqP/M8R0PGHu4hIE7HNuNFlzxVx1T3lKw==
+	b=0aTZbCRiBicd2VtjyC+Z/3Ev4kmzZiuB6bzleHhraaI18gN+oW+L8+e5xmNSIs5gNHqL
+	 Ogb2rRrBly62V7STwk3693JInUnjE9anlgboqLeMRH2wa1yhFSv6uk5ocl9SSKw8T9h2c
+	 xzd/J2GbTchJIzLxqYGh4aEAQ3AKcrh4DnHsa94nMia9jasa5z3diCgqKci3qDoeGETx9
+	 Y1797OuvwvZHJ9hPTRNkJoCawdOyBgHg6K4H1u0GZb4y+ibPnBctkyYhZTPoljfoCutbb
+	 ArtsLgDDOej6siJbr7G58wEAn4PEHM74TPo+jX/A6/zcvynB0Ei3Kp9PdJRz9t5GWUw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797755961;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
-	b=5lC+TjaF2fdaBqc7/Bb9pHi2xd9nDZKAZ8pdZ384JCfJje9SAjY6rBJ/+KiaOdQ2gZDo
-	 HcO9sWHcrIQ6+AhckvbpZpdaJvqrQFbcueVBB7KGMKpk61HalkFV+vb5KntDkfPKm4WDf
-	 QE8uhLQF3TL24FS9XOaJbEF3Dtk0WP/DvSvZOB40dpK7/3UXY/rMyrwc1454J8SaxZKzL
-	 70hpgiNn3NVgY1lwT+1yM9clO4PcqTCq0WzHINhgI31Bg3Xx1nhUHGTwpY2yv0UWQywkk
-	 U+Uw7eaODAwYj6t1gcwxqarEqapdnHEKlyua3dB1oSjUaq5ABDiJvnoOK3SiMZYrRUg==
+	bh=XOMtLAvWdHM0BrD9/n/1IWjsNTssgqkNvC+lFgX8pCc=;
+	b=t3yFrUQOOACIkANkAQ/H64blfachfKEtKjv+VVRpUlFhfLSFFixREPj9EsBJQGSvW4yA
+	 SMaq8TNNk6NwXTgaLYMKWlGmcYYFk/qf8JGmUPV3HjWbzGdXmK7AR/NVL2zy4nXFFgDku
+	 NMiSpEIacQPR60lBZGc3ud5i0TA8rxDopmnEUI3c7IA71wkDhbtDDt2GO6Q5xYrN2ESCH
+	 pTBi9MgPlYc479QrZsMRW4WePL4b/MOVZi1aMH7XK7Xnz7c7dy4tFySNXXWJbaI6sLhaD
+	 uicQdytRRsjo/npKgEac+9LY6aE5Vl/RwPmMOvvW+aD/8zigwDlb4R5+kWMyJuR6Xfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZiPV/5zl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgoR0va0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43661606A6A9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFEB606A6B7;
 	Sun, 20 Dec 2026 08:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiPV/5zl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgoR0va0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755960;
-	b=18jxvimEP7st7+1W6CCJsYs0VL5xs/VYFxDnUaXuPHDjyvwXnnQVSMJrPtiE/j9QLp+P
-	 XES4zvB8PFEGna2UUKwNz5JFbKngSpQ5UmzrTf06nMG8OmJWaZAhSgBrF8lJf2RKFW+SB
-	 uczV1n2sIsde4rp7s2NzV/h/6NchraVKHwvcW3G9C/5jONTghK31L1eEo5c8rjInDmqOR
-	 COhIAzuQeUngbvZ3cC/wn3THS7o1r6idD4mcbXXEkFGgLZAKRuLofdMdL6ziEPwYm84c5
-	 WvHKuJqCT1xDG5IXImsviQBQydhIrb6AHblxguy3AW/X33usIhlYGOpJiPTdzc1Qx9Q==
+	t=1797755961;
+	b=xubEnzFk+VCtnSD+R0yiic66Y6qbUoi206jJ24v/9Nue6kXNhHNgSRKqyD3STJcBF7Ym
+	 K0Em7QeCdZzfyilwUg+UhDOQTU2VXmnc/HsSMlAOQtH80OLiKqlz1UnNlcEE7wC+b5+So
+	 3NgTxbQc3n2ZRydgugAFJankAmGFR+P2rjI5ZLFXQYu5yC7tzO5TUl9FFhfn+il0YVRnI
+	 GjlA05cuWr3dOpSr3NDAa/XG/53/iNKAMWGRM8AtuN2a9a5NiE0M7mc/PLTEf8+X8Dlvy
+	 l33iWXcDTnIBv9Xzq5Q3GAdbsufImvlrQl82QWSMchTu8nVGRjQc+zQe7NYk/z0s5zw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755960;
+	c=relaxed/relaxed; t=1797755961;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
-	b=sF4jnYHWmBy267X7Wae4nKjjF5uE96Wi4iE84B0fl9bhI9Paysuj2MbNJSkAJGzL6EOJ
-	 Zuu6UlmEizHGjSulB99ElGGpl1vhz/DUZpaC5LmgwPr98Aemo2NUtmxju5di4bysBpQQv
-	 86P4Gpx2QQAzB4ugYcRU88VcEMiRhs9m90XIGemSDFWAplYTNDPin/D9lub6C08k1WtgX
-	 74lJSwIjq+BlxvV0YM0/J76rJmPazT2wfSwbxd+H1a8TwAqJF8gaf249g1pppELAEmuS5
-	 GiQzr13hBjmc0vHFZBFW0nwMFN5GVDVYilfPyfch101T34QXd7666eZT2szfBRxutkQ==
+	bh=XOMtLAvWdHM0BrD9/n/1IWjsNTssgqkNvC+lFgX8pCc=;
+	b=2o24c0GoOvI9eJrqG5pAzPSLgdBlV2AqNbEkMr1f0qbQlwQpnStZJEe1qH+oMLSoD+Mh
+	 E6tbh59Ny/K0X/7EnyHFBkPsQ5GCBzDhP5wrb67I8oNvh1FhvVeQhDfMs5h+7kbAWsg4j
+	 /ZelHWb8XdkSE/uLcKMonHt8M2SKFvLRKSh8cSTteHojOD3CqMCMblZfHeX513Dc7c6eY
+	 Tspqk6FcMxvXNZP06WgXzgrs/+c+v+sWGM7FsmzcNGzWs3Ns9M+bSGuEdv3Zzk6acIuEz
+	 unHVeM+ErQMKOqrzTslPo61wEwIBx8/6w2Rsaj+k14wq4mJ8utlolxKpdDwZ3IKj7pw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 63F321F000E8;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 272901F00AE7;
+	Sun, 20 Dec 2026 08:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755960;
-	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
+	s=k20260515; t=1797755961;
+	bh=XOMtLAvWdHM0BrD9/n/1IWjsNTssgqkNvC+lFgX8pCc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZiPV/5zlQyooVEIeHelGgCLwZdzy2ewm1XokLOvgyanUS26/F2WvLzEE7GfljSNQ9
-	 y65mkZm+gezAJWOaEr/MY/rbTzTryHhmSBOud4XaT75HkT+Nx+6NMdHFnYM0XFyMZ3
-	 mnOZurr5vSqAFOeWhp+aHFegQ8yvSsffuUzaODGm5DT7NBgxud2516qgEtle8KU5bi
-	 S0NX7OBhSwp93NYGLG90qg9CBSMz+xPEWbG6uNPQo0PdEAjVgUNzGrCJKdorl2PFug
-	 ftCMyXOuYsBWGFRxQ3ow7fyxtQX5msRc7l8+tW3t2XIR4iGmxSesRFOBHyLp22az/2
-	 1K4QBu1i9WIQg==
+	b=FgoR0va0VPVqsviHkWaeiYPsXycdt3zeo0pVkI7Ml8X4sbD/TzMbejZlIK9Tb9HUe
+	 NSovyqm3ptUtzcrrPlKyeopy/C/belgmv5RlbaN+lyA7pnC4BolLJrpjT8Sic+mqt1
+	 5I2DdHWyW5BEY+pku1ryTsdVcPG6Dcqf/YpZMLlU3JjBQFkHYd3ZG2eF561LuiDNN+
+	 0BohT3MiczQ2TcoRv+wSIZjzAFSlIUN4YUNIpuwhhWbDoSzQCjnLbYDL9tn6fiIQVu
+	 1PdAl6kY/R9b+M+JAXN5j2v40wfUUDojSvjBcIHrQZ6vDWHLQlJGmOrVHTm8AOVyor
+	 ztcVL+nD/GJww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7789355BD2;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7C95955BE5;
+	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:20 -0500
-Subject: [PATCH RFC net v6 05/10] net/iucv: factor out the HiperSockets
- frame dispatch and state changes
+Date: Sun, 20 Dec 2026 03:39:25 -0500
+Subject: [PATCH RFC net v6 10/10] net/iucv: forget a SYN that the device
+ reports unreachable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-5-fdf21043a3b3@proton.me>
+Message-Id: <20261220-b4-disp-d4e86ca3-v6-10-fdf21043a3b3@proton.me>
 References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 To: Willem de Bruijn <willemb@google.com>, 
@@ -96,11 +96,11 @@ Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
  Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
  linux-s390@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=7935;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=6683;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=llMc6PLmH7RyWkqPvsAmsqybqvXoJY9ukT1Mt9aXjEU=;
- b=1PS1IM6GHbl2s5DLMHATg9sJjQBAZ238mfBZ0WKETTLSFFDymNjY1KwkH4iqtTeB/ojhGZXnK
- JTT+WIhpYFjD/gkH9wWZC8dn5Iwdukm70BeZOOFA3ZZq2OtBsakrkJk
+ bh=wgArP5A33jmUPNmf4+XOS9RSl8AfbZGll/FjrWNmqBM=;
+ b=YyD/DRZMD/1Y8rIX8X13t8RwEHwAWhw139iUusWeTvd0b+6RN95hl5vfM2wvmQp4s01OG/Zmd
+ Eo1nwDa0w6vDwtawkHa8t+XpaYrTsrs716dqfVx1aveCm/jN6VziFH7
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -111,258 +111,141 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Move the switch on the frame type out of afiucv_hs_rcv() into
-afiucv_hs_dispatch(), and the state changes a SYN|ACK, a SYN|FIN and a
-FIN make into afiucv_hs_synack(), afiucv_hs_synfin() and
-afiucv_hs_fin(). The three are still called under the bh_lock_sock() of
-their callbacks, which now test sk where they tested iucv_sk(sk), a
-cast of it. They are defined ahead of iucv_proto: the next patch
-reaches them from proto->release_cb. afiucv_hs_synfin() and
-afiucv_hs_fin() are the same for now and stay two: a later patch sets
-RCV_SHUTDOWN in the second only.
+When a HiperSockets device cannot reach the target of a frame, qeth
+reports TX_NOTIFY_UNREACHABLE, or its delayed form. af_iucv acts on it
+only for a connected socket: for a SYN, connect() waits at least until
+its timeout and returns -EAGAIN. And since a HiperSockets socket now
+sends only one SYN ("net/iucv: record that a HiperSockets socket sent
+its SYN"), a later connect() on it sends nothing and waits again.
 
-No functional change. The next patch runs the dispatch from a second
-place and the three state changes from the task that owns the socket.
+Clear syn_sent when the SYN is reported unreachable: a socket in
+IUCV_BOUND has sent no other frame. The next connect() sends a new SYN,
+and SO_MSGLIMIT can be set before it; the connect() that sent the first
+one still waits at least until its timeout. Other transmit errors
+leave the flag set: they do not say whether the peer got the SYN, and a
+second SYN could make a second child. The flag is now written outside
+the socket lock too: read it with READ_ONCE() where the owner reads it.
 
-Cc: stable@vger.kernel.org # 6.18.x, needed by the next patch
+Cc: stable@vger.kernel.org # 6.18.x, with the whole series
 Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-v6: no change; Tested-by from Hidayath [8].
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-5-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-5-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-4-35677b68e697@proton.me/
+v6:
+- no code change; Tested-by from Hidayath, who ran a connect() to a
+  user ID that does not exist [8]. The device reported the target
+  unreachable, and in 12 of 12 cycles, across two builds, SO_MSGLIMIT
+  was accepted again right after the connect() timed out. The same
+  socket connected again once the peer was back
+- v5's notes said that the connect() that sent the SYN is not woken by
+  the notification. It is: by the free of the SYN on every kernel,
+  through sk_write_space(), and with this series, for a SYN first
+  reported as pending, by 9/10's wake too. After that wake-up,
+  __iucv_sock_wait() no longer sleeps, as it prepares its wait only
+  once (Hidayath's report [15]), so the call polls until its timeout
+  and comes back late. With a 1 s send timeout and the SYN failing
+  during the call, connect() returned -EAGAIN after about 1.3 to 1.4 s
+  on v5 and v6, and 2.3 s on net, busy for most of that time. So the
+  commit message now says that connect() waits "at least" until its
+  timeout, and it is shorter
+v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-10-0bce531e20d0@proton.me/
+AI review of v5 10/10: https://lore.kernel.org/all/sashiko-outbox-250971@kernel.org/
 
 checkpatch asks for a Fixes: tag because of the stable line. There is
-none to give: the patch fixes nothing and is marked for stable only so
-that 6/10 applies there.
+none to give: what this patch repairs comes with 1/10, and on net
+without 1/10 it changes nothing a caller can see.
 
-No functional change, by inspection; v5's notes (link above) have the
-test of that on v5. v6 gives v5's result in v5's default, z/VM and
-opt-in tests (cover letter).
+The code of this patch is the same in v6. In the tests run for v6 it
+runs as part of the series: two tests in the 9/10 notes connect the same
+socket again after a delayed or an immediate unreachable report on its
+SYN, with one child at the listener. v6 gives v5's result in v5's
+default, z/VM and opt-in tests (cover letter). v5's notes (link above)
+have the tests of this patch.
+
+By inspection: a socket in IUCV_BOUND has sent no frame but its SYN, so
+the report is about the SYN. Every other frame goes out only on a
+socket that is or was connected, and no socket goes back to IUCV_BOUND.
+
+The AI review of v5 raised four races on this patch. They stay as they
+are: by inspection, each gives a peer on the LAN nothing it cannot
+already do on net with frames of its own [6].
+
+Not changed: a SYN that the device delivered and nobody answered, or
+one lost with no report, still leaves a socket that cannot connect
+again [9][10].
 
 [n]: the references of the cover letter.
 ---
- net/iucv/af_iucv.c | 155 ++++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 99 insertions(+), 56 deletions(-)
+ net/iucv/af_iucv.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index 9a98d032e46c..541a1a4b94b3 100644
+index 4b1bf00cf2cd..f65c7d110f8b 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -39,6 +39,44 @@
- 
- static char iucv_userid[80];
- 
-+/**
-+ * afiucv_hs_synack() - connect a socket, on the SYN|ACK to its SYN
-+ * @sk:		the socket, in IUCV_BOUND
-+ * @window:	the window in the SYN|ACK: the frames the peer takes from us
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ */
-+static void afiucv_hs_synack(struct sock *sk, u16 window)
-+{
-+	iucv_sk(sk)->msglimit_peer = window;
-+	sk->sk_state = IUCV_CONNECTED;
-+	sk->sk_state_change(sk);
-+}
-+
-+/**
-+ * afiucv_hs_synfin() - refuse a socket, on the SYN|FIN to its SYN
-+ * @sk:		the socket, in IUCV_BOUND
-+ *
-+ * Context: As afiucv_hs_synack().
-+ */
-+static void afiucv_hs_synfin(struct sock *sk)
-+{
-+	sk->sk_state = IUCV_DISCONN;
-+	sk->sk_state_change(sk);
-+}
-+
-+/**
-+ * afiucv_hs_fin() - disconnect a socket, on the FIN of its peer
-+ * @sk:		the socket, in IUCV_CONNECTED
-+ *
-+ * Context: As afiucv_hs_synack().
-+ */
-+static void afiucv_hs_fin(struct sock *sk)
-+{
-+	sk->sk_state = IUCV_DISCONN;
-+	sk->sk_state_change(sk);
-+}
-+
- static struct proto iucv_proto = {
- 	.name		= "AF_IUCV",
- 	.owner		= THIS_MODULE,
-@@ -2041,18 +2079,14 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
+@@ -93,8 +93,8 @@ static void afiucv_hs_fin(struct sock *sk)
+  * @mask:	the AF_IUCV_PEND_* bits to apply
+  *
+  * A socket closed meanwhile takes none. The test is SOCK_ZAPPED, since
+- * __iucv_sock_close() leaves IUCV_BOUND as it is. A socket whose SYN could
+- * not be sent after all takes no reply to it.
++ * __iucv_sock_close() leaves IUCV_BOUND as it is. A socket that has no SYN
++ * out takes no reply to one.
+  *
+  * Context: Process context, under sk_lock.slock.
   */
- static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
--	if (!iucv || sk->sk_state != IUCV_BOUND ||
--	    !READ_ONCE(iucv->syn_sent)) {
-+	if (!sk || sk->sk_state != IUCV_BOUND ||
-+	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
+@@ -106,7 +106,7 @@ static void afiucv_hs_apply(struct sock *sk, u8 mask)
+ 	iucv->hs_pending &= ~pending;
+ 	if (sock_flag(sk, SOCK_ZAPPED))
+ 		return;
+-	if (!iucv->syn_sent)
++	if (!READ_ONCE(iucv->syn_sent))
+ 		pending &= ~AF_IUCV_PEND_SYNREPLY;
+ 	if ((pending & AF_IUCV_PEND_SYNACK) && sk->sk_state == IUCV_BOUND)
+ 		afiucv_hs_synack(sk, iucv->hs_pending_window);
+@@ -930,8 +930,8 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
  
- 	bh_lock_sock(sk);
--	iucv->msglimit_peer = iucv_trans_hdr(skb)->window;
--	sk->sk_state = IUCV_CONNECTED;
--	sk->sk_state_change(sk);
-+	afiucv_hs_synack(sk, iucv_trans_hdr(skb)->window);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2063,17 +2097,14 @@ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
-  */
- static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
--	if (!iucv || sk->sk_state != IUCV_BOUND ||
--	    !READ_ONCE(iucv->syn_sent)) {
-+	if (!sk || sk->sk_state != IUCV_BOUND ||
-+	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
+ 	lock_sock(sk);
  
- 	bh_lock_sock(sk);
--	sk->sk_state = IUCV_DISCONN;
--	sk->sk_state_change(sk);
-+	afiucv_hs_synfin(sk);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2084,19 +2115,15 @@ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
-  */
- static int afiucv_hs_callback_fin(struct sock *sk, struct sk_buff *skb)
- {
--	struct iucv_sock *iucv = iucv_sk(sk);
--
- 	/* other end of connection closed */
--	if (!iucv) {
-+	if (!sk) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
- 
- 	bh_lock_sock(sk);
--	if (sk->sk_state == IUCV_CONNECTED) {
--		sk->sk_state = IUCV_DISCONN;
--		sk->sk_state_change(sk);
--	}
-+	if (sk->sk_state == IUCV_CONNECTED)
-+		afiucv_hs_fin(sk);
- 	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
-@@ -2164,6 +2191,57 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 	return NET_RX_SUCCESS;
- }
- 
-+/**
-+ * afiucv_hs_dispatch() - run the callback of a frame
-+ * @sk:		the socket the frame is for, or NULL if there is none
-+ * @skb:	the frame
-+ *
-+ * Context: Softirq.
-+ * Return: NET_RX_SUCCESS.
-+ */
-+static int afiucv_hs_dispatch(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct af_iucv_trans_hdr *trans_hdr = iucv_trans_hdr(skb);
-+	int err = NET_RX_SUCCESS;
-+
-+	switch (trans_hdr->flags) {
-+	case AF_IUCV_FLAG_SYN:
-+		/* connect request */
-+		err = afiucv_hs_callback_syn(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
-+		/* connect request confirmed */
-+		err = afiucv_hs_callback_synack(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
-+		/* connect request refused */
-+		err = afiucv_hs_callback_synfin(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_FIN):
-+		/* close request */
-+		err = afiucv_hs_callback_fin(sk, skb);
-+		break;
-+	case (AF_IUCV_FLAG_WIN):
-+		err = afiucv_hs_callback_win(sk, skb);
-+		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
-+			consume_skb(skb);
-+			break;
-+		}
-+		fallthrough;	/* and receive non-zero length data */
-+	case (AF_IUCV_FLAG_SHT):
-+		/* shutdown request */
-+		fallthrough;	/* and receive zero length data */
-+	case 0:
-+		/* plain data frame */
-+		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
-+		err = afiucv_hs_callback_rx(sk, skb);
-+		break;
-+	default:
-+		kfree_skb(skb);
-+	}
-+	return err;
-+}
-+
- /*
-  * afiucv_hs_rcv() - base function for arriving data through HiperSockets
-  *                   transport
-@@ -2244,42 +2322,7 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
- 	 data -> send FIN
- 	 SYN|ACK, SYN|FIN, FIN -> no action? */
- 
--	switch (trans_hdr->flags) {
--	case AF_IUCV_FLAG_SYN:
--		/* connect request */
--		err = afiucv_hs_callback_syn(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
--		/* connect request confirmed */
--		err = afiucv_hs_callback_synack(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
--		/* connect request refused */
--		err = afiucv_hs_callback_synfin(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_FIN):
--		/* close request */
--		err = afiucv_hs_callback_fin(sk, skb);
--		break;
--	case (AF_IUCV_FLAG_WIN):
--		err = afiucv_hs_callback_win(sk, skb);
--		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
--			consume_skb(skb);
--			break;
--		}
--		fallthrough;	/* and receive non-zero length data */
--	case (AF_IUCV_FLAG_SHT):
--		/* shutdown request */
--		fallthrough;	/* and receive zero length data */
--	case 0:
--		/* plain data frame */
--		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
--		err = afiucv_hs_callback_rx(sk, skb);
--		break;
--	default:
--		kfree_skb(skb);
--	}
--
-+	err = afiucv_hs_dispatch(sk, skb);
- 	if (sk)
- 		sock_put(sk);
- 	return err;
+-	/* A HiperSockets socket sends one SYN: wait for the reply to it */
+-	if (iucv->syn_sent) {
++	/* The SYN is out: wait for the reply to it */
++	if (READ_ONCE(iucv->syn_sent)) {
+ 		err = 0;
+ 		if (memcmp(iucv->dst_user_id, sa->siucv_user_id, 8) ||
+ 		    memcmp(iucv->dst_name, sa->siucv_name, 8))
+@@ -1819,7 +1819,7 @@ static int iucv_sock_setsockopt(struct socket *sock, int level, int optname,
+ 		switch (sk->sk_state) {
+ 		case IUCV_BOUND:
+ 			/* the SYN gave the peer msglimit as its window */
+-			if (iucv->syn_sent) {
++			if (READ_ONCE(iucv->syn_sent)) {
+ 				rc = -EINVAL;
+ 				break;
+ 			}
+@@ -2339,7 +2339,7 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
+  * as it is. A frame finds such a socket only if it was looked up before
+  * close() cleared hs_dev. A SYN is one outside IUCV_LISTEN; a full accept
+  * queue is not tested here. A SYN|ACK or SYN|FIN is one outside IUCV_BOUND
+- * or for a socket that sent no SYN.
++ * or for a socket that has no SYN out.
+  * A FIN, data, SHT or WIN frame is one unless the socket is connected or a
+  * recorded SYN|ACK is about to connect it. Data, SHT and WIN are strays too
+  * once the peer's FIN is recorded: the socket stays IUCV_CONNECTED until
+@@ -2743,6 +2743,14 @@ static void afiucv_hs_callback_txnotify(struct sock *sk, enum iucv_tx_notify n)
+ 		if (sk->sk_state == IUCV_CONNECTED) {
+ 			sk->sk_state = IUCV_DISCONN;
+ 			sk->sk_state_change(sk);
++		} else if ((n == TX_NOTIFY_UNREACHABLE ||
++			    n == TX_NOTIFY_DELAYED_UNREACHABLE) &&
++			   sk->sk_state == IUCV_BOUND) {
++			/* An IUCV_BOUND socket has sent nothing but its SYN.
++			 * Forget a SYN that is reported unreachable: the next
++			 * connect() sends another.
++			 */
++			WRITE_ONCE(iucv->syn_sent, false);
+ 		}
+ 		/* Counted when the device reported the frame as pending.
+ 		 * Taken down after the state change: a sender woken here
 
 -- 
 2.56.1
