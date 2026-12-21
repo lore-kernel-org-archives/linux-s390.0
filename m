@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797849823;
-	b=Lc22vjUerFLuGvJ2ur0n5tzz4+pusYzYkcdvWrmu+G9Zx5OBdYltlwQyUlJkVFd3iPOL
-	 l+FSQxvFQnkzwu0rTq16XElyv+Wri+rWvW12U2JLAwKnzUCUMnvxHOiTL53VwnFBOaTG8
-	 ta9HXKTDI9dt3t60gJQXDOOzCb74U/g05buVrCg895S2mgTNo3p+dm1n6fApRZ6Fn+xai
-	 gYh6TeBs+E98bOYKJhT+Kq+12jxRTYmYjg7t6SjAuRm3bSHJfYujevq3g+sx80pC9JND1
-	 g+SfwHc+i6QGKEvvrWwgPjI5U4OE9W5VRxfFOfhuBY7w2pY/iGCZPWolETh4cZWfChA==
+	t=1797849821;
+	b=So/L6y8GYqM0FOnb3tOOYKiUp/8glr4KSNlp0ZThmhwgJLcZ+xq7Tl6Q0Cx6eDr2bN1g
+	 oCVYlq2VTfLnr3DFhH20WhOa2IArNSN9jh564MLAroE0T5MkUtBgYvzOo+biTwbcAYR74
+	 gDJMdHUvUDRXltrTJuyyk4HHM/ZiMzxHw55ipfmm2yyhCXH1paGKHzgzrPH14tczand+n
+	 xXnuxUmSiB3DbkBzzor+5osa9rZyvIpbL0ldL8TuSWX/8LdFlR5De3VEU2X+KaZUczOpg
+	 x+4Y2oldCzBbgWmyzKVcVMPv+303nLVfdxvUhK6kbCWbM+m6pPVcs6WgZ7kxjnh3dNQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849821;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	b=1dd+bHn0Sc783bCWHwh2Jvr+0x1WvB2dTKzIO/eKOYDsov3SqZI/Fnaoo/sAt1lMUHOD
-	 Ax26P61NR5fno2ukn8mHT42zVFCCHWJtRIIMLunt7SIFNkAgXRbzDvHD1uShmr6rErF3R
-	 F9JFvdvoNx/iOiUBq0Si4Ur/8PvTMKuGiu8f9/dX1SBrnCY2vHZ6iI2yscOeWFnnGu3nA
-	 X1ZpxDX3OB9GI4nUoX0c1+SeIs8B66RdCVLMN75TwW98k4ecpoyM+WLG1Z34hOtBh/zux
-	 1w/tYAlW+XjKwRpRBemOLgY5pQ9XsFY3B2PhD3iFoMN/lSkmPuNcaE5Jv4E4TKqXbUA==
+	bh=t0ivJ9yEKMixpBvlYwYUYfD3nypVfR7SxpI+ppOne4I=;
+	b=T9hbLBaLi+9xh/eoXgXioHb8MO12Dlbfr3gOU7MYUIo2OdXKN2/rm7swelj/nZ1T1svf
+	 1AnFgYR0u/qMG3n1aSjytLt1m/vlmauaZoKGVnquHV6Vw2F1DbquWgVgBNQ1P9NFJBhtw
+	 3bpzrlVoIxaxnwvYyEXFlkgRmdZM3Syiw9o63QiOXRqpXPPvyPuHNLi2PK8tZKbCVNVi+
+	 baSOMaS85dUkOC6Oau1pbtjr6hzvCSaaPm6s0HFv4hB7brAW3Nuy27HdN0CxB0pTgTLRb
+	 lh0X/VXuOFF12HGhI2FSvLdAukvQHvgKTN2YBtKlZhIXjsy9oMzh1SaD+F3/vc6JqOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgzhaMPH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EF1606A698;
-	Mon, 21 Dec 2026 10:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79488606A31A;
+	Mon, 21 Dec 2026 10:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgzhaMPH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849823;
-	b=lQAwJw0OxzWM2gzWcrtG8hMgxAQbFt7xkRWPcWw4xBhoyY3D1Agav9YD1dpRcmHyj2HP
-	 jQkQML1GxGTACNdZd8dFRna4fUHfBaDwwSPWzhBwMc9fLgleSk7tRfiEisd41RoeIYfMq
-	 ILe1EGgvrSocC2Q4LPHIDFOvH0aLOFgokTNwJrKByf9KSfayL8NSkFL6iRcXnEUyY9SLu
-	 F28LQefPpvNxfCkHi+nXELT5V0T/n2bscPjZexeRJVKsc3YhYLQ+AjNz0JqUrxr8yhnhY
-	 usTRKYrGrQVtFVOl+RNEWvyqLAwEZA3gSzwn7xlEP3EX4LbwekHmxIeu8j6/avjhK+A==
+	t=1797849821;
+	b=RKSgMxPaXRcLMFyergkqTrU7cWYEqFp/MQlAZ8URvVRhPuejQLUX798hRlBk64ypXPwa
+	 FtsF8AfNa/MCpmPPwibxp1U/8hZrCkPZL94s6CqI7RSxZw2oCYo63m3Xr3iNH99MMloyN
+	 OB2zqJWbykgqVGr0pQ7Hb0MbuXGMO7EB/OYw7AsEx3LblGIIgkQd8KO/4OkQ6iDfXTSdn
+	 8UP3HQTT0thHc8URu0ReJj/CpQVY7x4k5azqsh7wM/9CD9QsEiFSWDSaZzOX/mu3TTeVG
+	 2M8dQiiYqLsxjByuwOvQ6VEN/RyaTch+iS02VWQmaQsbmLSfMxlswLWM3KHePP8+fow==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849823;
+	c=relaxed/relaxed; t=1797849821;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	b=h19hbpV95j/EpOSfPLKc3BVmYTPnzlX5Xy1uLL0vrY5GotShfAoMsVcgtwnu1YbdHWrO
-	 Oq+dYAonfpMGE3BrI4v36+N0NCxtOUN+Devm9a9yVWsNWUM7HqTR5YXUebOTCkAidv1hB
-	 MWz3FFdYN878HhZzmpDD8lfQLTStSGnGSwaq+Zjjz520TxnIEUizHL66xhzcGqp/CxwoL
-	 fl/41oT5Pek4ypnzHfsek8HoyxqZlEAYHzn3yj9fxaezcYyFPE6WbhJSO7BphlPhl07EO
-	 MPBIRuQE166nMXxl+dySjyagJvH0K4hcaOD4mMntI3xfXOvvHu39zBHCIO8dTh2TJjg==
+	bh=t0ivJ9yEKMixpBvlYwYUYfD3nypVfR7SxpI+ppOne4I=;
+	b=sP4RwRN69sjK70vBIP57BnSGt/dqOBCaqfTN6oTxV6286gxE3tHzEiwl4fQTRgFW1hAj
+	 8n2nEMFCEXvxBtGRDxakbkMZMSzsrj2SCGVPQLrJ5BY4QkDsAkO+c9uJY3jyMo8veIZMa
+	 7Pqo421tE+6UGeRDgrJWmuU8zjjIgPRHK5TwYI0oxlLXZ6ZGwxHzh54RIgIXV+jBIn++8
+	 AWpMZtNKnLggbCwWMy21YxKrF6vh8wycXJFr7XoRnxV1WcGNLdGk6o/DiXX50lJWW82CB
+	 TX0pllUycfOM04ufAKFVH86T1ETpvpEjC67B6bpnzRh2lgqaTJ/DCtMRWW3OwlOPWjg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1781F00AC4;
-	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F3D8B1F000DD;
+	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849823;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
+	s=k20260515; t=1797849821;
+	bh=t0ivJ9yEKMixpBvlYwYUYfD3nypVfR7SxpI+ppOne4I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IcU6MP4HH67dc2vtGFOsk0mA0/yWS4AfSEs4XR7mgULaDG4yER5ECTXTwNds7AQCe
-	 Zu3mK44Gb6Ad/boTgOd9TkTyBSv5AuRhPr6SIi8Bw1fP2PwMECRGqcUjQ76anGgDi7
-	 /+lRZd88hq9DUZWq6spG96ztP7KSeh8fIBZ/sKMZ+Tuu6NFKGNgvQfC69ByltIy7+v
-	 tcx3EhqSsoM41YhaYw4b8l3IkJWHcx+tzjxL7gVmOsIQ69HZ2KmKyE11Xkcfv3LNDW
-	 HvkdrUZf7kdRwYRjD3PXtCoC3pouB20G2mor4jFeh7S5GiyuvdvwfL1mWev1aZh8S1
-	 0Vj6I1e5oC88w==
+	b=fgzhaMPHNzi/LKpm4mKhJFST9ZqtBiBgKlYLn61lATIvR+dC2j9+/M7bHT2hNux3H
+	 jIxZAHicsQdDleYyBrvfpo+aDeUq1dHCCS2QOJBqG7l7pt5hhTeK6KMjr2Dh91Yidg
+	 tEnO4aBbH/Dnaeyr5HwPBXHMzqodoZtgiAsiol9tfFS01hvJIuaJ0Ll1ms94hHeKoK
+	 NWoVYIOoCsJtXomKcgSlMnoH42sQAHLJjxvDqI/4TAiPsrSIMzWzt2ouRfV7zPEwJ3
+	 FZ4mWpCFyPt3ZV8fjwTnr6a9JfLdrkndxfEmzDSI3fTCXkX3VeYTgB6oGjFCInLMoA
+	 7+U19Af35pR7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A539561C2;
-	Mon, 21 Dec 2026 10:43:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7A37C561B6;
+	Mon, 21 Dec 2026 10:43:39 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:40 +0800
-Subject: [PATCH 5/5] mm/debug_vm_pgtable: add pud_protnone_tests()
+Date: Mon, 21 Dec 2026 18:43:37 +0800
+Subject: [PATCH 2/5] mm/gup: honor userfaultfd-wp on huge PUDs
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-5-ad2d165c88a4@gmail.com>
+Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-2-ad2d165c88a4@gmail.com>
 References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -121,11 +121,11 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
  linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2015;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=5073;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=0U3T0iu5LLMZnNQeKAeHUBWbOYRppgESX8bZ+L5XZRE=;
- b=KmCnqu36/31VydkFMi4CWAVArLqE595dYXZtjU9thHHEeCTxt2qvA0vrYA915ekG8bPZM/YM+
- JfbYicm2tMRCzF9239DZO9x5oQKtiUDzKiNw4INqsvJce6ZTqvr0YiO
+ bh=G7oTM7myMn17DznFuB7Q052PNUwctG0XCJ9jjOfw4Kg=;
+ b=rkkXSLQbXDaP6QCbQuvZk6tf8wBuNtLpBhks3wv5SPTVdAgyDn5jTD8SWmx0j8CnhMPXiYHpi
+ DFyQwmww9AyCUtP2IM3eO+kmuV9EHOCdmkTkvFaoP7AY1ynRCkwlyOL
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
@@ -136,59 +136,147 @@ Content-Transfer-Encoding: 7bit
 
 From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Add a boot-time pgtable helper test matching pte_protnone_tests() and
-pmd_protnone_tests() to verify that a PROT_NONE huge PUD entry satisfies
-pud_protnone(), pud_present(), and pud_leaf() on architectures with
-CONFIG_ARCH_HAS_PTE_PROTNONE and CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD.
+Unlike can_follow_write_pte() and can_follow_write_pmd(),
+can_follow_write_pud() permits FOLL_FORCE|FOLL_WRITE on an exclusive
+anonymous read-only mapping without checking userfaultfd-wp. As a
+result, debugger or /proc/pid/mem writes can silently overwrite a
+userfaultfd-wp protected 1 GiB HugeTLB page without triggering a
+write-protect fault to clear the uffd-wp bit or notify userfaultfd.
 
+Define pud_uffd() for all architectures implementing
+CONFIG_HAVE_ARCH_USERFAULTFD_WP (arm64, riscv, and x86) along with a
+generic fallback in include/asm-generic/pgtable_uffd.h and
+userfaultfd_huge_pud_wp() in include/linux/userfaultfd_k.h without
+depending on CONFIG_TRANSPARENT_HUGEPAGE (so CONFIG_HUGETLB_PAGE=y with
+CONFIG_TRANSPARENT_HUGEPAGE=n builds cleanly). Check
+!userfaultfd_huge_pud_wp(vma, pud) in can_follow_write_pud().
+
+Backports prior to commit c0ffe79eedc1 ("mm: rename uffd-wp PTE
+accessors to uffd") need the _PAGE_UFFD_WP (x86), pte_uffd_wp(), and
+pud_uffd_wp() names.
+
+Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+Cc: stable@vger.kernel.org
 Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- mm/debug_vm_pgtable.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ arch/arm64/include/asm/pgtable.h   |  3 +++
+ arch/riscv/include/asm/pgtable.h   |  5 +++++
+ arch/x86/include/asm/pgtable.h     |  7 +++++++
+ include/asm-generic/pgtable_uffd.h |  5 +++++
+ include/linux/userfaultfd_k.h      | 12 ++++++++++++
+ mm/gup.c                           |  5 ++++-
+ 6 files changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/mm/debug_vm_pgtable.c b/mm/debug_vm_pgtable.c
-index 2875fd22d7bb..403894df1c28 100644
---- a/mm/debug_vm_pgtable.c
-+++ b/mm/debug_vm_pgtable.c
-@@ -696,8 +696,30 @@ static void __init pmd_protnone_tests(struct pgtable_debug_args *args)
- 	WARN_ON(!pmd_protnone(pmd));
- 	WARN_ON(!pmd_present(pmd));
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 635199b5180a..1831e77f3aec 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -599,6 +599,9 @@ static inline pmd_t pmd_mkspecial(pmd_t pmd)
+ #define pud_mkwrite_novma(pud)	pte_pud(pte_mkwrite_novma(pud_pte(pud)))
+ #define pud_mkvalid_k(pud)	pte_pud(pte_mkvalid_k(pud_pte(pud)))
+ #define pud_write(pud)		pte_write(pud_pte(pud))
++#ifdef CONFIG_HAVE_ARCH_USERFAULTFD_WP
++#define pud_uffd(pud)		pte_uffd(pud_pte(pud))
++#endif /* CONFIG_HAVE_ARCH_USERFAULTFD_WP */
+ 
+ static inline pud_t pud_mkhuge(pud_t pud)
+ {
+diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
+index 8c5baf3e695c..055267c6043d 100644
+--- a/arch/riscv/include/asm/pgtable.h
++++ b/arch/riscv/include/asm/pgtable.h
+@@ -913,6 +913,11 @@ static inline bool pmd_uffd(pmd_t pmd)
+ 	return pte_uffd(pmd_pte(pmd));
  }
-+
-+#ifdef CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args)
+ 
++static inline bool pud_uffd(pud_t pud)
 +{
-+	pud_t pud;
-+
-+	if (!IS_ENABLED(CONFIG_ARCH_HAS_PTE_PROTNONE))
-+		return;
-+
-+	if (!has_transparent_pud_hugepage())
-+		return;
-+
-+	pr_debug("Validating PUD protnone\n");
-+	pud = pud_mkhuge(pfn_pud(args->fixed_pud_pfn, args->page_prot_none));
-+	WARN_ON(!pud_protnone(pud));
-+	WARN_ON(!pud_present(pud));
-+	WARN_ON(!pud_leaf(pud));
++	return pte_uffd(pud_pte(pud));
 +}
-+#else  /* !CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
-+#endif /* CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
- #else  /* !CONFIG_TRANSPARENT_HUGEPAGE */
- static void __init pmd_protnone_tests(struct pgtable_debug_args *args) { }
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
- #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
++
+ static inline pmd_t pmd_mkuffd(pmd_t pmd)
+ {
+ 	return pte_pmd(pte_mkuffd(pmd_pte(pmd)));
+diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
+index e239ef3e5b79..c321dc41aedd 100644
+--- a/arch/x86/include/asm/pgtable.h
++++ b/arch/x86/include/asm/pgtable.h
+@@ -652,6 +652,13 @@ static inline pud_t pud_mkwrite(pud_t pud)
+ 	return pud_clear_saveddirty(pud);
+ }
  
- static void __init pte_soft_dirty_tests(struct pgtable_debug_args *args)
-@@ -1315,6 +1337,7 @@ static int __init debug_vm_pgtable(void)
- 	pte_special_tests(&args);
- 	pte_protnone_tests(&args);
- 	pmd_protnone_tests(&args);
-+	pud_protnone_tests(&args);
++#ifdef CONFIG_HAVE_ARCH_USERFAULTFD_WP
++static inline int pud_uffd(pud_t pud)
++{
++	return pud_flags(pud) & _PAGE_UFFD;
++}
++#endif /* CONFIG_HAVE_ARCH_USERFAULTFD_WP */
++
+ #ifdef CONFIG_HAVE_ARCH_SOFT_DIRTY
+ static inline int pte_soft_dirty(pte_t pte)
+ {
+diff --git a/include/asm-generic/pgtable_uffd.h b/include/asm-generic/pgtable_uffd.h
+index 30e88fc1de2f..8f6fc7a880dd 100644
+--- a/include/asm-generic/pgtable_uffd.h
++++ b/include/asm-generic/pgtable_uffd.h
+@@ -29,6 +29,11 @@ static __always_inline int pmd_uffd(pmd_t pmd)
+ 	return 0;
+ }
  
- 	pte_soft_dirty_tests(&args);
- 	pmd_soft_dirty_tests(&args);
++static __always_inline int pud_uffd(pud_t pud)
++{
++	return 0;
++}
++
+ static __always_inline pte_t pte_mkuffd(pte_t pte)
+ {
+ 	return pte;
+diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
+index 54850cdabf5e..447e33ce2875 100644
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -234,6 +234,12 @@ static inline bool userfaultfd_huge_pmd_wp(struct vm_area_struct *vma,
+ 	return userfaultfd_wp(vma) && pmd_uffd(pmd);
+ }
+ 
++static inline bool userfaultfd_huge_pud_wp(struct vm_area_struct *vma,
++					   pud_t pud)
++{
++	return userfaultfd_wp(vma) && pud_uffd(pud);
++}
++
+ static inline bool userfaultfd_pte_rwp(struct vm_area_struct *vma,
+ 				       pte_t pte)
+ {
+@@ -390,6 +396,12 @@ static inline bool userfaultfd_huge_pmd_wp(struct vm_area_struct *vma,
+ 	return false;
+ }
+ 
++static inline bool userfaultfd_huge_pud_wp(struct vm_area_struct *vma,
++					   pud_t pud)
++{
++	return false;
++}
++
+ static inline bool userfaultfd_pte_rwp(struct vm_area_struct *vma,
+ 				       pte_t pte)
+ {
+diff --git a/mm/gup.c b/mm/gup.c
+index 8d081a47f102..b3ae12ca0d1e 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -730,7 +730,10 @@ static inline bool can_follow_write_pud(pud_t pud, struct page *page,
+ 	if (pud_write(pud))
+ 		return true;
+ 
+-	return can_follow_write_common(page, vma, flags);
++	if (!can_follow_write_common(page, vma, flags))
++		return false;
++
++	return !userfaultfd_huge_pud_wp(vma, pud);
+ }
+ 
+ static struct page *follow_huge_pud(struct vm_area_struct *vma,
 
 -- 
 Git-157)
