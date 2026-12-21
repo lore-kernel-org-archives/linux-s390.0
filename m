@@ -1,69 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860365;
-	b=LBFeHPYqvq5cf2bzliJwa9OoDaR8tb5Ol9DB2rPr1FSbG0OAJvAyOOh+PjUNmxqI8Tul
-	 RRvGEebLnKCxE5yyHhD20hhD0czXEtDbvFNX35prCfA+Bx1ac8CuRZc2EIu0ehjgG8UUB
-	 P0/sW6ffIHvlUJNeYXscQJH8bBt080ytOdmUneIydBVwziSHoJiaWsJVdJ1MJsFkl/csY
-	 yhuSr5Y6uRRBVkFFvJceQyzgpBwKj55BAa1rq3uC/OEPsr/cx3Cw57VA2P8rqd/FZl97v
-	 PaV7urkHlUtE7SyVinPOvXMsUk/quC13uAveugVapaClWXIzyzILB+DotbINLXY5GZQ==
+	t=1797862230;
+	b=0Uq3yRgUjSxalUzVL91+5cko7EmXaJN1XnFla/ML90gkiNEoq4WHpdI4zv5PdlWgsPdw
+	 thE3XdXTScsgE2SbZ5dd1HT6RkbMgVSNYl26Pa3wTdaYMkLQHpoP2sBwg59PE4WZ8erMn
+	 +uBW9Ucc0dicCYwtqrFMKbKgrUeKKnbpc0dSAaoLYr8AC+aLkcaLCzdee864UA2tilA5J
+	 4hn4BOZZW5YybZyPZ5RJ9ZMXH5+7oQ/ukqImIHlh3B62uqWLH56c0BtWFrUsi8379nZLI
+	 PTas8EirIJbLdKZaWlPszG4oHVegIADFL/Uc8SoH9p+64VTo28s6tqqfNxEKRD8TqZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860365;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rbpYsc7s5QcUuC8jL/oHurBrK75gXt/hMd4djgG/9HU=;
-	b=e/6Zhn4q4uY6YQexGZ3GrCc9TgOyHy+PaydkAb68inNmwe7uDK0uGWGAMBfW+H0xt37Q
-	 3lCi95AZhlDdutrmUZur0mw2AKA0bbW+3cp0/mC8BIjC6mN8VW6N27KgHRJoZSkESgXJm
-	 Wjf2dGvdEpSuL+fasQKVKyTcad2CdN6sZnxC+Qs2cmUx+GcXM+xO9eZ8CaMmSy+aHzmLo
-	 fqikbPCmeNBYhzAYayytTOI76YytVOBoRpfE1cOGCN28MMGBfjCFj52FruGhbs3hX4e8G
-	 /N4FshBBqB5v6claoD8VNT1wUsCQHLTApyR6QhS+hgaEsjzAmJV2TNxIJcbQMG0Z2sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862230;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=foQrf2RKpVbQyAi29qjLuBpttIxk/I/78Ka3+jJ77ys=;
+	b=RC5KwA6db1ppDSKzxI/u+D8cBJKtzns/ib29SMVP0RfnZhxudDAI7NEn/uCQA68jZENs
+	 jHr50fbzHGJStBpmlJOu/sDD1KBL4m+wto0jz6kPvVNwfqRsBVnMxRGtT/K/Yy30cCP+S
+	 Q1KltRFfLTRmV/YIfBzmSOrtiWjX3/0562vaG6luV4TmCaqJFivJUdT2YnW1/+rTl1tLP
+	 rPzI3bn+LEx9/8YlKF0q0LO+6n5fWUfcE2FPCKoi7yNxjP6t+o3PSP9kcng5Ofj4Tf2j0
+	 FaSrepJsJbkH5z5ZdH/vg8r7MjoDzF35fNp5dHJwnyh6ac6KOKPwHNSfhLf1uRKnw2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pC5SY6IK;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D21A606A33F;
-	Mon, 21 Dec 2026 13:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D21A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NnlbTAdi;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C429606A31A;
+	Mon, 21 Dec 2026 14:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C429606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pC5SY6IK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=rbpYsc7s5QcUuC8jL/oHu
-	rBrK75gXt/hMd4djgG/9HU=; b=pC5SY6IKECtXctfAmoaUszb8dykvMWFN9NddH
-	Ct0MT/acMevL5kGKkHXcYru5KBdyetnWUOp16DrUV46eSQ+xJb6PtybHmA28bSuC
-	oSwtIb+NllyejZdkVdss4kinHYaXOOTZFMeC1/JBVrLIxOrQ2HnhDqEq6lkghEvO
-	gIzU74=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAnHRgALClrvkyLAA--.35668S2;
-	Mon, 21 Dec 2026 21:39:12 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnOCj2KylrF5wxAQ--.17078S3;
-	Mon, 21 Dec 2026 21:39:10 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
- Mahanta Jambigi <mjambigi@linux.ibm.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
- Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] net/smc: avoid terminating SMCD link groups under
- smcd_dev_list.mutex
-Date: Mon, 21 Dec 2026 21:39:02 +0800
-Message-ID: <179786034284.243262.2010768910295935129@whu.edu.cn>
-In-Reply-To: <179786034284.243262.2688210120634045599@whu.edu.cn>
-References: <179786034284.243262.2688210120634045599@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NnlbTAdi
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKWN1444502;
+	Mon, 21 Dec 2026 14:10:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=foQrf2
+	RKpVbQyAi29qjLuBpttIxk/I/78Ka3+jJ77ys=; b=NnlbTAdiXxjUf/2WfKLHpo
+	qZ/Zbm3FCKsvklBdG3QfZvqOZRjJhkAB407gJLzPk+A7YOSED2kVuGxVAdUtaWFG
+	80lmfish7DWNZjA2ZodNiztyqFOhohV2Mj42ghIIFZbKGkXXemkDGLmicEQG9LK+
+	OcNv5IJ8xIKPDXK5E+t7+cJ1LSyU4ZI20ZyvrehdB0SzVI9igrncyk05yN3ld75R
+	Va23JkdYG49DZQchJHCWQwYAaiguieiQGrv7uoH9RL4UCi/rSIzvYIC00PbhaeWE
+	3Mz5veUS7gpYhKSGEvrW0vCNCoP+l+zFC/D9l5F56vxse6IMjx3NtFBJa0+QWegQ
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk8xsq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:10:28 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYHch3326986;
+	Mon, 21 Dec 2026 14:10:28 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xycu7t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:10:28 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEARCk21299720
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:10:27 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5A84B5803F;
+	Mon, 21 Dec 2026 14:10:27 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B78485805A;
+	Mon, 21 Dec 2026 14:10:26 +0000 (GMT)
+Received: from [9.61.137.152] (unknown [9.61.137.152])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:10:26 +0000 (GMT)
+Message-ID: <ff6b073b-e4e4-43ac-94b9-22d748fe7b2d@linux.ibm.com>
+Date: Mon, 21 Dec 2026 08:10:27 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -73,98 +85,98 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAnHRgALClrvkyLAA--.35668S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxZFWDKw48Kr18Ar1kGFWfZrb_yoW5XF4xpr
-	ZxW345CFW8ZF1kZw45GFsruFWrW3W0gw1DW3yYgrn3Gr1rA3yUta4xW3Wa9F9YyFs7Xw13
-	tr4rZr1fuw4UA37anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBIb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUUVc_3UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGsn9bQ64AAAsQ
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/7] s390/vfio-ap: Hold a private NIB page reference
+ when a reset is unconfirmed
+To: Matthew Rosato <mjrosato@linux.ibm.com>, sashiko-reviews@lists.linux.dev,
+        linux-s390@vger.kernel.org
+Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Anthony Krowiak <akrowiak@linux.ibm.com>,
+        Jared Rossi <jrossi@linux.ibm.com>
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-5-jjherne@linux.ibm.com>
+ <sashiko-outbox-264467@kernel.org>
+ <1da9a6bb-9b21-4baf-be7d-a6d18a9972c2@linux.ibm.com>
+ <3cd63fc3-fade-40c5-b791-2ca212ee772a@linux.ibm.com>
+Content-Language: en-US
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+In-Reply-To: <3cd63fc3-fade-40c5-b791-2ca212ee772a@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: RXKPNU5zKEV9Nhi-OkUdupitn0SsUszv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxj7nq1At7Gs6
+ 6p6Ij4504RbMI92lVS8tXWrUP4UDMldsxLdH2r73k+xGVoLJAuduVD6FAGG+uOezWjsM02xdg4X
+ TiyCY5z3xUlxzV1R5nrDueTM08NuvUk=
+X-Proofpoint-ORIG-GUID: RXKPNU5zKEV9Nhi-OkUdupitn0SsUszv
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b293354 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=4kBkZK-MKesnpWwssucA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXwvuVi3hFWaB5
+ y8DJK5UHyy3J5lHr1FALVbBTu89JMNWFuO/q7oxDhd1LVPkr1ONGnGGMa5SaMmGp3Gb7oCgTcZz
+ ohS2RnMHK/ObUscW/xiuXVj249XXxl9E/GpIPi5Y1L9SotmqWdetpb9JmDhR1w3Abs59FDvMdCg
+ 9qnnaAI7vhlPc1+kH203J1HdGTiDCMWLclYEfpiT3w5+P4339U3zouRIUv3PTxb2sZSGxjfNViv
+ zow44nPQYU2ZEg1i9TQpx0ikm5njxZBAv/Gdaooth3BN4bqX2h1IiuB3yFcHSp7j1xtH4iEOQ7a
+ uP15W/8rhX1yN3DXSWv381c+mT0Re1vuDzNJfesNZ+u1+pyVKaXxrMk+1il0ohSCg1lJzr830QI
+ Z9c2SpTDrnKDVQNaSjN9TeCAYazeb7L3hQ/eL5LB7tNxQUji9Eb12o7V9+NC8qDWOkwWQz73FZj
+ Sp13zGX0+MatWmk3VoQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210033
 
-smc_lgrs_shutdown() holds smcd_dev_list.mutex while calling
-smc_smcd_terminate_all(smcd) -> __smc_lgr_terminate() ->
-smc_conn_kill() -> smc_close_active_abort() -> smc_clcsock_release(),
-which calls cancel_work_sync(&smc->smc_listen_work).  Meanwhile,
-smc_listen_work() calls smc_listen_find_device() ->
-smc_pnet_find_ism_by_pnetid() (or smc_find_ism_v2_device_serv()) and
-acquires smcd_dev_list.mutex.  If smc_listen_work() is running and
-waiting on smcd_dev_list.mutex while smc_lgrs_shutdown() waits for it
-inside cancel_work_sync(), both deadlock.
 
-Collect all SMCD link groups into a local list under smcd_dev_list.mutex
-and smcd->lgr_lock (mirroring smc_smcr_terminate_all()), release
-smcd_dev_list.mutex, and then call __smc_lgr_terminate() outside the
-mutex.  Active link groups keep smcd->lgr_cnt non-zero so concurrent
-smcd_unregister_dev() still waits on smcd->lgrs_deleted before freeing
-smcd.
 
-Fixes: 82087c033053 ("net/smc: switch smcd_dev_list spinlock to mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+On 12/15/26 10:06 AM, Matthew Rosato wrote:
+> 
+>>> [Severity: High]
+>>> Can unprivileged VFIO userspace still leak unbounded host memory and
+>>> bypass
+>>> RLIMIT_MEMLOCK via VFIO_IOMMU_UNMAP_DMA and VFIO_DEVICE_RESET?
+>>>
+>>> vfio_ap_leak_aqic_resources() takes a permanent reference on the whole
+>>> backing folio (including 1MB or 2GB huge pages) and immediately calls
+>>> vfio_unpin_pages(), which refunds RLIMIT_MEMLOCK in
+>>> vfio_unpin_page_external().  Because KVM only intercepts PQAP(AQIC)
+>>> and not
+>>> PQAP(RAPQ) or PQAP(ZAPQ), a guest vCPU can keep the queue busy or
+>>> resetting
+>>> across the ~100ms retry window in unmap_iova() -> vfio_ap_irq_disable(q,
+>>> true), or across the 2-second timeout in apq_reset_check() during
+>>> VFIO_DEVICE_RESET.
+>>>
+>>> Neither path clears the queue from shadow_apcb or the guest APCB, so a
+>>> non-root VMM can map a new folio, re-enable AQIC, and repeat until
+>>> host RAM
+>>> is exhausted.  While earlier discussion noted this as deferred to
+>>> follow-up
+>>> work, both paths remain reachable without elevated capabilities, and
+>>> VFIO_DEVICE_RESET is not subject to the VFIO DMA-unmap unpin requirement.
+>>>
+>>> [ ... ]
+>>>
+>>
+>> Addressed in my reply to Sashiko's V2 comments.
+>>
+> Looking back at that comment, I agree doing it elegantly could be
+> complicated, but I wonder if a simple "quick" fix would be to put a sane
+> upper-limit on how many times we let this leak occur before we simply
+> stop allowing VFIO to acquire new resources at all for the mdev?  That
+> allows room for the error to occur naturally but could put guardrails on
+> runaway userspace?
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- net/smc/smc_core.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..4bac237a2dee 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -2793,16 +2793,28 @@ static void smc_core_going_away(void)
- /* Clean up all SMC link groups */
- static void smc_lgrs_shutdown(void)
- {
-+	struct smc_link_group *lgr, *lg;
- 	struct smcd_dev *smcd;
-+	LIST_HEAD(lgr_free_list);
- 
- 	smc_core_going_away();
- 
- 	smc_smcr_terminate_all(NULL);
- 
- 	mutex_lock(&smcd_dev_list.mutex);
--	list_for_each_entry(smcd, &smcd_dev_list.list, list)
--		smc_smcd_terminate_all(smcd);
-+	list_for_each_entry(smcd, &smcd_dev_list.list, list) {
-+		spin_lock_bh(&smcd->lgr_lock);
-+		list_for_each_entry(lgr, &smcd->lgr_list, list)
-+			lgr->freeing = 1;
-+		list_splice_tail_init(&smcd->lgr_list, &lgr_free_list);
-+		spin_unlock_bh(&smcd->lgr_lock);
-+	}
- 	mutex_unlock(&smcd_dev_list.mutex);
-+
-+	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
-+		list_del_init(&lgr->list);
-+		__smc_lgr_terminate(lgr, false);
-+	}
- }
- 
- static int smc_core_reboot_event(struct notifier_block *this,
--- 
-2.43.0
-
+I took another look at this. With huge pages being so huge (up to 2GB) 
+runaway memory leaks get very severe very fast. Without a way (hopefully 
+coming soon) to eventually reclaim these pages, I think it does make 
+sense to limit the damage. A solution is coming in v4: Limit to a single 
+leak per queue, then fence the queue until an administrator takes action 
+to unbind/rebind. This limits memory loss to a maximum of (page_size * 
+queue_count) without an admin overriding queue state.
