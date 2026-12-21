@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860363;
-	b=3peqIGP7MozlmlIuErbn996j3Znjc6Rwlif3Fc5Tw6qlnQADEd/cDtepuNHVr2HSzMUa
-	 ltcDEzIBsGNid21lzh3d7lF5PmTVBY3mNa+ozaFq1qT7D0HLpvghCPXfWOPAJCrY3g3GN
-	 5Z1J71d2vp7d5opEBLYKInZsCtNxqVbvEjF0b0UCoRrp7H7Kxoo5dvZs/PAnxpQmF3xo2
-	 3zOURJQ8C3HLsUbwITXGVPUxOxfEKOyLpSVdQ/3NiwXbW8YNMGFuiG3l9LnLwirbp0cwL
-	 874bzpQ5/cu1uGE658GM3Lg90gMdGQzR5hDhMc3UZhyuGiVGepmrtOuoj6QHeUYb3fg==
+	t=1797860365;
+	b=LBFeHPYqvq5cf2bzliJwa9OoDaR8tb5Ol9DB2rPr1FSbG0OAJvAyOOh+PjUNmxqI8Tul
+	 RRvGEebLnKCxE5yyHhD20hhD0czXEtDbvFNX35prCfA+Bx1ac8CuRZc2EIu0ehjgG8UUB
+	 P0/sW6ffIHvlUJNeYXscQJH8bBt080ytOdmUneIydBVwziSHoJiaWsJVdJ1MJsFkl/csY
+	 yhuSr5Y6uRRBVkFFvJceQyzgpBwKj55BAa1rq3uC/OEPsr/cx3Cw57VA2P8rqd/FZl97v
+	 PaV7urkHlUtE7SyVinPOvXMsUk/quC13uAveugVapaClWXIzyzILB+DotbINLXY5GZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860365;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QSE+gDmxCZvmkb1g2ufyLZs4ZK7SjIbVxfS5P8XglLI=;
-	b=DoW8U+baTqUyEDcEHEsk3x9r/rwOGx9Cuo+voYpn7GJzkaPomG16+q1Stci3J+y/FHk2
-	 fdaZT+g5Qwk+HgqlLmCl8yE5k+ayhPSyPlb71+iu+sFpj0XGUSw1Tq1iTK2nDmK226bWo
-	 qnlFDYmJ/ygQAtpOhpV8gVWgKJAV7pJ+zZ78gZljQt2GU34c6au5NHlZ6b0Cc5ipQJ+68
-	 kvrSZPt82h01D1ztlwFTmQZ0SZ/JJzptslQLMHetCiioURCklSh9Gl52O/2xY6DshFlmW
-	 xFreMvXsshVs0ix4MI/VDg8c6GS4LITUe+7GfnSaC+yCPEJkPxhZi6z2xNCeucwvOyA==
+	bh=rbpYsc7s5QcUuC8jL/oHurBrK75gXt/hMd4djgG/9HU=;
+	b=e/6Zhn4q4uY6YQexGZ3GrCc9TgOyHy+PaydkAb68inNmwe7uDK0uGWGAMBfW+H0xt37Q
+	 3lCi95AZhlDdutrmUZur0mw2AKA0bbW+3cp0/mC8BIjC6mN8VW6N27KgHRJoZSkESgXJm
+	 Wjf2dGvdEpSuL+fasQKVKyTcad2CdN6sZnxC+Qs2cmUx+GcXM+xO9eZ8CaMmSy+aHzmLo
+	 fqikbPCmeNBYhzAYayytTOI76YytVOBoRpfE1cOGCN28MMGBfjCFj52FruGhbs3hX4e8G
+	 /N4FshBBqB5v6claoD8VNT1wUsCQHLTApyR6QhS+hgaEsjzAmJV2TNxIJcbQMG0Z2sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=whu.edu.cn;
 	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gl0XUpWT;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pC5SY6IK;
 	arc=none smtp.remote-ip=13.76.78.106
 Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CD05606A681;
-	Mon, 21 Dec 2026 13:39:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD05606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D21A606A33F;
+	Mon, 21 Dec 2026 13:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D21A606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gl0XUpWT
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pC5SY6IK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=QSE+gDmxCZvmkb1g2ufyL
-	Zs4ZK7SjIbVxfS5P8XglLI=; b=gl0XUpWTB6EbyZSNYqdHtWk+1WBunnak8Q1SM
-	7NGhOF2+QmsBW2ReUsFVU6bXAmJ+jxrhAi4gOMhDYbweYQjqu/Yuf+1NIa/LV1wO
-	e45G1h8dalqXH0yf/+VGKnJ4IyCGDOd+Zjg74BMd4+Ekq62uok2RcWBjDAMZuW/F
-	n3dJ58=
+	Content-Transfer-Encoding:MIME-Version; bh=rbpYsc7s5QcUuC8jL/oHu
+	rBrK75gXt/hMd4djgG/9HU=; b=pC5SY6IKECtXctfAmoaUszb8dykvMWFN9NddH
+	Ct0MT/acMevL5kGKkHXcYru5KBdyetnWUOp16DrUV46eSQ+xJb6PtybHmA28bSuC
+	oSwtIb+NllyejZdkVdss4kinHYaXOOTZFMeC1/JBVrLIxOrQ2HnhDqEq6lkghEvO
+	gIzU74=
 Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXjRgILClr4EyLAA--.35807S2;
-	Mon, 21 Dec 2026 21:39:20 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAnHRgALClrvkyLAA--.35668S2;
+	Mon, 21 Dec 2026 21:39:12 +0800 (CST)
 Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnOCj2KylrF5wxAQ--.17078S4;
-	Mon, 21 Dec 2026 21:39:16 +0800 (CST)
+	by mtasvr (Coremail) with SMTP id _____wDnOCj2KylrF5wxAQ--.17078S3;
+	Mon, 21 Dec 2026 21:39:10 +0800 (CST)
 From: Keqin Zhang <2024302183046@whu.edu.cn>
 To: "D. Wythe" <alibuda@linux.alibaba.com>,
  Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
@@ -56,10 +56,10 @@ Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
  Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
  linux-s390@vger.kernel.org, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: [BUG 2/2] net/smc: deadlock between smc_conn_free() and
- smc_conn_abort_work() under sock lock
+Subject: [PATCH 1/2] net/smc: avoid terminating SMCD link groups under
+ smcd_dev_list.mutex
 Date: Mon, 21 Dec 2026 21:39:02 +0800
-Message-ID: <179786034285.243262.9892116966995912953@whu.edu.cn>
+Message-ID: <179786034284.243262.2010768910295935129@whu.edu.cn>
 In-Reply-To: <179786034284.243262.2688210120634045599@whu.edu.cn>
 References: <179786034284.243262.2688210120634045599@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
@@ -73,13 +73,13 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCXjRgILClr4EyLAA--.35807S2
+X-CM-TRANSID:Bw4BCgAnHRgALClrvkyLAA--.35668S2
 Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
 	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXryDXF4xAF15CrW3Jr4fKrg_yoWrWF1Dpw
-	nxG343A3yDJFy5ursxJa18XFyDZw1qqF1UGr4DJr1kA3yrCryUAF4xZr4v9FWDta4Iqrna
-	vr48J34Fvan8Ar7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoWxZFWDKw48Kr18Ar1kGFWfZrb_yoW5XF4xpr
+	ZxW345CFW8ZF1kZw45GFsruFWrW3W0gw1DW3yYgrn3Gr1rA3yUta4xW3Wa9F9YyFs7Xw13
+	tr4rZr1fuw4UA37anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBIb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
 	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
@@ -89,86 +89,82 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxXryDXF4xAF15CrW3Jr4fKrg_yoWrWF1Dpw
 	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
 	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
 	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
 	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jlXd8UUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU6aAAAsL
+	CY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUUVc_3UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGsn9bQ64AAAsQ
 
-While auditing workqueue synchronization in net/smc/smc_core.c against
-Linux v7.4-rc4 (7cd8495c0f16), I noticed an AB-BA deadlock between
-smc_conn_free() and smc_conn_abort_work() on the socket lock
-(&smc->sk).
+smc_lgrs_shutdown() holds smcd_dev_list.mutex while calling
+smc_smcd_terminate_all(smcd) -> __smc_lgr_terminate() ->
+smc_conn_kill() -> smc_close_active_abort() -> smc_clcsock_release(),
+which calls cancel_work_sync(&smc->smc_listen_work).  Meanwhile,
+smc_listen_work() calls smc_listen_find_device() ->
+smc_pnet_find_ism_by_pnetid() (or smc_find_ism_v2_device_serv()) and
+acquires smcd_dev_list.mutex.  If smc_listen_work() is running and
+waiting on smcd_dev_list.mutex while smc_lgrs_shutdown() waits for it
+inside cancel_work_sync(), both deadlock.
 
-I am sending this part as a bug report rather than a patch because
-temporarily releasing lock_sock(&smc->sk) inside smc_conn_free()
-inverts lock ordering with smc_client_lgr_pending and
-smc_server_lgr_pending on handshake abort paths and opens a mid-teardown
-window after conn->freed is set.
+Collect all SMCD link groups into a local list under smcd_dev_list.mutex
+and smcd->lgr_lock (mirroring smc_smcr_terminate_all()), release
+smcd_dev_list.mutex, and then call __smc_lgr_terminate() outside the
+mutex.  Active link groups keep smcd->lgr_cnt non-zero so concurrent
+smcd_unregister_dev() still waits on smcd->lgrs_deleted before freeing
+smcd.
 
-1. Deadlock in smc_conn_free()
-------------------------------
-In net/smc/smc_core.c:1277, smc_conn_free() calls
-cancel_work_sync(&conn->abort_work) at lines 1301-1302 for SMC-R
-connections when current_work() != &conn->abort_work:
+Fixes: 82087c033053 ("net/smc: switch smcd_dev_list spinlock to mutex")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-  Path A (socket close / abort / lgr termination holding lock_sock):
-    smc_release()                (net/smc/af_smc.c:322)
-    or smc_close_active_abort()  (net/smc/smc_close.c:159, 171)
-    or smc_close_passive_work()  (net/smc/smc_close.c:454)
-    or smc_conn_abort()          (net/smc/af_smc.c:1020)
-      -> lock_sock(&smc->sk) held by caller
-      -> smc_conn_free(conn)     (net/smc/smc_core.c:1277)
-        -> cancel_work_sync(&conn->abort_work) (smc_core.c:1302)
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-  Path B (abort_work on smc_close_wq):
-    smc_conn_abort_work()        (net/smc/smc_core.c:1783)
-      -> lock_sock(&smc->sk)     (net/smc/smc_core.c:1790)
-      -> smc_conn_kill(conn, true) (net/smc/smc_core.c:1791)
+Thank you very much for your time and review.
 
-If smc_conn_abort_work() is running on smc_close_wq and waiting on
-lock_sock(&smc->sk) while Path A holds lock_sock(&smc->sk) and enters
-cancel_work_sync(&conn->abort_work), both deadlock.
+Best regards,
+Keqin Zhang
 
-2. Why releasing lock_sock() inside smc_conn_free() is unsafe
--------------------------------------------------------------
-1) Handshake abort callers invoke smc_conn_abort() -> smc_conn_free()
-   while holding both lock_sock(&smc->sk) and a pending lgr mutex:
-   - smc_connect_rdma() holds smc_client_lgr_pending across
-     connect_abort -> smc_conn_abort() (net/smc/af_smc.c:1376-1394).
-   - smc_listen_work() holds smc_server_lgr_pending (net/smc/af_smc.c:2527)
-     across smc_listen_rdma_init() -> smc_conn_abort() (af_smc.c:2094),
-     smc_find_rdma_v2_device_serv() -> smc_conn_abort() (af_smc.c:2345),
-     and out_unlock -> smc_listen_decline() -> smc_conn_abort()
-     (af_smc.c:1985).
-   Since both functions acquire lock_sock(&smc->sk) before
-   smc_client_lgr_pending / smc_server_lgr_pending, dropping and
-   re-acquiring lock_sock(&smc->sk) inside smc_conn_free() inverts the
-   lock order (smc_{client,server}_lgr_pending -> lock_sock).
-   (Note that smc_connect_ism() at af_smc.c:1496 also calls
-   smc_conn_abort() under smc_server_lgr_pending, though SMC-D skips
-   abort_work.)
-2) Dropping lock_sock(&smc->sk) inside smc_conn_free() after setting
-   conn->freed = 1 (smc_core.c:1287) but before smc_buf_unuse() and
-   smc_lgr_unregister_conn() (smc_core.c:1308-1309) allows another
-   socket-lock holder to observe a partially torn-down connection still
-   linked in lgr->conns_all with buffers still marked used.
+ net/smc/smc_core.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-3. Possible fix directions
---------------------------
-1) Avoid synchronous cancel_work_sync(&conn->abort_work) under
-   lock_sock(&smc->sk) by cancelling asynchronously with
-   cancel_work(&conn->abort_work) (dropping the work item's sk ref if
-   cancelled), and ensuring smc_conn_abort_work() safely becomes a
-   no-op when conn->freed is already set (note conn->lgr ref and sk ref
-   lifetime must still keep conn/smc valid until smc_conn_abort_work()
-   returns, e.g., before smc_sock destruction or handshake retry).
-2) Or cancel conn->abort_work outside lock_sock(&smc->sk) and outside
-   smc_{client,server}_lgr_pending at callers, similar to
-   smc_close_cancel_work() (net/smc/smc_close.c:114).
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred fix would be
-appreciated.
-
-Thanks.
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..4bac237a2dee 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -2793,16 +2793,28 @@ static void smc_core_going_away(void)
+ /* Clean up all SMC link groups */
+ static void smc_lgrs_shutdown(void)
+ {
++	struct smc_link_group *lgr, *lg;
+ 	struct smcd_dev *smcd;
++	LIST_HEAD(lgr_free_list);
+ 
+ 	smc_core_going_away();
+ 
+ 	smc_smcr_terminate_all(NULL);
+ 
+ 	mutex_lock(&smcd_dev_list.mutex);
+-	list_for_each_entry(smcd, &smcd_dev_list.list, list)
+-		smc_smcd_terminate_all(smcd);
++	list_for_each_entry(smcd, &smcd_dev_list.list, list) {
++		spin_lock_bh(&smcd->lgr_lock);
++		list_for_each_entry(lgr, &smcd->lgr_list, list)
++			lgr->freeing = 1;
++		list_splice_tail_init(&smcd->lgr_list, &lgr_free_list);
++		spin_unlock_bh(&smcd->lgr_lock);
++	}
+ 	mutex_unlock(&smcd_dev_list.mutex);
++
++	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
++		list_del_init(&lgr->list);
++		__smc_lgr_terminate(lgr, false);
++	}
+ }
+ 
+ static int smc_core_reboot_event(struct notifier_block *this,
+-- 
+2.43.0
 
