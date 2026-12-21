@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877450;
-	b=alSZ0hwLWQyNwoQFTYY04gaASuSOc3sGywmbvk2LMEAmu9AIhNJEz4gBD2rWufz4zvJY
-	 R3m9qe2Lao38laSxzEgpQ5LRLO4qYiBtRj4UhD2FXdPopKaJb/exkSrvd99YGhImJ2DE9
-	 ClyWt5dTLhi1azlCXJIs42mtPpODeO2zIZzOoBsy+oN2XIj/jzDdKheYmq6lPI+xsmdlR
-	 C+nzws8MK4YgMVKecI2e17y5XCxSnnBr2l7F615vmcTMWht4vABoH2BMVFJUjEf42XkiZ
-	 rl1xxSC16cAa66/V5S+MsLrTeTfkM5AU3034eNH3496nB++3chGN5rjCsy1AqcuelfA==
+	t=1797877556;
+	b=3i1zk1j5Yn71/8YRLhX0CbwZJFSyAKRmPzEvFSuR4EonNLHYBVfbO2qBJlp1nG/vLbcn
+	 NeeX9SrocCa04HYFCxoZxbNek1FBEhEai6O/kv0Wp3a/efwae6RPWH/Ike9XC4qH0R5xa
+	 PGlmp5ENQupJ7JFeyH8YvVgiJOsRpwdldpDaZoFlSm6aiHQKDMT0wHzZpXNGlWuF02QLk
+	 fsQTEJVxMhPThMVIImQTrBfKD8iYfUcRu+XMeXVszPbDj5urfv6D4jBl/0fykKEiKAf05
+	 a6lQh3UgodetX1heESVQ//teIe6vweSQgwxAKAJloVAFjYEdT3C20lBqcZ+Xfhjq+3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877556;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
-	b=dITaeuBJ2Gdf4CNpk2rlvZ1ZcbWYk7pjf94URmMcfmy1/HcAOB0Gu45Mbb/H1cDkcwmt
-	 rxQFNVly54R/suBnwy6vD6rfm4OxjqbYZ/6CbPrUEagTV8PnsstgrskgQKL6h9cDNZ4oh
-	 Iqrbyg9lms1t0g0ZU0tZ90mLdUBkJ4JV911ika9AqLkQNWdLhY6G7i+8RSDEr9evkRlfi
-	 Y2Py08xFqU3FbkVekopLmaQ5upAvaKiLoe/mIj3D0mUB8ynuccL0KCBTLOYg6v1AmJPgQ
-	 qUgCgkrClICnHiK14CCvCwKsA9NnSp16W/KDjQnkMlQHt4A6gyPFfiBnh123ib+CV5A==
+	bh=I42nUXqW0P8bexVUH1o00j2Ma0H+TsQpd0FQT6Vg4Ao=;
+	b=oiM+ZuTK0zFvEGP0Gf83f7V+TQJseTYu0eh3APK/byrYRE397csk5ZKakTEt2OFzbfrj
+	 zT46DoWy4CB4tyMxUdy0pB0o7I6IVQ75AkHpKYkxb7BZMZkm2ji97obtXQzEgFOrOZSAk
+	 KqDLg1r7yJZf+zh7ygBXytdzzr/j91aCu2R9wXFuHfYzxIls7zBwuTC7vrBCp16/nDq9L
+	 gsQ3uFiXsQxSNgsrvZm55RCOkq8JIb0uNm3hKysF8n+6nxaePyWT8HjDs24K2sVRbvu3x
+	 zIQ0HEl0LUkG+X4soRLjuNPlQMTPUmxZtfv6wdpKhzNTAiw8FEZzoMWv91ZPhCtyJSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzsBiNIm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63988606B848;
-	Mon, 21 Dec 2026 18:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98822606A6BD;
+	Mon, 21 Dec 2026 18:25:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1AF1F000D9;
-	Mon, 21 Dec 2026 18:23:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzsBiNIm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F36D1F008B4;
+	Mon, 21 Dec 2026 18:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877450;
-	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LhtYhwFLj8VRmeAmSClS0jDuLerfkWsSLzNo7zwPGT8s4BKRQK1W7OSbqhC82eMxv
-	 2iA9POO0o7L+Dky1dJuDOAay2SdNqdWIzTIYDlYBRNZNIbSuS4GeijyS3/MwWuBez0
-	 j+oz/geDfNVT0gZNlbG1n1ihKlefMzoS9Wx2vcS231RJneVRDDoCknZqniAI6u6rGu
-	 G8N57uMPm6UWuI5t1OUS8wxqJdvyeDqgcaJFWvTmHu4F1yOvToW8tRw5s11siPxTi8
-	 Sh80tM2f+pL50PHoYEkPPxHJ7oWvq1bUwTjfU706HYv9/8qH4OyhZmQ4DIQCfJUTPI
-	 TEGXw45vtIrHA==
-Message-ID: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
-Date: Mon, 21 Dec 2026 19:23:51 +0100
+	s=k20260515; t=1797877556;
+	bh=I42nUXqW0P8bexVUH1o00j2Ma0H+TsQpd0FQT6Vg4Ao=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=fzsBiNImIN0wyVNkDgZ5G7B09jWnGwgsn2en8q5BIhRSSSAEgNQZ5EHhn7lQ8qyBV
+	 K5dNQVSBjE8MMwdNyewuhnw6XlIgbPKTmUleCPC7xzky7HIOWJFzh4hzf2G2zJPKvE
+	 7c1luqHw999vQiKVwkRJhgdFOsHwqb9FGsyBco+2EWsIhwG0HDh/TwguFJvu9BThIE
+	 /TUwwiFngu+yDKE6IxUns8ujQAPWF2zINdwKH8ayWaJTDTMie4ESCIDPIBGBsUyAxa
+	 L3zGCStv0Fp+Pji7N1x/d2yvX0TDQ2wErxNqDMnjKUhdi3byg+sEliaIBT2yuIbayf
+	 nFD6IHSAKaeIA==
+Message-ID: <e320f2c3-ae45-4b65-95c5-f2d44f5e82e6@kernel.org>
+Date: Mon, 21 Dec 2026 19:25:37 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -54,6 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at
  boot
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Chris Down <chris@chrisdown.name>,
  Andrew Morton <akpm@linux-foundation.org>,
  "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
@@ -90,7 +91,7 @@ Cc: Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
  Jiri Olsa <olsajiri@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
  Mark Brown <broonie@kernel.org>
 References: <cover.1797787473.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -136,19 +137,23 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <cover.1797787473.git.chris@chrisdown.name>
+In-Reply-To: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/20/26 18:27, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
+On 12/21/26 19:23, David Hildenbrand (Arm) wrote:
+> On 12/20/26 18:27, Chris Down wrote:
+>> System mapping sealing is currently a build time choice. Hosts which
+>> want it and hosts which need to move or unmap these mappings therefore
+>> need separate kernels, which is not ideal. Let's allow the administrator
+>> to choose at boot time.
+> 
+> Let's continue this after the holiday season. Please resend then.
+> 
+> https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+> 
 
-Let's continue this after the holiday season. Please resend then.
-
-https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+Ehm: https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
 
 -- 
 Cheers,
