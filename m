@@ -1,132 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882936;
-	b=McqxNmg5SThQlChxsfW3oh3oJ3s8pDf7DOSKJ9mfudnEtCWwQVna1cQua1qt5H8FeUJf
-	 EkejkPJz06MfmugxaLNzHCKIgHYwVo0nKu+HNhWhby17LlpaLGvrogygQaW/hFQ+VRQLv
-	 DaHa+OZHNPnu/yG2KfFeHIrrRyCnYUXt+3LtszzbjefGT19Q/hDww3pQBHeXOYdZvk6U2
-	 sZapQUj6DDyx8LgVqVzyYEZNs1rtsiyu2L4TpRyA+bAX9bw9Kcql8slx18f+08Abt3Cin
-	 546p+fRG59PRBI/lQ2JHPeT0z81fcHtGe7owYtnAg9+l3GRsqfsYxbyNEmgcmiOLt+Q==
+	t=1797883563;
+	b=LwJEpBcRr4uWoI/7g32zIIH4zvpbaKRYaGj3AryP6oU40Dh6fbdrWa9FbZiIRTyya2YK
+	 Oa7uOmcos+tfvqt2HCBT9vbXTiA0O5GlkHsNWlyfTHWxK8pdUke+pkxUHsZQbrUTrCFf6
+	 lZPsc4Ps4MhRoJnP6xr2NIeptJZkthBiSh9lvZWrvUQnhHRr6WQSGmmh8KeANbQTlyKfL
+	 27EBkwMXGUuvgn43qQWVbpQdgRKHqYDOjWqX2KND131Gy8IqnhGq5NbNTRXepQdYYBU7P
+	 cAPX/fadBT0uQjviK35AvtOwaFH2Nrb/QuiNZX8XCA+DwxR4P5qu5gsRKKlcznqvePQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882936;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-	b=uFh5vb/RZjRo4Sf5niMyvTukBU6RDnYHHnyBLXhyFbcdSZ/G/Q4Vkdv8h8I2BXx6X3HD
-	 OJC4V+r8EdBuEroUWHzbB6ar+cyY8bv06slXGWF02BqJHHvKJ1cslMbGV/wNZ+XZmLeUH
-	 NWJ8cxyN7kZChaeZE5mlvhQ7zhNcDzlaTQdzlQyQLExMCGw9Q8CfVWQxgdOvvn+73iilh
-	 L6NbYf8L3zo3NmuOQwY1d9cfALL888VANDN1+uPqtVX17hl7lEp1sYbAyF9iZfcglPrmG
-	 3L0Z7o94dRK5N5priUjTt+OELaP4MPZ3Xgt2t+exG1OP1XmZ4XUsEzIrQKatgwbb6Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883563;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iO/KKGTppuHXlfs+n2EwQV7Ek853r1SNlkz32QMJPrk=;
+	b=uANmswTsPcZVUF2e1zSOUpgHMXFQHOtNSz/vwCnGDHTO76MOCAutxibpMaDY4TD8AiWC
+	 VlQ8CQA1w2VBQJAOxwZ0u1+Y8bXkNIIwXPcmG9T1cTFWm8sHsA99khyc2XZCbgClGDV4N
+	 EOSxY5Jq54EOHawbhtexdNujUTLmGhun9E5TIAZaHQQaP+zdrVKr7dFPm442qNdVIj1jC
+	 cnq9k4F7L3XdEx2EtAq7KgnzUUb9LKUg5D5XF54h07f0bptMrAluTi9nOmx+V199GO/cp
+	 RCTeJPFdtk2Mz2r6z2Ocj/gAC2S05rxpmCb99wTnVHQB1nvb38fsMaIWE8HMb4+3XHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WpCz5QBo;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niIlLDEf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF3F606A330
-	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 19:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF3F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED285606A330;
+	Mon, 21 Dec 2026 20:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WpCz5QBo
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso867325e9.2
-        for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 11:55:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797882934; x=1798487734; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-        b=WpCz5QBoS2f9X7Q+JoUwNXjJvXkrXDE9BmuKn9VppbXOGy9oyIleEI64dOspFOxNP8
-         vbGJgJc4AGA/Dqd3y+wp602pE8XHHlZVeQC/cBDggAYbIiWO0finpNaj51ce4sdp9exl
-         VLtv1sAZvDx02fikWzfcKiv5QfLQ7AkTTMa8o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882934; x=1798487734;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v5X8PK0ZiWZEw/h+6rAApMP/YjG9+lB1TFhrGrg9LmI=;
-        b=BIsNa5iFNkgGfW22aYZaGV4oYnqLK+ibQz7NpFqoRX2SpJDVapHy4xsIspTnUc39dT
-         aYJX+741W48GIBzFuY7LdKccx1N6WZSChY1oi6Rb1Y5k8sYh2y8dNJaWhfj/wFR4YaCx
-         dP27tSll3wctvt6dK0udYS3EsgaAOYH6+hRvSCjpJnsRlb2Ct8fkZDMiUXQR0UBF3Id2
-         THq8fWfLLzbhkrlRxiSF7raGXgqBG0HBoApX7GLwnDiCo1JYyjG2SWAXkz4qFLIJ11Wv
-         ua0UxN3bwmvILdJSlgY0U7bwfQkkr4PBmiDEpJuMQm4S0wEVlxPyoD/fYTE2zM3ipZ3C
-         WEjw==
-X-Forwarded-Encrypted: i=1; AL+hErE48Id0MY64OF0fpFrzAULIioDzneV22TGkmgRjLBLhae7R/rtFgw5fPr+Gb/DzHhjBGsXkH2d3YeCw@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFtekpo2GoCztpc++BlF3jPdkLocMAw5CEtJo9GWkexMb7Pl13
-	O1JzfEfga6kFrPMrr6f1n7+/PrrirtFejZygkO6IctcUaDx1qAYP95Hem1m4hj/PeKU=
-X-Gm-Gg: AZFdTZc4zUhoqRcBWuOyANRMTkxvOABQ//qSv751emZkCKQHRqnJuS/4wop6bJQnfmR
-	4DtVKm+eiFaB4ycsm8jdIBKwGxOP+QAvf7kBT+52CRf6kM7ovWRIsTIrCfcnT1jHOBj7lkb0yoV
-	LolLnqDEd89xm3Y/kiQ8XjM0gytnRntQ215SqOkbj0CinbpmJPWeDE60X7cLdcGhGyiLMO/COJE
-	qEx8+fOaMUnjwBNEf6IUrncfgcclY+s4yNDqDeznRYDaXlanwlbjMJpbfuchD99E5yXueBSxZtn
-	kereaWJYllOTrId1SB2GG9ihThUXMou+DoxWZV0lAXi/W+7zUUPaSrqPTuTgOrtGKptdM0g8AbB
-	BzElTY3DHROt6fe286R8gBDghyZNpFFOW1YMTcGzsdJ+nosJRu7wpSfYf1BgjiD8p+0bgtUKxQu
-	hjSAlFZFDt+XsSkIIXD5V2LhvLVwCI8z2+uxnX9Y+7n+Q5n3F1QlGzNxQ9p059nLdJ1LC3j6Tks
-	VTLGwZdi4cMu1yni8Q9ZeH5LzhGgleYeue5KJMF4mFHtDJLqzo0kbgKvGVllcYbtriSlCIicujx
-	6EreH0ZK9mo/22uhugJvy+luwwzAhyyPhyb/cdXgPY0M9RBFqzezy4zXc6kOMIuYjsrBEFmf9sF
-	WyEDhTcxoMbvXNY3iJu/Lt9QauqBvN9E/x/3soI//dtsTEGUYJG4oDeKPZJh5xDKU89qG8DZ6Qg
-	btg0y/KNyveJYolcS3bpmR3VDnAcKwwiL+oAl3zREzJgbNwL7ezpoS1NgEcOMgbMDuraRdOti07
-	DY+8cS9vQ==
-X-Received: by 2002:a05:600d:f:b0:4bd:b317:22e5 with SMTP id 5b1f17b1804b1-4bdb31724cdmr107000935e9.3.1797882933769;
-        Mon, 21 Dec 2026 11:55:33 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a00::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm219896215e9.15.2026.12.21.11.55.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:55:33 -0800 (PST)
-Date: Mon, 21 Dec 2026 19:55:28 +0000
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-s390@vger.kernel.org, kernel-team@meta.com,
-	Jiri Olsa <olsajiri@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH v5 3/5] mm/mseal: seal system mappings in
- __install_special_mapping()
-Message-ID: <aymEMILQVNwoKht0@chrisdown.name>
-References: <cover.1797787473.git.chris@chrisdown.name>
- <212de1ec48fba19e9e4ecad374fd2fdbe263ec7d.1797787473.git.chris@chrisdown.name>
- <sashiko-outbox-282073@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niIlLDEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E01F1F000DA;
+	Mon, 21 Dec 2026 20:06:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797883562;
+	bh=iO/KKGTppuHXlfs+n2EwQV7Ek853r1SNlkz32QMJPrk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=niIlLDEfXXN35p2BfjzpiXHUFXjhy35D4oETe7l9ABwlGdZnvW5cXogO355KYcE60
+	 GCDXgj8applxn2VXFSdPhMSDPVii0pDfWaxf0H7SD/TrzxENuGJEPJMaoBoMBKPRwF
+	 0N3Qtv50gRvwjhdWrMJkDBuMaydQsDt1VGrbsXmij+8IA3lDxbtzzS1xsALjyxbA/m
+	 RzAuPnjtUCBMJhInd+XR0f1XLGdIZmTVuvI8C+ZRJDiLQoMnA3gL0IEDQ6kBkLMj6e
+	 FNcwA0CDBFIAe7n9A/V+OE5uz9gwksnUbTRsPknKOAS1B2J6rx1OrUVSjDMNc2hHAS
+	 4XNvwZhaPtuwA==
+Message-ID: <sashiko-outbox-283163@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 05/15] KEYS: Add key_gc_flush() for draining RCU
+ callbacks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
+ Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
+ Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Paulo
+ Alcantara" <pc@manguebit.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Ronnie
+ Sahlberg" <ronniesahlberg@gmail.com>, "Sagi Grimberg" <sagi@grimberg.me>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Shyam
+ Prasad N" <sprasad@microsoft.com>, "Simon Horman" <horms@kernel.org>, "Sumit
+ Garg" <sumit.garg@kernel.org>, "Sven Schnelle" <svens@linux.ibm.com>, "Tom
+ Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+In-Reply-To: <20261220200308.2963925-6-jarkko@kernel.org>
+References: <20261220200308.2963925-1-jarkko@kernel.org>
+ <20261220200308.2963925-6-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -136,17 +79,231 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-282073@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Date: Mon, 21 Dec 2026 20:06:00 +0000
 
-sashiko-bot@kernel.org writes:
->Although CONFIG_MSEAL_SYSTEM_MAPPINGS depends on 64BIT so the branch is
->dead at runtime, this violates the mk_vma_flags() bounds contract and can
->trigger -Warray-bounds warnings or static-analysis failures on 32-bit.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] keys: __key_gc_flush() aborts nested keyring reaping under
+  unrelated churn
+- [Medium] keys: __key_gc_flush() misses request_key_auth keys and RCU
+  payload disposal
+- [Medium] keys: flush_workqueue(key_gc_wq) stalls __key_gc_flush()
+  behind GC RCU sync
+- [Medium] keys: __key_gc_flush() scales O(N_keyrings) RCU waits and
+  serializes globally
+- [Medium] keys: global key_type atomic RMWs add cacheline contention in
+  key_put()
+- [Low] keys: key_alloc() rejects non-keyring restrict_link contrary to
+  header docs
+--
 
-Right, it's dead code on 32-bit, and neither GCC nor clang warns about it
-on i386 even with -Warray-bounds forced on. Still, mm.h is clear that a
-bit the bitmap can't hold shouldn't go to mk_vma_flags() at all, so when I
-resend I'll add a VMA_SEALED mask next to VM_SEALED and use that instead.
+commit c8039cb8d00f3365e37d09558cfdad38bef5847a
+Author: Jarkko Sakkinen <jarkko@kernel.org>
+
+KEYS: Add key_gc_flush() for draining RCU callbacks
+
+This patch tracks allocated and pending-GC key counts per key type and
+adds key_gc_flush() to synchronously drain RCU callbacks, key_gc_wq, and
+unreferenced keys of the requested types.
+
+> diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+> index bb97bd3e5af4f..ad49fffb7351b 100644
+> --- a/include/linux/key-type.h
+> +++ b/include/linux/key-type.h
+
+[ ... ]
+
+> @@ -163,6 +164,11 @@ struct key_type {
+>  	/* internal fields */
+>  	struct list_head	link;		/* link in types list */
+>  	struct lock_class_key	lock_class;	/* key->sem lock class */
+> +	struct {
+> +		atomic_t	nr_keys;	/* Keys and restrictions */
+> +		atomic_t	gc_pending;	/* Unreferenced keys pending GC */
+> +		unsigned long	gc_busy;	/* Serialize flushes of this type */
+> +	} ____cacheline_aligned_in_smp;
+>  } __randomize_layout;
+
+[Severity: Medium]
+Does co-locating nr_keys and gc_pending on a single shared cacheline in
+struct key_type re-introduce global cacheline bouncing on final key_put()?
+
+Every key_alloc() increments type->nr_keys, every final key_put()
+increments key->type->gc_pending, and key_gc_unused_keys() runs two to
+three unbatched atomic_dec_return_release() calls per destroyed key on
+the same cacheline.  Under concurrent credential teardown (put_cred_rcu())
+or keyring churn, CPUs contend on hot types such as key_type_keyring and
+key_type_user, partially undoing the contention reduction in commit
+"KEYS: key_garbage_collector(): process in chunks".
+
+Using per-CPU counters or batching the decrements per chunk in
+key_gc_unused_keys() could avoid bouncing this cacheline across cores.
+
+[ ... ]
+
+> diff --git a/security/keys/gc.c b/security/keys/gc.c
+> index 7ac6fc9a7916b..48638a55f8d21 100644
+> --- a/security/keys/gc.c
+> +++ b/security/keys/gc.c
+
+[ ... ]
+
+> +static int key_gc_reap(struct key_type *type)
+> +{
+> +	struct key *key, *tmp;
+> +	struct rb_node *cursor;
+> +	int detached =3D 0;
+> +	LIST_HEAD(graveyard);
+> +
+> +	if (!atomic_read_acquire(&type->gc_pending))
+> +		return 0;
+> +
+> +	wait_on_bit_lock(&type->gc_busy, 0, TASK_UNINTERRUPTIBLE);
+> +	mutex_lock(&key_gc_lock);
+
+[ ... ]
+
+> +				if (detached >=3D
+> +				    atomic_read_acquire(&type->gc_pending))
+> +					break;
+> +			}
+> +
+> +			if (cursor && (!--chunk || spin_is_contended(&key_serial_lock) ||
+> +				       need_resched())) {
+> +				chunk =3D KEY_GC_CHUNK_SIZE;
+> +				spin_unlock(&key_serial_lock);
+> +				cond_resched();
+> +				spin_lock(&key_serial_lock);
+> +			}
+> +		}
+> +		spin_unlock(&key_serial_lock);
+> +	}
+> +
+> +	mutex_unlock(&key_gc_lock);
+
+[Severity: Medium]
+Can key_gc_reap() and the keyring loop in __key_gc_flush() cause O(N)
+RCU waits and global serialization under routine keyring churn?
+
+In __key_gc_flush(), the keyring reap loop is bounded by the system-wide
+key_type_keyring.nr_keys and never re-checks whether any requested type
+still has nr_keys > 0.  On an active host where put_cred_rcu() regularly
+drops unrelated session, process, or thread keyrings, each pass can reap
+one keyring after a full synchronize_rcu(), repeating up to O(N_keyrings)
+grace periods and full key_serial_tree scans.
+
+In addition, every __key_gc_flush() calls key_gc_reap(&key_type_keyring)
+first, so concurrent flushes of disjoint key types serialize globally on
+key_type_keyring.gc_busy rather than per type as stated in the commit
+message.
+
+Inside key_gc_reap(), holding key_gc_lock across the entire tree walk and
+cond_resched() yields stalls key_garbage_collector() and other flushers,
+and the detached >=3D gc_pending early exit fails to trigger whenever a
+concurrent key_put() has incremented gc_pending before clearing
+KEY_FLAG_USER_ALIVE or drops a key behind cursor.
+
+[ ... ]
+
+> +void __key_gc_flush(struct key_type * const *types)
+> +{
+> +	struct key_type * const *p;
+> +	int remaining, reaped;
+> +
+> +	for (p =3D types; *p; p++)
+> +		if (atomic_read_acquire(&(*p)->nr_keys))
+> +			break;
+> +	if (!*p)
+> +		return;
+> +
+> +	rcu_barrier();
+> +	flush_workqueue(key_gc_wq);
+
+[Severity: Medium]
+Does flush_workqueue(key_gc_wq) defeat dropping key_gc_lock across
+synchronize_rcu() in key_garbage_collector()?
+
+Because keyring_index_free() queues index->rcu_work onto key_gc_wq
+alongside key_gc_work, flush_workqueue(key_gc_wq) waits for any running
+or queued key_garbage_collector() work item to finish, including its
+synchronize_rcu().  Using a dedicated workqueue for keyring index
+teardown would avoid blocking flushes behind unrelated GC passes.
+
+Separately, the commit message says a destroyed keyring frees its index
+from an rcu_work item, but keyring_destroy() calls __keyring_index_free()
+synchronously; only keyring_clear() and keyring_revoke() defer index
+teardown via queue_rcu_work().
+
+> +	/* Bound nested keyring teardown even if new keyrings keep arriving. */
+> +	remaining =3D atomic_read(&key_type_keyring.nr_keys);
+> +	while (remaining > 0) {
+> +		reaped =3D key_gc_reap(&key_type_keyring);
+> +		if (!reaped)
+> +			break;
+> +		remaining -=3D reaped;
+> +	}
+
+[Severity: Medium]
+Can unrelated keyring churn cause this loop to stop before reaping
+pre-existing nested keyrings?
+
+Suppose N keyrings exist at entry, including an unreferenced outer
+keyring KR1 linking an inner keyring KR2 that holds the last reference
+to a target key K.  Because key_put() immediately refunds qnkeys and
+qnbytes while incrementing key_type_keyring.gc_pending, concurrent tasks
+can create and release M >=3D N unrelated keyrings before pass 1 finishes.
+
+Pass 1 then destroys KR1 (dropping KR2's final reference) plus those M
+keyrings and returns reaped > N, making remaining <=3D 0 and terminating
+the loop without a second pass to reap KR2.  K remains pinned and
+__key_gc_flush() returns prematurely, which can leave module references
+held and cause delete_module() to fail with -EBUSY.
+
+> +	for (p =3D types; *p; p++)
+> +		if (*p !=3D &key_type_keyring)
+> +			key_gc_reap(*p);
+> +}
+
+[Severity: Medium]
+Can target keys from request_key() upcalls remain pinned when
+__key_gc_flush() returns?
+
+On a failed upcall, complete_request_key() invalidates the authkey via
+key_reject_and_link() -> key_invalidate(), which unlike key_revoke()
+leaves struct request_key_auth pinning rka->target_key until the authkey
+is destroyed.  Reaping key_type_keyring drops the temporary session
+keyring's reference to the authkey, but __key_gc_flush() never reaps
+key_type_request_key_auth, and request_key_auth_destroy() further defers
+key_put(rka->target_key) via call_rcu(&rka->rcu,
+request_key_auth_rcu_disposal) without a follow-up rcu_barrier().
+
+Even on a successful upcall, free_request_key_auth() running during the
+initial rcu_barrier() calls put_cred(rka->cred), deferring put_cred_rcu()
+across a second RCU grace period.  In either case key_gc_reap(*p) sees
+gc_pending =3D=3D 0 and returns while target keys and their module referenc=
+es
+are still alive.
+
+[ ... ]
+
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index f2e6d62bc8ea0..94cc041f509a2 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
+> @@ -235,6 +235,8 @@ struct key *key_alloc(struct key_type *type, const ch=
+ar *desc,
+>  	key =3D ERR_PTR(-EINVAL);
+>  	if (!desc || !*desc)
+>  		goto error;
+> +	if (restrict_link && type !=3D &key_type_keyring)
+> +		goto error;
+
+[Severity: Low]
+Should this new -EINVAL check be noted in the commit message and
+reflected in include/linux/key.h?  The comment on struct
+key::restrict_link still states that restrict_link is ignored for
+non-keyring keys, which contradicts rejecting it in exported key_alloc().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220200308.2963=
+925-1-jarkko@kernel.org?part=3D5
