@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883569;
-	b=rDCfyO98bkDUQRgYqJ5qEl+oMDmok7+G6X97LwcPoxIRWEk/GhKoFacj+sJ2eUGsnL1y
-	 LubFekh+57otBm/SrN+PDSWYpBzhT6OsKuTHlp6lJf5mtMNSHL1O4JyQxAddhKKFLCom4
-	 Lfq3LvCO53NMe2EhHOnTCDNtRKVT03dVmgJpbgsQb4fAdSATp+0dmWm2SUviSRutKb0CJ
-	 gJkmcHPXIJR8wj0Wc8LTPEICIKHON/NgjDiU/AD0kzk5nhLpVTPjctqERZauv+Ag/fKNw
-	 hxPXCD26MOsFlQ/JQH9TnByVvabHM+djq9d1t37bFSfZzzMc8/Itqm2K2/1fCZQwjyA==
+	t=1797883572;
+	b=3tBreYvkNH0eNt5n7oZ169n5/A8KyMrqAKtdMcIpTvcdmQSYpy0w08/Tf1vIpapbwsWt
+	 ZVa24uR+LN5dDMHCM0OzMK7nvU1p4CXUXr7RrihXaIvmqXz1RBGdCoFiK07Gw7zjcA+AP
+	 9kTMx+k+PQGqkWD6nuppGr9fOuZE1i/ru3e5h6lwpYSZHmfS+eAhNSaEvPUVERY7GodYI
+	 B89T4r6wRIZ+0JrPtjEAWDn9G/HmQngKY8Al0HNI7xJMeA04uqOPKmrYAb/L95saZUqyK
+	 VNXBykOGoJlKLHHZrlNZtXj9XyhPBTVnzfZAPgW9/Duh0n4IwXXu/NxchrxUOthSEcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883572;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aLxLRBTeBLq0aCKCQ86IKS8cSfSgYJhtrsOQHQx5YUo=;
-	b=vFYQaV+DFJM5t7jYhFXxxS/1FVbODPiaGp4zdopEzb9kzopY26IhVNb7OeWaXcOMGK7b
-	 1kW5+WoLV1rIB5+5oP/A/AWlLQAeGz14i1kKCjhourgqJ6vEIPNa5RlVwl+gXpieRKTjW
-	 3KrLDwmZPGjFpCPwps2Uk7ZkOVPkmY/+1s02QwzHcEGzUnLw1Cp/t0wEPVi6FM6nWjkrZ
-	 WeSOxqqXYhhVQHsGPvE4z/JzNl+anVGyNTe25nqXB0bFbMrIbMjvy5tGjhPsvMEGgyiPu
-	 /sCujlCzkuyLFUkEqzeeWkQdajEU/xu7NDgmIk/QRu+LIPyyxwx9JzdwYfDMkpybAwQ==
+	bh=wAcJIWj8ZfHHJlSeQDVRNbihoVMwYVVndnAwb3VGUrs=;
+	b=iOvbu/M3ONlxfoqiOy7hMZSrKEmXCbGW+eU7kxuIPyBrbGoA2t40mycarIJ8Te3Ha342
+	 r0SxBpOxvmdasmPgPyJzCz7Vd6kU15mjYnhQ4E5foSi6Y3r0gYv4Reap6FSW8rL7GKo2n
+	 GAgpU71+AL2CCnj2fdltfbLchB5Tz2YwqSTcd4qxWEyY0A0WhukBjmNWp457Tnib7+sEn
+	 z18rs2q+U2rl+RFh8cnt3+9F5Onl1rg5PQ/37uU1enlu2RbGHi3VNNgQhycK+NJA30pw/
+	 tr17ss98vXp6nefHLOYIknuFQqQgVeE5q2wAOkVStEcfoCdxax699DunvV1rEvvq4AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/7qon1P";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwSMZt9z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAB9606A31A;
-	Mon, 21 Dec 2026 20:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1B6606A31A;
+	Mon, 21 Dec 2026 20:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/7qon1P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3DE1F000DD;
-	Mon, 21 Dec 2026 20:06:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwSMZt9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2531F000DD;
+	Mon, 21 Dec 2026 20:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883569;
-	bh=aLxLRBTeBLq0aCKCQ86IKS8cSfSgYJhtrsOQHQx5YUo=;
+	s=k20260515; t=1797883572;
+	bh=wAcJIWj8ZfHHJlSeQDVRNbihoVMwYVVndnAwb3VGUrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d/7qon1PLIOf2BVZKaZ6DP3voMjDp7Zs1EFygnb/4VWhUkGMqsG0jkDXXxgF2JLL6
-	 h/V6cfJoTlIG8JkULnevyztOCjgW6x2Vol0U18xAKN7oov72SlO0FrMRgPx2hpXRTU
-	 ehqoTNC7Z9juN71wbT44NSZqQ4dc2ULk+BMAIb83fn+Fq1Ikqx2MuNwkSvDhchguhp
-	 7zDMZpPkncADSZJcwxHqgsinPjufo4xBDwqd9H7vRleS7Swt+rvCNBjjUNR8AjPNPR
-	 xHR51nmotwipj3KnYlZhlqy78zm60C4CDiZRkMHZ4vqfphNwuaDigb8A4gyutzpswq
-	 P6JQt9N8PvqKA==
-Message-ID: <sashiko-outbox-283166@kernel.org>
+	b=hwSMZt9zvHYebnTXpV8/wmKL7ufzPHfeg2qg7xxkM8NS/IdsSShXfz7+4BT04B8Bm
+	 ZFoEnf+ea8bFu0WEK+C7w089odxNKUbqgUHw12jlVWV87ff6i7MMLkre/AQLQt0nLV
+	 YZUEpsG80gD2qOeqBjQjEZnK3EqYsU2vuTG11AGkludiPsegP14QMiiauHn+kDs8dA
+	 DGJhgafvn8irVoZnN6CSpsME1YMV0A4SNHJemgeYqtnqCvVhZAfB5BOWy3c72d4XR6
+	 IM2zM0KfVLISjRgbdG+w4k1w9O59Rasp5Kn+eGCBFzIBnJEymJo4cv9okzFL/8EiN5
+	 oitzsSIxkm2lQ==
+Message-ID: <sashiko-outbox-283172@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 08/15] smb: client: Clear idmap/SPNEGO caches when
- the last session is unloaded
+Subject: Re: [PATCH v9 14/15] KEYS: Pin the backing kernel module for a key
+ type
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -65,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261220200308.2963925-9-jarkko@kernel.org>
+In-Reply-To: <20261220200308.2963925-15-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
- <20261220200308.2963925-9-jarkko@kernel.org>
+ <20261220200308.2963925-15-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -79,104 +79,74 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:06:07 +0000
+Date: Mon, 21 Dec 2026 20:06:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] smb: client: sesInfoFree() misses evicting
-  current->cached_requested_key
-- [Low] smb: client: unused linux/ratelimit.h includes in cifs_spnego.c
-  and cifsacl.c
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] keys: key_type_lookup() misses MODULE_STATE_GOING pinning and
+  returns -ENOKEY
 --
 
-commit e0a3c7ced1745a457fb479d768c8d3fb7c58fd79
+commit 4cbade69cfd43054faa94e7d6a93fb09263894e7
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+KEYS: Pin the backing kernel module for a key type
 
-When cifs is built as an unloadable module, this commit clears the idmap and
-SPNEGO cache keyrings and flushes their key types from a work item once the
-last SMB session is freed.
+This commit adds an owner module pointer to struct key_type, pins the
+module when allocating keys or setting keyring restrictions, and
+releases the reference during key garbage collection.
 
-> diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
-> index 3088f3643406d..ed4eca705ced9 100644
-> --- a/fs/smb/client/cifs_spnego.c
-> +++ b/fs/smb/client/cifs_spnego.c
-> @@ -15,6 +15,7 @@
->  #include <linux/key-type.h>
->  #include <linux/keyctl.h>
->  #include <linux/inet.h>
-> +#include <linux/ratelimit.h>
->  #include "cifsglob.h"
->  #include "cifs_spnego.h"
->  #include "cifs_debug.h"
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index 94cc041f509a2..53a7003f3a92c 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
 
 [ ... ]
 
-> diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-> index fd5a0b72f5746..5840ea9c0a4d9 100644
-> --- a/fs/smb/client/cifsacl.c
-> +++ b/fs/smb/client/cifsacl.c
-> @@ -13,6 +13,7 @@
->  #include <linux/string.h>
->  #include <linux/keyctl.h>
->  #include <linux/key-type.h>
-> +#include <linux/ratelimit.h>
->  #include <uapi/linux/posix_acl.h>
->  #include <linux/posix_acl.h>
->  #include <linux/posix_acl_xattr.h>
-
-[Severity: Low]
-Are these linux/ratelimit.h includes needed?  Neither cifs_spnego.c nor
-cifsacl.c uses any ratelimit helpers.
-
-[ ... ]
-
-> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-> index e0110f2a8a1b7..9f6b3bbe46047 100644
-> --- a/fs/smb/client/misc.c
-> +++ b/fs/smb/client/misc.c
-
-[ ... ]
-
-> @@ -117,6 +149,15 @@ sesInfoFree(struct cifs_ses *buf_to_free)
->  		kref_put(&iface->refcount, release_iface);
->  	spin_unlock(&buf_to_free->iface_lock);
->  	kfree_sensitive(buf_to_free);
-> +
-> +	if (atomic_dec_and_test(&sesInfoAllocCount) &&
-> +	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-> +		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
-> +		if (!(current->flags &
-> +		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-> +		       PF_MEMALLOC_NOIO)))
-> +			flush_work(&cifs_cache_clear_work);
-> +	}
->  }
+> @@ -809,8 +828,11 @@ struct key_type *key_type_lookup(const char *type)
+>  	/* look up the key type to see if it's one of the registered kernel
+>  	 * types */
+>  	list_for_each_entry(ktype, &key_types_list, link) {
+> -		if (strcmp(ktype->name, type) =3D=3D 0)
+> +		if (strcmp(ktype->name, type) =3D=3D 0) {
+> +			if (ktype->owner && module_is_coming(ktype->owner))
+> +				break;
+>  			goto found_kernel_type;
+> +		}
+>  	}
 > =20
->  struct cifs_tcon *
+>  	up_read(&key_types_sem);
 
 [Severity: Medium]
-Should sesInfoFree() evict any matching cifs.idmap or cifs.spnego key from
-current->cached_requested_key before queuing and flushing
-cifs_cache_clear_work?
+Should key_type_lookup() pin ktype->owner with key_type_try_get() rather
+than only checking module_is_coming()?
 
-Under CONFIG_KEYS_REQUEST_CACHE, path lookup during umount(2) can hit a
-cached cifs.idmap key via cifs_d_revalidate() -> sid_to_id() ->
-request_key(), leaving a reference in current->cached_requested_key.
-In resume_user_mode_work(), task_work_run() invokes cleanup_mnt() -> ... ->
-sesInfoFree() before current->cached_requested_key is dropped.
+When no keys of a modular type exist, delete_module() can enter
+MODULE_STATE_GOING and run mod->exit() while key_type_lookup() still
+returns the unpinned ktype.  Callers such as __key_create_or_update()
+then invoke module callbacks before reaching key_type_try_get():
 
-Because that extra reference keeps key->usage non-zero, keyring_clear() does
-not mark the key dead and key_gc_flush() skips it.  Once keys pin their key
-type module, an immediate rmmod cifs after umount can transiently fail with
--EBUSY until the asynchronous GC work finishes.
+CPU0                              CPU1
+delete_module()
+  try_stop_module()
+    state =3D MODULE_STATE_GOING
+  mod->exit()
+    /* teardown before unreg */   __key_create_or_update()
+                                    key_type_lookup()
+                                    index_key.type->preparse()
+                                      <-- runs during mod->exit()
+    unregister_key_type()
 
-Matching commit "NFSv4: Clear idmap keyring cache when the last client
-unloads" by clearing a matching key from current->cached_requested_key
-before queuing cifs_cache_clear_work would allow key_gc_flush() to reap it
-synchronously.
+Separately, breaking out of the loop when module_is_coming() is true
+returns ERR_PTR(-ENOKEY).  Callers like keyring_restrict() and
+request_key() propagate -ENOKEY directly, contradicting the commit
+message statement that -ENODEV is returned during module initialization.
+
+Pinning ktype->owner with key_type_try_get() in key_type_lookup()
+(returning ERR_PTR(-ENODEV) on failure) and calling module_put() in
+key_type_put() would close both the MODULE_STATE_GOING window and the
+errno mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220200308.2963=
-925-1-jarkko@kernel.org?part=3D8
+925-1-jarkko@kernel.org?part=3D14
