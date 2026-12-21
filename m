@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872585;
-	b=oI858Rl6FwIY16YclKhAISE7roOHr3emFsKdbagaEouqUzXBUZpnGAmSHbUJhovJm9pT
-	 GRNBTQIKEqtfd1tiWb17eImvXdu6cPfO9z25qz+Z4ZwcJo1KojKUdx2gbG5cvxyTC2iqa
-	 Hjx9H66KmNIhVQ9hUUz2bR4WMkMBvnKP1WKY1QlJvUzFC0yZMlIIPW41PM9bg6DGlPfRi
-	 WA//vx6+/arYLUL0bj+cnA/ZKBsKW/f9gmTLhJpwVl8ezoyC6qJtQJQSYnJ1LIl1uegNn
-	 jmKytgz7mscDWTViSwul8iSL7FYx0LNnWa24HdW+u+USsIpewMlMJ1wj7uoQaMTyl0A==
+	t=1797873346;
+	b=YZhqeFS0Pma+uKVSZc7nWggWETK609QkAGLPZtbGM940IuO0ZM7oy6gdmk3SKuf1RJl0
+	 KfyHRxgx6/8YPktdnH4hX1UCh7urFDxI6GB/z4+F4YDK9K6NlPD4/7x3ZGWRTE7YrP4iT
+	 rjHSAl3IppDPSJFq+ulCTrKeIBm0QsPgDzJuI780sUOa8pSiNRtk8dUCnX9tN6GIUDwoF
+	 e8gvqIDDeegUSoT0Dyz/QNTF8vPjWJsHZk7YmCVAPR/V+VqC/kHBBXx0lRjotGJMqu3J3
+	 mYeOsc7zHDsKidng59t+xKbVbhUxS/qzucBWRfPp0z1s5KDeASNs2rF3O9MkLLnKf1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873346;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=vD+h0A90iYaQ6kLOn0Y4hIk3s/uOnxY21LhxAcQeFRE=;
-	b=pgxjtY75ppv4ZnwYX/W+j0k7Mq0EnZnKUnTIu4ea6O777UANL2s4CTk2yLn3attFCSOB
-	 yNnpot2aTenCXRor2YxWONzZ4HMt8nD/tH9836DU+zwigqPSwUNHwcYMqKrU5jSMorsmI
-	 87WuiiTjY2Lj8p1j8ox0D6+l2eBPFPsndF5NgrwQfyOuxN7es4OVlhVSbKfgwoh4643zv
-	 glh/8rm+tc2zXFlCOuRqu7zszYGzqF4H53mVE1bt2+uShSvj0SzPYjQETzxfCwunKgmdf
-	 hRrUQfIoX3N4ZMp42yP/liZIgbB3qa4ELBYITNyhMwg0kX8KxWyMU+wQlYsHnhwc70w==
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=B6yRZgLUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=;
+	b=JUmc4d2ao242h5DlXzr5bAkdeb55HzvxGQpLJ3dtu7XFTyCHvochmMIPBkPMPhr1oV+F
+	 XR9J4+LJDuifLL6sP0GW7u0XtOSCem47ozyTLrJj2F6D3aG1DoWWFIEolMemBeUVSkSph
+	 u1AEfpLeai/R71CEyeYH6RHfmCCCbCjvh6uZXb53DZ9lDZnlZ98HAxIcSzLoAg69ffbSU
+	 TixgYVO13tpgla8uGJqnLO2IeLGo1bbpWGgHHnHAn7R89lRm/Gb6FGHzwz38pisQJQPL/
+	 R2MQgOI6iHre7aZIKlHppt+YUG25Jfj6j6kMRTl2NBHuQCKtQoKZ+doU06jBCMGVdVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kVkOAYAJ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFEB606A31A;
-	Mon, 21 Dec 2026 17:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFEB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B35160A261A;
+	Mon, 21 Dec 2026 17:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B35160A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kVkOAYAJ
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUCYi2096808;
-	Mon, 21 Dec 2026 17:03:02 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUYlG1981169;
+	Mon, 21 Dec 2026 17:15:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=vD+h0A
-	90iYaQ6kLOn0Y4hIk3s/uOnxY21LhxAcQeFRE=; b=kVkOAYAJ5pm1mDbcXQ7qfQ
-	tK4iQysiqBSwGhele3T9ZmIMiPYDFBQTV1UxQdMFI/Babr5NCEjQhhD5QeHkZ6zk
-	e1m8f08Xf4940gYK6s8JwUTC7m2EyG3Zr/eAIrrq3h2weg89xfqXekohgIcdKJid
-	7r3AD8nfZvmXw6EUhDHhMK5+uW7GGTH0t1xwhrFQVqWbnHN8t90ZtD3WjzzJTbw9
-	JrY1e5f48lcVcK7RdMjh+Mo4pBZ+sM+8nSWqdJQ7AG/s5gql1thpm42z3xVhg7oZ
-	0Htx6b74qXsnIC0AbpWSCC4VHD2/uZOilCI4znUnRBACBCwqHIVeG9we1RzqmwIA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=B6yRZg
+	LUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=; b=BA0aBEfxBvTVEKe8uy3Ae1
+	fVv5Ash/v7lTxJV5R04Mc+en/9noWyuPC08BUTqqJp1jzLzpISRmLVRz9ilqSh7F
+	3lINljxg4+95jw1fgXQMB4lLJMzt2mTByo0joa1pHjzAhU9YI3ig4rGtrE3N5P12
+	tuhzy8F1KY9a1VsDz2ajOce3AtuWfWQyVJKdFax+ORYLUdWKX6Mewnd+6WsU1cPB
+	rf6pWQp0cBRiBGXg6+H5T0CdA/eHGfnIuhn1ZlW4m6sg9QlJ7jADHohACYmeS3R4
+	AkdbdbWxT5MmvhOA/MODnGNGcABTLslijl72VhJKQgt6433/DObLYUfHaZ/K9P9g
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp51u9m-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk9s54-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:03:01 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYQun538915;
-	Mon, 21 Dec 2026 17:03:00 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgwkhw-1
+	Mon, 21 Dec 2026 17:15:44 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYHS7911974;
+	Mon, 21 Dec 2026 17:15:43 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqhy-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:03:00 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLH24F12097876
+	Mon, 21 Dec 2026 17:15:43 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHFg5o62718446
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 17:02:04 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D9D9E58056;
-	Mon, 21 Dec 2026 17:02:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C581D58064;
-	Mon, 21 Dec 2026 17:02:56 +0000 (GMT)
-Received: from [9.111.129.96] (unknown [9.111.129.96])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 17:02:56 +0000 (GMT)
-Message-ID: <9642bdca-179c-4617-81da-77d8412fedbb@linux.ibm.com>
-Date: Mon, 21 Dec 2026 18:02:55 +0100
+	Mon, 21 Dec 2026 17:15:42 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4451558063;
+	Mon, 21 Dec 2026 17:15:42 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 470C058058;
+	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
+Received: from [9.61.7.166] (unknown [9.61.7.166])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
+Message-ID: <a30cfd01-a5e9-43e1-a0f7-50d396434839@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:15:40 -0500
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -87,249 +86,437 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-From: Jens Remus <jremus@linux.ibm.com>
-To: Ian Rogers <irogers@google.com>, Heiko Carstens <hca@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>
-Cc: dylanbhatch@google.com, Steven Rostedt <rostedt@goodmis.org>,
-        Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>,
-        linux-s390@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
-        Ulrich Weigand <ulrich.weigand@de.ibm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
- <CAP-5=fUqyfM97Y4peZLE6kUQiHjTwRG+UKaw6cjhsdsnnB6E1g@mail.gmail.com>
- <13a1da0c-8545-499f-8695-1dbd9e17729d@linux.ibm.com>
+Subject: Re: [PATCH v4 4/7] s390/vfio-ap: Hold a private NIB page reference
+ when a reset is unconfirmed
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+ <20261221141358.48320-5-jjherne@linux.ibm.com>
 Content-Language: en-US
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <13a1da0c-8545-499f-8695-1dbd9e17729d@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261221141358.48320-5-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX3Yn6lGe12zVj
- OhS9umQfSEEGTl4hs4x0t2ExPfhrPynBM7bG7jT8dA+WgB+0LCeEPSlMuivVRJqrK7jHa/YfpER
- FtUjWQQhZ49Vmx/oVok2+mhxnHVueaA=
-X-Proofpoint-GUID: k-ogFc81sXgzB0B3OMbgr8ejUEwYAct9
-X-Proofpoint-ORIG-GUID: pja5knMyN-cC0UggHXhkjWgzbalWhNvA
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b295bc5 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=c92rfblmAAAA:8
- a=1XWaLZrsAAAA:8 a=VnNF1IyMAAAA:8 a=u_m-PZIc83FhjN0urEwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX8/eFMWM8vOLC
- HCWwanN71Z7YHpO4P33i0OOopbgSrvpJPOfdWwPYMZhx5M9XqNMuWAxt8uMZQPd35/E7EUsnbYJ
- ddrYTRUqmhdqK+N30y+yAWirsEAKTvikG2CYSOSQ9Svr2aCLTXzCdpbfssp9kBCgvp5fmu/RFvf
- UQQ7Y05ZDNGiChgamtSSPJ4kX6R3rlMfaYZ+ee2Ym4y6/Rx14hpL0SflGTtL/ngMz/m0ZkhAcIe
- HLnWG5qL43n+3WPu9wkubvPQVvy8+86P5B/driTpi8uurlXJTu1zp5s/nCHqVxUfbyiSJ9/zj+W
- 6/OdJTIB1Li1rL/SO3/IHzZzcRzkDmIAKu7JwpYxB8cFU/WrO9dU4AHrJBuBxkDd3YBwxYTmZ5a
- e6Dh7HsrU/qIkZEbb4t0rGhxBuseu+YJUXvkTDmtpuPDKl0O9r9J6fp3XfOYzn3tracHuNTinpV
- 0sS2uq2HEMDmfwPTzSw==
+X-Proofpoint-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX2YC4OU+2a+gZ
+ qLt9m8zuanAlf/1rbdsK+MX8U5ZwgXoHrzv55XG4e4G3+DlkPNHIStc4kNHtqfEeR/+CD3zXAbL
+ kK8nldCMPOwow5heT0DSn/JE/pskPMQ=
+X-Proofpoint-ORIG-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b295ec0 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=ghLLZXqYut7JkC8pheQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXxNa49yUVH5WZ
+ nhI8od+5hjYPwHftYZ9BGtIVmFLhNYlJFsiBeBRBkXTicySu9cGn8tAA2caF/D0OeEy52EquYjc
+ 96BetVP/yAh9t0CM0iEF+tv5BcRXlMAauKTLUBjeOsaLgSYbGskWpN6hQGytzfscNqyk8QZmgj9
+ x/Y1xC9wBrmsrdacrUl2/ir8sCxHFtyXN4UVzJcg2FxIllVaNxJiebeBZeTlBgglkgyUc8iNq83
+ i93nrLKPnvuBjggBhkzrzBj9EF2mmfbxp9QUM4u6NGLHU3gYRBtTzZArAdGXnucLMU5ij9o7oEX
+ QyFMrrH6PDFMWcDjD4psYklq/HCJ/1z2QY/4TR4rD1oZEfKQtiESm6vigqHOWg3yK+oItmLjH35
+ +i4A7NXQqDu1DGHNhZXToADqoJl6bGGvPt2ga26UVeMmmGcv77TbwFaEZuQp0SNppcUyWnhb+nY
+ G5CibXlQ0zLIK4uvCrw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-Hi Ian!
 
-On 12/18/2026 6:47 PM, Jens Remus wrote:
-> On 12/18/2026 12:07 AM, Ian Rogers wrote:
->> On Wed, Dec 16, 2026 at 9:46 PM Ian Rogers <irogers@google.com> wrote:
->>>
->>> Overview
->>> ========
->>>
->>> This RFC v6 series introduces Minimal DWARF Call Frame Information (CFI)
->>> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
->>> deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
->>> across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
->>> compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
->>
->> Hi Jens,
->>
->> (Trimming the Cc list to keep inbox noise down.)
->>
->> Sashiko finished reviewing v6 [1] with 0 Critical / 0 High findings. On
->> the patches I wrote there are a few small Low items I can fold into a
->> future revision (handling -EINTR in unwind_user_next(), adding
->> array_index_nospec() on the s390 FPR path in patch 12, and x32/i386
->> timespec/syscall portability in the selftest in patch 13).
->>
->> It also raised 4 questions on your patches 4 and 11 that I'd appreciate
->> your input on before touching them, especially on the s390 specifics:
->>
->> 1. Patch 4 (unwind_user_next_common() SP monotonicity check):
->>
->>    In kernel/unwind/user.c:
->>
->>        if (!signal && (state->ra_valid ? sp < state->sp : sp <= state->sp))
->>            return -EINVAL;
->>
->>    On architectures without a link register (e.g. x86),
->>    unwind_user_init_regs() sets state->regs_valid = true while leaving
->>    state->ra_valid = false. If a topmost frame has not changed SP
->>    (sp == state->sp) and recovers RA from a register via
->>    UNWIND_USER_REG_REGISTER (for example an epilogue that popped the
->>    return address into a scratch register with CFA = SP + 0), this check
->>    rejects the frame with -EINVAL.
-> 
-> My thought was that on architectures without a LR, the return address is
-> always pushed on the stack, such as on x86 using CALL, so that SP at
-> call site != SP at entry by definition.
-> 
-> In my former SFrame and .eh_frame series' I used state->topmost, which
-> did not correctly reflect this and would not work for the frame after
-> a signal frame, which may be a leaf function and therefore needs to
-> support register rules on s390.
-> 
->>    Since unwind_user_next_common() clears both state->ra_valid and
->>    state->regs_valid after one step, should we allow sp == state->sp
->>    when state->regs_valid is set (or specifically when state->regs_valid
->>    && frame->ra_rule == UNWIND_USER_REG_REGISTER), or is there a reason
->>    to keep strict sp > state->sp whenever !state->ra_valid?
-> 
-> Either if fine with me.
-> 
->> 2. Patch 11 (per-frame get_user() on user .text in unwind_user_sigreturn()):
->>
->>    unwind_user_next() calls unwind_user_sigreturn() before CFI on every
->>    frame, so on s390 every aligned normal frame executes
->>    get_user(insn, (unsigned short __user *)state->ip) to check for
->>    svc [rt_]sigreturn / svc __NR_rt_sigreturn.
->>
->>    In setup_frame() / setup_rt_frame(), the kernel installs
->>    VDSO_SYMBOL(current, sigreturn) or VDSO_SYMBOL(current, rt_sigreturn)
->>    unless SA_RESTORER is set. How common are custom SA_RESTORER stubs on
->>    s390 in practice, and do they typically carry .eh_frame FDEs? Could
->>    unwind_user_sigreturn() match state->ip against the two VDSO_SYMBOL
->>    addresses first (avoiding get_user() on every normal frame), and
->>    defer svc opcode probing for non-vDSO SA_RESTORER stubs to only when
->>    CFI lookup fails?
-> 
-> Sure.
-> 
-> Glibc does not use SA_RESTORER by default (s390/kernel_sigaction.h).
-> Musl does (src/signal/s390x/restore.s) without any DWARF CFI.
-> Go does not.
-> 
-> My implementation only works for s390 vDSO __kernel_[rt_]sigreturn and
-> Musl, as they both have that svc __NR_[rt_]sigreturn as first
-> instruction.  Note that it fails if the topmost IP points after that svc
-> (when interrupted in vDSO __kernel_[rt_]sigreturn or a provided
-> sa_restorer).  It would not work for any user provided sa_restorer that
-> has instructions before the svc.  It may need to check the 2-bytes prior
-> to the IP for the svc __NR_[rt_]sigreturn as well...
-> 
->> 3. Patch 11 (raw svc opcode matching before CFI after noreturn calls):
->>
->>    Related to (2): because unwind_user_sigreturn() inspects the 2 bytes
->>    at state->ip before CFI runs, for a non-topmost frame ending in a
->>    noreturn call (such as abort()), state->ip points immediately past
->>    the call instruction into whatever follows in .text (an adjacent stub
->>    or literal pool). If those 2 bytes happen to be 0x0a77 or 0x0aad,
->>    unwind_user_sigreturn() would misread the normal stack as a signal
->>    frame (or hit bad_sigframe and terminate the walk via state->done)
->>    before CFI can unwind state->ip - 1.
->>
->>    Splitting the vDSO address match (before CFI) from SA_RESTORER opcode
->>    probing (after CFI miss) would seem to avoid this for any caller with
->>    an FDE. Does that work on s390, or can non-vDSO SA_RESTORER stubs
->>    also have empty/unusable FDEs that require running before CFI?
-> 
-> IIUC that should work, if s390 vDSO __kernel_[rt_]sigreturn both get
-> annotated with proper DWARF CFI as you suggest in (4)?
-> 
->> 4. Patch 11 (empty vDSO sigreturn FDE at UNWIND_USER_MAX_SIGNALS):
->>
->>    In arch/s390/kernel/vdso/vdso_user_wrapper.S, vdso_syscall wraps
->>    __kernel_sigreturn and __kernel_rt_sigreturn with CFI_STARTPROC /
->>    CFI_ENDPROC without .cfi_signal_frame. When state->nr_signals
->>    reaches UNWIND_USER_MAX_SIGNALS, unwind_user_next() skips
->>    unwind_user_sigreturn() and falls through to unwind_user_next_cfi().
->>    If the context is at __kernel_sigreturn or __kernel_rt_sigreturn with
->>    state->ra_valid set, the empty vDSO FDE has row.signal == false, so
->>    unwind_user_next_common() bypasses the UNWIND_USER_MAX_SIGNALS check,
->>    accepts sp == state->sp, and steps using state->ra instead of
->>    stopping.
->>
->>    Would annotating __kernel_sigreturn / __kernel_rt_sigreturn with
->>    .cfi_signal_frame in vdso_user_wrapper.S be safe for existing s390
->>    userspace unwinders (libgcc / gdb), or would you prefer handling the
->>    UNWIND_USER_MAX_SIGNALS limit inside unwind_user_sigreturn() (setting
->>    state->done = true when it matches a sigreturn trampoline at the
->>    limit)?
-> 
-> I'll send a patch to add proper DWARF CFI to __kernel_[rt_]sigreturn.
 
-In won't send a patch after all.  While implementing and testing it I
-found that the s390 vDSO sigreturn trampolines can't be properly
-described with DWARF CFI.
-
-The problem:
-The s390 ABI return address column is r14, which is also GPR 14.  A
-signal frame has to describe both the interrupted PC (psw.addr) and the
-live r14 (gprs[14]), and with RA = r14 only one fits.  If the interrupted
-function hasn't saved r14, for example a leaf function or a prologue /
-epilogue, the unwinder takes the PC as r14 and then repeats that PC.
-The caller chain is lost.
-
-The workaround:
-It needs a dedicated RA column in the signal-frame CIE.  It has to be 32
-or higher, because 0–31 are taken by GPRs and FPRs.  32 is what libgcc's
-own signal-frame fallback uses (the ABI assigns it to cr0).  65 (PSW
-address) doesn't work, because libgcc has DWARF_FRAME_REGISTERS = 34.
-
-Why I don't think that is viable (from reading the source):
-- elfutils sets frame_nregs = 32 for s390.  libdwfl can't use an RA
-  column >= 32 (DWFL_E_INVALID_REGISTER).  It also doesn't fall back to
-  its s390_unwind() sigtramp heuristic once it finds an FDE.  So eu-stack
-  and perf --call-graph dwarf would regress, and it would need an
-  elfutils change.
-- libgcc only uses its s390 signal-frame fallback, which handles r14
-  correctly, when no FDE covers RA − 1.  The current empty FDE starts at
-  the function symbol, so I'd expect it never to cover RA − 1 and libgcc
-  to fall back today.  An FDE that does cover RA − 1 bypasses that
-  fallback, and it then has to be complete.  I'll check whether it would
-  actually be better to drop the empty FDE for the signal trampolines.
-- psw.addr is after the faulting instruction for SIGILL, SIGFPE and
-  SIGTRAP.  libgcc therefore leaves signal_frame unset for those.  A
-  static FDE can't switch between PC and PC - 1.
-- arm64 commented out its vDSO sigreturn CFI (libgcc regressions when
-  unwinding out of SIGCANCEL handlers; see the note in sigreturn.S).
-  s390 libgcc, GDB and elfutils all already have signal-frame fallbacks.
-
-On your question:
-I would not annotate the existing trampolines with only .cfi_signal_frame.
-I haven't tested it, but an FDE with the flag and no register rules
-would mark the frame as a signal frame without telling the unwinder
-where the registers are.  I'd rather leave the vDSO alone and handle the
-limit in the generic code:  when unwind_user_sigreturn() matches a
-sigreturn trampoline at UNWIND_USER_MAX_SIGNALS, set state->done = true.
-
+On 12/21/26 9:13 AM, Jason J. Herne wrote:
+> When a queue reset times out or returns an unrecognized TAPQ or ZAPQ
+> response, the hardware may still write to the NIB. Previous behavior
+> left the NIB pinned in VFIO to protect the page, but VFIO requires
+> drivers to unpin on a DMA unmap callback. The pin is also orphaned when
+> the queue is freed. A later VFIO_IOMMU_UNMAP_DMA of that range then makes
+> type1 loop until BUG_ON(++retries > 10), which panics the host if
+> panic_on_oops is set or hangs the container otherwise.
 > 
->>
->> No rush on this given the holidays — just wanted to capture these
->> clearly on the thread while they're fresh.
+> Take a reference of our own on the NIB page before unpinning it from
+> VFIO, and never drop it. VFIO gets its unpin, and the page cannot be
+> freed and reused while the hardware might still write to it. The cost is a
+> leaked page (the whole folio if the page is part of a large one) per
+> distinct NIB on an unconfirmed reset.
 > 
-> I try to send you my s390 improvements to your latest series' before I
-> leave for the holidays.
+> Use this in apq_reset_check() for the timeout and invalid-TAPQ-response
+> cases that previously skipped the free. Also use it in
+> vfio_ap_mdev_reset_queue() for an invalid ZAPQ response. That case queues
+> no reset work and previously left the NIB pinned, so the pin was orphaned
+> when vfio_ap_mdev_remove_queue() freed the queue.
 > 
->>
->> Thanks,
->> Ian
->>
->> [1] https://sashiko.dev/#/patchset/20261217054630.1711222-1-irogers@google.com
-Regards,
-Jens
--- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
+> Also use it in vfio_ap_irq_disable() when AQIC still returns BUSY or
+> RESET_IN_PROGRESS after the last retry, returns an unrecognized response,
+> or succeeds but TAPQ still shows the IR bit set, but only when called from
+> unmap_iova(). That path used to free the resources, including the unpin,
+> even though interruption may still be enabled, and it cannot return busy
+> because VFIO requires the unpin.
+> 
+> Do not leak when vfio_ap_irq_disable() is called from handle_pqap() for a
+> guest PQAP(AQIC) with IR clear. A guest can issue PQAP(RAPQ) and
+> PQAP(ZAPQ) without interception, so it could keep the queue busy or
+> resetting across the retries and repeat this to leak host memory, since
+> the leak releases the pin and its RLIMIT_MEMLOCK accounting. Instead keep
+> the pin and the saved NIB state and return the busy status so the guest
+> can retry. The resources are released later by the reset, unassign and
+> remove paths, or when the guest enables the interrupt again.
+> 
+> The guest chooses the NIB, so repeated leaks could exhaust host memory.
+> Bound them by fencing a queue the first time it leaks a NIB page.
+> handle_pqap() then rejects all PQAP(AQIC) requests for that queue, so no
+> new NIB can be pinned. A queue leaks at most one page until an
+> administrator unbinds and rebinds it, which clears the fence.
+> 
+> Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org # 6.6.x
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c     | 145 +++++++++++++++++++-------
+>   drivers/s390/crypto/vfio_ap_private.h |   6 ++
+>   2 files changed, 114 insertions(+), 37 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index f4cd58be0368..e436078a3145 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -227,16 +227,18 @@ static struct vfio_ap_queue *vfio_ap_mdev_get_queue(
+>   }
+>   
+>   /**
+> - * vfio_ap_wait_for_irqclear - clears the IR bit or gives up after 5 tries
+> + * vfio_ap_wait_for_irqclear - Waits for IR bit clear or gives up after 5 tries
+>    * @apqn: The AP Queue number
+>    *
+>    * Checks the IRQ bit for the status of this APQN using ap_tapq.
+> - * Returns if the ap_tapq function succeeded and the bit is clear.
+> - * Returns if ap_tapq function failed with invalid, deconfigured or
+> - * checkstopped AP.
+> - * Otherwise retries up to 5 times after waiting 20ms.
+> + * Retries up to 5 times after waiting 20ms.
+> + *
+> + * Return: true if the IRQ is clear, or the queue is not operational
+> + *	   (deconfigured, checkstopped or not available) and so cannot raise an
+> + *	   interrupt or store to the NIB; false if the IRQ state could not be
+> + *	   confirmed clear.
+>    */
+> -static void vfio_ap_wait_for_irqclear(int apqn)
+> +static bool vfio_ap_wait_for_irqclear(int apqn)
+>   {
+>   	struct ap_queue_status status;
+>   	int retry = 5;
+> @@ -247,7 +249,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>   		case AP_RESPONSE_NORMAL:
+>   		case AP_RESPONSE_RESET_IN_PROGRESS:
+>   			if (!status.irq_enabled)
+> -				return;
+> +				return true;
 
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
+I don't recall whether I've mentioned this before, but when
+response code 02 (AP_RESPONSE_RESET_IN_PROGRESS) is returned,
+all fields, except the response-code field, in the AP-queue-
+status word are set to zeros. Consequently, the check for
+!status.irq_enabled will be true and vfio_ap_wait_for_irqclear()
+will return true without verifying whether interrupts have been
+disabled. Subsequently in vfio_ap_irq_disable(), the AQIC
+resources will be cleared which could cause the memory corruption
+problem you are trying to resolve here.
+
+This is easily fixed by treating RESET_IN_PROGRESS the same as
+BUSY (fallthrough).
+
+With this fixed:
+Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+
+
+>   			fallthrough;
+>   		case AP_RESPONSE_BUSY:
+>   			msleep(20);
+> @@ -255,15 +257,17 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>   		case AP_RESPONSE_Q_NOT_AVAIL:
+>   		case AP_RESPONSE_DECONFIGURED:
+>   		case AP_RESPONSE_CHECKSTOPPED:
+> +			return true;
+>   		default:
+>   			WARN_ONCE(1, "%s: tapq rc %02x: %04x\n", __func__,
+>   				  status.response_code, apqn);
+> -			return;
+> +			return false;
+>   		}
+>   	} while (--retry);
+>   
+>   	WARN_ONCE(1, "%s: tapq rc %02x: %04x could not clear IR bit\n",
+>   		  __func__, status.response_code, apqn);
+> +	return false;
+>   }
+>   
+>   /**
+> @@ -272,7 +276,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
+>    *
+>    * Unregisters the ISC in the GIB when the saved ISC not invalid.
+>    * Unpins the guest's page holding the NIB when it exists.
+> - * Resets the saved_iova and saved_isc to invalid values.
+> + * Resets saved_iova, saved_isc, saved_page.
+>    */
+>   static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
+>   {
+> @@ -286,28 +290,69 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
+>   	if (q->saved_iova && !WARN_ON(!q->matrix_mdev)) {
+>   		vfio_unpin_pages(&q->matrix_mdev->vdev, q->saved_iova, 1);
+>   		q->saved_iova = 0;
+> +		q->saved_page = NULL;
+>   	}
+>   }
+>   
+>   /**
+> - * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
+> + * vfio_ap_leak_aqic_resources - release the AQIC resources of a queue that may
+> + *				 still be able to store to the NIB
+>    * @q: The vfio_ap_queue
+>    *
+> - * Uses ap_aqic to disable the interruption and in case of success, reset
+> - * in progress or IRQ disable command already proceeded: calls
+> - * vfio_ap_wait_for_irqclear() to check for the IRQ bit to be clear
+> - * and calls vfio_ap_free_aqic_resources() to free the resources associated
+> - * with the AP interrupt handling.
+> - *
+> - * In the case the AP is busy, or a reset is in progress,
+> - * retries after 20ms, up to 5 times.
+> - *
+> - * Returns if ap_aqic function failed with invalid, deconfigured or
+> - * checkstopped AP.
+> - *
+> - * Return: &struct ap_queue_status
+> + * VFIO requires the driver to unpin pages when it is told to invalidate a DMA
+> + * mapping, so the NIB page cannot stay pinned by VFIO. Take a reference of our
+> + * own on the page before it is unpinned and never drop it. The page can then
+> + * not be freed and reused for something else while the queue may still write
+> + * to it. This leaks the page (the whole folio if it is a large one).
+> + *
+> + * Every leak is a permanent loss of host memory, and the guest controls the
+> + * NIB it supplies with PQAP(AQIC). To keep a guest from causing repeated
+> + * leaks, fence the queue: handle_pqap() refuses all PQAP(AQIC) requests to a
+> + * fenced queue, so no new NIB can be pinned and the queue leaks at most once.
+> + * The fence is cleared only when the queue device is unbound and rebound,
+> + * which requires administrator action.
+> + */
+> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
+> +{
+> +	if (q->saved_page) {
+> +		pr_warn("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it; queue fenced until unbound and rebound\n",
+> +			AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
+> +		get_page(q->saved_page);
+> +		q->saved_page = NULL;
+> +		q->fenced = true;
+> +	}
+> +	vfio_ap_free_aqic_resources(q);
+> +}
+> +
+> +/**
+> + * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
+> + * @q: The vfio_ap_queue
+> + * @must_unpin: true if the NIB page must be released even if the interrupt
+> + *		could not be disabled (DMA unmap), false if the caller can
+> + *		retry (guest PQAP(AQIC)).
+> + *
+> + * Uses ap_aqic to disable the interruption. In the case the AP is busy, or a
+> + * reset is in progress, retries after 20ms, up to 5 times.
+> + *
+> + * If the disable command succeeded, or the IRQ disable command already
+> + * proceeded, vfio_ap_wait_for_irqclear() is called to check for the IRQ bit to
+> + * be clear. If it is clear, or ap_aqic reported the queue as not available,
+> + * deconfigured or checkstopped (the queue cannot raise an interrupt or store to
+> + * the NIB), vfio_ap_free_aqic_resources() is called to free the resources
+> + * associated with the AP interrupt handling.
+> + *
+> + * If the queue is still busy or resetting after the last retry, ap_aqic
+> + * returned an unrecognized response, or the IR bit could not be confirmed
+> + * clear, the interrupt may still be enabled. If @must_unpin is set, the NIB
+> + * page is leaked by vfio_ap_leak_aqic_resources() instead of being released.
+> + * Otherwise the resources are kept so that the guest can retry; this keeps a
+> + * guest from leaking host memory.
+> + *
+> + * Return: &struct ap_queue_status. If the IR bit could not be confirmed clear,
+> + *	   the response code is set to AP_RESPONSE_BUSY.
+>    */
+> -static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+> +static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q,
+> +						  bool must_unpin)
+>   {
+>   	union ap_qirq_ctrl aqic_gisa = { .value = 0 };
+>   	struct ap_queue_status status;
+> @@ -318,7 +363,11 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+>   		switch (status.response_code) {
+>   		case AP_RESPONSE_OTHERWISE_CHANGED:
+>   		case AP_RESPONSE_NORMAL:
+> -			vfio_ap_wait_for_irqclear(q->apqn);
+> +			if (!vfio_ap_wait_for_irqclear(q->apqn)) {
+> +				/* IRQ disable could not be confirmed */
+> +				status.response_code = AP_RESPONSE_BUSY;
+> +				goto end_unconfirmed;
+> +			}
+>   			goto end_free;
+>   		case AP_RESPONSE_RESET_IN_PROGRESS:
+>   		case AP_RESPONSE_BUSY:
+> @@ -327,17 +376,22 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
+>   		case AP_RESPONSE_Q_NOT_AVAIL:
+>   		case AP_RESPONSE_DECONFIGURED:
+>   		case AP_RESPONSE_CHECKSTOPPED:
+> -		case AP_RESPONSE_INVALID_ADDRESS:
+> +			/* Queue is not operational, it cannot store to the NIB */
+> +			goto end_free;
+>   		default:
+> -			/* All cases in default means AP not operational */
+> +			/* Unknown whether the interrupt was disabled */
+>   			WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
+>   				  status.response_code);
+> -			goto end_free;
+> +			goto end_unconfirmed;
+>   		}
+>   	} while (retries--);
+>   
+>   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
+>   		  status.response_code);
+> +end_unconfirmed:
+> +	if (must_unpin)
+> +		vfio_ap_leak_aqic_resources(q);
+> +	return status;
+>   end_free:
+>   	vfio_ap_free_aqic_resources(q);
+>   	return status;
+> @@ -493,6 +547,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
+>   		/* See if we did clear older IRQ configuration */
+>   		vfio_ap_free_aqic_resources(q);
+>   		q->saved_iova = nib;
+> +		q->saved_page = h_page;
+>   		q->saved_isc = isc;
+>   		break;
+>   	case AP_RESPONSE_OTHERWISE_CHANGED:
+> @@ -506,7 +561,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
+>   	default:
+>   		pr_warn("%s: apqn %04x: response: %02x\n", __func__, q->apqn,
+>   			status.response_code);
+> -		vfio_ap_irq_disable(q);
+> +		vfio_ap_irq_disable(q, true);
+>   		break;
+>   	}
+>   
+> @@ -635,13 +690,25 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
+>   		goto out_unlock;
+>   	}
+>   
+> +	/*
+> +	 * A fenced queue has leaked host memory on behalf of the guest; refuse
+> +	 * both enable and disable so the guest cannot cause further leaks.
+> +	 * See vfio_ap_leak_aqic_resources().
+> +	 */
+> +	if (q->fenced) {
+> +		VFIO_AP_DBF_WARN("%s: Queue %02x.%04x is fenced\n",
+> +				 __func__, AP_QID_CARD(apqn),
+> +				 AP_QID_QUEUE(apqn));
+> +		goto out_unlock;
+> +	}vfio_ap_wait_for_irqclear
+> +
+>   	status = vcpu->run->s.regs.gprs[1];
+>   
+>   	/* If IR bit(16) is set we enable the interrupt */
+>   	if ((status >> (63 - 16)) & 0x01)
+>   		qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
+>   	else
+> -		qstatus = vfio_ap_irq_disable(q);
+> +		qstatus = vfio_ap_irq_disable(q, false);
+>   
+>   out_unlock:
+>   	memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
+> @@ -1874,7 +1941,7 @@ static void unmap_iova(struct ap_matrix_mdev *matrix_mdev, u64 iova, u64 length)
+>   
+>   	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
+>   		if (q->saved_iova >= iova && q->saved_iova < iova + length)
+> -			vfio_ap_irq_disable(q);
+> +			vfio_ap_irq_disable(q, true);
+>   	}
+>   }
+>   
+> @@ -2000,6 +2067,8 @@ static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
+>   		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+>   		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+>   		     status.response_code);
+> +		/* Unknown whether queue was reset, it may still write the NIB */
+> +		vfio_ap_leak_aqic_resources(q);
+>   		return false;
+>   	}
+>   }
+> @@ -2022,11 +2091,12 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   		if (ret == -EIO) {
+>   			/*
+>   			 * Invalid TAPQ response code. It is unknown whether the
+> -			 * queue can still write to the NIB, so leak the AQIC
+> -			 * resources rather than let the NIB page be reused.
+> +			 * queue can still write to the NIB, so leak the NIB page
+> +			 * rather than let it be reused.
+>   			 * Record the status so the queue is not passable.
+>   			 */
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+> +			vfio_ap_leak_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (ret == -ENODEV) {
+> @@ -2039,22 +2109,23 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
+>   			/* Tapq rc is 0, and the last zapq was accepted. */
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> +			vfio_ap_free_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+>   			/*
+>   			 * Reset timed out. The queue could still be active so
+> -			 * leak AQIC resources rather than risk wild DMA write.
+> +			 * leak the NIB page rather than risk a write to memory
+> +			 * that has been reused.
+>   			 */
+> -			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x\n",
+>   					    AP_QID_CARD(q->apqn),
+>   					    AP_QID_QUEUE(q->apqn));
+>   			memcpy(&q->reset_status, &status, sizeof(status));
+>   			if (!q->reset_status.response_code)
+>   				/* Record BUSY status so queue is not passable. */
+>   				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			vfio_ap_leak_aqic_resources(q);
+>   			return;
+>   		}
+>   		if (ret == -EBUSY) {
+> diff --git a/drivers/s390/crypto/vfio_ap_private.h b/drivers/s390/crypto/vfio_ap_private.h
+> index 9bff666b0b35..29731b454e6d 100644
+> --- a/drivers/s390/crypto/vfio_ap_private.h
+> +++ b/drivers/s390/crypto/vfio_ap_private.h
+> @@ -132,6 +132,10 @@ struct ap_matrix_mdev {
+>    *			  vfio_ap device driver
+>    * @matrix_mdev: the matrix mediated device
+>    * @saved_iova: the notification indicator byte (nib) address
+> + * @saved_page: the host page holding the nib while it is pinned by VFIO
+> + * @fenced: set when a NIB page had to be leaked for this queue. The guest may
+> + *	    no longer issue PQAP(AQIC) to it, so the leak cannot be repeated.
+> + *	    Only cleared by unbinding and rebinding the queue device.
+>    * @apqn: the APQN of the AP queue device
+>    * @saved_isc: the guest ISC registered with the GIB interface
+>    * @mdev_qnode: allows the vfio_ap_queue struct to be added to a hashtable
+> @@ -143,6 +147,8 @@ struct ap_matrix_mdev {
+>   struct vfio_ap_queue {
+>   	struct ap_matrix_mdev *matrix_mdev;
+>   	dma_addr_t saved_iova;
+> +	struct page *saved_page;
+> +	bool fenced;
+>   	int	apqn;
+>   #define VFIO_AP_ISC_INVALID 0xff
+>   	unsigned char saved_isc;
 
