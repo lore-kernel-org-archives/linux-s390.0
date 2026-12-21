@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875121;
-	b=vKkwYiVxL1L1hDDZur6O7iINdehbr9kmJx1IHZqDKPsX61tzSrDeiZMXTiPYvkDhEAcp
-	 16KtnKFV3QyWJnu/3AlqJ4WM5WTVbGI8KDoWxL9k/LUInQ7djvtTV513KC157H0+mgMGP
-	 Ei7bms6XkHLWid1KmiUSE1snnWHqOFtRfO218Um8q9KppjuxpbsyAKuh3ftuQIiAPQkDo
-	 R+QZNrOwAqNk64BkJvAYRz2oYWvtDMDuMmiBDsjx5pGgh9xbtLKt92SGKUnjwOEP5IpY4
-	 W5NascVHcK8w8/wyojZVAMoYD7yXwm8x7JGG13sVFHWEvrG/zqvMfSjkV4O9JnoWifg==
+	t=1797875995;
+	b=PhjJ47Cx3BBhi59OfxoXeg28s0a0VzO7CskVApvMx7WkZCH2Yis3VIH4Gvv/8S6UrJXt
+	 Z12f758kRhY9lEB//rxcsUkzqrzeGSObSwt2c0DV8TgJAAAlXC4i8UY6Dckk5NQb/GZmO
+	 vgdTPrZY75S/BRiMxl/dW8oZHd4gxn32RtvAtP+casxqAdAvUzPykaLTGEQ8Q3qsAboA1
+	 4HGwrQ+sL64+RLce6fMA9fsVuRYJivj/5YjpEHzPsvCfGCBUHOQNfeA4IYRhVmWsqvzLJ
+	 5An4nZ2L45KwmYy+jMZHNNO9mOTB9lxd97FrN3IKaR44HNoy3dA6zwBurTq4YJ0eLsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875121;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
-	b=oVN2+xkub66zrkNz0RhR9l9FTBRx7zOOvF4j45sSxcYx0T44fE+/PuC/Gp4l6rVN26iz
-	 ZZuWQJUTdrbHQjgjUk7HkTbpChJHFPHjy7ZQXB79i1q1bvEZRJ3Gw6btUbTLncnp0peG2
-	 hxgWUo31ffcdbmBwJss1HyAaTR0kr8lwOT7xM8UDyv539NW9zLnzjCVIzBCJFX6mUqbfm
-	 mvvbK/viJtVky7Vg9LZY6F876icRuDl6yvCb9gTh6u1lXOn/QPk0mPsRBipo9ug834gxa
-	 DJZ4tEbCbTW8vqJjZwJH3t8sV3U1FRckp0Mj74s0X4wev6z3eM7e5NImSQJ5FfyNcTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875995;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=rHBIP+upx0sYJw4XkT/GUaH5hxX2K0H5EAS1VhOa4xo=;
+	b=oUJJUznj7J2t0LvspR4suTWjRgIC5l4O3EcEMEBXl8922iZJTbIk3H3bxP4xkolEdJUy
+	 Dhk1pY2/6WiLY+3XTAg1gEa/uanmhJ/QJghibvIwerda6sqMhy+5vfvJVd8wMcO32oUXe
+	 UsvvbC5fiUIuPLljhRebbfrqD3BU4XJS2uovjwGU/8vC1sPhaPS68L6jFdGx+yNtz+Kwd
+	 eOh3rkFeES/Wb6u1d8sgy13gNVVwbOaNeKAYPD+nUDjZo1vQUBbsYeC9zLRJ7KaMf8q26
+	 4z5VXlxE34tnZA7BSh5d6uROcQ6vUeVWFiCVrvI11KFsXKBxPUaEzYiizknZNof07OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VsPbbUu6;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325B660CCAB5;
-	Mon, 21 Dec 2026 17:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162D8606DA4C
+	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 17:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162D8606DA4C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpFjLETY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C255C1F000DC;
-	Mon, 21 Dec 2026 17:45:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875120;
-	bh=F4j6Kg/zlIV0Rv/ZoFJwTSqE8M3h99cvZT/k8gLohlE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KpFjLETYAzHNskTfFqNHJls9FWbmbTuRPcfGiwqEOAIsn/Qsa4A+BAHIQSaEGEENN
-	 o32R356katHJ2/sImbyo41puhXFO4y/gQYYLcHhtUkEor8iUD/XaTvX7nDABazJtxJ
-	 JKQBzFJwTaqDGjsiDUZeM1zB5Lm9/DhlX8iEHamO8Lt6HA13IPrD/i3IwWxtfO0Xei
-	 YV8Ycv2IB4iaEc3FJYgaeSOdhC6o/O4lz9fSlEtwkIrFI34Fxzq9Pb3p1j8eMlr+m8
-	 53Pld2xEFA6sZxYBg/WxRqQaGLQNRZsXgm8Lehd+2jAClaZeVStuzo2yV1LdbIfQcy
-	 +rofxZpEOZzsQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Shirong Zhao <shxzhaosr@163.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] s390/fs3270: Return -ENOTTY for unknown ioctls in fs3270_ioctl()
-Date: Mon, 21 Dec 2026 12:06:08 -0500
-Message-ID: <20261221171316.1184659-1053-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VsPbbUu6
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUG7L1980793
+	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 17:59:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=rHBIP+upx0sYJw4XkT/GUaH5hxX2K0H5EAS1VhOa4
+	xo=; b=VsPbbUu6QnZObv694vU8kHBd6O7xIjoU88MFezTF2TV9je0UjBgPrU7qG
+	2LjGtxjYWph9mC7QIydEG5YiBwKz/Eh+oqrXmPw2xRcqy7yVS4jXhLQwCRHYCzWs
+	GJoqw+R4GddOxsHuch/KtBZo6uEXEpRux1T1rwjq3C5RrukPfiLWp+5x/KTe4/Sw
+	tT9o5sBfPdHel/KIyOh0kWYK7CGJDTa+MBMRkg2Bftbv1+VRpQbmbz1Dw3zvHNHn
+	RC9gG8xLSvlrpD6eJqI1XEutkVIhtbLF035QeVadDs6mGAz5WVWy1iLRC0QcWdBh
+	ke5/VbVw1TMPziutQaZrglRXlITPw==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk9wm7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 17:59:53 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYSmH3490549
+	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 17:59:53 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pwy2c-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 17:59:53 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHxp3Q24445626
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 17:59:52 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C63E55805A;
+	Mon, 21 Dec 2026 17:59:51 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B07E958054;
+	Mon, 21 Dec 2026 17:59:50 +0000 (GMT)
+Received: from IBM-D32RQW3.ibm.com (unknown [9.61.247.60])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 17:59:50 +0000 (GMT)
+From: Farhan Ali <alifm@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        alifm@linux.ibm.com, mjrosato@linux.ibm.com, gbayer@linux.ibm.com,
+        schnelle@linux.ibm.com, bblock@linux.ibm.com
+Subject: [PATCH v1 0/4] s390 PCI error recovery fixes
+Date: Mon, 21 Dec 2026 09:59:44 -0800
+Message-ID: <20261221175948.925-1-alifm@linux.ibm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -65,287 +91,79 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: hx_wil6uArWkcUZJ7qbScbotaWHJDQxs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX8z3SINtqhdob
+ krBQI3jWu297sSkjqXX7hNWT2NhV76/ExP0Wz8rManaHHXUTrUcJcjy9DbRIv+Xk7JqEv1Fo30m
+ +IvgZEu0cAcwKzcp1lshL4AVb40SeBY=
+X-Proofpoint-ORIG-GUID: hx_wil6uArWkcUZJ7qbScbotaWHJDQxs
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b296919 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=cZUtuNvKq7oYUXbv4kIA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX03MLG8FdhrgN
+ YGMubNfI/4+UAIPnG+omP1h1wkS7IYW9/juSTwdHsnPAeLnWtxVBi/Fj8bA9ezz+nCG4rjobfMy
+ 2WuUeGXdoJWokN0HP362YYbugv7OeNbljFNH34rbD2sdyVpBOU+QYcRFb8HqCg5R8FdnlAgBKAV
+ GMQeI8FNwO5YUQxCwCxkTxnhRA4h7HJspOShc5wIGNIm/ASNDEZUpIY+P0zu2Ld3qbeXwpMVrcN
+ 4ju29nJ7802/rKQKxYO0IT1cKClKuyIzf0qCzEmOKHv44ihf6pWHq2HrujKylaBiOWAk4vf4FNY
+ F1kZeB0Kephp9XG2b+nYpezLdLHBGFe9jU1Ofvy5esMWXE4pkiE391oCAJXJFyb3s5YHAFJmLOQ
+ +065ONMOc8UnvpRKQmVJCmzyokV0uxXu2JOZjk/rZ7Z2KIRv0xAKo4YiKhxDLRimsajaBZXlKEH
+ kNXrb4ndPnKCuXua6vw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Shirong Zhao <shxzhaosr@163.com>
+Hi,
 
-[ Upstream commit 74a31be974dde1d12ed9db131b413c519f8fc429 ]
+I found some issues testing vfio-pci error recovery on the most recent
+kernel (7.4-rc1). 
 
-fs3270_ioctl() initializes rc to 0 and its cmd switch has no default
-branch, so an unrecognized ioctl command returns success without doing
-anything. Follow the ioctl convention and reject unknown commands with
--ENOTTY.
+Patch 1 removes an unused function.
 
-[hca@linux.ibm.com: shortened commit description]
+Patch 2 fixes a bug that was exposed by commit 
+2e2f69fc8ae2 ("PCI/MSI: Skip MSI/MSI-X programming while the channel is
+offline").
 
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
-Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Patch 3 Implements Niklas's suggestion of using READ_ONCE/WRITE_ONCE
+macros to access the function handle.
 
-LLM Generated explanations, may be completely bogus:
+Patch 4 is not strictly a fix, but it attempts to improve on the 
+locking behavior when reporting an SCLP event during error recovery.
 
-**Backport `74a31be974dd` to the checked-out v7.3.6 tree
-(`1a0388846138`).** The driver reports success for an ioctl it never
-handled. `FIONREAD` gives a concrete example. The VFS forwards it to
-this character driver, and the current handler returns `0` without
-writing the byte count. I verified that behavior in a function-level
-s390x test. With the patch, the handler returns `-ENOTTY`, and all five
-supported commands pass the same checks. The three-line patch applies
-cleanly. [VFS dispatch](/home/sasha/linux-cve/fs/ioctl.c:549) · [Local
-driver](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:322) ·
-[Documented ioctl convention](/home/sasha/linux-
-cve/Documentation/driver-api/ioctl.rst:68)
+Thanks
+Farhan
 
-### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `s390/fs3270`. Action verb “Return”. The stated intent
-is to reject unknown ioctl commands with `-ENOTTY`. |
-| 1.2 | Complete trailers, in order: `Signed-off-by: Shirong Zhao
-<shxzhaosr@163.com>`, `Reviewed-by: Heiko Carstens <hca@linux.ibm.com>`,
-`Signed-off-by: Heiko Carstens <hca@linux.ibm.com>`. The bracketed note
-credits Carstens with shortening the description. The commit has no
-other trailers. |
-| 1.3 | The author identifies both the cause and the symptom. `rc`
-starts at zero, the switch has no `default`, and an unmatched command
-returns success without performing an operation. The committed body
-names no affected version and gives no crash trace or field report. |
-| 1.4 | This is an explicit correctness fix. The subject describes the
-return-value change and the body explains why callers need it. |
+Benjamin Block (1):
+  s390/pci: Remove zpci_report_error() as it is unused
 
-### Phase 2 — Diff
+Farhan Ali (3):
+  s390/pci: Set PCI device state to normal on hot reset
+  s390/pci: Use READ_ONCE/WRITE_ONCE for function handle accesses
+  s390/pci: Report zPCI status without holding device and state locks
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/s390/char/fs3270.c`; one function,
-`fs3270_ioctl()`; one hunk, **+3/−0**. |
-| 2.2 | Before the patch, an unmatched command reaches `mutex_unlock()`
-and returns the initial zero. The added `default` sets `rc = -ENOTTY`
-and reaches the same unlock. The five named cases each have their own
-`break`. |
-| 2.3 | The bug is a false success at the userspace interface. For an
-unsupported output query, the caller receives a success indication even
-though the driver supplied no result. |
-| 2.4 | The fix follows the documented ioctl convention and preserves
-the common unlock path. The compatibility exposure is confined to
-callers that observe the old success return for an unsupported command.
-|
+ arch/s390/include/asm/pci.h        | 10 ++++--
+ arch/s390/kvm/s390/pci.c           |  6 ++--
+ arch/s390/pci/pci.c                | 50 ++++++++++++++----------------
+ arch/s390/pci/pci_clp.c            |  4 +--
+ arch/s390/pci/pci_event.c          | 19 +++++++-----
+ arch/s390/pci/pci_insn.c           |  2 +-
+ arch/s390/pci/pci_irq.c            |  8 ++---
+ arch/s390/pci/pci_report.c         | 38 ++++++++++++++---------
+ arch/s390/pci/pci_report.h         |  4 ++-
+ arch/s390/pci/pci_sysfs.c          | 11 +++++--
+ drivers/iommu/s390-iommu.c         |  6 ++--
+ drivers/pci/hotplug/s390_pci_hpc.c |  2 +-
+ drivers/s390/net/ism.h             |  6 ++--
+ drivers/vfio/pci/vfio_pci_zdev.c   |  2 +-
+ 14 files changed, 97 insertions(+), 71 deletions(-)
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces `rc = 0`, the switch, its closing brace, and
-`return rc` to `1da177e4c3f41`, the **v2.6.12-rc2** initial Git import.
-Inspection of that snapshot confirms the same behavior. Its precise pre-
-Git origin is unknown. |
-| 3.2 | There is no `Fixes:` target to follow. An ancestry check
-confirms the initial import is in the local tree’s history. |
-| 3.3 | Relevant file history includes `8e0b986c59c67` removing s390
-compat support and `bf4afc53b77ae` changing allocation syntax. Neither
-implements unknown-command handling. Local and candidate-parent file
-history agree on the last change to the file. |
-| 3.4 | An author-filtered search of `drivers/s390` found no commit by
-Shirong Zhao at local `HEAD` and only this candidate in its upstream
-history. `MAINTAINERS` lists reviewer Heiko Carstens as an s390
-maintainer covering `drivers/s390/`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:24076) |
-| 3.5 | The candidate references no prerequisite commit. Its parent and
-local `HEAD` contain the identical driver blob, `f8e2cc17ac53b`. The
-added branch needs no other change. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. It found one
-revision, v1. The three-message thread contains the submission, an
-automated review reporting no issue, and Carstens’s acceptance. No reply
-raises an objection, requests a revision, or nominates the patch for
-stable. [Original thread](https://lore.kernel.org/all/20261005055825.20-
-1-shxzhaosr@163.com/) · [Maintainer reply](https://lore.kernel.org/all/2
-0261005083807.10967B78-hca@linux.ibm.com/) |
-| 4.2 | `b4 dig -w` lists Carstens, Vasily Gorbik, Alexander Gordeev,
-Christian Borntraeger, Sven Schnelle, `linux-s390`, and `linux-kernel`,
-along with the author. Carstens’s review is also recorded in the commit.
-|
-| 4.3 | The submission describes a source audit against Linux 7.3-rc6.
-The thread and targeted archive searches yielded no separate user
-report, affected-user count, or hardware test result. |
-| 4.4 | `b4 dig -a` and the author/subject archive search identify a
-standalone `[PATCH]`. No companion patch or later revision surfaced. |
-| 4.5 | A stable-list search returned two unrelated release messages.
-Inspection found no discussion of this fix, stable nomination, or
-technical objection in those results. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 | `fs3270_ioctl()` is the only modified function. |
-| 5.2 | `fs3270_fops.unlocked_ioctl` points to it. The driver registers
-those operations for the `3270/tub` multiplexer and per-device
-`3270/tub%d` nodes. This is a process-context file operation.
-[Registration](/home/sasha/linux-cve/drivers/s390/char/fs3270.c:506) |
-| 5.3 | The handler takes `fs3270_mutex`. The two setters assign command
-fields, the two command getters use `put_user()`, and `TUBGETMOD` uses
-`copy_to_user()`. The unknown-command branch requires only an error
-assignment. |
-| 5.4 | On a successfully opened device, `ioctl()` checks the file
-security hook and invokes `do_vfs_ioctl()`. For a character device, its
-`FIONREAD` case calls `vfs_ioctl()`, which invokes `.unlocked_ioctl`.
-The driver’s success or `-ENOTTY` propagates to the syscall.
-[Syscall](/home/sasha/linux-cve/fs/ioctl.c:583) · [Callback
-dispatch](/home/sasha/linux-cve/fs/ioctl.c:44) |
-| 5.5 | Nearby s390 drivers confirm the convention. `sclp_ctl_ioctl()`
-returns `-ENOTTY` in its default case, while `kbd_ioctl()` returns
-`-ENOIOCTLCMD`, which `vfs_ioctl()` translates to `-ENOTTY`.
-[SCLP](/home/sasha/linux-cve/drivers/s390/char/sclp_ctl.c:99) ·
-[Keyboard](/home/sasha/linux-cve/drivers/s390/char/keyboard.c:572) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**. The local handler
-initializes `rc` to zero at line 333 and reaches the end of the switch
-at line 358 without a default case. [Affected code](/home/sasha/linux-
-cve/drivers/s390/char/fs3270.c:333) |
-| 6.2 | `git apply --check --index` passed against the local index and
-working tree. No context adjustment is needed. |
-| 6.3 | Local file history and direct inspection found no equivalent
-correction. The before-patch test independently confirmed the false
-success. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in reach. This is the s390 fullscreen character
-driver for IBM 3270 terminals. `CONFIG_TN3270_FS` depends on
-`CONFIG_TN3270` and controls compilation of `fs3270.o`.
-[Kconfig](/home/sasha/linux-cve/drivers/s390/char/Kconfig:12) ·
-[Makefile](/home/sasha/linux-cve/drivers/s390/char/Makefile:28) |
-| 7.2 | The latest 20 local `drivers/s390/char` commits show active
-maintenance, including vmcp and console changes. The fs3270 ioctl fall-
-through itself dates to at least the initial Git import. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected callers are processes using the fullscreen 3270 device
-on s390 with the driver enabled. |
-| 8.2 | The failure is deterministic whenever an unsupported command
-reaches the handler with valid private data. An unprivileged process
-with a permitted open descriptor can reach it, subject to the ioctl
-security hook. Deployment permissions and trigger frequency are
-unverified. |
-| 8.3 | **MEDIUM functional severity.** In the s390x handler test,
-`FIONREAD` returned `0` and left the output integer at its sentinel
-value of `123`. The patched handler returned `-ENOTTY`. This
-demonstrates a misleading syscall result without relying on a crash or
-security claim. |
-| 8.4 | The benefit is reliable error detection for affected callers.
-Regression risk is very low. Tests of all five supported commands, the
-`-EFAULT` paths, and the missing-private-data `-ENODEV` path passed
-before and after the change. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For inclusion:** a demonstrated user-visible error, maintainer
-review, identical local preimage, clean application, and passing
-before/after tests. **Against inclusion:** narrow hardware scope and a
-change to a longstanding observable return value. **Unresolved:** field
-prevalence, whether an application relies on the false success, and
-behavior on physical 3270 hardware. |
-| 9.2 | The six requested criteria are assessed below. |
-| 9.3 | No exception category applies. This qualifies as a driver
-correctness fix under the ordinary stable rules. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.4 | The demonstrated error and clean, three-line correction justify
-inclusion in v7.3.6. |
-
-| Stable criterion | Result and evidence |
-|---|---|
-| Obviously correct and tested | **PASS** — documented errno, maintainer
-review, and s390x function-level tests. |
-| Fixes a real bug affecting users | **PASS** — an unsupported output
-query reports success without producing output. |
-| Important issue | **PASS** — a caller cannot trust success to mean its
-query completed. The demonstrated impact is functional and scoped to
-this device. |
-| Small and contained | **PASS** — three added lines in one switch. |
-| No new feature or API | **PASS** — existing ioctl error semantics,
-with the same five supported commands. |
-| Applies to the local tree | **PASS** — identical preimage and
-successful index/worktree apply check. |
-
-### Verification
-
-- **Phase 1.** Located the subject in path-limited upstream history.
-  `git show` verified the hash, author, committer, body, and all
-  trailers. The initial local `master` search had no match. The upstream
-  search and ancestry check succeeded.
-- **Phase 2.** `git show --numstat` and the full-context diff verified
-  the single hunk, line count, command cases, and shared unlock. Read
-  the local ioctl documentation for the expected errno.
-- **Phase 3.** Ran line-limited blame, inspected the initial-import
-  function and version, checked ancestry, and searched path-limited
-  file, function, and author histories. Compared the local and upstream-
-  parent blob IDs and checked the s390 maintainer entry.
-- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` individually
-  after the combined options were rejected. Read all three messages from
-  the matched mbox. Direct web access to lore failed, but the archive
-  queries through `liblore` succeeded. Inspected the two stable-list
-  hits for relevance.
-- **Phase 5.** No semcode tool was available. Source searches and direct
-  reads verified device registration, open, the file-operations
-  callback, VFS dispatch, all five UAPI commands, and sibling handlers.
-- **Phase 6.** Verified the version with `git describe` and the
-  Makefile, checked the exact file against `HEAD`, searched local
-  history for an equivalent fix, and ran the patch application check.
-  The driver file remained unmodified.
-- **Phase 7.** Read the driver Kconfig and Makefile and inspected the 20
-  most recent path-limited subsystem commits.
-- **Phase 8.** Cross-compiled the exact before/after function bodies and
-  ran both under `qemu-s390x`, using the s390 UAPI command definitions
-  and test substitutes for locking and user copies. Both runs passed.
-  This was a handler test; physical-device and full-kernel runtime
-  results are **unverified**.
-- **Phase 9.** Compared the reproduced behavior, diff, review, and local
-  applicability with `Documentation/process/stable-kernel-rules.rst`.
-  The decision relies on the verified return-value defect.
-
-**YES**
-
- drivers/s390/char/fs3270.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/s390/char/fs3270.c b/drivers/s390/char/fs3270.c
-index f8e2cc17ac53b..25f0a85d92fa7 100644
---- a/drivers/s390/char/fs3270.c
-+++ b/drivers/s390/char/fs3270.c
-@@ -355,6 +355,9 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 		if (copy_to_user(argp, &iocb, sizeof(struct raw3270_iocb)))
- 			rc = -EFAULT;
- 		break;
-+	default:
-+		rc = -ENOTTY;
-+		break;
- 	}
- 	mutex_unlock(&fs3270_mutex);
- 	return rc;
 -- 
-2.53.0
+2.43.0
 
