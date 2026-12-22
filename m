@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797959845;
-	b=Udfefgy531MjB+EsIn+9qTLHtX3Q0ycz8mlPhN+cti4xNWilOfv8jc77ZeS2PLywoPK4
-	 LguIrIB1IyjFgmSnQSG3VRE1sMKXiP38he34iDJFCV1x8GQDKBEDsLoo7DL9TDOZ4lmpx
-	 gyT/o6s+EAP2ehUyWm08P35SDiNRq0dVwQA/Krbz+XA6tzZCYJpWuDVZcJxhojO7hz8+W
-	 6zh06BoqGm2l2Ox8vv5zl6q/zWpp2P7vI1ydqS5+tbn766RkXoNHt7DTvTCKieY6aK7T0
-	 YQDk31qd1YqllsZwtyqz0zDGkHL3ZuzGuerivml3blRKrOPpIAx0tDwrQHMk87wMnZw==
+	b=v6DELNul7nOOj1biFwdDqvUmIOdlqzeRdOXd9n7uB5MYyVPluzzoqg1Vl317svUBy1ag
+	 +QMJaY+Y4QMckGzKTUzzDQUZrUG/5KF3aS/eMJcl3idV1t7iXxT7uMcgrFFoS1xevjK5w
+	 JDRigw8gqD8NzelVmOaEgVs7fai9aewQXRbVSJE0r5vM48lvVEzVQ7HNjWUAzpyVWbL03
+	 BZ6CXiXSUKRT+DZKI72xE/4An0cdzqOj9WX4nyvjL4UKmI4Tr3RA8Onw9ldyUId7Q1q6r
+	 UZhycjGqGFYhc9lK9yjXVXjnvK5FDZUVapyqyeTXZujqNQxwT1nBXUi6JfomuULMv0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797959845;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7ZZ0eb584XxKQsVBdg+0qweuWXTv1iONz61so7YnI1c=;
-	b=L1uDxoh3ws4Wl7jkYm55mvN7HksfrZ0sM1Rmtq+AXILoBF06xuKDYQK4DHdFTRtfYXFC
-	 emA4bEp5gpv6Atn9FKwFfdA2xYn8PBKn/ZOgMd8tg/kxBO7XcBHehoCY79cRd3kzYXmxC
-	 SjaErX04AM4cwjS4ru9XjgSdcXr1uxSpTHAIA9E3KWGpw8GoZ0lR1+zd028I6gYiUovNh
-	 AEyqXliocX4rXsB+wYFT1IGmP+km0M8eGnEMeSP2dKLXKUdkFpc8HpjQguP9GuwZOECZl
-	 kjfcK5aquGrOyoqC5WIXX8n/z82mCVRcPIO90Opq9+luF0pfdSK7v5sMBbEi2MBto1A==
+	bh=PzLNU2oRs3wcp7omdLafPIqQCc1msYeEgnTsN0WDFSg=;
+	b=JNu4Va0oLt9iJlIUS7H6cQJY1QGcbYcYlbbJ7lXxYwimWEIyRwTZBNvuGGLgvCOB/zC9
+	 QEYXzbwA9d6yZ5D3FgQbuCA9NEiVpGzhGJMo8Th3e3JJi16XrvGGiXkl5C+psRyabIgPz
+	 5Zaggp2mwM/j/pYKoTJDPJgaQ44fnI7g1GMaxjLU+NW7iMUnu1iCCsfp/34em3xGTP9Pw
+	 tBtrjsjyyu/ow9JtRUYxSvSU8XWHMrRoGBbXX6Uqe2myg0URJV1PrkMsPrzP/HAXmPqoa
+	 uDJbRp4eMvj3v9MWZBnVizdss1V2V4i7EqAi3zt/aeoY5jgC6GPVwgtjo631Id96iXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0ZLjZsA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEPz3tp4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10698606A33F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D214606A33E;
 	Tue, 22 Dec 2026 17:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0ZLjZsA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEPz3tp4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797959844;
-	b=Ew6bkdejvpoDyXTD1+xeVUGuCq/cRQavDtvn7RUfHcFPq5OCe/AescdF5fXJtzCpRoH8
-	 Ejuk68FXuIsrnQbiSVsYPAHqIMaXOQJ/75tTDrW1UHgMaCbbZg+j+uR8XijEYWlscgtR5
-	 i2kCsj6sHyxnr9I8q2UIbdFMGjKGJ24MvqEdNTGu5z1gVGD1Z9/2tS5WhbN1cIIhX9giI
-	 3o8ENwWvA0I8HAW/11vJyAMsv51dliB8XQTr9wFsr4p1hVuMnSXwp+CfYE+HTpqBy1jgt
-	 kHQhTOTFkekgXELCR++LGNS4Dj1OWrBM7DAGhp4zjJVhC6JCnxZ2y6Ec3IDB52aTaWg==
+	t=1797959845;
+	b=OfEmcWfvjTmCU2ENx7pytCkx0+6KBgFI948yo4QcYbLqaE0WQFJP1heVA+xbvBiRvcHx
+	 EAz+eQ8hsC2ioeREb642RaYUr/yslrfQ41RpkJrH7hbfMm4l2oPybdR56JDGDHa1UxGAq
+	 aLlJxqgsRFuv4ezhYtw5RaRkipsSZA4nSJN43ssM2EwTw3bhptcERutlgxr0OksNY6gA9
+	 EtSzyVVB59JWe0zOpnNh50g9ppHHEwRYvkkhxK9j4TDzoc67eF74T50AgvmMbz9iWC/m7
+	 EPpTTKfKqKFfZ0tkaK2sHmIfykgvdaPqeijW2AscUOfJflVG/7SC+QTW63QdgQ/nZoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797959844;
+	c=relaxed/relaxed; t=1797959845;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7ZZ0eb584XxKQsVBdg+0qweuWXTv1iONz61so7YnI1c=;
-	b=EcIwkRFHI7krxhLsw0vjR15boXg6RzbgMMz8PZThUFSSRFdSv5Q/hmN4Lo86V88U/NGm
-	 xxDU6fy21VNuY+FrG0GgLPysKFzN1WORWdXnm8IgXEV1iAtuMuMt2tJYKQSaS7yFRGXd/
-	 MRg3C+SZ9fdDU16ahOoG/uPh3eRw5+lzBZBJ/uPmTynSWvMxoskjLVdJOQc8OcHJstVox
-	 GPDJuws0emyJFERCpXBrAi1nXaOBGZJzKktqe79r9iVbFi1osdMMDGBB0izhsSVCuJq1w
-	 qYH+CG/FHH/hP12RutywLEy9I9KW2RMKI4iagRBvufxlIqkosTGfki62zhmipyyGJ+w==
+	bh=PzLNU2oRs3wcp7omdLafPIqQCc1msYeEgnTsN0WDFSg=;
+	b=GGpMfHVsmG5DsJGxUQYk8HpCp7YUPcuZrP7hCGv45CrjLdykrzRj+/uYlLsTZeemPzdg
+	 GeLxUj+JyR1Adeq6sinIvLHi3xH1Rv0ZORydel3iKW/4Pv4bGLDwsW3fuLvsxEldECjjz
+	 73IpNhr89gbpEwXkC2/Yi3CaWYhhL/UQeWCgJAp8mxWj4BirxHczMahULFaqRQIIybGr3
+	 diExmCMg6bahHMkZ5WKDIxO1RRnJznSrwCbMh7H2KH1U12iry3QqRDnZkmVLIUwtEjUs4
+	 8ErhA6sUL+fsX/43rvlxkAPtkfpyoRhRBz4eUopHW6pHlZstaeOJLaH7l63YWYSTbTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 221F71F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F5581F000DD;
 	Tue, 22 Dec 2026 17:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797959844;
-	bh=7ZZ0eb584XxKQsVBdg+0qweuWXTv1iONz61so7YnI1c=;
+	s=k20260515; t=1797959845;
+	bh=PzLNU2oRs3wcp7omdLafPIqQCc1msYeEgnTsN0WDFSg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W0ZLjZsAvyxJMi1asdYpjp9S9/QGixDNOYUweSMhYL1Ri4GFrNn5p+xJeqqBl2qZR
-	 xq+cX1llcrQD8h1M2H4T/UmD+z6JB8F5CQJCkGIPdNW6U/PlZBbf5odqkE5SzIlSIG
-	 zcN1y0bhWoENJXGMVnDiEi/pc4gSEAzoGvKokbSd08qk+SqagLnsA02sEQvbL2v1lh
-	 mtXXQSmwrIxFX4cvuKAKH32wlUkU/33TxCE4zz2qNNikruAncsK8BX2yS1DSRCVItb
-	 eMctwOpk+FUTZakiS4u2vTr56btORkrPtrU7SkWA6VyscZOqxCTzsb6ljLEtg9zaD1
-	 Q4eqRU86hPdyw==
+	b=nEPz3tp4tVhAbd6aKECgroO7kQDHjHDC4BO3II/9BhU843aT0Sogjjhw8AoUba+4Y
+	 k4zckNj9K446jB6Wyc5Rpmk0gV3tbliTVVpMoP0UvtcCSnS8rfhCMEn0CuZ2F1oDKk
+	 bh30+Fs11nq2EpI7A45hS469Y2DJLRIh2sUgIbrBNX8Wqs6K0EIDBnPBz/JIjMRIzf
+	 0oz0hQa1Da2oLIMDuRYzK1osythrVl7zsKRxpS8u2OUM6IM0JNl3VpF8/A9nJlYn1q
+	 xTshPS1M85HbhpGDkGpmpur0lFfTS5MDG/pwAFID+WNU6W+DBqOyGulS4XJ7egJ0mW
+	 0NiCAzMFNx9nw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A03A256A1A;
+	by lkml.kernel.org (Postfix) with ESMTP id DEFE456A1E;
 	Tue, 22 Dec 2026 17:17:23 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 23 Dec 2026 02:17:24 +0900
-Subject: [PATCH 2/3] KVM: s390: Don't treat guest reads as writes in the
- async #PF worker
+Date: Wed, 23 Dec 2026 02:17:25 +0900
+Subject: [PATCH 3/3] KVM: selftests: Verify the access type of faults
+ handled by async #PF
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-kvm-apf-read-faults-v1-2-6264215e2c1c@samsung.com>
+Message-Id: <20261223-kvm-apf-read-faults-v1-3-6264215e2c1c@samsung.com>
 References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
 In-Reply-To: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -107,14 +107,13 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
  Dominik Dingel <dingel@linux.vnet.ibm.com>, kvm@vger.kernel.org, 
  linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Vivek Goyal <vgoyal@redhat.com>, 
- pdaejun@gmail.com, zyr_ms@outlook.com, 
- Daejun Park <daejun7.park@samsung.com>
+ pdaejun@gmail.com, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797959842; l=3469;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797959842; l=4767;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=MzxIJcBSoBJnnWj9xehIJEG1p/do/vQJzg+Ypdh6g5I=;
- b=LsSBwWENgdtkHugR13BIr2i31VRo6e59FR3oLM60bxNPXadw9GQLml8YBHQcxgQnRopzmJUMj
- Zn6EABr0pOjCEavP8W/ABFJ/ZFpLtlxAAdFKfViLmsPVG5bhGHQbfnJ
+ bh=hqSAj7e0jWKWrEoDHn0IF6BK6+WnHyWSPCKGEl2VNqQ=;
+ b=+ZDMOcSG8Ii9rz4EY1LfjYtgNQAusTFobrHv+xN9WU8kyP5Ea0qkVgmYFQL7s+J5QXlNVocMB
+ 5aLKi93+Gf9DRsrD0KTuS7NTfquqZfXA9yHJZpCdcu/0hpMT/shc/2z
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -125,94 +124,149 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-Pass the access type of the guest fault to the async #PF worker. The
-worker still uses FOLL_WRITE for every fault of an s390 guest, so a guest
-read can break CoW or dirty a page of a file mapping.
+Add an x86 test in which the guest reads one page and writes another. Both
+are registered with userfaultfd, so KVM can't resolve the faults without
+waiting and hands them to the async #PF worker.
 
-If KVM resolves the same fault synchronously, e.g. with pfault off, the
-read is already only a read fault in the host.
+Assert that a task other than the vCPU triggers each userfault, and that
+it is a write fault only if the guest wrote.
 
-Fixes: 3c038e6be0e2 ("KVM: async_pf: Async page fault support on s390")
-Reported-by: zyr_ms@outlook.com
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222414
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- arch/s390/kvm/arm64/arm.h    | 2 +-
- arch/s390/kvm/gmap/faultin.c | 4 ++--
- arch/s390/kvm/s390/s390.c    | 4 ++--
- arch/s390/kvm/s390/s390.h    | 2 +-
- 4 files changed, 6 insertions(+), 6 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/x86/async_pf_access_test.c       | 112 +++++++++++++++++++++
+ 2 files changed, 113 insertions(+)
 
-diff --git a/arch/s390/kvm/arm64/arm.h b/arch/s390/kvm/arm64/arm.h
-index 760230685ca1..b45effde69d4 100644
---- a/arch/s390/kvm/arm64/arm.h
-+++ b/arch/s390/kvm/arm64/arm.h
-@@ -40,7 +40,7 @@ static __always_inline int kvm_s390_is_migration_mode(struct kvm *kvm)
- 	return false;
- }
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d7649c..4105746f69df 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -75,6 +75,7 @@ TEST_GEN_PROGS_COMMON += vm_types_test
  
--static __always_inline bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu)
-+static __always_inline bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu, bool write)
- {
- 	return false;
- }
-diff --git a/arch/s390/kvm/gmap/faultin.c b/arch/s390/kvm/gmap/faultin.c
-index 2e93bd563d5c..6c826d6776e2 100644
---- a/arch/s390/kvm/gmap/faultin.c
-+++ b/arch/s390/kvm/gmap/faultin.c
-@@ -16,7 +16,7 @@
- #include "s390.h"
- #endif
- 
--bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu);
-+bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu, bool write);
- #define CREATE_TRACE_POINTS
- #include "trace_gmap.h"
- 
-@@ -86,7 +86,7 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu *vcpu, struct kvm *kvm, struct guest_fa
- 			if (unlikely(!vcpu))
- 				return -EINVAL;
- 			trace_kvm_s390_major_guest_pfault(vcpu);
--			if (kvm_arch_setup_async_pf(vcpu))
-+			if (kvm_arch_setup_async_pf(vcpu, foll & FOLL_WRITE))
- 				return 0;
- 			vcpu->stat.pfault_sync++;
- 			/* Could not setup async pfault, try again synchronously. */
-diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
-index f70c36c1e7d3..6d15325b78f7 100644
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4495,7 +4495,7 @@ bool kvm_arch_can_dequeue_async_page_present(struct kvm_vcpu *vcpu)
- 	return true;
- }
- 
--bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu)
-+bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu, bool write)
- {
- 	hva_t hva;
- 	struct kvm_arch_async_pf arch;
-@@ -4519,7 +4519,7 @@ bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu)
- 		return false;
- 
- 	return kvm_setup_async_pf(vcpu, current->thread.gmap_teid.addr * PAGE_SIZE, hva,
--				  true, &arch);
-+				  write, &arch);
- }
- 
- static int vcpu_pre_run(struct kvm_vcpu *vcpu)
-diff --git a/arch/s390/kvm/s390/s390.h b/arch/s390/kvm/s390/s390.h
-index 9ed1af5583e3..47480ccdbbe2 100644
---- a/arch/s390/kvm/s390/s390.h
-+++ b/arch/s390/kvm/s390/s390.h
-@@ -472,7 +472,7 @@ int kvm_s390_cpus_from_pv(struct kvm *kvm, u16 *rc, u16 *rrc);
- int __kvm_s390_mprotect_many(struct gmap *gmap, gpa_t gpa, u8 npages, unsigned int prot,
- 			     unsigned long bits);
- 
--bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu);
-+bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu, bool write);
- void kvm_s390_update_cmma_dirty(struct kvm *kvm, const struct kvm_memory_slot *old);
- int kvm_s390_vm_stop_migration(struct kvm *kvm);
- 
+ # Compiled test targets
+ TEST_GEN_PROGS_x86 = $(TEST_GEN_PROGS_COMMON)
++TEST_GEN_PROGS_x86 += x86/async_pf_access_test
+ TEST_GEN_PROGS_x86 += x86/cpuid_test
+ TEST_GEN_PROGS_x86 += x86/cr4_cpuid_sync_test
+ TEST_GEN_PROGS_x86 += x86/dirty_log_page_splitting_test
+diff --git a/tools/testing/selftests/kvm/x86/async_pf_access_test.c b/tools/testing/selftests/kvm/x86/async_pf_access_test.c
+new file mode 100644
+index 000000000000..114bd135e06b
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/async_pf_access_test.c
+@@ -0,0 +1,112 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Verify that KVM's async #PF worker faults in memory with the access type of
++ * the guest access, i.e. that a guest read isn't a write fault in the host.
++ * Use userfaultfd to force the fault down the async path, and to observe both
++ * the access type and the task that triggered the fault.
++ */
++#include <fcntl.h>
++#include <pthread.h>
++#include <sys/ioctl.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++#include <linux/sizes.h>
++#include <linux/userfaultfd.h>
++
++#include "kvm_util.h"
++#include "processor.h"
++#include "test_util.h"
++
++#define TEST_SLOT	10
++#define TEST_GPA	SZ_4G
++#define NR_PAGES	2
++#define TIMEOUT_SECS	10
++
++static pid_t vcpu_tid;
++
++static void guest_code(u64 *read_gva, u64 *write_gva)
++{
++	/* KVM does async #PF, or its halt fallback, only with IRQs enabled. */
++	sti_nop();
++
++	READ_ONCE(*read_gva);
++	WRITE_ONCE(*write_gva, 1);
++	GUEST_DONE();
++}
++
++static void *vcpu_thread(void *vcpu)
++{
++	WRITE_ONCE(vcpu_tid, kvm_gettid());
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(get_ucall(vcpu, NULL), UCALL_DONE);
++	return NULL;
++}
++
++static void handle_fault(int uffd, void *hva, size_t size, bool write)
++{
++	struct uffdio_zeropage zeropage = {
++		.range = { .start = (u64)hva, .len = size },
++	};
++	struct uffd_msg msg;
++
++	TEST_ASSERT(read(uffd, &msg, sizeof(msg)) == sizeof(msg),
++		    "read() of the userfault failed");
++	TEST_ASSERT_EQ(msg.event, UFFD_EVENT_PAGEFAULT);
++	TEST_ASSERT_EQ(msg.arg.pagefault.address, (u64)hva);
++
++	TEST_ASSERT(msg.arg.pagefault.feat.ptid != READ_ONCE(vcpu_tid),
++		    "Fault triggered by the vCPU, not by the async #PF worker");
++	TEST_ASSERT(!!(msg.arg.pagefault.flags & UFFD_PAGEFAULT_FLAG_WRITE) == write,
++		    "Guest %s was a %s fault in the host",
++		    write ? "write" : "read", write ? "read" : "write");
++
++	TEST_ASSERT(!ioctl(uffd, UFFDIO_ZEROPAGE, &zeropage),
++		    "UFFDIO_ZEROPAGE failed");
++}
++
++int main(void)
++{
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	struct uffdio_api api = {
++		.api = UFFD_API,
++		.features = UFFD_FEATURE_THREAD_ID,
++	};
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	pthread_t thread;
++	size_t size;
++	void *hva;
++	gva_t gva;
++	int uffd;
++
++	uffd = syscall(__NR_userfaultfd, O_CLOEXEC);
++	__TEST_REQUIRE(uffd >= 0 && !ioctl(uffd, UFFDIO_API, &api),
++		       "userfaultfd with UFFD_FEATURE_THREAD_ID not available");
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++	size = vm->page_size;
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
++				    TEST_SLOT, NR_PAGES, 0);
++	hva = addr_gpa2hva(vm, TEST_GPA);
++
++	gva = vm_unused_gva_gap(vm, NR_PAGES * size, KVM_UTIL_MIN_VADDR);
++	virt_map(vm, gva, TEST_GPA, NR_PAGES);
++	vcpu_args_set(vcpu, 2, gva, gva + size);
++
++	reg.range.start = (u64)hva;
++	reg.range.len = NR_PAGES * size;
++	TEST_ASSERT(!ioctl(uffd, UFFDIO_REGISTER, &reg), "UFFDIO_REGISTER failed");
++
++	/* Fail, don't hang, if a fault or a wakeup is lost. */
++	alarm(TIMEOUT_SECS);
++	kvm_pthread_create(&thread, NULL, vcpu_thread, vcpu);
++	handle_fault(uffd, hva, size, false);
++	handle_fault(uffd, hva + size, size, true);
++	kvm_pthread_join(thread, NULL);
++
++	kvm_close(uffd);
++	kvm_vm_free(vm);
++	return 0;
++}
 
 -- 
 2.43.0
