@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898108;
-	b=vr6QhMVPWQr+PJDnSdm5jIaWP8wujYVNxzcnPI+gCwgL3b3u6+uWFs310xa2TtDIjQVP
-	 xJfdnWRHf62T+Iu0mXPH+SyOOWOi0rb1QTj+SLzUQEanzenfdT3fWaK3bZPN/t6BH4/RO
-	 j2LKn1ElaQofOGbqX6QKdc7qh/rDby/ESwO71ObUdDU7mkQtFQ9CvGXHDyAn4qAactPGD
-	 qQbSU/8vpBFL/hJ13BV+NExUsKvMoRjGkuo6OQn/Yuz/lj18p527oFAir67rUIRpbPZ2s
-	 1SvzX1c6Z0TgpGk+vbslIPds6dLNv0Q2LkKN1X1xoUVBX4qity7i5j+lw8LQoELs8UQ==
+	t=1797898117;
+	b=JXumm/Jwi/jFoBw8VkCsxz86xPInFi+t+RlmwB9qmYWsCFZhffusehgK7Ez3qNAjIGfk
+	 CCICAKbHwHglLQS9iK11Wf7DsUYM55kefuBL8Iu1HEDZI8Xe+L1StSwqVMbCAQyMqMUyE
+	 RBj9mNYUiMt8WeIw3/NGfN8LU+mwQeLWrw11F9zeT/UWGHVCrtYC6x+n8bfIUZHGYZO2b
+	 a4t2zSQZWdhmneWlY4hNrkzQOBSF3RaDi3x6l3oyrEkuiKWrhPRY3mQQ9dsCOXYjXZmfA
+	 cY72S8qVQycp3YGKifBCOVp84FGj3qzPTO197wBLND65P50sBLCXbBsFJGliYR5Q7nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898117;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
-	b=lY2CEjjZhpfM5DZGpdeFrxDXrCuLC3rHk4pBrZeBqcgQfoWpCwkTMj63PJygNRx+SzR9
-	 Kvc2ZilX1+RhnQDaRrsn3UdTTrcFaeufmY1SVAiFAlmCzWvuxAg54KXnX/aNOROQPFJkd
-	 Ijod5uhQlD4UMFO7ihwnpMFWif3w3Q0+w6g0R4YAoa0fwANvZMfv3usz+WjlxtykKONAc
-	 CqyMtTB3oYkIpeFxh9S6ueqH282Jnj6cBW0qsgip/5lfRccl+wnI/ZlNyHn1OOFcueZXD
-	 hT0woML8Gh1ryI5+drHSFlHEFE6ErHOmbFUn609ZXIYXSjaOaBtN4NQMnYtYzvcxfvA==
+	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
+	b=ySaMYgO8FUFqsjDoBoyAYkGWqCmmbzGfx2bx0eqlx+Xyp9xVAPDKlgL7NPxGoYwkXMjT
+	 1pPXhaY7ET2E41xz2+hJlRBI17mXb1ZDM9e0pB0uwQB1dmmCzEPzcYvZQKsVcLT8bRIlV
+	 9pToyJ5E2rNB2eoJnlIGcdsyMAya57lfPsG8fltlm7i8ntmpuLUnf7odGisu/8IIC9vu7
+	 g8Cpd4E2RIbeCtHQnGP+JvajMQ2ZHos6jaAvi8G/nWgbA+fBIcdQ751nZMub8fSCi48vL
+	 Hl3XZjSFCRw+wwiFktqVRORNTcWu8x6ZLfi42CZNAk/JzKk63m7qZ+8t1xDfg9uZPEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53636606A337;
-	Tue, 22 Dec 2026 00:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D809606A333;
+	Tue, 22 Dec 2026 00:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CA01F000D9;
-	Tue, 22 Dec 2026 00:08:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144E51F000D9;
+	Tue, 22 Dec 2026 00:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898108;
-	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
+	s=k20260515; t=1797898116;
+	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cpsi3FO+3KFOCygeuVDFyAHsg4nGCeQl/n+WHC+zr8Goo3/eCCgfeyXdU17BgwOhX
-	 y+KTXzk2fNL56G7JUJT3dGrdangGRmW9flj9eyXw5VkPYI/dIUwwgha0Jh9FJLa+CQ
-	 M8JELgjBZKCuf2wE0FedjYN+61d0kXyVxJLtjeD1ydczP+GoT5fu64bmARE/oWCnF6
-	 np/qRUlbDsyhzVVqo3QWUtjAvd4d5zI3LgI6lKwi0Ybj7ZWScBjSZvo2PNWMdpbr5s
-	 qFAz96sn95UzOyYZSy6FJvZSLXXDU0qrtsVTcfQvTzT2txker7QDObqaSP2UPrNW8i
-	 p8bU7DWfKA87A==
-Message-ID: <sashiko-outbox-283517@kernel.org>
+	b=ifrqK4WmzsYvWrZXQiXZQ2E6/pxqtm2Mc75TdDhO6h/nU6RQDGDh9Hy3xhf08p1Iv
+	 QiHpg0Kgqn1Jbe2ADuAM6JUGBiSp5ODNF2UvAqxsOFJKwT6V8dSUJRqlJoO1/tnd4b
+	 p1RgGxdL3+J7f6ujBQEGgt2KHAsNzMV2mHB6GEtU+SxKpXtB4Dmzv9+UwbnD8UnO0j
+	 /hmB4LBvTtu/5Iab2CKjczmJiuJ07U1c4i6vpwr2DZoJLDK6J6dAFeXf4wodnolwM1
+	 ihoM8/rBh9ue5/T+AxK9w6y/vvV/TpLAbNNN5BpIw0rqUm3Xv73c37z2RJ+WG9X2u6
+	 V1zSK3JE28thQ==
+Message-ID: <sashiko-outbox-283519@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/15] dns_resolver: Move the key type into a
- separate module
+Subject: Re: [PATCH v10 08/15] smb: client: Clear idmap/SPNEGO caches when
+ the last session is unloaded
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -65,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-7-jarkko@kernel.org>
+In-Reply-To: <20261221000657.335245-9-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-7-jarkko@kernel.org>
+ <20261221000657.335245-9-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -79,82 +79,63 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:26 +0000
+Date: Tue, 22 Dec 2026 00:08:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dns_resolver: exit_dns_resolver() leaves failed-upcall keys
-  unreaped
+- [Low] smb: client: missing key_type_in_use() guard in sesInfoFree()
 --
 
-commit c01e8a99f01aa873ee947ee5db3d292a24e57146
+commit e7407c7e48a39152c19ac1ba00481bc312a9651f
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-dns_resolver: Move the key type into a separate module
+smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
 
-This commit moves key_type_dns_resolver into a separate dns_resolver_key
-module so that cached DNS keys no longer pin dns_resolver.ko on module
-unload, and calls key_gc_flush() in exit_dns_resolver() to flush
-unreferenced DNS keys.
+This commit clears the CIFS idmap and SPNEGO key caches and flushes key
+garbage collection via a workqueue when the last SMB session is freed on
+modular unloadable builds, preventing cached keys from pinning the module.
 
-> diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
-> index b8fb9a1245bf3..0919178df33ad 100644
-> --- a/net/dns_resolver/dns_query.c
-> +++ b/net/dns_resolver/dns_query.c
+> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+> index e0110f2a8a1b7..4976b2e4c32bd 100644
+> --- a/fs/smb/client/misc.c
+> +++ b/fs/smb/client/misc.c
 
 [ ... ]
 
-> +static void __exit exit_dns_resolver(void)
-> +{
-> +	key_revoke(dns_resolver_cache->thread_keyring);
-> +	put_cred(dns_resolver_cache);
-> +	key_gc_flush(&key_type_dns_resolver);
-> +}
+> @@ -117,6 +150,21 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+>  		kref_put(&iface->refcount, release_iface);
+>  	spin_unlock(&buf_to_free->iface_lock);
+>  	kfree_sensitive(buf_to_free);
+> +
+> +	if (IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
+> +		key_drop_cached_request(&cifs_idmap_key_type);
+> +		if (IS_ENABLED(CONFIG_CIFS_UPCALL))
+> +			key_drop_cached_request(&cifs_spnego_key_type);
+> +	}
+> +
+> +	if (atomic_dec_and_test(&sesInfoAllocCount) &&
+> +	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
+> +		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
+> +		if (!(current->flags &
+> +		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
+> +		       PF_MEMALLOC_NOIO)))
+> +			flush_work(&cifs_cache_clear_work);
+> +	}
+>  }
 
-[Severity: Medium]
-Can exit_dns_resolver() return while DNS keys from a failed request-key
-upcall are still alive and unreaped?
+[Severity: Low]
+Should sesInfoFree() check key_type_in_use() for cifs_idmap_key_type and
+cifs_spnego_key_type before queueing cifs_cache_clear_work?
 
-On a failed upcall, complete_request_key() calls key_negate_and_link()
-instead of key_revoke(authkey), so the auth key is only invalidated and
-still pins the target dns_resolver key and dns_resolver_cache from the
-temporary _req.<serial> session keyring.
+Standard SMB mounts without cifsacl or Kerberos never allocate cifs.idmap
+or cifs.spnego keys.  Without a key_type_in_use() check, every last-session
+teardown still wakes a kworker, blocks in flush_work(), takes
+cifs_session_mutex, and clears both empty keyrings.
 
-Releasing _req.<serial> from the reaped usermodehelper task takes three
-chained RCU callbacks (delayed_put_task_struct() ->
-__put_task_struct_rcu_cb() -> put_cred_rcu()), while __key_gc_flush() only
-runs one rcu_barrier() before reaping keyrings and auth keys:
-
-security/keys/gc.c:__key_gc_flush() {
-	...
-	rcu_barrier();
-	flush_workqueue(keyring_index_wq);
-	key_gc_reap_keys(types);
-	if (!key_gc_needed(types))
-		return;
-
-	key_gc_reap(&key_type_request_key_auth);
-	rcu_barrier();
-	rcu_barrier();
-	key_gc_reap_keys(types);
-}
-
-If delayed_put_task_struct() or __put_task_struct_rcu_cb() is still pending
-on entry, that first rcu_barrier() does not reach put_cred_rcu(), so
-_req.<serial> still pins the auth key when key_gc_reap() runs on
-key_type_request_key_auth.
-
-The two later rcu_barrier() calls and final key_gc_reap_keys() then reap
-_req.<serial> and drop the auth key's refcount to zero, but
-key_type_request_key_auth is never reaped again and the dns_resolver key
-remains live until background RCU callbacks and key_garbage_collector() run.
-
-With commit "KEYS: Pin the backing kernel module for a key type" pinning
-dns_resolver_key.ko per live key, immediately unloading dns_resolver_key
-after rmmod dns_resolver (such as via modprobe -r dns_resolver) fails
-transiently with -EBUSY.  Draining the task and cred RCU callbacks before
-reaping keyrings and key_type_request_key_auth would avoid this.
+Guarding queue_work() with key_type_in_use() (as nfs_idmap_delete() does in
+commit "NFSv4: Clear idmap keyring cache when the last client unloads")
+would skip this work when neither key type has any keys.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D6
+45-1-jarkko@kernel.org?part=3D8
