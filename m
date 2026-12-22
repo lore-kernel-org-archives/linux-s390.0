@@ -1,55 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888685;
-	b=Nd+WcW9QheFp0XpNwJpRJfa0au0jqDEclM3+H+sjxDdW0Ak6noMroihIbKCj1kS9Ycs9
-	 3urntUqzkdDsOT3RU9PZSYut+2qsVEEgfgsNtgoM+Ts0gho7GyxMqZwxyBQwGXWJ9h4Xg
-	 w9ikMDVEr23qorEhSzxzP+NsaG3hPExf16rmETDEFwQ0iTvtzf/SxJut0w5qnaT1c3SkB
-	 VDcO930zTDao7BvJoLn3+lzdvjOuFNpE6H4JGRH+Rn4jm9E71HmHsRA2qi+zf2tBaeCGl
-	 psCETKjH0dFN8SzQKlttH4LHakXlwv1ZaFqhuML/HASZ86Ot7cV2SO1KlI49QoUmGiw==
+	t=1797898104;
+	b=vptwKDgNL5RDd+ldwm5/9iy9AM1k+AOssl2PS2/1vCI1tkk1fPSfTFDcptNpeO+QLnpr
+	 7M9ZdHF/IkrZkcm0AEd0wh6GFHyeUBgVg5l80Ystj+V9EgEGzeYOgFawtiIv+E89O3I8r
+	 p0NKYEeSIhisS4ly7ElvDfyq08zzi55bC55vW20HBJDPu5y4cBx5ualfcfJdRVnzMnE96
+	 D+3fcf7P0TnZMm5UuZeutBlQsTL0rI+8OlcnmA4oHl9CxOXDUSQYN/iCezUfF+R5GWpnZ
+	 3m9BqhCyBHktJiJBWnsRESVVR7SC/y+l88zvx5UVILLSiygllt4uTwEXO+nA/l3gZrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898104;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jmTLXHieI6kvdHHsmQ3vCIR2YV+Xt3C5jjwrQMk1zq0=;
-	b=bEqav0wUwftFnxEULyhtx/CW/i/zqRUKAP2FoZ/vFgMbF0Gl/haTlvQhbEzCyx7JWH0Z
-	 fVcdXsWOZafS1hxsZCjDcR6TCWTVMpSnKj4HeCKc+N9WTWX9mlcEqkSljQgfco/uDOAYq
-	 S+425j2KEJ9vWpZItwoMFAjLY9TlfVUq9r3kzNhgtpxmv+NBz+y+lknpV54aiMwzWV40r
-	 x2HcWCi4Sh4X3EP0bT/faz0QA2bqsEYr3sDqEIAcddA0If+Rr4lwWXZ6JHVSfVsNPESQP
-	 U5WDqm1tWD4OBWVTSGgMEkE095Rq7U+RfSEQ51NVYn/y0LwGzFbPN3/7XJ20NJ8KxLg==
+	bh=V0/lSD6B7M/IP39a10uBQvafblBUKCEkE0f+cEhZJ84=;
+	b=detkesZymSM3iVPoogr2/6oe11KuSHohIgiZN7NrwU/aNAtZYCksuMS0oEerpBPrWWCy
+	 XE/dqQKKCzNi9BaFod6Q7zFiQkxMzinWyYmbaghFb6thJtiy5vOtI7ESWJB7kcWbcu+db
+	 IdWsRWVUNQ2IkO+xLmThIW9YiKO2jdD3OtNbnABs+GVEYrONAcFWpxxkxXgOUqYvU9p4D
+	 FEbiSXPHCT/A56X5Abj/Pewkz600/vka4bRbMNcu1xYBufITRe7FGWXhqumv5WISKL6na
+	 7vr8DlpAqC1HyKa2iaKKVlSBFFzYchltPmmvawob4yqal1WxM5zxt26bTvudVN+gI1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZP3G9nF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS0OhBYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA901606A31A
-	for <linux-s390@vger.kernel.org>; Mon, 21 Dec 2026 21:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA5F606A31A;
+	Tue, 22 Dec 2026 00:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZP3G9nF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CF21F000D9;
-	Mon, 21 Dec 2026 21:31:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS0OhBYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319461F000D9;
+	Tue, 22 Dec 2026 00:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888685;
-	bh=jmTLXHieI6kvdHHsmQ3vCIR2YV+Xt3C5jjwrQMk1zq0=;
+	s=k20260515; t=1797898103;
+	bh=V0/lSD6B7M/IP39a10uBQvafblBUKCEkE0f+cEhZJ84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YZP3G9nF9OIIhEFdvFKYL/sS/h3S2kLcpC1EjYjXPXTtevxTfzrWceFcjcbmeiHYx
-	 GJ4IWHvcaM9B5VBlNBcZ9oaqNpqr3VXJkXCn2r9CtaSbQRilIVpZYOv/0Kkw62xoFD
-	 AmzlaxRuPSR2tdhyFV76vHJmk6l+3Pp6J3DEzxjKSzKF++R1M+iQ3w/yVJ2hb3BBwu
-	 TzC6MLBagVDeLc4Ud8lwIEMgnxfPPLXj4X9nHnVN7nh8mPG80NmUHakpF/Qm+PjIrc
-	 wBd1P0VUjaNVQQ+U8IDBXmGD7By3hRVJtB05LbaDUIZUWmrbZvZ0aZST9INLCRLqLW
-	 hmGcoVfXj53gg==
-Message-ID: <sashiko-outbox-283347@kernel.org>
+	b=YS0OhBYV7HOrf+1ALdQEXwG80XFQSt0xgXLx/nEaGYJ2jI9sD/krCq9299gTleCnL
+	 1/Htfe0Zx5ZbBHh877Px6MsdTFiyuMHYCHpL0ph/d2uy//aNWWBKvzFjvwqjwlWyhr
+	 kxhutADh0/W5gbKkx+57KAvdzS3MMmQhMN7zf1G19hWs9lGNoYFM1Ywgi+sbzfNQCr
+	 WWoq2yAE6oLFmwzrv1LuksdiHWU6KCWA1WO160j7u+trmO5TZth54hxmzCoEfKuSN1
+	 3WvGcNy06b0AhI/xrzBsAe3ZAgHWrhoLePUZdM64K+E2Ovd+cwjDRAhxNhYJx3s2Dv
+	 WfdHXMc1iIwtQ==
+Message-ID: <sashiko-outbox-283514@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/7] s390/vfio-ap: Fixes for queue reset and AQIC
- handling
+Subject: Re: [PATCH v10 03/15] KEYS: Move key garbage collection to a
+ dedicated workqueue
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261221195330.160808-1-jjherne@linux.ibm.com>
-References: <20261221195330.160808-1-jjherne@linux.ibm.com>
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
+ Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
+ Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Paulo
+ Alcantara" <pc@manguebit.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Ronnie
+ Sahlberg" <ronniesahlberg@gmail.com>, "Sagi Grimberg" <sagi@grimberg.me>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Shyam
+ Prasad N" <sprasad@microsoft.com>, "Simon Horman" <horms@kernel.org>, "Sumit
+ Garg" <sumit.garg@kernel.org>, "Sven Schnelle" <svens@linux.ibm.com>, "Tom
+ Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Guicai
+ Ma" <maguicai@kylinos.cn>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+In-Reply-To: <20261221000657.335245-4-jarkko@kernel.org>
+References: <20261221000657.335245-1-jarkko@kernel.org>
+ <20261221000657.335245-4-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -61,20 +79,61 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 21:31:12 +0000
+Date: Tue, 22 Dec 2026 00:08:17 +0000
 
-Sashiko has finished reviewing this 7-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KEYS: key_init() WQ_PERCPU key_gc_wq shares system_percpu_wq
+  worker pools
+--
 
-- Patches 1 and 5-7: no issues found.
-- Patch 2 ("s390/vfio-ap: Re-filter the shadow APCB when a guest..."): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 3 ("s390/vfio-ap: bound the wait for queue reset verific..."): 1
-  potential issue (1 High)
-- Patch 4 ("s390/vfio-ap: Hold a private NIB page reference when..."): 5
-  potential issues (3 Medium, 2 Low)
+commit 9253424c04ace8e561657d6992ccfd734927d238
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 2-4.
+KEYS: Move key garbage collection to a dedicated workqueue
+
+This commit allocates a dedicated key_gc workqueue in key_init() with
+WQ_PERCPU and queues key_gc_work on it instead of using schedule_work().
+
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index c08082443418e..21a9d67f7f57d 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
+
+[ ... ]
+
+> @@ -1366,6 +1366,10 @@ void __init key_init(void)
+>  	key_jar =3D kmem_cache_create("key_jar", sizeof(struct key),
+>  			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
+> =20
+> +	key_gc_wq =3D alloc_workqueue("key_gc", WQ_PERCPU, 0);
+> +	if (!key_gc_wq)
+> +		panic("Cannot create key_gc workqueue\n");
+
+[Severity: Medium]
+Does allocating key_gc_wq with WQ_PERCPU and max_active 0 actually separate
+execution from system_percpu_wq?
+
+workqueue_init_early() creates system_percpu_wq with the same WQ_PERCPU flag
+and max_active 0.  In alloc_pwq() -> get_percpu_pool(), any WQ_PERCPU
+workqueue without WQ_HIGHPRI or WQ_BH maps to the same per-CPU normal
+worker_pool, so key_gc_work still shares workers and pool locks with it.
+
+key_gc_wq only hosts the single static key_gc_work item and has no
+flush_workqueue() or drain_workqueue() callers in this patch or the rest of
+the series, so the separate flush domain is unused.
+
+Allocating this workqueue permanently reserves a struct pool_workqueue per
+possible CPU and per-node flush structures at boot with no execution or flu=
+sh
+benefit.
+
+If key_garbage_collector() needs to be decoupled from per-CPU system worker=
+s,
+using system_dfl_wq or system_dfl_long_wq (or an unbound workqueue if a flu=
+sh
+or reclaim domain is needed) avoids per-CPU pool_workqueue duplication.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221195330.1608=
-08-1-jjherne@linux.ibm.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
+45-1-jarkko@kernel.org?part=3D3
