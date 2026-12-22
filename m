@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936796;
-	b=UH/6HojRTutkaLJM6Hf+PWZRPrTxufHiYLZyUxamTJUM3vaVPlZUZzQOmmcedudg4PrX
-	 K018Ge2dS4sfNPqEdpU5xoYhWoRWFUymqmEDPUDMaQ1K3XrvbVEslu5qdMdqnbwfXwF8J
-	 ezLAOQqf1meSG7UREnge4M9wY0dhe/dn6EndHtzPpPvUsz3KqFTHUt5A/to9N6j+nzxc5
-	 ExzZQWpqQny+48X/QhtDNu25aOWtEjq+EQA4+PmArBaXrR2UxdrryLQbhiq+LK+3YSjul
-	 lZuI2w+x4dp/+ngU5GhVyBMwC/Vm1DxRFxKiIDO7RNxZQxDnSdX3oliBxOh3dNScCnA==
+	t=1797942686;
+	b=0BwhqQwd+cirdX1jROQrh12Ak1+dYrnv4hbU4fXTshsNoZyH+dtCrPnqxk1edqFSY9Tm
+	 JT6ws+MJ/fZNPwqV9t/Hib24aDQRORccLaAyeuOD90Rpd32f/mKAXBkazWLwm/U1psDE5
+	 Kyo7gl1PQnKc6nmk7echvsuurNMuhKzczcw8reQBKKqZVYuis+97FpAvJUW0JqQEqlTmD
+	 dI9XXSCC1Mpnz7QQaZEd+GR6ZDMI61tfsdaq9dnyv+ZXDrVskW7cHrGXxC9ySOSkxn1/G
+	 +NvOTd2yh3PZcAM3a05+IETRrudWDj/srdlqvKeRt8AZ1RtppD3qjoDuOWxHqmY+j5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942686;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Autocrypt:Content-Type:
@@ -15,76 +15,75 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ynh/PtL1rp93+2uc+zuUJd84efjiDDmBn5KaXS96mWM=;
-	b=jj2bI/4skiEg+jaqh+AkskIFgRYS/2Rlo8C4SzEoeYTJVu44Y919KJnZKiQKlHJ5SOib
-	 MLRqX/cBiBxJO/WS2NGfSZ5E5szhYp2/3Ul1z3QDLATBvdL65Gr/zzXJjFG1e9sQLrCzG
-	 RiFuCkwOVeB398A3Xuc1AEwYI0FtsDaI1vq87kOjixPuddlP5EdbxpPuClPqiCkLrq6Xf
-	 W4JKoMart+Thr/ZWdr6wj7kQFFwwI7zl08ioZLFJeU6DyTedLdwMLGRMMr0tAmG7q685K
-	 Y+o9rnoE2DvSDB5klzQGOanL8P3Y3ZH5/QCP9onmYxdI+ZuDmSG7gwKy4ZoT/yT42pg==
+	bh=dNjE/Si7zPmhBXwazOTWW2iLuu2dSpev+fEG/E3KTtk=;
+	b=h2EmGFk0GHmDfq3uJKZ28IRzZwH/RKylvkkTCVgXbLi5qLG4UdOesOakxCHXuyiWGVT9
+	 eJQHyOewezr2KS0JlJmeNZrZFYq0cNjXHDXdEMh1IrrwJwfGbvROdLwaRRJkQZWihA2tt
+	 mZf1c3rq6nsHMm0RJTKfKd8QBvnudO5e7E1R+1ACdW87SI+Rn3fajzRedxSY53ymRXWls
+	 wp6WASVS3oDHCh883CcUaLRrf9k5SSjbDggrUA8I+9bosNYoLNJlnyId7/OkonlEYov3n
+	 sdA+9QkJHbGIgax4ASsg+jYXHyc/eLpSI8pxKB/lJh8/hsQMXTuD6AeNtpMu5mqyy8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sJkSVkgj;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V1dwlk8j;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19439606A31A;
-	Tue, 22 Dec 2026 10:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19439606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CF5606A31A
+	for <linux-s390@vger.kernel.org>; Tue, 22 Dec 2026 12:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CF5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sJkSVkgj
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V1dwlk8j
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9ULtp2661850;
-	Tue, 22 Dec 2026 10:53:14 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9UBRe2661286
+	for <linux-s390@vger.kernel.org>; Tue, 22 Dec 2026 12:31:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ynh/Pt
-	L1rp93+2uc+zuUJd84efjiDDmBn5KaXS96mWM=; b=sJkSVkgjdVGjn4TnTSfgev
-	BZ5rcgsLGDBgMsX+KlUCSE9RBoKMHmjhYxIUTkvjMNNBQeYlEm831/tjVAzTSjk/
-	JMvH2zZdqMzU1QI9aT8Wy5bbICp+yoNjrZpO09YmJhOdmX+5UXC8ahU0PiB/2r+c
-	WJfRNJziVYx6z/5seM54yadOtK3aHQbGYEpvwNgF0swVpP7prdKeH2EHVM+RKoyS
-	lWYju2qYRRxdqdegmDsT+4JeZWjHrnjx5Tm8p2ukF4gQpbpFozB6F1h8KV3oqNX3
-	DzG0Fg5f08kIh/ve4PJwxaBKP2Hqo9ZSfykGfCzpFmMxZ0NHUXdi5ofsmGZqovWg
+	:message-id:mime-version:references:subject:to; s=pp1; bh=dNjE/S
+	i7zPmhBXwazOTWW2iLuu2dSpev+fEG/E3KTtk=; b=V1dwlk8j5+4P3/9U679NXe
+	EbX5s6UedhI3fccRi1bSdphpmPvwBC6cs/Us90vPFET07x3FWEEofpM9cxXPpT/8
+	XaBDAaD7OQ3TWlii2I3eJb7QBKdgocV5Uil+j9nVPYdHONBkJpOBD7T4kb8bm2i7
+	IS8hYa9zs70vQq+ayiZRHLOrcoLci/QSeRcze3WDsLtGVXRd7q6BkTtQ5/bO+OMS
+	P/1FhIWDpGeBIZCIOh9vT2OP0OPDCdXJ09z6mmarim8HbDbmv956JK+o0MIhEQco
+	+RXeeAt6GgolEMDVL4gUzqb/Z070A1cvh04J0NUWKhEhsCEsS1fP5zY70+/gCnfg
 	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpm5n43-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 10:53:14 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9JODB2052145;
-	Tue, 22 Dec 2026 10:53:13 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58k0cym-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 10:53:13 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BMArBZZ20841148
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpm608s-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Tue, 22 Dec 2026 12:31:25 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9JK9P4005159
+	for <linux-s390@vger.kernel.org>; Tue, 22 Dec 2026 12:31:24 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvgr8y-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <linux-s390@vger.kernel.org>; Tue, 22 Dec 2026 12:31:24 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BMCVN3p30081750
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 22 Dec 2026 10:53:11 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5449858050;
-	Tue, 22 Dec 2026 10:53:11 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4E32B58056;
-	Tue, 22 Dec 2026 10:53:09 +0000 (GMT)
+	Tue, 22 Dec 2026 12:31:23 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9884A5805D;
+	Tue, 22 Dec 2026 12:31:22 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1E78658059;
+	Tue, 22 Dec 2026 12:31:21 +0000 (GMT)
 Received: from [9.111.54.181] (unknown [9.111.54.181])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 22 Dec 2026 10:53:09 +0000 (GMT)
-Message-ID: <8134c4dd8e393298b80e8b1a198a8b7bb05d8585.camel@linux.ibm.com>
-Subject: Re: [PATCH v1 2/4] s390/pci: Set PCI device state to normal on hot
- reset
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 22 Dec 2026 12:31:20 +0000 (GMT)
+Message-ID: <a284e8633738bc91f4b34a1880f9dd8dfc6f5a4a.camel@linux.ibm.com>
+Subject: Re: [PATCH v1 4/4] s390/pci: Report zPCI status without holding
+ device and state locks
 From: Niklas Schnelle <schnelle@linux.ibm.com>
 To: Farhan Ali <alifm@linux.ibm.com>, linux-s390@vger.kernel.org
 Cc: agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, gbayer@linux.ibm.com, bblock@linux.ibm.com,
-        stable@vger.kernel.org
-In-Reply-To: <20261221175948.925-3-alifm@linux.ibm.com>
+        mjrosato@linux.ibm.com, gbayer@linux.ibm.com, bblock@linux.ibm.com
+In-Reply-To: <20261221175948.925-5-alifm@linux.ibm.com>
 References: <20261221175948.925-1-alifm@linux.ibm.com>
-	 <20261221175948.925-3-alifm@linux.ibm.com>
+	 <20261221175948.925-5-alifm@linux.ibm.com>
 Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
  keydata=mQINBGHm3M8BEAC+MIQkfoPIAKdjjk84OSQ8erd2OICj98+GdhMQpIjHXn/RJdCZLa58k
  /ay5x0xIHkWzx1JJOm4Lki7WEzRbYDexQEJP0xUia0U+4Yg7PJL4Dg/W4Ho28dRBROoJjgJSLSHwc
@@ -142,7 +141,7 @@ Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
  3FZJPTo/OpqchMm8XIeDxC4NFFiPMpyLeYzIxO7eZpiGrAjVTE=
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 22 Dec 2026 11:52:07 +0100
+Date: Tue, 22 Dec 2026 13:30:20 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -154,24 +153,24 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyNSBTYWx0ZWRfX1d92+/vfdyYL
- x3AkB6LvwFJ/jqBTyzRIU0Tx62gHpIcJyax22f3WfxTULeGOM18QKXi7wDSY8wl5Afxuj+wk7ER
- 1xrPYmt0Lg4z/hGWdIN9AfKxeyxKV2bDA+yljs8ENEmXjSZjeyVz8yoiOqzOP6Wy3CVIyDPW6lq
- 6vdM10gW9G9uGoSs9ROIU7+FZ05+OoB+n0R8SXDpaey70pWlK5v3DXLIWQcvUNi8gQnPAbc7AhK
- jLgJ0/ceeZxh0QOFVi9zm9/LrUt4i3OEMvC2F7rs9AUvhyAn1OODXHxSyyaG7tvl3A3R+oQ7epC
- 06pWapIVzYDHm4yGL0NmoiVUIJgSo6iFIUDp2X6dm4lb7nB8dZzBJNHIDH4KvugUdixK5wbIQrU
- KCkiQ7fGRTCxEmGnol+YmqyJQT5btvH00Mv063yMt40e3oC8EhR30rX6iZ9GjAHMmW/IP6GPXuD
- M3xK6C0r+EtLpX3zWEg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyNSBTYWx0ZWRfX/XCrYOGjkkNP
- rfBaHaCFLfTvBbT7TzCHQlHO8zgeHLyiYKEtspfin4Qb8tMhJYGrsRHCgP8ZnL35+YhlT4O/uhL
- HhDlLFDrLxQpT65kJPGwry6bzEoh6Nw=
-X-Proofpoint-GUID: J_KRQX-m4ldfrg-DgryVD32oqiYe43Mj
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b2a569a cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfX7M3aJ4vtL30O
+ H+kNrUUkjt9e9pcm7AW4jyF2P06N8ErqislowxhBa6YJDa5r49IH9t/X7sVQKl4WbVD63Xf6SHM
+ EOdNtwrNirzRBP+G4ccLPh+8Hz/Pa5v0fuAodj5jKUQZYGWCelFvizk26V8xegPayJQM90ZJb1S
+ HWrvvcGXIhTCSYF/PJOZdtzOriT+E1Q9Rjv8Ix3Y4Fhzw80JrOnf7D8+jGA8JuLS3wYKRrewaOX
+ MjTuz4Sir0gwZAtBT9cSDYaCJXwu+wg+C40HpvwFUyXWO2xZ/jOHL84pBVPrbEGlc0Y7F0prBwP
+ gua8NEcxxg/te5/En3FItpy8HW15MPee9Bp09Kw3nekm2PXk9QwLz7KapdC3d7WK1EojDI7LLhR
+ zeJ319wMKsMvUodZj8U0nG1V/sgFg7KPagqVqeruOQaFMPTr/+6wj1/2aG5hm+xpxvVT06JLgdK
+ eWAripQOVJ82cChvmOA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMyBTYWx0ZWRfXy0rSNKsBpWNd
+ aI8bAz7zLBnUZ+cRH4J1QFR5pSqGuQH0wgzAXeert2CB/BSYcDDcZR4VTOQV8QVZonI9qPlCF7q
+ 3Dxj7+IHDMRbeV8ZTt4VN4grcJT7cdE=
+X-Proofpoint-GUID: lLcZtUp1nyBHS7cS40Vvt9ow_KT4wTBq
+X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b2a6d9d cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=ZASPwxH2FwHlzYcXuNQA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
-X-Proofpoint-ORIG-GUID: J_KRQX-m4ldfrg-DgryVD32oqiYe43Mj
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=Ns8DyaT7qbgM7bf7GbkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: lLcZtUp1nyBHS7cS40Vvt9ow_KT4wTBq
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
@@ -180,79 +179,218 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
  spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
  adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220025
+ definitions=main-2612220033
 
 On Mon, 2026-12-21 at 09:59 -0800, Farhan Ali wrote:
-> After a successful hot reset the zPCI function is back in a normal
-> state, but the pdev's error_state was only reset by some callers.
-> Do it in zpci_hot_reset_device() so every caller gets the same result,
-> and drop the now redundant assignment in zpci_event_do_reset().
+> Currently zpci_report_status() is called with the PCI device lock and the
+> zdev state_lock held. The status is sent as an SCLP Write Event, which is
+> issued asynchronously, but we wait for it to complete. Both locks are
+> therefore held for the whole duration of the SCLP request.
 >=20
-> Fixes: 9f240376d034 ("s390/pci: Store PCI error information for passthrou=
-gh devices")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
+> But this is not necessary. The report only needs the driver name and erro=
+r
+> state, which are protected by the PCI device lock, and the function handl=
+e
+> and id, which are protected by the zdev state_lock. The function id does
+> not change for the lifetime of the zPCI device and the function handle ca=
+n
+> be accessed locklessly.
+>=20
+> Collect that information while the locks are held, and send the report
+> after they are released.
+>=20
 > Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
 > ---
->  arch/s390/pci/pci.c       | 7 +++++++
->  arch/s390/pci/pci_event.c | 1 -
->  2 files changed, 7 insertions(+), 1 deletion(-)
+>  arch/s390/pci/pci_event.c  | 16 +++++++++++-----
+>  arch/s390/pci/pci_report.c | 38 ++++++++++++++++++++++++--------------
+>  arch/s390/pci/pci_report.h |  4 +++-
+>  3 files changed, 38 insertions(+), 20 deletions(-)
 >=20
-> diff --git a/arch/s390/pci/pci.c b/arch/s390/pci/pci.c
-> index eef10dd1beed..283eac13740b 100644
-> --- a/arch/s390/pci/pci.c
-> +++ b/arch/s390/pci/pci.c
-> @@ -785,6 +785,7 @@ EXPORT_SYMBOL_GPL(zpci_disable_device);
->   */
->  int zpci_hot_reset_device(struct zpci_dev *zdev)
->  {
-> +	struct pci_dev *pdev;
->  	int rc;
-> =20
->  	lockdep_assert_held(&zdev->state_lock);
-> @@ -804,6 +805,12 @@ int zpci_hot_reset_device(struct zpci_dev *zdev)
->  	}
-> =20
->  	rc =3D zpci_reenable_device(zdev);
-> +	if (!rc) {
-> +		pdev =3D pci_get_slot(zdev->zbus->bus, zdev->devfn);
-> +		if (pdev)
-> +			pdev->error_state =3D pci_channel_io_normal;
-> +		pci_dev_put(pdev);
-> +	}
-
-Sashiko says:
-"Unlike zpci_event_do_reset(), zpci_hot_reset_device() is also called
-from reset_slot() via pci_reset_function() or vfio_pci_ioctl_reset()
-without checking pdev->error_state.  In pci_dev_set_io_state(),
-permanent failure is terminal and only pci_channel_io_frozen may return
-to normal.
-On a permanently failed device, pci_dev_save_and_disable() skips
-pci_save_state() while pci_dev_is_disconnected() is true.  Clearing
-error_state here causes pci_restore_state() to write unsaved config
-space to the device and revives it for future error recovery.
-Using cmpxchg(&pdev->error_state, pci_channel_io_frozen,
-pci_channel_io_normal) would preserve pci_channel_io_perm_failure."
-
-I think it's correct in that we should not allow this to get us out of
-pci_channel_io_perm_failure, but I think the better solution vs the
-cmpxchg() would be to not attempt the reset / zpci_reenable_device() if
-pci_dev_is_disconnected() is true. This probably deserves an info
-message too.
-
-> =20
->  	return rc;
->  }
 > diff --git a/arch/s390/pci/pci_event.c b/arch/s390/pci/pci_event.c
-> index d6af4015223e..44c4daa71fbb 100644
+> index 2c790e0d35b8..27f97149369e 100644
 > --- a/arch/s390/pci/pci_event.c
 > +++ b/arch/s390/pci/pci_event.c
-> @@ -185,7 +185,6 @@ static pci_ers_result_t zpci_event_do_reset(struct pc=
-i_dev *pdev,
->  		pr_err("%s: The reset request failed\n", pci_name(pdev));
->  		return ers_res;
->  	}
-> -	pdev->error_state =3D pci_channel_io_normal;
+> @@ -208,10 +208,11 @@ static pci_ers_result_t zpci_event_do_reset(struct =
+pci_dev *pdev,
+>   * multi-function devices.
+>   */
+>  static pci_ers_result_t zpci_event_attempt_error_recovery(struct pci_dev=
+ *pdev,
+> -							  struct zpci_ccdf_err *ccdf)
+> +							  struct zpci_ccdf_err *ccdf,
+> +							  char *buf,
+> +							  size_t size)
+>  {
+>  	pci_ers_result_t ers_res =3D PCI_ERS_RESULT_DISCONNECT;
+> -	struct zpci_dev *zdev =3D to_zpci(pdev);
+>  	bool mediated_recovery =3D false;
+>  	char *status_str =3D "success";
+>  	struct pci_driver *driver;
+> @@ -297,7 +298,7 @@ static pci_ers_result_t zpci_event_attempt_error_reco=
+very(struct pci_dev *pdev,
+>  		driver->err_handler->resume(pdev);
+>  	pci_uevent_ers(pdev, PCI_ERS_RESULT_RECOVERED);
+>  out_unlock:
+> -	zpci_report_status(zdev, pdev, "recovery", status_str);
+> +	zpci_report_create(pdev, buf, size, "recovery", status_str);
+>  	device_unlock(&pdev->dev);
 > =20
->  	if (driver->err_handler->slot_reset)
->  		ers_res =3D driver->err_handler->slot_reset(pdev);
+>  	return ers_res;
+> @@ -334,6 +335,7 @@ static void __zpci_event_error(struct zpci_ccdf_err *=
+ccdf)
+>  	struct zpci_dev *zdev =3D get_zdev_by_fid(ccdf->fid);
+>  	struct pci_dev *pdev =3D NULL;
+>  	pci_ers_result_t ers_res;
+> +	char report_buf[512] =3D {};
+>  	u32 fh =3D 0;
+>  	int rc;
+> =20
+> @@ -362,7 +364,8 @@ static void __zpci_event_error(struct zpci_ccdf_err *=
+ccdf)
+>  	__zpci_event_print_error(pdev, ccdf);
+> =20
+>  	if (!pdev) {
+> -		zpci_report_status(zdev, NULL, "error event", "no pdev bound");
+> +		zpci_report_create(NULL, report_buf, sizeof(report_buf),
+> +				   "error event", "no pdev bound");
+>  		goto no_pdev;
+>  	}
+> =20
+> @@ -376,7 +379,8 @@ static void __zpci_event_error(struct zpci_ccdf_err *=
+ccdf)
+>  		zpci_event_io_failure(pdev, pci_channel_io_perm_failure, ccdf);
+>  		break;
+>  	default: /* PCI function left in the error state attempt to recover */
+> -		ers_res =3D zpci_event_attempt_error_recovery(pdev, ccdf);
+> +		ers_res =3D zpci_event_attempt_error_recovery(pdev, ccdf,
+> +				report_buf, sizeof(report_buf));
+>  		if (ers_res !=3D PCI_ERS_RESULT_RECOVERED)
+>  			zpci_event_io_failure(pdev, pci_channel_io_perm_failure, ccdf);
+>  		break;
+> @@ -384,6 +388,8 @@ static void __zpci_event_error(struct zpci_ccdf_err *=
+ccdf)
+>  	pci_dev_put(pdev);
+>  no_pdev:
+>  	mutex_unlock(&zdev->state_lock);
+> +	if (report_buf[0])
+> +		zpci_report_status(zdev, report_buf, strlen(report_buf));
+>  	zpci_zdev_put(zdev);
+>  }
+> =20
+> diff --git a/arch/s390/pci/pci_report.c b/arch/s390/pci/pci_report.c
+> index 72ecabf7003c..761a2b80ce50 100644
+> --- a/arch/s390/pci/pci_report.c
+> +++ b/arch/s390/pci/pci_report.c
+> @@ -100,12 +100,23 @@ static ssize_t zpci_report_pdev(struct pci_dev *pde=
+v, char *buf, size_t size)
+>  	return buf - start;
+>  }
+> =20
+> +void zpci_report_create(struct pci_dev *pdev, char *buf, size_t size,
+> +			const char *operation, const char *status)
+> +{
+> +	char *start =3D buf;
+> +	char *end =3D buf + size;
+> +
+> +	start +=3D scnprintf(start, end - start, "report: %s\n", operation);
+> +	start +=3D scnprintf(start, end - start, "status: %s\n", status);
+> +	if (pdev)
+> +		zpci_report_pdev(pdev, start, end - start);
+> +}
+> +
+>  /**
+>   * zpci_report_status - Report the status of operations on a PCI device
+> - * @zdev:	The zPCI device for which to report status
+> - * @pdev:	The PCI device associated with the zdev if any, NULL otherwise
+> - * @operation:	A string representing the operation reported
+> - * @status:	A string representing the status of the operation
+> + * @zdev:		The zPCI device for which to report status
+> + * @report_data:	Prepared report text, e.g. operation, status and pdev i=
+nfo
+> + * @report_data_size:	Number of bytes in @report_data to send
+>   *
+>   * This function creates a human readable report about an operation such=
+ as
+>   * PCI device recovery and forwards this to the platform using the SCLP =
+Write
+> @@ -117,30 +128,29 @@ static ssize_t zpci_report_pdev(struct pci_dev *pde=
+v, char *buf, size_t size)
+>   *
+>   * Return: 0 on success an error code < 0 otherwise.
+>   */
+> -int zpci_report_status(struct zpci_dev *zdev, struct pci_dev *pdev,
+> -		       const char *operation, const char *status)
+> +int zpci_report_status(struct zpci_dev *zdev, const char *report_data,
+> +		       size_t report_data_size)
+>  {
+>  	struct zpci_report_error *report;
+>  	char *buf, *end;
+>  	int ret;
+> =20
+> -	if (!zdev)
+> -		return -ENODEV;
+> -
+>  	/* Protected virtualization hosts get nothing from us */
+>  	if (prot_virt_guest)
+>  		return -ENODATA;
+> =20
+> +	if (report_data_size > ZPCI_REPORT_DATA_SIZE)
+> +		return -EINVAL;
+> +
+>  	report =3D (void *)get_zeroed_page(GFP_KERNEL);
+>  	if (!report)
+>  		return -ENOMEM;
+
+Alternatively you could put the allocation in __zpci_event_error()
+and save the 512 bytes of stack space but that leaks the alignment
+requirement into the caller and would need an alignment check here to
+enforce the interface. So to me it's not clearly better and both
+approaches seem fine.
+
+> =20
+>  	buf =3D report->data.log_data;
+>  	end =3D report->data.log_data + ZPCI_REPORT_DATA_SIZE;
+> -	buf +=3D scnprintf(buf, end - buf, "report: %s\n", operation);
+> -	buf +=3D scnprintf(buf, end - buf, "status: %s\n", status);
+> -	if (pdev)
+> -		buf +=3D zpci_report_pdev(pdev, buf, end - buf);
+> +
+> +	memcpy(buf, report_data, report_data_size);
+> +	buf +=3D report_data_size;
+>  	ret =3D debug_dump(pci_debug_msg_id, &debug_log_view, buf, end - buf, t=
+rue);
+>  	if (ret < 0)
+>  		pr_err("Reading PCI debug messages failed with code %d\n", ret);
+> @@ -153,7 +163,7 @@ int zpci_report_status(struct zpci_dev *zdev, struct =
+pci_dev *pdev,
+>  	report->data.timestamp =3D ktime_get_clocktai_seconds();
+>  	report->data.err_log_id =3D ZPCI_ERR_LOG_ID_KERNEL_REPORT;
+> =20
+> -	ret =3D sclp_pci_report(&report->header, zdev->fh, zdev->fid);
+> +	ret =3D sclp_pci_report(&report->header, zdev_fh(zdev), zdev->fid);
+
+This needs to be folded into patch 3 (also noted by Sashiko)
+
+>  	if (ret)
+>  		pr_err("Reporting PCI status failed with code %d\n", ret);
+>  	else
+> diff --git a/arch/s390/pci/pci_report.h b/arch/s390/pci/pci_report.h
+> index dd7b0b05001c..ca58754ff23f 100644
+> --- a/arch/s390/pci/pci_report.h
+> +++ b/arch/s390/pci/pci_report.h
+> @@ -12,7 +12,9 @@
+> =20
+>  struct zpci_dev;
+> =20
+> -int zpci_report_status(struct zpci_dev *zdev, struct pci_dev *pdev,
+> +void zpci_report_create(struct pci_dev *pdev, char *buf, size_t size,
+>  		       const char *operation, const char *status);
+> +int zpci_report_status(struct zpci_dev *zdev, const char *report_data,
+> +		       size_t report_data_size);
+> =20
+>  #endif /* __S390_PCI_REPORT_H */
+
+Since the only issue is really in patch 3 this patch itself looks all
+good to me. Thanks!
+
+Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
