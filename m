@@ -1,73 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020585;
-	b=4Q09W1xr1Qyy814G+IndjmKbVmQkZDO374IJ8TvtCRZjseyrkdaoZgTtY2rSDHhjjEHW
-	 NZjpzb5r5JSgZDxyfj+Td0wC1gDgsC+aeewE5oHJ+lGPiPCf/O80GM7rIUJ3NhizWHQlt
-	 tP9VQxubKQNtcz3gIWx55lV2Pk5thTc8tvkyM41l9FWUyenqn+lgEN2GfPLlTT81Nx926
-	 MhSdBWjC1ubCXnr1WK2k7TntycIv88RFmcLW4iBKduOg91nIeE3ii8h2yW7LW/X/Pnl9t
-	 g7rBQpgYUc5sJWGObx27nfQI2EAXwRUeJaJg6npHEhx8kMYYC+mWnwmKvrn53GB1MFA==
+	t=1798032183;
+	b=HZ+tO1FkHo6ZMgpW0Js1IfXmLxsxB+O0jA683XI1YLrbe6kecUHewVIp3e1f3I8bueUh
+	 3gdW4KMcd6Gl09x6uSe4ndpUDBw8gJxiEzBAukJN1cRJqNLNDqueDZCoSuxIr5bE5tbLk
+	 FMP7vdztA9NkZQVbQ+AlEeQRChF/SbXW/5V1Ucx4vwHHNGci0Tao/TLD3Y+g/aWqsF9t+
+	 GX7pM+4SNYI0oWEdfpZK3l6ijzIJs4cn+zlOaPSa1wOFyF4j2RS3vPT3nsf8Y77Vc7OJu
+	 OWZtFW5iln1Pc6HE1j4nipA1MMx2snk1siJK6PCsxjOT5fmrPUDVRZA8HBmiZkCJohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020585;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7yC+tYYixdAhT7L1t15xR6apCa6XOaoDCg1p/1/yjyY=;
-	b=5F4TgObv85Ov5fmexrXlK5HxbmrsCWQYouDv0IiCUjBoLDNsnZFbOiv+aM1rPW+9gEMx
-	 IbT2k/ydNi68wuC8Q9i53cfquaHL6w69H4z89zc8Whe5baXEp/8NPzV/5aljn9YJ79fY+
-	 YRedWI5kDtotmQWeZcM2EYrXD0t7SuTNs23jt1pCq+4YpkVHMdukcurethXVOnVSjVG87
-	 QubbEjh4LE9jOfCuzsAJAZDGFqNt5WMpcCwsvJp3rnkBiYj/p/yCJl3JZ0+EWHX9SGtTt
-	 6/tw36uREQAu/ewkgsVdFzAVpAHwH5t+f5ogII586d3kiOqusQS0WyO2++RY9FsV5ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032183;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=OlwJyUVXg8+canGSu1k9dL2l9qo/5oejJ9Bdtj4RgtM=;
+	b=I8kUE2pgueKzpCO7ZTb+qfxeO3ntpeYu0GUPWQbNbXjlBRVsnYkSts0VpALgjYivE0E0
+	 ZNnUELMKJkyBM58B3hmwdvRYWEtKcdV/w1zH5+jmbt7TVr6FBzAc/pc+/cDKRMTCvUZku
+	 ddc99tY4Ot5Q9exwc+K+ulKjb7IhTOUDDO3w60sA/WeIKGsJCJHTpK5+USCJ5ZdU8+xas
+	 EwnKgxo+H8qZNkRsULAOewr+26m0U+zhgdj/JiFX2ICLu9uUpUPT+CLqxMMVu47ojpz0k
+	 TlTfrlnzAGg7KHDpbp5IvLVl/mA4QTcDvoZLUvyINaTnIuEZwFKZMD+HQBzFP9Ir89g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tqvf5kc9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.53
+Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48F7606A31A
-	for <linux-s390@vger.kernel.org>; Wed, 23 Dec 2026 10:09:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tqvf5kc9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075DB1F000DE
-	for <linux-s390@vger.kernel.org>; Wed, 23 Dec 2026 10:09:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020585;
-	bh=7yC+tYYixdAhT7L1t15xR6apCa6XOaoDCg1p/1/yjyY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Tqvf5kc9M8rniJLuhSbqJLVX/DphFAM2zV1a9f6iEGZI2UtYADIis4r1Qn70Pnlz8
-	 TBT9Jw9kkfa+G8Lc0PD4ZsUyUHR+kIP5fE1hbcdlo2doH2r8jT6089AbpzrjcVBLCH
-	 uKw0al8/oHfAxq4dmTCuoHLhkFqr8n2Za/c/WomVm5Dc5iGILa1Hw/CVrmMX4ivRWX
-	 GMQhy1zGQd5k7LBxden+Ju4TwdwuxFpRNvQsb2SkcPZ12QiyCrqXqoZGKU5JZ/eJ1B
-	 ja1Bp0WrZ0CW12sOIeFF7aTIcW7quxS3q5C7FbT+aqT4m8sMHwDjCY1WDDY4B6KjWe
-	 PdIm/VmF8V+KQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 698E4198003A;
-	Wed, 23 Dec 2026 05:09:43 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Wed, 23 Dec 2026 05:09:43 -0500
-X-ME-Sender: <xms:5p0ra9gyalOIZwQFPKZGluJGGz_WncVQTGX6aGVqwY0gcwjo1AeUdw>
-    <xme:5p0ra82JlPiPdx5viv4r36lXHNMrnxe1SF1o03aH3UfuYxd7jAzzPBRLcBwTylBVX
-    vxF38kkWun6yqx83fwfI7eQ5nqaaPuFokiUFLmmncrdB7ylKSdFpBMa>
-X-ME-Proxy-Cause: dmFkZTGQ+uwi+nraY/9lO3TmEGPj6F1WX8JjgbqIXiRpE6noDJ0eWtCGsPFk2dTX4BXZO5
-    SU7cgNSImWuVzKEDlAqL9ASq8rVWhXtJtGenJU3nHfx+7AYmpxNKWxUARkSqHlApfMKIbf
-    iCwV3hursHgCMWwW0RN0WvbvJqA6KKx6sTR6lovE19MGql9tDZeIzEmfvHqe+0whUkaivb
-    P4SGik1DS9yEDA73TONC84xmNqbNFL8SIYOrD9S98BEsYNLFaoHr/0hKTWqn5mQh0tjLvD
-    FMxGRUjacOekzF45CMK6AXH5QODGnpiirqTNOix5FgbCaDra05KwLPNALt6j83n+EICoOB
-    qyTf6Q1N7+bPXchPPgxN3/66qmM3HHi5YBz5nEYMMEEKfs7OQ01CZ/ermgORrS7aAmtN3N
-    OOR76yoOtSBi0aBVgFSrhUIZtwsRoJq1mvo5AgkR6ykbbpiPvlDHVi0dHFwJ7dRTehKRul
-    gFU/3ls+cLHVW4XFn2hpV+P7fFBMDjosF/RnJ7SHvSVr2Oraal+f6O6JO3tKTYYtEUN6/s
-    ar/4RURRoGOd9euI4BcPKpxT9a9Vo/BIS3g5OdbQGie9Vw2j4VfVsmQobqQbP1NwuBev4G
-    DosarXK7D7TN8NVDr0QQ392HLfGaXqSg3wmcD0wtUMnHay+bws6J4IBNWxoA
-X-ME-Proxy: <xmx:550ra5MmIK2AQzaVSQnbTx3pX52rZu-RXtvaWOuId7BDxSX7V1demg>
-    <xmx:550ra1TuyYYJFfCHSIQ8WGTFFTdrR4YEHbP4LYgMc81yaHLNUN8rJQ>
-    <xmx:550ra_jA_8Muqf8VpwzyQpTpRzln7S04RC7DJIUQW14hDF6MHTMTvg>
-    <xmx:550ra28YFL_5-8ABP1I6cC-zv-0z7czEV3M2Mvv8a_4P9GfmLAhcFA>
-    <xmx:550ra-GX3j9QDOetRdRRlNMgz7i1tdj42gORC7RDoquGj0KZaQ9flWNF>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 963F5F8009D; Wed, 23 Dec 2026 05:09:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F89A606A31F
+	for <linux-s390@vger.kernel.org>; Wed, 23 Dec 2026 13:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F89A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9a369d4d61dso1229859241.0
+        for <linux-s390@vger.kernel.org>; Wed, 23 Dec 2026 05:23:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798032182; x=1798636982;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OlwJyUVXg8+canGSu1k9dL2l9qo/5oejJ9Bdtj4RgtM=;
+        b=xOMVlYhC5jW34SAFRGV+5cSphye+I/BKNs4wQ336QPtMjiMQzICowDKCyUHRRlijOW
+         IwEFuXJSVKNCga72imO/gdPS3CBeEwPkrxYCXFYhZEH7ZRThfXCUX7YHg3NQaWT68l2m
+         CNLTWgZUl/GdzbAsVuUWGE7jb5uQqApWQLrIV9AVprWmw3J65DnFR1L202+yRb/N0gEA
+         3V4ZtLDEiMh0Aki3RJFMZVeIP/PEVfWPLrBOQJSmJdSkFQy8gL2kncuoT11EFTn3Htb2
+         VvFXCCJ4ger8aMjxfh789JrWrhr4XWnKjwAhdh+QYBRGXTIbXCkZqcYtxMQu+Q75hPjw
+         R/rA==
+X-Forwarded-Encrypted: i=1; AL+hErHbzLhumV9hz9ANy7opWOIkfU/5U2a3JaDaAqO6X3ZtMR7oqixA+R3Ki4oZvTwUxYOq8UEac56wN0ZP@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQV4iCknqBJe1uZpMLVlLJH4dbmHqPV0X9/1klDFH7Wa5icX/J
+	tnnM+f5ywN6cv44+hQVj/Qql+NegK+gji0VvDUOFAsoxc/1OXNBtSBawxRnK7Xjk
+X-Gm-Gg: AZFdTZe3GWFM0aCLkRA/YDctuYszzjUwOFw2zzMsMumkiPnVup4gNSMoMLCzKNqXTBc
+	Jtxjy6/a00n6bVSF2nRUoxElO53bItdDqrl7DEJOu5mkxjpeVECWwMhPrh3NAGvOvHZ3pVHh2T/
+	PtYIuzWWp3qi6O1eLGGhTxIsK//lVojIFp68hoIi5TmVreALtZgujf2zUGIUkpOKcM+JrnCT7VG
+	BDFgbrNWMI1s4XsyzBK6/AMU9VHeu0LJuUU9FNhRoqRmUoyLhvAy0ehNPMx/emEjJv89gpHswyP
+	RP8g7ZM5uM6qZbobN6j6aiQPGGilgcSvyWQnGXmwsQ7IaS7Ig8JgrULAT6v0d7mycAvPLJbrP+M
+	6nNOjlds38jBJ8AAhvITGKm6mnxO0PPf5IGThQfg5i4k2+k2EkoEz8Qj0meHUao3uy81LRRKcv/
+	W+RY8Z6V365IA1WGm6gX+0nJsifm13yZcxdl2xK2RPMPCyZX96BxvDp1h1v+hHLVO8GTLi/tURd
+	CEPdvVP1wI+vbgMB8au7Fz7Gp+ZM7WTx/z32En5bE9CH/a12ePstZA9btJH5NZv7XENmcn6ppGK
+	w8KgDQ4ljKphjIFIFGBKYDA0MgIonhQko9OJ6JdmwW+NOL0DZ4DJ+z6kYXWNztiZxZgiI+OnQX2
+	O1gB/pcNsYMab
+X-Received: by 2002:a05:6102:cca:b0:7db:110f:d257 with SMTP id ada2fe7eead31-7ddbc09b268mr1635720137.12.1798032182011;
+        Wed, 23 Dec 2026 05:23:02 -0800 (PST)
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com. [209.85.217.46])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35924796csm3524243241.7.2026.12.23.05.23.01
+        for <linux-s390@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 05:23:01 -0800 (PST)
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-78fb1fb9508so1599557137.1
+        for <linux-s390@vger.kernel.org>; Wed, 23 Dec 2026 05:23:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFAnxi+BinPN0S0YrqlyzmtfVVeTt0n3sxbIJL4gfrcgTFcTc0JXt2RnVDaHppJBfPG/HIDi9bQ3i6/@vger.kernel.org
+X-Received: by 2002:a05:6102:2914:b0:7b1:3ecd:3d8d with SMTP id
+ ada2fe7eead31-7ddbc09a726mr1553632137.7.1798032181136; Wed, 23 Dec 2026
+ 05:23:01 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -77,46 +81,67 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:09:22 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
-Cc: "Jason A . Donenfeld" <Jason@zx2c4.com>,
- "Herbert Xu" <herbert@gondor.apana.org.au>, linux-s390@vger.kernel.org
-Message-Id: <1a85b45a-6ef8-4425-90be-b718f46d4dd1@app.fastmail.com>
-In-Reply-To: <20261223030037.45272-1-ebiggers@kernel.org>
-References: <20261223030037.45272-1-ebiggers@kernel.org>
-Subject: Re: [PATCH] tools/testing/crypto: Remove unused chacha20-s390 test module
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20260818231646.804507-1-wfelipe@google.com> <20260818231646.804507-2-wfelipe@google.com>
+In-Reply-To: <20260818231646.804507-2-wfelipe@google.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Wed, 23 Dec 2026 14:22:50 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdVTqmXLZ-Qa=2Tt0kOgf=M1QO+MLfCgzTEf9esZoO8vOQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qW2PKIq8X1gOX_bMMwu8uH8L3GvzEJLg8Kf0z8UDOK2nk44wanzzIIVJE
+Message-ID: <CAMuHMdVTqmXLZ-Qa=2Tt0kOgf=M1QO+MLfCgzTEf9esZoO8vOQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] init, arch: make CONFIG_COMMAND_LINE_SIZE globally configurable
+To: Wilson Felipe Pereira <wfelipe@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+	=?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
+	Sven Schnelle <svens@linux.ibm.com>, linux-arch@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Wilson,
 
+On Wed, 19 Aug 2026 at 01:17, Wilson Felipe Pereira <wfelipe@google.com> wrote:
+> Currently, s390 has the ability to configure the maximum kernel command
+> line size via Kconfig (CONFIG_COMMAND_LINE_SIZE). Other architectures
+> define a hardcoded COMMAND_LINE_SIZE macro in their setup.h headers.
+>
+> In some use cases, such as netboot kernels, rootfs configurations, or
+> larger initramfs setups, a larger command line size is required. While
+> for embedded workloads, it can be reduced to save memory.
+>
+> Move CONFIG_COMMAND_LINE_SIZE out of arch/s390/Kconfig and into
+> init/Kconfig under General setup, and update every architecture's setup.h
+> header to define COMMAND_LINE_SIZE as CONFIG_COMMAND_LINE_SIZE.
 
-On Wed, 23 Dec 2026, at 04:00, Eric Biggers wrote:
-> When the s390 implementation of the ChaCha library was added in v5.19, a
-> standalone test module was added to test and benchmark it.
->
-> Now that the ChaCha KUnit test suite serves that purpose, this
-> architecture-specific test module is redundant.
->
-> Also, it's been broken since at least v6.18, since it hardcodes skcipher
-> driver names that were changed in v6.18.  Indeed, this test module isn't
-> wired up to anything; it most likely has never been run after its
-> initial contribution in v5.19.
->
-> Remove it.
->
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> ---
->
-> This patch is targeting libcrypto-fixes.
->
->  tools/testing/crypto/chacha20-s390/Makefile   |  12 -
->  .../testing/crypto/chacha20-s390/run-tests.sh |  34 --
->  .../crypto/chacha20-s390/test-cipher.c        | 368 ------------------
->  3 files changed, 414 deletions(-)
->  delete mode 100644 tools/testing/crypto/chacha20-s390/Makefile
->  delete mode 100644 tools/testing/crypto/chacha20-s390/run-tests.sh
->  delete mode 100644 tools/testing/crypto/chacha20-s390/test-cipher.c
->
+Thanks for your patch, which is now commit 1187dd34054e6815 ("init,
+arch: make CONFIG_COMMAND_LINE_SIZE globally configurable")
+upstream.
 
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
+> For user-space API (uapi) headers, wrap the definition in an
+> `#ifdef __KERNEL__` guard and retain the historical hardcoded default in
+> the `#else` block. When user-space headers are installed via
+> `make headers_install`, unifdef strips out the kernel section, ensuring
+> the same value as before for user-space applications including
+> `<asm/setup.h>`.
+
+Just wondering[1], what happened to "[PATCH v5 00/26] Remove
+COMMAND_LINE_SIZE from uapi"[2]?  It seems all parties involved in
+that series were CCed here, too, but no one spoke up?
+
+Thanks!
+
+[1] I still have an earlier version of [2] in my local tree, so I saw conflicts
+[2] https://lore.kernel.org/20230306100508.1171812-1-alexghiti@rivosinc.com/
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
