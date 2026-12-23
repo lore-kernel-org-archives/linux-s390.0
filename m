@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009182;
-	b=pogXJO/80T59RhAYBIeSxIGnM8cOCMIoql79Df1ArOjxyb07m+CoRxP/ZpPz6nuqboPM
-	 cTqHuJ5TxSiJqu+O59vDTzvpO++ZtyvkwJsfD3YSRytPaAjhievoz+xEYJYamShDnw2M3
-	 b90HW88yDQICwE6F2SU1D9kNA/pyLkNEWIj6UqIr8uMS71jru5je11fOi83sZRuptOqsM
-	 H/Gb6ELDjsKeBFAxp/OxGVVTEtwtpZEWF224M05TNy7NzJg3RtRnl/K2k25BWQqHNHK+G
-	 OLHjAS2f5EOPMoxuokHs+4mBlOnXHAqm1S5gxZ8bOo8yvjiBgKjKXpjkiZTOARW2yyA==
+	t=1798011834;
+	b=lm+M2XDRgOAfdnleO6rl/IFptIytbayXe7cOhRVl80UyyuuHJyu+MBBEwgn4vB8fvlaL
+	 EgrUS0Yobmk8RJEiSphhpBud0aRPaWdmEqj+ZrF8D7UeSQWOHrnS20rzw2zp2UE+72XUr
+	 TlBaMl4ynjPwqEH5Ni0ZfYP9jwu/QCv032GJhVVSUpWIJdWUACb6zPnwJztjQSOWB8bdy
+	 4asJNyL3VCAUQT4vRqwh01syaB8QWZqWlx5LxcQkJDLsnxDrbHqVlxI4mPWwH2jTVW1vg
+	 fTaNnQcY/11fOnlJrmHdya/qd7GreCvO93IV/MLIuvHoLNjRuAPyHSnamm8+HWDY4hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009182;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=p6GX5UD8P+myDprSGbswRB7K0WHC/JasIcj7vFP6rR4=;
-	b=3NGdiZgZvQJfqnxFcr7p/NgWn/6DhmYvbGa8iNlrAlWHVhDzx59vUSInTRot5cYI9yiz
-	 DNjpXa4B8sOu8A51kPZXdrVBDd9NDOCwk7PPFxCVHp+o29nPC91sDIShDA1BfYEzubBJi
-	 JwldLpW26QabmH1ChHlJu0mHg+nSaYZrEXEACo2ojJwwTwtSzrHGIckS33ddCirtd5hLu
-	 h0yYhDwE98gQprGEA72LxfJVg9V6F7ifuedjSh/aRs13QoRC2rpesxJCGGWcp7J2EFM80
-	 9NJXO91alQDDLPNzD0HxQRJ+wIbeMIEm9pDScETqu2mbMHx84UhlNLsC0cf8LRrDWQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011834;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zaBXjHfs/VJBgnXtniQK4rJdfrHHaa5dQJjmRf4P/EE=;
+	b=gNykyZXXsAkAETk94x0XFdZP/lmXEKnhGS19/H7GIEtzDm2dPP1s6y9pLTF+gbmmqjDp
+	 OUekaolIrS+DgYFvMAvXImRwD6bepjybZPR4t9u3px41CZp1NXSFSKyXNLdztYdVau7tR
+	 JcoVpirvsFZX2Q+6txpxkulPDK3b64pS0bBrnIb4xe1eiiva+U7HxcrQegc08ZL4eLIOm
+	 igjUJ/fFZSlZ8mF676hB45GlsvpRD19fWL6lJ4ivGgZ5vvhwZy0r6aNvRYDMnRptoPSVy
+	 xqFEbmuiWgLoHBGXz4c7Zd4L8FLN7mfn/ObM6Hr1RcL9vgIZDhNwOS6sPUd9zzka+zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h5Q1jO+a;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=G5kvqGyr;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C651606A31A;
-	Wed, 23 Dec 2026 06:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C651606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43150606A333;
+	Wed, 23 Dec 2026 07:43:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43150606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h5Q1jO+a
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41BQr2511527;
-	Wed, 23 Dec 2026 06:59:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:message-id:mime-version:subject:to; s=
-	pp1; bh=p6GX5UD8P+myDprSGbswRB7K0WHC/JasIcj7vFP6rR4=; b=h5Q1jO+a
-	WrSIA1Jns+ojP/snRQdM7lg/0kZT4xXjqJxlMdWSlyOAhz0EsKB7gAEQA3FD08tc
-	7wtYDf7ZYney5bzfGQ6og9eoin5Bq7nMUf030mSDZVoOYAIxVVVQomrp3ajxMcpV
-	bHj+Fe6q8+Vdk9j+KBtyzzPvLgqXQOFkCqjE7XDpfrkeMYBJNf2e0dy0MnTsJ0Z1
-	Nv3ZTid5dEv1E/wihwJsOuxcbLhJxqp72x8fC/43ru5BtLT+bdeMH8m+IAuWa4/H
-	iplQ4IyD90dgPp6ouA9cAmFbeVFnin5Ansr80AUR/1Y66nZdzcfsII8BLR+ZEFFw
-	9/xMkmavxmMy5Q==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5967f-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 06:59:40 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44ODu639840;
-	Wed, 23 Dec 2026 06:59:39 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vgvbt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 06:59:39 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN6xbrI8520660
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 23 Dec 2026 06:59:38 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9A3F55805C;
-	Wed, 23 Dec 2026 06:59:37 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A138F58051;
-	Wed, 23 Dec 2026 06:59:36 +0000 (GMT)
-Received: from tuxmaker (unknown [9.87.85.9])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Wed, 23 Dec 2026 06:59:36 +0000 (GMT)
-Date: Wed, 23 Dec 2026 07:59:30 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
-        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] more s390 updates for 7.5 merge window
-Message-ID: <20261223065930.3711947A74-agordeev@linux.ibm.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=G5kvqGyr
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798011830; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=zaBXjHfs/VJBgnXtniQK4rJdfrHHaa5dQJjmRf4P/EE=;
+	b=G5kvqGyrV+lc4eBy2nUY+OxYyf+S6CRETwlWUJ8sOenlrY1bv4k5VoVXDEiid4O1P9M0/2Ay7IhZRltm4SJvQ6v5p8Kws19UrYBysYHLC60quip1buMVZnJNlYzB8LsCgro+BmVUSODJt64GiVVRyBcWUMlC/7HF/5kbDjTUArg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0eV_1798011818;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0eV_1798011818 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 15:43:48 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: linux-pci@vger.kernel.org
+Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
+	"Oliver O'Halloran" <oohall@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Gerd Bayer <gbayer@linux.ibm.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>,
+	Matt Evans <mattev@meta.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 0/9] PCI: Block IOMMU activity during slot and bus resets
+Date: Wed, 23 Dec 2026 15:43:26 +0800
+Message-ID: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -89,114 +93,88 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX87EJ48lv6T0r
- r2URjCVTsWnOnpO628aqonQ5u0KQ9MaR+pq9BU9xQdkM5DHStuq1s6KzxmQbjFSeCJesNaJc44K
- lc0wDUwR2GhiM789R/aPtsL7AcnUO9c=
-X-Proofpoint-GUID: 9jAgj8UBvSYcdCwnvDTsEEPxEE9baTOx
-X-Proofpoint-ORIG-GUID: 9jAgj8UBvSYcdCwnvDTsEEPxEE9baTOx
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2b715c cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=Fbv_u0WywsHISnJRZfUA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX0MNUKfnOilqO
- wHVJc/A/ikY9Y3LHjajMbbKq4jZ7rauTV6uFv7WImUmBgkJd0quwHlvUvTlyAeMDZK21wLoD/9X
- IqJ/gMMYAYierzOLq+8k60cDp1VHufEF1DFhTBS11+7P2zGau+PCdnCQg8Afvmew2BLVOq7ZYYJ
- 2Hu1W4JqWAY3BEtMIdi1bQxsLBHto9vRwt3JUWkI9h5Yo2Aj4c2XlcvMb4t7OsMnZpnFL2QLU36
- SlAhOAQ08TL7tooKs1JmkXDidxNb5j9sPTCgKgcqOqsstoPq3XxuNesPCaUACTL6+039ySmYxnv
- 2HexyTLpjDM1omtGt7n5DeWPskAZeS/DZNPA2xtprRwkA4eukdD3jELPyfv/ip4wXT3LcWqLdr+
- fA3jQjGne8YToVr1azTejRTQDAFyfPI0+UnHjUgIv5AfeYGAupLByrVOxLU6RuAAuGF4yo/GLj/
- RC9O9N3XWQgl1uxdRiw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230023
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+Slot and bus resets can reset several functions and downstream devices.
+This series blocks IOMMU activity before the physical reset and restores it
+before driver reset_done callbacks.
 
-please pull more s390 updates for 7.5
+The reset path uses referenced scopes and rechecks the topology. It
+restores IOMMU state before PCI config space for each device, then invokes
+driver callbacks only after the entire reset scope has recovered.
 
-The kernel/crash_core.c change went unreviewed by the kdump maintainers.
-It wraps the CMA_DMA_TIMEOUT_SEC define in #ifndef so that s390 can set
-it to 0. I dare to suggest this and the documentation updates are
-trivial changes.
+It also fixes reset object lifetime and lock context handling for IOMMU
+groups, hotplug slots and subordinate buses, and propagates the rescan lock
+context through PowerPC EEH.
 
-Thanks,
-Alexander Gordeev
+Ordinary function reset behavior is unchanged. AER PCI_RESET_NO_RESTORE is
+outside the new IOMMU blocking coverage.
 
-The following changes since commit aee620dc02f186333d9bf7b7f752ed5932a05200:
+Changes in v3:
+- Restore IOMMU state before config space and add a scope-wide callback
+  barrier.
+- Fix slot, hotplug, group and subordinate-bus lock and lifetime handling.
+- Preserve non-ATS and non-IOMMU SR-IOV resets, reject unsafe DMA aliases,
+  handle placeholder slots and keep native probe error priority.
+- Fix the KUnit worker lifetime and add real-group, queued-writer,
+  placeholder and multislot coverage.
+- Split prerequisite changes from the main reset rework.
 
-  Merge branch 'static-call' into features (2026-12-15 21:55:19 +0100)
+Testing:
+- ARM64 non-RT and RT lockdep Image builds and KUnit 15/15 in QEMU.
+- Affected objects built at each commit.
+- PowerPC EEH and PowerNV hotplug objects built with Clang 17.
+- s390 hotplug object built with Kbuild's compile command; s390 VDSO and
+  full Image linking were not tested.
+- no-ATS configuration excludes the tests and builds pci.o cleanly.
+- checkpatch reports no errors.
 
-are available in the Git repository at:
+AI-assisted code analysis and KUnit development were used during this
+rework. The submitter signed all changes.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.5-2
+v2: https://lore.kernel.org/linux-pci/cover.1797906038.git.jiangtianfeng@linux.alibaba.com/
 
-for you to fetch changes up to 49d56bdc3eff83b6810944008e782f343f347b63:
+Jiangtian Feng (9):
+  IOMMU: Add safe group handling for PCI resets
+  PCI: Retain slot and bus references during resets
+  PCI: Serialize hotplug resets and add locked bus wait
+  PCI: host-common: Use locked reset during root-port recovery
+  powerpc/EEH: Propagate rescan lock state through PE resets
+  PCI: Serialize public bridge resets with rescan/remove
+  PCI: Block IOMMU activity during slot and bus resets
+  VFIO: PCI: Retain reset slot references
+  PCI: KUnit: Test IOMMU-aware slot and bus resets
 
-  Merge branch 'cma-crash' into features (2026-12-16 08:28:46 +0100)
+ arch/powerpc/include/asm/eeh.h               |   2 +-
+ arch/powerpc/include/asm/ppc-pci.h           |   1 +
+ arch/powerpc/kernel/eeh.c                    |  46 +-
+ arch/powerpc/kernel/eeh_driver.c             |   2 +-
+ arch/powerpc/platforms/powernv/eeh-powernv.c |  13 +-
+ arch/powerpc/platforms/pseries/eeh_pseries.c |   3 +-
+ drivers/iommu/iommu-priv.h                   |   5 +
+ drivers/iommu/iommu.c                        | 164 +++-
+ drivers/pci/Kconfig                          |  10 +
+ drivers/pci/controller/pci-host-common.c     |   2 +-
+ drivers/pci/hotplug/pci_hotplug_core.c       |   8 +-
+ drivers/pci/hotplug/pciehp.h                 |   3 +-
+ drivers/pci/hotplug/pciehp_hpc.c             |   8 +-
+ drivers/pci/hotplug/pnv_php.c                |  10 +-
+ drivers/pci/hotplug/s390_pci_hpc.c           |   3 +-
+ drivers/pci/pci.c                            | 841 +++++++++++++++---
+ drivers/pci/pci.h                            |   2 +
+ drivers/pci/pci_kunit_group_test.c           | 323 +++++++
+ drivers/pci/pci_kunit_test.c                 | 847 +++++++++++++++++++
+ drivers/vfio/pci/vfio_pci_core.c             |  41 +-
+ include/linux/iommu.h                        |  12 +
+ include/linux/pci.h                          |   3 +
+ include/linux/pci_hotplug.h                  |   5 +-
+ include/linux/vfio_pci_core.h                |   1 +
+ 24 files changed, 2207 insertions(+), 148 deletions(-)
+ create mode 100644 drivers/pci/pci_kunit_group_test.c
+ create mode 100644 drivers/pci/pci_kunit_test.c
 
-----------------------------------------------------------------
-more s390 updates for 7.5 merge window
 
-- Enable the generic crashkernel CMA infrastructure and add support
-  for crashkernel=size,cma to reserve additional crash kernel memory
-  from CMA
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+-- 
+2.47.3
 
-- Pass the crashkernel CMA ranges to the kdump kernel in the
-  previously unused parmarea padding when it is loaded with
-  kexec_file_load()
-
-- Replace the decompressor's single usable memory limit with an
-  array of usable memory ranges, intersected with online memory
-
-- Let the kdump kernel use the crashkernel CMA memory above the
-  crashkernel size as additional memory and exclude it from the
-  dump. The regular crashkernel reservation then only needs to
-  hold the kdump kernel and its initrd
-
-- Skip the generic CMA_DMA_TIMEOUT_SEC wait for pending DMA.
-  On s390 that wait is unnecessary, since all in-flight I/O
-  is terminated before starting the kdump kernel
-
-- Update the kernel CMA documentation to cover s390
-
-----------------------------------------------------------------
-Alexander Gordeev (1):
-      Merge branch 'cma-crash' into features
-
-Mikhail Zaslonko (8):
-      s390/kdump: Enable crashkernel CMA infrastructure
-      s390/kdump: Reserve crashkernel CMA memory
-      s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
-      s390/boot: Allow additional usable memory ranges
-      s390/kdump: Exclude crashkernel CMA memory from vmcore
-      s390/kdump: Use crashkernel CMA memory in the kdump kernel
-      s390/kdump: Skip the crashkernel CMA DMA wait
-      Documentation: kdump: Add s390 to crashkernel CMA
-
- Documentation/admin-guide/kdump/kdump.rst       |  3 ++
- Documentation/admin-guide/kernel-parameters.txt |  2 +-
- arch/s390/Kconfig                               |  1 +
- arch/s390/boot/boot.h                           |  3 +-
- arch/s390/boot/kaslr.c                          |  4 +-
- arch/s390/boot/physmem_info.c                   | 65 ++++++++++++++++++++++---
- arch/s390/boot/startup.c                        | 32 ++++++++++--
- arch/s390/boot/vmem.c                           |  7 +--
- arch/s390/include/asm/crash_reserve.h           | 24 +++++++++
- arch/s390/include/asm/kexec.h                   |  3 ++
- arch/s390/include/asm/physmem_info.h            | 63 ++++++++++++++++++------
- arch/s390/include/asm/setup.h                   | 10 +++-
- arch/s390/kernel/crash_dump.c                   | 52 ++++++++++++++++----
- arch/s390/kernel/machine_kexec_file.c           | 10 ++++
- arch/s390/kernel/setup.c                        | 20 ++++++--
- kernel/crash_core.c                             |  2 +
- 16 files changed, 251 insertions(+), 50 deletions(-)
- create mode 100644 arch/s390/include/asm/crash_reserve.h
