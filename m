@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011851;
-	b=wwIHlgUQ2KkfjlmX5eGTpmmW0AQLIK7t05w0w4OYoUIhBjP9mYq235VEknSDEN9lulYg
-	 ch2dUm/kxs8YNdJgU+WRx5Zt+yWk8+Lzp4wXfgINuNNDR3TadOcSKwQ+7CXeleAr84rA1
-	 jJJpcWwdOeYfggYP7F1hlV0lWX9u2QZR6M5zxCDIeMKHqDVY7+3Uy5WDjKBK3OeCNsGXY
-	 Hv2/+mgvIre7f4nVAoP9vFu6ibPvUZ2GbvsuMJFaSHREUFGL4eThpxT7trONL5u+LcqHV
-	 oB51xaKPn3j8O8d9CPLbsAUwEVxVW6nBWxHznRDeDXu9KJpiUPEsTMkgMxKrKwNv97g==
+	t=1798011857;
+	b=xu1y6rK7RoF0by/a+yYVcSmAclxauLCpA9T86UVnWt9ko/itpvwvoP/klWLuhU+9tLYp
+	 T2ZGdqbqV5g4zvDEx8CmN0jLJq8xasGEt1x+k79SWunjTeEowcgg4J94TF2kFfb2+sUcc
+	 0VRcE/Ft+QuSOeUcND0qUB8KDF0Y8t/K2706yaMdH6zLioYly5zolynERosz5umoQbI5i
+	 kJn4vqt6OrE5iV/1YF6VbhybcP8VPRyRgsOV7LRiRnLKj+P1SiadLFlBkSrKlx5Fk56BC
+	 oNiwezrnd5rXRerW96cenxaNnRxx7FYGLYGhR7voP+erbn+AfTc8f+RzMjmyePRi+tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011857;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3TD2sXKrpXM0Jkw1qZd9yVDVy0vI7y0rFqWTgmdeILs=;
-	b=b2oSV75vmsISECxwyg8vp/D/6fwffIsSl/SQQ2Racyf/3I7avxvjaionw9WsR+Z8REKy
-	 qLFOMWgvIBGlqGTnPZ1kQ7nsW8dfUX69TqpZtMILiIfahiKRez5ino1C4B10ShyQ3TcVn
-	 lZ1sHToCXcqWOghC547VIqbbWbgV5gTKufNPPZSo4OKw1jdg/T4NiiDrU4C7sM/mzXrRl
-	 id1H2C6TXiXCdJYScIOWHQzv7/ld7TNW5P9bp7q0Obxug6uB5qHXpI8z44/EwBKUwQqFZ
-	 yioRXEof7S50ptV8WA6yOo8GMys+OF6Tt8fD/kZL32T1bI6YGzgbqHIbQUQNjDFYRnA==
+	bh=98oG5uZTK0LbSjdkGie/mloG5oqEokb03C4MyjdfKFM=;
+	b=HvLF9TuSi/gInXNnYTMXSR+4MarHEfOxMyNutbEH0EFyvRcs+/QMWr39s+DQUFIppJ7T
+	 92gEEUg4uPvM6zpoMnBktDaACgy+7I3psDi1H4eiQF9EUQhKIDNRe6JvygyRhr51tyHEo
+	 vAoG4yvJzs1kN8UsufdYhGT88FZ2pCmfbkxiWlFD4Ls/dV3RND4o9ogdjiOj1BFQxsqwf
+	 /NshFmnOZkBMzmK8f/q9KWfPrWjIyTSBn8Aj2JZI1EQD7KcSP0c14LDkwnJqaPf1vNU0E
+	 lflnD5hZcQoi7L/pebS49F7qpqlkelCqkZt7VDbbo7TsKeqITGmiB3ZfTxt2to5stjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UkYfJQlm;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OTHT41D0;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E62D606A699;
-	Wed, 23 Dec 2026 07:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E62D606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291F1606A68D;
+	Wed, 23 Dec 2026 07:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291F1606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UkYfJQlm
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OTHT41D0
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011847; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3TD2sXKrpXM0Jkw1qZd9yVDVy0vI7y0rFqWTgmdeILs=;
-	b=UkYfJQlm9zrKxOC7jeUfXsKAN63JxN3nUQ67OmglDGbUMTHoBt9phlJLRxEUYp6DSel1gKj/SCHLsyWr+gGw3ujBDzlHXDE3A5WQovbxLvORR5Ge6m29iXSNWaL3G7OWWsfoAnB1Bjyhk7aruatelmqi9nALauVzwJd3XBKS//Q=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0ne_1798011843;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0ne_1798011843 cluster:ay36)
+	t=1798011851; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=98oG5uZTK0LbSjdkGie/mloG5oqEokb03C4MyjdfKFM=;
+	b=OTHT41D0lkzBeqRKTZq4FcNzRirGznNGfofhLif20is7PDaJJRx6rwoiHEfrrRLhidyxi99SrLNHIWs4I2Z6Im87R4VjSsuxoOfM/Mb0JeJDEvMn/BBsKCrwryL0pvqXKiY6EsTYSIKHfj0YfcAqmBsZgYuz4foVQjbUu5vYzXQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0pY_1798011847;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0pY_1798011847 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:44:04 +0800
+          Wed, 23 Dec 2026 15:44:09 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -80,9 +80,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 7/9] PCI: Block IOMMU activity during slot and bus resets
-Date: Wed, 23 Dec 2026 15:43:33 +0800
-Message-ID: <20261223074336.1022834-8-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+Date: Wed, 23 Dec 2026 15:43:35 +0800
+Message-ID: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -97,782 +97,1412 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Slot and bus resets can affect several functions and all devices behind
-a bridge. Capture a referenced reset scope, lock and recheck the
-topology, and prepare IOMMU blocking in forward order before the
-physical reset.
+Add direct production-path coverage for reset scope and probe behavior,
+IOMMU restore ordering, real shared groups and DMA aliases, SR-IOV and
+virtual buses, placeholder slots, hotplug worker lifetime, and multislot
+fallback.
 
-Restore each device with IOMMU done followed by config restoration, then
-invoke driver reset_done only after the entire scope is recovered. Keep
-non-ATS and non-IOMMU SR-IOV paths working, handle placeholder slots as
-the full bus, and reject unsafe DMA-alias topologies.
-
-Share the same applicability checks between probing and execution while
-preserving the native -ENOTTY priority and ordinary function reset
-semantics.
+Include a queued-writer test for the locked secondary-bus wait so it
+cannot regress into recursive pci_bus_sem acquisition. The real-group
+fixtures exercise actual recovery counters and group-handle replacement
+rather than only modeling their results.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/pci/pci.c | 492 ++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 433 insertions(+), 59 deletions(-)
+ drivers/iommu/iommu-priv.h         |   5 +
+ drivers/iommu/iommu.c              |  24 +
+ drivers/pci/Kconfig                |  10 +
+ drivers/pci/pci.c                  |  38 ++
+ drivers/pci/pci_kunit_group_test.c | 323 +++++++++++
+ drivers/pci/pci_kunit_test.c       | 847 +++++++++++++++++++++++++++++
+ 6 files changed, 1247 insertions(+)
+ create mode 100644 drivers/pci/pci_kunit_group_test.c
+ create mode 100644 drivers/pci/pci_kunit_test.c
 
+diff --git a/drivers/iommu/iommu-priv.h b/drivers/iommu/iommu-priv.h
+index 81c5b5ce67ec..739171266ecc 100644
+--- a/drivers/iommu/iommu-priv.h
++++ b/drivers/iommu/iommu-priv.h
+@@ -56,6 +56,11 @@ int iommu_replace_group_handle(struct iommu_group *group,
+ 			       struct iommu_domain *new_domain,
+ 			       struct iommu_attach_handle *handle);
+ 
++#ifdef CONFIG_PCI_KUNIT_TEST
++int pci_reset_test_setup_default_domain(struct iommu_group *group);
++void pci_reset_test_group_cleanup(struct iommu_group *group);
++#endif
++
+ #if IS_ENABLED(CONFIG_IOMMUFD_DRIVER_CORE) && IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
+ int iommufd_sw_msi(struct iommu_domain *domain, struct msi_desc *desc,
+ 		   phys_addr_t msi_addr);
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index 1c3cb3691864..a77c6112dee9 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -35,6 +35,7 @@
+ #include <linux/msi.h>
+ #include <uapi/linux/iommufd.h>
+ #include <linux/generic_pt/iommu.h>
++#include <kunit/static_stub.h>
+ 
+ #include "dma-iommu.h"
+ #include "iommu-priv.h"
+@@ -4125,6 +4126,27 @@ int iommu_replace_group_handle(struct iommu_group *group,
+ }
+ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
+ 
++#ifdef CONFIG_PCI_KUNIT_TEST
++int pci_reset_test_setup_default_domain(struct iommu_group *group)
++{
++	guard(mutex)(&group->mutex);
++	return iommu_setup_default_domain(group, IOMMU_DOMAIN_IDENTITY);
++}
++
++void pci_reset_test_group_cleanup(struct iommu_group *group)
++{
++	guard(mutex)(&group->mutex);
++	if (group->default_domain) {
++		iommu_domain_free(group->default_domain);
++		group->default_domain = NULL;
++	}
++	if (group->blocking_domain) {
++		iommu_domain_free(group->blocking_domain);
++		group->blocking_domain = NULL;
++	}
++	group->domain = NULL;
++}
++#endif
+ 
+ static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev);
+ 
+@@ -4160,6 +4182,7 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 	void *entry;
+ 	int ret;
+ 
++	KUNIT_STATIC_STUB_REDIRECT(pci_dev_reset_iommu_prepare, pdev);
+ 
+ 	if (!pci_dev_reset_iommu_required(pdev))
+ 		return 0;
+@@ -4361,6 +4384,7 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 	unsigned long pasid;
+ 	void *entry;
+ 
++	KUNIT_STATIC_STUB_REDIRECT(pci_dev_reset_iommu_done, pdev);
+ 
+ 	if (!pci_dev_reset_iommu_required(pdev))
+ 		return;
+diff --git a/drivers/pci/Kconfig b/drivers/pci/Kconfig
+index 0c7408509ba2..496687ee1364 100644
+--- a/drivers/pci/Kconfig
++++ b/drivers/pci/Kconfig
+@@ -271,6 +271,16 @@ config VGA_ARB_MAX_GPUS
+ 	  Reserves space in the kernel to maintain resource locking for
+ 	  multiple GPUS.  The overhead for each GPU is very small.
+ 
++config PCI_KUNIT_TEST
++	bool "PCI core KUnit tests" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y && IOMMU_API && PCI_ATS
++	default KUNIT_ALL_TESTS
++	help
++	  Build unit tests for PCI core reset handling. The tests cover IOMMU
++	  preparation and cleanup for slot and bus resets, including error
++	  unwinding and subordinate buses. The tests run during boot when enabled.
++	  Say N unless developing the PCI core.
++
+ source "drivers/pci/hotplug/Kconfig"
+ source "drivers/pci/controller/Kconfig"
+ source "drivers/pci/endpoint/Kconfig"
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index a1119444239d..a32623b2f78a 100644
+index 5738e76d7035..b0b9b4eb63f7 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -1883,6 +1883,7 @@ static void pci_restore_config_space(struct pci_dev *pdev)
+@@ -35,6 +35,7 @@
+ #include <linux/aer.h>
+ #include <linux/bitfield.h>
+ #include <linux/suspend.h>
++#include <kunit/static_stub.h>
+ #include "pci.h"
+ 
+ DEFINE_MUTEX(pci_slot_mutex);
+@@ -1884,6 +1885,7 @@ static void pci_restore_config_space(struct pci_dev *pdev)
   */
  void pci_restore_state(struct pci_dev *dev)
  {
-+
++	KUNIT_STATIC_STUB_REDIRECT(pci_restore_state, dev);
+ 
  	pci_restore_pcie_state(dev);
  	pci_restore_pasid_state(dev);
- 	pci_restore_pri_state(dev);
-@@ -4811,6 +4812,7 @@ static int __pci_bridge_wait_for_secondary_bus(struct pci_dev *dev,
+@@ -4813,6 +4815,8 @@ static int __pci_bridge_wait_for_secondary_bus(struct pci_dev *dev,
  	struct pci_dev *child __free(pci_dev_put) = NULL;
  	int delay;
  
-+
++	KUNIT_STATIC_STUB_REDIRECT(pci_bridge_wait_for_secondary_bus, dev,
++				   reset_type);
+ 
  	if (pci_dev_is_disconnected(dev))
  		return 0;
- 
-@@ -4967,6 +4969,7 @@ void __weak pcibios_reset_secondary_bus(struct pci_dev *dev)
+@@ -4970,6 +4974,7 @@ void __weak pcibios_reset_secondary_bus(struct pci_dev *dev)
   */
  int pci_bridge_secondary_bus_reset(struct pci_dev *dev)
  {
-+
++	KUNIT_STATIC_STUB_REDIRECT(pci_bridge_secondary_bus_reset, dev);
+ 
  	if (!dev->block_cfg_access)
  		pci_warn_once(dev, "unlocked secondary bus reset via: %pS\n",
- 			      __builtin_return_address(0));
-@@ -5208,7 +5211,7 @@ void pci_dev_unlock(struct pci_dev *dev)
- }
- EXPORT_SYMBOL_GPL(pci_dev_unlock);
+@@ -4982,6 +4987,7 @@ EXPORT_SYMBOL_GPL(pci_bridge_secondary_bus_reset);
  
--static void pci_dev_save_and_disable(struct pci_dev *dev)
-+static void pci_dev_reset_prepare(struct pci_dev *dev)
+ int pci_bridge_secondary_bus_reset_locked(struct pci_dev *dev)
  {
- 	const struct pci_error_handlers *err_handler =
- 			dev->driver ? dev->driver->err_handler : NULL;
-@@ -5223,6 +5226,12 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
- 		err_handler->reset_prepare(dev);
- 	else if (dev->driver)
- 		pci_warn(dev, "resetting");
-+}
-+
-+static void pci_dev_save_and_disable_config(struct pci_dev *dev)
-+{
-+
-+	device_lock_assert(&dev->dev);
++	KUNIT_STATIC_STUB_REDIRECT(pci_bridge_secondary_bus_reset_locked, dev);
  
- 	/*
- 	 * Wake-up device prior to save.  PM registers default to D0 after
-@@ -5245,12 +5254,24 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
- 	pci_write_config_word(dev, PCI_COMMAND, PCI_COMMAND_INTX_DISABLE);
+ 	lockdep_assert_held(&pci_bus_sem);
+ 	if (!dev->block_cfg_access)
+@@ -5231,6 +5237,7 @@ static void pci_dev_reset_prepare(struct pci_dev *dev)
+ 
+ static void pci_dev_save_and_disable_config(struct pci_dev *dev)
+ {
++	KUNIT_STATIC_STUB_REDIRECT(pci_dev_save_and_disable_config, dev);
+ 
+ 	device_lock_assert(&dev->dev);
+ 
+@@ -5257,6 +5264,7 @@ static void pci_dev_save_and_disable_config(struct pci_dev *dev)
+ 
+ static void pci_dev_save_and_disable(struct pci_dev *dev)
+ {
++	KUNIT_STATIC_STUB_REDIRECT(pci_dev_save_and_disable, dev);
+ 
+ 	pci_dev_reset_prepare(dev);
+ 	pci_dev_save_and_disable_config(dev);
+@@ -5707,6 +5715,18 @@ static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *last,
+ 	}
  }
  
--static void pci_dev_restore(struct pci_dev *dev)
-+static void pci_dev_save_and_disable(struct pci_dev *dev)
- {
--	const struct pci_error_handlers *err_handler =
--			dev->driver ? dev->driver->err_handler : NULL;
- 
-+	pci_dev_reset_prepare(dev);
-+	pci_dev_save_and_disable_config(dev);
-+}
-+
-+static void pci_dev_restore(struct pci_dev *dev, bool do_iommu)
++#ifdef CONFIG_PCI_KUNIT_TEST
++static void pci_bus_restore_done_locked(struct pci_bus *bus)
 +{
-+	if (do_iommu)
-+		pci_dev_reset_iommu_done(dev);
- 	pci_restore_state(dev);
-+}
++	struct pci_dev *dev;
 +
-+static void pci_dev_reset_done(struct pci_dev *dev)
-+{
-+	const struct pci_error_handlers *err_handler =
-+			dev->driver ? dev->driver->err_handler : NULL;
- 
- 	/*
- 	 * dev->driver->err_handler->reset_done() is protected against
-@@ -5402,7 +5423,8 @@ int pci_reset_function(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 	pci_dev_unlock(dev);
- 
- 	if (bridge)
-@@ -5444,7 +5466,8 @@ int pci_reset_function_locked(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 
- 	return rc;
- }
-@@ -5468,7 +5491,8 @@ int pci_try_reset_function(struct pci_dev *dev)
- 
- 	pci_dev_save_and_disable(dev);
- 	rc = __pci_reset_function_locked(dev);
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 	pci_dev_unlock(dev);
- 
- 	return rc;
-@@ -5497,21 +5521,33 @@ static void pci_bus_lock(struct pci_bus *bus);
- static void pci_bus_unlock(struct pci_bus *bus);
- static int pci_bus_trylock(struct pci_bus *bus);
- 
-+static bool pci_dev_in_reset_slot(const struct pci_dev *dev,
-+				  const struct pci_slot *slot)
-+{
-+	if (!slot || slot->number == PCI_SLOT_PLACEHOLDER)
-+		return true;
-+	return dev->slot && dev->slot == slot;
-+}
-+
- /* Lock devices from the top of the tree down */
- static void __pci_bus_lock(struct pci_bus *bus, struct pci_slot *slot)
- {
- 	struct pci_dev *dev, *bridge = bus->self;
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_lock(bridge);
-+		pci_dev_get(bridge);
++	list_for_each_entry(dev, &bus->devices, bus_list) {
++		pci_dev_reset_done(dev);
++		if (dev->subordinate)
++			pci_bus_restore_done_locked(dev->subordinate);
 +	}
++}
++#endif /* CONFIG_PCI_KUNIT_TEST */
  
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_lock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_lock(dev);
-+			pci_dev_get(dev);
-+		}
- 	}
- }
- 
-@@ -5521,16 +5557,20 @@ static void __pci_bus_unlock(struct pci_bus *bus, struct pci_slot *slot)
- 	struct pci_dev *dev, *bridge = bus->self;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_unlock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_unlock(dev);
-+			pci_dev_put(dev);
-+		}
- 	}
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_unlock(bridge);
-+		pci_dev_put(bridge);
-+	}
- }
- 
- /* Return 1 on successful lock, 0 on contention */
-@@ -5540,30 +5580,38 @@ static int __pci_bus_trylock(struct pci_bus *bus, struct pci_slot *slot)
- 
- 	if (bridge && !pci_dev_trylock(bridge))
- 		return 0;
-+	if (bridge)
-+		pci_dev_get(bridge);
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate) {
- 			if (!pci_bus_trylock(dev->subordinate))
- 				goto unlock;
- 		} else if (!pci_dev_trylock(dev))
- 			goto unlock;
-+		else
-+			pci_dev_get(dev);
- 	}
- 	return 1;
- 
- unlock:
- 	list_for_each_entry_continue_reverse(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_unlock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_unlock(dev);
-+			pci_dev_put(dev);
-+		}
- 	}
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_unlock(bridge);
-+		pci_dev_put(bridge);
-+	}
- 	return 0;
- }
- 
-@@ -5594,7 +5642,7 @@ static bool pci_slot_resettable(struct pci_slot *slot)
- 		return false;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
- 		    (dev->subordinate && !pci_bus_resettable(dev->subordinate)))
-@@ -5631,7 +5679,7 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		pci_dev_save_and_disable(dev);
-+		pci_dev_save_and_disable_config(dev);
- 		if (dev->subordinate)
- 			pci_bus_save_and_disable_locked(dev->subordinate);
- 	}
-@@ -5642,19 +5690,23 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_bus_restore_locked(struct pci_bus *bus)
-+static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *last,
-+				   bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
--			pci_bridge_wait_for_secondary_bus(dev, "bus reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bridge_wait_for_secondary_bus_locked(dev, "bus reset");
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
- 	}
- }
- 
-+
  /*
   * Save and disable devices from the top of the tree down while holding
-  * the @dev mutex lock for the entire tree.
-@@ -5664,9 +5716,9 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
--		pci_dev_save_and_disable(dev);
-+		pci_dev_save_and_disable_config(dev);
- 		if (dev->subordinate)
- 			pci_bus_save_and_disable_locked(dev->subordinate);
- 	}
-@@ -5677,21 +5729,85 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_slot_restore_locked(struct pci_slot *slot)
-+static void pci_slot_restore_locked(struct pci_slot *slot,
-+				    struct pci_dev *last, bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
--			pci_bridge_wait_for_secondary_bus(dev, "slot reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bridge_wait_for_secondary_bus_locked(dev, "slot reset");
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
+@@ -5748,6 +5768,20 @@ static void pci_slot_restore_locked(struct pci_slot *slot,
  	}
  }
  
-+
-+static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
-+					  struct pci_slot *slot)
-+{
-+	struct pci_bus *child;
-+	struct pci_dev *dev;
-+
-+	lockdep_assert_held(&pci_bus_sem);
-+	list_for_each_entry(child, &bus->children, node) {
-+		if (child->self)
-+			continue;
-+		list_for_each_entry(dev, &child->devices, bus_list) {
-+			if (!pci_dev_in_reset_slot(pci_physfn(dev), slot))
-+				continue;
-+			pci_dev_get(dev);
-+			if (pci_dev_reset_iommu_required(dev)) {
-+				pci_dev_put(dev);
-+				return false;
-+			}
-+			pci_dev_put(dev);
-+		}
-+	}
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (!pci_dev_in_reset_slot(dev, slot))
-+			continue;
-+		if (pci_dev_reset_iommu_required(dev) &&
-+		    (dev->is_virtfn || pci_num_vf(dev) ||
-+		     pci_dev_reset_iommu_alias_unsupported(dev)))
-+			return false;
-+		if (dev->subordinate &&
-+		    !pci_bus_reset_iommu_supported(dev->subordinate, NULL))
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
-+				       struct pci_slot *slot,
-+				       struct pci_dev **last)
++#ifdef CONFIG_PCI_KUNIT_TEST
++static void pci_slot_restore_done_locked(struct pci_slot *slot)
 +{
 +	struct pci_dev *dev;
-+	int rc;
 +
-+	lockdep_assert_held(&pci_bus_sem);
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
++	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
 +		if (!pci_dev_in_reset_slot(dev, slot))
 +			continue;
-+		rc = pci_dev_reset_iommu_prepare(dev);
-+		if (rc)
-+			return rc;
-+		*last = dev;
-+		if (dev->subordinate) {
-+			rc = pci_bus_reset_iommu_prepare(dev->subordinate,
-+							 NULL, last);
-+			if (rc)
-+				return rc;
-+		}
++		pci_dev_reset_done(dev);
++		if (dev->subordinate)
++			pci_bus_restore_done_locked(dev->subordinate);
 +	}
-+	return 0;
 +}
-+
- static int pci_slot_reset(struct pci_slot *slot, bool probe)
- {
- 	struct hotplug_slot *hotplug;
-@@ -5738,6 +5854,12 @@ int pci_probe_reset_slot(struct pci_slot *slot)
- 		kobject_get(&slot->kobj);
- 	mutex_unlock(&pci_slot_mutex);
- 	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (!rc) {
-+		down_read(&pci_bus_sem);
-+		if (!pci_bus_reset_iommu_supported(slot->bus, slot))
-+			rc = -EOPNOTSUPP;
-+		up_read(&pci_bus_sem);
-+	}
- 	if (slot) {
- 		mutex_lock(&pci_slot_mutex);
- 		kobject_put(&slot->kobj);
-@@ -5747,7 +5869,6 @@ int pci_probe_reset_slot(struct pci_slot *slot)
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
++#endif /* CONFIG_PCI_KUNIT_TEST */
  
--
- int pci_probe_reset_dev(struct pci_dev *pdev)
- {
- 	struct pci_slot *slot;
-@@ -5768,7 +5889,6 @@ int pci_probe_reset_dev(struct pci_dev *pdev)
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_dev);
- 
--
- int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
- {
- 	struct pci_slot *slot;
-@@ -5792,7 +5912,212 @@ int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
- 	*slotp = slot;
+ static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
+ 					  struct pci_slot *slot)
+@@ -7551,3 +7585,7 @@ static int __init pci_realloc_setup_params(void)
  	return 0;
  }
--EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);
+ pure_initcall(pci_realloc_setup_params);
 +
-+struct pci_reset_scope {
-+	struct pci_dev **devices;
-+	struct pci_bus **buses;
-+	struct pci_bus *root;
-+	unsigned int nr_devices;
-+	unsigned int nr_buses;
++#ifdef CONFIG_PCI_KUNIT_TEST
++#include "pci_kunit_test.c"
++#endif
+diff --git a/drivers/pci/pci_kunit_group_test.c b/drivers/pci/pci_kunit_group_test.c
+new file mode 100644
+index 000000000000..a1232ad1811a
+--- /dev/null
++++ b/drivers/pci/pci_kunit_group_test.c
+@@ -0,0 +1,323 @@
++// SPDX-License-Identifier: GPL-2.0
++#include "../iommu/iommu-priv.h"
++
++struct reset_test_real_group {
++	struct pci_bus bus;
++	struct pci_dev dev[2];
++	struct pci_dev upstream;
++	struct pci_driver driver;
++	struct pci_error_handlers err_handler;
++	struct dev_iommu dev_iommu[2];
++	struct iommu_device iommu_dev;
++	struct iommu_ops iommu_ops;
++	struct iommu_domain_ops domain_ops;
++	struct iommu_domain default_domain;
++	struct iommu_domain blocking;
++	struct iommu_domain replacement[5];
++	struct iommu_attach_handle handles[5];
++	struct iommu_group *group;
++	bool initialized[2];
++	bool registered[2];
++	bool bus_initialized;
++	bool upstream_initialized;
++	unsigned int nr_callbacks;
++	unsigned int physical_resets;
++	int callback_rc[5];
 +};
 +
-+static unsigned int pci_reset_scope_count(struct pci_bus *bus,
-+					  struct pci_slot *slot)
++static struct reset_test_real_group *reset_test_current_real_group(struct kunit *test)
 +{
-+	struct pci_dev *dev;
-+	unsigned int count = 1;
++	struct reset_test_fixture *fx = test->priv;
 +
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot))
-+			count++;
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate)
-+			count += pci_reset_scope_count(dev->subordinate, NULL);
-+	}
-+	return count;
++	return fx->real_group;
 +}
 +
-+static void pci_reset_scope_fill(struct pci_reset_scope *scope,
-+				 struct pci_bus *bus, struct pci_slot *slot)
++static void reset_test_device_release(struct device *dev)
 +{
-+	struct pci_dev *dev;
-+
-+	scope->buses[scope->nr_buses++] = pci_bus_get(bus);
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot))
-+			scope->devices[scope->nr_devices++] = dev;
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate)
-+			pci_reset_scope_fill(scope, dev->subordinate, NULL);
-+	}
 +}
 +
-+static int pci_reset_scope_capture(struct pci_reset_scope *scope,
-+				   struct pci_bus *bus, struct pci_slot *slot)
++static int reset_test_attach_dev(struct iommu_domain *domain,
++				 struct device *dev, struct iommu_domain *old)
 +{
-+	unsigned int count = pci_reset_scope_count(bus, slot);
-+
-+	scope->root = bus;
-+	scope->devices = kcalloc(count, sizeof(*scope->devices), GFP_KERNEL);
-+	scope->buses = kcalloc(count, sizeof(*scope->buses), GFP_KERNEL);
-+	if (!scope->devices || !scope->buses)
-+		return -ENOMEM;
-+	pci_reset_scope_fill(scope, bus, slot);
 +	return 0;
 +}
 +
-+static bool pci_reset_scope_matches(const struct pci_reset_scope *scope,
-+				    const struct pci_bus *bus,
-+				    const struct pci_slot *slot,
-+				    unsigned int *bus_idx, unsigned int *dev_idx)
++static void reset_test_real_group_done(struct pci_dev *pdev)
 +{
-+	const struct pci_dev *dev;
++	struct reset_test_real_group *rg =
++		reset_test_current_real_group(kunit_get_current_test());
++	unsigned int idx = rg->nr_callbacks;
 +
-+	if (*bus_idx >= scope->nr_buses ||
-+	    scope->buses[(*bus_idx)++] != bus)
-+		return false;
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot)) {
-+			if (*dev_idx >= scope->nr_devices ||
-+			    scope->devices[(*dev_idx)++] != dev)
-+				return false;
-+		}
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate &&
-+		    !pci_reset_scope_matches(scope, dev->subordinate, NULL,
-+					     bus_idx, dev_idx))
-+			return false;
++	if (idx >= ARRAY_SIZE(rg->callback_rc)) {
++		rg->nr_callbacks++;
++		return;
 +	}
-+	return true;
++	rg->callback_rc[idx] = iommu_replace_group_handle(
++		rg->group, &rg->replacement[idx], &rg->handles[idx]);
++	rg->nr_callbacks++;
 +}
 +
-+static bool pci_reset_scope_matches_top(const struct pci_reset_scope *scope,
-+					const struct pci_bus *bus,
-+					const struct pci_slot *slot)
++static void reset_test_real_group_restore(struct pci_dev *pdev)
 +{
-+	unsigned int bus_idx = 0, dev_idx = 0;
-+
-+	return pci_reset_scope_matches(scope, bus, slot, &bus_idx, &dev_idx) &&
-+	       bus_idx == scope->nr_buses && dev_idx == scope->nr_devices;
 +}
 +
-+static void pci_reset_scope_driver_prepare(const struct pci_reset_scope *scope)
++static void reset_test_real_group_save(struct pci_dev *pdev)
 +{
-+	unsigned int i;
-+
-+	for (i = 0; i < scope->nr_devices; i++)
-+		pci_dev_reset_prepare(scope->devices[i]);
++	device_lock_assert(&pdev->dev);
 +}
 +
-+static void pci_reset_scope_done(const struct pci_reset_scope *scope)
++static int reset_test_real_group_bus_reset(struct pci_dev *pdev)
 +{
-+	unsigned int i;
++	struct reset_test_real_group *rg =
++		reset_test_current_real_group(kunit_get_current_test());
 +
-+	for (i = 0; i < scope->nr_devices; i++)
-+		pci_dev_reset_done(scope->devices[i]);
++	rg->physical_resets++;
++	return 0;
 +}
 +
-+static void pci_reset_scope_unlock(const struct pci_reset_scope *scope)
++static void reset_test_real_group_exit(struct kunit *test)
 +{
-+	unsigned int i = scope->nr_devices;
++	struct reset_test_fixture *fx = test->priv;
++	struct reset_test_real_group *rg = fx->real_group;
++	struct iommu_domain *domain;
++	int i;
 +
-+	while (i--) {
-+		pci_dev_unlock(scope->devices[i]);
-+		pci_dev_put(scope->devices[i]);
++	if (rg->group && rg->dev[0].dev.iommu_group) {
++		domain = iommu_get_domain_for_dev(&rg->dev[0].dev);
++		if (domain)
++			iommu_detach_group_handle(domain, rg->group);
 +	}
-+	if (scope->root->self) {
-+		pci_dev_unlock(scope->root->self);
-+		pci_dev_put(scope->root->self);
++	for (i = 0; i < ARRAY_SIZE(rg->dev); i++) {
++		/* The fixture owns dev_iommu and must not enter core deinit. */
++		rg->dev_iommu[i].iommu_dev = NULL;
++		rg->dev[i].dev.iommu = NULL;
++		if (rg->dev[i].dev.iommu_group)
++			iommu_group_remove_device(&rg->dev[i].dev);
++		if (rg->registered[i])
++			device_del(&rg->dev[i].dev);
++		if (rg->initialized[i])
++			put_device(&rg->dev[i].dev);
 +	}
++	if (rg->group) {
++		pci_reset_test_group_cleanup(rg->group);
++		iommu_group_put(rg->group);
++	}
++	if (rg->upstream_initialized)
++		put_device(&rg->upstream.dev);
++	if (rg->bus_initialized)
++		put_device(&rg->bus.dev);
++	fx->real_group = NULL;
 +}
 +
-+static void pci_reset_scope_free(struct pci_reset_scope *scope)
++static int reset_test_real_group_init(struct kunit *test)
 +{
-+	unsigned int i;
++	struct reset_test_fixture *fx = test->priv;
++	struct reset_test_real_group *rg;
++	int i, ret;
 +
-+	for (i = 0; i < scope->nr_buses; i++)
-+		pci_bus_put(scope->buses[i]);
-+	kfree(scope->devices);
-+	kfree(scope->buses);
-+	memset(scope, 0, sizeof(*scope));
++	rg = kunit_kzalloc(test, sizeof(*rg), GFP_KERNEL);
++	if (!rg)
++		return -ENOMEM;
++	fx->real_group = rg;
++	rg->group = iommu_group_alloc();
++	if (IS_ERR(rg->group)) {
++		ret = PTR_ERR(rg->group);
++		rg->group = NULL;
++		return ret;
++	}
++	device_initialize(&rg->bus.dev);
++	rg->bus.dev.release = reset_test_device_release;
++	rg->bus_initialized = true;
++	device_initialize(&rg->upstream.dev);
++	rg->upstream.dev.release = reset_test_device_release;
++	rg->upstream_initialized = true;
++	rg->iommu_dev.ops = &rg->iommu_ops;
++	rg->iommu_ops.default_domain = &rg->default_domain;
++	rg->iommu_ops.blocked_domain = &rg->blocking;
++	rg->domain_ops.attach_dev = reset_test_attach_dev;
++	rg->default_domain.type = IOMMU_DOMAIN_IDENTITY;
++	rg->default_domain.ops = &rg->domain_ops;
++	rg->blocking.ops = &rg->domain_ops;
++	for (i = 0; i < ARRAY_SIZE(rg->replacement); i++)
++		rg->replacement[i].ops = &rg->domain_ops;
++	rg->err_handler.reset_done = reset_test_real_group_done;
++	rg->driver.err_handler = &rg->err_handler;
++	INIT_LIST_HEAD(&rg->bus.devices);
++	INIT_LIST_HEAD(&rg->bus.children);
++	rg->upstream.subordinate = &rg->bus;
++	rg->bus.self = &rg->upstream;
++	rg->bus.number = 1;
++
++	for (i = 0; i < ARRAY_SIZE(rg->dev); i++) {
++		struct pci_dev *pdev = &rg->dev[i];
++
++		pdev->devfn = i;
++		pdev->ats_cap = 1;
++		pdev->driver = &rg->driver;
++		rg->dev_iommu[i].iommu_dev = &rg->iommu_dev;
++		mutex_init(&rg->dev_iommu[i].lock);
++		pdev->dev.iommu = &rg->dev_iommu[i];
++		device_initialize(&pdev->dev);
++		rg->initialized[i] = true;
++		pdev->dev.release = reset_test_device_release;
++		ret = dev_set_name(&pdev->dev, "reset-iommu-%d", i);
++		if (ret)
++			goto err;
++		ret = device_add(&pdev->dev);
++		if (ret)
++			goto err;
++		rg->registered[i] = true;
++		pdev->dev.bus = &pci_bus_type;
++		pdev->bus = &rg->bus;
++		ret = iommu_group_add_device(rg->group, &pdev->dev);
++		if (ret)
++			goto err;
++		list_add_tail(&pdev->bus_list, &rg->bus.devices);
++	}
++	ret = pci_reset_test_setup_default_domain(rg->group);
++	if (ret)
++		goto err;
++	return 0;
++err:
++	reset_test_real_group_exit(test);
++	return ret;
 +}
 +
-+static int pci_try_reset_slot_locked(struct pci_slot *slot)
++static void reset_test_real_shared_group(struct kunit *test)
 +{
-+	struct pci_reset_scope scope = {};
-+	struct hotplug_slot *hotplug;
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
++	static const int expected_rc[] = { -EBUSY, 0, 0, 0, 0 };
++	struct reset_test_real_group *rg;
++	struct pci_dev *last;
++	bool do_iommu = true;
++	int i, ret;
++
++	ret = reset_test_real_group_init(test);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	rg = reset_test_current_real_group(test);
++	KUNIT_EXPECT_EQ(test, pci_dev_reset_iommu_prepare(&rg->dev[0]), 0);
++	KUNIT_EXPECT_EQ(test, pci_dev_reset_iommu_prepare(&rg->dev[1]), 0);
++
++	pci_dev_reset_iommu_done(&rg->dev[0]);
++	pci_dev_reset_done(&rg->dev[0]);
++	pci_dev_reset_iommu_done(&rg->dev[1]);
++	pci_dev_reset_done(&rg->dev[1]);
++	pci_dev_reset_done(&rg->dev[0]);
++	KUNIT_EXPECT_EQ(test, rg->nr_callbacks, 3);
++
++	KUNIT_EXPECT_EQ(test, pci_dev_reset_iommu_prepare(&rg->dev[0]), 0);
++	KUNIT_EXPECT_EQ(test, pci_dev_reset_iommu_prepare(&rg->dev[1]), 0);
++	device_lock(&rg->dev[0].dev);
++	device_lock(&rg->dev[1].dev);
++	down_read(&pci_bus_sem);
++	kunit_activate_static_stub(test, pci_restore_state,
++				   reset_test_real_group_restore);
++	last = &rg->dev[1];
++	pci_bus_restore_locked(&rg->bus, last, &do_iommu);
++	pci_bus_restore_done_locked(&rg->bus);
++	kunit_deactivate_static_stub(test, pci_restore_state);
++	up_read(&pci_bus_sem);
++	device_unlock(&rg->dev[1].dev);
++	device_unlock(&rg->dev[0].dev);
++
++	KUNIT_EXPECT_EQ(test, rg->nr_callbacks, ARRAY_SIZE(expected_rc));
++	for (i = 0; i < ARRAY_SIZE(expected_rc); i++)
++		KUNIT_EXPECT_EQ(test, rg->callback_rc[i], expected_rc[i]);
++	reset_test_real_group_exit(test);
++}
++
++static void reset_test_real_dma_alias_rejected(struct kunit *test)
++{
++	struct reset_test_real_group *rg;
 +	int rc;
 +
-+	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (rc)
-+		return rc;
++	KUNIT_ASSERT_EQ(test, reset_test_real_group_init(test), 0);
++	rg = reset_test_current_real_group(test);
++	kunit_activate_static_stub(test, pci_dev_save_and_disable,
++				   reset_test_real_group_save);
++	kunit_activate_static_stub(test, pci_dev_save_and_disable_config,
++				   reset_test_real_group_save);
++	kunit_activate_static_stub(test, pci_restore_state,
++				   reset_test_real_group_restore);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset,
++				   reset_test_real_group_bus_reset);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset_locked,
++				   reset_test_real_group_bus_reset);
++	rc = pci_try_reset_bus(&rg->bus);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, rg->physical_resets, 1);
++	rg->physical_resets = 0;
 +
-+	down_read(&pci_bus_sem);
-+	if (!pci_slot_trylock(slot)) {
-+		up_read(&pci_bus_sem);
-+		return -EAGAIN;
-+	}
-+	if (!pci_bus_reset_iommu_supported(slot->bus, slot)) {
-+		pci_slot_unlock(slot);
-+		up_read(&pci_bus_sem);
-+		return -EOPNOTSUPP;
-+	}
-+	rc = pci_reset_scope_capture(&scope, slot->bus, slot);
-+	if (rc) {
-+		pci_slot_unlock(slot);
-+		up_read(&pci_bus_sem);
-+		pci_reset_scope_free(&scope);
-+		return rc;
-+	}
-+	up_read(&pci_bus_sem);
++	rg->dev[0].dma_alias_mask = kunit_kzalloc(
++		test, BITS_TO_LONGS(MAX_NR_DEVFNS) * sizeof(unsigned long),
++		GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, rg->dev[0].dma_alias_mask);
++	set_bit(1, rg->dev[0].dma_alias_mask);
++	rg->dev[0].ats_cap = 0;
++	KUNIT_EXPECT_FALSE(test,
++		pci_dev_reset_iommu_alias_unsupported(&rg->dev[0]));
++	rg->dev[0].ats_cap = 1;
++	rg->dev[1].ats_cap = 0;
++	KUNIT_EXPECT_FALSE(test,
++		pci_dev_reset_iommu_alias_unsupported(&rg->dev[0]));
++	rg->dev[1].ats_cap = 1;
++	KUNIT_EXPECT_TRUE(test,
++		pci_dev_reset_iommu_alias_unsupported(&rg->dev[0]));
 +
-+	pci_reset_scope_driver_prepare(&scope);
-+
-+	hotplug = pci_hotplug_reset_acquire(slot);
-+	if (!hotplug) {
-+		rc = -ENOTTY;
-+		goto out_recheck;
-+	}
-+	rc = -EAGAIN;
-+	if (!down_read_trylock(&pci_bus_sem))
-+		goto out_release;
-+	if (!pci_bus_reset_iommu_supported(slot->bus, slot)) {
-+		up_read(&pci_bus_sem);
-+		rc = -EOPNOTSUPP;
-+		goto out_release;
-+	}
-+	if (!pci_reset_scope_matches_top(&scope, slot->bus, slot)) {
-+		up_read(&pci_bus_sem);
-+		rc = -EAGAIN;
-+		goto out_release;
-+	}
-+
-+	pci_slot_save_and_disable_locked(slot);
-+	rc = pci_bus_reset_iommu_prepare(slot->bus, slot, &last);
-+	do_iommu = last;
-+	if (!rc) {
-+		might_sleep();
-+		rc = pci_reset_hotplug_slot_locked(hotplug, PCI_RESET_DO_RESET,
-+						   true);
-+	}
-+	pci_slot_restore_locked(slot, last, &do_iommu);
-+	up_read(&pci_bus_sem);
-+	pci_hotplug_reset_release(hotplug);
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
-+
-+out_release:
-+	pci_hotplug_reset_release(hotplug);
-+out_recheck:
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
++	rc = pci_try_reset_bus(&rg->bus);
++	KUNIT_EXPECT_EQ(test, rc, -EOPNOTSUPP);
++	KUNIT_EXPECT_EQ(test, rg->physical_resets, 0);
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable);
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable_config);
++	kunit_deactivate_static_stub(test, pci_restore_state);
++	kunit_deactivate_static_stub(test, pci_bridge_secondary_bus_reset);
++	kunit_deactivate_static_stub(test,
++				     pci_bridge_secondary_bus_reset_locked);
++	reset_test_real_group_exit(test);
 +}
 +
-+/**
-  * pci_try_reset_slot - Try to reset a PCI slot
-  * @slot: PCI slot to reset
-  *
-@@ -5809,22 +6134,7 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-  */
- static int pci_try_reset_slot(struct pci_slot *slot)
- {
--	int rc;
--
--	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
--	if (rc)
--		return rc;
--
--	if (pci_slot_trylock(slot)) {
--		pci_slot_save_and_disable_locked(slot);
--		might_sleep();
--		rc = pci_reset_hotplug_slot(slot, PCI_RESET_DO_RESET, false);
--		pci_slot_restore_locked(slot);
--		pci_slot_unlock(slot);
--	} else
--		rc = -EAGAIN;
--
--	return rc;
-+	return pci_try_reset_slot_locked(slot);
- }
- 
- static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool try_reset)
-@@ -5851,11 +6161,18 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
- {
- 	int ret;
- 
--	if (!bus->self || !pci_bus_resettable(bus))
-+	if (probe)
-+		down_read(&pci_bus_sem);
-+	if (!bus->self || !pci_bus_resettable(bus)) {
-+		if (probe)
-+			up_read(&pci_bus_sem);
- 		return -ENOTTY;
++static void reset_test_multislot_required_fallback(struct kunit *test)
++{
++	struct reset_test_fixture *fx = test->priv;
++	struct reset_test_real_group *rg;
++	struct pci_slot slots[2] = {};
++	int i, rc;
++
++	reset_test_activate_stubs(test);
++	fx->slot[1].hotplug = &fx->hotplug;
++	rc = pci_try_reset_bridge(&fx->upstream);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 0);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	reset_test_deactivate_stubs(test);
++
++	KUNIT_ASSERT_EQ(test, reset_test_real_group_init(test), 0);
++	rg = reset_test_current_real_group(test);
++	INIT_LIST_HEAD(&rg->bus.slots);
++	for (i = 0; i < ARRAY_SIZE(slots); i++) {
++		kobject_init(&slots[i].kobj, &reset_test_slot_ktype);
++		slots[i].bus = &rg->bus;
++		list_add_tail(&slots[i].list, &rg->bus.slots);
 +	}
- 
--	if (probe)
++	kunit_activate_static_stub(test, pci_dev_save_and_disable,
++				   reset_test_real_group_save);
++	kunit_activate_static_stub(test, pci_dev_save_and_disable_config,
++				   reset_test_real_group_save);
++	kunit_activate_static_stub(test, pci_restore_state,
++				   reset_test_real_group_restore);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset,
++				   reset_test_real_group_bus_reset);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset_locked,
++				   reset_test_real_group_bus_reset);
++	rc = pci_try_reset_bridge(&rg->upstream);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, rg->physical_resets, 1);
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable);
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable_config);
++	kunit_deactivate_static_stub(test, pci_restore_state);
++	kunit_deactivate_static_stub(test, pci_bridge_secondary_bus_reset);
++	kunit_deactivate_static_stub(test,
++				     pci_bridge_secondary_bus_reset_locked);
++	for (i = 0; i < ARRAY_SIZE(slots); i++)
++		kobject_put(&slots[i].kobj);
++	reset_test_real_group_exit(test);
++}
+diff --git a/drivers/pci/pci_kunit_test.c b/drivers/pci/pci_kunit_test.c
+new file mode 100644
+index 000000000000..ac7d78354fac
+--- /dev/null
++++ b/drivers/pci/pci_kunit_test.c
+@@ -0,0 +1,847 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <kunit/test.h>
++#include <kunit/static_stub.h>
++#include <linux/completion.h>
++#include <linux/kthread.h>
++
++#define RESET_EVENT(op, id) (((op) << 8) | (id))
++
++struct reset_test_real_group;
++
++struct reset_test_fixture {
++	struct pci_bus bus[2];
++	struct pci_dev dev[6];
++	struct pci_dev upstream;
++	struct pci_slot slot[2];
++	struct hotplug_slot hotplug;
++	struct hotplug_slot_ops hotplug_ops;
++	struct pci_driver driver;
++	struct pci_error_handlers err_handler;
++	struct dev_iommu dev_iommu;
++	struct iommu_device iommu_dev;
++	struct reset_test_real_group *real_group;
++	u16 events[96];
++	unsigned int nr_events;
++	unsigned int physical_resets;
++	unsigned int hotplug_probes;
++	unsigned int recovery_remaining;
++	unsigned int callback_failures;
++	int physical_rc;
++	int fail_id;
++};
++
++static void reset_test_fixture_device_release(struct device *dev)
++{
++}
++
++static void reset_test_slot_release(struct kobject *kobj)
++{
++}
++
++static const struct kobj_type reset_test_slot_ktype = {
++	.release = reset_test_slot_release,
++};
++
++static int reset_test_write_lock_worker(void *data)
++{
++	struct completion *started = data;
++
++	complete(started);
++	down_write(&pci_bus_sem);
++	up_write(&pci_bus_sem);
++	return 0;
++}
++
++static void reset_test_record(char op, unsigned int id)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++
++	if (fx->nr_events < ARRAY_SIZE(fx->events))
++		fx->events[fx->nr_events++] = RESET_EVENT(op, id);
++}
++
++static void reset_test_require_iommu(struct reset_test_fixture *fx,
++				     struct pci_dev *pdev)
++{
++	fx->dev_iommu.iommu_dev = &fx->iommu_dev;
++	pdev->dev.iommu = &fx->dev_iommu;
++	pdev->ats_cap = 1;
++	if (pdev->is_virtfn && pdev->physfn)
++		pdev->physfn->ats_cap = 1;
++}
++
++static void reset_test_clear_iommu(struct reset_test_fixture *fx,
++				   struct pci_dev *pdev)
++{
++	pdev->ats_cap = 0;
++	pdev->dev.iommu = NULL;
++	if (pdev->is_virtfn && pdev->physfn)
++		pdev->physfn->ats_cap = 0;
++	fx->dev_iommu.iommu_dev = NULL;
++}
++
++static int reset_test_prepare(struct pci_dev *pdev)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++	unsigned int id = pdev->devfn;
++
++	reset_test_record('P', id);
++	return id == fx->fail_id ? -EIO : 0;
++}
++
++static void reset_test_done(struct pci_dev *pdev)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++
++	if (fx->recovery_remaining)
++		fx->recovery_remaining--;
++	reset_test_record('I', pdev->devfn);
++}
++
++static void reset_test_save(struct pci_dev *pdev)
++{
++	device_lock_assert(&pdev->dev);
++	reset_test_record('S', pdev->devfn);
++}
++
++static void reset_test_restore(struct pci_dev *pdev)
++{
++	reset_test_record('R', pdev->devfn);
++}
++
++static int reset_test_hotplug_reset(struct hotplug_slot *slot, bool probe,
++				    bool bus_locked)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++
 +	if (probe) {
-+		up_read(&pci_bus_sem);
- 		return 0;
++		fx->hotplug_probes++;
++		return 0;
 +	}
- 
- 	pci_bus_lock(bus);
- 
-@@ -5876,21 +6193,68 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
-  */
- static int pci_try_reset_bus(struct pci_bus *bus)
- {
-+	struct pci_reset_scope scope = {};
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
- 	int rc;
- 
- 	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
- 	if (rc)
- 		return rc;
- 
--	if (pci_bus_trylock(bus)) {
--		pci_bus_save_and_disable_locked(bus);
--		might_sleep();
--		rc = pci_bridge_secondary_bus_reset(bus->self);
--		pci_bus_restore_locked(bus);
++	fx->physical_resets++;
++	reset_test_record('H', 0);
++	return fx->physical_rc;
++}
++
++static int reset_test_physical_bus_reset(struct pci_dev *pdev)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++
++	fx->physical_resets++;
++	reset_test_record('B', pdev->devfn);
++	return fx->physical_rc;
++}
++
++static void reset_test_driver_prepare(struct pci_dev *pdev)
++{
++}
++
++static void reset_test_driver_done(struct pci_dev *pdev)
++{
++	struct reset_test_fixture *fx = kunit_get_current_test()->priv;
++
++	if (fx->recovery_remaining)
++		fx->callback_failures++;
++	reset_test_record('C', pdev->devfn);
++}
++
++static int reset_test_bridge_wait(struct pci_dev *dev, char *reset_type)
++{
++	return 0;
++}
++
++static void reset_test_exit(struct kunit *test)
++{
++	struct reset_test_fixture *fx = test->priv;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(fx->dev); i++)
++		put_device(&fx->dev[i].dev);
++	put_device(&fx->upstream.dev);
++	kobject_put(&fx->slot[1].kobj);
++	kobject_put(&fx->slot[0].kobj);
++	put_device(&fx->bus[1].dev);
++	put_device(&fx->bus[0].dev);
++}
++
++static int reset_test_init(struct kunit *test)
++{
++	struct reset_test_fixture *fx;
++	int i;
++
++	fx = kunit_kzalloc(test, sizeof(*fx), GFP_KERNEL);
++	if (!fx)
++		return -ENOMEM;
++	for (i = 0; i < ARRAY_SIZE(fx->bus); i++) {
++		device_initialize(&fx->bus[i].dev);
++		fx->bus[i].dev.release = reset_test_fixture_device_release;
++	}
++	INIT_LIST_HEAD(&fx->bus[0].devices);
++	INIT_LIST_HEAD(&fx->bus[1].devices);
++	INIT_LIST_HEAD(&fx->bus[0].children);
++	INIT_LIST_HEAD(&fx->bus[1].children);
++	INIT_LIST_HEAD(&fx->bus[0].slots);
++	kobject_init(&fx->slot[0].kobj, &reset_test_slot_ktype);
++	kobject_init(&fx->slot[1].kobj, &reset_test_slot_ktype);
++	list_add_tail(&fx->slot[0].list, &fx->bus[0].slots);
++	list_add_tail(&fx->slot[1].list, &fx->bus[0].slots);
++	fx->slot[0].bus = &fx->bus[0];
++	fx->slot[0].hotplug = &fx->hotplug;
++	fx->slot[1].bus = &fx->bus[0];
++	for (i = 0; i < ARRAY_SIZE(fx->dev); i++) {
++		struct pci_bus *bus = i < 4 ? &fx->bus[0] : &fx->bus[1];
++
++		fx->dev[i].devfn = i;
++		fx->dev[i].bus = bus;
++		fx->dev[i].driver = &fx->driver;
++		device_initialize(&fx->dev[i].dev);
++		fx->dev[i].dev.release = reset_test_fixture_device_release;
++		list_add_tail(&fx->dev[i].bus_list, &bus->devices);
++	}
++	device_initialize(&fx->upstream.dev);
++	fx->upstream.dev.release = reset_test_fixture_device_release;
++	fx->upstream.subordinate = &fx->bus[0];
++	fx->bus[0].self = &fx->upstream;
++	fx->hotplug_ops.reset_slot = reset_test_hotplug_reset;
++	fx->hotplug.ops = &fx->hotplug_ops;
++	mutex_init(&fx->hotplug.reset_lock);
++	fx->dev[0].slot = &fx->slot[0];
++	fx->dev[1].slot = &fx->slot[1];
++	fx->dev[2].slot = &fx->slot[0];
++	fx->dev[3].slot = &fx->slot[0];
++	fx->dev[2].subordinate = &fx->bus[1];
++	fx->bus[1].self = &fx->dev[2];
++	fx->err_handler.reset_prepare = reset_test_driver_prepare;
++	fx->err_handler.reset_done = reset_test_driver_done;
++	fx->driver.err_handler = &fx->err_handler;
++	fx->fail_id = -1;
++	test->priv = fx;
++	return 0;
++}
++
++static void reset_test_activate_stubs(struct kunit *test)
++{
++	kunit_activate_static_stub(test, pci_dev_save_and_disable,
++				   reset_test_save);
++	kunit_activate_static_stub(test, pci_dev_save_and_disable_config,
++				   reset_test_save);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset,
++				   reset_test_physical_bus_reset);
++	kunit_activate_static_stub(test, pci_bridge_secondary_bus_reset_locked,
++				   reset_test_physical_bus_reset);
++	kunit_activate_static_stub(test, pci_dev_reset_iommu_prepare,
++				   reset_test_prepare);
++	kunit_activate_static_stub(test, pci_dev_reset_iommu_done,
++				   reset_test_done);
++	kunit_activate_static_stub(test, pci_restore_state,
++				   reset_test_restore);
++	kunit_activate_static_stub(test, pci_bridge_wait_for_secondary_bus,
++				   reset_test_bridge_wait);
++}
++
++static void reset_test_deactivate_stubs(struct kunit *test)
++{
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable);
++	kunit_deactivate_static_stub(test, pci_dev_save_and_disable_config);
++	kunit_deactivate_static_stub(test, pci_bridge_secondary_bus_reset);
++	kunit_deactivate_static_stub(test,
++				     pci_bridge_secondary_bus_reset_locked);
++	kunit_deactivate_static_stub(test, pci_dev_reset_iommu_prepare);
++	kunit_deactivate_static_stub(test, pci_dev_reset_iommu_done);
++	kunit_deactivate_static_stub(test, pci_restore_state);
++	kunit_deactivate_static_stub(test, pci_bridge_wait_for_secondary_bus);
++}
++
++static void reset_test_expect_events(struct kunit *test, const u16 *expected,
++				     unsigned int count)
++{
++	struct reset_test_fixture *fx = test->priv;
++	unsigned int i;
++
++	KUNIT_EXPECT_EQ(test, fx->nr_events, count);
++	for (i = 0; i < min(fx->nr_events, count); i++)
++		KUNIT_EXPECT_EQ(test, fx->events[i], expected[i]);
++}
++
++static bool reset_test_supported(struct reset_test_fixture *fx,
++				 struct pci_slot *slot)
++{
++	return pci_bus_reset_iommu_supported(&fx->bus[0], slot);
++}
++
++static int reset_test_call_prepare(struct reset_test_fixture *fx,
++				   struct pci_slot *slot, struct pci_dev **last)
++{
++	return pci_bus_reset_iommu_prepare(&fx->bus[0], slot, last);
++}
++
++static void reset_test_call_restore(struct reset_test_fixture *fx,
++				    struct pci_slot *slot, struct pci_dev *last)
++{
++	bool do_iommu = last;
++
++	pci_slot_restore_locked(slot, last, &do_iommu);
++	pci_slot_restore_done_locked(slot);
++}
++
++static void reset_test_call_restore_bus(struct reset_test_fixture *fx,
++					struct pci_dev *last)
++{
++	bool do_iommu = last;
++
++	pci_bus_restore_locked(&fx->bus[0], last, &do_iommu);
++	pci_bus_restore_done_locked(&fx->bus[0]);
++}
++
++static void reset_test_supported_scope(struct kunit *test)
++{
++	struct reset_test_fixture *fx = test->priv;
++
 +	down_read(&pci_bus_sem);
-+	if (!pci_bus_trylock(bus)) {
-+		up_read(&pci_bus_sem);
-+		return -EAGAIN;
-+	}
-+	if (!pci_bus_reset_iommu_supported(bus, NULL)) {
- 		pci_bus_unlock(bus);
--	} else
-+		up_read(&pci_bus_sem);
-+		return -EOPNOTSUPP;
-+	}
-+	rc = pci_reset_scope_capture(&scope, bus, NULL);
-+	if (rc) {
-+		pci_bus_unlock(bus);
-+		up_read(&pci_bus_sem);
-+		pci_reset_scope_free(&scope);
-+		return rc;
-+	}
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	fx->dev[1].is_virtfn = 1;
++	fx->dev[1].physfn = &fx->dev[0];
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	KUNIT_EXPECT_TRUE(test, pci_bus_reset_iommu_supported(&fx->bus[0], NULL));
++	fx->dev[1].is_virtfn = 0;
++	fx->dev[1].physfn = NULL;
++	fx->dev[0].is_virtfn = 1;
++	fx->dev[0].physfn = &fx->dev[1];
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	reset_test_require_iommu(fx, &fx->dev[0]);
++	KUNIT_EXPECT_FALSE(test, reset_test_supported(fx, &fx->slot[0]));
++	reset_test_clear_iommu(fx, &fx->dev[0]);
++	fx->dev[0].is_virtfn = 0;
++	fx->dev[0].physfn = NULL;
++#if IS_ENABLED(CONFIG_PCI_IOV) && IS_ENABLED(CONFIG_PCI_ATS)
++	fx->bus[1].self = NULL;
++	fx->dev[2].subordinate = NULL;
++	list_add_tail(&fx->bus[1].node, &fx->bus[0].children);
++	fx->dev[4].is_virtfn = 1;
++	fx->dev[4].physfn = &fx->dev[1];
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	KUNIT_EXPECT_TRUE(test, pci_bus_reset_iommu_supported(&fx->bus[0], NULL));
++	fx->dev[4].physfn = &fx->dev[0];
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	reset_test_require_iommu(fx, &fx->dev[4]);
++	KUNIT_EXPECT_FALSE(test, reset_test_supported(fx, &fx->slot[0]));
++	reset_test_clear_iommu(fx, &fx->dev[4]);
++	fx->dev[4].is_virtfn = 0;
++	fx->dev[4].physfn = NULL;
++	list_del_init(&fx->bus[1].node);
++#endif
++	fx->dev[2].subordinate = &fx->bus[1];
++	fx->bus[1].self = &fx->dev[2];
++	list_add_tail(&fx->bus[1].node, &fx->bus[0].children);
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
++	fx->dev[4].is_virtfn = 1;
++	fx->dev[4].physfn = &fx->dev[0];
++	reset_test_require_iommu(fx, &fx->dev[4]);
++	KUNIT_EXPECT_FALSE(test, reset_test_supported(fx, &fx->slot[0]));
++	KUNIT_EXPECT_FALSE(test, pci_bus_reset_iommu_supported(&fx->bus[0], NULL));
++	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[1]));
++	reset_test_clear_iommu(fx, &fx->dev[4]);
++	fx->dev[4].is_virtfn = 0;
++	fx->dev[4].physfn = NULL;
 +	up_read(&pci_bus_sem);
++}
 +
-+	pci_reset_scope_driver_prepare(&scope);
++static void reset_test_locked_bus_wait(struct kunit *test)
++{
++	struct pci_bus *bus;
++	struct pci_dev *bridge;
++	struct completion started;
++	struct task_struct *worker;
++	bool contended;
++	int i, rc = 0;
 +
-+	rc = -EAGAIN;
-+	if (!down_read_trylock(&pci_bus_sem))
-+		goto out_recheck;
-+	if (!pci_bus_reset_iommu_supported(bus, NULL)) {
++	bus = kunit_kzalloc(test, sizeof(*bus), GFP_KERNEL);
++	bridge = kunit_kzalloc(test, sizeof(*bridge), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, bus);
++	KUNIT_ASSERT_NOT_NULL(test, bridge);
++	INIT_LIST_HEAD(&bus->devices);
++	bridge->hdr_type = PCI_HEADER_TYPE_BRIDGE;
++	bridge->subordinate = bus;
++	init_completion(&started);
++
++	down_read(&pci_bus_sem);
++	worker = kthread_create(reset_test_write_lock_worker, &started,
++				"pci-reset-writer-test");
++	if (IS_ERR(worker)) {
 +		up_read(&pci_bus_sem);
-+		rc = -EOPNOTSUPP;
-+		goto out_recheck;
++		KUNIT_FAIL(test, "failed to create writer worker\n");
++		return;
 +	}
-+	if (!pci_reset_scope_matches_top(&scope, bus, NULL)) {
-+		up_read(&pci_bus_sem);
- 		rc = -EAGAIN;
-+		goto out_recheck;
-+	}
-+
-+	pci_bus_save_and_disable_locked(bus);
-+	rc = pci_bus_reset_iommu_prepare(bus, NULL, &last);
-+	do_iommu = last;
-+	if (!rc) {
-+		might_sleep();
-+		rc = pci_bridge_secondary_bus_reset_locked(bus->self);
-+	}
-+	pci_bus_restore_locked(bus, last, &do_iommu);
++	get_task_struct(worker);
++	wake_up_process(worker);
++	wait_for_completion(&started);
++	for (i = 0; i < 1000 && !rwsem_is_contended(&pci_bus_sem); i++)
++		fsleep(1000);
++	contended = rwsem_is_contended(&pci_bus_sem);
++	if (contended)
++		rc = pci_bridge_wait_for_secondary_bus_locked(bridge, "lock test");
 +	up_read(&pci_bus_sem);
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
- 
-+out_recheck:
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
- 	return rc;
- }
- 
-@@ -5995,12 +6359,12 @@ int pci_bus_error_reset(struct pci_dev *bridge)
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
- 
--
- int pci_bus_error_reset_locked(struct pci_dev *bridge)
- {
- 	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
++	kthread_stop_put(worker);
 +
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
- 	int rc;
-@@ -6019,7 +6383,17 @@ int pci_try_reset_bridge(struct pci_dev *bridge)
-  */
- int pci_probe_reset_bus(struct pci_bus *bus)
- {
--	return pci_bus_reset(bus, PCI_RESET_PROBE);
++	KUNIT_EXPECT_TRUE(test, contended);
++	if (contended)
++		KUNIT_EXPECT_EQ(test, rc, 0);
++}
++
++static void reset_test_reentrant_lock(struct kunit *test)
++{
++	static const u16 expected[] = {
++		RESET_EVENT('S', 0), RESET_EVENT('S', 2),
++		RESET_EVENT('S', 4), RESET_EVENT('S', 5),
++		RESET_EVENT('S', 3),
++		RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		RESET_EVENT('P', 4), RESET_EVENT('P', 5),
++		RESET_EVENT('P', 3), RESET_EVENT('H', 0),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 2),
++		RESET_EVENT('C', 4), RESET_EVENT('C', 5),
++		RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
 +	int rc;
 +
-+	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
-+	if (rc)
-+		return rc;
++	reset_test_activate_stubs(test);
++	fx->recovery_remaining = 5;
++	pci_lock_rescan_remove();
++	KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
++	KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
++	KUNIT_EXPECT_TRUE(test, lockdep_is_held(&pci_rescan_remove_lock) == LOCK_STATE_HELD);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	pci_unlock_rescan_remove();
++	reset_test_deactivate_stubs(test);
++}
 +
++static void reset_test_public_slot_prepare_failure(struct kunit *test)
++{
++	struct reset_test_fixture *fx = test->priv;
++	int rc;
++
++	reset_test_activate_stubs(test);
++	fx->fail_id = 0;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EIO);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 0);
++	KUNIT_EXPECT_EQ(test, fx->nr_events, 16);
++	if (fx->nr_events)
++		KUNIT_EXPECT_EQ(test, fx->events[fx->nr_events - 1],
++				RESET_EVENT('C', 3));
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++
++	fx->nr_events = 0;
++	fx->physical_resets = 0;
++	fx->hotplug_probes = 0;
++	fx->fail_id = -1;
++	fx->physical_rc = -EIO;
++	fx->recovery_remaining = 5;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EIO);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
++	KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
++	KUNIT_EXPECT_EQ(test, fx->nr_events, 26);
++	if (fx->nr_events)
++		KUNIT_EXPECT_EQ(test, fx->events[fx->nr_events - 1],
++				RESET_EVENT('C', 3));
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_public_bus_entry(struct kunit *test)
++{
++	static const u16 expected[] = {
++		RESET_EVENT('S', 0), RESET_EVENT('S', 1),
++		RESET_EVENT('S', 2), RESET_EVENT('S', 4),
++		RESET_EVENT('S', 5), RESET_EVENT('S', 3),
++		RESET_EVENT('P', 0), RESET_EVENT('P', 1),
++		RESET_EVENT('P', 2), RESET_EVENT('P', 4),
++		RESET_EVENT('P', 5), RESET_EVENT('P', 3),
++		RESET_EVENT('B', 0),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 1), RESET_EVENT('R', 1),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 1),
++		RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		RESET_EVENT('C', 5), RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
++	int rc;
++
++	reset_test_activate_stubs(test);
++	fx->dev[0].slot = NULL;
++	fx->recovery_remaining = 6;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
++	KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++
++	fx->nr_events = 0;
++	fx->physical_resets = 0;
++	fx->fail_id = 0;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EIO);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 0);
++	KUNIT_EXPECT_EQ(test, fx->nr_events, 19);
++	if (fx->nr_events)
++		KUNIT_EXPECT_EQ(test, fx->events[fx->nr_events - 1],
++				RESET_EVENT('C', 3));
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++
++	fx->nr_events = 0;
++	fx->fail_id = -1;
++	fx->physical_rc = -EIO;
++	fx->recovery_remaining = 6;
++	fx->callback_failures = 0;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EIO);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	KUNIT_EXPECT_EQ(test, fx->recovery_remaining, 0);
++	KUNIT_EXPECT_EQ(test, fx->callback_failures, 0);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++	reset_test_deactivate_stubs(test);
++}
++
++#if IS_ENABLED(CONFIG_PCI_IOV)
++static void reset_test_sriov_public_rejection(struct kunit *test)
++{
++	static const u16 success[] = {
++		RESET_EVENT('S', 0), RESET_EVENT('S', 2),
++		RESET_EVENT('S', 4), RESET_EVENT('S', 5),
++		RESET_EVENT('S', 3),
++		RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		RESET_EVENT('P', 4), RESET_EVENT('P', 5),
++		RESET_EVENT('P', 3), RESET_EVENT('H', 0),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 2),
++		RESET_EVENT('C', 4), RESET_EVENT('C', 5),
++		RESET_EVENT('C', 3),
++	};
++	static const u16 virtual_success[] = {
++		RESET_EVENT('S', 0), RESET_EVENT('S', 2), RESET_EVENT('S', 3),
++		RESET_EVENT('P', 0), RESET_EVENT('P', 2), RESET_EVENT('P', 3),
++		RESET_EVENT('H', 0),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 2), RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
++	struct pci_sriov *sriov;
++	int rc;
++
++	sriov = kunit_kzalloc(test, sizeof(*sriov), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, sriov);
++	sriov->num_VFs = 1;
++	fx->dev[0].is_physfn = 1;
++	fx->dev[0].sriov = sriov;
++	reset_test_activate_stubs(test);
++	fx->fail_id = -1;
++	fx->physical_rc = 0;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	reset_test_expect_events(test, success, ARRAY_SIZE(success));
++
++	fx->nr_events = 0;
++	fx->physical_resets = 0;
++	fx->hotplug_probes = 0;
++	reset_test_require_iommu(fx, &fx->dev[0]);
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EOPNOTSUPP);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 1);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 0);
++	KUNIT_EXPECT_EQ(test, fx->nr_events, 0);
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++
++	reset_test_clear_iommu(fx, &fx->dev[0]);
++	fx->dev[2].subordinate = NULL;
++	fx->bus[1].self = NULL;
++	list_add_tail(&fx->bus[1].node, &fx->bus[0].children);
++	fx->dev[4].is_virtfn = 1;
++	fx->dev[4].physfn = &fx->dev[0];
++	fx->nr_events = 0;
++	fx->physical_resets = 0;
++	fx->hotplug_probes = 0;
++	fx->fail_id = -1;
++	fx->physical_rc = 0;
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 2);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	reset_test_expect_events(test, virtual_success, ARRAY_SIZE(virtual_success));
++
++	fx->nr_events = 0;
++	fx->physical_resets = 0;
++	fx->hotplug_probes = 0;
++	reset_test_require_iommu(fx, &fx->dev[4]);
++	rc = pci_reset_bus(&fx->dev[0]);
++	KUNIT_EXPECT_EQ(test, rc, -EOPNOTSUPP);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 1);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 0);
++	KUNIT_EXPECT_EQ(test, fx->nr_events, 0);
++	reset_test_clear_iommu(fx, &fx->dev[4]);
++	list_del_init(&fx->bus[1].node);
++	fx->dev[2].subordinate = &fx->bus[1];
++	fx->bus[1].self = &fx->dev[2];
++	fx->dev[4].is_virtfn = 0;
++	fx->dev[4].physfn = NULL;
++	KUNIT_EXPECT_FALSE(test, lockdep_is_held(&pci_bus_sem) == LOCK_STATE_HELD);
++	reset_test_deactivate_stubs(test);
++}
++#endif
++
++static void reset_test_placeholder_scope(struct kunit *test)
++{
++	static const u16 expected[] = {
++		RESET_EVENT('S', 0), RESET_EVENT('S', 1),
++		RESET_EVENT('S', 2), RESET_EVENT('S', 4),
++		RESET_EVENT('S', 5), RESET_EVENT('S', 3),
++		RESET_EVENT('P', 0), RESET_EVENT('P', 1),
++		RESET_EVENT('P', 2), RESET_EVENT('P', 4),
++		RESET_EVENT('P', 5), RESET_EVENT('P', 3),
++		RESET_EVENT('H', 0),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 1), RESET_EVENT('R', 1),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 1),
++		RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		RESET_EVENT('C', 5), RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
++	int i, rc;
++
++	reset_test_activate_stubs(test);
++	fx->slot[0].number = PCI_SLOT_PLACEHOLDER;
++	for (i = 0; i < ARRAY_SIZE(fx->dev); i++)
++		fx->dev[i].slot = NULL;
++	rc = pci_try_reset_slot(&fx->slot[0]);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	KUNIT_EXPECT_EQ(test, fx->hotplug_probes, 1);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 1);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_probe_error_priority(struct kunit *test)
++{
++	struct reset_test_fixture *fx = test->priv;
++	int rc;
++
++	reset_test_activate_stubs(test);
++	reset_test_require_iommu(fx, &fx->dev[0]);
++	fx->slot[0].hotplug = NULL;
++	rc = pci_try_reset_slot(&fx->slot[0]);
++	KUNIT_EXPECT_EQ(test, rc, -ENOTTY);
++	fx->bus[0].self = NULL;
++	rc = pci_try_reset_bus(&fx->bus[0]);
++	KUNIT_EXPECT_EQ(test, rc, -ENOTTY);
++	rc = pci_try_reset_bridge(&fx->upstream);
++	KUNIT_EXPECT_EQ(test, rc, -ENOTTY);
++	KUNIT_EXPECT_EQ(test, fx->physical_resets, 0);
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_restore_order(struct kunit *test)
++{
++	static const u16 with_iommu[] = {
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0), RESET_EVENT('C', 0),
++	};
++	static const u16 without_iommu[] = {
++		RESET_EVENT('R', 0), RESET_EVENT('C', 0),
++	};
++	struct reset_test_fixture *fx = test->priv;
++
++	reset_test_activate_stubs(test);
++	pci_dev_restore(&fx->dev[0], true);
++	pci_dev_reset_done(&fx->dev[0]);
++	reset_test_expect_events(test, with_iommu, ARRAY_SIZE(with_iommu));
++	fx->nr_events = 0;
++	pci_dev_restore(&fx->dev[0], false);
++	pci_dev_reset_done(&fx->dev[0]);
++	reset_test_expect_events(test, without_iommu, ARRAY_SIZE(without_iommu));
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_prepare_forward(struct kunit *test)
++{
++	static const u16 expected[] = {
++		RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		RESET_EVENT('P', 4), RESET_EVENT('P', 5),
++		RESET_EVENT('P', 3),
++	};
++	static const u16 restored[] = {
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		RESET_EVENT('I', 3), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 2),
++		RESET_EVENT('C', 4), RESET_EVENT('C', 5),
++		RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
++	struct pci_dev *last = NULL;
++	int rc;
++
++	reset_test_activate_stubs(test);
 +	down_read(&pci_bus_sem);
-+	if (!pci_bus_reset_iommu_supported(bus, NULL))
-+		rc = -EOPNOTSUPP;
++	rc = reset_test_call_prepare(fx, &fx->slot[0], &last);
++	KUNIT_EXPECT_EQ(test, rc, 0);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	KUNIT_EXPECT_PTR_EQ(test, last, &fx->dev[3]);
++	fx->nr_events = 0;
++	reset_test_call_restore(fx, &fx->slot[0], last);
++	reset_test_expect_events(test, restored, ARRAY_SIZE(restored));
 +	up_read(&pci_bus_sem);
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
- 
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_slot_prepare_failures(struct kunit *test)
++{
++	static const struct {
++		int fail_id;
++		u16 events[24];
++		unsigned int count;
++	} cases[] = {
++		{ 0, { RESET_EVENT('P', 0),
++		       RESET_EVENT('R', 0), RESET_EVENT('R', 2),
++		       RESET_EVENT('R', 4), RESET_EVENT('R', 5),
++		       RESET_EVENT('R', 3), RESET_EVENT('C', 0),
++		       RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		       RESET_EVENT('C', 5), RESET_EVENT('C', 3) }, 11 },
++		{ 4, { RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		       RESET_EVENT('P', 4),
++		       RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		       RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		       RESET_EVENT('R', 4), RESET_EVENT('R', 5),
++		       RESET_EVENT('R', 3), RESET_EVENT('C', 0),
++		       RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		       RESET_EVENT('C', 5), RESET_EVENT('C', 3) }, 15 },
++		{ 5, { RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		       RESET_EVENT('P', 4), RESET_EVENT('P', 5),
++		       RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		       RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		       RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		       RESET_EVENT('R', 5), RESET_EVENT('R', 3),
++		       RESET_EVENT('C', 0), RESET_EVENT('C', 2),
++		       RESET_EVENT('C', 4), RESET_EVENT('C', 5),
++		       RESET_EVENT('C', 3) }, 17 },
++		{ 3, { RESET_EVENT('P', 0), RESET_EVENT('P', 2),
++		       RESET_EVENT('P', 4), RESET_EVENT('P', 5),
++		       RESET_EVENT('P', 3),
++		       RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		       RESET_EVENT('I', 2), RESET_EVENT('R', 2),
++		       RESET_EVENT('I', 4), RESET_EVENT('R', 4),
++		       RESET_EVENT('I', 5), RESET_EVENT('R', 5),
++		       RESET_EVENT('R', 3), RESET_EVENT('C', 0),
++		       RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		       RESET_EVENT('C', 5), RESET_EVENT('C', 3) }, 19 },
++	};
++	struct reset_test_fixture *fx = test->priv;
++	struct pci_dev *last;
++	int i, rc;
++
++	reset_test_activate_stubs(test);
++	down_read(&pci_bus_sem);
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		fx->nr_events = 0;
++		fx->fail_id = cases[i].fail_id;
++		last = NULL;
++		rc = reset_test_call_prepare(fx, &fx->slot[0], &last);
++		KUNIT_EXPECT_EQ(test, rc, -EIO);
++		reset_test_call_restore(fx, &fx->slot[0], last);
++		reset_test_expect_events(test, cases[i].events, cases[i].count);
++	}
++	up_read(&pci_bus_sem);
++	reset_test_deactivate_stubs(test);
++}
++
++static void reset_test_bus_prepare_failure(struct kunit *test)
++{
++	static const u16 expected[] = {
++		RESET_EVENT('P', 0), RESET_EVENT('P', 1),
++		RESET_EVENT('P', 2),
++		RESET_EVENT('I', 0), RESET_EVENT('R', 0),
++		RESET_EVENT('I', 1), RESET_EVENT('R', 1),
++		RESET_EVENT('R', 2), RESET_EVENT('R', 4),
++		RESET_EVENT('R', 5), RESET_EVENT('R', 3),
++		RESET_EVENT('C', 0), RESET_EVENT('C', 1),
++		RESET_EVENT('C', 2), RESET_EVENT('C', 4),
++		RESET_EVENT('C', 5), RESET_EVENT('C', 3),
++	};
++	struct reset_test_fixture *fx = test->priv;
++	struct pci_dev *last = NULL;
++	int rc;
++
++	reset_test_activate_stubs(test);
++	down_read(&pci_bus_sem);
++	fx->fail_id = 2;
++	rc = reset_test_call_prepare(fx, NULL, &last);
++	KUNIT_EXPECT_EQ(test, rc, -EIO);
++	reset_test_call_restore_bus(fx, last);
++	reset_test_expect_events(test, expected, ARRAY_SIZE(expected));
++	up_read(&pci_bus_sem);
++	reset_test_deactivate_stubs(test);
++}
++
++#include "pci_kunit_group_test.c"
++
++static struct kunit_case reset_test_cases[] = {
++	KUNIT_CASE(reset_test_supported_scope),
++	KUNIT_CASE(reset_test_locked_bus_wait),
++	KUNIT_CASE(reset_test_reentrant_lock),
++	KUNIT_CASE(reset_test_public_slot_prepare_failure),
++	KUNIT_CASE(reset_test_public_bus_entry),
++#if IS_ENABLED(CONFIG_PCI_IOV)
++	KUNIT_CASE(reset_test_sriov_public_rejection),
++#endif
++	KUNIT_CASE(reset_test_restore_order),
++	KUNIT_CASE(reset_test_prepare_forward),
++	KUNIT_CASE(reset_test_slot_prepare_failures),
++	KUNIT_CASE(reset_test_bus_prepare_failure),
++	KUNIT_CASE(reset_test_real_shared_group),
++	KUNIT_CASE(reset_test_real_dma_alias_rejected),
++	KUNIT_CASE(reset_test_placeholder_scope),
++	KUNIT_CASE(reset_test_probe_error_priority),
++	KUNIT_CASE(reset_test_multislot_required_fallback),
++	{}
++};
++
++static struct kunit_suite reset_test_suite = {
++	.name = "pci_reset_iommu_rework",
++	.init = reset_test_init,
++	.exit = reset_test_exit,
++	.test_cases = reset_test_cases,
++};
++
++kunit_test_suite(reset_test_suite);
 -- 
 2.47.3
 
