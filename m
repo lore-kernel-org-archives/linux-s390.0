@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011860;
-	b=QuZSYJFViFKU6kf1+yI5w0bdBsOou8+N0faKVdB6oB9HnfDKtoKINlP9A1C1RQgEWgzl
-	 vggp50xT+vFW+ToqMj/OL4R7bvPljgW0liO6TtG19bxrhy4RFSIFpXshOuCABXzI3cqtf
-	 d4aYR951XkQIFe5rytQpfss5qVIVxmoKiijA9EHMRV88A2bwIHHjzPQzF8fnoXBkg/ezK
-	 JJnW7VKKj9t+tyxeoIGSXqENzakdvS0f/Y3tPiFuaXySXLtEmwTjMrTvweLg16Pjwcjfo
-	 P5uPJfOgMwSHgAaMCHPWLK7XYS15DXS/Yu9zPHzCMAYjyW4LcYJSfLL1CpU12lQgeUA==
+	t=1798012676;
+	b=jM4q8NUBI/7+VCSgc0LjbLSBGbAWSApM0tSZnYiqvhv9RhsbGk0o4xhbZCcaHSbGZcYM
+	 B2yzXehEMCY6NUlaO0Z/BMZvt8xC0W2m1QzYZjkLvbl4xwq556OFpCZXB9Gb5kjxGBw/P
+	 IoznvNCawLDZcGg9kg7Ku8VkuO06MAwsU1ZLJrAxxaH+4YWHjWNcImbSWx5I6SDausxno
+	 zePOMTMEd+npKOr4VL+WPdkCyZKlhq7UzokHyogii7/MumFqbWiewcAUSQoHSB3APIwP2
+	 2qiOdgAjurSTOM5aBf786nJoxdH1GTAViZgNJV+OTly5s9m+l3cqDyMPyF+Zp/lXE3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011860;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=;
-	b=UPQ87mGAfJtbtU0edu+QIP7NbFIikq5Ma0n1j2pe4Dzm6MGtzWJ11HA8LGKgbW5Apcc+
-	 TfvEq5aL3lGAO/hbs0q+C+cC8CCpbO6WjI4coKh4tKhZrn57yzT+fvobeCPL2CMza1nFu
-	 JMnjQIHMUCx6piTMDCnwKHvrc+pYHLYvCC7bfgPdrsludWoOp0F8myM31L7TwRVIfinHX
-	 dRfIfqzFSfsp8YiQOwV/G9Ea52aFHiRQQBIRp/Jjvr3LBnZ4jHkLJuooUYCobtuB8aI1h
-	 //vzVImvOPq48BA1hDTssfcAxFEMGxwx3akZSUF5lzUfplZEA9a2NSKSW6a1gDU8/EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+tERfOpT5h6MvTZp1Ebvm+fC2buorcGSexx4BhPmn7U=;
+	b=ic2TkdMDnjgHKsESGulw7YHA/O+t/fHH6xeul18VfgEtvppndL/EtHBI4PnMpup06bKb
+	 psG3m11ZElbs6zrahOWCDY8OUxWTBDZINQFZN94yaABN2JvO021kl1GfU+tJFi/zcyiCz
+	 Orb+RRbhWA0v7tw2WVub7m+VDf7QFiDMZ8keQNDxEHyLO5/THFzfo+VUSOlBUWkWCrfhX
+	 pfFMs34/ZhhbwvNL0WR+0JQvexh2vAseegKKd9KfxTaqfrhjSdaCLC+VjQKJmobuySlnY
+	 92aHLe4+t1yRLuaYV0zgCgTGJju9wtnRSuV8JKiGF9eQyaCp5w+ZKolVa5h8Qz1QQjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D9paT9fJ;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRkbgTw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA0E606A695;
-	Wed, 23 Dec 2026 07:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA0E606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCE3606A31A;
+	Wed, 23 Dec 2026 07:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D9paT9fJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798011850; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=;
-	b=D9paT9fJCE4FMqRsi447PTIa1c8jkSB6psEqkK1K047uO7P1qNrJl/HDcL+9BYLOgGCfrEdKnr+ivzqG7892ctYIcjgK8O/SFQk8WL6q/5VcFlZ9NRcN16T3Z3+H7cwDA6K5ghdAXTW94DaNl5LFk2neKPM9I8Fl2e/3JUCm4Ug=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0oY_1798011845;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0oY_1798011845 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:44:07 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: linux-pci@vger.kernel.org
-Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
-	"Oliver O'Halloran" <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>,
-	Matt Evans <mattev@meta.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 8/9] VFIO: PCI: Retain reset slot references
-Date: Wed, 23 Dec 2026 15:43:34 +0800
-Message-ID: <20261223074336.1022834-9-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRkbgTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF4F1F000E4;
+	Wed, 23 Dec 2026 07:57:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012676;
+	bh=+tERfOpT5h6MvTZp1Ebvm+fC2buorcGSexx4BhPmn7U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AWRkbgTwpY2VwrihAYDJsbeQY9mVZwPOC+vPQKOSGqY2gVdACk++CMgdbtNt2vIMI
+	 nOzhQ++how3aGcjZa3SMaIUePiR3a33HZvPJW3l1Yll/Q1fySsB4eW50zcUKwKtOVZ
+	 zi2POn+r5idSMhNfM493LxYHLcsGOtjFZwbhYcrYyqv4lopKkgjlE3YeIGmfb0ivj2
+	 upbBfyek6rbf4/FXVfpd4sRkZgkcYH74asDOPEJ8TEzwhecb3TKako7nSzd/kGIveU
+	 ExYHt4hgYBd2sc9BhAnHKV5hFb4bco9otlqnRuJJGKDTSQFxD4/JeD56V43siNnsEd
+	 xDI0RqKdnAA+w==
+Message-ID: <sashiko-outbox-285748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] PCI: Serialize public bridge resets with
+ rescan/remove
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+ <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -95,169 +63,231 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 07:57:55 +0000
 
-Device-set registration and reset probing must use the same PCI slot
-object throughout the VFIO device lifetime. Switch all reset probes to
-the device-based helpers and retain the slot kobject returned by
-pci_probe_reset_dev_slot().
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and pciehp
+  reset_lock
+- [High] pci: AB-BA deadlock between sysfs reset_subordinate and
+  pci_rescan_remove_lock
+- [High] pci: deadlock between aer_isr() and Root Port removal in
+  pci_bus_error_reset()
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and
+  device_lock on reset
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and pciehp
+  ctrl->reset_lock
+- [High] pci: holding pci_rescan_remove_lock across 60s reset polling
+  stalls all PCI
+- [Low] pci: missing locking documentation on exported
+  pci_bus_error_reset_locked()
+--
 
-Release that reference after the device set is torn down, while holding
-pci_slot_mutex, and keep the PCI-specific pointer in
-vfio_pci_core_device so non-PCI configurations are unaffected.
+commit 696effb237c9ae393652aa177ca92506faa40bd5
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/pci/pci.c                |  1 +
- drivers/vfio/pci/vfio_pci_core.c | 41 +++++++++++++++++++++++++-------
- include/linux/vfio_pci_core.h    |  1 +
- 3 files changed, 35 insertions(+), 8 deletions(-)
+PCI: Serialize public bridge resets with rescan/remove
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index a32623b2f78a..5738e76d7035 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -38,6 +38,7 @@
- #include "pci.h"
- 
- DEFINE_MUTEX(pci_slot_mutex);
-+EXPORT_SYMBOL_GPL(pci_slot_mutex);
- 
- const char *pci_power_names[] = {
- 	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 677d44d0b892..dc2d0c6f1614 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -961,6 +961,7 @@ struct vfio_pci_walk_info {
- 	int (*fn)(struct pci_dev *pdev, void *data);
- 	void *data;
- 	struct pci_dev *pdev;
-+	struct pci_slot *slot_obj;
- 	bool slot;
- 	int ret;
- };
-@@ -969,7 +970,8 @@ static int vfio_pci_walk_wrapper(struct pci_dev *pdev, void *data)
- {
- 	struct vfio_pci_walk_info *walk = data;
- 
--	if (!walk->slot || vfio_pci_dev_below_slot(pdev, walk->pdev->slot))
-+	if (!walk->slot ||
-+	    (walk->slot_obj && vfio_pci_dev_below_slot(pdev, walk->slot_obj)))
- 		walk->ret = walk->fn(pdev, walk->data);
- 
- 	return walk->ret;
-@@ -984,7 +986,14 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_dev *pdev,
- 		.fn = fn, .data = data, .pdev = pdev, .slot = slot, .ret = 0,
- 	};
- 
-+	mutex_lock(&pci_slot_mutex);
-+	walk.slot_obj = pdev->slot;
-+	if (walk.slot_obj)
-+		kobject_get(&walk.slot_obj->kobj);
- 	pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
-+	if (walk.slot_obj)
-+		kobject_put(&walk.slot_obj->kobj);
-+	mutex_unlock(&pci_slot_mutex);
- 
- 	return walk.ret;
- }
-@@ -1351,7 +1360,7 @@ static int vfio_pci_ioctl_get_pci_hot_reset_info(
- 	hdr.flags = 0;
- 
- 	/* Can we do a slot or bus reset or neither? */
--	if (!pci_probe_reset_slot(vdev->pdev->slot))
-+	if (!pci_probe_reset_dev(vdev->pdev))
- 		slot = true;
- 	else if (pci_probe_reset_bus(vdev->pdev->bus))
- 		return -ENODEV;
-@@ -1503,7 +1512,7 @@ static int vfio_pci_ioctl_pci_hot_reset(struct vfio_pci_core_device *vdev,
- 		return -EINVAL;
- 
- 	/* Can we do a slot or bus reset or neither? */
--	if (!pci_probe_reset_slot(vdev->pdev->slot))
-+	if (!pci_probe_reset_dev(vdev->pdev))
- 		slot = true;
- 	else if (pci_probe_reset_bus(vdev->pdev->bus))
- 		return -ENODEV;
-@@ -2331,6 +2340,12 @@ void vfio_pci_core_release_dev(struct vfio_device *core_vdev)
- 	struct vfio_pci_core_device *vdev =
- 		container_of(core_vdev, struct vfio_pci_core_device, vdev);
- 
-+	if (vdev->slot_kobj) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(vdev->slot_kobj);
-+		vdev->slot_kobj = NULL;
-+		mutex_unlock(&pci_slot_mutex);
-+	}
- 	vfio_pci_free_excluded_ranges(vdev);
- 	mutex_destroy(&vdev->igate);
- 	mutex_destroy(&vdev->ioeventfds_lock);
-@@ -2343,6 +2358,7 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- {
- 	struct pci_dev *pdev = vdev->pdev;
- 	struct device *dev = &pdev->dev;
-+	struct pci_slot *reset_slot = NULL;
- 	int ret;
- 
- 	/* Drivers must set a name.  Required for sequestering SR-IOV VFs */
-@@ -2380,8 +2396,10 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- 
- 	if (pci_is_root_bus(pdev->bus) || pdev->is_virtfn) {
- 		ret = vfio_assign_device_set(&vdev->vdev, vdev);
--	} else if (!pci_probe_reset_slot(pdev->slot)) {
--		ret = vfio_assign_device_set(&vdev->vdev, pdev->slot);
-+	} else if (!pci_probe_reset_dev_slot(pdev, &reset_slot)) {
-+		ret = vfio_assign_device_set(&vdev->vdev, reset_slot);
-+		if (reset_slot)
-+			vdev->slot_kobj = &reset_slot->kobj;
- 	} else {
- 		/*
- 		 * If there is no slot reset support for this device, the whole
-@@ -2390,8 +2408,15 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- 		ret = vfio_assign_device_set(&vdev->vdev, pdev->bus);
- 	}
- 
--	if (ret)
-+	if (ret) {
-+		if (reset_slot) {
-+			mutex_lock(&pci_slot_mutex);
-+			kobject_put(&reset_slot->kobj);
-+			mutex_unlock(&pci_slot_mutex);
-+			vdev->slot_kobj = NULL;
-+		}
- 		return ret;
-+	}
- 	ret = vfio_pci_vf_init(vdev);
- 	if (ret)
- 		return ret;
-@@ -2586,12 +2611,12 @@ vfio_pci_dev_set_resettable(struct vfio_device_set *dev_set)
- 				vdev.dev_set_list)->pdev;
- 
- 	/* pci_reset_bus() is supported */
--	if (pci_probe_reset_slot(pdev->slot) && pci_probe_reset_bus(pdev->bus))
-+	if (pci_probe_reset_dev(pdev) && pci_probe_reset_bus(pdev->bus))
- 		return NULL;
- 
- 	if (vfio_pci_for_each_slot_or_bus(pdev, vfio_pci_is_device_in_set,
- 					  dev_set,
--					  !pci_probe_reset_slot(pdev->slot)))
-+					  !pci_probe_reset_dev(pdev)))
- 		return NULL;
- 	return pdev;
- }
-diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-index e1c5dfb8b193..4737e04cc032 100644
---- a/include/linux/vfio_pci_core.h
-+++ b/include/linux/vfio_pci_core.h
-@@ -110,6 +110,7 @@ static inline int vfio_pci_core_get_dmabuf_phys(
- struct vfio_pci_core_device {
- 	struct vfio_device	vdev;
- 	struct pci_dev		*pdev;
-+	struct kobject		*slot_kobj;
- 	const struct vfio_pci_device_ops *pci_ops;
- 	void __iomem		*barmap[PCI_STD_NUM_BARS];
- 	bool			bar_mmap_supported[PCI_STD_NUM_BARS];
--- 
-2.47.3
+This patch requires callers of pci_reset_bridge() to hold
+pci_rescan_remove_lock and acquires it in pci_bus_error_reset() and
+pci_try_reset_bridge().
 
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index ce385c9b0478c..a1119444239d7 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5905,6 +5905,8 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+>   * This function will first try to reset the slots on this bus if the me=
+thod is
+>   * available. If slot reset is not available, this will fall back to a
+>   * secondary bus reset.
+> + *
+> + * Context: The caller must hold pci_rescan_remove_lock.
+>   */
+>  static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+>  {
+> @@ -5914,6 +5916,7 @@ static int pci_reset_bridge(struct pci_dev *bridge,=
+ bool restore)
+>  	unsigned int nr_slots =3D 0, i;
+>  	int ret =3D 0;
+> =20
+> +	lockdep_assert_held(&pci_rescan_remove_lock);
+>  	bus =3D pci_bus_get(bridge->subordinate);
+>  	if (!bus)
+>  		return -ENOTTY;
+
+[Severity: High]
+Can requiring pci_rescan_remove_lock across pci_reset_bridge() cause an ABBA
+deadlock with pciehp's ctrl->reset_lock?
+
+CPU0                              CPU1
+----                              ----
+down_read(&ctrl->reset_lock)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  down_write(&ctrl->reset_lock)
+
+ *** DEADLOCK ***
+
+CPU0: pciehp_ist() -> pciehp_handle_presence_or_link_change() ->
+      pciehp_enable_slot() -> board_added() -> pciehp_configure_device()
+CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+      pci_slot_reset_ref() -> ... -> pciehp_reset_slot()
+
+When a fatal AER error or bridge reset coincides with a pciehp hotplug even=
+t,
+this permanently wedges both the hotplug interrupt thread and the global
+pci_rescan_remove_lock, blocking all subsequent PCI hotplug, rescan, remova=
+l,
+and error recovery system-wide.
+
+> @@ -5983,7 +5986,12 @@ static int pci_reset_bridge(struct pci_dev *bridge=
+, bool restore)
+>   */
+>  int pci_bus_error_reset(struct pci_dev *bridge)
+>  {
+> -	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
+> +	int rc;
+> +
+> +	pci_lock_rescan_remove();
+> +	rc =3D pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
+> +	pci_unlock_rescan_remove();
+> +	return rc;
+>  }
+>  EXPORT_SYMBOL_GPL(pci_bus_error_reset);
+
+[Severity: High]
+Can acquiring pci_rescan_remove_lock in pci_bus_error_reset() deadlock
+aer_isr() against Root Port removal?
+
+CPU0                              CPU1
+----                              ----
+pci_stop_and_remove_bus_device_locked()
+  pci_lock_rescan_remove()
+                                  aer_isr()
+                                    ... -> aer_root_reset()
+                                      pci_bus_error_reset()
+                                        pci_lock_rescan_remove()
+                                          <-- waits for CPU0
+  pcie_portdrv_remove()
+    pcie_port_device_remove()
+      device_unregister() (AER)
+        devm_irq_release()
+          free_irq()
+            kthread_stop_put()    <-- waits for aer_isr() on CPU1
+
+aer_probe() registers aer_isr() with devm_request_threaded_irq(), so
+unbinding the AER port service device during Root Port or ancestor bridge
+removal waits synchronously for aer_isr() to exit while holding
+pci_rescan_remove_lock.  An uncorrectable AER error racing with removal
+wedges both threads and holds pci_rescan_remove_lock forever.
+
+[Severity: High]
+Can pci_bus_error_reset() also ABBA deadlock with sriov_numvfs_store() on
+device_lock?
+
+CPU0                              CPU1
+----                              ----
+lock(&pdev->dev.mutex)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  lock(&pdev->dev.mutex)
+
+ *** DEADLOCK ***
+
+CPU0: sriov_numvfs_store() -> device_lock(&pdev->dev) ->
+      pci_lock_rescan_remove()
+CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+      ... -> __pci_bus_lock() -> pci_dev_lock()
+
+With PCI_RESET_NO_RESTORE, pci_reset_bridge() uses blocking pci_slot_lock()
+or pci_bus_lock(), which takes device_lock(&dev->dev) on subordinate devices
+while holding pci_rescan_remove_lock.  Concurrent SR-IOV VF configuration on
+a subordinate PF wedges both tasks and pci_rescan_remove_lock, and lockdep
+will not report it because dev->mutex uses lockdep_set_novalidate_class().
+
+[Severity: High]
+Does the pci_rescan_remove_lock / ctrl->reset_lock inversion in
+pci_bus_error_reset() expose a guest-to-host denial of service on
+VFIO-assigned devices?
+
+A guest with a VFIO-assigned PCIe device under a hotplug-capable port can
+trigger AER recovery into pci_bus_error_reset() -> pci_reset_bridge() ->
+pciehp_reset_slot(), taking down_write_nested(&ctrl->reset_lock, ctrl->dept=
+h)
+while holding pci_rescan_remove_lock.  Racing with pciehp_ist() in
+pciehp_configure_device() or pciehp_unconfigure_device() permanently wedges
+PCIe hotplug and host-wide PCI topology operations.
+
+[Severity: High]
+Does holding pci_rescan_remove_lock across the entire reset in
+pci_bus_error_reset() and pci_try_reset_bridge() stall all PCI topology
+operations during hardware reset waits?
+
+Inside pci_reset_bridge(), bridge->subordinate is already captured with
+pci_bus_get() and bus->slots is snapshotted with kobject_get() under
+pci_slot_mutex, yet pci_rescan_remove_lock stays held across
+__pci_bridge_wait_for_secondary_bus() and pci_dev_wait(), which can poll for
+up to PCIE_RESET_READY_POLL_MS (60 seconds) per unresponsive device.
+
+On PowerNV, an unprivileged VFIO user can invoke ioctl(VFIO_EEH_PE_OP) with
+VFIO_EEH_PE_RESET_HOT -> eeh_pe_reset() -> pnv_eeh_reset() ->
+pci_bus_error_reset(), letting a guest repeatedly stall unrelated hotplug,
+SR-IOV, rescan/remove, and error recovery host-wide.  Concurrent sysfs
+reset_subordinate writes across multiple bridges also serialize behind this
+global lock.
+
+> @@ -5995,7 +6003,12 @@ int pci_bus_error_reset_locked(struct pci_dev *bri=
+dge)
+>  EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
+
+[Severity: Low]
+Now that pci_reset_bridge() asserts pci_rescan_remove_lock is held, should
+the exported pci_bus_error_reset_locked() have a kernel-doc comment stating
+that callers must hold pci_rescan_remove_lock?
+
+Sibling _locked() helpers in drivers/pci/ use different locking contracts
+(for example, pci_reset_function_locked() expects device_lock while
+pci_stop_and_remove_bus_device_locked() acquires pci_rescan_remove_lock
+internally), so documenting the precondition on pci_bus_error_reset_locked()
+helps prevent caller misuse.
+
+>  int pci_try_reset_bridge(struct pci_dev *bridge)
+>  {
+> -	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
+> +	int rc;
+> +
+> +	pci_lock_rescan_remove();
+> +	rc =3D pci_reset_bridge(bridge, PCI_RESET_RESTORE);
+> +	pci_unlock_rescan_remove();
+> +	return rc;
+>  }
+
+[Severity: High]
+Can acquiring pci_rescan_remove_lock in pci_try_reset_bridge() ABBA deadlock
+sysfs reset_subordinate writes with device removal?
+
+CPU0                              CPU1
+----                              ----
+kn->active (reset_subordinate)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  kernfs_drain(reset_subordinate)
+
+ *** DEADLOCK ***
+
+CPU0: reset_subordinate_store() -> pci_try_reset_bridge() ->
+      pci_lock_rescan_remove()
+CPU1: pci_stop_and_remove_bus_device_locked() -> pci_destroy_dev() ->
+      device_del() -> device_remove_groups() -> kernfs_remove()
+
+reset_subordinate_store() invokes pci_try_reset_bridge() while kernfs holds
+kn->active for dev_attr_reset_subordinate (without
+sysfs_break_active_protection()), whereas removing the bridge or an ancestor
+holds pci_rescan_remove_lock across device_del() and blocks in
+kernfs_drain().  Blocking unconditionally on pci_rescan_remove_lock also
+undermines the non-blocking try-reset semantics of pci_try_reset_bridge().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223074336.1022=
+834-1-jiangtianfeng@linux.alibaba.com?part=3D6
