@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054740;
-	b=azKCVI8Ko7uELFtpi38MqmxjvOzU/rhzCRj9v71WBrzjvRq1CQbOzxjFqPttnyiGg2rY
-	 3Wrg9rH+Mj/0wjfw5oGlkOu0yhjtM4zVFIaQXWr1c8l5QwQ+KWIwl5nBQMziGcuVYhNFq
-	 4BwSxkuahqrS6cj4STAn246986nyzVbT9TiTbdknCjsSryaPayNXqwtppAJlvwDTj5OFm
-	 zEXfUgoZ4uOYNuMUCm2ff0Gt7sLsswrwjVxksB0704P+/WK3UcEEb+WgC+1GQnXYKH144
-	 60t8xhVdGYQX4w4rF2F81Cx/n87IZETT6XFHzyDML4kx0Q6IniGRf60P94P32t6m1FQ==
+	t=1798054907;
+	b=weBRyxPsRFCdWncBZlie4d8mx7HLy1us/Vg7YVYQ/MeCYaqcCK3dLq8AvVBkaxHAvEYT
+	 PhyOJEBIrpUvbDy/P47VnzgbGvmt5bKmH1VdXsHwf4ZdBRkL2fRjKQSLWZLWtBLnbxoAq
+	 eChhxqEjFqadh2hCs/iVw2W+OcSOGhTjeyU9lBb2vzRcii7Q49Rf55JIrbobXurEo+NEv
+	 ZqzTRxRw2jb+Gj9CBabetMZnWh9iaZJyZM0SnLeJk9EUfM717iNH2AXuNpZcyhkstGKoO
+	 C+QKyhtkDmDXwYw1nWSjhNhmkKUPd+5zwVxDO5xHLnS8e6F285NIbxtLi7BB11YwBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054740;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=mCUD1XVLMV+E1AfX+AsHcom97RrSi1i1lm64QERO2Cw=;
-	b=36F2F9/u0qoN5MeYSgTxUdmEf3O4o5XgBEoV1ohH/kQxPVp0co8f2tQjTQh2dwlCbVcY
-	 6g20slWthDAcj/wMQ9Gq3soC4zTStRb3BD1bzKZyM3yr/dBkiP3zqSZ4Fp51nklkfn+a4
-	 odhT1QLGc1PijKe/wihNMmYizllkfLjy9zGgpUydT2a3aVLZM9K1YkMKSTYWleSZaLaL7
-	 6f3/VjEZpRBrzaElVy6lreUU2Csk6Y9QX225eQn/6RXrC8oe380csVCcI6ixKo0+kZPmK
-	 4rcjRdIxdnzHqGtrKZbQXOQXUzdxujXjrXjdaz6/GopgDOEMD+mpNHxZT/AEoAEUPFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054907;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ggFsEOyE66WqL5Va+x4UcmVgyiPEhc1w/wvicQjQRAI=;
+	b=qo9IuXZWxPVwWS5wBMDYbi/yPMWsH5NsQAaxBZvk3NvqXfr9B2omGI5dSWWEm+qNQpzg
+	 mdmq7PhozgikUdsd5gi/gqnop/gKp9UgHSJBHVps0Hw+txw5GmGiNiu6Xjz0Zb+dzPflE
+	 ErxePWjvVe0odQAH/xjIK4ZfoyjPO4O7XiMRpHSmkKLW2OqxRS9raFl+eMJjM1MK/bGVF
+	 3+1tNvplYBeDnYzx70Y1wZFga78pF5aZJCOxOArWMFk825bAOP85OcOmom7eP17FBdgM/
+	 4ffkkI33vhhhv8mYxlCQDw+DJcWT22YAmOt/UpcfZWBvYbKxR7Wf4cO5lYS078ibHNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO51IYyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKEweTxN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89D4606A31A;
-	Wed, 23 Dec 2026 19:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E00606A33B;
+	Wed, 23 Dec 2026 19:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO51IYyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDC61F000D9;
-	Wed, 23 Dec 2026 19:38:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKEweTxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5EF51F000DA;
+	Wed, 23 Dec 2026 19:41:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054739;
-	bh=mCUD1XVLMV+E1AfX+AsHcom97RrSi1i1lm64QERO2Cw=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=GO51IYyhQbf1xFvP4cEIF14ePx+ojuEJBDhYFRStglOhvorwacjSekZGYCRCRM3vG
-	 QZrp0zcQ3NNnjXkPR1qNuIw6ZkmHKzocVS3PGxHFEauJvrz9jVkJpC3gm2PBSFSjbd
-	 Efg9XzQoHAoj8r8soh++PIvE7oy7ReJ78PBxsLtzeK7LU00SMfZhrQZ6WpepCI8pRr
-	 OPjDNwQ7Z32CwdP+n0R7h3CiI9eZEjSJ9LT/zZah4NHfMS5LzaYKtHmZEhMXVNOtUM
-	 K5YjBL/8zf9gP+sqrWNYFYkC3lP2Jd3SjMGiC2YFEKq2+29aDl02HRMrWwLw/O6g2j
-	 x00fvNu7ZoLcg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC203808236;
-	Wed, 23 Dec 2026 19:38:59 +0000 (UTC)
-Subject: Re: [GIT PULL] more s390 updates for 7.5 merge window
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261223065930.3711947A74-agordeev@linux.ibm.com>
-References: <20261223065930.3711947A74-agordeev@linux.ibm.com>
-X-PR-Tracked-List-Id: <linux-s390.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261223065930.3711947A74-agordeev@linux.ibm.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.5-2
-X-PR-Tracked-Commit-Id: 49d56bdc3eff83b6810944008e782f343f347b63
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 50a3e5958f252937e69a920d5823601a60dd708f
-Message-Id: <179805473806.1912100.12653019800333997539.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 19:38:58 +0000
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+	s=k20260515; t=1798054907;
+	bh=ggFsEOyE66WqL5Va+x4UcmVgyiPEhc1w/wvicQjQRAI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hKEweTxN/6TLwLcGooJwYubMEVPYOfW9K0nTL6Ef1/TC28owpL4+zBWpoB7cQStkX
+	 vuyquoHnwWMdCc3Ncqi2vND6icg/soNPsvfYq/s8yJDmIzEJ5WacGj8DY53Bg1q1L0
+	 dq2PujzeM3u3FSeGarcgPF/pqN+PHrDp74LaOLDt2SqnzQgaBPeDIyGfhSKPoC0GK+
+	 eTq/WAOozGT9GDJ0bY/gp8Do1J7epPvUd7wOzpIScvP91JVgi0MK+n5zms2clp2sIn
+	 xfMWWnBCp7bquyCFNruWP4DutxaLg+14X7hjh1zAEQu9bWsSi+fx1nCLYBecywkJPn
+	 kim/kleTNh0Xw==
+Date: Wed, 23 Dec 2026 11:41:45 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH] tools/testing/crypto: Remove unused chacha20-s390 test
+ module
+Message-ID: <20261223194145.GA6642@quark>
+References: <20261223030037.45272-1-ebiggers@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -67,16 +58,30 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223030037.45272-1-ebiggers@kernel.org>
 
-The pull request you sent on Wed, 23 Dec 2026 07:59:30 +0100:
+On Tue, Dec 22, 2026 at 07:00:37PM -0800, Eric Biggers wrote:
+> When the s390 implementation of the ChaCha library was added in v5.19, a
+> standalone test module was added to test and benchmark it.
+> 
+> Now that the ChaCha KUnit test suite serves that purpose, this
+> architecture-specific test module is redundant.
+> 
+> Also, it's been broken since at least v6.18, since it hardcodes skcipher
+> driver names that were changed in v6.18.  Indeed, this test module isn't
+> wired up to anything; it most likely has never been run after its
+> initial contribution in v5.19.
+> 
+> Remove it.
+> 
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> ---
+> 
+> This patch is targeting libcrypto-fixes.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git tags/s390-7.5-2
+Applied to libcrypto-fixes.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/50a3e5958f252937e69a920d5823601a60dd708f
-
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+- Eric
