@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984888;
-	b=D3kh2/ptgh5P+cqc5Mr6RFZrdEW1CCtabtoStIA5k/DXsRXl0JsXFaugQDKHnjINBOA8
-	 s47QTJS8VNhEzRXZA0RNYFYd6HaJ0dbS3CKVhOPBFfOiNMjnLJJ6nCo6MWSFAo0bKIkMM
-	 zypzwoBpedGeCAEaQ7LNjv/XnlbxcgOloZdm9gVa5T0wwSyhINwXxdBUN4WOzgSP4P9Wo
-	 gXGRR2qLY+rEaJ/xW2MFVPF5BU8ZrEwRNkRRfrU+2G5ekabPWPNqEtUv2ztpgY6h6U0sh
-	 1EJVRHL43RcxmReivum3EhUmiHgM9KOYRlwKRzIOXpUgK7HIOUJxbPCeiydR9Sua+7g==
+	t=1797994871;
+	b=0JGp3MIDQhgn7MWSgteiAZ+UlUXUO9lxhydpv9pbGHGomwUoZH3P+tg5HGA0gDS7LI8D
+	 dkkkCfT1wKUrt7/EDcmybawUnq5i7KmA2jR1LL2Ih/yhEF+fkWZKCzeh8uR8Kwd1g0AtQ
+	 g255jiLqUS2InyoPhbIs7pUlYO2WKtXAQNQI0S6Pdmk1TnrQbg14tl4XfBjxVYUpa+MKU
+	 DCtR+F1Bfkvc5nbQXAEFCTOJLR94EEeC8V4Yv0w4DsDu18GGorNTsqRk+6XU0/DAoZD6v
+	 hmCmQLTaxaNhc1GAbO4YK2omZ9QwMal7Ak8QDLuuqdoLw5vj4gU6QoTGoaWf3xaxQUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984888;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Mu09KhzKFras4DpFs+KilWoXJB+VCSrq7jV8gaG1Dq4=;
-	b=CYyaO8TvObZb0btVAf1PzvFitxAWUxD1hKEm9AM9jAwQzwqysPKkIfrjMU5sGUitlK5C
-	 K5wdI/R9Pp3erpooa9J7pt5otD91vEIIt6ndv6PcBuKwg0Lf1amxAcypZO9ZFCunPM4Qc
-	 R9qydP9zLTGTvHwAhONwg+7TyQjfBTV2kbH7KKgB9+Z52jIZTL3wVNXaW0x1NhAyoGEIQ
-	 7+l317E6cbmwnw+ClZ/jtIZcPzp6nMcGUoN4wlmoWSOOQT7I//BNLikV//r9fXaZWVS4l
-	 PAuYGGA/Z+91bUJ9eOUKGpoA7wkznwGi6EayCroztEKsYoogVOUaszz5h7s2+DxKY/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994871;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9d05sexIGWBrdTdTkVJSSOHH1Q+Sulb2ks14aEAAgg8=;
+	b=MA4aFyiReZDy+VGJVq00q3soBTzhXi9xsSH3zKljgxu1Q35u369wBm25N0avV+UGwfZs
+	 59m+5fvzqWH4uZIIjwV7v2oxq8g5PE7uFLx5l2aivYJFxZInzreYS0oAJ6gqmbErN6nh9
+	 4JiCs8crqIfu8XqjOF4FDY3LwK3esZayf3HOU08QV0L2Tk4TWLPukU+TdEapQtTGcihvP
+	 CBaEZixIfJO6EX0qNRViAyWrEjuVaTMWJBVBa7LiVECDLx5iXNna1SxyFzmt9tKKZujd6
+	 P344qJoHi+aeQTwFqrWBhmW6035KhsRJe7C1/CHkmt+O7zu9up3JOXmIhMur8v/cC8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU3lhrvK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJgN57UJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5673C606A68D;
-	Wed, 23 Dec 2026 00:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B560A262E;
+	Wed, 23 Dec 2026 03:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU3lhrvK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8157C1F000DE;
-	Wed, 23 Dec 2026 00:14:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJgN57UJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B571F000DA;
+	Wed, 23 Dec 2026 03:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797984888;
-	bh=Mu09KhzKFras4DpFs+KilWoXJB+VCSrq7jV8gaG1Dq4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LU3lhrvKwP3tsY0b1itxzFbXmwVJxbctDUNk50k1anr7NamJHPRe6ZX0w3jHRPUxO
-	 A2neip2CRMJsrfKoteJVfKBfxA1eEBH+aN/z3UVBcn99BT67TrTiSLjH0k1vhCtZU9
-	 /Z/r2Hz/Wh6x/jwT045Dn74VGPb1XrKD4dGM0JlGF7YeM4EEtFZqMly1TA746qsx0v
-	 e61obXnSqfKb98om+Ht+xkXKkIdqcSKacVi5rzEVyVpgOlfEK15L9tJ9j5dfJF6FGw
-	 YArJ1fDpFmdTs2FXYKZFgguQfbAkqvW4Gnd0DaqvuLPe1g0ZUNvNQ/snNhf4GyDvrY
-	 4z3+dj4esnvnA==
-Subject: Re: [PATCH net v2] net/iucv: reconcile the socket state when
- connect() severs the path
-From: netdev-bot+sashiko@kernel.org
-To: hexlabsecurity@proton.me
-Cc: kuba@kernel.org, wintera@linux.ibm.com, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, davem@davemloft.net,
- hidayath@linux.ibm.com, netdev@vger.kernel.org, nagamani@linux.ibm.com,
- linux-s390@vger.kernel.org, horms@kernel.org, twinkler@linux.ibm.com,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 00:14:47 +0000
-Message-ID: <179798488711.179043.11383135053382852375@kernel.org>
-In-Reply-To: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me>
-References: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797994871;
+	bh=9d05sexIGWBrdTdTkVJSSOHH1Q+Sulb2ks14aEAAgg8=;
+	h=From:To:Cc:Subject:Date;
+	b=dJgN57UJtLlCGAmtosb4eFAthqXZBFWDPR63zGY1VActMDR2ZLytEpfj5WNoihup5
+	 nAUizRWj3eJ3jSqqOFzScY5BxZtDHtamnuC7za7+YkqQYvqy82JKkHDYHpH6QtXgoQ
+	 xd4aCoezSPUujIOCJEbiSsgiO2oxQvNUar5LINKeBWS5V0AldBv1C4ujx5+a0BzH2u
+	 a/XYYMyrsfPtLLPNP5LMBJdygQVvJS9Jozu3Uy9+EoMJTppbay+ksPg1OkvA8aHQDL
+	 JWta+6wPIphYfK/FxvcY15XNsqmlg/5JBX7wnhZbPOFNcDJgIsUKLOnk35UZwla3Nm
+	 2N9Moi5JrDMtg==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-s390@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] tools/testing/crypto: Remove unused chacha20-s390 test module
+Date: Tue, 22 Dec 2026 19:00:37 -0800
+Message-ID: <20261223030037.45272-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -65,206 +59,468 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+When the s390 implementation of the ChaCha library was added in v5.19, a
+standalone test module was added to test and benchmark it.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
+Now that the ChaCha KUnit test suite serves that purpose, this
+architecture-specific test module is redundant.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Also, it's been broken since at least v6.18, since it hardcodes skcipher
+driver names that were changed in v6.18.  Indeed, this test module isn't
+wired up to anything; it most likely has never been run after its
+initial contribution in v5.19.
 
-- [High] The fix's correctness argument ("Once the sever has returned,
-  the iucv tasklet runs no callback for the path") assumes the socket…
-- [Medium] The commit body understates what the bug does.
-- [Medium] The patch puts sk_state right only after iucv_sever_path() has
-  returned, so a CONNECTED-with-NULL-path window remains.
+Remove it.
 
---
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
 
-net/iucv: reconcile the socket state when connect() severs the path
+This patch is targeting libcrypto-fixes.
 
-This patch handles a connack that arrives between iucv_sock_wait()
-failing and the iucv_sever_path() call in iucv_sock_connect(). If the
-socket is still IUCV_CONNECTED after the sever, it is moved to
-IUCV_DISCONN, so it no longer claims a connection whose path is gone.
+ tools/testing/crypto/chacha20-s390/Makefile   |  12 -
+ .../testing/crypto/chacha20-s390/run-tests.sh |  34 --
+ .../crypto/chacha20-s390/test-cipher.c        | 368 ------------------
+ 3 files changed, 414 deletions(-)
+ delete mode 100644 tools/testing/crypto/chacha20-s390/Makefile
+ delete mode 100644 tools/testing/crypto/chacha20-s390/run-tests.sh
+ delete mode 100644 tools/testing/crypto/chacha20-s390/test-cipher.c
 
-> it no longer has. A later sendmsg() or poll() reads iucv->path->msglim
-> through the NULL pointer in iucv_below_msglim(). The sever runs on
+diff --git a/tools/testing/crypto/chacha20-s390/Makefile b/tools/testing/crypto/chacha20-s390/Makefile
+deleted file mode 100644
+index db81cd2fb9c5e..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/Makefile
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-#
+-# Copyright (C) 2022 Red Hat, Inc.
+-# Author: Vladis Dronov <vdronoff@gmail.com>
+-
+-obj-m += test_cipher.o
+-test_cipher-y := test-cipher.o
+-
+-all:
+-	make -C /lib/modules/$(shell uname -r)/build/ M=$(PWD) modules
+-clean:
+-	make -C /lib/modules/$(shell uname -r)/build/ M=$(PWD) clean
+diff --git a/tools/testing/crypto/chacha20-s390/run-tests.sh b/tools/testing/crypto/chacha20-s390/run-tests.sh
+deleted file mode 100644
+index 43108794b9969..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/run-tests.sh
++++ /dev/null
+@@ -1,34 +0,0 @@
+-#!/bin/bash
+-# SPDX-License-Identifier: GPL-2.0
+-#
+-# Copyright (C) 2022 Red Hat, Inc.
+-# Author: Vladis Dronov <vdronoff@gmail.com>
+-#
+-# This script runs (via instmod) test-cipher.ko module which invokes
+-# generic and s390-native ChaCha20 encryprion algorithms with different
+-# size of data. Check 'dmesg' for results.
+-#
+-# The insmod error is expected:
+-# insmod: ERROR: could not insert module test_cipher.ko: Operation not permitted
+-
+-lsmod | grep chacha | cut -f1 -d' ' | xargs rmmod
+-modprobe chacha_generic
+-modprobe chacha_s390
+-
+-# run encryption for different data size, including whole block(s) +/- 1
+-insmod test_cipher.ko size=63
+-insmod test_cipher.ko size=64
+-insmod test_cipher.ko size=65
+-insmod test_cipher.ko size=127
+-insmod test_cipher.ko size=128
+-insmod test_cipher.ko size=129
+-insmod test_cipher.ko size=511
+-insmod test_cipher.ko size=512
+-insmod test_cipher.ko size=513
+-insmod test_cipher.ko size=4096
+-insmod test_cipher.ko size=65611
+-insmod test_cipher.ko size=6291456
+-insmod test_cipher.ko size=62914560
+-
+-# print test logs
+-dmesg | tail -170
+diff --git a/tools/testing/crypto/chacha20-s390/test-cipher.c b/tools/testing/crypto/chacha20-s390/test-cipher.c
+deleted file mode 100644
+index 9f61454ed077f..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/test-cipher.c
++++ /dev/null
+@@ -1,368 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0
+- *
+- * Copyright (C) 2022 Red Hat, Inc.
+- * Author: Vladis Dronov <vdronoff@gmail.com>
+- */
+-
+-#include <asm/elf.h>
+-#include <asm/uaccess.h>
+-#include <asm/smp.h>
+-#include <crypto/skcipher.h>
+-#include <crypto/akcipher.h>
+-#include <crypto/acompress.h>
+-#include <crypto/rng.h>
+-#include <crypto/kpp.h>
+-#include <crypto/internal/simd.h>
+-#include <crypto/chacha.h>
+-#include <crypto/aead.h>
+-#include <crypto/hash.h>
+-#include <linux/crypto.h>
+-#include <linux/debugfs.h>
+-#include <linux/delay.h>
+-#include <linux/err.h>
+-#include <linux/fs.h>
+-#include <linux/fips.h>
+-#include <linux/kernel.h>
+-#include <linux/kthread.h>
+-#include <linux/module.h>
+-#include <linux/sched.h>
+-#include <linux/scatterlist.h>
+-#include <linux/time.h>
+-#include <linux/vmalloc.h>
+-#include <linux/zlib.h>
+-#include <linux/once.h>
+-#include <linux/random.h>
+-#include <linux/slab.h>
+-#include <linux/string.h>
+-
+-static unsigned int data_size __read_mostly = 256;
+-static unsigned int debug __read_mostly = 0;
+-
+-/* tie all skcipher structures together */
+-struct skcipher_def {
+-	struct scatterlist sginp, sgout;
+-	struct crypto_skcipher *tfm;
+-	struct skcipher_request *req;
+-	struct crypto_wait wait;
+-};
+-
+-/* Perform cipher operations with the chacha lib */
+-static int test_lib_chacha(u8 *revert, u8 *cipher, u8 *plain)
+-{
+-	struct chacha_state chacha_state;
+-	u8 iv[16], key[32];
+-	u64 start, end;
+-
+-	memset(key, 'X', sizeof(key));
+-	memset(iv, 'I', sizeof(iv));
+-
+-	if (debug) {
+-		print_hex_dump(KERN_INFO, "key: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, key, 32, 1);
+-
+-		print_hex_dump(KERN_INFO, "iv:  ", DUMP_PREFIX_OFFSET,
+-			       16, 1, iv, 16, 1);
+-	}
+-
+-	/* Encrypt */
+-	chacha_init(&chacha_state, (u32 *)key, iv);
+-
+-	start = ktime_get_ns();
+-	chacha_crypt_arch(&chacha_state, cipher, plain, data_size, 20);
+-	end = ktime_get_ns();
+-
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "encr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, cipher,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	pr_info("lib encryption took: %lld nsec", end - start);
+-
+-	/* Decrypt */
+-	chacha_init(&chacha_state, (u32 *)key, iv);
+-
+-	start = ktime_get_ns();
+-	chacha_crypt_arch(&chacha_state, revert, cipher, data_size, 20);
+-	end = ktime_get_ns();
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "decr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, revert,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	pr_info("lib decryption took: %lld nsec", end - start);
+-
+-	return 0;
+-}
+-
+-/* Perform cipher operations with skcipher */
+-static unsigned int test_skcipher_encdec(struct skcipher_def *sk,
+-					 int enc)
+-{
+-	int rc;
+-
+-	if (enc) {
+-		rc = crypto_wait_req(crypto_skcipher_encrypt(sk->req),
+-				     &sk->wait);
+-		if (rc)
+-			pr_info("skcipher encrypt returned with result"
+-				"%d\n", rc);
+-	}
+-	else
+-	{
+-		rc = crypto_wait_req(crypto_skcipher_decrypt(sk->req),
+-				     &sk->wait);
+-		if (rc)
+-			pr_info("skcipher decrypt returned with result"
+-				"%d\n", rc);
+-	}
+-
+-	return rc;
+-}
+-
+-/* Initialize and trigger cipher operations */
+-static int test_skcipher(char *name, u8 *revert, u8 *cipher, u8 *plain)
+-{
+-	struct skcipher_def sk;
+-	struct crypto_skcipher *skcipher = NULL;
+-	struct skcipher_request *req = NULL;
+-	u8 iv[16], key[32];
+-	u64 start, end;
+-	int ret = -EFAULT;
+-
+-	skcipher = crypto_alloc_skcipher(name, 0, 0);
+-	if (IS_ERR(skcipher)) {
+-		pr_info("could not allocate skcipher %s handle\n", name);
+-		return PTR_ERR(skcipher);
+-	}
+-
+-	req = skcipher_request_alloc(skcipher, GFP_KERNEL);
+-	if (!req) {
+-		pr_info("could not allocate skcipher request\n");
+-		ret = -ENOMEM;
+-		goto out;
+-	}
+-
+-	skcipher_request_set_callback(req, CRYPTO_TFM_REQ_MAY_BACKLOG,
+-					  crypto_req_done,
+-					  &sk.wait);
+-
+-	memset(key, 'X', sizeof(key));
+-	memset(iv, 'I', sizeof(iv));
+-
+-	if (crypto_skcipher_setkey(skcipher, key, 32)) {
+-		pr_info("key could not be set\n");
+-		ret = -EAGAIN;
+-		goto out;
+-	}
+-
+-	if (debug) {
+-		print_hex_dump(KERN_INFO, "key: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, key, 32, 1);
+-
+-		print_hex_dump(KERN_INFO, "iv:  ", DUMP_PREFIX_OFFSET,
+-			       16, 1, iv, 16, 1);
+-	}
+-
+-	sk.tfm = skcipher;
+-	sk.req = req;
+-
+-	/* Encrypt in one pass */
+-	sg_init_one(&sk.sginp, plain, data_size);
+-	sg_init_one(&sk.sgout, cipher, data_size);
+-	skcipher_request_set_crypt(req, &sk.sginp, &sk.sgout,
+-				   data_size, iv);
+-	crypto_init_wait(&sk.wait);
+-
+-	/* Encrypt data */
+-	start = ktime_get_ns();
+-	ret = test_skcipher_encdec(&sk, 1);
+-	end = ktime_get_ns();
+-
+-	if (ret)
+-		goto out;
+-
+-	pr_info("%s tfm encryption successful, took %lld nsec\n", name, end - start);
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "encr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, cipher,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Prepare for decryption */
+-	memset(iv, 'I', sizeof(iv));
+-
+-	sg_init_one(&sk.sginp, cipher, data_size);
+-	sg_init_one(&sk.sgout, revert, data_size);
+-	skcipher_request_set_crypt(req, &sk.sginp, &sk.sgout,
+-				   data_size, iv);
+-	crypto_init_wait(&sk.wait);
+-
+-	/* Decrypt data */
+-	start = ktime_get_ns();
+-	ret = test_skcipher_encdec(&sk, 0);
+-	end = ktime_get_ns();
+-
+-	if (ret)
+-		goto out;
+-
+-	pr_info("%s tfm decryption successful, took %lld nsec\n", name, end - start);
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "decr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, revert,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Dump some internal skcipher data */
+-	if (debug)
+-		pr_info("skcipher %s: cryptlen %d blksize %d stride %d "
+-			"ivsize %d alignmask 0x%x\n",
+-			name, sk.req->cryptlen,
+-			crypto_skcipher_blocksize(sk.tfm),
+-			crypto_skcipher_alg(sk.tfm)->walksize,
+-			crypto_skcipher_ivsize(sk.tfm),
+-			crypto_skcipher_alignmask(sk.tfm));
+-
+-out:
+-	if (skcipher)
+-		crypto_free_skcipher(skcipher);
+-	if (req)
+-		skcipher_request_free(req);
+-	return ret;
+-}
+-
+-static int __init chacha_s390_test_init(void)
+-{
+-	u8 *plain = NULL, *revert = NULL;
+-	u8 *cipher_generic = NULL, *cipher_s390 = NULL;
+-	int ret = -1;
+-
+-	pr_info("s390 ChaCha20 test module: size=%d debug=%d\n",
+-		data_size, debug);
+-
+-	/* Allocate and fill buffers */
+-	plain = vmalloc(data_size);
+-	if (!plain) {
+-		pr_info("could not allocate plain buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	memset(plain, 'a', data_size);
+-	get_random_bytes(plain, (data_size > 256 ? 256 : data_size));
+-
+-	cipher_generic = vzalloc(data_size);
+-	if (!cipher_generic) {
+-		pr_info("could not allocate cipher_generic buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	cipher_s390 = vzalloc(data_size);
+-	if (!cipher_s390) {
+-		pr_info("could not allocate cipher_s390 buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	revert = vzalloc(data_size);
+-	if (!revert) {
+-		pr_info("could not allocate revert buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "src: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, plain,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Use chacha20 generic */
+-	ret = test_skcipher("chacha20-generic", revert, cipher_generic, plain);
+-	if (ret)
+-		goto out;
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("generic en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("generic en/decryption check OK\n");
+-
+-	memset(revert, 0, data_size);
+-
+-	/* Use chacha20 s390 */
+-	ret = test_skcipher("chacha20-s390", revert, cipher_s390, plain);
+-	if (ret)
+-		goto out;
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("s390 en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("s390 en/decryption check OK\n");
+-
+-	if (memcmp(cipher_generic, cipher_s390, data_size)) {
+-		pr_info("s390 vs generic check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("s390 vs generic check OK\n");
+-
+-	memset(cipher_s390, 0, data_size);
+-	memset(revert, 0, data_size);
+-
+-	/* Use chacha20 lib */
+-	test_lib_chacha(revert, cipher_s390, plain);
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("lib en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("lib en/decryption check OK\n");
+-
+-	if (memcmp(cipher_generic, cipher_s390, data_size)) {
+-		pr_info("lib vs generic check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("lib vs generic check OK\n");
+-
+-	pr_info("--- chacha20 s390 test end ---\n");
+-
+-out:
+-	if (plain)
+-		vfree(plain);
+-	if (cipher_generic)
+-		vfree(cipher_generic);
+-	if (cipher_s390)
+-		vfree(cipher_s390);
+-	if (revert)
+-		vfree(revert);
+-
+-	return -1;
+-}
+-
+-static void __exit chacha_s390_test_exit(void)
+-{
+-	pr_info("s390 ChaCha20 test module exit\n");
+-}
+-
+-module_param_named(size, data_size, uint, 0660);
+-module_param(debug, int, 0660);
+-MODULE_PARM_DESC(size, "Size of a plaintext");
+-MODULE_PARM_DESC(debug, "Debug level (0=off,1=on)");
+-
+-module_init(chacha_s390_test_init);
+-module_exit(chacha_s390_test_exit);
+-
+-MODULE_DESCRIPTION("s390 ChaCha20 self-test");
+-MODULE_AUTHOR("Vladis Dronov <vdronoff@gmail.com>");
+-MODULE_LICENSE("GPL v2");
 
-[Severity: Medium]
-Does this sentence cover the full impact? AF_IUCV depends on S390. The
-test notes after the --- separator say the NULL access lands in lowcore
-and does not fault. Later calls then run real IUCV operations with a
-struct iucv_path read from address 0, not just a read of msglim.
-
-iucv_sock_shutdown() checks only sk_state before it sends:
-
-net/iucv/af_iucv.c:iucv_sock_shutdown() {
-    ...
-	if ((how == SEND_SHUTDOWN || how == SHUTDOWN_MASK) &&
-	    sk->sk_state == IUCV_CONNECTED) {
-		if (iucv->transport == AF_IUCV_TRANS_IUCV) {
-			...
-			err = pr_iucv->message_send(iucv->path, &txmsg,
-				IUCV_IPRMDATA, 0, (void *) iprm_shutdown, 8);
-    ...
-}
-
-iucv_sock_sendmsg() reads iucv->path->flags and passes iucv->path to
-iucv_send_iprm() or pr_iucv->message_send(). Either way,
-__iucv_message_send() then does:
-
-	parm->dpl.ippathid = path->pathid;
-
-So the IUCV SEND goes out on a path id taken from lowcore. The notes
-mention this ("sent an IUCV SEND on path 0"), but that text does not go
-into git.
-
-Every IUCV user in the guest shares the path id space. An unprivileged
-user could send the 8 byte shutdown message, or a sendmsg() payload, on
-a path that may belong to another connection.
-
-Could the commit message mention shutdown() and the misdirected IUCV
-SEND? Stable and CVE triage rely on that information.
-
-> diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-> index ce13fe3c85b52..654056c6a05c4 100644
-> --- a/net/iucv/af_iucv.c
-> +++ b/net/iucv/af_iucv.c
-> @@ -789,8 +789,16 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
->  	if (sk->sk_state == IUCV_DISCONN || sk->sk_state == IUCV_CLOSED)
->  		err = -ECONNREFUSED;
->  
-> -	if (err && iucv->transport == AF_IUCV_TRANS_IUCV)
-> +	if (err && iucv->transport == AF_IUCV_TRANS_IUCV) {
->  		iucv_sever_path(sk, 0);
-> +		/* A connack may have landed while the wait was unwinding; the
-> +		 * path is gone, so the socket must not still claim it.
-> +		 */
-> +		if (sk->sk_state == IUCV_CONNECTED) {
-> +			sk->sk_state = IUCV_DISCONN;
-> +			sk->sk_state_change(sk);
-> +		}
-
-[Severity: Medium]
-Can a lockless poll() still see IUCV_CONNECTED with a NULL path? The
-state is fixed only after iucv_sever_path() returns, but the connack can
-land during the sever:
-
-iucv_sock_connect()
-  iucv_sever_path(sk, 0)
-    xchg(&iucv->path, NULL)
-    pr_iucv->path_sever()
-      iucv_path_sever()
-        spin_lock_bh(&iucv_table_lock)   <- waits for the tasklet
-
-iucv_tasklet_fn() (holding iucv_table_lock)
-  iucv_path_complete()
-    path = iucv_path_table[ipc->ippathid]   <- still registered
-    iucv_callback_connack()
-      sk->sk_state = IUCV_CONNECTED;
-
-The notes describe this ordering: "the sever waited for the callback,
-which set IUCV_CONNECTED before the sever returned".
-
->From that point until the new sk->sk_state = IUCV_DISCONN store, the
-socket is IUCV_CONNECTED with iucv->path == NULL. That span covers the
-rest of the sever hypercall, iucv_path_free() and the message_q drain.
-
-iucv_sock_poll() takes neither lock_sock() nor bh_lock_sock(), so a
-second thread can reach this during the window:
-
-iucv_sock_poll()
-  iucv_below_msglim()
-	if (sk->sk_state != IUCV_CONNECTED)
-		return 1;
-	if (iucv->transport == AF_IUCV_TRANS_IUCV)
-		return (atomic_read(&iucv->skbs_in_xmit) < iucv->path->msglim);
-
-It then reads msglim through NULL. sendmsg() and shutdown() are not
-affected because they take lock_sock().
-
-The patch does shrink the window from permanent to transient. Would
-closing it fully need iucv_callback_connack() and the failed connect to
-be serialised? For example, connack could check under bh_lock_sock()
-that path is still iucv->path. The other option is for readers to
-tolerate a missing path.
-
-iucv_callback_connrej() uses the same order: iucv_sever_path() first,
-then the state change. So the pattern is not limited to this spot.
-
-As a minor point, the tasklet writes sk_state and connect() and poll()
-read it with plain accesses. KCSAN will likely flag that.
-
-> +	}
->  
->  done:
->  	release_sock(sk);
-
-[Severity: High]
-The commit message says "Once the sever has returned, the iucv tasklet
-runs no callback for the path". Does that still hold when two threads
-call connect() on the same socket and it ends up with more than one
-registered path?
-
-iucv_sock_connect() checks the state before lock_sock() and does not
-check it again after taking the lock:
-
-	if (sk->sk_state != IUCV_OPEN && sk->sk_state != IUCV_BOUND)
-		return -EBADFD;
-	...
-	lock_sock(sk);
-
-iucv_sock_wait() drops the socket lock while it sleeps, so this can
-happen:
-
-thread A
-iucv_sock_connect()
-  afiucv_path_connect()      <- pathA in iucv_path_table[], private = sk
-  iucv_sock_wait()           <- releases lock, state still IUCV_BOUND
-
-thread B (passed the same unlocked check)
-iucv_sock_connect()
-  lock_sock(sk)
-  afiucv_path_connect()
-    iucv->path = iucv_path_alloc(...)   <- overwrites pathA
-  iucv_sock_wait()           <- O_NONBLOCK, fails immediately
-  iucv_sever_path(sk, 0)     <- severs pathB, iucv->path = NULL
-
-The state is still IUCV_BOUND, so the new check does nothing.
-
-A connack for pathA then goes through iucv_path_complete() and
-iucv_callback_connack(). That sets IUCV_CONNECTED without checking that
-path == iucv->path, and wakes thread A.
-
-Thread A sees IUCV_CONNECTED with err == 0 and skips the sever. Its
-connect() returns success with iucv->path == NULL. Later sendmsg(),
-poll() and shutdown() calls then hit the NULL path and the misdirected
-IUCV SEND. iucv_sock_create() has no capability check, so an
-unprivileged process can do this.
-
-Is pathA also leaked here? __iucv_sock_close() severs only iucv->path.
-After close() frees sk, pathA stays in iucv_path_table[] and
-handler->paths, with private pointing at the freed sock. A later sever
-from the peer on pathA would run this on freed memory:
-
-iucv_callback_connrej()
-	bh_lock_sock(sk);
-	iucv_sever_path(sk, 1);
-	sk->sk_state = IUCV_DISCONN;
-
-The rx and shutdown callbacks on pathA have the same problem.
-
-The missing recheck under lock_sock() is older than this patch. However,
-the fix relies on a one-path-per-socket invariant that this race breaks.
-
-Could iucv_sock_connect() recheck the state under lock_sock() and refuse
-a second connect while one is in progress? For example, it could return
--EALREADY if iucv->path is already set.
-
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-b4-disp-2c508754-v2-1-7895d7e943a4%40proton.me
+2.56.1
+
