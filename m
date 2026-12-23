@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013303;
-	b=HGPAMYONBDHZTw/qZ1BtSpkVZC2I0NKOhstXo1EoDuzsqVcbcT70hNf7deHWQAwNwsmf
-	 Fs5IoBeZRfTC/feojtmV/vkyHMKDhOPffGdizwUmnatzayBpRmW3IK4kq2SjabeLr8XLd
-	 SlmGSIj1gAU67epVXy88oBmbk+I4ZviPCDUBbnDUYYFmbinPVTVrCWHVA0wCRxgto74L1
-	 qw+cX5wEDwm1v31s6+aCE0Bn/s1e7GnHzejSE9dhQuzZCYOP+VeC9Iy9NJYTkCaXXahNJ
-	 VHu8O15VzMQc/k3Gr7PlVYgsAGd0rt2XOb0VfuSDARu3Y2LNp9+BFBN+ZteV5sLjGrg==
+	t=1798013407;
+	b=IyWJZoSCSFd2nsgMufgACxh4xAxZm64H8XFvx+H1T/82yv+xzbYjZ/EymYlhNESngRiT
+	 Nb3vYlYLm2UZNWrovpyNa0KleTig0aXRTINwxANLL7XdbN34izitLaBYrG5C2Z1uY1Si6
+	 jOT143maiKt5Pgg+FjIe90DFT/dUZx4oR5AxxsHBNX6NQ2Xu68uxJIrqJ4EP4/XGkmDt5
+	 d7DRqd6IBa1zmCGPaLXD6m6BthzwDLjMhhCoacpgM5pZgGw6ddfEX30Sbc8AUjpPFGdUl
+	 KACXAFm2buFJkP5Ckbi/L/8jRbefo7UCbAhNH0zkuqmL0+u/oObS+8nrp7tOTRrG7aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013407;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/4CRk0tdZRhgWNdmy0OCMtIixdr1Y1ZuxFgx9brQOgY=;
-	b=k2bQ5mlfAntsOR+lgeJQWgfl4LjbWUAdDrCXHHsWwL6L6XUWKvXMWTjybkfMiTDFUoNE
-	 XtNoZ0+YWDL4/DcX9MDKM9dHon9GRrolYDvKHeMDaLhbat4WqiL297KvMs6RJElWHeVLW
-	 UvxhavLZQWc/sXXXOHsTpd+2ZWxCogcmcgHawQCwEGVa4lI9j2UPMMVMfgcG22bsboxGG
-	 d2s4kdUSjF3B0pACBdacxRoTndz7hZ4EEAePKns/VdbnY0AaO+ITyIIfwe5LwrCRZM7dr
-	 3I2mRnqvzm92YHVWM8IQ7/pc74UYXjSLN3DoUm2rgapA54em1DhO1YmzwbDwAx7VF9A==
+	bh=qC44O/8oXaa0feMp2XXurYaAiItchjoIqUVBkk78ZiA=;
+	b=UN5bNI3Niy68yygtjnqW+oLT0YqApqsr/Go4DQegejmV8UkzUHs58N0U/8Oa18guRAv9
+	 gObK73pjTPKtJm3CpeXF6JUICgjwE1J72sC2sI3EGf4ARASWyJ6v/WRCVU+S1xnSHSbus
+	 tJTUWN0Xx7pQjD7KFtlVC2D0u4aMhcJ6FyflIiliD/5WAUMPHK+hbt2YkeZVvOYDsQO6L
+	 V2PIu+YMC/nvPehbPR7aw8fZnxwvo9WdTlqVT05FtFm5p439qlRZwrwTFXA+TLsBM6NIf
+	 CYO35avPGIN+FjqGR9sXFVsUKsIKuO5z56AtKpFwP2oY31lIVIieWiIWtmj2sKL5rPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIf1CSjW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn2S4yeY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28742606A31A;
-	Wed, 23 Dec 2026 08:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8E5606A31A;
+	Wed, 23 Dec 2026 08:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIf1CSjW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767501F000D9;
-	Wed, 23 Dec 2026 08:08:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn2S4yeY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5CF11F000DA;
+	Wed, 23 Dec 2026 08:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013302;
-	bh=/4CRk0tdZRhgWNdmy0OCMtIixdr1Y1ZuxFgx9brQOgY=;
+	s=k20260515; t=1798013407;
+	bh=qC44O/8oXaa0feMp2XXurYaAiItchjoIqUVBkk78ZiA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bIf1CSjWQ+kRL2tDtPtSlcOoUs+4my3twAXdIn7ILM8Fi/N/WtlWt6GPRCfM4G3pG
-	 cawO1CON3jQ3gvPT+9FMz41jDAsmj85HRGQ/HoeTvx7pRInO0u1KwuVBDyYT4jqrf7
-	 RMKEFd6UTnKWOhJ8hwSWhzchQzwC9obLLL1VDL6QtfgHJYCedqo2nfmz6dU7NZnP+F
-	 v8KF4Jn0RgN6fRagFdJU6mDKpkjh/j98mVhdh7iTDzhXVh5w+ME3JbbePkGNH4B/HX
-	 KARY8SuTbgkP5nyV30RzIUQ7p7Kv5BOu9V684a+7eUGtZmGJvxHPcmYm5CVL7cwa02
-	 fOoDFJqjIeJdA==
-Message-ID: <sashiko-outbox-285769@kernel.org>
+	b=Vn2S4yeYx4Dn2lyo9+O+zS7d2UKLAMrcgnfUL20BzyLU6tvDVN/btTFM/ZDb0zQUW
+	 p4KhavZKQmw4TSes3Ydeddqk4blT5rfb0OzP8jaLD4sw41xqEVqcCEFySZkegyrHI1
+	 TGfnBvz/5ince/kMR9ZDX8qYunjHrrhIzFGo8FHEXAUu/DHxoMiiYLLt0F7F4LoLCJ
+	 lA3gOtUgBjWCa3UjPW3zUwdDuz0pj6x2uR7dLQWgiykoKhSu/LWOmbQ7b4KU5T6Izy
+	 m46xTzNoFabxRC5oprT5vvKbIp0lwxR70SSAsXS8WwUccU+n4NuG18e4dNekFLTFfx
+	 +gotK3Aq0Asvg==
+Message-ID: <sashiko-outbox-285772@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 8/9] VFIO: PCI: Retain reset slot references
+Subject: Re: [PATCH v3 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261223074336.1022834-9-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
- <20261223074336.1022834-9-jiangtianfeng@linux.alibaba.com>
+ <20261223074336.1022834-10-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -62,192 +62,297 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:08:22 +0000
+Date: Wed, 23 Dec 2026 08:10:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] vfio/pci: silent 0 return in vfio_pci_for_each_slot_or_bus() on
-  NULL slot
-- [Medium] vfio/pci: kobject_get() on dying pdev->slot causes UAF with
-  debug release
-- [Medium] vfio/pci: unconditional pci_slot_mutex in
-  vfio_pci_for_each_slot_or_bus()
-- [Low] vfio/pci: exports internal pci_slot_mutex and duplicates
-  pci_destroy_slot()
-- [Low] vfio/pci: unused pdev field left in struct vfio_pci_walk_info
-- [Low] vfio/pci: duplicate pci_probe_reset_dev() in
-  vfio_pci_dev_set_resettable()
+- [High] pci: post-device_add() dev.bus assignment underflows refcount
+  and crashes
+- [Medium] pci: KUnit test fails build without CONFIG_LOCKDEP and fails
+  when disabled
+- [Medium] pci: missing KUnit cleanup for reset_test_real_group_exit()
+  causes UAF
+- [Medium] pci: static stub calls under pci_bus_sem leak global lock on
+  abort
+- [Medium] pci: stack/heap embedded kobjects cause UAF under
+  DEBUG_KOBJECT_RELEASE
+- [Medium] pci: unlocked dev->iommu clearing races with IOMMU group
+  sysfs readers
+- [Medium] pci: infinite recursion in pci_ats_supported() when
+  CONFIG_PCI_IOV=3Dn
+- [Low] pci: KUnit test includes private iommu-priv.h and couples
+  iommu.c
+- [Low] pci: NULL test->priv dereference in reset_test_exit() on OOM
+- [Low] pci: commit message claims missing hotplug worker lifetime test
 --
 
-commit d4eb001d7dc1bb5cd87be72193e753ba94430628
+commit 063b11341e08776d5787be1d5377fe4d7cd4919f
 Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-VFIO: PCI: Retain reset slot references
+PCI: KUnit: Test IOMMU-aware slot and bus resets
 
-This commit exports pci_slot_mutex, switches VFIO PCI reset probes to
-device-based helpers, and pins the reset slot kobject reference across
-the VFIO device lifetime and slot walks.
+This commit adds a KUnit test suite covering IOMMU-aware PCI slot and bus
+reset paths, along with static stub hooks in PCI and IOMMU core code and
+test helpers for exercising real IOMMU groups.
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index a32623b2f78a8..5738e76d7035f 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -38,6 +38,7 @@
->  #include "pci.h"
-> =20
->  DEFINE_MUTEX(pci_slot_mutex);
-> +EXPORT_SYMBOL_GPL(pci_slot_mutex);
-> =20
->  const char *pci_power_names[] =3D {
->  	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
+> Add direct production-path coverage for reset scope and probe behavior,
+> IOMMU restore ordering, real shared groups and DMA aliases, SR-IOV and
+> virtual buses, placeholder slots, hotplug worker lifetime, and multislot
+> fallback.
 
 [Severity: Low]
-Does pci_slot_mutex need to be exported to external modules?
+Is "hotplug worker lifetime" still covered by this patch?  None of the
+test cases in reset_test_cases[] exercise a hotplug worker or hotplug
+slot deregistration during reset; the only worker thread is
+reset_test_write_lock_worker() for pci_bus_sem contention.
 
-Exporting PCI core's internal slot lock leaks its lock hierarchy across
-subsystem boundaries and leads vfio_pci_core_device to store a raw
-slot_kobj pointer instead of struct pci_slot *, while duplicating
-pci_destroy_slot() in both vfio_pci_core_release_dev() and
-vfio_pci_core_register_device().  Keeping pci_slot_mutex private and
-encapsulating slot reference acquisition and release in PCI core helpers
-would avoid this.
+> diff --git a/drivers/pci/Kconfig b/drivers/pci/Kconfig
+> index 0c7408509ba24..496687ee1364b 100644
+> --- a/drivers/pci/Kconfig
+> +++ b/drivers/pci/Kconfig
+> @@ -271,6 +271,16 @@ config VGA_ARB_MAX_GPUS
+>  	  Reserves space in the kernel to maintain resource locking for
+>  	  multiple GPUS.  The overhead for each GPU is very small.
+> =20
+> +config PCI_KUNIT_TEST
+> +	bool "PCI core KUnit tests" if !KUNIT_ALL_TESTS
+> +	depends on KUNIT=3Dy && IOMMU_API && PCI_ATS
+> +	default KUNIT_ALL_TESTS
 
-> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
-_core.c
-> index 677d44d0b8922..dc2d0c6f1614b 100644
-> --- a/drivers/vfio/pci/vfio_pci_core.c
-> +++ b/drivers/vfio/pci/vfio_pci_core.c
-> @@ -961,6 +961,7 @@ struct vfio_pci_walk_info {
->  	int (*fn)(struct pci_dev *pdev, void *data);
->  	void *data;
->  	struct pci_dev *pdev;
-> +	struct pci_slot *slot_obj;
->  	bool slot;
->  	int ret;
->  };
+[Severity: Medium]
+Can this build when CONFIG_LOCKDEP is disabled?
+
+drivers/pci/pci_kunit_test.c checks lockdep_is_held() =3D=3D LOCK_STATE_HELD
+in reset_test_reentrant_lock() and several other tests without a
+CONFIG_LOCKDEP guard.  When CONFIG_LOCKDEP is off, LOCK_STATE_HELD is
+undefined and lockdep_is_held() is only an unimplemented forward
+declaration, causing a compile and link failure (including under
+CONFIG_KUNIT_ALL_TESTS=3Dy).
+
+Even with CONFIG_LOCKDEP=3Dy, lock_is_held_type() returns
+LOCK_STATE_UNKNOWN (-1) if lockdep is disabled at runtime, which makes
+the strict =3D=3D LOCK_STATE_HELD checks in reset_test_reentrant_lock() fail
+spuriously.  Should PCI_KUNIT_TEST depend on LOCKDEP or guard these
+checks, and tolerate LOCK_STATE_UNKNOWN when checking that a lock is
+held?
+
+> diff --git a/drivers/pci/pci_kunit_group_test.c b/drivers/pci/pci_kunit_g=
+roup_test.c
+> new file mode 100644
+> index 0000000000000..a1232ad1811a1
+> --- /dev/null
+> +++ b/drivers/pci/pci_kunit_group_test.c
+> @@ -0,0 +1,323 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +#include "../iommu/iommu-priv.h"
 
 [Severity: Low]
-Is the pdev field in struct vfio_pci_walk_info still needed?  Now that
-vfio_pci_walk_wrapper() uses walk->slot_obj, walk.pdev is initialized in
-vfio_pci_for_each_slot_or_bus() but never read.
-
-> @@ -969,7 +970,8 @@ static int vfio_pci_walk_wrapper(struct pci_dev *pdev=
-, void *data)
->  {
->  	struct vfio_pci_walk_info *walk =3D data;
-> =20
-> -	if (!walk->slot || vfio_pci_dev_below_slot(pdev, walk->pdev->slot))
-> +	if (!walk->slot ||
-> +	    (walk->slot_obj && vfio_pci_dev_below_slot(pdev, walk->slot_obj)))
->  		walk->ret =3D walk->fn(pdev, walk->data);
-> =20
->  	return walk->ret;
-> @@ -984,7 +986,14 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_=
-dev *pdev,
->  		.fn =3D fn, .data =3D data, .pdev =3D pdev, .slot =3D slot, .ret =3D 0,
->  	};
-> =20
-> +	mutex_lock(&pci_slot_mutex);
-> +	walk.slot_obj =3D pdev->slot;
-> +	if (walk.slot_obj)
-> +		kobject_get(&walk.slot_obj->kobj);
->  	pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
-> +	if (walk.slot_obj)
-> +		kobject_put(&walk.slot_obj->kobj);
-> +	mutex_unlock(&pci_slot_mutex);
-> =20
->  	return walk.ret;
->  }
-
-[Severity: High]
-Can vfio_pci_for_each_slot_or_bus() silently return 0 when slot is true
-and pdev->slot becomes NULL?
-
-Callers probe with pci_probe_reset_dev(pdev), which drops pci_slot_mutex
-and the slot reference before calling vfio_pci_for_each_slot_or_bus().
-For a device that does not pin vdev->slot_kobj at registration (such as a
-root-bus device, an SR-IOV VF, or a device whose hotplug slot was created
-later), a concurrent pci_destroy_slot() -> pci_slot_release() can clear
-pdev->slot to NULL in between.  vfio_pci_walk_wrapper() then skips
-walk->fn for every device and returns 0.
-
-In vfio_pci_dev_set_resettable(), that 0 return is treated as confirmation
-that all affected devices are in dev_set, so pci_reset_bus() falls back to
-pci_try_reset_bus(pdev->bus) and resets unowned sibling PCI devices on the
-bus.  In vfio_pci_ioctl_get_pci_hot_reset_info(), the same empty walk hits
-WARN_ON(!count) or returns 0 devices with
-VFIO_PCI_HOT_RESET_FLAG_DEV_ID_OWNED still set.
-
-Should vfio_pci_for_each_slot_or_bus() return an error when slot is true
-and walk.slot_obj is NULL, or take the pinned pci_slot reference from
-pci_probe_reset_dev_slot()?
-
-[Severity: Medium]
-Can kobject_get() on pdev->slot cause a use-after-free under
-CONFIG_DEBUG_KOBJECT_RELEASE?
-
-With CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_release() schedules
-kobject_delayed_cleanup() 1 to 5 seconds later instead of running
-pci_slot_release() synchronously under pci_slot_mutex.  Because
-dev->slot =3D NULL only runs inside pci_slot_release(), pdev->slot remains
-non-NULL with kref =3D=3D 0 after pci_destroy_slot() unlocks pci_slot_mutex:
-
-CPU0                              CPU1
-pci_destroy_slot()
-  mutex_lock(&pci_slot_mutex)
-  kobject_put(&slot->kobj)
-    schedule_delayed_work(...)
-  mutex_unlock(&pci_slot_mutex)
-                                  vfio_pci_for_each_slot_or_bus()
-                                    mutex_lock(&pci_slot_mutex)
-                                    walk.slot_obj =3D pdev->slot
-                                    kobject_get(&slot->kobj)  <-- ref 0
-kobject_delayed_cleanup()
-  pci_slot_release()
-    kfree(slot)
-                                    pci_walk_bus(...)  <-- use-after-free
-                                    kobject_put(...)   <-- use-after-free
-
-Skipping pdev->slot when slot is false and using kobject_get_unless_zero()
-would prevent taking a reference on a dying slot.
-
-[Severity: Medium]
-Does vfio_pci_for_each_slot_or_bus() need to hold global pci_slot_mutex
-when slot is false?
-
-When walk->slot is false, vfio_pci_walk_wrapper() short-circuits on
-!walk->slot and never touches walk->slot_obj.  Acquiring pci_slot_mutex
-unconditionally holds a host-wide exclusive lock across the entire
-pci_walk_bus() traversal and callbacks such as vfio_pci_fill_devs()
-(which can linearly scan ictx->objects in iommufd_ctx_has_group()),
-serializing unrelated VFIO users, PCI hotplug, and PCI reset probes.
+This isn't a bug, but including ../iommu/iommu-priv.h from drivers/pci/
+reaches directly into IOMMU-private internals, calls IOMMUFD_INTERNAL
+helpers, and couples drivers/iommu/iommu.c to CONFIG_PCI_KUNIT_TEST via
+pci_reset_test_setup_default_domain() and pci_reset_test_group_cleanup().
+Keeping the mock group lifecycle behind an IOMMU-owned helper interface
+would avoid this cross-subsystem coupling.
 
 [ ... ]
 
-> @@ -2586,12 +2611,12 @@ vfio_pci_dev_set_resettable(struct vfio_device_se=
-t *dev_set)
->  				vdev.dev_set_list)->pdev;
-> =20
->  	/* pci_reset_bus() is supported */
-> -	if (pci_probe_reset_slot(pdev->slot) && pci_probe_reset_bus(pdev->bus))
-> +	if (pci_probe_reset_dev(pdev) && pci_probe_reset_bus(pdev->bus))
->  		return NULL;
-> =20
->  	if (vfio_pci_for_each_slot_or_bus(pdev, vfio_pci_is_device_in_set,
->  					  dev_set,
-> -					  !pci_probe_reset_slot(pdev->slot)))
-> +					  !pci_probe_reset_dev(pdev)))
->  		return NULL;
->  	return pdev;
->  }
+> +static void reset_test_real_group_exit(struct kunit *test)
+> +{
+> +	struct reset_test_fixture *fx =3D test->priv;
+> +	struct reset_test_real_group *rg =3D fx->real_group;
+> +	struct iommu_domain *domain;
+> +	int i;
+> +
+> +	if (rg->group && rg->dev[0].dev.iommu_group) {
+> +		domain =3D iommu_get_domain_for_dev(&rg->dev[0].dev);
+> +		if (domain)
+> +			iommu_detach_group_handle(domain, rg->group);
+> +	}
+> +	for (i =3D 0; i < ARRAY_SIZE(rg->dev); i++) {
+> +		/* The fixture owns dev_iommu and must not enter core deinit. */
+> +		rg->dev_iommu[i].iommu_dev =3D NULL;
+> +		rg->dev[i].dev.iommu =3D NULL;
+> +		if (rg->dev[i].dev.iommu_group)
+> +			iommu_group_remove_device(&rg->dev[i].dev);
+
+[Severity: Medium]
+Can clearing iommu_dev and dev.iommu before iommu_group_remove_device()
+race with a sysfs reader of
+/sys/kernel/iommu_groups/<id>/reserved_regions?
+
+CPU0                                 CPU1
+iommu_group_show_resv_regions()
+  iommu_get_group_resv_regions()
+    mutex_lock(&group->mutex)
+    dev_has_iommu(dev) -> true
+                                     reset_test_real_group_exit()
+                                       rg->dev_iommu[i].iommu_dev =3D NULL
+                                       rg->dev[i].dev.iommu =3D NULL
+    iommu_get_resv_regions()
+      dev_iommu_ops(dev)  <-- NULL pointer dereference
+
+iommu_get_group_resv_regions() only holds group->mutex across the
+dev_has_iommu() check and dev_iommu_ops() dereference.  Clearing
+dev.iommu after iommu_group_remove_device(), or under
+iommu_probe_device_lock and group->mutex, would close this window.
+
+[ ... ]
+
+> +		ret =3D device_add(&pdev->dev);
+> +		if (ret)
+> +			goto err;
+> +		rg->registered[i] =3D true;
+> +		pdev->dev.bus =3D &pci_bus_type;
+> +		pdev->bus =3D &rg->bus;
+
+[Severity: High]
+Does assigning pdev->dev.bus =3D &pci_bus_type after device_add()
+underflow pci_bus_type's subsys_private refcount and crash on teardown?
+
+Because dev.bus is NULL during device_add(), bus_add_device() returns
+early without taking a subsys_private reference or running bus
+notifiers.  When reset_test_real_group_exit() later calls device_del()
+with dev.bus set to &pci_bus_type, bus_remove_device() drops two
+references on subsys_private (a net -1 underflow per device, freeing it
+on minimal or UML KUnit runs).
+
+device_del() also fires BUS_NOTIFY_REMOVED_DEVICE on pci_bus_type.  On
+x86 with CONFIG_INTEL_IOMMU=3Dy, dmar_pci_bus_notifier() calls
+dmar_alloc_pci_notify_info() -> pci_domain_nr(dev->bus), which
+dereferences NULL rg->bus.sysdata and causes an immediate NULL pointer
+dereference.
+
+[ ... ]
+
+> +	device_lock(&rg->dev[0].dev);
+> +	device_lock(&rg->dev[1].dev);
+> +	down_read(&pci_bus_sem);
+> +	kunit_activate_static_stub(test, pci_restore_state,
+> +				   reset_test_real_group_restore);
+> +	last =3D &rg->dev[1];
+> +	pci_bus_restore_locked(&rg->bus, last, &do_iommu);
+> +	pci_bus_restore_done_locked(&rg->bus);
+> +	kunit_deactivate_static_stub(test, pci_restore_state);
+> +	up_read(&pci_bus_sem);
+> +	device_unlock(&rg->dev[1].dev);
+> +	device_unlock(&rg->dev[0].dev);
+
+[Severity: Medium]
+Can kunit_activate_static_stub() or kunit_deactivate_static_stub() abort
+while holding pci_bus_sem and the two device locks?
+
+__kunit_activate_static_stub() aborts via KUNIT_ASSERT if allocating its
+context fails (and if kunit_alloc_resource() fails, the later
+kunit_deactivate_static_stub() aborts).  That unwinds the test without
+releasing pci_bus_sem or the device locks, deadlocking any later
+down_write(&pci_bus_sem).  Moving the static stub calls outside the
+locked section avoids this.
+
+[ ... ]
+
+> +	rg->dev[0].dma_alias_mask =3D kunit_kzalloc(
+> +		test, BITS_TO_LONGS(MAX_NR_DEVFNS) * sizeof(unsigned long),
+> +		GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, rg->dev[0].dma_alias_mask);
+
+[Severity: Medium]
+Does an assertion failure here bypass reset_test_real_group_exit() and
+cause a use-after-free?
+
+reset_test_real_group_exit() is only called manually at the end of each
+real-group test rather than via kunit_add_action() or reset_test_exit().
+If this KUNIT_ASSERT_NOT_NULL() (or any kunit_activate_static_stub()
+call after reset_test_real_group_init()) aborts, KUnit frees rg while
+rg->dev[0..1] are still registered in sysfs and linked in the leaked
+rg->group.
+
+[ ... ]
+
+> +static void reset_test_multislot_required_fallback(struct kunit *test)
+> +{
+> +	struct reset_test_fixture *fx =3D test->priv;
+> +	struct reset_test_real_group *rg;
+> +	struct pci_slot slots[2] =3D {};
+> +	int i, rc;
+
+[ ... ]
+
+> +	for (i =3D 0; i < ARRAY_SIZE(slots); i++) {
+> +		kobject_init(&slots[i].kobj, &reset_test_slot_ktype);
+> +		slots[i].bus =3D &rg->bus;
+> +		list_add_tail(&slots[i].list, &rg->bus.slots);
+> +	}
+
+[ ... ]
+
+> +	for (i =3D 0; i < ARRAY_SIZE(slots); i++)
+> +		kobject_put(&slots[i].kobj);
+> +	reset_test_real_group_exit(test);
+> +}
+
+[Severity: Medium]
+Can putting stack-allocated kobjects here cause a use-after-free under
+CONFIG_DEBUG_KOBJECT_RELEASE?
+
+With CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_release() schedules a
+delayed_work embedded inside struct kobject instead of running the
+release callback synchronously.  Returning from
+reset_test_multislot_required_fallback() immediately after kobject_put()
+leaves live timers on the popped stack frame.
+
+The same applies to the embedded struct device and kobject members in
+kunit_kzalloc-managed fx (put in reset_test_exit()) and rg (put in
+reset_test_real_group_exit()), which KUnit frees immediately after
+put_device() and kobject_put().  Allocating kobjects dynamically and
+freeing them from their .release callback avoids this.
+
+> diff --git a/drivers/pci/pci_kunit_test.c b/drivers/pci/pci_kunit_test.c
+> new file mode 100644
+> index 0000000000000..ac7d78354fac2
+> --- /dev/null
+> +++ b/drivers/pci/pci_kunit_test.c
+
+[ ... ]
+
+> +static void reset_test_exit(struct kunit *test)
+> +{
+> +	struct reset_test_fixture *fx =3D test->priv;
+> +	int i;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(fx->dev); i++)
+> +		put_device(&fx->dev[i].dev);
 
 [Severity: Low]
-Could the first pci_probe_reset_dev(pdev) result be cached in a local
-bool slot variable?  Unlike the previous pci_probe_reset_slot() call,
-pci_probe_reset_dev() acquires global pci_slot_mutex multiple times and
-walks subordinate buses in pci_bus_reset_iommu_supported(), so calling it
-twice needlessly doubles that work on every hot reset and device close.
+Can reset_test_exit() dereference a NULL fx if reset_test_init() fails?
+
+KUnit still invokes suite->exit(test) when suite->init(test) returns
+-ENOMEM, leaving test->priv as NULL.  Passing &fx->dev[i].dev to
+put_device() then causes a NULL-offset pointer dereference.
+
+[ ... ]
+
+> +	fx->dev[0].is_virtfn =3D 1;
+> +	fx->dev[0].physfn =3D &fx->dev[1];
+> +	KUNIT_EXPECT_TRUE(test, reset_test_supported(fx, &fx->slot[0]));
+> +	reset_test_require_iommu(fx, &fx->dev[0]);
+> +	KUNIT_EXPECT_FALSE(test, reset_test_supported(fx, &fx->slot[0]));
+> +	reset_test_clear_iommu(fx, &fx->dev[0]);
+> +	fx->dev[0].is_virtfn =3D 0;
+> +	fx->dev[0].physfn =3D NULL;
+> +#if IS_ENABLED(CONFIG_PCI_IOV) && IS_ENABLED(CONFIG_PCI_ATS)
+
+[Severity: Medium]
+Can setting is_virtfn =3D 1 outside CONFIG_PCI_IOV cause infinite
+recursion in pci_ats_supported() when CONFIG_PCI_IOV is disabled?
+
+CONFIG_PCI_KUNIT_TEST does not depend on CONFIG_PCI_IOV.  When
+CONFIG_PCI_IOV=3Dn, pci_physfn(dev) returns dev unchanged, so
+reset_test_supported() -> pci_dev_reset_iommu_required() ->
+pci_ats_supported(dev) recurses indefinitely on the same device and
+overflows the kernel stack or hangs during boot.  The later is_virtfn =3D
+1 block on fx->dev[4] in reset_test_supported_scope() has the same
+issue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223074336.1022=
-834-1-jiangtianfeng@linux.alibaba.com?part=3D8
+834-1-jiangtianfeng@linux.alibaba.com?part=3D9
