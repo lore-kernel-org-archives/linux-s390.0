@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012815;
-	b=HFvsRYOwzsmG42x60vltw8jez0JqiYaPYAKohdGbHz4mJffUDRtv7yk/69fhvmF6YJpK
-	 t4kFhbvx1vzIoAd/RqxPTkWAoRi6r1mBLvxjEJKOjHhiMBHOEskUbLOOfHzvgnCw+3L9u
-	 N1pSGPa81ec2Jvc7naQtOHdI4WGgOkwIWTg7KWF2KiSvPQE93AsynhP4RJuXcwyzVyI9j
-	 lvyHNlFkrxJQLMQuQ95guBKKTdlLBhEjA8zYO+Q/dHMMg3k2SI6oZxRNJMiYe/Bk5BPPE
-	 e6ZlFPO18eZuG5cdGBVqF8VbSvBcyT0oR5ulZWm+Z3LapcMN6jvCboHzjzI0UB09QIg==
+	t=1798012922;
+	b=MUMpGpHFJjGuJzg/hRzjO5s1df2SWAwIVsacROVyF5Tq36k1nZTdWG5KpQPElLvbenpB
+	 ECYsG2vg/nkNlRE03T4za63avkxzm7v9qJ09bUCEgLXEqphBdM1KbISa86WP8/SFW2WEP
+	 8HT64Flajv1nOeAw8PuNdPmbabPkMob//bG93wySeBO48apwt92YBpB4DDSwvfdpO/6m2
+	 yTDkbfayNwETfJHxUjywXxx8dhWKbSw7GYcfiCliVaUZ07MAnoYEbTFWhkJiDx7axcLKa
+	 Rm8gRfpUK/pxBOpiExQSPgE/IoFpsl/vmALG2bzoAsRYrikGNmTNEQlGnZK8dGyysxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012922;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mnf7S7XC/KbtqrG63NiMMxHn7zNRtXT+6Oi5qQaXzRg=;
-	b=eMWvyn8yYndaLyVfXO3Lylc499fyba7K/3POwr2QwZz0RX2RGmD4DnITKUR1Mgqr1NgV
-	 zyYtfhxCNZ+7wO2VpFf78dAwyyZ49EqvXxoU36/CJcXAOYZnsc/TDuiJ+ctDiA5DalyVk
-	 h5KnSXGkrR9wopxcpobKHY06A14d5a0sdiJJUBim4NIiAHeHS/b4b5isEXXSAw5FIMDRt
-	 oJgv4kjUstrORcyvEF79OI0K9i/9/hW9fRX4luPpIizb8vCpoODMstJuEZeINA5bH55hT
-	 LJROzp7TAyzk31GP9vVzme0biIKFw8/hsUGOX8UjtdQawiM3Tgrq5z/2SWHJ362SPhw==
+	bh=3SdmB3ioD8Xy/nWTKsn3YjlGh4cFsfgaKMOyLU9nWbc=;
+	b=Ci0cz+s5bq4Ajo4qjTWcfQ7NCaWKz+4GF5xYtbKOspk+tm3Wz6YoB+YUJQ4X3dt9Ua+j
+	 6F5qFz69FEYI/ZaP2fJFBD/HwEKu5pVYUqIdlJcuroQs52qhdpHdjOj5GzhpLWLB/p9me
+	 1Boo2frWPCrLThcWLW6rssHfGfNDLM6e5l1qAKc/mk5QEwPLFFJD0YjyPTKt8+o0Z+T5j
+	 WUAu09u+ykTHoHR2dwRQAymvxSlvCQMIYi6cKp73Ywdhwn3tq5Hww0FnA9AJ1hbI0Z8OQ
+	 z/ccpJFQ0gnr35/ee1WPiH7EK4mwfq9qTtZJZsgRujGrlyi0TFQwt1d6beqyGhsX7oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrzDn90n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h405kAMM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B0F606A31A;
-	Wed, 23 Dec 2026 08:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E610606A31A;
+	Wed, 23 Dec 2026 08:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrzDn90n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A841F000DA;
-	Wed, 23 Dec 2026 08:00:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h405kAMM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00ECD1F000D9;
+	Wed, 23 Dec 2026 08:02:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012815;
-	bh=mnf7S7XC/KbtqrG63NiMMxHn7zNRtXT+6Oi5qQaXzRg=;
+	s=k20260515; t=1798012922;
+	bh=3SdmB3ioD8Xy/nWTKsn3YjlGh4cFsfgaKMOyLU9nWbc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UrzDn90nsH2ci7YOmzcq4f3mbw/8Xqa6zLDiTkRjC37XirST935L1DBZ3QvtyDAQi
-	 WvD1FvYdD1sxo9A/mf2RWdcKGNofIkZvpQMPGqymLT5nG043kEDLOc0DyDeGSOGckT
-	 /d8uzWc/4IJls4KuXAFiMNxJJKY+SPWPrXp7kFyFXIG8RWRC5ARmJJGD2uwQ0LZrZw
-	 y0qXvGmgqmkZRlNc3BkKNiAB6V9kNnXISc8mB4Ud62FaDXvM1JgWmbzmFCd4j0BULA
-	 l0vUJzM79oOyUI4cfanIN8d3RnrZg3h4smqirq7mWQA4QkNIGJq1VMkUtrYW4/kBy7
-	 TfgZa1w5GtO5w==
-Message-ID: <sashiko-outbox-285754@kernel.org>
+	b=h405kAMMgDEwx4GxwFgOJ3YV6rbVwe4HMVYVRhMFJOETY4D8ECy/yRjFHtyVveouE
+	 iK+AstYdfiEKMT2rsqw3nSVFwPYXQcGbeIWHPkZ8FkW3n8B2tJ57jevTbAO/51QJi0
+	 48/crGKis4U8jRBVkZhVkBw2cDdy+pe2WUkF0ftT7gW3QV3i7mfBLrpYpjWsID5l9s
+	 bYRvaCcG77Cvy7IsQZaX8w4pjxXT07CVnB5AWkXRjN5EN+bkcofd0krAdIcy1WnAUN
+	 XMToSFu9oqMnFuPsXlQ5FN+Uj5NZU3shqPqlWZJrhLEORwgnbOeJ+k2te2Mzv/Z7CJ
+	 qks15X4ZPS3ow==
+Message-ID: <sashiko-outbox-285757@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/9] PCI: Retain slot and bus references during
- resets
+Subject: Re: [PATCH v3 1/9] IOMMU: Add safe group handling for PCI resets
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
 Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261223074336.1022834-3-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261223074336.1022834-2-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
- <20261223074336.1022834-3-jiangtianfeng@linux.alibaba.com>
+ <20261223074336.1022834-2-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -63,279 +62,401 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:00:14 +0000
+Date: Wed, 23 Dec 2026 08:02:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] pci: pci_reset_bridge() skips hotplug slot resets on
-  multi-slot buses
-- [Medium] pci: dropping pci_slot_mutex in pci_reset_bridge() can leak
-  device_lock
-- [Low] pci: unconditional kobject_get() on pci_slot fails under
-  DEBUG_KOBJECT_RELEASE
-- [Low] pci: redundant slot refcount churn and duplicate cleanup in
-  pci_reset_bridge()
-- [Low] pci: missing put helper and kernel-doc for
-  pci_probe_reset_dev_slot()
-- [Low] pci: duplicated slot put code and redundant refcount wrappers in
-  pci.c
+- [Medium] iommu: mid-reset removal in __iommu_group_remove_device()
+  leaks recovery_cnt
+- [Medium] iommu: mid-reset removal passes wrong old_domain to
+  iommu_deinit_device()
+- [Medium] iommu: __iommu_group_remove_device() reads dev->iommu_group
+  before lock
+- [Medium] iommu: unlocked dev_iommu_free() races with
+  pci_reset_group_lock()
+- [Medium] iommu: pci_dev_reset_iommu_alias_unsupported() skips non-ATS
+  aliased siblings
+- [Medium] iommu: global iommu_probe_device_lock held across slow reset
+  and teardown
+- [Low] iommu: undocumented lock-dropping reset predicates and redundant
+  relocking
+- [Low] iommu: inaccurate commit message, stale doc, and duplicated
+  unlock blocks
+- [Low] iommu: duplicated lock and refcount unwind in PCI reset helpers
+- [Low] iommu: missing kernel-doc on reset predicates and stale
+  prepare() doc
+- [Low] iommu: redundant global lock acquisition in PCI reset
+  prepare/done
 --
 
-commit ffb05f7c18599a37f12e7f4cb70d7c064cda4a42
+commit d82a287033526bfbc66cd4b1a14c12b8993359ea
 Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-PCI: Retain slot and bus references during resets
+IOMMU: Add safe group handling for PCI resets
 
-This commit holds slot kobject references across reset probing and
-execution, snapshots bridge slot lists while holding a reference to the
-subordinate bus, and adds device-based slot reset probing helpers.  It
-also falls back to a whole-bus reset when restoring a bridge with more
-than one slot.
+This patch serializes PCI reset group lookup and __iommu_group_remove_devic=
+e()
+with iommu_probe_device_lock, holds a group reference and group->mutex acro=
+ss
+reset preparation and completion, and exports predicates for reset handling
+and DMA-alias topologies.
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 7c6f2aba81443..4771a863a5507 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5643,11 +5643,68 @@ static int pci_slot_reset(struct pci_slot *slot, =
-bool probe)
-
-[ ... ]
-
-> +int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slo=
-tp)
-> +{
-> +	struct pci_slot *slot;
-> +	int rc;
-> +
-> +	*slotp =3D NULL;
-> +	mutex_lock(&pci_slot_mutex);
-> +	slot =3D pdev->slot;
-> +	if (slot)
-> +		kobject_get(&slot->kobj);
-> +	mutex_unlock(&pci_slot_mutex);
+> PCI reset preparation and restoration can race with group removal and
+> handle replacement.
 
 [Severity: Low]
-Can kobject_get(&slot->kobj) here, and at the other new kobject_get()
-sites in this patch, operate on a zero-refcount slot under
-CONFIG_DEBUG_KOBJECT_RELEASE?
+Is the commit message accurate about racing with handle replacement?
+iommu_replace_group_handle() and iommu_replace_device_pasid() synchronize
+exclusively on group->mutex, which pci_dev_reset_iommu_prepare() and
+pci_dev_reset_iommu_done() already held before this patch.
 
-When CONFIG_DEBUG_KOBJECT_RELEASE is enabled, pci_destroy_slot() drops
-the last reference under pci_slot_mutex and schedules
-kobject_delayed_cleanup() via delayed work, then unlocks before
-pci_slot_release() runs.
+The kernel-doc comment on pci_dev_reset_iommu_prepare() also still states
+that callers must prevent racy iommu_release_device() calls, contradicting
+the commit message.  Replacing guard(mutex)(&group->mutex) without a paired
+unlock helper also introduces duplicated unlock blocks and keeps
+iommu_probe_device_lock held across the full reset operations.
 
-CPU0                              CPU1
-pci_destroy_slot(slot)
-  mutex_lock(&pci_slot_mutex)
-  kobject_put(&slot->kobj)
-    schedule_delayed_work(...)
-  mutex_unlock(&pci_slot_mutex)
-                                  pci_probe_reset_dev_slot(pdev, ...)
-                                    mutex_lock(&pci_slot_mutex)
-                                    slot =3D pdev->slot
-                                    kobject_get(&slot->kobj)
-                                      <-- refcount add-on-zero
-  <delayed work>
-  pci_slot_release()
-    kfree(slot)                   ...  <-- use-after-free
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index ad84d450eb926..1c3cb3691864e 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -757,6 +757,7 @@ static void __iommu_group_remove_device(struct device=
+ *dev)
+>  	struct iommu_group *group =3D dev->iommu_group;
+>  	struct group_device *device;
+> =20
+> +	guard(mutex)(&iommu_probe_device_lock);
+>  	mutex_lock(&group->mutex);
+>  	for_each_group_device(group, device) {
+>  		if (device->dev !=3D dev)
 
-Using kobject_get_unless_zero(&slot->kobj) avoids reviving a dying slot.
+[Severity: Medium]
+Can __iommu_group_remove_device() dereference a freed iommu_group here?
+dev->iommu_group is loaded before acquiring iommu_probe_device_lock and is
+never re-checked under the lock.
+
+CPU0                                  CPU1
+iommu_device_unregister()             device_del()
+  ...                                   ...
+  __iommu_group_remove_device()         __iommu_group_remove_device()
+    group =3D dev->iommu_group              group =3D dev->iommu_group
+    lock(iommu_probe_device_lock)
+    lock(group->mutex)
+    dev->iommu_group =3D NULL
+    unlock(group->mutex)
+    iommu_group_put(group) // freed
+    unlock(iommu_probe_device_lock)
+                                          lock(iommu_probe_device_lock)
+                                          lock(group->mutex)
+                                            <-- use-after-free
+
+Even if sibling devices keep group alive, CPU1 exits the loop without findi=
+ng
+dev and still calls iommu_group_put(group), underflowing the group refcount.
+Loading and NULL-checking dev->iommu_group after locking
+iommu_probe_device_lock, and only calling iommu_group_put(group) when dev w=
+as
+removed, avoids both bugs.
+
+[Severity: Medium]
+What happens if __iommu_group_remove_device() runs while a device is mid-re=
+set
+between pci_dev_reset_iommu_prepare() and pci_dev_reset_iommu_done()?
+
+__iommu_group_remove_device() unlinks and frees device (discarding
+device->blocked) before calling iommu_deinit_device(dev).  Because
+pci_dev_reset_iommu_prepare() already moved the device to
+group->blocking_domain (and cleared attach_deferred), iommu_deinit_device()
+passes group->domain as old_domain to release_domain->ops->attach_dev() a
+second time.
+
+On ARM SMMUv3, that double-detach calls arm_smmu_invs_unref() twice on
+group->domain->invs, triggering WARN_ON or prematurely zeroing the
+invalidation user count for a surviving sibling in the group.  Any driver
+calling iommu_driver_get_domain_for_dev() during attach_dev also hits
+WARN_ON(!gdev) because device was already unlinked.
 
 [ ... ]
 
-> @@ -5682,6 +5739,26 @@ static int pci_try_reset_slot(struct pci_slot *slo=
-t)
->  	return rc;
+> @@ -4150,27 +4154,42 @@ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, =
+"IOMMUFD_INTERNAL");
+>   */
+>  int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+>  {
+> -	struct iommu_group *group =3D pdev->dev.iommu_group;
+> +	struct iommu_group *group =3D NULL;
+>  	struct group_device *gdev;
+>  	unsigned long pasid;
+>  	void *entry;
+>  	int ret;
+> =20
+> -	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+> -		return 0;
+> =20
+> -	guard(mutex)(&group->mutex);
+> +	if (!pci_dev_reset_iommu_required(pdev))
+> +		return 0;
+> +	group =3D pci_reset_group_lock(pdev);
+> +	if (IS_ERR(group))
+> +		return PTR_ERR(group);
+> +	if (!group)
+> +		return 0;
+
+[Severity: Low]
+Why call pci_dev_reset_iommu_required() right before pci_reset_group_lock()?
+pci_reset_group_lock() immediately re-acquires iommu_probe_device_lock and
+checks the exact same condition, repeating the lock/unlock cycle here and in
+pci_dev_reset_iommu_done().
+
+Both helpers also acquire global iommu_probe_device_lock before checking
+pci_ats_supported(pdev), which only reads immutable PCI device fields.  That
+forces non-ATS PCI devices onto the global mutex during boot and hotplug
+reset probing (pci_init_reset_methods() -> pci_reset_bus_function()).
+Dropping the pre-check and testing !pci_ats_supported(pdev) before locking
+avoids both overheads.
+
+>  	gdev =3D __dev_to_gdev(&pdev->dev);
+> -	if (WARN_ON(!gdev))
+> +	if (WARN_ON(!gdev)) {
+> +		mutex_unlock(&group->mutex);
+> +		iommu_group_put(group);
+> +		mutex_unlock(&iommu_probe_device_lock);
+>  		return -ENODEV;
+> +	}
+> =20
+> -	if (gdev->reset_depth++)
+> +	if (gdev->reset_depth++) {
+> +		mutex_unlock(&group->mutex);
+> +		iommu_group_put(group);
+> +		mutex_unlock(&iommu_probe_device_lock);
+>  		return 0;
+> +	}
+
+[Severity: Low]
+Could this three-step unlock and put sequence be factored into a paired
+pci_reset_group_unlock() helper or a single exit label?  It is open-coded 13
+times across pci_dev_reset_iommu_prepare(),
+pci_dev_reset_iommu_alias_unsupported(), and pci_dev_reset_iommu_done(),
+which makes future edits prone to missed unlocks or inverted lock order.
+
+[ ... ]
+
+> @@ -4251,6 +4276,70 @@ static bool group_device_dma_alias_is_blocked(stru=
+ct iommu_group *group,
+>  	return false;
 >  }
 > =20
-> +static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool tr=
-y_reset)
+> +static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev)
 > +{
-> +	int rc;
+> +	struct iommu_group *group;
 > +
-> +	mutex_lock(&pci_slot_mutex);
-> +	if (slot)
-> +		kobject_get(&slot->kobj);
-> +	mutex_unlock(&pci_slot_mutex);
-> +	if (try_reset)
-> +		rc =3D pci_try_reset_slot(slot);
-> +	else
-> +		rc =3D pci_slot_reset(slot, probe);
-> +	if (slot) {
-> +		mutex_lock(&pci_slot_mutex);
-> +		kobject_put(&slot->kobj);
-> +		mutex_unlock(&pci_slot_mutex);
+> +	mutex_lock(&iommu_probe_device_lock);
+> +	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)) {
+> +		mutex_unlock(&iommu_probe_device_lock);
+> +		return NULL;
 > +	}
-> +	return rc;
+> +	group =3D pdev->dev.iommu_group;
+> +	if (!group) {
+> +		mutex_unlock(&iommu_probe_device_lock);
+> +		return ERR_PTR(-ENODEV);
+> +	}
+> +	iommu_group_ref_get(group);
+> +	mutex_lock(&group->mutex);
+> +	return group;
 > +}
 
-[Severity: Low]
-Is pci_slot_reset_ref() needed when both of its callers,
-pci_reset_bridge() and pci_reset_bus(), already hold a kobject reference
-on slot?
+[Severity: Medium]
+Can dev_has_iommu(&pdev->dev) race with dev_iommu_free() here and in
+pci_dev_reset_iommu_required()?
 
-Its probe parameter is also ignored whenever try_reset is true.  The
-same nested refcount pattern appears in pci_probe_reset_dev() and
-pci_probe_reset_dev_slot(), which take a reference and then call
-pci_probe_reset_slot(), and the locked kobject_put(&slot->kobj) sequence
-is open-coded seven times across this file instead of using a helper.
+iommu_release_device() reads dev->iommu_group and calls dev_iommu_free(dev)
+outside iommu_probe_device_lock.  If a PCI device has dev->iommu allocated
+without an attached group (for example, an fwspec allocated before an IOMMU
+driver attaches), a concurrent device_del() can free dev->iommu while
+pci_reset_group_lock() holds iommu_probe_device_lock:
 
-[ ... ]
+CPU0                                  CPU1
+pci_reset_group_lock()                device_del()
+  lock(iommu_probe_device_lock)         iommu_bus_notifier()
+                                          iommu_release_device()
+  if (dev->iommu &&                         dev_iommu_free(dev)
+                                              kfree(param)
+      dev->iommu->iommu_dev)
+        <-- use-after-free
 
-> @@ -5743,39 +5820,73 @@ static int pci_try_reset_bus(struct pci_bus *bus)
->   */
->  static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
->  {
-
-[ ... ]
-
->  	mutex_lock(&pci_slot_mutex);
-> -	if (list_empty(&bus->slots))
-> -		goto bus_reset;
-> -
->  	list_for_each_entry(slot, &bus->slots, list)
-> -		if (pci_probe_reset_slot(slot))
-> -			goto bus_reset;
-> -
-> +		nr_slots++;
-> +	if (!nr_slots || (restore && nr_slots > 1)) {
-> +		mutex_unlock(&pci_slot_mutex);
-> +		goto bus_reset;
-> +	}
+Holding iommu_probe_device_lock across iommu_release_device() (including
+dev_iommu_free()) closes this race.
 
 [Severity: Medium]
-Does skipping slot resets when restore is true and nr_slots > 1 regress
-hotplug-safe resets on multi-slot bridges?
+Does pci_reset_group_lock() need to keep global iommu_probe_device_lock held
+while acquiring group->mutex and running the entire reset prepare and done
+paths?
 
-When a user triggers sysfs reset_subordinate on a bridge whose
-subordinate bus has multiple reset_slot-capable slots, this jumps
-directly to pci_try_reset_bus() and issues a raw secondary bus reset
-without invoking hotplug->ops->reset_slot().  Callbacks such as
-pnv_php_reset_slot() mask hotplug interrupts and clear link-change
-status around the reset, so bypassing them can trigger spurious link-down
-and device-removal events.
+While iommu_probe_device_lock is held, pci_dev_reset_iommu_prepare() and
+pci_dev_reset_iommu_done() allocate blocking domains, invoke driver
+attach_dev callbacks (such as Intel VT-d blocking_domain_attach_dev()
+flushing IOPF work and ATS invalidations), walk PASID arrays, and call
+iommu_group_put(); __iommu_group_remove_device() likewise holds it across
+iommu_deinit_device().  On multi-VF hosts, a single slow ATS invalidation or
+contended group->mutex will serialize all unrelated PCI resets, hotplug
+removals, and IOMMU probes system-wide.
 
-This also contradicts the pci_reset_bridge() kernel-doc and diverges from
-the restore =3D=3D false path in pci_bus_error_reset(), which still resets
-each slot individually.
+Releasing iommu_probe_device_lock right after iommu_group_ref_get(group) and
+re-verifying dev_has_iommu() and __dev_to_gdev() under group->mutex avoids
+holding the global lock across per-group hardware operations.
 
-[ ... ]
-
-> +	mutex_unlock(&pci_slot_mutex);
+> +bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
+> +{
+> +	guard(mutex)(&iommu_probe_device_lock);
+> +	return pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_required);
 > +
-> +	for (i =3D 0; i < nr_slots; i++) {
-> +		ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_PROBE, false);
-> +		if (ret)
-> +			goto out_fallback;
+> +bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
+> +{
+> +	struct iommu_group *group =3D NULL;
+> +	struct group_device *gdev, *sibling;
+> +
+> +	group =3D pci_reset_group_lock(pdev);
+> +	if (IS_ERR(group))
+> +		return true;
+> +	if (!group)
+> +		return false;
+> +	gdev =3D __dev_to_gdev(&pdev->dev);
+> +	if (WARN_ON(!gdev)) {
+> +		mutex_unlock(&group->mutex);
+> +		iommu_group_put(group);
+> +		mutex_unlock(&iommu_probe_device_lock);
+> +		return true;
 > +	}
-> +	for (i =3D 0; i < nr_slots; i++) {
->  		if (restore)
-> -			ret =3D pci_try_reset_slot(slot);
-> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-> +						 true);
->  		else
-> -			ret =3D pci_slot_reset(slot, PCI_RESET_DO_RESET);
-> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-> +						 false);
->  		if (ret)
->  			break;
->  	}
+> +
+> +	for_each_group_device(group, sibling) {
+> +		if (sibling =3D=3D gdev || !dev_is_pci(sibling->dev) ||
+> +		    !pci_ats_supported(to_pci_dev(sibling->dev)) ||
+> +		    !dev_has_iommu(sibling->dev))
+> +			continue;
+> +		if (pci_for_each_dma_alias(pdev, group_device_cmp_dma_alias,
+> +					   to_pci_dev(sibling->dev))) {
+> +			mutex_unlock(&group->mutex);
+> +			iommu_group_put(group);
+> +			mutex_unlock(&iommu_probe_device_lock);
+> +			return true;
+> +		}
+> +	}
+
+[Severity: Low]
+Should these two newly exported functions have kernel-doc comments?  Both
+acquire sleeping mutexes internally, and pci_dev_reset_iommu_alias_unsuppor=
+ted()
+also returns true on internal -ENODEV or missing gdev errors, which callers
+cannot tell without reading the implementation.  The kernel-doc on
+pci_dev_reset_iommu_prepare() also needs updating so it no longer contradic=
+ts
+the new serialization against iommu_release_device().
+
+[Severity: Low]
+Is there a TOCTOU window after pci_dev_reset_iommu_alias_unsupported() drops
+group->mutex and iommu_probe_device_lock?  Because
+pci_dev_reset_iommu_prepare() does not re-check aliases under group->mutex,=
+ a
+concurrent iommu_probe_device() can add a DMA-aliased sibling between the
+check and prepare().
+
+Both exported predicates also lack documentation explaining their snapshot
+semantics and error return behavior, and pci_dev_reset_iommu_prepare()/done=
+()
+redundantly call pci_dev_reset_iommu_required() right before
+pci_reset_group_lock().
 
 [Severity: Medium]
-Can releasing pci_slot_mutex before running the slot resets leak
-device_lock(&dev->dev) permanently?
+Should this loop skip non-ATS siblings via
+!pci_ats_supported(to_pci_dev(sibling->dev))?
 
-Previously, pci_reset_bridge() held pci_slot_mutex across
-pci_slot_reset() and pci_try_reset_slot(), preventing concurrent
-pci_create_slot() or pci_slot_release() calls from changing dev->slot
-while the slot was locked.  On a bus with overlapping slots (for example
-a PCI_SLOT_ALL_DEVICES slot and a per-device slot), pci_create_slot()
-overwrites dev->slot and pci_slot_release() clears dev->slot to NULL
-holding only pci_slot_mutex and a shared down_read(&pci_bus_sem).
+When pci_dev_reset_iommu_prepare() attaches group->blocking_domain to an ATS
+device, IOMMU drivers (such as AMD-Vi amd_iommu_update_dte() ->
+clone_aliases(), Intel VT-d domain_context_clear(), and ARM SMMUv3
+arm_smmu_attach_dev_blocked()) block all DMA aliases of the shared requester
+ID or StreamID.  On a mixed ATS and non-ATS DMA-aliased topology, returning
+false lets the reset proceed and aborts live DMA from the non-ATS sibling.
 
-CPU0                              CPU1
-pci_reset_bridge()
-  mutex_unlock(&pci_slot_mutex)
-  pci_slot_reset(slot1, false)
-    pci_slot_lock(slot1)
-      __pci_bus_lock(..., slot1)
-        pci_dev_lock(dev)
-                                  pci_create_slot(bus, ...)
-                                    mutex_lock(&pci_slot_mutex)
-                                    dev->slot =3D slot2
-                                    mutex_unlock(&pci_slot_mutex)
-    pci_slot_unlock(slot1)
-      __pci_bus_unlock(..., slot1)
-        dev->slot !=3D slot1
-        /* skips pci_dev_unlock(dev) */  <-- device_lock leaked
-
-Because __pci_bus_unlock() filters devices by dev->slot =3D=3D slot, dev is
-skipped on unlock and its device_lock remains permanently held,
-deadlocking any later driver, power management, sysfs, or reset
-operation on that device.
+Removing the !pci_ats_supported(to_pci_dev(sibling->dev)) filter rejects
+mixed topologies safely.
 
 [ ... ]
 
-> +	mutex_lock(&pci_slot_mutex);
-> +	for (i =3D 0; i < nr_slots; i++)
-> +		kobject_put(&slots[i]->kobj);
->  	mutex_unlock(&pci_slot_mutex);
-> -	return ret;
-> -bus_reset:
-> -	mutex_unlock(&pci_slot_mutex);
-> +	kfree(slots);
-> +	goto out_bus;
+> @@ -4267,28 +4356,48 @@ static bool group_device_dma_alias_is_blocked(str=
+uct iommu_group *group,
+>   */
+>  void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+>  {
+> -	struct iommu_group *group =3D pdev->dev.iommu_group;
+> +	struct iommu_group *group =3D NULL;
+>  	struct group_device *gdev;
+>  	unsigned long pasid;
+>  	void *entry;
 > =20
-> +out_fallback:
-> +	mutex_lock(&pci_slot_mutex);
-> +	for (i =3D 0; i < nr_slots; i++)
-> +		kobject_put(&slots[i]->kobj);
-> +	mutex_unlock(&pci_slot_mutex);
-> +	kfree(slots);
+> -	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+> -		return;
+> =20
+> -	guard(mutex)(&group->mutex);
+> +	if (!pci_dev_reset_iommu_required(pdev))
+> +		return;
+> +	group =3D pci_reset_group_lock(pdev);
+> +	if (IS_ERR(group))
+> +		return;
+> +	if (!group)
+> +		return;
+> =20
+>  	gdev =3D __dev_to_gdev(&pdev->dev);
+> -	if (WARN_ON(!gdev))
+> +	if (WARN_ON(!gdev)) {
+> +		mutex_unlock(&group->mutex);
+> +		iommu_group_put(group);
+> +		mutex_unlock(&iommu_probe_device_lock);
+>  		return;
+> +	}
+> =20
+>  	/* Unbalanced done() calls would underflow the counter */
+> -	if (WARN_ON(gdev->reset_depth =3D=3D 0))
+> +	if (WARN_ON(gdev->reset_depth =3D=3D 0)) {
+> +		mutex_unlock(&group->mutex);
+> +		iommu_group_put(group);
+> +		mutex_unlock(&iommu_probe_device_lock);
+>  		return;
+> -	if (--gdev->reset_depth)
+> +	}
 
-[Severity: Low]
-Can the slot-array teardown here be consolidated instead of duplicating
-the exact same kobject_put() loop and kfree(slots) block at out_fallback?
+[Severity: Medium]
+Can mid-reset device removal leak group->recovery_cnt and permanently wedge
+surviving devices in the same IOMMU group?
 
-In addition, pci_reset_bridge() already holds a kobject reference on each
-entry in slots[], so calling pci_slot_reset_ref() in both loops re-takes
-and drops a redundant reference under pci_slot_mutex up to twice per
-slot.
+pci_dev_reset_iommu_prepare() increments group->recovery_cnt and releases a=
+ll
+locks while the hardware PCI reset runs.  If the device is removed during
+that window, __iommu_group_remove_device() frees device without checking
+device->blocked or decrementing group->recovery_cnt, and
+pci_dev_reset_iommu_done() then returns early:
 
-[ ... ]
+CPU0                                  CPU1
+pci_dev_reset_iommu_prepare()
+  gdev->blocked =3D true
+  group->recovery_cnt++
+  unlock group->mutex & probe_lock
+  ... (PCI reset in progress) ...     __iommu_group_remove_device()
+                                        list_del(&device->list)
+                                        __iommu_group_free_device(...)
+                                        iommu_deinit_device(dev)
+pci_dev_reset_iommu_done()
+  !pci_dev_reset_iommu_required()
+    return;  <-- recovery_cnt leaked
 
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index 4c1b1e557a607..59b399d67a059 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -1491,7 +1491,10 @@ int __pci_reset_function_locked(struct pci_dev *de=
-v);
->  int pci_reset_function(struct pci_dev *dev);
->  int pci_reset_function_locked(struct pci_dev *dev);
->  int pci_try_reset_function(struct pci_dev *dev);
-> +extern struct mutex pci_slot_mutex;
->  int pci_probe_reset_slot(struct pci_slot *slot);
-> +int pci_probe_reset_dev(struct pci_dev *pdev);
-> +int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slo=
-tp);
-
-[Severity: Low]
-Should pci_probe_reset_dev_slot() have a paired release helper such as
-pci_slot_put() instead of exposing pci_slot_mutex in include/linux/pci.h?
-
-pci_probe_reset_dev_slot() returns a kobject-referenced slot via *slotp,
-and dropping it requires holding pci_slot_mutex because
-pci_slot_release() unlinks slot->list without taking the mutex itself.
-Exposing pci_slot_mutex in the public header (duplicating
-drivers/pci/pci.h) forces callers to reach into slot->kobj and lock the
-internal mutex directly; a caller that uses a bare kobject_put() will
-race list_del(&slot->list) against concurrent bus->slots walks.
-
-Neither pci_probe_reset_dev() nor pci_probe_reset_dev_slot() has a
-kernel-doc comment documenting its locking or reference-release
-contract, even though drivers/pci/pci.c exports are pulled into
-Documentation/driver-api/pci/pci.rst.
+With group->recovery_cnt stuck non-zero, future domain and PASID
+attach/replace operations on remaining siblings fail permanently with -EBUS=
+Y.
+In the inverse race, if iommu_probe_device() attaches an IOMMU between
+prepare() and done(), pci_dev_reset_iommu_done() enters with
+gdev->reset_depth =3D=3D 0 and hits WARN_ON(gdev->reset_depth =3D=3D 0).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223074336.1022=
-834-1-jiangtianfeng@linux.alibaba.com?part=3D2
+834-1-jiangtianfeng@linux.alibaba.com?part=3D1
