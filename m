@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085703;
-	b=UOVnMJVkkhR2GTg1QEgVpgL5aAcG636iHNOsWEmDxi2cmTnq3IFHCKz8rTo+b08d0NeT
-	 jfOFnM6gJoRUXXy6ClLaNv/3MCbUba2PEjKiqNX+SzOxz7gCJZmfihBCw7Bw/LKt4wemF
-	 h0dF0QascSftQsL51TLdgz0jhx4LPi4rTu8qSutTFRCIyjUHu5tFThQPYHqLZz3lVS9x7
-	 8fygkRSI9QGQ85svJCYCSPFXEoeqgiZ9HRAdsP2WpdTLi5XBNrdz8Pf8AJuEBm30fIRJR
-	 pJaP6RQv5kKViYOp7GiqCc5s3DZLOJmVchG25G9I2Lsr2tSN+mEDwYcVuFBVIP1v2aQ==
+	t=1798086237;
+	b=LO2N1EYxMbpNt+VMjIjQk6M4zD2iyn2I3BBUR1dTZa8pYCJEkvJJU25i6N5qTLTfJ0f1
+	 dd2uGar8jZq/Kkqd3a+CxnRAHNTsiAn+n4y/AvJK7BL6qVLQjYbWNt4Thj8fKH0T/PNL4
+	 fsFGN2sjRNlYwZBuLfA2LQZtoz4gwnF5CW3fICKXb4MhoRocmSY/ngsLU1N8cN4Fwm/yJ
+	 qXd7vihfhr84zB7En2AxX2EBPwcJHCYz9U05J9LPUha5buNQTipCzOCw4r14eCNu/3Ddo
+	 gOEJiQMfSXiAPbbqvit+X6S1H/TsaEBCq+Q0d+TsSCvPO82nXpXk34YyYD0Vw4FZIlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085703;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=0UmkSJnS4DshFEpWmTsZmuHyH6oct1zAqnE/nR1LZaw=;
-	b=tSklMzP87UGQHZgcr2A3hs0Y2Q6FuEkJBEk+rUrXvewmLAEns6WI8Dox7GQ5mCf3lBNU
-	 4jPiO4dkRjDJcjVOTd7RKTw4XiCBklT3Y6YxpHudQk5YlvTBHK50WfytUMutpldQenqfN
-	 T4qbjj0TAbEfW0IBNwkQMfB/2Mkt+acfw32c9quXHdsfemkWU//WhV7ZuhXvhxVTlMSJY
-	 DM1Bmg/MmF8+ful7CI+MUg3/NRMTXdYYpZjWBPjz0KzBC0ULoNwR1GIRarX+c8Erwfpyp
-	 OykmsBovTpyP3Ck2IGZPy2s+DEhuy6yLpRCE2KXAmhCBP6lvzKnr075MWy2ercCPgCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798086237;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=v1PvWCYvZdHXU55rDqkyfT8JgqdWeXW4fzxXu3KITQI=;
+	b=T4y9ZWsibsOnnXjNmrdWD/cXA9ZGRErcVJs0e1NGj7IkcPbbHygtENu3BZVvChUwkfsM
+	 hiUyKZZJWurbVGBI7OUpSeIEm9H5GmL5uwhR6ICanRTUcZsephe21swLDOBF6Dnk4HdPI
+	 n4YqjnLOBZJGkW0j68DjDZ8VCenOOuAOo4UUsZfOpHMLUUEpduBK9y/GXe/9g6b+lp1I+
+	 LpgFzeK1j3FHI7tpuoOcaAqxFuYw/Q85A7SJu49RYqVpSYwTT5B+tvRj/9RTKD0N1KX67
+	 Iwfe4EWIOzWiiDlQ6J2tWftWujoA1HfQrgARltbYHFEPjWmTSbPwItxtjlymyFqqoEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=inH0ffO7;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbKEClUF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84118606A334;
-	Thu, 24 Dec 2026 04:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84118606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D15B606A31A
+	for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 04:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=inH0ffO7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0U
-	mkSJnS4DshFEpWmTsZmuHyH6oct1zAqnE/nR1LZaw=; b=inH0ffO7ePB5R0PZmJ
-	7ptB3ivvxV8nphS/opF6CjHS5F6ArWbT3yQjQ4WfesyehcdRUMh+QBo8MTXbUo8K
-	So9WepZLop86YpkptmRkkCuGeaC5TupiKvjzvpdWXNWOP4FXS+xZbmgdVkk55Q14
-	EjJ96I/EChP0Lly303LctAaxo=
-Received: from ubuntu.. (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnb8smnCxrSsUMQA--.18476S4;
-	Thu, 24 Dec 2026 12:14:37 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: vneethv@linux.ibm.com,
-	oberpar@linux.ibm.com,
-	hca@linux.ibm.com,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com,
-	svens@linux.ibm.com,
-	schwidefsky@de.ibm.com,
-	cornelia.huck@de.ibm.com
-Cc: linux-s390@vger.kernel.org,
-	akpm@linux-foundation.org,
-	Ma Ke <make_ruc2021@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] s390/cio: Fix device reference leak in chsc_async()
-Date: Thu, 24 Dec 2026 12:14:27 +0800
-Message-ID: <20261224041428.2821306-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbKEClUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F77C1F000D9;
+	Thu, 24 Dec 2026 04:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798086236;
+	bh=v1PvWCYvZdHXU55rDqkyfT8JgqdWeXW4fzxXu3KITQI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HbKEClUFfjuaXZYZ+joKXlpeHcp780IT82mfaE2KHHmhf3U3Q+NdykcJYXJ3t9Bm6
+	 t9v7vGSGMwZlfkKsijGlhvawvODDGWH85UWbwUJO1bLqI3k6p3geDYMXkCB/UHhzWS
+	 Rzv5omX6UQO9lvjdspPgRcCCczU3snSLWcbStCcA1RsAyuNcfmkUw2FJeBDrGhbK+a
+	 IFh1uxoAszN6EpsQi93l/K0sdMN6QrRkm/cXgRWXkZZrG9j43aO+fpeDXFfz3R5UDb
+	 2X+1bsqMQihutwRj0zm1ow25t2ZvnZWGP/Jo4k30M5D3TWmXWMgAcGv6lGRHXe0gzC
+	 N1TL1gAlilRUA==
+Message-ID: <sashiko-outbox-286855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] s390/cio: Fix device reference leak in chsc_async()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ma Ke" <make_ruc2021@163.com>
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261224041428.2821306-1-make_ruc2021@163.com>
+References: <20261224041428.2821306-1-make_ruc2021@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -69,44 +61,73 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb8smnCxrSsUMQA--.18476S4
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKFy5tw4xJw4UKF45KFyxGrg_yoWkWwc_ua
-	409rnxtr4DCrZFk3y0yr47Xr13KF1Dua4rtrsxt343X3yUZryfXr4vgr93Ary7G3yDuF9r
-	XFyUX3yFgr18ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRM8nYUUUUUU==
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0w4YI2ssnC50twAA3Q
+Date: Thu, 24 Dec 2026 04:23:55 +0000
 
-chsc_get_next_subchannel() calls driver_find_device(), which takes a
-reference on the matched subchannel device. In chsc_async(), when a
-subchannel already has an outstanding request (private->request is
-set), the loop unlinks the spinlock and continues without dropping
-that reference, leaking the device reference on every busy subchannel.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] s390/cio: UAF in chsc_async() from put_device() before loop
+  continuation
+--
 
-Drop the reference with put_device() before continuing, matching the
-normal loop path.
+commit af50578103305aeddc16eb6af1532f4574aba483
+Author: Ma Ke <make_ruc2021@163.com>
 
-Found by code review.
+s390/cio: Fix device reference leak in chsc_async()
 
-Fixes: 9d92a7e1b0d0 ("[S390] cio: Add chsc subchannel driver.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
----
- drivers/s390/cio/chsc_sch.c | 1 +
- 1 file changed, 1 insertion(+)
+This commit adds a put_device(&sch->dev) call in chsc_async() before
+continuing to the next subchannel when private->request is already set.
 
-diff --git a/drivers/s390/cio/chsc_sch.c b/drivers/s390/cio/chsc_sch.c
-index 225aaac7dd30..4d3cdec8a735 100644
---- a/drivers/s390/cio/chsc_sch.c
-+++ b/drivers/s390/cio/chsc_sch.c
-@@ -215,6 +215,7 @@ static int chsc_async(struct chsc_async_area *chsc_area,
- 		private = dev_get_drvdata(&sch->dev);
- 		if (private->request) {
- 			spin_unlock(&sch->lock);
-+			put_device(&sch->dev);
- 			ret = -EBUSY;
- 			continue;
- 		}
--- 
-2.43.0
+> diff --git a/drivers/s390/cio/chsc_sch.c b/drivers/s390/cio/chsc_sch.c
+> index 225aaac7dd309..4d3cdec8a7352 100644
+> --- a/drivers/s390/cio/chsc_sch.c
+> +++ b/drivers/s390/cio/chsc_sch.c
+> @@ -215,6 +215,7 @@ static int chsc_async(struct chsc_async_area *chsc_ar=
+ea,
+>  		private =3D dev_get_drvdata(&sch->dev);
+>  		if (private->request) {
+>  			spin_unlock(&sch->lock);
+> +			put_device(&sch->dev);
+>  			ret =3D -EBUSY;
+>  			continue;
+>  		}
 
+[Severity: Medium]
+Can this put_device(&sch->dev) cause a use-after-free on the next loop
+iteration?
+
+Continuing the loop immediately passes sch to
+chsc_get_next_subchannel(sch), which hands &sch->dev as the start cursor
+to driver_find_device().
+
+After spin_unlock(&sch->lock), a concurrent css_sch_device_unregister()
+and completion of the in-flight request can drop the other references.
+put_device(&sch->dev) then frees sch and sch->dev.p before
+driver_find_device() dereferences start->p:
+
+CPU0                              CPU1
+chsc_async()
+  spin_lock(&sch->lock)
+  /* private->request !=3D NULL */
+  spin_unlock(&sch->lock)
+                                  css_sch_device_unregister()
+                                    device_unregister(&sch->dev)
+                                  /* in-flight request completes */
+  put_device(&sch->dev)
+    device_release()
+      kfree(sch)
+      kfree(p)
+  chsc_get_next_subchannel(sch)
+    driver_find_device(..., &sch->dev, ...)
+      start->p->knode_driver      <-- use-after-free
+
+driver_find_device() passes &start->p->knode_driver to
+klist_iter_init_node(), causing a slab use-after-free read and a
+possible atomic increment on freed memory via kref_get_unless_zero().
+
+Keeping the reference on the previous subchannel across
+chsc_get_next_subchannel() and dropping it only after
+driver_find_device() returns would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041428.2821=
+306-1-make_ruc2021@163.com?part=3D1
