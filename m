@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131718;
-	b=pgRP9uDIJ2NxTzCcV2ED+qGC+lgyRs76XFMU9mUgPowIaah6fYOF7Ev+K2HkXSs6JUzB
-	 A/TdsKc7exIw9jrSva82hWqEQCQEFCuygdacVvr9KSrOrMEYhE5dvSbL+ppPz6A9TUlHW
-	 +nVJ7XN3x4ObUxII0NOsa2E4F6TiHhOMbtoJsi2i854w2du+yaDlDTkEY4OPnkYf5eRQ1
-	 BYUBPgLwx1pHHqEVyxtMMxZDhkw4Q4Yq7E+41epEmDcIFYlUxNPdJr3vyxT4vIUdjVgAO
-	 tTDBTpt4Y8GivHAdteO1gT44AXrUkrkQv2czUOPFBd4kEQ25KfG2VftQf0KQKOGR6pg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131718;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lgXoqsgkM+6m7G270C8BVvXiQsM2akCulMC9jJQV8C0=;
-	b=Oa9LcDj6L0ebpfRS+xW/GSGRbNxJkHOj0/bWEGcYSuy9F5+4FpwA/Aib11d/Zh/Gqv+d
-	 XrqCBC5pEs/Vi1a1xNkU4sCQv+F7K29XqTgXz6PQEIdIMzJn3BbSBSIu3LdrViM3YZgoB
-	 zbggXv3ZrPp19gEmUZTL81wjNq7A3E57Hvmmz/PqIeij8+Yxx6UkPgV6TR1zCBjPzKxri
-	 4cTBThMojNuAscva1E/9KEmGiqJWESh6cfnoqtcyMS40s5ZJGix/uPmZNVmfF7vOpBiI8
-	 dcMVXo61t2y4Z0MkpPy5RhwWXzisVVQk8MT598dA4iGilS6WGuvOhk8ctQlmTbZRstQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFYeEyjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798135873;
+	b=16J9OmB/BKvcodlOTOOUqByhZ1qATPh3YfbjgfR1p4kFrz/bM96rvpZbtVgFVRkSRBDq
+	 GsG2B0a1suNnWml0ssSEICwxAaUKXO+p2OhZd85jXvulzEH2w3t0ZWCp6LSGsmEN4FkUG
+	 IwrAAZqfCGDtQRKzyhxyt3lTzjP2Mn1e6D2PzE3ZfgDuX3/3ZhcISAFlBwEkvjUNMto1e
+	 bAxE+Ul+RUedRNan28WMKIHb0d2E5d2cV6LJ8vIVNOqDv1QT+iB2kq1fs2zriecORGMjB
+	 xNGExwz1646VJj1jDt4AMEjkc8kSKAary/0jmNNZomEim6wwRpsUpFej0B3dUo7MYVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
+	b=RWFOxAWmhfbSlrHu3cq1B9QRvMiLpS9T2rckMZqHzUzvuio7hwGj1untLi5Oayg8AKhS
+	 1yQ25W0SHNP9UNOwpxaChmBQB0WDEMSRSufFigWzjxlNZH7SVS45eDY5aZYAAgfIyXI0C
+	 KwrbiNEb7Ilt6gKSPQCWo0ieLzbRdr26ZKNRTr0Bj6/mf+rWVqY0/YSqfiABjg4uv4/RW
+	 ywmsD917c/q1+fO+YrHpl46oWRdsvn2SBZqEq6W4Bt7beHSgMrS3Oiwito3ZN0aQp7yGi
+	 3lvsr8ebRyu0G7vBxt2M0EgBt//cD+Wx/q51EKRp5L/Jamvr6GU8CzDMSz+b5YW51MA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCFF606A31A;
-	Thu, 24 Dec 2026 17:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD748606A31A
+	for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 18:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD748606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFYeEyjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041441F000DA;
-	Thu, 24 Dec 2026 17:01:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131718;
-	bh=lgXoqsgkM+6m7G270C8BVvXiQsM2akCulMC9jJQV8C0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dFYeEyjReW/Oj3shtFdG6TPzhARHXkL5Wch3WHab3YZgQ3cID2wHL/dgOmqu9H6Xq
-	 hTCXQNnoDOgOPK3MM/eGdQPr7pfKrHsu/UxWo3YQ49mZiL6Bhr+Y2z7COV73P5p8+a
-	 ZPPKPKXwhVrTaCyRmiuATHahDwD8b2HyMSLqkeQE2oQLzBhkT1akDInbaB25L5in+4
-	 kopTwxURZG0ibPFW17+Y8qQIUsNBjYvDG9Wa7OY4/OpsbBeZJq7z/Ghb6m3mXfJuWH
-	 HTyeOgHVUwn/Br/ftMzgQU5y7QeVzxzKNAUizHxckgPzvloSRqC2tbv0scXfP7/ilO
-	 5Q9hejRpiWsmQ==
-Message-ID: <sashiko-outbox-287546@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] net/smc: update link references in
- smc_cdc_msg_validate()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org
-Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7bf894fecso34941337b3.0
+        for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 10:11:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798135872; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G9EfU265XEvGijukCli5wu0JGsJIQpEY/u/8l4BQlyuXddLlQrtmpNhMTtnRqSHlXo
+         28q72CJoWigtRsH1ruYfutGPIt7Qs+wxGWPiENC2NLTEXLPdFpdupyn/jPELjMj8NPVg
+         /LPhPXwWGL361TPwICk4Ifxkbgl6bRQ9bc2qt+JRvNCbOGsVX+TvxLKvrTbkU6KZ4Gmz
+         RsYhHLQj9MFvyDdpFMaspbYc9VHRoJXXzdA3uUw+3MLzZPZen9TdVikafnOihQNk1VKH
+         6zQ2jVkV50nz36XmAHReyvXh/px4BF/Qfj1EFTgnWqMGzrw0AxkkgA7FW1PsYTyXi86M
+         E1bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
+        fh=sq+P20pPar9H5BmxYoYWPRq1yjdhR+rels5K3KB+48E=;
+        b=sbfb+EGDqG6NclobhWg5/jEPaJ24V1h5tG5NsiL/z2gPgny95eiacHFFnQCrbugHT+
+         eEhFgY8cRR9yOePBaR1QhceMYA2wfUF/ilODfoLn9aCIoPSPV0f6oVMgHaJe0JHJlzZZ
+         vsfna6pTGisssm4N7y4SDUr3zLOc4alGjvtbt1r4j/CFMmKPo9L8QN9Unltc2BKKCv/s
+         yuXy0jiYDFwDs1qSgwUF5UfDL883LybvRGDg7wy2pTIOycqEVFd3a9ocy+86S1MDcAJr
+         xe8WjvlBdBdLDnMKobJKn1asd0Ygp4YsZLLJVLsJsa9daXhnjsIPVgYq9t/K2Y7Csg1X
+         pcoQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798135872; x=1798740672; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
+        b=iL7nv848tueVXtia8tjMAJmSYGP4hgAN/HwTVUa95Q663L4Ber/ph6fecsneuxiM3Z
+         OtXWEEUOMTFcOwMkpU7sN350in98CuQQb0nv66TgKbKfTTneTPac1bCIzIc1Tz5uIOAh
+         m3Qys/vaBXBIc6UQUVbNBMStbQ0eV+FexANd2/bl6B/bjecin8nkH5gYLyPxvFtNe8bA
+         rY4gosiqxXDaUIMqu/aYu2QzEAZuVYd6mkI3lrGIP1qK3AHZqHhWmJJ7DEk6gTpr3whK
+         PQYwo2HYjL5grb/9zd71/qNRw7f9YvSl9vzGM+okuN+wOC+zhWNO9evzIFS1aTEWSohU
+         nA8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798135872; x=1798740672;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
+        b=of3Sg6Ow/wEasu6x2vyVaLl9igxr+fXCaUfGAqxf2HENQsFkSDmCws1hdYxjISg54M
+         C5/QkqziLhO2qa8GeqezPx7Fo6ejG9gKMJEQBEEb+t+12b6TgKh4tW6MvYFXu5fr35Un
+         KsQa/bVCOQrhLsFcol/tSndF08TdJNjg2xRUnA6Xna950SlJZNPlQSdKE3l8HNHdvXdk
+         cwYiNTAtb4h+VhEnS4Wpj4gbILpR1LvdKPwOOSEN4C58ThFLCO6Ms/cZOGHon8qIO3l5
+         xPBZmFPDsHJTVRrE8Uvm/skkeVmGX625bYNSAvvFDxQkcesHJqHs3CbqgHG4v1GCLFX7
+         Ap3A==
+X-Forwarded-Encrypted: i=1; AL+hErGMYgENnSx+F5OLoRyOZc//eOSUY9rtys0k//OYMUEAlQSazOe+b2AA5vJnDETs+F/lf2dTM80tqrW8@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJHYMtt+zeM4GESbdk6bPUUTesSke7ZQrwtNL+/gZOsmeIaE6F
+	3jHjMfeZiSsj7WKmDTxdwzLXbWRT+j+GzxZDNB3p9GI+LBy0Tvmkt/2ymmS699D04EyWloulH59
+	eM5vvEfRXOFXMPC0x1NVYqJ3oZ5WYO9g=
+X-Gm-Gg: AZFdTZfEE4OKw5wuHBiA5atMF4OWl8aPfPmfNeELi3K0xTce5FVX0lEz4/056sAc9Ac
+	GA4TT+2bxnHDExbXhhO9nln4EYfrB60GoqtHofUotzg7ZCu6KjhyVkzNR3UEfAEk6GFIcsF/l+9
+	5SfFM2zJ9THyNBrkCPpBtQcAA//tNYFzSw6AweHU4N633gCrpoffQFxwgpUCKByYPQQFC4ObgZ+
+	5AxHrs3ce0uCViqsQ+Dz2ueGlluY3oGSU70vipp3G7+1GN8dV6JRW9twi8OOaqcNEZLtianfJuw
+	H8w2JQ+5u9rRN6ylND85Il2Z8gp5K4NvoIll9bdzxaJ5aFsFyOgyGVtN2mXXtKBLpwpkfQXSBvh
+	riW1zO1iynBzUCiM3HCU/56vI9rR9QMV129hwfUpXhzkuABLpk6y0eoT7TMR1gMk5nrC2UP6Mwf
+	N9krqePq2LAI9I4Kw=
+X-Received: by 2002:a05:690c:3349:b0:8b9:cc9:eb1f with SMTP id
+ 00721157ae682-8b911a7829dmr37110537b3.28.1798135871788; Thu, 24 Dec 2026
+ 10:11:11 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -61,192 +105,68 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 17:01:57 +0000
+References: <20261223190050.2063989-2-bestswngs@gmail.com> <20261224053439.95347-1-mjambigi@linux.ibm.com>
+In-Reply-To: <20261224053439.95347-1-mjambigi@linux.ibm.com>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Thu, 24 Dec 2026 10:10:35 -0800
+X-Gm-Features: Aa3M54p22imoVNrOfbQUwTkMzv2Zev3m3ym1PmusVRAE_-onK00YXBYJ2lbnR9w
+Message-ID: <CANgPUi3y2Y2wGyhdNnYu0rSTF7z1KL6t3T-jvLmgeVBotgV0YQ@mail.gmail.com>
+Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, 
+	Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, 
+	Wen Gu <guwen@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, 
+	linux-s390@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] net/smc: smc_cdc_msg_validate() races with smc_conn_free() and
-  unregister
-- [High] net/smc: smc_cdc_msg_validate() races with smc_connect_rdma()
-  in SMC_INIT
-- [High] net/smc: smc_cdc_msg_validate() switches conn->lnk to
-  inactive/deleting link
-- [High] net/smc: smc_cdc_msg_validate() races with smc_conn_create()
-  before link hold
-- [Low] net/smc: missing Fixes trailer on smc_cdc_msg_validate() bug fix
-- [Low] net/smc: commit message misstates diff < 0 check in
-  smc_cdc_msg_validate()
---
-
-commit 4d1927fb4072757eba3a88b66aecb93e8481731b
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-
-> net/smc: update link references in smc_cdc_msg_validate()
+On Wed, Dec 23, 2026 at 9:34=E2=80=AFPM Mahanta Jambigi <mjambigi@linux.ibm=
+.com> wrote:
 >
-> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
-> sequence number is received.  This bypasses the per-link connection
-> count and link reference held by the connection, so the link can be
-> freed while conn->lnk still points to it and QP completion then
-> dereferences the freed link.
-
-[Severity: Low]
-Is "stale CDC sequence number" accurate here?
-
-smc_cdc_msg_validate() computes diff =3D conn->local_rx_ctrl.seqno - recv_s=
-eq
-as an s16 and only enters the abort block when diff < 0.  That happens for
-an unseen sequence number ahead of local_rx_ctrl.seqno (indicating lost CDC
-messages during failover), while a stale already-seen sequence number gives
-diff >=3D 0 and skips this path.
-
-> Use smc_switch_link_and_count() under send_lock, as the connection
-> switch paths do, so the old link reference is dropped and the new link
-> reference and count are taken.
+> On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
+> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> > index 32d6d03df321..499a2473b79b 100644
+> > --- a/net/smc/smc_cdc.c
+> > +++ b/net/smc/smc_cdc.c
+> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
+struct smc_cdc_msg *cdc)
+> >       sock_hold(&smc->sk);
+> >       bh_lock_sock(&smc->sk);
+> > -     smc_cdc_msg_recv_action(smc, cdc);
+> > +     if (!smc->conn.freed)
+> > +             smc_cdc_msg_recv_action(smc, cdc);
+> >       bh_unlock_sock(&smc->sk);
+> >       sock_put(&smc->sk); /* no free sk in softirq-context */
+> >  }
 >
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+> This closes the reported rmb_desc UAF, but the failover_validation path
+> still bypasses the new guard. smc_cdc_rx_handler() calls
+> smc_cdc_msg_validate() directly for those messages, and that function can
+> queue abort_work without checking conn->freed.
+>
+> In the close path, smc_conn_free() holds lock_sock() and calls
+> cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
+> work before the cancel, the work can be cancelled without running, leakin=
+g
+> the sock_hold() taken in smc_cdc_msg_validate(). If it is already running=
+,
+> smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
+> for it, which deadlocks.
+>
+> Can you cover this path too, or clarify that it is out of scope?
 
-[Severity: Low]
-This is a standalone fix for a link refcount imbalance and use-after-free.
-Should it include:
+It's out of scope here, since checking conn->freed there still wouldn't
+avoid the abort_work deadlock. I'll clarify the scope in v3.
 
-  Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access=
- and clear")
+>
+> > Reported-by: Xiang Mei <xmei5@asu.edu>
+>
+> Please add a Closes: or Link: tag with the report URL here.
 
-Commit 07d51580ff65 ("net/smc: Add connection counters for links") also
-missed smc_cdc_msg_validate() when introducing conn_cnt and
-smc_switch_link_and_count().
+Sorry, there is no public URL.
 
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..bb389dad3c25e 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc=
-, struct smc_cdc_msg *cdc,
->  		conn->out_of_sync =3D 1;	/* prevent any further receives */
->  		spin_lock_bh(&conn->send_lock);
->  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort =3D 1;
-> -		conn->lnk =3D link;
-> +		if (conn->lnk !=3D link)
-> +			smc_switch_link_and_count(conn, link);
->  		spin_unlock_bh(&conn->send_lock);
-
-[Severity: High]
-Can smc_switch_link_and_count() here race with smc_conn_free() and double-p=
-ut
-the old link while leaking a reference on the new link?
-
-smc_cdc_rx_handler() drops lgr->conns_lock before calling
-smc_cdc_msg_validate(), and sock_hold(&smc->sk) does not stop connection
-teardown.  smc_conn_free() reads conn->lnk and calls smcr_link_put(conn->ln=
-k)
-without holding conn->send_lock or clearing conn->lnk:
-
-CPU0                              CPU1
-smc_cdc_rx_handler()
-  read_lock_bh(&lgr->conns_lock)
-  conn =3D smc_lgr_find_conn(...)
-  sock_hold(&smc->sk)
-  read_unlock_bh(&lgr->conns_lock)
-                                  smc_conn_free()
-                                    smc_lgr_unregister_conn(conn)
-                                      atomic_dec(&old_lnk->conn_cnt)
-                                    smcr_link_put(old_lnk)
-smc_cdc_msg_validate()
-  spin_lock_bh(&conn->send_lock)
-  smc_switch_link_and_count(...)
-    atomic_dec(&old_lnk->conn_cnt)
-    smcr_link_put(old_lnk)        <-- double put / use-after-free
-    smcr_link_hold(link)          <-- leaked reference
-
-The second smcr_link_put(old_lnk) can underflow old_lnk->refcnt or trigger
-__smcr_link_clear() while old_lnk is still active, and the new link referen=
-ce
-is never released because conn->freed is already set, which can block IB
-device removal in smc_smcr_terminate_all().
-
-Separately, smc_conn_kill() calls __smc_lgr_unregister_conn() without
-conn->send_lock, so racing with it double-decrements old_lnk->conn_cnt and
-leaks link->conn_cnt.  During a server SMC-Rv2 to SMC-Rv1 handshake retry,
-smcr_lgr_conn_assign_link() also sets conn->lnk =3D NULL without send_lock,
-which causes a NULL pointer dereference in smc_switch_link_and_count().
-
-[Severity: High]
-Can this underflow old_lnk->refcnt and double-hold the new link when racing
-with smc_conn_create()?
-
-When reusing an existing SMC-R link group, smc_conn_create() inserts conn
-into lgr->conns_all and drops lgr->conns_lock before calling
-smcr_link_hold(conn->lnk).  Unlike smc_switch_conns(), smc_cdc_msg_validate=
-()
-does not skip connections in SMC_INIT state, so a peer sharing the link gro=
-up
-can send a failover_validation CDC frame with the sequential
-alert_token_local on another link in that window:
-
-CPU0                              CPU1
-smc_conn_create()
-  smc_lgr_register_conn(...)
-  write_unlock_bh(&lgr->conns_lock)
-                                  smc_cdc_rx_handler()
-                                    smc_cdc_msg_validate()
-                                      smc_switch_link_and_count(conn, link)
-                                        smcr_link_put(old_lnk) <-- underflow
-                                        conn->lnk =3D link
-                                        smcr_link_hold(link)
-  smcr_link_hold(conn->lnk)       <-- double hold on link
-
-If no other connection uses old_lnk, the unmatched smcr_link_put(old_lnk)
-drops its refcount to zero and runs __smcr_link_clear() on an active link,
-while the late smcr_link_hold(conn->lnk) leaks a reference on the new link.
-
-[Severity: High]
-Can smc_cdc_msg_validate() also race with the unlocked
-smc_switch_link_and_count() in smc_connect_rdma()?
-
-While a client socket is still in SMC_INIT after smc_conn_create(),
-smc_connect_rdma() switches to the server-assigned link via
-smc_switch_link_and_count() without holding conn->send_lock.  Because
-smc_cdc_msg_validate() does not skip SMC_INIT connections, a peer sharing t=
-he
-link group can trigger a concurrent link switch:
-
-CPU0                              CPU1
-smc_connect_rdma()                smc_cdc_msg_validate()
-  /* no conn->send_lock */          spin_lock_bh(&conn->send_lock)
-  smc_switch_link_and_count(...)    smc_switch_link_and_count(...)
-    atomic_dec(&old_lnk->conn_cnt)    atomic_dec(&old_lnk->conn_cnt)
-    smcr_link_put(old_lnk)            smcr_link_put(old_lnk) <-- double put
-    conn->lnk =3D srv_lnk               conn->lnk =3D rx_lnk
-    smcr_link_hold(srv_lnk)           smcr_link_hold(rx_lnk) <-- one leaked
-
-Both paths can load the same initial conn->lnk, double-putting old_lnk
-(refcount underflow or premature __smcr_link_clear() use-after-free) while
-leaking refcnt and conn_cnt on whichever target link is overwritten.
-
-[Severity: High]
-Should this verify smc_link_active(link) before switching conn->lnk onto
-link?
-
-In smc_llc_process_srv_delete_link(), after smc_link_downing() marks lnk_del
-inactive and smc_switch_conns() migrates connections off it, the server wai=
-ts
-in smc_llc_wait() for the peer's DELETE_LINK reply before calling
-smcr_link_clear(lnk_del, true).  During that peer-controlled window, lnk_del
-can still receive CDC frames.
-
-If a failover_validation CDC message arrives on lnk_del for an SMC_ACTIVE
-connection, smc_switch_link_and_count() moves conn->lnk back onto lnk_del a=
-nd
-takes smcr_link_hold(lnk_del).  Because smc_close_active_abort() transitions
-SMC_ACTIVE to SMC_CLOSED without calling smc_conn_free(), smcr_link_clear()
-cannot drop lnk_del->refcnt to zero, pinning the link slot, its WR buffers,
-and smcibdev->lnk_cnt until userspace closes the socket.
-
-For an SMC_INIT connection, switching conn->lnk onto lnk_del also leaves
-conn->lnk pointing at a link whose roce_qp is cleared by smcr_link_clear()
-and whose RMB MR is skipped by smcr_lgr_reg_rmbs(), causing a NULL pointer
-dereference in smcr_clc_prep_confirm_accept().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170145.7485=
-7-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+Thanks,
+Weiming Shi
