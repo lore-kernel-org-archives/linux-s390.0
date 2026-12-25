@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798135873;
-	b=16J9OmB/BKvcodlOTOOUqByhZ1qATPh3YfbjgfR1p4kFrz/bM96rvpZbtVgFVRkSRBDq
-	 GsG2B0a1suNnWml0ssSEICwxAaUKXO+p2OhZd85jXvulzEH2w3t0ZWCp6LSGsmEN4FkUG
-	 IwrAAZqfCGDtQRKzyhxyt3lTzjP2Mn1e6D2PzE3ZfgDuX3/3ZhcISAFlBwEkvjUNMto1e
-	 bAxE+Ul+RUedRNan28WMKIHb0d2E5d2cV6LJ8vIVNOqDv1QT+iB2kq1fs2zriecORGMjB
-	 xNGExwz1646VJj1jDt4AMEjkc8kSKAary/0jmNNZomEim6wwRpsUpFej0B3dUo7MYVw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798171515;
+	b=5RSxg7bV1KaAlcaFEse97d6Xg5GPZ02zxL3E1ox7EMCdin/wRQDKWPPTCUPmoo4BcmGh
+	 3o9IL9B4FcD+Ka8uIm1g8Gz8iQlyBjq6aS8hGd6SZ4NZFY5SKGTM/hpyPMp8bjEQQoOWM
+	 iplZ70wYrXH+lZ5vkLzUH4v4eV6CzQsxZXduble5L58rW6Lvrgt8OgtmBRwI9rMjkfscQ
+	 zA2c12HKjWC+aZIrwm80EuVmVbfDgAuEtDa3BuVQv0UbMFuYkyjw9oXAG/6UxvQDzRaY1
+	 nb356bM/EwVJBJ3hrA0XjuRNydnDrLFOR1CVxC6p5yyqabDp17MM+ZX7UjAxtWAF96w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798171515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-	b=RWFOxAWmhfbSlrHu3cq1B9QRvMiLpS9T2rckMZqHzUzvuio7hwGj1untLi5Oayg8AKhS
-	 1yQ25W0SHNP9UNOwpxaChmBQB0WDEMSRSufFigWzjxlNZH7SVS45eDY5aZYAAgfIyXI0C
-	 KwrbiNEb7Ilt6gKSPQCWo0ieLzbRdr26ZKNRTr0Bj6/mf+rWVqY0/YSqfiABjg4uv4/RW
-	 ywmsD917c/q1+fO+YrHpl46oWRdsvn2SBZqEq6W4Bt7beHSgMrS3Oiwito3ZN0aQp7yGi
-	 3lvsr8ebRyu0G7vBxt2M0EgBt//cD+Wx/q51EKRp5L/Jamvr6GU8CzDMSz+b5YW51MA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=lK6Ncx3JyYO53jH+4h2muyB12n+GS7RwYqKBk9lOdtI=;
+	b=nL9hmZ2B0/bLkISWhaXEgJHSGz9Uk/SpT20fBCboHujO8cIgNfGBbajotpXu1S0FCbKx
+	 erlBDQH8X3P8yAMESR/vt8/RfSk/DEMfPcbhDjPN3qvF3dHQUo8Oexs3kkxYabDnVLK14
+	 z4g8+kUZpEd6IGG3odypfm13k18wMfolf85uqImh2cWE1UfZjfmrk1E4i28hliJeX7qN7
+	 mfQsB2htoRhBdufIQZ2H5+emFIeNu2RzSxw6Bkb1Amy0KI2dgQ55WAwNsYxognjQkJs6I
+	 L+wRD2cSVVShGCLk7lVhg0WKs/aSEYxwdD5DEwH9Pc/q/xsFT7xFQwGa6nJnXrp/bsw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7kiTUNN;
+	arc=fail smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD748606A31A
-	for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 18:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD748606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7718F606A31F
+	for <linux-s390@vger.kernel.org>; Fri, 25 Dec 2026 04:05:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7718F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7bf894fecso34941337b3.0
-        for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 10:11:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798135872; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7kiTUNN
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681d7999c8aso2524005d50.2
+        for <linux-s390@vger.kernel.org>; Thu, 24 Dec 2026 20:05:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798171514; cv=none;
         d=google.com; s=arc-20260327;
-        b=G9EfU265XEvGijukCli5wu0JGsJIQpEY/u/8l4BQlyuXddLlQrtmpNhMTtnRqSHlXo
-         28q72CJoWigtRsH1ruYfutGPIt7Qs+wxGWPiENC2NLTEXLPdFpdupyn/jPELjMj8NPVg
-         /LPhPXwWGL361TPwICk4Ifxkbgl6bRQ9bc2qt+JRvNCbOGsVX+TvxLKvrTbkU6KZ4Gmz
-         RsYhHLQj9MFvyDdpFMaspbYc9VHRoJXXzdA3uUw+3MLzZPZen9TdVikafnOihQNk1VKH
-         6zQ2jVkV50nz36XmAHReyvXh/px4BF/Qfj1EFTgnWqMGzrw0AxkkgA7FW1PsYTyXi86M
-         E1bg==
+        b=Pe1UanIlTSyFBwMSsNqIZa3oJRK+2nab6SnUUsKDenhsEzv/G4QBUi/JsTSVHuKxnu
+         O5/LcyV9HEc5c0hzGm/KSZe1FBu9IhxZBHaHSaXe9O3tcyQZKt92Z8M3bP7JiwPmE+6m
+         7gCBEQgjSDi4v9gMuPOSdfV7h+v44a/K9i1Gvqv5/6U41pGdjMQg3bc+Z6zhbGp5o5Bs
+         haT7MEzxooW1EiTw3eKRup42J5jvMZjpVEn8LXgaQqB+Lc4mTgttgTt+bPsJwxtz+lz6
+         9gdFmNrI4hOQKvCVJleKOhBUugAFqizURBhaBYrVod/ko0TXmphhW2/BIhRfheTZrkQb
+         R3XA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        fh=sq+P20pPar9H5BmxYoYWPRq1yjdhR+rels5K3KB+48E=;
-        b=sbfb+EGDqG6NclobhWg5/jEPaJ24V1h5tG5NsiL/z2gPgny95eiacHFFnQCrbugHT+
-         eEhFgY8cRR9yOePBaR1QhceMYA2wfUF/ilODfoLn9aCIoPSPV0f6oVMgHaJe0JHJlzZZ
-         vsfna6pTGisssm4N7y4SDUr3zLOc4alGjvtbt1r4j/CFMmKPo9L8QN9Unltc2BKKCv/s
-         yuXy0jiYDFwDs1qSgwUF5UfDL883LybvRGDg7wy2pTIOycqEVFd3a9ocy+86S1MDcAJr
-         xe8WjvlBdBdLDnMKobJKn1asd0Ygp4YsZLLJVLsJsa9daXhnjsIPVgYq9t/K2Y7Csg1X
-         pcoQ==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=lK6Ncx3JyYO53jH+4h2muyB12n+GS7RwYqKBk9lOdtI=;
+        fh=oL4zA0owzbUQ+3sLfSaxdJlPXLGN5gXPnr7nP9fJ7wU=;
+        b=oLlzMeNSIIXRoqqlpOTXZ4X2IhU9HiM6VBbKlrgkm0iKCpNfr+G3cS8IqnQxCyyQZ1
+         xyxrCQNnxoxEF5OwmX59r/Uyl3mxqriD2On2HIfM0UV1ofzADtcj0HjLGgDZpFc0wuV+
+         aizsVnJ5jrysIdSUSC/RId/AEahOKpYgX0C5DgPNHi2aHzTxVCQ9+I/cgxQQrVCVXtAE
+         Addb1Ac7glpFy6QyxuazRw85rSm7m1TSajTCmUnElbHMMggSHnCmSqugaswS+pmnW/eq
+         iw6Fr7z/KCgbxCv/5Zw1Ru+hlBfhNEAfQtpKhvn9ehjANrXm//DqTT2Wh9unGC7gJvqC
+         uc7Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798135872; x=1798740672; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=iL7nv848tueVXtia8tjMAJmSYGP4hgAN/HwTVUa95Q663L4Ber/ph6fecsneuxiM3Z
-         OtXWEEUOMTFcOwMkpU7sN350in98CuQQb0nv66TgKbKfTTneTPac1bCIzIc1Tz5uIOAh
-         m3Qys/vaBXBIc6UQUVbNBMStbQ0eV+FexANd2/bl6B/bjecin8nkH5gYLyPxvFtNe8bA
-         rY4gosiqxXDaUIMqu/aYu2QzEAZuVYd6mkI3lrGIP1qK3AHZqHhWmJJ7DEk6gTpr3whK
-         PQYwo2HYjL5grb/9zd71/qNRw7f9YvSl9vzGM+okuN+wOC+zhWNO9evzIFS1aTEWSohU
-         nA8Q==
+        d=gmail.com; s=20260707; t=1798171514; x=1798776314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lK6Ncx3JyYO53jH+4h2muyB12n+GS7RwYqKBk9lOdtI=;
+        b=T7kiTUNNK+FIZIZuXPYXAqfMJae5m/OYyLZUEu5j+tVAg6hl93Tkq5Ig5WYeRtI5I2
+         p2x/w9Pe12aeuwYCCuubkXFCQMhHod4WPeR/3a8NRxIQ9o3rQ6LgkZkuwfddih2S+w+t
+         jOUIRjCEONeNMmQKtTPz/gFkXE+smVIVv1kep72G3R3B9hQa8VAQtc0MztxZ7pOiEbZ3
+         q4H4eHFBBN4oFRq03VwrUHJG7aOOP7GMxPdqICBiFTjqGojQRDyxm/3F8WQ0moByVOB0
+         cxHRfWOdxXpNZe9cxCjcMkKjj5tH29viAOPxfrfQUUFlM2yMPya2vaqhLkvST4fSYbeJ
+         3iJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798135872; x=1798740672;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=of3Sg6Ow/wEasu6x2vyVaLl9igxr+fXCaUfGAqxf2HENQsFkSDmCws1hdYxjISg54M
-         C5/QkqziLhO2qa8GeqezPx7Fo6ejG9gKMJEQBEEb+t+12b6TgKh4tW6MvYFXu5fr35Un
-         KsQa/bVCOQrhLsFcol/tSndF08TdJNjg2xRUnA6Xna950SlJZNPlQSdKE3l8HNHdvXdk
-         cwYiNTAtb4h+VhEnS4Wpj4gbILpR1LvdKPwOOSEN4C58ThFLCO6Ms/cZOGHon8qIO3l5
-         xPBZmFPDsHJTVRrE8Uvm/skkeVmGX625bYNSAvvFDxQkcesHJqHs3CbqgHG4v1GCLFX7
-         Ap3A==
-X-Forwarded-Encrypted: i=1; AL+hErGMYgENnSx+F5OLoRyOZc//eOSUY9rtys0k//OYMUEAlQSazOe+b2AA5vJnDETs+F/lf2dTM80tqrW8@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJHYMtt+zeM4GESbdk6bPUUTesSke7ZQrwtNL+/gZOsmeIaE6F
-	3jHjMfeZiSsj7WKmDTxdwzLXbWRT+j+GzxZDNB3p9GI+LBy0Tvmkt/2ymmS699D04EyWloulH59
-	eM5vvEfRXOFXMPC0x1NVYqJ3oZ5WYO9g=
-X-Gm-Gg: AZFdTZfEE4OKw5wuHBiA5atMF4OWl8aPfPmfNeELi3K0xTce5FVX0lEz4/056sAc9Ac
-	GA4TT+2bxnHDExbXhhO9nln4EYfrB60GoqtHofUotzg7ZCu6KjhyVkzNR3UEfAEk6GFIcsF/l+9
-	5SfFM2zJ9THyNBrkCPpBtQcAA//tNYFzSw6AweHU4N633gCrpoffQFxwgpUCKByYPQQFC4ObgZ+
-	5AxHrs3ce0uCViqsQ+Dz2ueGlluY3oGSU70vipp3G7+1GN8dV6JRW9twi8OOaqcNEZLtianfJuw
-	H8w2JQ+5u9rRN6ylND85Il2Z8gp5K4NvoIll9bdzxaJ5aFsFyOgyGVtN2mXXtKBLpwpkfQXSBvh
-	riW1zO1iynBzUCiM3HCU/56vI9rR9QMV129hwfUpXhzkuABLpk6y0eoT7TMR1gMk5nrC2UP6Mwf
-	N9krqePq2LAI9I4Kw=
-X-Received: by 2002:a05:690c:3349:b0:8b9:cc9:eb1f with SMTP id
- 00721157ae682-8b911a7829dmr37110537b3.28.1798135871788; Thu, 24 Dec 2026
- 10:11:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798171514; x=1798776314;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lK6Ncx3JyYO53jH+4h2muyB12n+GS7RwYqKBk9lOdtI=;
+        b=AZ/FzeJGAbW+wAKfokDZIl+hHD1Fjb0rVQ24xEB/a28lIEn7XPFoaxbW2ht19G0fA3
+         4ag76DprKbC/qmL1vkTBohddtv+QJ8+2EwAnpcYh086DtyCFzXhtopmU0I1+lfiJd1Ax
+         e5lhCMtrvvzgi+TkArYbCcMfiXN+NYBKScRGT13BYLPDLWBWlS67k+fWK5dyoo+Mn9DN
+         7iY1LS+CIHEV4sOkV+ccxVf4aURSp52tXrbYbn/14V0GL96dOQOiXVkUmKAuCvKxj9eh
+         PKH/egiXU+sg7EKQdafJG2VWWYvCUlupm9ysiIVmuU99uUVo84QngNr+R8wTStG06nap
+         SivQ==
+X-Gm-Message-State: AB4q+uHEq28uXB3ADOtL5iKHqzlPlLWJBGALUuQUqPxZNcCehcGn34tO
+	c5vLpThjk9iroNlM2GuJE63LYJ71q5eQFrowdqs6q34ocxpzZJwWF9u/Jcjyk8DzvDhFzaLIasF
+	/yNC43aaU/7uRZ8eR4aWSAys07Hd3twA=
+X-Gm-Gg: AZFdTZcBeVJznKnh3/iZjKJuQbVxgFjE0waJEbnc5rT/i9TkXq+E+6jbfQ5joxLSnsq
+	7jsfSyD7mQwefsdhpiyPOD26xQEXcnMth/SytteSatV50a/RB+v/adRHkcXHXe9R03ZeZrE31Er
+	M8K7r61VSyIsU0bhaOz0MMHPawPsOkjQmHonQjYPn7VrcCydIrRFhak//bYWhOtgzDsyKvWGJ8l
+	mog74/vhIL2Rd9oHE6OYaE+yIUpcA/q5001MOxbuofJvcaXxkyAy8Ki2WgAmlkjr6fYTm0Gq2SY
+	I8pH5snSP50ABz4yjO35kqfRjJDgfr/dpzPJtlgfVOf2zH/4yo27Bbc/KC4urKE6iOFJ56rinXc
+	kdJVYjBy5IpzrjErzU/QSIQVe1rijNoRZDAbe2YeFwoGE4QvFz40tHmF1rP0xd2/Cs7EBqoXgul
+	AiEMTSniGLLl8yG8h6nLyEAsbHvDO1sMxw7mH+zQ==
+X-Received: by 2002:a05:690e:1918:b0:680:5a73:a1a1 with SMTP id
+ 956f58d0204a3-6820ebc7503mr2276049d50.106.1798171514538; Thu, 24 Dec 2026
+ 20:05:14 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -105,68 +100,58 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223190050.2063989-2-bestswngs@gmail.com> <20261224053439.95347-1-mjambigi@linux.ibm.com>
-In-Reply-To: <20261224053439.95347-1-mjambigi@linux.ibm.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 24 Dec 2026 10:10:35 -0800
-X-Gm-Features: Aa3M54p22imoVNrOfbQUwTkMzv2Zev3m3ym1PmusVRAE_-onK00YXBYJ2lbnR9w
-Message-ID: <CANgPUi3y2Y2wGyhdNnYu0rSTF7z1KL6t3T-jvLmgeVBotgV0YQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, 
-	Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, 
-	Wen Gu <guwen@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, 
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
+From: Suryansh Sijwali <suryanshss1011@gmail.com>
+Date: Thu, 24 Dec 2026 23:05:04 -0500
+X-Gm-Features: Aa3M54o3fT1WMFq2ZJtlud3SqxdxzuA4_vR5Niynehe13i3yAZAb6fJAK-1DBug
+Message-ID: <CADM8ODaO8s0-8v0OV8Re1p_CSTC97f7G9G61FBPi5TaXAE8QkA@mail.gmail.com>
+Subject: s390/pkey: does 6.1.y need two more EP11_AES fixes? (sysfs keys since 6.1.53)
+To: dengler@linux.ibm.com, freude@linux.ibm.com
+Cc: linux-s390@vger.kernel.org, stable@vger.kernel.org, sashal@kernel.org, 
+	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 23, 2026 at 9:34=E2=80=AFPM Mahanta Jambigi <mjambigi@linux.ibm=
-.com> wrote:
->
-> On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
-> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> > index 32d6d03df321..499a2473b79b 100644
-> > --- a/net/smc/smc_cdc.c
-> > +++ b/net/smc/smc_cdc.c
-> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
-struct smc_cdc_msg *cdc)
-> >       sock_hold(&smc->sk);
-> >       bh_lock_sock(&smc->sk);
-> > -     smc_cdc_msg_recv_action(smc, cdc);
-> > +     if (!smc->conn.freed)
-> > +             smc_cdc_msg_recv_action(smc, cdc);
-> >       bh_unlock_sock(&smc->sk);
-> >       sock_put(&smc->sk); /* no free sk in softirq-context */
-> >  }
->
-> This closes the reported rmb_desc UAF, but the failover_validation path
-> still bypasses the new guard. smc_cdc_rx_handler() calls
-> smc_cdc_msg_validate() directly for those messages, and that function can
-> queue abort_work without checking conn->freed.
->
-> In the close path, smc_conn_free() holds lock_sock() and calls
-> cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-> work before the cancel, the work can be cancelled without running, leakin=
-g
-> the sock_hold() taken in smc_cdc_msg_validate(). If it is already running=
-,
-> smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-> for it, which deadlocks.
->
-> Can you cover this path too, or clarify that it is out of scope?
+Hi,
 
-It's out of scope here, since checking conn->freed there still wouldn't
-avoid the abort_work deadlock. I'll clarify the scope in v3.
+From reading the code, I think EP11 keys generated through the pkey
+sysfs attributes cannot be verified or converted on 6.1.y since
+v6.1.53. I have no Crypto Express adapter and have not run this. Could
+you confirm?
 
->
-> > Reported-by: Xiang Mei <xmei5@asu.edu>
->
-> Please add a Closes: or Link: tag with the report URL here.
+6.1.y took b9352e4b9b9e ("s390/pkey: fix PKEY_TYPE_EP11_AES handling
+for sysfs attributes", f326e37a210e in 6.1), so the attributes now
+return PKEY_TYPE_EP11_AES blobs instead of PKEY_TYPE_EP11. It did not
+take these two from the same series, which make the driver accept that
+type:
 
-Sorry, there is no public URL.
+  745742dbca11 s390/pkey: fix PKEY_TYPE_EP11_AES handling in
+               PKEY_VERIFYKEY2 IOCTL
+  d1fdfb0b2f33 s390/pkey: fix PKEY_TYPE_EP11_AES handling in
+               PKEY_KBLOB2PROTK[23]
+
+What I see in v6.1.196, drivers/s390/crypto/pkey_api.c:
+
+- pkey_verifykey2() has no branch for TOKVER_EP11_AES_WITH_HEADER and
+returns -EINVAL.
+- pkey_nonccatok2pkey() skips the header and calls
+pkey_ep11key2pkey(), which passes kb->head.len as the key length. For
+this type those bytes belong to the session field, so the length is
+wrong. The in-kernel callers of pkey_keyblob2pkey() take this path
+too.
+
+6.6.y has both fixes. If I read this correctly, either they should go
+to 6.1.y as well (they need adapting), or f326e37a210e could be
+reverted there. The revert is clean on v6.1.196 and
+drivers/s390/crypto builds with it, but I could not test it on
+hardware.
+
+I found this by reading the code, while studying stable backports that
+miss a prerequisite patch. Claude Opus 5.6 (an AI model) assisted with
+the analysis. It has not been confirmed by a test.
+
+If it is a real bug and leads to a fix, I would appreciate being
+credited in the commit:
+
+Reported-by: Suryansh Sijwali <suryanshss1011@gmail.com>
 
 Thanks,
-Weiming Shi
+Suryansh Sijwali
