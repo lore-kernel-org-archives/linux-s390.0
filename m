@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391502;
-	b=Wt26PA6clhVN+She2gk6vZ/AV6aFjuOfEi5VpX3etDLEOoQCSkNsj8xjWpqw4lPjUAk9
-	 Js5rKm+pHI2D+Wtm70QCV/cbzvAflzoYFqfthbef/4jV9G5I+WL9UcfG4RmERxSOYy2+X
-	 wivQzLxAWjfBLDWnIAC/WtOt7cMEJhQ7w0iz3azn2qn/NQ5fcvnYmmo5sV0FA3Ij5utZn
-	 8blDD8HNOV4IEpQpycThWptg67mGdTlmQP+PPHz91pKtfRMz/0MGvlqgbU26TKCyLHRS6
-	 Os6KAoddUZPRP1hJOystGPlysX58hePpmjavm2N1yUHBDd148QQaSQpWGyHcTR3hEOA==
+	t=1798398042;
+	b=ky9eAkNBQKKYWvolEr7eUu0hJ2xvdF/ialBATFrUGWYRTqdUkxae71m8ouerE2K394L3
+	 rrdWbkBsM571NzK/o2Pr1qh2I3MIqZT8jaRFausbUZaxkAOJfVdFBIv6BQ0c9LgArrW62
+	 80+TUrSx4VGqofBHOebVJVqhDW8UvUm6phXOj08s3pMxjpBjNcutBFXYFQfyTGtVXhXLp
+	 wdpoRStCuHTLCq3pMhUL8U8ICOGIUqTxZhTdsscJ3xc4z0H8uJcwk6XvYGFgBQF2B3fbG
+	 tYdUSWK4HUHx76W110uPybLorrr+iva6dDx1APIk8mDllzOM8bp7+DWKAKvhYgiV15g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398042;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
-	b=eEWZH/ajtfkWXTDSG07dblXgs2IF7Fd304THV1RjsRJZ43IhHyT0tRrJvGJ2gv7dLVdP
-	 f3xZMD+kDo2yV0tsQfDcmc2bLYnaY8FM9mJyTjuE+6ziJ9QxmO5uWRWMZqw6CiPHovixV
-	 Mq/kTJ/uFlAp5suBEqNqKCzFrdfyRgLL1txSCc5l0DhyJunVH9MCfaixsrWmdacilWVBe
-	 jLyZvUmle1QTyUtBpW6SRUgU8WLC031RfdFE9EfGKAfWHKKcIslQQNRFQvdG4mJ9qoRs4
-	 kVAtrrLkkDMFNaM3ukM5ITZ/yN6Rp95SIkKSCOT3mDQ0m1H7H8XRDxemJMbVD3Am6eg==
+	bh=Pe4sa8zdIXGECc2OY4i0plU2onosw2jNNn461Ax4cNo=;
+	b=GNN4MoxlNdWxj9jj2jOLFZNc5VhiN/WG36vIiugFxXxds0uGS6JwEUIOIlq0coH8bhBM
+	 3+svtwFnafQ3HAKGKfvs7721tikHQ3nCoHBXJDhkT0mNssv1qX6LvUFDOanM2QHKi11V2
+	 0IexG+hV+DAl/4twFptZqzWunLmsuLqL7/PGo3aANhJYekpkpS5BWJi6PtvoNzdXJ4zv/
+	 i4FeboWTjnS+jOh/pvH7Xf0YgeR8ubsUByGkB5RMzIFBSRwRE8OjjnW0W07ALzOWqkPgG
+	 qGm9hnBinRhdeUUU1h4Z5/rc/t64svFZ7EiVtfevdCervhXQwcJxLYjxXUZ4yXJBuvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AL+K/VHV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549F8606A31A;
-	Sun, 27 Dec 2026 17:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7F3606A31A;
+	Sun, 27 Dec 2026 19:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423921F000D9;
-	Sun, 27 Dec 2026 17:11:41 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+K/VHV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856BB1F000D9;
+	Sun, 27 Dec 2026 19:00:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798391501;
-	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
+	s=k20260515; t=1798398041;
+	bh=Pe4sa8zdIXGECc2OY4i0plU2onosw2jNNn461Ax4cNo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PUqa+jx3TyPFoO6N3Ao1+l41P5NkaYMWf/+VlWZepfK77IKBXVsu90/AU3Le2rpaH
-	 OStwcwPrsG9TZG8ZOBJwHTXN2HKqqeHs1SBL89oslTHX1WSx5D3vJKpDCUcewnCgP2
-	 Cfyam/r8WOARso42B8qfdp/mRtrWnPwR7oRLjdpKBcffPZaJ3Tq35VTANthhV712Mi
-	 Mhhy1aSfrGIVTPlshYt0hYVOYcBoR5bIpzVP1xzrFsppkBHnLu5ZlMrBmobaZz7DWz
-	 m50suuiBgcQqvZA1GhlMvdJQ1J5UnqVP8TsqgT8RDWoPh0ux6G8Q8NNV1Zbrg6zOCL
-	 63UrdtjrdnLOQ==
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
+	b=AL+K/VHV2GwBfFqRG5OtO+0bk8BB4ZUyI1g4NLJb4H2nCtpvMc0qIRJ0HeWbFRCds
+	 q8XEqo49JEHn5V+JwHX4Q7vmXUv/3Biw6N0CQNqixFytc/gf0nLRu0iDDUbQ8TgK08
+	 WzSLxkORuclRsR7WdttDyhyxYq//AMC3Ooj4T+pAdmf1SfMrCnvYLxiEbefOg9GmT7
+	 pXuTQNrCFRRj5orfqURmdmyrHTXcwXPGKmpceXS5DCEWkt9YEfN/gApE48YKKkK4TE
+	 2WsijusIgr1Egrw/cDi1N6LqpcFvkah/wRcKBcAH9u5B07birZ4Sq7ol6ASc3dvcdP
+	 n4Uf2JMId2APg==
+Subject:
+ Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
 From: netdev-bot+sashiko@kernel.org
-To: zhuzhuzhuzai@gmail.com
+To: bestswngs@gmail.com
 Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Sun, 27 Dec 2026 17:11:40 +0000
-Message-ID: <179839150078.179043.14658033507774865005@kernel.org>
-In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
-X-sashiko-severity: Critical
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 19:00:40 +0000
+Message-ID: <179839804009.179043.7168407159101491373@kernel.org>
+In-Reply-To: <20261223190050.2063989-2-bestswngs@gmail.com>
+References: <20261223190050.2063989-2-bestswngs@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -64,10 +68,10 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 2 · High: 1 · Medium: 1 · Low: 1
+Critical: 0 (4) · High: 1 (2) · Medium: 0 · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,277 +79,319 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Critical] smc_cdc_msg_validate() now drops conn->lnk's reference and
-  connection count without checking that the connection still owns them.
-- [Critical] The new smc_switch_link_and_count() call in
-  smc_cdc_msg_validate() can run on a connection that is still being set…
-- [High] net/smc: smc_cdc_msg_validate() switches conn->lnk to
-  inactive/deleting link
-- [Medium] The commit message says conn->lnk is overwritten "when a stale
-  CDC sequence number is received".
-- [Low] The commit fixes a link reference and connection count imbalance
-  in smc_cdc_msg_validate() that it says leads to a use of a freed link.
+- [High] The fix is incomplete: smc_cdc_msg_recv_action() can still
+  dereference conn->rmb_desc after smc_buf_unuse() has returned or freed…
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but a remote
+  peer can trigger a NULL pointer dereference of conn->rmb_desc in…
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_buf_unuse() can run twice on the same buffer descriptors.
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_cdc_msg_validate() moves a connection to another link without…
+- [Critical] This problem wasn't introduced by this patch, but producer
+  cursor values from the remote peer are never checked against the RMB…
+- [High] This problem wasn't introduced by this patch, but the failover
+  validation branch of the CDC receive path still ignores connection…
+- [High] This problem wasn't introduced by this patch, but
+  smc_conn_free() can deadlock against conn->abort_work.
+- [Low] This problem wasn't introduced by this patch, but the comment on
+  struct smc_connection::freed (net/smc/smc.h:282) says 'normal…
 
 --
 
-net/smc: update link references in smc_cdc_msg_validate()
+net/smc: reject CDC messages after connection teardown
 
-This commit replaces the direct conn->lnk assignment in
-smc_cdc_msg_validate() with smc_switch_link_and_count() under send_lock, so
-that the old link's reference and connection count are dropped and the new
-link's are taken.
-
-> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
-> sequence number is received.  This bypasses the per-link connection
-> count and link reference held by the connection, so the link can be
-> freed while conn->lnk still points to it and QP completion then
-> dereferences the freed link.
-
-[Severity: Medium]
-Is "stale" the right description of the trigger here? The branch in
-smc_cdc_msg_validate() looks like it handles the opposite case:
-
-net/smc/smc_cdc.c:smc_cdc_msg_validate() {
-	...
-	diff = conn->local_rx_ctrl.seqno - recv_seq;
-	if (diff < 0) { /* diff larger than 0x7fff */
-		/* drop connection */
-	...
-}
-
-This is taken when the received sequence number is ahead of
-conn->local_rx_ctrl.seqno, which means CDC messages were lost. With an older
-sequence number diff is positive and the function does nothing.
-
-The sender side matches this reading, as smcr_cdc_msg_send_validation() puts
-its last completed transmit, conn->tx_cdc_seq_fin, into the message.
-
-The function is also only reached from smc_cdc_rx_handler() when
-cdc->prod_flags.failover_validation is set. Old sequence numbers in ordinary
-CDC messages are dropped there by smc_cdc_before() without changing
-conn->lnk.
-
-Could the commit message describe the lost message case and mention the
-failover_validation condition?
-
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-
-[Severity: Low]
-Should this have a Fixes: tag? The commit message describes a use of a freed
-link, but does not say when the problem was introduced.
-
-The best candidate appears to be:
-
-Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access and clear")
-
-That commit added the link reference handling in smc_switch_link_and_count()
-and the matching smcr_link_put(conn->lnk) in smc_conn_free(), but did not
-convert the assignment in smc_cdc_msg_validate().
-
-The separate conn_cnt imbalance looks older, from commit 07d51580ff65
-("net/smc: Add connection counters for links").
+This commit updates conn->freed under sk_lock.slock in smc_conn_free() and
+smc_conn_create(), and makes smc_cdc_msg_recv() skip
+smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop the
+CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() has
+returned or freed the buffer.
 
 > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..bb389dad3c25e 100644
+> index 32d6d03df3214..499a2473b79b4 100644
 > --- a/net/smc/smc_cdc.c
 > +++ b/net/smc/smc_cdc.c
-> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
->  		conn->out_of_sync = 1;	/* prevent any further receives */
->  		spin_lock_bh(&conn->send_lock);
->  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
-> -		conn->lnk = link;
-> +		if (conn->lnk != link)
-> +			smc_switch_link_and_count(conn, link);
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+>  {
+>  	sock_hold(&smc->sk);
+>  	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!smc->conn.freed)
+> +		smc_cdc_msg_recv_action(smc, cdc);
+
+[Severity: Critical]
+This is a pre-existing issue, but can smc_cdc_msg_recv_action() dereference a
+NULL conn->rmb_desc here while a connection is still being set up?
+
+When smc_conn_create() in net/smc/smc_core.c reuses a live link group, it
+makes the connection visible to smc_lgr_find_conn() before any buffer exists:
+
+	conn->lgr = lgr;
+	rc = smc_lgr_register_conn(conn, false);
+
+conn->rmb_desc stays NULL until __smc_buf_create() assigns it, after the send
+buffer and the RMB have been allocated and mapped, which can sleep.
+
+conn->freed is 0 during that window, so the new check does not cover it. A CDC
+message carrying the new token would then reach this in
+smc_cdc_msg_recv_action():
+
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
+
+The link group's queue pairs are already active at that point, and tokens come
+from the incrementing nexttoken counter, so a peer could predict one.
+
+Would testing conn->rmb_desc next to conn->freed under slock, with the
+assignment in __smc_buf_create() published safely, close this?
 
 [Severity: High]
-Can this move the connection onto a link that is already being taken
-down?
+This isn't a bug introduced by this patch, but should failover validation
+messages also be rejected once conn->freed is set?
 
-smc_switch_conns() only picks a target that passes smc_link_active(),
-holds it with smc_wr_tx_link_hold(), and skips sockets in SMC_INIT. Here
-the target is whichever link the message arrived on, and none of that is
-checked.
+smc_cdc_rx_handler() in net/smc/smc_cdc.c branches off before reaching
+smc_cdc_msg_recv(), after dropping lgr->conns_lock and without taking slock:
 
-When a link is deleted, the server marks it inactive, moves its
-connections away, and then waits for the peer before clearing it:
-
-net/smc/smc_llc.c:smc_llc_process_srv_delete_link() {
-	...
-	if (smc_link_downing(&lnk_del->state)) {
-		if (smc_switch_conns(lgr, lnk_del, false))
-			smc_wr_tx_wait_no_pending_sends(lnk_del);
+	if (cdc->prod_flags.failover_validation) {
+		smc_cdc_msg_validate(smc, cdc, link);
+		goto out;
 	}
+
+If the peer's seqno is ahead of local_rx_ctrl.seqno, smc_cdc_msg_validate()
+then does:
+
+	conn->lnk = link;
 	...
-	qentry2 = smc_llc_wait(lgr, lnk, SMC_LLC_WAIT_TIME,
-			       SMC_LLC_DELETE_LINK);
-	...
-	smcr_link_clear(lnk_del, true);
-	...
-}
+	if (!queue_work(smc_close_wq, &conn->abort_work))
 
-The QP of lnk_del can still receive during that wait, so a peer can send
-a failover_validation message on it and have conn->lnk switched back to
-lnk_del. smcr_link_down() also has a window between smc_switch_conns()
-and smcr_link_clear().
+Can this happen while smc_conn_free() is running?
 
-For an SMC_ACTIVE socket, the connection now takes a reference on
-lnk_del. The abort work does not release it, because
-smc_close_active_abort() moves the socket to SMC_CLOSED without calling
-smc_conn_free(). The smcr_link_put() in smcr_link_clear() then cannot
-drop the last reference, and __smcr_link_clear() is delayed until the
-application closes the socket.
-
-Until then the link slot cannot be reused, the WR buffers stay
-allocated, and smcibdev->lnk_cnt stays raised, which blocks removal of
-the IB device. This part is new with this change, as the old code only
-stored the pointer.
-
-For a socket still in SMC_INIT, can this also lead to a NULL pointer
-dereference? smc_close_active_abort() does nothing in that state, and
-smc_listen_work() goes on to send the accept message without checking
-conn->killed or conn->out_of_sync:
-
-net/smc/smc_clc.c:smcr_clc_prep_confirm_accept() {
-	...
-	hton24(clc->r0.qpn, link->roce_qp->qp_num);
-	clc->r0.rmb_rkey =
-		htonl(conn->rmb_desc->mr[link->link_idx]->rkey);
-	...
-}
-
-smc_ib_destroy_queue_pair() sets roce_qp to NULL when the link is
-cleared, and smcr_lgr_reg_rmbs() skips links that are not active, so the
-mr[] entry for lnk_del can be NULL as well. The old assignment could
-already cause this one, but the new code leaves it open.
-
-Should the switch be skipped when the link is not active or the socket
-is in SMC_INIT, while still setting out_of_sync and queueing abort_work?
-A plain smc_link_active() check could still race with the link going
-down right after it, so what would keep the link from being cleared
-between the check and the switch?
-
-[Severity: Critical]
-Can this put the old link a second time if it races with smc_conn_free()?
-
-smc_cdc_rx_handler() drops lgr->conns_lock before calling
-smc_cdc_msg_validate(). The sock_hold() keeps the smc_sock alive, but it does
-not protect the connection's link reference.
-
-smc_conn_free() drops that same reference without taking conn->send_lock, and
-it leaves conn->lnk set:
-
-net/smc/smc_core.c:smc_conn_free() {
-	...
-	smc_lgr_unregister_conn(conn);
-	...
-lgr_put:
-	if (!lgr->is_smcd)
-		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
-	...
-}
-
-With conn->lnk pointing to link A and the message arriving on link B, this
-sequence looks possible:
-
-CPU1 (RX tasklet)
+CPU0                                CPU1
 smc_cdc_rx_handler()
-    conn = smc_lgr_find_conn()
-    sock_hold(&smc->sk)
-    read_unlock_bh(&lgr->conns_lock)
-
-CPU0 (close)
-smc_conn_free()
-    smc_lgr_unregister_conn()
-        atomic_dec(&A->conn_cnt)
-    smcr_link_put(A)
-
-CPU1
+  finds conn, drops conns_lock
+                                    smc_conn_free()
+                                      conn->freed = 1
+                                      cancel_work_sync(&conn->abort_work)
 smc_cdc_msg_validate()
-    smc_switch_link_and_count(conn, B)
-        atomic_dec(&A->conn_cnt)    <- second decrement
-        smcr_link_put(A)            <- second put
-        smcr_link_hold(B)           <- not released later
+  conn->lnk = link
+  queue_work(abort_work)
+                                      smcr_link_put(conn->lnk)
 
-The extra put consumes a reference owned by another connection or by the link
-itself. If the refcount of A then reaches zero early, smcr_link_put() calls
-__smcr_link_clear() directly.
+If the message arrived on a different link, smcr_link_put() would drop a
+reference on a link this connection never held, and the original link's
+reference would leak.
 
-That frees the WR buffers and zeroes the link, without the QP error
-transition, drain and destroy that smcr_link_clear() does first. Could the
-device or other connections then use freed memory?
-
-The reference on B also looks leaked, because later smc_conn_free() calls
-return early on conn->freed.
-
-The peer chooses the token, the failover_validation flag, the sequence number
-and the link used for the message. Can a misbehaving peer hit this window by
-sending such messages while the connection is closing?
-
-The old code only stored a pointer here, so the second put is new with this
-change.
-
-Would it work to do the switch while still holding conns_lock from the
-lookup, after checking that the connection is still registered?
-smc_lgr_unregister_conn() needs that lock for writing before the final put, so
-smc_conn_free() would then see the updated conn->lnk.
+In the server V2 to V1 handshake retry, smc_conn_create() also runs
+INIT_WORK() on abort_work without checking that it is idle. If the work runs
+after conn->freed is back to 0, could smc_conn_kill() abort the new
+connection?
 
 [Severity: Critical]
-What happens if this runs on a connection that is still being set up?
+This is a pre-existing issue, but does smc_cdc_msg_validate() in
+net/smc/smc_cdc.c unbalance the smcr_link refcount even without a race against
+teardown?
 
-A new connection has local_rx_ctrl.seqno == 0, so a failover_validation
-message with a small positive sequence number gives diff < 0. If it arrives on
-a link other than conn->lnk, the switch is done.
+On a failover_validation message with an unexpected seqno, it assigns the
+receiving link directly:
 
-In smc_conn_create(), the connection becomes visible in lgr->conns_all before
-its link reference is taken:
+	conn->lnk = link;
 
-net/smc/smc_core.c:smc_conn_create() {
-	...
-	rc = smc_lgr_register_conn(conn, false);
-	write_unlock_bh(&lgr->conns_lock);
-	...
-	if (!conn->lgr->is_smcd)
-		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
-	...
-}
+smc_switch_link_and_count() in net/smc/smc_core.c moves the reference and
+conn_cnt along with the pointer:
 
-In that window, can smc_switch_link_and_count() put a reference on the old
-link that this connection never took? The later smcr_link_hold() would then
-add a second reference on the new link, with only one of them released.
+	atomic_dec(&conn->lnk->conn_cnt);
+	smcr_link_put(conn->lnk);
+	conn->lnk = to_lnk;
+	atomic_inc(&conn->lnk->conn_cnt);
+	smcr_link_hold(conn->lnk);
 
-On the client side, smc_connect_rdma() switches the link of an already
-registered connection without taking send_lock:
+Suppose the connection holds a reference on link A, and the peer sends the
+message on link B, which has no connections and a refcnt of 1. Later,
+smc_conn_free() calls smcr_link_put(conn->lnk) on B:
 
-net/smc/af_smc.c:smc_connect_rdma() {
-	...
-	smc_switch_link_and_count(&smc->conn, link);
-	...
-}
+smc_conn_free()
+  smcr_link_put(B)
+    __smcr_link_clear(B)
+      smc_wr_free_link_mem(B)
 
-Can both callers read the same old conn->lnk and put it twice?
+smcr_link_clear() has not run for B, so its queue pair is still live. Can the
+RNIC then write received messages into the freed wr_rx_bufs?
 
-There may also be a NULL dereference on the server. If an SMC-R v2 attempt
-fails and v1 is retried with the same smc_sock, smcr_lgr_conn_assign_link()
-temporarily sets conn->lnk to NULL. Would a validation still in flight from
-the first registration then dereference NULL in smc_switch_link_and_count()?
+The reference on A is also never dropped, so its lnk_cnt is not decremented.
+Could device removal then wait forever on lnks_deleted?
 
-A conforming peer would not send this message during setup. However, the
-tokens come from the incrementing nexttoken counter in
-smc_lgr_register_conn(), so a misbehaving peer could predict them.
+[Severity: Critical]
+This isn't a bug introduced by this patch, but are the producer cursor values
+handled in smc_cdc_msg_recv_action() ever checked against the RMB size?
 
-smc_switch_conns() already skips connections in this state:
+smc_cdc_cursor_to_host() in net/smc/smc_cdc.h takes the count from the wire
+and rejects only backward movement:
 
-net/smc/smc_core.c:smc_switch_conns() {
-	...
-	/* conn->lnk not yet set in SMC_INIT state */
-	if (smc->sk.sk_state == SMC_INIT)
-		continue;
-	...
-}
+	temp.count = ntohl(net.count);
 
-Should smc_cdc_msg_validate() have a similar check? Another option might be to
-take the link reference before the connection is published, and to switch
-links under send_lock in the setup path.
+If the peer sends a prod.count larger than rmb_desc->len with urg_data_present
+set, smc_cdc_handle_urg_data_arrival() in net/smc/smc_cdc.c reads past the RMB
+in softirq context:
+
+	conn->urg_rx_byte = *(base + conn->urg_curs.count - 1);
+
+smc_cdc_msg_recv_action() also adds the unchecked difference to bytes_to_rcv:
+
+	atomic_add(diff_prod, &conn->bytes_to_rcv);
+
+smc_rx_recvmsg() in net/smc/smc_rx.c then sizes its second chunk from that
+value, with no RMB limit:
+
+	chunk_len = copylen - chunk_len; /* remainder */
+
+With a user buffer larger than the RMB, can memcpy_to_msg() copy kernel memory
+from beyond the RMB to user space?
+
+Could the cursor count be validated against the RMB length before it is
+stored?
+
+>  	bh_unlock_sock(&smc->sk);
+>  	sock_put(&smc->sk); /* no free sk in softirq-context */
+>  }
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index 747d13adcb7b5..b204c5e1ff705 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
+>  		 */
+>  		return;
+>  
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 1;
+
+[Severity: Low]
+This is a pre-existing issue, but the comment on this field in struct
+smc_connection in net/smc/smc.h doesn't match how it is used:
+
+	u8			freed;		/* normal termination */
+
+smc_conn_free() sets conn->freed for every connection entering teardown,
+including abnormal termination through smc_close_active_abort() in
+net/smc/smc_close.c. The new check in smc_cdc_msg_recv() relies on that
+broader meaning.
+
+Could the comment be updated to match?
+
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+>  	if (!smc_conn_lgr_valid(conn))
+>  		/* Connection has already unregistered from
+>  		 * link group.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can smc_conn_free() deadlock
+against conn->abort_work a little further down?
+
+	if (current_work() != &conn->abort_work &&
+	    cancel_work_sync(&conn->abort_work))
+		sock_put(&smc->sk);
+
+smc_release() in net/smc/af_smc.c and smc_close_passive_work() in
+net/smc/smc_close.c both reach this with lock_sock() held, while
+smc_conn_abort_work() in net/smc/smc_core.c needs the same lock:
+
+closing task                        smc_close_wq worker
+smc_release()
+  lock_sock(sk)
+                                    smc_conn_abort_work()
+                                      lock_sock(&smc->sk)    <- waits
+  __smc_release()
+    smc_conn_free()
+      cancel_work_sync(abort_work)   <- waits
+
+The connection can still be looked up at this point, so a failover_validation
+message with an unexpected seqno can queue abort_work during the close.
+
+smc_close_cancel_work() calls release_sock() before cancelling close_work and
+tx_work. Is something similar needed for abort_work?
+
+> @@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+>  	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+>  	if (!conn->lgr->is_smcd)
+>  		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 0;
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+
+[Severity: High]
+Can smc_cdc_msg_recv_action() still use a stale conn->rmb_desc once
+conn->freed is cleared here?
+
+smc_buf_unuse() in net/smc/smc_core.c never clears conn->rmb_desc, and the
+pointer is only replaced later in __smc_buf_create(). On the server side, a
+failed V2 attempt followed by a V1 retry uses the same smc_sock:
+
+smc_find_rdma_v2_device_serv()
+  smc_listen_rdma_init()             sets conn->rmb_desc
+  smc_listen_rdma_reg()              fails
+  smc_conn_abort()
+    smc_conn_free()                  freed = 1
+      smc_buf_unuse()                frees or returns rmb_desc
+
+smc_find_rdma_v1_device_serv()
+  smc_listen_rdma_init()
+    smc_conn_create()                registers conn, freed = 0
+                                     <- rmb_desc is still the old one
+    smc_buf_create()                 installs the new rmb_desc
+
+If smc_conn_create() joins an existing link group, a CDC message carrying the
+new token in that window passes the check in smc_cdc_msg_recv() and reads
+conn->rmb_desc->len from the old descriptor. If is_reg_err was set,
+smcr_buf_unuse() has already freed that descriptor.
+
+The peer has not been sent the new token yet, but tokens come from the
+incrementing nexttoken counter, so they are predictable.
+
+Could a handler that looked up the connection before smc_conn_free() also pass
+the check after the re-create? The lgr and token are not rechecked under
+slock.
+
+Would it work to clear conn->rmb_desc under slock on free and check it in the
+receive path, or to clear conn->freed only after the new buffers are
+installed? The lgr and token would also need to be revalidated under slock.
+
+[Severity: Critical]
+This is a pre-existing issue, but can smc_buf_unuse() run twice on the same
+descriptors after conn->freed is reset here?
+
+After the aborted V2 attempt, conn->sndbuf_desc and conn->rmb_desc still point
+to the released descriptors. If the V1 retry then fails to create its send
+buffer, smc_buf_create() in net/smc/smc_core.c returns with both stale
+pointers in place:
+
+	rc = __smc_buf_create(smc, is_smcd, false);
+	if (rc)
+		return rc;
+
+If only the RMB creation fails, sndbuf_desc is set to NULL but rmb_desc stays
+stale.
+
+smc_listen_rdma_init() in net/smc/af_smc.c then aborts again:
+
+	if (smc_buf_create(new_smc, false)) {
+		smc_conn_abort(new_smc, ini->first_contact_local);
+
+conn->freed is 0 and the new token is valid, so smc_conn_free() calls
+smc_buf_unuse() on the old descriptors with the new link group.
+
+If the RMB descriptor was freed because of is_reg_err, is this a
+use-after-free and possibly a double free in smcr_buf_unuse()?
+
+If it was only returned to the pool and another connection has claimed it,
+would memzero_explicit() wipe that connection's buffer, and
+WRITE_ONCE(buf_desc->used, 0) let a third connection share it?
+
+Setting both pointers to NULL when the buffers are released in smc_buf_unuse()
+would avoid this.
+
+>  	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+>  	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+>  	conn->urg_state = SMC_URG_READ;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223170145.74857-1-zhuruofan.zrf%40alibaba-inc.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223190050.2063989-2-bestswngs%40gmail.com
