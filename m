@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798496550;
-	b=dh/HlUwRC2Iw3qY968blDbb7rqDDnGNTlOLab+QUPLvsQBrne8a1KrwtQeUmuEjMINdD
-	 E33mjtklQ1EnR+h94yTfL8SYOu5zbiW9QrcA2SUz4aXpxWVgKwcfVwTpJkh1SChi27Udf
-	 wyY2nbK/a3C+ieA+qo0VkPdboIPv7tYaaEIicqD3TH+XTumXSqk7FV0DJjT9m+cezWBgs
-	 rj47ro5mZDdtWWEJgN5Tyw77Ke7wpIWYwqGUohtQk+voxt9RbQQKm9xqV3Km0wShvUKAR
-	 0CO++LGbjqhD7iXhezsWK3wz7XrMT+568uC/mUhjDcYb5KGcJheuzsGEKTo1DrXHbcg==
+	b=LgVSWE1V+tBDXwRHd3Gw80X3sLc0tbgIytH1EoSwg/FqEZQ9XPHPPaWshLPacH3KOLJj
+	 0Nqqq0DBYNTl7lRlXVEj3VdxtCQI6hIpJlRn57kdH+z3mhT7BbeOITbaSbYqP/6G5VIbZ
+	 47X+2DLRa2HFnrtDU9naSowTDgHwM817p0+FrbFgMIDRA6UB+biYhMAyxPghXFRZYEJnp
+	 Rp1e8QKDdWcpV2cjzBvq4EEyfDajT+9YL0JJ8v7yndcuQSi/C24njj5+88ebC8IZ+N/Vt
+	 l6tttZnYJRGHXY4aQ6jeZgBir3XLU3Y2rK+YaRsjGCFXIMIh8IfvYmq89eK4OHG/pyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798496550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RtzWTy2tNtfpXhSB3GPpKjFPTa6n5LuNHOQu1rOq04s=;
-	b=dv7InSPQxzvwgtFoJfRGb9EjAhIdwidGawB947eFabGED0B/X/U42ZJs0ByU/hhyhqT7
-	 KAGHhiqVDCL5Er3RNfGG5Q34tk7hnG8Hg8dv2XY/Cist1SM23K2YJtMUIge40v2zMo/vR
-	 1gLgxS3iJk/QxPEsdGwHJ+ZzxvixCmp6nrYHUPH3U7NNc5Bsyaxc+4aiWEiA5nBgtXJak
-	 J8vslLXbTQd6meb+9btFZW5OhVZvuqjn7QXtkvpo8+5UNgz2UgD/lYwActM7rCkqli3ts
-	 t00MhWk63I1vuVglK3EjvbdU+rR7vTXsXey+GSrDPr7QDyeq+/Bg+WCRDEjI/jkI7nA==
+	bh=hh5zHyaz59pvjBQ8+lUf7i9udaq5TFdz7KGeRRwd6zw=;
+	b=M8SsRTB8TPV/yNOxL+mFvbaZV27feg6CNEZ3Ay3sM1c5n5z4TizSJW8YRYSSDjs1qzcf
+	 Q9S2z7ve103Cx7l7Ls6Jiwifm5P/XZPN+unRoTe+gKQXhSWd5kpBtgFFgpHRKlsONES/0
+	 2g3TnIo0dXgwl4u9jKuhCoGGgKu99Mnqk1Fz0RQv7HdTJwrW1BwY6KNGdfGRwKHRRBkj/
+	 46oY1CCHlLlb+Up4p1GwYPrdCbM7P29NXSImqOvn8zJuxdLRsArlBoDawqHUI2VFDjKXo
+	 22FIVdS+KNbM7fBkkzVMFlzjNYnWWJoPXPMbJFxZqIYvwJIgV5+NSIJimORI1sy+z1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jHs/x3bD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiP+fpkY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBAD606A68F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83CD3606A698;
 	Mon, 28 Dec 2026 22:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHs/x3bD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE871F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiP+fpkY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0681A1F000D9;
 	Mon, 28 Dec 2026 22:22:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496549;
-	bh=RtzWTy2tNtfpXhSB3GPpKjFPTa6n5LuNHOQu1rOq04s=;
+	s=k20260515; t=1798496550;
+	bh=hh5zHyaz59pvjBQ8+lUf7i9udaq5TFdz7KGeRRwd6zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHs/x3bDH1yxMSxEbuhmEPodLGjqSPnZjwBw2FxZ6XBv9E82cSqQrEd8O93MW4rCT
-	 qY+nEnIZDdBgN1LcVP5vUvvqNGaTbjt4hLy56gGtF6rmbQumfLHgR3RQZG07lZmSMy
-	 9b+z56W3mp6ZOfbWQtN3hsHVj+Rxpzob72hbWLK2wxt+Uu7lUReHeReA6boKHxL9df
-	 MGJc9e2wCM5+G5JtAlV/kc4qNig3ELFDdXgKStYIqE6PY691zHbG+sAE0E48oww/Ne
-	 S8U2aKFaHldBlHK3OFnV/B/6oYTQsCGPMjBllna6TRlmyFQLy6nqsR3hevvUzwcvdL
-	 oy46Po/IDM5zQ==
+	b=QiP+fpkYS6ojxHT+sTParznzkrmuKh5MMK7LFqfYRPokcgnV1peSccXrg5ao6pMB9
+	 rGdo3uVkSAUIqHyL7JvtvS9ieTA6HnPWCErLYxuCCH96G0s4yl3QtZrd16EaVKyjtv
+	 fDl5wl7xmxcwa6W4FKw0X738tqSbNpbUJHmdZTb4MqM8TolOIzXXcaNxJoirzCQEwz
+	 RykcdUKpcpigJMvtu47XZzCrzFSy6UZL/y9urOktDhrLI8k7EuHomyCvQHqogM0EZ8
+	 84tesfFhP9hpisLlxirj/H2kFiKsJyZtkdPJXVby8z02heM2IBppvzgSgni4scxxAy
+	 c/vh/+TOEuh4A==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 32/40] lib/crypto: powerpc/aes: Split SPE code into aes-spe.h
-Date: Mon, 28 Dec 2026 14:21:35 -0800
-Message-ID: <20261228222145.1157409-33-ebiggers@kernel.org>
+Subject: [PATCH 33/40] lib/crypto: powerpc/aes-ecb: Migrate optimized code into library
+Date: Mon, 28 Dec 2026 14:21:36 -0800
+Message-ID: <20261228222145.1157409-34-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -70,195 +70,216 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-lib/crypto/powerpc/aes.h contains two independent sections:
+Replace the "ecb-ppc-spe" crypto_skcipher algorithm with an
+implementation of the AES-ECB library hooks.  This simplifies the code
+and results in both the AES-ECB library and crypto_skcipher being
+optimized rather than just crypto_skcipher.  It also fixes the
+longstanding issue where this optimization was disabled by default.
 
-1. Optimized functions for 32-bit e500 embedded processors with the
-   Signal Processing Engine (SPE).  This is legacy / niche code.
+Note: there's no implementation of "ecb(aes)" for modern PowerPC CPUs.
+So, this commit just migrates the SPE code for e500 CPUs.
 
-2. Optimized functions for 64-bit POWER8 and higher CPUs.  This is the
-   code used on modern PowerPC processors.
-
-Move the SPE functions into their own sub-header so that they don't
-clutter up aes.h.  No functional change.
-
-Move Markus's copyright to the new file but not IBM's, matching the
-original aes-spe-glue.c.  They had both ended up in aes.h only because I
-had made it include both implementations earlier.
+No one really uses "ecb(aes)" anymore, so it probably should just be
+dropped.  But that's outside the scope of this commit, which just
+migrates the code while preserving the existing level of optimization.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- lib/crypto/powerpc/aes-spe.h | 69 ++++++++++++++++++++++++++++++++++
- lib/crypto/powerpc/aes.h     | 72 ++----------------------------------
- 2 files changed, 73 insertions(+), 68 deletions(-)
- create mode 100644 lib/crypto/powerpc/aes-spe.h
+ arch/powerpc/crypto/aes-spe-glue.c | 52 ------------------------
+ crypto/aes.c                       |  1 +
+ include/crypto/aes.h               |  4 +-
+ lib/crypto/powerpc/aes-spe.h       | 63 +++++++++++++++++++++++++++++-
+ 4 files changed, 64 insertions(+), 56 deletions(-)
 
+diff --git a/arch/powerpc/crypto/aes-spe-glue.c b/arch/powerpc/crypto/aes-spe-glue.c
+index e038488087e6b..06a842b21d5f1 100644
+--- a/arch/powerpc/crypto/aes-spe-glue.c
++++ b/arch/powerpc/crypto/aes-spe-glue.c
+@@ -130,45 +130,6 @@ static int ppc_xts_setkey(struct crypto_skcipher *tfm, const u8 *in_key,
+ 	return 0;
+ }
+ 
+-static int ppc_ecb_crypt(struct skcipher_request *req, bool enc)
+-{
+-	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+-	struct ppc_aes_ctx *ctx = crypto_skcipher_ctx(tfm);
+-	struct skcipher_walk walk;
+-	unsigned int nbytes;
+-	int err;
+-
+-	err = skcipher_walk_virt(&walk, req, false);
+-
+-	while ((nbytes = walk.nbytes) != 0) {
+-		nbytes = min(nbytes, MAX_BYTES);
+-		nbytes = round_down(nbytes, AES_BLOCK_SIZE);
+-
+-		spe_begin();
+-		if (enc)
+-			ppc_encrypt_ecb(walk.dst.virt.addr, walk.src.virt.addr,
+-					ctx->key_enc, ctx->rounds, nbytes);
+-		else
+-			ppc_decrypt_ecb(walk.dst.virt.addr, walk.src.virt.addr,
+-					ctx->key_dec, ctx->rounds, nbytes);
+-		spe_end();
+-
+-		err = skcipher_walk_done(&walk, walk.nbytes - nbytes);
+-	}
+-
+-	return err;
+-}
+-
+-static int ppc_ecb_encrypt(struct skcipher_request *req)
+-{
+-	return ppc_ecb_crypt(req, true);
+-}
+-
+-static int ppc_ecb_decrypt(struct skcipher_request *req)
+-{
+-	return ppc_ecb_crypt(req, false);
+-}
+-
+ static int ppc_cbc_crypt(struct skcipher_request *req, bool enc)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+@@ -365,18 +326,6 @@ static int ppc_xts_decrypt(struct skcipher_request *req)
+ 
+ static struct skcipher_alg aes_skcipher_algs[] = {
+ 	{
+-		.base.cra_name		=	"ecb(aes)",
+-		.base.cra_driver_name	=	"ecb-ppc-spe",
+-		.base.cra_priority	=	300,
+-		.base.cra_blocksize	=	AES_BLOCK_SIZE,
+-		.base.cra_ctxsize	=	sizeof(struct ppc_aes_ctx),
+-		.base.cra_module	=	THIS_MODULE,
+-		.min_keysize		=	AES_MIN_KEY_SIZE,
+-		.max_keysize		=	AES_MAX_KEY_SIZE,
+-		.setkey			=	ppc_aes_setkey_skcipher,
+-		.encrypt		=	ppc_ecb_encrypt,
+-		.decrypt		=	ppc_ecb_decrypt,
+-	}, {
+ 		.base.cra_name		=	"cbc(aes)",
+ 		.base.cra_driver_name	=	"cbc-ppc-spe",
+ 		.base.cra_priority	=	300,
+@@ -438,7 +387,6 @@ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("AES-ECB/CBC/CTR/XTS, SPE optimized");
+ 
+ MODULE_ALIAS_CRYPTO("aes");
+-MODULE_ALIAS_CRYPTO("ecb(aes)");
+ MODULE_ALIAS_CRYPTO("cbc(aes)");
+ MODULE_ALIAS_CRYPTO("ctr(aes)");
+ MODULE_ALIAS_CRYPTO("xts(aes)");
+diff --git a/crypto/aes.c b/crypto/aes.c
+index b2a7fb538add6..9050dccacf067 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -633,6 +633,7 @@ static struct skcipher_alg skcipher_algs[] = {
+ 		.base.cra_driver_name = "ecb-aes-lib",
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_ARM) ||
+ 				      IS_ENABLED(CONFIG_ARM64) ||
++				      IS_ENABLED(CONFIG_PPC) ||
+ 				      IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_S390) ||
+ 				      IS_ENABLED(CONFIG_SPARC) ||
+diff --git a/include/crypto/aes.h b/include/crypto/aes.h
+index 763071ad2c8f8..1d8521cb31221 100644
+--- a/include/crypto/aes.h
++++ b/include/crypto/aes.h
+@@ -200,9 +200,7 @@ void ppc_expand_key_128(u32 *key_enc, const u8 *key);
+ void ppc_expand_key_192(u32 *key_enc, const u8 *key);
+ void ppc_expand_key_256(u32 *key_enc, const u8 *key);
+ void ppc_generate_decrypt_key(u32 *key_dec, u32 *key_enc, unsigned int key_len);
+-void ppc_encrypt_ecb(u8 *out, const u8 *in, u32 *key_enc, u32 rounds,
+-		     u32 bytes);
+-void ppc_decrypt_ecb(u8 *out, const u8 *in, u32 *key_dec, u32 rounds,
++void ppc_encrypt_ecb(u8 *out, const u8 *in, const u32 *key_enc, u32 rounds,
+ 		     u32 bytes);
+ void ppc_encrypt_cbc(u8 *out, const u8 *in, u32 *key_enc, u32 rounds, u32 bytes,
+ 		     u8 *iv);
 diff --git a/lib/crypto/powerpc/aes-spe.h b/lib/crypto/powerpc/aes-spe.h
-new file mode 100644
-index 0000000000000..48cd32ca4bd1f
---- /dev/null
+index 48cd32ca4bd1f..d5cf3c8c8a3af 100644
+--- a/lib/crypto/powerpc/aes-spe.h
 +++ b/lib/crypto/powerpc/aes-spe.h
-@@ -0,0 +1,69 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2015 Markus Stockhausen <stockhausen@collogia.de>
-+ * Copyright 2026 Google LLC
-+ */
-+#include <asm/switch_to.h>
-+#include <linux/preempt.h>
-+
-+EXPORT_SYMBOL_GPL(ppc_expand_key_128);
-+EXPORT_SYMBOL_GPL(ppc_expand_key_192);
-+EXPORT_SYMBOL_GPL(ppc_expand_key_256);
-+EXPORT_SYMBOL_GPL(ppc_generate_decrypt_key);
-+EXPORT_SYMBOL_GPL(ppc_encrypt_ecb);
-+EXPORT_SYMBOL_GPL(ppc_decrypt_ecb);
-+EXPORT_SYMBOL_GPL(ppc_encrypt_cbc);
-+EXPORT_SYMBOL_GPL(ppc_decrypt_cbc);
-+EXPORT_SYMBOL_GPL(ppc_crypt_ctr);
-+EXPORT_SYMBOL_GPL(ppc_encrypt_xts);
-+EXPORT_SYMBOL_GPL(ppc_decrypt_xts);
-+
-+void ppc_encrypt_aes(u8 *out, const u8 *in, const u32 *key_enc, u32 rounds);
-+void ppc_decrypt_aes(u8 *out, const u8 *in, const u32 *key_dec, u32 rounds);
-+
-+static void spe_begin(void)
-+{
-+	/* disable preemption and save user's SPE registers if required */
-+	preempt_disable();
-+	enable_kernel_spe();
-+}
-+
-+static void spe_end(void)
-+{
-+	disable_kernel_spe();
-+	/* reenable preemption */
-+	preempt_enable();
-+}
-+
-+static void aes_preparekey_arch(union aes_enckey_arch *k,
-+				union aes_invkey_arch *inv_k, const u8 *in_key,
-+				int key_len, int nrounds)
-+{
-+	if (key_len == AES_KEYSIZE_128)
-+		ppc_expand_key_128(k->spe_enc_key, in_key);
-+	else if (key_len == AES_KEYSIZE_192)
-+		ppc_expand_key_192(k->spe_enc_key, in_key);
-+	else
-+		ppc_expand_key_256(k->spe_enc_key, in_key);
-+
-+	if (inv_k)
-+		ppc_generate_decrypt_key(inv_k->spe_dec_key, k->spe_enc_key,
-+					 key_len);
-+}
-+
-+static void aes_encrypt_arch(const struct aes_enckey *key,
-+			     u8 out[AES_BLOCK_SIZE],
-+			     const u8 in[AES_BLOCK_SIZE])
-+{
-+	spe_begin();
-+	ppc_encrypt_aes(out, in, key->k.spe_enc_key, key->nrounds / 2 - 1);
-+	spe_end();
-+}
-+
-+static void aes_decrypt_arch(const struct aes_key *key, u8 out[AES_BLOCK_SIZE],
-+			     const u8 in[AES_BLOCK_SIZE])
-+{
-+	spe_begin();
-+	ppc_decrypt_aes(out, in, key->inv_k.spe_dec_key, key->nrounds / 2 - 1);
-+	spe_end();
-+}
-diff --git a/lib/crypto/powerpc/aes.h b/lib/crypto/powerpc/aes.h
-index 5a36b637e6b96..1e625d4391cb7 100644
---- a/lib/crypto/powerpc/aes.h
-+++ b/lib/crypto/powerpc/aes.h
-@@ -1,9 +1,12 @@
- /* SPDX-License-Identifier: GPL-2.0-only */
- /*
-- * Copyright (c) 2015 Markus Stockhausen <stockhausen@collogia.de>
-  * Copyright (C) 2015 International Business Machines Inc.
+@@ -4,14 +4,29 @@
   * Copyright 2026 Google LLC
   */
-+#ifdef CONFIG_SPE
-+#include "aes-spe.h"
-+#else /* CONFIG_SPE */
-+
- #include <asm/simd.h>
  #include <asm/switch_to.h>
- #include <linux/cpufeature.h>
-@@ -11,73 +14,6 @@
++#include <linux/minmax.h>
  #include <linux/preempt.h>
- #include <linux/uaccess.h>
  
--#ifdef CONFIG_SPE
--
--EXPORT_SYMBOL_GPL(ppc_expand_key_128);
--EXPORT_SYMBOL_GPL(ppc_expand_key_192);
--EXPORT_SYMBOL_GPL(ppc_expand_key_256);
--EXPORT_SYMBOL_GPL(ppc_generate_decrypt_key);
--EXPORT_SYMBOL_GPL(ppc_encrypt_ecb);
++/*
++ * SPE_AES_MAX_BYTES defines the number of bytes that are allowed to be
++ * processed between preempt_disable() and preempt_enable(). e500 cores can
++ * issue two instructions per clock cycle using one 32/64 bit unit (SU1) and one
++ * 32 bit unit (SU2). One of these can be a memory access that is executed via a
++ * single load and store unit (LSU). XTS-AES-256 takes ~780 operations per 16
++ * byte block or 25 cycles per byte. Thus 768 bytes of input data will need an
++ * estimated maximum of 20,000 cycles. Headroom for cache misses included. Even
++ * with the low end model clocked at 667 MHz this equals to a critical time
++ * window of less than 30us. The value has been chosen to process a 512 byte
++ * disk block in one or a large 1400 bytes IPsec network packet in two runs.
++ */
++#define SPE_AES_MAX_BYTES 768
++static_assert(SPE_AES_MAX_BYTES % AES_BLOCK_SIZE == 0);
++
+ EXPORT_SYMBOL_GPL(ppc_expand_key_128);
+ EXPORT_SYMBOL_GPL(ppc_expand_key_192);
+ EXPORT_SYMBOL_GPL(ppc_expand_key_256);
+ EXPORT_SYMBOL_GPL(ppc_generate_decrypt_key);
+ EXPORT_SYMBOL_GPL(ppc_encrypt_ecb);
 -EXPORT_SYMBOL_GPL(ppc_decrypt_ecb);
--EXPORT_SYMBOL_GPL(ppc_encrypt_cbc);
--EXPORT_SYMBOL_GPL(ppc_decrypt_cbc);
--EXPORT_SYMBOL_GPL(ppc_crypt_ctr);
--EXPORT_SYMBOL_GPL(ppc_encrypt_xts);
--EXPORT_SYMBOL_GPL(ppc_decrypt_xts);
--
--void ppc_encrypt_aes(u8 *out, const u8 *in, const u32 *key_enc, u32 rounds);
--void ppc_decrypt_aes(u8 *out, const u8 *in, const u32 *key_dec, u32 rounds);
--
--static void spe_begin(void)
--{
--	/* disable preemption and save users SPE registers if required */
--	preempt_disable();
--	enable_kernel_spe();
--}
--
--static void spe_end(void)
--{
--	disable_kernel_spe();
--	/* reenable preemption */
--	preempt_enable();
--}
--
--static void aes_preparekey_arch(union aes_enckey_arch *k,
--				union aes_invkey_arch *inv_k,
--				const u8 *in_key, int key_len, int nrounds)
--{
--	if (key_len == AES_KEYSIZE_128)
--		ppc_expand_key_128(k->spe_enc_key, in_key);
--	else if (key_len == AES_KEYSIZE_192)
--		ppc_expand_key_192(k->spe_enc_key, in_key);
--	else
--		ppc_expand_key_256(k->spe_enc_key, in_key);
--
--	if (inv_k)
--		ppc_generate_decrypt_key(inv_k->spe_dec_key, k->spe_enc_key,
--					 key_len);
--}
--
--static void aes_encrypt_arch(const struct aes_enckey *key,
--			     u8 out[AES_BLOCK_SIZE],
--			     const u8 in[AES_BLOCK_SIZE])
--{
--	spe_begin();
--	ppc_encrypt_aes(out, in, key->k.spe_enc_key, key->nrounds / 2 - 1);
--	spe_end();
--}
--
--static void aes_decrypt_arch(const struct aes_key *key,
--			     u8 out[AES_BLOCK_SIZE],
--			     const u8 in[AES_BLOCK_SIZE])
--{
--	spe_begin();
--	ppc_decrypt_aes(out, in, key->inv_k.spe_dec_key, key->nrounds / 2 - 1);
--	spe_end();
--}
--
--#else /* CONFIG_SPE */
--
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_vec_crypto);
- 
- EXPORT_SYMBOL_GPL(aes_p8_set_encrypt_key);
+ EXPORT_SYMBOL_GPL(ppc_encrypt_cbc);
+ EXPORT_SYMBOL_GPL(ppc_decrypt_cbc);
+ EXPORT_SYMBOL_GPL(ppc_crypt_ctr);
+@@ -67,3 +82,49 @@ static void aes_decrypt_arch(const struct aes_key *key, u8 out[AES_BLOCK_SIZE],
+ 	ppc_decrypt_aes(out, in, key->inv_k.spe_dec_key, key->nrounds / 2 - 1);
+ 	spe_end();
+ }
++
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ECB)
++void ppc_decrypt_ecb(u8 *out, const u8 *in, const u32 *key_dec, u32 rounds,
++		     u32 bytes);
++
++/* len is always a positive multiple of AES_BLOCK_SIZE here. */
++#define aes_ecb_encrypt_arch aes_ecb_encrypt_arch
++static bool aes_ecb_encrypt_arch(u8 *dst, const u8 *src, size_t len,
++				 const struct aes_enckey *key)
++{
++	const u32 rounds = key->nrounds / 2 - 1;
++
++	do {
++		u32 bytes = min(len, SPE_AES_MAX_BYTES);
++
++		spe_begin();
++		ppc_encrypt_ecb(dst, src, key->k.spe_enc_key, rounds, bytes);
++		spe_end();
++		src += bytes;
++		dst += bytes;
++		len -= bytes;
++	} while (len);
++	return true;
++}
++
++/* len is always a positive multiple of AES_BLOCK_SIZE here. */
++#define aes_ecb_decrypt_arch aes_ecb_decrypt_arch
++static bool aes_ecb_decrypt_arch(u8 *dst, const u8 *src, size_t len,
++				 const struct aes_key *key)
++{
++	const u32 rounds = key->nrounds / 2 - 1;
++
++	do {
++		u32 bytes = min(len, SPE_AES_MAX_BYTES);
++
++		spe_begin();
++		ppc_decrypt_ecb(dst, src, key->inv_k.spe_dec_key, rounds,
++				bytes);
++		spe_end();
++		src += bytes;
++		dst += bytes;
++		len -= bytes;
++	} while (len);
++	return true;
++}
++#endif /* CONFIG_CRYPTO_LIB_AES_ECB */
 -- 
 2.98.0
 
