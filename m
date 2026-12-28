@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496541;
-	b=QyG345v1s7CGKKlitft0FjRX+rVSB00r5tAjEfK21OzLZYyNFjv1+JyVQ/KvNKxjyYoR
-	 1Rv94yS/v1UGOcdMd/SQXAjGSw+2vi49ZtbUYOdanIQP+9qfTHIpX316Cai7MnCRF8wDY
-	 ZHABOKmgmWbfcTZNYX/0mFa2NmFBfN00e/0fHYk9Q5NlsOsKZpotg1SOV5Gztsqd8zO5V
-	 1P61E9aCXIsEAg67jvZaYtTs65Slr5wMQKRCGGQOh+l+Gy3mb6Y1hUo3Gn6pANsLxvbw7
-	 bIJxiXCOmio/5q5wsJ0LrfhMzLsAYWPBud/QR4VVlU+WlJAI9qZIB/wIvLTPYALi1tA==
+	t=1798496542;
+	b=JQq8mRl2hUBDOyMsHYSu8XESSabejp7CS7epiM30lVac+ttdXukNKbEUNtynGa74Ko8w
+	 Pe3HAQ+PP5vaq6LNjOVfm2RH5Z7gEE3SMVGUOtqAfEVfb1jg+OnV3FzLae/r/Rj4+Vg2h
+	 c3PPGWfAhgYZ7yPV28UWwqwBKHqv2DhngDkmIKm07uARWpapdLV02w+Cb1nJOm9sJGIT8
+	 nyRSafVTBDLpA2xhrXyZvNm9sJeYM6Cdn6TbFWeVAdLalpeHZ9QkM/HGPv76eNIZ0HWmw
+	 YpPpduAXezlnVYok4ZgsIrj+PR8Uj9wo4AXDvMOyPdzug1o7Z4/UzdjAzoE3bvurrhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496542;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PmJZaels99g9mV8S0mvJ0BnfC725jfGgX2kRjIzkMI0=;
-	b=sahFl/vOeVvMCYeigtJANWm2pb+KM2SWMVog4f7T0giKYmSoDulyVJGvYxgnMPWjhjYz
-	 w35QkhF8NONWkmv3vLaBFvcKUzJ5Zw6gd4msR7piuu8lRsHwJe+NBxcWJMSqFw0AaJkCF
-	 +kBMLZ5Ywyk2FF1Wb0ArMHx01CTfHCsPEMBbQm6mkrhsyY//5GltoLoGfYfyxIHCEQwrP
-	 7ptNv8j71co0YGcDwCbCMfszYjTSXqZNCvH/Hz1PSCksgQMC/x1JCO08DxSodBw3yj6PP
-	 qzVY2viXO0KxQsTIQGtKgIzRRW2SSib8UAf1zD+Kg2EVb5r7ZYeHXN5P6UDFGvWnYew==
+	bh=HnJv5ty35H497iy0b2C6dXr8slg6CfQGgZnVCNBeJcg=;
+	b=gK5gqtBo+Q/MGfgPu0WxGT+5FR1K+ZDQBKPn3wSf5q89ENzuTfR4D4RXrkp5MUmPStKL
+	 +ncEBUdAUvc/mOBQDpQyk5acWXj4MeTIkaaVjUIruh+ztLCTBDnG9Flx2sdwxzobivMKE
+	 r3BFzX/2eZw/HnAhuzycGbnLvbLooPtqEKKZ94D68x/bgJlhe0IWHZ3cY7jG3RnWIBYuu
+	 c4nbAn685UbINdm7RirJuMAnVokORWVicmmaun+YHlC/zZEBykxOGMvjOBBFvPeU+JUCu
+	 v+dlh7Vv6k/lIwK+ZMJUj23YZPOeggWdR2pUCebL6LI7mefTHIgUP+UEH44sVS/WtxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdTgfAuO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCcjDf0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7074B606A683;
-	Mon, 28 Dec 2026 22:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CEB606A31F;
+	Mon, 28 Dec 2026 22:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdTgfAuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AF31F000D9;
-	Mon, 28 Dec 2026 22:22:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCcjDf0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5291F000D9;
+	Mon, 28 Dec 2026 22:22:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496541;
-	bh=PmJZaels99g9mV8S0mvJ0BnfC725jfGgX2kRjIzkMI0=;
+	s=k20260515; t=1798496542;
+	bh=HnJv5ty35H497iy0b2C6dXr8slg6CfQGgZnVCNBeJcg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DdTgfAuOsM0m8stps2f5VPOEWU+atT/S/7yFh03l/hJ4u0R2nvEf4VC0XFtz30Uae
-	 lbA/sKhTr619c4BJMkoa60L/wORyHBvELSOgJUpOejQbpzhk9SmMu2wUem6GddiyU/
-	 5adYwJE9L1CxnoIqSRtojCc60eqgAr0rmcQmuEicgooabACSwPE7K+xX3tGb934gg9
-	 W9lw+3Z+70/x8dQiIBRWsxBeXBgynELsWcVxfaaAQv/Gnxh2LslAYNN1S2PtcDwB9y
-	 wNdGVPbQJPK1pNbDuWzSck/dBGBLYer7Y2GLuw/T26+PFAlAVJ6CGtMmWj2ckDxhhO
-	 SxJI0HkLCtEhQ==
+	b=FCcjDf0r9GUxqElSqN/HspVuaiO1+/FZfJryIao822mBrGvQs3Kv4aRlQ+db1b6Q1
+	 C0AiJZRM1hDrJ+RqY2hBoG7riPMTOqmzVC1Q2O/dW3LnH6rFJBYW5EO5JOk4qeoumt
+	 0jUWwHdT3SdFuaHmJDrSbfKiPvo/UjXdqc/rtfhK2FYaIIzfs630kwd1i/NlPDjoTf
+	 6CnWaNgvokNu05D97BPHIMaqQsvIlAOKiy0JxG59X+80ec2uL55NKl/5URwP2Xxneu
+	 HKNBzqPrlcKLZkMtxYRMaB+/EtvdD2aB+1BQg1rFvm6+Lln9PqszPPLlYDezbrbmJK
+	 Y0Hs1T7POaRDg==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 15/40] lib/crypto: arm64/aes-xts: Migrate optimized code into library
-Date: Mon, 28 Dec 2026 14:21:18 -0800
-Message-ID: <20261228222145.1157409-16-ebiggers@kernel.org>
+Subject: [PATCH 17/40] lib/crypto: arm64/gf128hash: Add 64-bit PMULL accelerated GHASH
+Date: Mon, 28 Dec 2026 14:21:20 -0800
+Message-ID: <20261228222145.1157409-18-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -70,1234 +70,372 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the "xts-aes-ce", "xts-aes-neon", and "xts-aes-neonbs"
-crypto_skcipher algorithms with implementations of the AES-XTS library
-hooks.  This simplifies the code and results in both the AES-XTS library
-and crypto_skcipher being optimized rather than just crypto_skcipher.
-It also fixes the longstanding issue where these optimizations were
-disabled by default.
+Previously, libgf128hash on arm64 accelerated POLYVAL with 64-bit PMULL
+instructions, while GHASH block processing only used the 8-bit
+polynomial multiply (ASIMD) fallback in ghash-neon-core.S.  The 4-way
+64-bit PMULL GHASH routine still lives in
+arch/arm64/crypto/ghash-ce-core.S alongside the AES-GCM assembly code.
 
-Key changes as part of fitting the code into lib/crypto/:
+Copy that routine into lib/crypto/arm64/ghash-ce-core.S as
+pmull_ghash_blocks_p64(), avoiding loading H^2..H^4 when fewer than 4
+blocks are processed so short inputs such as AAD do not pay for unused
+key loads.  Store precomputed key powers H^1..H^4 in struct ghash_key on
+arm64, and call pmull_ghash_blocks_p64() in ghash_blocks_arch() when
+PMULL is available.
 
-- Update {ce,neon}_aes_xts_{en,de}crypt() to advance and store the next
-  tweak on exit (rather than advancing on entry for continuations),
-  matching aesbs_xts_{en,de}crypt() and lib/crypto/aes.c.
-
-- Remove ciphertext stealing from the CE and NEON assembly code, as
-  lib/crypto/aes.c handles ciphertext stealing generically.  In-kernel
-  AES-XTS users operate on whole blocks such as 512-byte or 4 KiB disk
-  sectors, so this is not a practical regression.
-
-- As with ECB, CBC, and CTR, bit-sliced NEON XTS uses 4 KiB chunked
-  on-demand per-CPU key conversion and falls back to plain NEON when
-  fewer than 8 blocks remain.
-
-This removes the last code in the aes-ce-blk, aes-neon-blk, and
-aes-neon-bs modules, so remove them and their kconfig options
-(CRYPTO_AES_ARM64_CE_BLK, CRYPTO_AES_ARM64_NEON_BLK, and
-CRYPTO_AES_ARM64_BS), and drop CONFIG_CRYPTO_AES_ARM64_CE_BLK from
-Documentation/filesystems/fscrypt.rst.  The arm64 optimized AES mode
-code is now automatically part of the libaes module when an in-kernel
-user needs the algorithms.  The corresponding crypto_skcipher support is
-now provided by the aes module, controlled by the pre-existing options
-CRYPTO_AES, CRYPTO_ECB, CRYPTO_CBC, CRYPTO_CTR, CRYPTO_XCTR, and
-CRYPTO_XTS.
-
-Update arm64 defconfig to keep AES-CTR and AES-XTS support enabled.
-
-Finally, update CRYPTO_AES_ARM64_CE_CCM to select CRYPTO_SKCIPHER
-directly while it still uses skcipher_walk.
+This speeds up standalone GHASH as well as AES-GCM associated data
+processing, and prepares for migrating the arm64 AES-GCM code into
+libaes.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- Documentation/filesystems/fscrypt.rst |   6 -
- arch/arm64/configs/defconfig          |   4 +-
- arch/arm64/crypto/Kconfig             |  56 +-----
- arch/arm64/crypto/Makefile            |   9 -
- arch/arm64/crypto/aes-glue-ce.c       |   2 -
- arch/arm64/crypto/aes-glue-neon.c     |   1 -
- arch/arm64/crypto/aes-glue.c          | 237 --------------------------
- arch/arm64/crypto/aes-neonbs-glue.c   | 233 -------------------------
- crypto/aes.c                          |   3 +-
- include/crypto/aes.h                  |  21 ---
- lib/crypto/arm64/aes-ce.S             |   3 -
- lib/crypto/arm64/aes-modes.S          | 123 +++----------
- lib/crypto/arm64/aes-neon.S           |   5 -
- lib/crypto/arm64/aes-neonbs-core.S    |  19 ++-
- lib/crypto/arm64/aes.h                | 140 +++++++++++++--
- 15 files changed, 170 insertions(+), 692 deletions(-)
- delete mode 100644 arch/arm64/crypto/aes-glue-ce.c
- delete mode 100644 arch/arm64/crypto/aes-glue-neon.c
- delete mode 100644 arch/arm64/crypto/aes-glue.c
- delete mode 100644 arch/arm64/crypto/aes-neonbs-glue.c
+ include/crypto/gf128hash.h       |   5 +
+ lib/crypto/Makefile              |   3 +-
+ lib/crypto/arm64/gf128hash.h     |  65 +++++++++---
+ lib/crypto/arm64/ghash-ce-core.S | 176 +++++++++++++++++++++++++++++++
+ 4 files changed, 232 insertions(+), 17 deletions(-)
+ create mode 100644 lib/crypto/arm64/ghash-ce-core.S
 
-diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/fscrypt.rst
-index c8b3bd85a2dbd..58b1695e8cea8 100644
---- a/Documentation/filesystems/fscrypt.rst
-+++ b/Documentation/filesystems/fscrypt.rst
-@@ -444,15 +444,9 @@ kernel crypto API (see `Inline encryption support`_); in that case,
- the file contents mode doesn't need to supported in the kernel crypto
- API, but the filenames mode still does.
+diff --git a/include/crypto/gf128hash.h b/include/crypto/gf128hash.h
+index 5c38fc38fd9c4..e2c0fe1091d01 100644
+--- a/include/crypto/gf128hash.h
++++ b/include/crypto/gf128hash.h
+@@ -80,6 +80,11 @@ struct ghash_key {
+ #if defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_X86_64)
+ 	/** @k: Prepared key in x86_64 format */
+ 	struct gf128hash_key_x86 k;
++#elif defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_ARM64)
++	/**
++	 * @h_powers: Powers of the hash key H^1 through H^4, in POLYVAL format
++	 */
++	struct polyval_elem h_powers[4];
+ #else
+ #if defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_PPC64)
+ 	/** @htable: GHASH key format used by the POWER8 assembly code */
+diff --git a/lib/crypto/Makefile b/lib/crypto/Makefile
+index b269a9d6edc95..e727b8a36d063 100644
+--- a/lib/crypto/Makefile
++++ b/lib/crypto/Makefile
+@@ -28,7 +28,8 @@ libgf128hash-y := gf128hash.o
+ ifeq ($(CONFIG_CRYPTO_LIB_GF128HASH_ARCH),y)
+ CFLAGS_gf128hash.o += -I$(src)/$(SRCARCH)
+ libgf128hash-$(CONFIG_ARM) += arm/ghash-neon-core.o
+-libgf128hash-$(CONFIG_ARM64) += arm64/ghash-neon-core.o \
++libgf128hash-$(CONFIG_ARM64) += arm64/ghash-ce-core.o \
++				arm64/ghash-neon-core.o \
+ 				arm64/polyval-ce-core.o
  
--- AES-256-XTS and AES-256-CBC-CTS
--    - Recommended:
--        - arm64: CONFIG_CRYPTO_AES_ARM64_CE_BLK
--
- - AES-256-HCTR2
-     - Mandatory:
-         - CONFIG_CRYPTO_HCTR2
--    - Recommended:
--        - arm64: CONFIG_CRYPTO_AES_ARM64_CE_BLK
+ ifeq ($(CONFIG_PPC),y)
+diff --git a/lib/crypto/arm64/gf128hash.h b/lib/crypto/arm64/gf128hash.h
+index 1d1179f87f8d1..0b73478a7d1f4 100644
+--- a/lib/crypto/arm64/gf128hash.h
++++ b/lib/crypto/arm64/gf128hash.h
+@@ -7,7 +7,8 @@
+ #include <asm/simd.h>
+ #include <linux/cpufeature.h>
  
- - Adiantum
-     - Mandatory:
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 40202afc5e837..5baf64cade029 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1805,13 +1805,13 @@ CONFIG_SECURITY=y
- CONFIG_CRYPTO_USER=y
- CONFIG_CRYPTO_BENCHMARK=m
- CONFIG_CRYPTO_CHACHA20=m
-+CONFIG_CRYPTO_CTR=y
-+CONFIG_CRYPTO_XTS=y
- CONFIG_CRYPTO_ECHAINIV=y
- CONFIG_CRYPTO_SHA3=m
- CONFIG_CRYPTO_SM3=m
- CONFIG_CRYPTO_USER_API_RNG=m
- CONFIG_CRYPTO_GHASH_ARM64_CE=y
--CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
--CONFIG_CRYPTO_AES_ARM64_BS=m
- CONFIG_CRYPTO_AES_ARM64_CE_CCM=y
- CONFIG_CRYPTO_DEV_SUN8I_CE=m
- CONFIG_CRYPTO_DEV_FSL_CAAM=m
-diff --git a/arch/arm64/crypto/Kconfig b/arch/arm64/crypto/Kconfig
-index 207caaad7d1ac..0776ad8e1388d 100644
---- a/arch/arm64/crypto/Kconfig
-+++ b/arch/arm64/crypto/Kconfig
-@@ -14,60 +14,6 @@ config CRYPTO_GHASH_ARM64_CE
- 	  Architecture: arm64 using:
- 	  - ARMv8 Crypto Extensions
+-#define NUM_H_POWERS 8
++#define GHASH_NUM_H_POWERS 4
++#define POLYVAL_NUM_H_POWERS 8
  
--config CRYPTO_AES_ARM64_CE_BLK
--	tristate "Ciphers: AES, modes: ECB/CBC/CTR/XTS (ARMv8 Crypto Extensions)"
--	depends on KERNEL_MODE_NEON
--	select CRYPTO_SKCIPHER
--	select CRYPTO_LIB_AES
--	help
--	  Length-preserving ciphers: AES cipher algorithms (FIPS-197)
--	  with block cipher modes:
--	  - ECB (Electronic Codebook) mode (NIST SP800-38A)
--	  - CBC (Cipher Block Chaining) mode (NIST SP800-38A)
--	  - CTR (Counter) mode (NIST SP800-38A)
--	  - XTS (XOR Encrypt XOR with ciphertext stealing) mode (NIST SP800-38E
--	    and IEEE 1619)
--
--	  Architecture: arm64 using:
--	  - ARMv8 Crypto Extensions
--
--config CRYPTO_AES_ARM64_NEON_BLK
--	tristate "Ciphers: AES, modes: ECB/CBC/CTR/XTS (NEON)"
--	depends on KERNEL_MODE_NEON
--	select CRYPTO_SKCIPHER
--	select CRYPTO_LIB_AES
--	help
--	  Length-preserving ciphers: AES cipher algorithms (FIPS-197)
--	  with block cipher modes:
--	  - ECB (Electronic Codebook) mode (NIST SP800-38A)
--	  - CBC (Cipher Block Chaining) mode (NIST SP800-38A)
--	  - CTR (Counter) mode (NIST SP800-38A)
--	  - XTS (XOR Encrypt XOR with ciphertext stealing) mode (NIST SP800-38E
--	    and IEEE 1619)
--
--	  Architecture: arm64 using:
--	  - NEON (Advanced SIMD) extensions
--
--config CRYPTO_AES_ARM64_BS
--	tristate "Ciphers: AES, modes: ECB/CBC/CTR/XCTR/XTS modes (bit-sliced NEON)"
--	depends on KERNEL_MODE_NEON
--	select CRYPTO_SKCIPHER
--	select CRYPTO_AES_ARM64_NEON_BLK
--	select CRYPTO_LIB_AES
--	help
--	  Length-preserving ciphers: AES cipher algorithms (FIPS-197)
--	  with block cipher modes:
--	  - ECB (Electronic Codebook) mode (NIST SP800-38A)
--	  - CBC (Cipher Block Chaining) mode (NIST SP800-38A)
--	  - CTR (Counter) mode (NIST SP800-38A)
--	  - XCTR mode for HCTR2
--	  - XTS (XOR Encrypt XOR with ciphertext stealing) mode (NIST SP800-38E
--	    and IEEE 1619)
--
--	  Architecture: arm64 using:
--	  - bit-sliced algorithm
--	  - NEON (Advanced SIMD) extensions
--
- config CRYPTO_SM4_ARM64_CE
- 	tristate "Ciphers: SM4 (ARMv8.2 Crypto Extensions)"
- 	depends on KERNEL_MODE_NEON
-@@ -117,8 +63,8 @@ config CRYPTO_AES_ARM64_CE_CCM
- 	tristate "AEAD cipher: AES in CCM mode (ARMv8 Crypto Extensions)"
- 	depends on KERNEL_MODE_NEON
- 	select CRYPTO_ALGAPI
--	select CRYPTO_AES_ARM64_CE_BLK
- 	select CRYPTO_AEAD
-+	select CRYPTO_SKCIPHER
- 	select CRYPTO_LIB_AES_CBC_MACS
- 	help
- 	  AEAD cipher: AES cipher algorithms (FIPS-197) with
-diff --git a/arch/arm64/crypto/Makefile b/arch/arm64/crypto/Makefile
-index 551dff414f59f..4b6556f20a909 100644
---- a/arch/arm64/crypto/Makefile
-+++ b/arch/arm64/crypto/Makefile
-@@ -25,12 +25,3 @@ ghash-ce-y := ghash-ce-glue.o ghash-ce-core.o
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_asimd);
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pmull);
+@@ -15,32 +16,57 @@ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pmull);
+ asmlinkage void pmull_ghash_update_p8(size_t blocks, struct polyval_elem *dg,
+ 				      const u8 *src,
+ 				      const struct polyval_elem *h);
++asmlinkage void
++pmull_ghash_blocks_p64(size_t blocks, struct polyval_elem *dg, const u8 *src,
++		       const struct polyval_elem h[GHASH_NUM_H_POWERS]);
+ asmlinkage void polyval_mul_pmull(struct polyval_elem *a,
+ 				  const struct polyval_elem *b);
+ asmlinkage void polyval_blocks_pmull(struct polyval_elem *acc,
+ 				     const struct polyval_key *key,
+ 				     const u8 *data, size_t nblocks);
  
- obj-$(CONFIG_CRYPTO_AES_ARM64_CE_CCM) += aes-ce-ccm.o
- aes-ce-ccm-y := aes-ce-ccm-glue.o aes-ce-ccm-core.o
--
--obj-$(CONFIG_CRYPTO_AES_ARM64_CE_BLK) += aes-ce-blk.o
--aes-ce-blk-y := aes-glue-ce.o
--
--obj-$(CONFIG_CRYPTO_AES_ARM64_NEON_BLK) += aes-neon-blk.o
--aes-neon-blk-y := aes-glue-neon.o
--
--obj-$(CONFIG_CRYPTO_AES_ARM64_BS) += aes-neon-bs.o
--aes-neon-bs-y := aes-neonbs-glue.o
-diff --git a/arch/arm64/crypto/aes-glue-ce.c b/arch/arm64/crypto/aes-glue-ce.c
-deleted file mode 100644
-index 7d309ceeddf36..0000000000000
---- a/arch/arm64/crypto/aes-glue-ce.c
-+++ /dev/null
-@@ -1,2 +0,0 @@
--#define USE_V8_CRYPTO_EXTENSIONS
--#include "aes-glue.c"
-diff --git a/arch/arm64/crypto/aes-glue-neon.c b/arch/arm64/crypto/aes-glue-neon.c
-deleted file mode 100644
-index 8ba0463210640..0000000000000
---- a/arch/arm64/crypto/aes-glue-neon.c
-+++ /dev/null
-@@ -1 +0,0 @@
--#include "aes-glue.c"
-diff --git a/arch/arm64/crypto/aes-glue.c b/arch/arm64/crypto/aes-glue.c
-deleted file mode 100644
-index f821dc19aac06..0000000000000
---- a/arch/arm64/crypto/aes-glue.c
-+++ /dev/null
-@@ -1,237 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * linux/arch/arm64/crypto/aes-glue.c - wrapper code for ARMv8 AES
-- *
-- * Copyright (C) 2013 - 2017 Linaro Ltd <ard.biesheuvel@linaro.org>
-- */
--
--#include <crypto/aes.h>
--#include <crypto/ctr.h>
--#include <crypto/internal/skcipher.h>
--#include <crypto/scatterwalk.h>
--#include <crypto/utils.h>
--#include <crypto/xts.h>
--#include <linux/cpufeature.h>
--#include <linux/kernel.h>
--#include <linux/module.h>
--#include <linux/string.h>
--
--#include <asm/hwcap.h>
--#include <asm/simd.h>
--
--#ifdef USE_V8_CRYPTO_EXTENSIONS
--#define MODE			"ce"
--#define PRIO			300
--#define aes_expandkey		ce_aes_expandkey
--#define aes_xts_encrypt		ce_aes_xts_encrypt
--#define aes_xts_decrypt		ce_aes_xts_decrypt
--MODULE_DESCRIPTION("AES-ECB/CBC/CTR/XTS/XCTR using ARMv8 Crypto Extensions");
--#else
--#define MODE			"neon"
--#define PRIO			200
--#define aes_xts_encrypt		neon_aes_xts_encrypt
--#define aes_xts_decrypt		neon_aes_xts_decrypt
--MODULE_DESCRIPTION("AES-ECB/CBC/CTR/XTS/XCTR using ARMv8 NEON");
--#endif
--#if defined(USE_V8_CRYPTO_EXTENSIONS) || !IS_ENABLED(CONFIG_CRYPTO_AES_ARM64_BS)
--MODULE_ALIAS_CRYPTO("xts(aes)");
--#endif
--
--MODULE_AUTHOR("Ard Biesheuvel <ard.biesheuvel@linaro.org>");
--MODULE_IMPORT_NS("CRYPTO_INTERNAL");
--MODULE_LICENSE("GPL v2");
--
--struct crypto_aes_xts_ctx {
--	struct crypto_aes_ctx key1;
--	struct crypto_aes_ctx __aligned(8) key2;
--};
--
--static int __maybe_unused xts_set_key(struct crypto_skcipher *tfm,
--				      const u8 *in_key, unsigned int key_len)
--{
--	struct crypto_aes_xts_ctx *ctx = crypto_skcipher_ctx(tfm);
--	int ret;
--
--	ret = xts_verify_key(tfm, in_key, key_len);
--	if (ret)
--		return ret;
--
--	ret = aes_expandkey(&ctx->key1, in_key, key_len / 2);
--	if (!ret)
--		ret = aes_expandkey(&ctx->key2, &in_key[key_len / 2],
--				    key_len / 2);
--	return ret;
--}
--
--static int __maybe_unused xts_encrypt(struct skcipher_request *req)
--{
--	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
--	struct crypto_aes_xts_ctx *ctx = crypto_skcipher_ctx(tfm);
--	int err, first, rounds = 6 + ctx->key1.key_length / 4;
--	int tail = req->cryptlen % AES_BLOCK_SIZE;
--	struct scatterlist sg_src[2], sg_dst[2];
--	struct skcipher_request subreq;
--	struct scatterlist *src, *dst;
--	struct skcipher_walk walk;
--
--	if (req->cryptlen < AES_BLOCK_SIZE)
--		return -EINVAL;
--
--	err = skcipher_walk_virt(&walk, req, false);
--
--	if (unlikely(tail > 0 && walk.nbytes < walk.total)) {
--		int xts_blocks = DIV_ROUND_UP(req->cryptlen,
--					      AES_BLOCK_SIZE) - 2;
--
--		skcipher_walk_abort(&walk);
--
--		skcipher_request_set_tfm(&subreq, tfm);
--		skcipher_request_set_callback(&subreq,
--					      skcipher_request_flags(req),
--					      NULL, NULL);
--		skcipher_request_set_crypt(&subreq, req->src, req->dst,
--					   xts_blocks * AES_BLOCK_SIZE,
--					   req->iv);
--		req = &subreq;
--		err = skcipher_walk_virt(&walk, req, false);
--	} else {
--		tail = 0;
--	}
--
--	scoped_ksimd() {
--		for (first = 1; walk.nbytes >= AES_BLOCK_SIZE; first = 0) {
--			int nbytes = walk.nbytes;
--
--			if (walk.nbytes < walk.total)
--				nbytes &= ~(AES_BLOCK_SIZE - 1);
--
--			aes_xts_encrypt(walk.dst.virt.addr, walk.src.virt.addr,
--					ctx->key1.key_enc, rounds, nbytes,
--					ctx->key2.key_enc, walk.iv, first);
--			err = skcipher_walk_done(&walk, walk.nbytes - nbytes);
--		}
--
--		if (err || likely(!tail))
--			return err;
--
--		dst = src = scatterwalk_ffwd(sg_src, req->src, req->cryptlen);
--		if (req->dst != req->src)
--			dst = scatterwalk_ffwd(sg_dst, req->dst, req->cryptlen);
--
--		skcipher_request_set_crypt(req, src, dst, AES_BLOCK_SIZE + tail,
--					   req->iv);
--
--		err = skcipher_walk_virt(&walk, &subreq, false);
--		if (err)
--			return err;
--
--		aes_xts_encrypt(walk.dst.virt.addr, walk.src.virt.addr,
--				ctx->key1.key_enc, rounds, walk.nbytes,
--				ctx->key2.key_enc, walk.iv, first);
--	}
--	return skcipher_walk_done(&walk, 0);
--}
--
--static int __maybe_unused xts_decrypt(struct skcipher_request *req)
--{
--	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
--	struct crypto_aes_xts_ctx *ctx = crypto_skcipher_ctx(tfm);
--	int err, first, rounds = 6 + ctx->key1.key_length / 4;
--	int tail = req->cryptlen % AES_BLOCK_SIZE;
--	struct scatterlist sg_src[2], sg_dst[2];
--	struct skcipher_request subreq;
--	struct scatterlist *src, *dst;
--	struct skcipher_walk walk;
--
--	if (req->cryptlen < AES_BLOCK_SIZE)
--		return -EINVAL;
--
--	err = skcipher_walk_virt(&walk, req, false);
--
--	if (unlikely(tail > 0 && walk.nbytes < walk.total)) {
--		int xts_blocks = DIV_ROUND_UP(req->cryptlen,
--					      AES_BLOCK_SIZE) - 2;
--
--		skcipher_walk_abort(&walk);
--
--		skcipher_request_set_tfm(&subreq, tfm);
--		skcipher_request_set_callback(&subreq,
--					      skcipher_request_flags(req),
--					      NULL, NULL);
--		skcipher_request_set_crypt(&subreq, req->src, req->dst,
--					   xts_blocks * AES_BLOCK_SIZE,
--					   req->iv);
--		req = &subreq;
--		err = skcipher_walk_virt(&walk, req, false);
--	} else {
--		tail = 0;
--	}
--
--	scoped_ksimd() {
--		for (first = 1; walk.nbytes >= AES_BLOCK_SIZE; first = 0) {
--			int nbytes = walk.nbytes;
--
--			if (walk.nbytes < walk.total)
--				nbytes &= ~(AES_BLOCK_SIZE - 1);
--
--			aes_xts_decrypt(walk.dst.virt.addr, walk.src.virt.addr,
--					ctx->key1.key_dec, rounds, nbytes,
--					ctx->key2.key_enc, walk.iv, first);
--			err = skcipher_walk_done(&walk, walk.nbytes - nbytes);
--		}
--
--		if (err || likely(!tail))
--			return err;
--
--		dst = src = scatterwalk_ffwd(sg_src, req->src, req->cryptlen);
--		if (req->dst != req->src)
--			dst = scatterwalk_ffwd(sg_dst, req->dst, req->cryptlen);
--
--		skcipher_request_set_crypt(req, src, dst, AES_BLOCK_SIZE + tail,
--					   req->iv);
--
--		err = skcipher_walk_virt(&walk, &subreq, false);
--		if (err)
--			return err;
--
--		aes_xts_decrypt(walk.dst.virt.addr, walk.src.virt.addr,
--				ctx->key1.key_dec, rounds, walk.nbytes,
--				ctx->key2.key_enc, walk.iv, first);
--	}
--	return skcipher_walk_done(&walk, 0);
--}
--
--static struct skcipher_alg aes_algs[] = { {
--	.base = {
--		.cra_name		= "xts(aes)",
--		.cra_driver_name	= "xts-aes-" MODE,
--		.cra_priority		= PRIO,
--		.cra_blocksize		= AES_BLOCK_SIZE,
--		.cra_ctxsize		= sizeof(struct crypto_aes_xts_ctx),
--		.cra_module		= THIS_MODULE,
--	},
--	.min_keysize	= 2 * AES_MIN_KEY_SIZE,
--	.max_keysize	= 2 * AES_MAX_KEY_SIZE,
--	.ivsize		= AES_BLOCK_SIZE,
--	.walksize	= 2 * AES_BLOCK_SIZE,
--	.setkey		= xts_set_key,
--	.encrypt	= xts_encrypt,
--	.decrypt	= xts_decrypt,
--} };
--
--static void aes_exit(void)
--{
--	crypto_unregister_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
--}
--
--static int __init aes_init(void)
--{
--	return crypto_register_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
--}
--
--#ifdef USE_V8_CRYPTO_EXTENSIONS
--module_cpu_feature_match(AES, aes_init);
--#else
--module_init(aes_init);
--#endif
--module_exit(aes_exit);
-diff --git a/arch/arm64/crypto/aes-neonbs-glue.c b/arch/arm64/crypto/aes-neonbs-glue.c
-deleted file mode 100644
-index 35307b35ade56..0000000000000
---- a/arch/arm64/crypto/aes-neonbs-glue.c
-+++ /dev/null
-@@ -1,233 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * Bit sliced AES using NEON instructions
-- *
-- * Copyright (C) 2016 - 2017 Linaro Ltd <ard.biesheuvel@linaro.org>
-- */
--
--#include <asm/neon.h>
--#include <asm/simd.h>
--#include <crypto/aes.h>
--#include <crypto/ctr.h>
--#include <crypto/internal/simd.h>
--#include <crypto/internal/skcipher.h>
--#include <crypto/scatterwalk.h>
--#include <crypto/xts.h>
--#include <linux/module.h>
--
--MODULE_AUTHOR("Ard Biesheuvel <ard.biesheuvel@linaro.org>");
--MODULE_DESCRIPTION("Bit sliced AES using NEON instructions");
--MODULE_IMPORT_NS("CRYPTO_INTERNAL");
--MODULE_LICENSE("GPL v2");
--
--MODULE_ALIAS_CRYPTO("xts(aes)");
--
--struct aesbs_ctx {
--	u8	rk[13 * (8 * AES_BLOCK_SIZE) + 32];
--	int	rounds;
--} __aligned(AES_BLOCK_SIZE);
--
--struct aesbs_xts_ctx {
--	struct aesbs_ctx	key;
--	u32			twkey[AES_MAX_KEYLENGTH_U32];
--	struct crypto_aes_ctx	cts;
--};
--
--static int aesbs_setkey(struct crypto_skcipher *tfm, const u8 *in_key,
--			unsigned int key_len)
--{
--	struct aesbs_ctx *ctx = crypto_skcipher_ctx(tfm);
--	struct crypto_aes_ctx *rk;
--	int err;
--
--	rk = kmalloc_obj(*rk);
--	if (!rk)
--		return -ENOMEM;
--
--	err = aes_expandkey(rk, in_key, key_len);
--	if (err)
--		goto out;
--
--	ctx->rounds = 6 + key_len / 4;
--
--	scoped_ksimd()
--		aesbs_convert_key(ctx->rk, rk->key_enc, ctx->rounds);
--out:
--	kfree_sensitive(rk);
--	return err;
--}
--
--static int aesbs_xts_setkey(struct crypto_skcipher *tfm, const u8 *in_key,
--			    unsigned int key_len)
--{
--	struct aesbs_xts_ctx *ctx = crypto_skcipher_ctx(tfm);
--	struct crypto_aes_ctx rk __cleanup(aes_zeroize_ctx);
--	int err;
--
--	err = xts_verify_key(tfm, in_key, key_len);
--	if (err)
--		return err;
--
--	key_len /= 2;
--	err = aes_expandkey(&ctx->cts, in_key, key_len);
--	if (err)
--		return err;
--
--	err = aes_expandkey(&rk, in_key + key_len, key_len);
--	if (err)
--		return err;
--
--	memcpy(ctx->twkey, rk.key_enc, sizeof(ctx->twkey));
--
--	return aesbs_setkey(tfm, in_key, key_len);
--}
--
--static int __xts_crypt(struct skcipher_request *req, bool encrypt,
--		       void (*fn)(u8 out[], u8 const in[], u8 const rk[],
--				  int rounds, int blocks, u8 iv[]))
--{
--	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
--	struct aesbs_xts_ctx *ctx = crypto_skcipher_ctx(tfm);
--	int tail = req->cryptlen % (8 * AES_BLOCK_SIZE);
--	struct scatterlist sg_src[2], sg_dst[2];
--	struct skcipher_request subreq;
--	struct scatterlist *src, *dst;
--	struct skcipher_walk walk;
--	int nbytes, err;
--	int first = 1;
--	const u8 *in;
--	u8 *out;
--
--	if (req->cryptlen < AES_BLOCK_SIZE)
--		return -EINVAL;
--
--	/* ensure that the cts tail is covered by a single step */
--	if (unlikely(tail > 0 && tail < AES_BLOCK_SIZE)) {
--		int xts_blocks = DIV_ROUND_UP(req->cryptlen,
--					      AES_BLOCK_SIZE) - 2;
--
--		skcipher_request_set_tfm(&subreq, tfm);
--		skcipher_request_set_callback(&subreq,
--					      skcipher_request_flags(req),
--					      NULL, NULL);
--		skcipher_request_set_crypt(&subreq, req->src, req->dst,
--					   xts_blocks * AES_BLOCK_SIZE,
--					   req->iv);
--		req = &subreq;
--	} else {
--		tail = 0;
--	}
--
--	err = skcipher_walk_virt(&walk, req, false);
--	if (err)
--		return err;
--
--	scoped_ksimd() {
--		while (walk.nbytes >= AES_BLOCK_SIZE) {
--			int blocks = (walk.nbytes / AES_BLOCK_SIZE) & ~7;
--			out = walk.dst.virt.addr;
--			in = walk.src.virt.addr;
--			nbytes = walk.nbytes;
--
--			if (blocks >= 8) {
--				if (first == 1)
--					neon_aes_ecb_encrypt(walk.iv, walk.iv,
--							     ctx->twkey,
--							     ctx->key.rounds, 1);
--				first = 2;
--
--				fn(out, in, ctx->key.rk, ctx->key.rounds, blocks,
--				   walk.iv);
--
--				out += blocks * AES_BLOCK_SIZE;
--				in += blocks * AES_BLOCK_SIZE;
--				nbytes -= blocks * AES_BLOCK_SIZE;
--			}
--			if (walk.nbytes == walk.total && nbytes > 0) {
--				if (encrypt)
--					neon_aes_xts_encrypt(out, in, ctx->cts.key_enc,
--							     ctx->key.rounds, nbytes,
--							     ctx->twkey, walk.iv, first);
--				else
--					neon_aes_xts_decrypt(out, in, ctx->cts.key_dec,
--							     ctx->key.rounds, nbytes,
--							     ctx->twkey, walk.iv, first);
--				nbytes = first = 0;
--			}
--			err = skcipher_walk_done(&walk, nbytes);
--		}
--
--		if (err || likely(!tail))
--			return err;
--
--		/* handle ciphertext stealing */
--		dst = src = scatterwalk_ffwd(sg_src, req->src, req->cryptlen);
--		if (req->dst != req->src)
--			dst = scatterwalk_ffwd(sg_dst, req->dst, req->cryptlen);
--
--		skcipher_request_set_crypt(req, src, dst, AES_BLOCK_SIZE + tail,
--					   req->iv);
--
--		err = skcipher_walk_virt(&walk, req, false);
--		if (err)
--			return err;
--
--		out = walk.dst.virt.addr;
--		in = walk.src.virt.addr;
--		nbytes = walk.nbytes;
--
--		if (encrypt)
--			neon_aes_xts_encrypt(out, in, ctx->cts.key_enc,
--					     ctx->key.rounds, nbytes, ctx->twkey,
--					     walk.iv, first);
--		else
--			neon_aes_xts_decrypt(out, in, ctx->cts.key_dec,
--					     ctx->key.rounds, nbytes, ctx->twkey,
--					     walk.iv, first);
--	}
--
--	return skcipher_walk_done(&walk, 0);
--}
--
--static int xts_encrypt(struct skcipher_request *req)
--{
--	return __xts_crypt(req, true, aesbs_xts_encrypt);
--}
--
--static int xts_decrypt(struct skcipher_request *req)
--{
--	return __xts_crypt(req, false, aesbs_xts_decrypt);
--}
--
--static struct skcipher_alg aes_algs[] = { {
--	.base.cra_name		= "xts(aes)",
--	.base.cra_driver_name	= "xts-aes-neonbs",
--	.base.cra_priority	= 250,
--	.base.cra_blocksize	= AES_BLOCK_SIZE,
--	.base.cra_ctxsize	= sizeof(struct aesbs_xts_ctx),
--	.base.cra_module	= THIS_MODULE,
--
--	.min_keysize		= 2 * AES_MIN_KEY_SIZE,
--	.max_keysize		= 2 * AES_MAX_KEY_SIZE,
--	.walksize		= 8 * AES_BLOCK_SIZE,
--	.ivsize			= AES_BLOCK_SIZE,
--	.setkey			= aesbs_xts_setkey,
--	.encrypt		= xts_encrypt,
--	.decrypt		= xts_decrypt,
--} };
--
--static void aes_exit(void)
--{
--	crypto_unregister_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
--}
--
--static int __init aes_init(void)
--{
--	if (!cpu_have_named_feature(ASIMD))
--		return -ENODEV;
--
--	return crypto_register_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
--}
--
--module_init(aes_init);
--module_exit(aes_exit);
-diff --git a/crypto/aes.c b/crypto/aes.c
-index ac50ad1116080..5ca03c3ec9208 100644
---- a/crypto/aes.c
-+++ b/crypto/aes.c
-@@ -736,7 +736,8 @@ static struct skcipher_alg skcipher_algs[] = {
- 		.base.cra_name = "xts(aes)",
- 		.base.cra_driver_name = "xts-aes-lib",
- 		/* 10 above xts(ecb-aes-lib) */
--		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
-+		.base.cra_priority = (IS_ENABLED(CONFIG_ARM64) ||
-+				      IS_ENABLED(CONFIG_RISCV) ||
- 				      IS_ENABLED(CONFIG_SPARC) ||
- 				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
- 		.base.cra_blocksize = AES_BLOCK_SIZE,
-diff --git a/include/crypto/aes.h b/include/crypto/aes.h
-index 5a9b0a7eb6e05..e4706b94ac210 100644
---- a/include/crypto/aes.h
-+++ b/include/crypto/aes.h
-@@ -198,30 +198,9 @@ static inline void aes_zeroize_ctx(struct crypto_aes_ctx *ctx)
- #ifdef CONFIG_ARM64
- int ce_aes_expandkey(struct crypto_aes_ctx *ctx, const u8 *in_key,
- 		     unsigned int key_len);
--asmlinkage void neon_aes_ecb_encrypt(u8 out[], u8 const in[], u32 const rk[],
--				     int rounds, size_t blocks);
--asmlinkage void neon_aes_xts_encrypt(u8 out[], u8 const in[], u32 const rk1[],
--				     int rounds, int bytes, u32 const rk2[],
--				     u8 iv[], int first);
--asmlinkage void neon_aes_xts_decrypt(u8 out[], u8 const in[], u32 const rk1[],
--				     int rounds, int bytes, u32 const rk2[],
--				     u8 iv[], int first);
--
--asmlinkage void ce_aes_xts_encrypt(u8 out[], u8 const in[], u32 const rk1[],
--				   int rounds, int bytes, u32 const rk2[],
--				   u8 iv[], int first);
--asmlinkage void ce_aes_xts_decrypt(u8 out[], u8 const in[], u32 const rk1[],
--				   int rounds, int bytes, u32 const rk2[],
--				   u8 iv[], int first);
- asmlinkage void ce_aes_mac_update(u8 const in[], u32 const rk[], int rounds,
- 				  size_t blocks, u8 dg[], int enc_before,
- 				  int enc_after);
--
--asmlinkage void aesbs_convert_key(u8 out[], u32 const rk[], int rounds);
--asmlinkage void aesbs_xts_encrypt(u8 out[], u8 const in[], u8 const rk[],
--				  int rounds, int blocks, u8 iv[]);
--asmlinkage void aesbs_xts_decrypt(u8 out[], u8 const in[], u8 const rk[],
--				  int rounds, int blocks, u8 iv[]);
- #elif defined(CONFIG_PPC)
- void ppc_expand_key_128(u32 *key_enc, const u8 *key);
- void ppc_expand_key_192(u32 *key_enc, const u8 *key);
-diff --git a/lib/crypto/arm64/aes-ce.S b/lib/crypto/arm64/aes-ce.S
-index b853e02f7b1e3..8a734d354e5cf 100644
---- a/lib/crypto/arm64/aes-ce.S
-+++ b/lib/crypto/arm64/aes-ce.S
-@@ -20,9 +20,6 @@
- 	.macro		xts_reload_mask, tmp
- 	.endm
- 
--	.macro		xts_cts_skip_tw, reg, lbl
--	.endm
--
- 	/* preload all round keys */
- 	.macro		load_round_keys, rk, nr, tmp
- 	add		\tmp, \rk, \nr, sxtw #4
-diff --git a/lib/crypto/arm64/aes-modes.S b/lib/crypto/arm64/aes-modes.S
-index a9e4dcd9516a1..dc45df6502c40 100644
---- a/lib/crypto/arm64/aes-modes.S
-+++ b/lib/crypto/arm64/aes-modes.S
-@@ -52,7 +52,7 @@ SYM_FUNC_END(aes_decrypt_block5x)
- 	 */
- 
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ECB) || \
--    IS_ENABLED(CONFIG_CRYPTO_AES_ARM64_BS)
-+    IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
- AES_FUNC_START(aes_ecb_encrypt)
- 	frame_push	0
- 
-@@ -280,6 +280,8 @@ AES_FUNC_START(aes_cbc_cts_decrypt)
- AES_FUNC_END(aes_cbc_cts_decrypt)
- #endif /* CONFIG_CRYPTO_LIB_AES_CBC */
- 
-+#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CBC) || \
-+    IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR)
- 	.section	".rodata", "a"
- 	.align		6
- .Lcts_permute_table:
-@@ -290,6 +292,7 @@ AES_FUNC_END(aes_cbc_cts_decrypt)
- 	.byte		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
- 	.byte		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff
- 	.previous
-+#endif
- 
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR)
- 	/*
-@@ -593,11 +596,15 @@ AES_FUNC_END(aes_xctr_encrypt)
- #endif /* CONFIG_CRYPTO_LIB_AES_CTR */
- 
- 
-+#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
- 	/*
--	 * aes_xts_encrypt(u8 out[], u8 const in[], u8 const rk1[], int rounds,
--	 *		   int bytes, u8 const rk2[], u8 iv[], int first)
--	 * aes_xts_decrypt(u8 out[], u8 const in[], u8 const rk1[], int rounds,
--	 *		   int bytes, u8 const rk2[], u8 iv[], int first)
-+	 * aes_xts_encrypt(u8 out[], const u8 in[], const u32 rk1[], int rounds,
-+	 *		   size_t bytes, const u32 rk2[], u8 iv[], int first)
-+	 * aes_xts_decrypt(u8 out[], const u8 in[], const u32 rk1[], int rounds,
-+	 *		   size_t bytes, const u32 rk2[], u8 iv[], int first)
-+	 *
-+	 * Requires bytes > 0 and bytes % 16 == 0.  When first != 0, iv is
-+	 * encrypted with rk2 first.  On exit, iv holds the next block's tweak.
- 	 */
- 
- 	.macro		next_tweak, out, in, tmp
-@@ -622,17 +629,14 @@ AES_FUNC_START(aes_xts_encrypt)
- 	cbz		w7, .Lxtsencnotfirst
- 
- 	enc_prepare	w3, x5, x8
--	xts_cts_skip_tw	w7, .LxtsencNx
- 	encrypt_block	v4, w3, x5, x8, w7		/* first tweak */
- 	enc_switch_key	w3, x2, x8
- 	b		.LxtsencNx
- 
- .Lxtsencnotfirst:
- 	enc_prepare	w3, x2, x8
--.LxtsencloopNx:
--	next_tweak	v4, v4, v8
- .LxtsencNx:
--	subs		w4, w4, #64
-+	subs		x4, x4, #64
- 	bmi		.Lxtsenc1x
- 	ld1		{v0.16b-v3.16b}, [x1], #64	/* get 4 pt blocks */
- 	next_tweak	v5, v4, v8
-@@ -649,82 +653,41 @@ AES_FUNC_START(aes_xts_encrypt)
- 	eor		v2.16b, v2.16b, v6.16b
- 	st1		{v0.16b-v3.16b}, [x0], #64
- 	mov		v4.16b, v7.16b
--	cbz		w4, .Lxtsencret
- 	xts_reload_mask	v8
--	b		.LxtsencloopNx
-+	next_tweak	v4, v4, v8
-+	cbnz		x4, .LxtsencNx
-+	b		.Lxtsencout
- .Lxtsenc1x:
--	adds		w4, w4, #64
--	beq		.Lxtsencout
--	subs		w4, w4, #16
--	bmi		.LxtsencctsNx
-+	add		x4, x4, #48			/* bytes >= 16, mult of 16 */
- .Lxtsencloop:
- 	ld1		{v0.16b}, [x1], #16
--.Lxtsencctsout:
- 	eor		v0.16b, v0.16b, v4.16b
- 	encrypt_block	v0, w3, x2, x8, w7
- 	eor		v0.16b, v0.16b, v4.16b
--	cbz		w4, .Lxtsencout
--	subs		w4, w4, #16
--	next_tweak	v4, v4, v8
--	bmi		.Lxtsenccts
- 	st1		{v0.16b}, [x0], #16
--	b		.Lxtsencloop
-+	next_tweak	v4, v4, v8
-+	subs		x4, x4, #16
-+	bpl		.Lxtsencloop
- .Lxtsencout:
--	st1		{v0.16b}, [x0]
--.Lxtsencret:
- 	st1		{v4.16b}, [x6]
- 	frame_pop
- 	ret
--
--.LxtsencctsNx:
--	mov		v0.16b, v3.16b
--	sub		x0, x0, #16
--.Lxtsenccts:
--	adr_l		x8, .Lcts_permute_table
--
--	add		x1, x1, w4, sxtw	/* rewind input pointer */
--	add		w4, w4, #16		/* # bytes in final block */
--	add		x9, x8, #32
--	add		x8, x8, x4
--	sub		x9, x9, x4
--	add		x4, x0, x4		/* output address of final block */
--
--	ld1		{v1.16b}, [x1]		/* load final block */
--	ld1		{v2.16b}, [x8]
--	ld1		{v3.16b}, [x9]
--
--	tbl		v2.16b, {v0.16b}, v2.16b
--	tbx		v0.16b, {v1.16b}, v3.16b
--	st1		{v2.16b}, [x4]			/* overlapping stores */
--	mov		w4, wzr
--	b		.Lxtsencctsout
- AES_FUNC_END(aes_xts_encrypt)
- 
- AES_FUNC_START(aes_xts_decrypt)
- 	frame_push	0
- 
--	/* subtract 16 bytes if we are doing CTS */
--	sub		w8, w4, #0x10
--	tst		w4, #0xf
--	csel		w4, w4, w8, eq
--
- 	ld1		{v4.16b}, [x6]
- 	xts_load_mask	v8
--	xts_cts_skip_tw	w7, .Lxtsdecskiptw
- 	cbz		w7, .Lxtsdecnotfirst
- 
- 	enc_prepare	w3, x5, x8
- 	encrypt_block	v4, w3, x5, x8, w7		/* first tweak */
--.Lxtsdecskiptw:
--	dec_prepare	w3, x2, x8
--	b		.LxtsdecNx
- 
- .Lxtsdecnotfirst:
- 	dec_prepare	w3, x2, x8
--.LxtsdecloopNx:
--	next_tweak	v4, v4, v8
- .LxtsdecNx:
--	subs		w4, w4, #64
-+	subs		x4, x4, #64
- 	bmi		.Lxtsdec1x
- 	ld1		{v0.16b-v3.16b}, [x1], #64	/* get 4 ct blocks */
- 	next_tweak	v5, v4, v8
-@@ -741,57 +704,27 @@ AES_FUNC_START(aes_xts_decrypt)
- 	eor		v2.16b, v2.16b, v6.16b
- 	st1		{v0.16b-v3.16b}, [x0], #64
- 	mov		v4.16b, v7.16b
--	cbz		w4, .Lxtsdecout
- 	xts_reload_mask	v8
--	b		.LxtsdecloopNx
-+	next_tweak	v4, v4, v8
-+	cbnz		x4, .LxtsdecNx
-+	b		.Lxtsdecout
- .Lxtsdec1x:
--	adds		w4, w4, #64
--	beq		.Lxtsdecout
--	subs		w4, w4, #16
-+	add		x4, x4, #48			/* bytes >= 16, mult of 16 */
- .Lxtsdecloop:
- 	ld1		{v0.16b}, [x1], #16
--	bmi		.Lxtsdeccts
--.Lxtsdecctsout:
- 	eor		v0.16b, v0.16b, v4.16b
- 	decrypt_block	v0, w3, x2, x8, w7
- 	eor		v0.16b, v0.16b, v4.16b
- 	st1		{v0.16b}, [x0], #16
--	cbz		w4, .Lxtsdecout
--	subs		w4, w4, #16
- 	next_tweak	v4, v4, v8
--	b		.Lxtsdecloop
-+	subs		x4, x4, #16
-+	bpl		.Lxtsdecloop
- .Lxtsdecout:
- 	st1		{v4.16b}, [x6]
- 	frame_pop
- 	ret
--
--.Lxtsdeccts:
--	adr_l		x8, .Lcts_permute_table
--
--	add		x1, x1, w4, sxtw	/* rewind input pointer */
--	add		w4, w4, #16		/* # bytes in final block */
--	add		x9, x8, #32
--	add		x8, x8, x4
--	sub		x9, x9, x4
--	add		x4, x0, x4		/* output address of final block */
--
--	next_tweak	v5, v4, v8
--
--	ld1		{v1.16b}, [x1]		/* load final block */
--	ld1		{v2.16b}, [x8]
--	ld1		{v3.16b}, [x9]
--
--	eor		v0.16b, v0.16b, v5.16b
--	decrypt_block	v0, w3, x2, x8, w7
--	eor		v0.16b, v0.16b, v5.16b
--
--	tbl		v2.16b, {v0.16b}, v2.16b
--	tbx		v0.16b, {v1.16b}, v3.16b
--
--	st1		{v2.16b}, [x4]			/* overlapping stores */
--	mov		w4, wzr
--	b		.Lxtsdecctsout
- AES_FUNC_END(aes_xts_decrypt)
-+#endif /* CONFIG_CRYPTO_LIB_AES_XTS */
- 
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CBC_MACS)
- 	/*
-diff --git a/lib/crypto/arm64/aes-neon.S b/lib/crypto/arm64/aes-neon.S
-index f37b1dbd887ff..d40e12c083bd8 100644
---- a/lib/crypto/arm64/aes-neon.S
-+++ b/lib/crypto/arm64/aes-neon.S
-@@ -19,11 +19,6 @@
- 	xts_load_mask	\tmp
- 	.endm
- 
--	/* special case for the neon-bs driver calling into this one for CTS */
--	.macro		xts_cts_skip_tw, reg, lbl
--	tbnz		\reg, #1, \lbl
--	.endm
--
- 	/* multiply by polynomial 'x' in GF(2^8) */
- 	.macro		mul_by_x, out, in, temp, const
- 	sshr		\temp, \in, #7
-diff --git a/lib/crypto/arm64/aes-neonbs-core.S b/lib/crypto/arm64/aes-neonbs-core.S
-index 6bcdd865587f7..b759cd0462ed2 100644
---- a/lib/crypto/arm64/aes-neonbs-core.S
-+++ b/lib/crypto/arm64/aes-neonbs-core.S
-@@ -15,7 +15,6 @@
-  */
- 
- #include <linux/linkage.h>
--#include <linux/cfi_types.h>
- #include <asm/assembler.h>
- 
- 	.text
-@@ -729,7 +728,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
- SYM_FUNC_END(aesbs_cbc_decrypt)
- #endif /* CONFIG_CRYPTO_LIB_AES_CBC */
- 
--#if IS_ENABLED(CONFIG_CRYPTO_AES_ARM64_BS)
-+#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
- 	.macro		next_tweak, out, in, const, tmp
- 	sshr		\tmp\().2d,  \in\().2d,   #63
- 	and		\tmp\().16b, \tmp\().16b, \const\().16b
-@@ -739,10 +738,12 @@ SYM_FUNC_END(aesbs_cbc_decrypt)
- 	.endm
- 
- 	/*
--	 * aesbs_xts_encrypt(u8 out[], u8 const in[], u8 const rk[], int rounds,
--	 *		     int blocks, u8 iv[])
--	 * aesbs_xts_decrypt(u8 out[], u8 const in[], u8 const rk[], int rounds,
--	 *		     int blocks, u8 iv[])
-+	 * aesbs_xts_encrypt(u8 out[], const u8 in[], const u8 rk[], int rounds,
-+	 *		     size_t blocks, u8 iv[])
-+	 * aesbs_xts_decrypt(u8 out[], const u8 in[], const u8 rk[], int rounds,
-+	 *		     size_t blocks, u8 iv[])
-+	 *
-+	 * Requires blocks > 0 and blocks % 8 == 0.
- 	 */
- SYM_FUNC_START_LOCAL(__xts_crypt8)
- 	movi		v18.2s, #0x1
-@@ -809,14 +810,14 @@ SYM_FUNC_END(__xts_crypt8)
- 	ret
- 	.endm
- 
--SYM_TYPED_FUNC_START(aesbs_xts_encrypt)
-+SYM_FUNC_START(aesbs_xts_encrypt)
- 	__xts_crypt	aesbs_encrypt8, v0, v1, v4, v6, v3, v7, v2, v5
- SYM_FUNC_END(aesbs_xts_encrypt)
- 
--SYM_TYPED_FUNC_START(aesbs_xts_decrypt)
-+SYM_FUNC_START(aesbs_xts_decrypt)
- 	__xts_crypt	aesbs_decrypt8, v0, v1, v6, v4, v2, v7, v3, v5
- SYM_FUNC_END(aesbs_xts_decrypt)
--#endif /* CONFIG_CRYPTO_AES_ARM64_BS */
-+#endif /* CONFIG_CRYPTO_LIB_AES_XTS */
- 
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR)
- 	.macro		next_ctr, v
-diff --git a/lib/crypto/arm64/aes.h b/lib/crypto/arm64/aes.h
-index 9d99cc5e2fd23..b1b654adf8f36 100644
---- a/lib/crypto/arm64/aes.h
-+++ b/lib/crypto/arm64/aes.h
-@@ -134,22 +134,10 @@ int ce_aes_expandkey(struct crypto_aes_ctx *ctx, const u8 *in_key,
- }
- EXPORT_SYMBOL(ce_aes_expandkey);
- 
--EXPORT_SYMBOL_NS_GPL(neon_aes_xts_encrypt, "CRYPTO_INTERNAL");
--EXPORT_SYMBOL_NS_GPL(neon_aes_xts_decrypt, "CRYPTO_INTERNAL");
--
--EXPORT_SYMBOL_NS_GPL(ce_aes_xts_encrypt, "CRYPTO_INTERNAL");
--EXPORT_SYMBOL_NS_GPL(ce_aes_xts_decrypt, "CRYPTO_INTERNAL");
- #if IS_MODULE(CONFIG_CRYPTO_AES_ARM64_CE_CCM)
- EXPORT_SYMBOL_NS_GPL(ce_aes_mac_update, "CRYPTO_INTERNAL");
- #endif
- 
--#if IS_MODULE(CONFIG_CRYPTO_AES_ARM64_BS)
--EXPORT_SYMBOL_NS_GPL(neon_aes_ecb_encrypt, "CRYPTO_INTERNAL");
--EXPORT_SYMBOL_NS_GPL(aesbs_convert_key, "CRYPTO_INTERNAL");
--EXPORT_SYMBOL_NS_GPL(aesbs_xts_encrypt, "CRYPTO_INTERNAL");
--EXPORT_SYMBOL_NS_GPL(aesbs_xts_decrypt, "CRYPTO_INTERNAL");
--#endif
--
- static void aes_encrypt_arch(const struct aes_enckey *key,
- 			     u8 out[AES_BLOCK_SIZE],
- 			     const u8 in[AES_BLOCK_SIZE])
-@@ -200,9 +188,16 @@ static bool aes_cbcmac_blocks_arch(u8 h[AES_BLOCK_SIZE],
- }
- #endif /* CONFIG_CRYPTO_LIB_AES_CBC_MACS */
- 
-+#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ECB) || \
-+	IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
-+asmlinkage void neon_aes_ecb_encrypt(u8 out[], const u8 in[], const u32 rk[],
-+				     int rounds, size_t blocks);
-+#endif
-+
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ECB) ||     \
- 	IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CBC) || \
--	IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR)
-+	IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CTR) || \
-+	IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
- /*
-  * The NEON bit-sliced format for AES keys is quite large, at 1.7 KiB per key.
-  * To avoid bloating the library's AES key structure on all arm64 CPUs (even
-@@ -219,6 +214,8 @@ static bool aes_cbcmac_blocks_arch(u8 h[AES_BLOCK_SIZE],
- 
- static __ro_after_init u8 __percpu *aesbs_key_buf;
- 
-+asmlinkage void aesbs_convert_key(u8 out[], const u32 rk[], int rounds);
-+
- /*
-  * Acquire exclusive access to this CPU's bit-sliced key buffer by disabling
-  * preemption and softirqs.  Must be called outside scoped_ksimd() after
-@@ -649,6 +646,123 @@ static bool aes_xctr_arch(u8 *dst, const u8 *src, size_t len, u64 ctr,
- }
- #endif /* CONFIG_CRYPTO_LIB_AES_CTR */
- 
-+#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_XTS)
-+asmlinkage void ce_aes_xts_encrypt(u8 out[], const u8 in[], const u32 rk1[],
-+				   int rounds, size_t bytes, const u32 rk2[],
-+				   u8 iv[], int first);
-+asmlinkage void ce_aes_xts_decrypt(u8 out[], const u8 in[], const u32 rk1[],
-+				   int rounds, size_t bytes, const u32 rk2[],
-+				   u8 iv[], int first);
-+asmlinkage void neon_aes_xts_encrypt(u8 out[], const u8 in[], const u32 rk1[],
-+				     int rounds, size_t bytes, const u32 rk2[],
-+				     u8 iv[], int first);
-+asmlinkage void neon_aes_xts_decrypt(u8 out[], const u8 in[], const u32 rk1[],
-+				     int rounds, size_t bytes, const u32 rk2[],
-+				     u8 iv[], int first);
-+asmlinkage void aesbs_xts_encrypt(u8 out[], const u8 in[], const u8 rk[],
-+				  int rounds, size_t blocks, u8 iv[]);
-+asmlinkage void aesbs_xts_decrypt(u8 out[], const u8 in[], const u8 rk[],
-+				  int rounds, size_t blocks, u8 iv[]);
-+
-+/* len is always a positive multiple of AES_BLOCK_SIZE here. */
-+static bool aes_xts_crypt_arm64(u8 *dst, const u8 *src, size_t len,
-+				u8 tweak[AES_BLOCK_SIZE],
-+				const struct aes_xts_key *key,
-+				unsigned int flags, bool enc)
++#define ghash_preparekey_arch ghash_preparekey_arch
++static void ghash_preparekey_arch(struct ghash_key *key,
++				  const u8 raw_key[GHASH_BLOCK_SIZE])
 +{
-+	int first = !(flags & AES_XTS_CONT);
++	struct polyval_elem *h = &key->h_powers[0];
 +
-+	if (!static_branch_likely(&have_neon) || unlikely(!may_use_simd()))
-+		return false;
-+
-+	if (static_branch_likely(&have_aes)) {
++	static_assert(ARRAY_SIZE(key->h_powers) == GHASH_NUM_H_POWERS);
++	ghash_key_to_polyval(raw_key, h);
++	if (static_branch_likely(&have_pmull) && may_use_simd()) {
 +		scoped_ksimd() {
-+			if (enc)
-+				ce_aes_xts_encrypt(dst, src,
-+						   key->main_key.k.rndkeys,
-+						   key->main_key.nrounds, len,
-+						   key->tweak_key.k.rndkeys,
-+						   tweak, first);
-+			else
-+				ce_aes_xts_decrypt(
-+					dst, src,
-+					key->main_key.inv_k.inv_rndkeys,
-+					key->main_key.nrounds, len,
-+					key->tweak_key.k.rndkeys, tweak, first);
++			for (int i = 1; i < GHASH_NUM_H_POWERS; i++) {
++				key->h_powers[i] = key->h_powers[i - 1];
++				polyval_mul_pmull(&key->h_powers[i], h);
++			}
 +		}
 +	} else {
-+		while (aesbs_key_buf && len >= 8 * AES_BLOCK_SIZE) {
-+			size_t blocks =
-+				round_down(min(len, SZ_4K) / AES_BLOCK_SIZE, 8);
-+			u8 *bs_key = aesbs_lock_key_buf();
-+
-+			scoped_ksimd() {
-+				if (first) {
-+					neon_aes_ecb_encrypt(
-+						tweak, tweak,
-+						key->tweak_key.k.rndkeys,
-+						key->tweak_key.nrounds, 1);
-+					first = 0;
-+				}
-+				aesbs_convert_key(bs_key,
-+						  key->main_key.k.rndkeys,
-+						  key->main_key.nrounds);
-+				if (enc)
-+					aesbs_xts_encrypt(dst, src, bs_key,
-+							  key->main_key.nrounds,
-+							  blocks, tweak);
-+				else
-+					aesbs_xts_decrypt(dst, src, bs_key,
-+							  key->main_key.nrounds,
-+							  blocks, tweak);
-+			}
-+			aesbs_unlock_key_buf(bs_key);
-+
-+			dst += blocks * AES_BLOCK_SIZE;
-+			src += blocks * AES_BLOCK_SIZE;
-+			len -= blocks * AES_BLOCK_SIZE;
-+		}
-+		if (len) {
-+			scoped_ksimd() {
-+				if (enc)
-+					neon_aes_xts_encrypt(
-+						dst, src,
-+						key->main_key.k.rndkeys,
-+						key->main_key.nrounds, len,
-+						key->tweak_key.k.rndkeys, tweak,
-+						first);
-+				else
-+					neon_aes_xts_decrypt(
-+						dst, src,
-+						key->main_key.inv_k.inv_rndkeys,
-+						key->main_key.nrounds, len,
-+						key->tweak_key.k.rndkeys, tweak,
-+						first);
-+			}
++		for (int i = 1; i < GHASH_NUM_H_POWERS; i++) {
++			key->h_powers[i] = key->h_powers[i - 1];
++			polyval_mul_generic(&key->h_powers[i], h);
 +		}
 +	}
-+	return true;
 +}
 +
-+#define aes_xts_encrypt_arch aes_xts_encrypt_arch
-+static bool aes_xts_encrypt_arch(u8 *dst, const u8 *src, size_t len,
-+				 u8 tweak[AES_BLOCK_SIZE],
-+				 const struct aes_xts_key *key,
-+				 unsigned int flags)
-+{
-+	return aes_xts_crypt_arm64(dst, src, len, tweak, key, flags, true);
-+}
-+
-+#define aes_xts_decrypt_arch aes_xts_decrypt_arch
-+static bool aes_xts_decrypt_arch(u8 *dst, const u8 *src, size_t len,
-+				 u8 tweak[AES_BLOCK_SIZE],
-+				 const struct aes_xts_key *key,
-+				 unsigned int flags)
-+{
-+	return aes_xts_crypt_arm64(dst, src, len, tweak, key, flags, false);
-+}
-+#endif /* CONFIG_CRYPTO_LIB_AES_XTS */
-+
- #define aes_mod_init_arch aes_mod_init_arch
- static void aes_mod_init_arch(void)
+ #define polyval_preparekey_arch polyval_preparekey_arch
+ static void polyval_preparekey_arch(struct polyval_key *key,
+ 				    const u8 raw_key[POLYVAL_BLOCK_SIZE])
  {
+-	static_assert(ARRAY_SIZE(key->h_powers) == NUM_H_POWERS);
+-	memcpy(&key->h_powers[NUM_H_POWERS - 1], raw_key, POLYVAL_BLOCK_SIZE);
++	struct polyval_elem *h = &key->h_powers[POLYVAL_NUM_H_POWERS - 1];
++
++	static_assert(ARRAY_SIZE(key->h_powers) == POLYVAL_NUM_H_POWERS);
++	memcpy(h, raw_key, POLYVAL_BLOCK_SIZE);
+ 	if (static_branch_likely(&have_pmull) && may_use_simd()) {
+ 		scoped_ksimd() {
+-			for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
++			for (int i = POLYVAL_NUM_H_POWERS - 2; i >= 0; i--) {
+ 				key->h_powers[i] = key->h_powers[i + 1];
+-				polyval_mul_pmull(
+-					&key->h_powers[i],
+-					&key->h_powers[NUM_H_POWERS - 1]);
++				polyval_mul_pmull(&key->h_powers[i], h);
+ 			}
+ 		}
+ 	} else {
+-		for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
++		for (int i = POLYVAL_NUM_H_POWERS - 2; i >= 0; i--) {
+ 			key->h_powers[i] = key->h_powers[i + 1];
+-			polyval_mul_generic(&key->h_powers[i],
+-					    &key->h_powers[NUM_H_POWERS - 1]);
++			polyval_mul_generic(&key->h_powers[i], h);
+ 		}
+ 	}
+ }
+@@ -73,14 +99,14 @@ static void polyval_mul_arm64(struct polyval_elem *a,
+ static void ghash_mul_arch(struct polyval_elem *acc,
+ 			   const struct ghash_key *key)
+ {
+-	polyval_mul_arm64(acc, &key->h);
++	polyval_mul_arm64(acc, &key->h_powers[0]);
+ }
+ 
+ #define polyval_mul_arch polyval_mul_arch
+ static void polyval_mul_arch(struct polyval_elem *acc,
+ 			     const struct polyval_key *key)
+ {
+-	polyval_mul_arm64(acc, &key->h_powers[NUM_H_POWERS - 1]);
++	polyval_mul_arm64(acc, &key->h_powers[POLYVAL_NUM_H_POWERS - 1]);
+ }
+ 
+ #define ghash_blocks_arch ghash_blocks_arch
+@@ -89,10 +115,16 @@ static void ghash_blocks_arch(struct polyval_elem *acc,
+ 			      const u8 *data, size_t nblocks)
+ {
+ 	if (static_branch_likely(&have_asimd) && may_use_simd()) {
+-		scoped_ksimd()
+-			pmull_ghash_update_p8(nblocks, acc, data, &key->h);
++		scoped_ksimd() {
++			if (static_branch_likely(&have_pmull))
++				pmull_ghash_blocks_p64(nblocks, acc, data,
++						       key->h_powers);
++			else
++				pmull_ghash_update_p8(nblocks, acc, data,
++						      &key->h_powers[0]);
++		}
+ 	} else {
+-		ghash_blocks_generic(acc, &key->h, data, nblocks);
++		ghash_blocks_generic(acc, &key->h_powers[0], data, nblocks);
+ 	}
+ }
+ 
+@@ -105,7 +137,8 @@ static void polyval_blocks_arch(struct polyval_elem *acc,
+ 		scoped_ksimd()
+ 			polyval_blocks_pmull(acc, key, data, nblocks);
+ 	} else {
+-		polyval_blocks_generic(acc, &key->h_powers[NUM_H_POWERS - 1],
++		polyval_blocks_generic(acc,
++				       &key->h_powers[POLYVAL_NUM_H_POWERS - 1],
+ 				       data, nblocks);
+ 	}
+ }
+diff --git a/lib/crypto/arm64/ghash-ce-core.S b/lib/crypto/arm64/ghash-ce-core.S
+new file mode 100644
+index 0000000000000..781d94fd5fe4a
+--- /dev/null
++++ b/lib/crypto/arm64/ghash-ce-core.S
+@@ -0,0 +1,176 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Accelerated GHASH implementation with ARMv8 PMULL instructions.
++ *
++ * Copyright (C) 2014 - 2018 Linaro Ltd. <ard.biesheuvel@linaro.org>
++ */
++
++#include <linux/linkage.h>
++#include <asm/assembler.h>
++
++	SHASH		.req	v0
++	SHASH2		.req	v1
++	T1		.req	v2
++	T2		.req	v3
++	MASK		.req	v4
++	XM		.req	v5
++	XL		.req	v6
++	XH		.req	v7
++	IN1		.req	v7
++
++	XL2		.req	v8
++	XM2		.req	v9
++	XH2		.req	v10
++	XL3		.req	v11
++	XM3		.req	v12
++	XH3		.req	v13
++	TT3		.req	v14
++	TT4		.req	v15
++	HH		.req	v16
++	HH3		.req	v17
++	HH4		.req	v18
++	HH34		.req	v19
++
++	.text
++	.arch		armv8-a+crypto
++
++	.macro		__pmull_reduce_p64
++	pmull		T2.1q, XL.1d, MASK.1d
++	eor		XM.16b, XM.16b, T1.16b
++
++	mov		XH.d[0], XM.d[1]
++	mov		XM.d[1], XL.d[0]
++
++	eor		XL.16b, XM.16b, T2.16b
++	ext		T2.16b, XL.16b, XL.16b, #8
++	pmull		XL.1q, XL.1d, MASK.1d
++	.endm
++
++	/*
++	 * void pmull_ghash_blocks_p64(size_t blocks, struct polyval_elem *dg,
++	 *			       const u8 *src,
++	 *			       const struct polyval_elem h[4]);
++	 *
++	 * Requires blocks > 0.
++	 */
++SYM_FUNC_START(pmull_ghash_blocks_p64)
++	ld1		{SHASH.2d}, [x3], #16
++	ld1		{XL.2d}, [x1]
++
++	movi		MASK.16b, #0xe1
++	shl		MASK.2d, MASK.2d, #57
++
++	/* Process leading blocks one by one until blocks is a multiple of 4. */
++	tst		x0, #3
++	b.eq		.L4blocks_setup
++
++	ext		SHASH2.16b, SHASH.16b, SHASH.16b, #8
++	eor		SHASH2.16b, SHASH2.16b, SHASH.16b
++
++.L1block_loop:
++	ld1		{T1.16b}, [x2], #16
++	sub		x0, x0, #1
++
++	/* compute XL = (XL ^ T1) * SHASH in GF(2^128) */
++	rev64		T1.16b, T1.16b
++
++	ext		T2.16b, XL.16b, XL.16b, #8
++	ext		IN1.16b, T1.16b, T1.16b, #8
++	eor		T1.16b, T1.16b, T2.16b
++	eor		XL.16b, XL.16b, IN1.16b
++
++	pmull2		XH.1q, XL.2d, SHASH.2d		// a1 * b1
++	eor		T1.16b, T1.16b, XL.16b
++	pmull		XL.1q, XL.1d, SHASH.1d		// a0 * b0
++	pmull		XM.1q, T1.1d, SHASH2.1d		// (a1 + a0)(b1 + b0)
++
++	eor		T2.16b, XL.16b, XH.16b
++	ext		T1.16b, XL.16b, XH.16b, #8
++	eor		XM.16b, XM.16b, T2.16b
++
++	__pmull_reduce_p64
++
++	eor		T2.16b, T2.16b, XH.16b
++	eor		XL.16b, XL.16b, T2.16b
++
++	tst		x0, #3
++	b.ne		.L1block_loop
++	cbz		x0, .Ldone
++
++.L4blocks_setup:
++	ld1		{HH.2d-HH4.2d}, [x3]
++
++	trn1		SHASH2.2d, SHASH.2d, HH.2d
++	trn2		T1.2d, SHASH.2d, HH.2d
++	eor		SHASH2.16b, SHASH2.16b, T1.16b
++
++	trn1		HH34.2d, HH3.2d, HH4.2d
++	trn2		T1.2d, HH3.2d, HH4.2d
++	eor		HH34.16b, HH34.16b, T1.16b
++
++.L4blocks_loop:
++	ld1		{XM3.16b-TT4.16b}, [x2], #64
++
++	sub		x0, x0, #4
++
++	rev64		T1.16b, XM3.16b
++	rev64		T2.16b, XH3.16b
++	rev64		TT4.16b, TT4.16b
++	rev64		TT3.16b, TT3.16b
++
++	ext		IN1.16b, TT4.16b, TT4.16b, #8
++	ext		XL3.16b, TT3.16b, TT3.16b, #8
++
++	eor		TT4.16b, TT4.16b, IN1.16b
++	pmull2		XH2.1q, SHASH.2d, IN1.2d	// a1 * b1
++	pmull		XL2.1q, SHASH.1d, IN1.1d	// a0 * b0
++	pmull		XM2.1q, SHASH2.1d, TT4.1d	// (a1 + a0)(b1 + b0)
++
++	eor		TT3.16b, TT3.16b, XL3.16b
++	pmull2		XH3.1q, HH.2d, XL3.2d		// a1 * b1
++	pmull		XL3.1q, HH.1d, XL3.1d		// a0 * b0
++	pmull2		XM3.1q, SHASH2.2d, TT3.2d	// (a1 + a0)(b1 + b0)
++
++	ext		IN1.16b, T2.16b, T2.16b, #8
++	eor		XL2.16b, XL2.16b, XL3.16b
++	eor		XH2.16b, XH2.16b, XH3.16b
++	eor		XM2.16b, XM2.16b, XM3.16b
++
++	eor		T2.16b, T2.16b, IN1.16b
++	pmull2		XH3.1q, HH3.2d, IN1.2d		// a1 * b1
++	pmull		XL3.1q, HH3.1d, IN1.1d		// a0 * b0
++	pmull		XM3.1q, HH34.1d, T2.1d		// (a1 + a0)(b1 + b0)
++
++	eor		XL2.16b, XL2.16b, XL3.16b
++	eor		XH2.16b, XH2.16b, XH3.16b
++	eor		XM2.16b, XM2.16b, XM3.16b
++
++	ext		IN1.16b, T1.16b, T1.16b, #8
++	ext		TT3.16b, XL.16b, XL.16b, #8
++	eor		XL.16b, XL.16b, IN1.16b
++	eor		T1.16b, T1.16b, TT3.16b
++
++	pmull2		XH.1q, HH4.2d, XL.2d		// a1 * b1
++	eor		T1.16b, T1.16b, XL.16b
++	pmull		XL.1q, HH4.1d, XL.1d		// a0 * b0
++	pmull2		XM.1q, HH34.2d, T1.2d		// (a1 + a0)(b1 + b0)
++
++	eor		XL.16b, XL.16b, XL2.16b
++	eor		XH.16b, XH.16b, XH2.16b
++	eor		XM.16b, XM.16b, XM2.16b
++
++	eor		T2.16b, XL.16b, XH.16b
++	ext		T1.16b, XL.16b, XH.16b, #8
++	eor		XM.16b, XM.16b, T2.16b
++
++	__pmull_reduce_p64
++
++	eor		T2.16b, T2.16b, XH.16b
++	eor		XL.16b, XL.16b, T2.16b
++
++	cbnz		x0, .L4blocks_loop
++
++.Ldone:
++	st1		{XL.2d}, [x1]
++	ret
++SYM_FUNC_END(pmull_ghash_blocks_p64)
 -- 
 2.98.0
 
