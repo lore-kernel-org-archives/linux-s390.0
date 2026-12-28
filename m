@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449944;
-	b=eHoUsLghdTF/ulGgAuGbPgyr2+p7mqk4rbE/HTyslNVUoNlGLhUgH3LwzWGZ4zImasQI
-	 CLc3xJQmKRqy3B3LlABiJwf1uozAvp9wnp1ydFU1lCY7VO774ga7eT3sS/0+CcSJv1den
-	 blV/NQ/CD7Dp/uqv/AfCAafEChlOyOHtN2JnhKpeBDNxHK46sTAnmlFKwm2EuIVkBmpvW
-	 KZLgce0pWQgaDNAqE9uYgbYoJGlks1a87KL0ffN7BrsDMuxT1nhiZPMrgTt/ZiQ0cuB9R
-	 +eutSV65SKyK9IMdq8WoCw17y2h9eBZb1EDvHcInUgBRplIOfBuszs+6U53E9pKbfDA==
+	t=1798471837;
+	b=x+HIJYD+HqwAuK/i8SGyN9ZykYPRq0tHmUeMyYN8sl9RGyRzToOUqb2ERbvdsPqSOjZD
+	 N1Ce3qQ9N88swtZs5U5kXBlSM5jGcZTPOnCGrRkblREeG5p+ACGxa42Aa7LomZ1AKeaNE
+	 rjRxBAOXFqYdxk24XkFKudu5VNs8tbuaQzeDUWAde1+ufQKUFQ8mRqq5etbhkpMJ6PnTQ
+	 vXWfbEX3VtcrxMvrSIxkaCSx3pS7aukKdGGi4oNSIDHGV9a/tUPcYn5omTDF1AkHVXHkY
+	 v1vrE1RA/30I3+Yo9uMyToYZkY1aNPuhsLRm/6+qH7iqExDMjIP1P+fZfdXyljHPSxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449944;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JyTFvO/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=;
-	b=gcU7wy0yyJ5N7qF/RV/sJiuNulHIYxCulwj+FXB4PIXX8vN5SdsJmCgBURN9weURc4fq
-	 D2w+1luRY6nPaWZeUXmwLzky/1f6OndkBDhA5Hu7jzPCqRgaGePkBsv+30wkYRicCr4LC
-	 gD1/mUVDYJd7d/GFxRyA+Ic10iQwB0AjeS0vNW7zN0lydTM9kddrAIKV1kUDgR0S9Cf8g
-	 2zZiV7/tVcJQFsT1xOn50MtuBDjJhIZ4ICrd5prlgeRdLyb+eDcFQQ5OZ315xsJ/QfLGv
-	 KlYUxikZckTD5Ddp00F3XkvpBjXV0KEsLPZmQQXkDsZaF0eY5ROK3WdS7DKLIgSYzVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471837;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	b=xZqPvr5SAFP+zrm8qutuM7l1yNUiWbiEbiHLPWWGWcomBXQDb3GKUWmdBZLX4GFCpGmR
+	 RMS6cTfc7og37N70RRkIqZY76N1MyDxiWBkP3FfcBv7uk7+U+7tSEv/uFrCp+QBZ/YQpA
+	 barPb/DSI6iKHFhrc/MSvOe09JayjLfh929JhIC1ncm8KrU7eOH16F02+QW0yhBasaGwW
+	 5nWcHCbwV+TY9wjbbdslESvFAJ6zWg63u2aG3+D0H1NWb305JhszvXs1zbVQcEzLMt3Wq
+	 qFgJrvtF0xnP3nAJCOWnUvuaIJy2xLNvRlEIokKbJxuLMocRa9fkBkdXWZ9J1LIH1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8A5606A31F;
-	Mon, 28 Dec 2026 09:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644A7606A335;
+	Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644A7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80kpp352685;
-	Mon, 28 Dec 2026 09:25:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=JyTFvO
-	/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=; b=FKtgytheP7gJpvm9Ya6LqX
-	4jEvwMoehCeM9Whos0HXTmcasqZlln5el/iLvo1lBFEhO8EO++4rmA85h/VrSCt3
-	tZKKsNPFc3gXKs0wm8Zbq26hpxfpTigOsABcfp3WSy5tB5rPHmIx53dXqXIEn/n9
-	r09WCpNph13bdK15BE0p20lb1Uhl4JR7mQoXF8DFSRqYY+blOoXLHffrurBAXH+v
-	GKHAwyWla41lZzRHn3E3NkCBExoTUtnEne4uQGdjamJUZZRkQ//T4aDnKcO5EzIA
-	27cPzjv1ETrHAZ3VqGg0aIt4Z2N1XljRIEChvYzqvs9FFyq1UX2OfckmvGITGbmQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57up0sr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:11 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7nbRT400257;
-	Mon, 28 Dec 2026 09:25:10 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w42h9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:10 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS9P9mx19005968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 09:25:09 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F28D858059;
-	Mon, 28 Dec 2026 09:25:08 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 97C2C5805B;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Message-ID: <742cee57-2622-4ea8-9f89-d034bef238b0@linux.ibm.com>
-Date: Mon, 28 Dec 2026 10:25:00 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
+	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798471834;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
+	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
+	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
+	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
+	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
+Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
+Date: Mon, 28 Dec 2026 16:30:31 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,233 +65,144 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling immediately
- after CPU hotplug
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-6-ynorov@nvidia.com>
+Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
+	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
+	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: z_hCLJCQximfG3cA3edBuGU-xARKtmaV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfX08WuTbIlrfKa
- FLao1P2XUUn6jOXJOYQXFqfUnqfh53Fx/z+Msc9SVd44dTSogvpUrgQxnXfsShv+h60dP6BSjB8
- CcMnXMbiZ8wbu7dGHK0eBGvSg+u5EUU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfXyeLGh8yN6Vyo
- 5W+m0k2aTmGeMc9as4IEAKZlr6u5A7kmuApZIyp7cJScpkXXdcJCSDuToHdRgbjxLQVCBhWRF+O
- NOuQnoP4wcX2JDUHvIX2158QBX+41pIkbtKmUt3LUtOCUIjWzDAZfkPgxwZl6B7ITn/TlJaYz6Z
- +7RVadtkChvompFk03tyH90tfj273H/8MCpN92AwfU6KR5z1PmzmbPAUS1U3ZxCW0lnyVpJcqaL
- 3IhItjwjnMGTLLodaHuOSpfnA5OBaE2yEnX5xMayctIjEHuPOGhqrDRqQHs9yOdZ6qZugwV9dmC
- FA7C/L5Ctog6pLYeLRyfcHkUHZqR+V3T9GXQ8WRvM5wVGhbGyIHZhocqj3dJ9KTZWP0Ny4rdUuf
- 5qoJPpHAdwykmJ5GEalMKl+4nt83AMblcw3c5Foh0oE6o1ho1o7vWmfotK9uGJaNXNzivJ4xbLE
- Af5FsdDO0ueSV/2QycQ==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b322af7 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=0HZJD8Sdi3QcteILL10A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: wByS08f-k0mvDI8tmbHklUHWMe7mmEo4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280034
+X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
+	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 
-On 15/12/2026 03:24, Yury Norov wrote:
-> CPU hotplug between samples can distort the calculated steal ratio because
-> the governor divides accumulated steal time by the current active CPU
-> count, even when that count changed during the sampling interval.
+
+
+On 12/10/26 22:04, Michal Wilczynski wrote:
+> The in-kernel LZ4 is a fork. The decompressor was last synced with
+> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+> hand. Upstream has made over 600 commits against lib/ since, and the gap
+> is maintained one cherry-pick at a time.
 > 
-> Checking num_active_cpus() doesn't account for cases where CPUs go online
-> and offline such that the total number of active CPUs doesn't change. So,
-> implement the sampling restart on hotplug event.
+> That has left real bugs in place: for example, the forked
+> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+> input reads past its end and before the output buffer.
 > 
-> Drop "stopping" from the error messages. The worker returns without
-> requeueing itself, but a later CPU hotplug event can queue it again
-> and restart sampling.
+> This series vendors the upstream sources unmodified and adapts them at
+> build time, so a re-sync becomes a directory copy:
 > 
-> On my VM with four or eight vCPUs, steal normally hovers around 3%.
-> Offlining half the vCPUs repeatedly triggered the governor.
+>   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+>   upstream/lz4hc.c, upstream/lz4hc.h
+>   lz4_deps.h                        the build environment
+>   lz4_kernel_api.h                  hands the LZ4 names back
+>   freestanding/                     ISO C headers -nostdinc drops
+>   lz4_compress.c                    the kernel's entry points
+>   lz4_decompress.c
+>   lz4hc_compress.c
 > 
-> For example, assume a constant 3% steal rate on each CPU, with four active
-> CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
-> steal time is:
 > 
->      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
-> 
-> The elapsed time is 1000ms. Using the final count of two active CPUs, the
-> governor calculates:
-> 
->      114ms / (2 * 1000ms) = 5.7%
-> 
-> This exceeds the default 5% high threshold, even though the actual steal
-> rate stayed at 3%. Using the CPU counts over the whole interval gives:
-> 
->      114ms / (4 * 900ms + 2 * 100ms) = 3%
-> 
-> To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
-> host CPUs and run a competing task on each host CPU for 3.4ms every
-> 100ms. Offline two vCPUs about 850ms into a one-second sampling
-> interval.
-> 
-> The following table shows the steal ratio calculated by the original
-> governor (Current), the ratio weighted by the time each CPU was active
-> (True), and the first complete sample after hotplug with the fix applied:
-> 
-> 	Current   True   This fix
->    1.	   5.98   3.24       3.42
->    2.	   6.01   3.32       3.52
->    3.	   6.40   3.46       3.31
->    4.	   6.11   3.35       3.27
->    5.	   6.34   3.43       3.42
-> 
-> The original governor dropped one of the two remaining preferred CPUs
-> in all five runs. With the fix applied, both remained preferred.
-> 
-> Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
->   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
->   1 file changed, 36 insertions(+), 5 deletions(-)
+> Michal Wilczynski (17):
+>       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+>       lib/lz4: remove LZ4_decompress_fast() and its variants
+>       lib/lz4: add lz4hc_mem_compress()
+>       zram: lz4/lz4hc: size the streams by the library's constants
+>       f2fs: size the lz4hc context by the compression level
+>       lib/lz4: import upstream LZ4 sources verbatim
+>       lib/lz4: take upstream's larger in-place decompression margin
+>       lib/lz4: take upstream's rename of the local variable current
+>       lib/lz4: take upstream's lz4hc pattern analysis rework
+>       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+>       lib/lz4: add the build environment for the vendored sources
+>       arch: boot: put the LZ4 freestanding headers on the decompressor path
+>       lib/lz4: switch the compressor to the vendored sources
+>       lib/lz4: switch the HC compressor to the vendored sources
+>       lib/lz4: switch the decompressor to the vendored sources
+>       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+>       MAINTAINERS: add an entry for the LZ4 compression library
 > 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 311bd1ea0f20..3d35b242c863 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -14,6 +14,7 @@
->   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->   
->   #include <linux/cleanup.h>
-> +#include <linux/cpuhotplug.h>
->   #include <linux/cpuhplock.h>
->   #include <linux/cpumask.h>
->   #include <linux/init.h>
-> @@ -41,6 +42,8 @@ struct steal_governor {
->   	unsigned long		delay;
->   	unsigned int		high_threshold;
->   	unsigned int		low_threshold;
-> +	int			hp_state;
-> +	bool			sample_invalidated;
->   	struct delayed_work	work;
->   };
->   
-> @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
->   	lockdep_assert_cpus_held();
->   
->   	if (cpumask_empty(cpu_preferred_mask)) {
-> -		pr_err("empty preferred mask. stopping\n");
-> +		pr_err("empty preferred mask\n");
->   		return false;
->   	}
->   
->   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
-> -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
-> +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
->   		       cpumask_pr_args(cpu_preferred_mask),
->   		       cpumask_pr_args(cpu_active_mask));
->   		return false;
-> @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
->   	return true;
->   }
->   
-> +static int hotplug_callback(unsigned int cpu)
-^
+> S. Biplab Raut (1):
+>       lib/lz4: add KUnit tests for compression and decompression
+> 
+>  Documentation/filesystems/f2fs.rst   |    2 +
+>  MAINTAINERS                          |   10 +
+>  arch/alpha/boot/compressed/Makefile  |    3 +
+>  arch/arm/boot/compressed/Makefile    |    3 +
+>  arch/mips/boot/compressed/Makefile   |    4 +
+>  arch/parisc/boot/compressed/Makefile |    3 +
+>  arch/s390/boot/Makefile              |    3 +
+>  arch/x86/boot/compressed/Makefile    |    3 +
+>  drivers/block/zram/backend_lz4.c     |    6 +-
+>  drivers/block/zram/backend_lz4hc.c   |   13 +-
+>  fs/f2fs/compress.c                   |    2 +-
+>  include/linux/lz4.h                  |  261 +--
+>  lib/Kconfig                          |   15 +
+>  lib/decompress_unlz4.c               |   22 +-
+>  lib/lz4/.kunitconfig                 |    5 +
+>  lib/lz4/Makefile                     |   17 +-
+>  lib/lz4/freestanding/limits.h        |   14 +
+>  lib/lz4/freestanding/stddef.h        |   15 +
+>  lib/lz4/freestanding/stdint.h        |   14 +
+>  lib/lz4/freestanding/string.h        |   14 +
+>  lib/lz4/lz4_compress.c               |  946 +----------
+>  lib/lz4/lz4_decompress.c             |  724 +--------
+>  lib/lz4/lz4_deps.h                   |  119 ++
+>  lib/lz4/lz4_kernel_api.h             |   34 +
+>  lib/lz4/lz4defs.h                    |  247 ---
+>  lib/lz4/lz4hc_compress.c             |  799 +--------
+>  lib/lz4/tests/Makefile               |    2 +
+>  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+>  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4.h               |  873 ++++++++++
+>  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4hc.h             |  402 +++++
+>  32 files changed, 8038 insertions(+), 2752 deletions(-)
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+> 
+> Best regards,
 
-Would it make sense to use a more descriptive and unique
-name for the hotplug callback?
-Something with "steal_governor_" prefix maybe?
+Hi,
 
-> +{
-> +	sg_ctx.sample_invalidated = true;
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
-> +	return 0;
-> +}
-> +
->   static void steal_governor_loop(struct work_struct *work)
->   {
->   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
-> @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
->   	sg_ctx.steal = curr_steal;
->   	sg_ctx.time = now;
->   
-> +	if (sg_ctx.sample_invalidated) {
-> +		sg_ctx.sample_invalidated = false;
-> +		goto requeue_work;
-> +	}
-> +
->   	/*
->   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
->   	 * To avoid possible overflow, divide the denominator early.
-> @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
-> +requeue_work:
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
->   }
->   
->   static int __init steal_governor_init(void)
->   {
-> +	int ret;
-> +
->   #ifdef CONFIG_XEN
->   	if (xen_initial_domain()) {
->   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
-> @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
->   	}
->   
->   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
-> -	sg_ctx.steal = get_system_steal_time();
-> -	sg_ctx.time = ktime_get();
-> +	/* Lock to prevent unobserved hotplug event during setup. */
-> +	scoped_guard(cpus_read_lock) {
-> +		sg_ctx.steal = get_system_steal_time();
-> +		sg_ctx.time = ktime_get();
-> +		sg_ctx.sample_invalidated = false;
-> +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-> +							 "virt/steal_governor:online",
-> +							 hotplug_callback,
-> +							 hotplug_callback);
+Upstream LZ4 has released v1.12.0, which contains the four upstream
+commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
+rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
+patches go away.
 
-^
-checkpatch.pl warns for alignment with parentheses here.
-
-With or without addressing the comments above,
-
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
