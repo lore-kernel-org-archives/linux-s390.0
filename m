@@ -1,118 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798496246;
-	b=n27n8uhDWgdrPLr+RckpkuFzT4qQcyGSuBNd5Jb9+++v7iwmXNZ08qbSJK6tPmvufAOj
-	 +00CLjuafejOeGhFOK4/Y4SSPFGBxPuTL0H6L2U3Rfhc7DdCMXOKkllad71pIVsEnp6lC
-	 ncMAeS+4bbI2OAN/1DOip4q4MLM1Z1sKGdT7U4z/rW/4FuDlw22mXJW9lhJY60SqQc9ls
-	 MOGQ+RGCIhmY/tJTJBX8r7hjM8iqZK32UKfGPmbX640Z0TAa+dRu0MIVl5S4sQpqN6Gmt
-	 T9gJGIRDX6r1ZjITUc6K6ysez3pNyHo8KVXOWUoQU5ocamzwx2ViomMOYu7NsrAm8Kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496246;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
-	b=sz+lgupamSFYFKvYGvI3eab0OiZkImCdYosyyV7pShUXLatwaow14Sr8euWPU6a69hej
-	 R5zKBAKGig5FybfDnF8mf5wvBikOzzqK3050o1s0u4NYNmRg0R1YIPlSIVfP9bYVMxg4M
-	 jeBedJQnwcPmmUWVzBJS3+x7e7qAAtCYwogFRMik1MQG9CHCRvQnGIWFu+YMAtwxKufA3
-	 fFPYC0vbSX0cRsGqRaxheX7lhI1abaga6DO2zuZghHIjP11sJGdNdVlByR1Ilsp+fUU2a
-	 JVXQNqzR6QiPlBm+/QFi1eZKQrPFgeHrkn68zhRB5xX9kItwgtBdVPWs6jqVeu5yLbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IgKz7oRC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.64
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010064.outbound.protection.outlook.com [52.101.61.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798496533;
+	b=fmF5IEaPgWF4g9zApXnsj6bmhStCPo/lubtYcAJXPPkWCZOYOqInKehos3qUp4fBOBUx
+	 wTI+3lbcwYxrJNlLZ6RT4+YWO8Pr+VlIqTGCun0w/LOzYvA77gr68Ix/54skn/Yc2npLO
+	 fyMEF4m09nb3fGrbLfygVoys36lyzjCrGCnaBeoy++laMNurdJRSgdUzwPecBDc7k11rh
+	 J9uTbfWtdMzsIH04zjw5HyDrzKO5T7GKVe+vvl51OMnbnQ3zHAFcK//c03Lw1+D1bjmuT
+	 yYYC6AQ0cUWXGhtF4XorX3Zq+w3ux7BJ9dWvBCSd2wgjzWjZAnzVdyjngVKFLfBBc1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496533;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c5g2CUkfh1v0ER5Ue/HGdqa8TlDCt95kCswYJW8wotA=;
+	b=JwDNh7kif5sRCqK8ecljWRfIbHA+A52GHtwfNVsR+Yrch314eVwTlQ3UDs3vte+Kpcmn
+	 eexuwINxfILZZ9Z4v4kNcPRY88eWFaySodOn1naqsIk+hsDdllgXlQyBsDEJ0s3abZjZ0
+	 5Akhih0caEcZMlSURj1yC8iZyM3r0U+bBc3BJMLlHQ1KhsRpt+6pUC0lXOEwMAVZvcpRk
+	 oURU6M1HE/N8EIvYtUyEEZtrPeMZMcuTUJfNfIwNmVtponD/CHQOW6N3jSP5lQvbZkljk
+	 cT69Lmbh60M8X2czb02gg111u4W3K4QidI48jB+r39XoY6c2qqpi5ZRT8kSlTbeHmog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEM2BVqd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F795606A31F;
-	Mon, 28 Dec 2026 22:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F795606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE88606A31F;
+	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IgKz7oRC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eyA5/B0WON35+GlW9juGkqxuOu8iXEhngx9+ZkM00NYZfzOdbAXf/kS5H0hWstuFn9MR1C5r+a4N+z4NaJFJLEoKFrOG6vA+pGxQ5HYtr3aOAJld8hisDvCCvL2FKjD6bOdcAE0u9UAQ+qtddw6qPWhDrcJ/WWQzAGjOe/rjbDviKPXOLQkkdiY7Z/i+YyzyQht2jqeu+2KxVxMs1Vzgae3Rgl6+fBkajDQAeln368awxAs92LtK4QJaxzY5GMOt3WHJpJLS9mX+JERKn77I5Tel2wOVaSBRB43e76VW1C7F9aqEbxjoklizKHB5Ko4b3MaxyfdxiONwL3+TfMnIaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
- b=URbAIUU/nP9Porz8Lb9jtuoaewkZIuPC0Dn6zBBMv9tpa4CQEH2tCieaJNbfL37jDwE+SpW4AJpjbFVq9P4295g+NcGOTb/vEGytjNCVvvH1iAFnAtwvLijGEPsJ5SdWEVQdh5FlJtM7/ztp/qkzdfekgu0IlR/2c854xvUbfSJKaL5Kigkmy3KgKz++4UpuhjLkC0aRbDojHl5Vcm8n0/83hbjUY9CW1QfuMCEwFtEdLSl1GvcsnkKkhb/yMTN8vUI/ufp7/r3dpmkSvOqx4+68ZVCPrwoYGhhQLGmZDUuyYzFgemV3sXtox+oZTi+S0BSG/G13x99k+3Qv9uoShw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
- b=IgKz7oRCbL/MbQlIfigpCpX4t3QGyhKWyNXDoHgJQEQmcxv+iICKunpxpoaQkragkAKfljG+C7mBnwQuUuVr6hP2uOvYa5dyaSr22Zoz1B7eSOZ5eL2JWmbE292EpodhM9zyjSMgEmX8n/HtQ5KwtqrEICBECF5nqTkyyMmqmBZLoivLwEoYarRghaP8g/QP6dVVn/OeLkbaf3VSvoy2jTjAD8xiqkegsXZVz1b+CqhpcIhmfRlIpIbzoglWT1SDBVoAdaQ670upaToslnvvBks8nZ5+AFwX6ngRZ62jBxL8398GdpqiXkVZPs8vtcqk5E57T6KstqyXehce9n1FgQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
- by MW4PR12MB5604.namprd12.prod.outlook.com (2603:10b6:303:18d::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 28 Dec
- 2026 22:16:08 +0000
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0755.011; Mon, 28 Dec 2026
- 22:16:07 +0000
-Date: Mon, 28 Dec 2026 17:16:06 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Mete Durlu <meted@linux.ibm.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
-Message-ID: <azLfpl7G2HcJ2Mvq@yury>
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-2-ynorov@nvidia.com>
- <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
-X-ClientProxiedBy: BL1PR13CA0302.namprd13.prod.outlook.com
- (2603:10b6:208:2c1::7) To BL1PR12MB5705.namprd12.prod.outlook.com
- (2603:10b6:208:384::5)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEM2BVqd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82651F000D9;
+	Mon, 28 Dec 2026 22:22:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798496533;
+	bh=c5g2CUkfh1v0ER5Ue/HGdqa8TlDCt95kCswYJW8wotA=;
+	h=From:To:Cc:Subject:Date;
+	b=HEM2BVqdxV6kdas7c8PHE/Jozc/E7xsvAD56QaFMeonTsAxUbxJUl2lgpwkGVCvr7
+	 aX3lhx6OS3+fs5ON/vCrcDO+uyqyB77ZmnXuoocQAhZrztpBEmNxqVnhI+pDlAQTje
+	 owUuHU/XQp4eLjwiswlIcLAIeM9Hv/g5qONYyQPfeN/8fjn0+fqHoLuuQdQe65LW5a
+	 HbRNZSaSTIGV63wkgQ9Dv0MVESWcdXaZGRCJkmmBGf9DrF2Ovw043S0Nt8y5zk9Nxr
+	 44/y6Q/Vr/S8/il94EWsJxBkM1qAvPMJ+tuIY2HfiAZhPHyZNArKJpSWo6CtVVHgUw
+	 /9RXrtur2lalg==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-s390@vger.kernel.org,
+	=?UTF-8?q?Breno=20Leit=C3=A3o?= <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 00/40] Migrate remaining arch-optimized AES modes into lib/crypto/
+Date: Mon, 28 Dec 2026 14:21:03 -0800
+Message-ID: <20261228222145.1157409-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -122,158 +66,314 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|MW4PR12MB5604:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7d6600d9-1f85-44ab-ba90-08df65302bbb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|10070799003|1800799024|366016|23010399003|261223233116899003|7416014|5023799004|4143699003|11063799006|56012099006|261009223027099003|22082099003|18002099003|261021123027099003|261026121527099003|261021121427099003|261022115727099003|261022075727099003|261021133027099003|261102123227099003|261026140227099003|261028144727099003|261026130827099003|261022113327099003|261026135527099003|261021130227099003|261022105027099003|261021135927099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	c+tudGOuFrNTDVxPFFSmWfuGJpEsJla2qoRrHStvyyktbwmn/lfgDHi5XbahtgzYUC9877DtiN5ppVDF4Z7lfxs6ANwV6ZLtg90SjqIwaYyq+mpo3uW6HmT2b2mInhs2vOVUvYEZSriYb3fjoE1K85lsalfDqQ1eWGqpBKXMokLXsDrkZgCAAYbPuxrwfxcok7q+lP4OOV3aZ4PDBr+GfyZlEjYz4JSyiMLdenqq3IwbXyl05F0Hx505sC3f9HGxh4poymdbDO810To/jSlfSnDHW4BuKAaDlJyZKTfoqb5/tSAcSuJ+3XwugkFi6iJWbAZt+veUfwH1i01uQXPNKylJAuMP2WiOlBVk+NKY3gagQ3hEvA8Ja9sWIC4umSshQmmLHbtbI5u1fSVz3kEfm48UGMHZfMN3zDzCtSn5qifSqKZeB39D3pTCkJQxOIr58g2bmJsHjuJMW46X+Y1o4InCSkz+2JhwCkUcEebiMvv5BlyhGJlq0vj+JoYl9NZWs4DKtzrr/JCaq+g+Hn2sWF+DuoPCY8/AzJ+MBDhNfgDGdweaPJRxHmGWmNzzYJwxpjB0m3rTqtdcAvTYPrvPM3JLOjyZG1FzoYxyOIDIj70ViwhCGCAR4uJkXl3C3vrkBOtYv0igDNMQ3Zqgiqw1l2qvWYNLYGIWqY6p1rKld7E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(261223233116899003)(7416014)(5023799004)(4143699003)(11063799006)(56012099006)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(261026121527099003)(261021121427099003)(261022115727099003)(261022075727099003)(261021133027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026130827099003)(261022113327099003)(261026135527099003)(261021130227099003)(261022105027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SdUCh0yBm22TIgOrmK/EZ+44RHMkPs6eb0qKBpd2wspIVAjn9hwjRx+vZ1EJ?=
- =?us-ascii?Q?+HfBubg9EcBNBsRizSb4TWI8nKlsK11wAy9k6nU7z01ehczFRtiq1j2AZeut?=
- =?us-ascii?Q?FdwfAyPDiZGsU0QWPhLMIy9UWzCDi5Ym5InrXIJ60vI60vHG6WXyxA+uFBdb?=
- =?us-ascii?Q?G83034mn5xriFze/l2B0Lgy3vpLyqLs5OYtMqyQ+6kVmy1Vllmz++rvN8/7z?=
- =?us-ascii?Q?rFEFWvDUnCw+LwasiP/vpLELpdDGFe3TmAGMG+pwyi4syfFcImfS4LdXd46X?=
- =?us-ascii?Q?dn6OEWlZM1LhVa3HW/a2h3ESgbirvNpNe4psdZcpV5upcdBT7A3S3a78WdyZ?=
- =?us-ascii?Q?2fhuaLTY7bQEd7r9RinA1+18H0I0FdCr6b5lW4d6xJOoWhzCW8DgAFpAxoXM?=
- =?us-ascii?Q?vAaeYnwZjCwhy3q7FsIsqctlLnLsIj6VjiPl5kOfVwtwLAg2QycuxJTuKmTY?=
- =?us-ascii?Q?TzzSMloHxpxs8t8JUgEYk6GlOfqJI5s9/l1IjDHeKczpOKFfJjJACtl572Tw?=
- =?us-ascii?Q?ZF/rU+KOSjO5G1CC5R1DARMb0v6hwoPmTZnZdt8pSVKJ33Xvmus+yZmql9SL?=
- =?us-ascii?Q?jRQ7/DqMSHZzRNzZ5Qxnqd7RpsRI4avJOMm0i8il5Bs2M6xtXM0XgWG9v9xa?=
- =?us-ascii?Q?VRRFM8ygRoTMSgY6M+dIGHA0BSUZJ2AcE/8vd0dWB2/ZHaCONctTlePCKZHi?=
- =?us-ascii?Q?TezKOfLFMnh/Vp7tSse9wCzRxk2HxQYjmWBNUYISJ2kuoLSGAMCT/To7YQkR?=
- =?us-ascii?Q?UQyMTSI0JqKIysGnPxwxrBtI06KqgFiEHoppPv6mVZq4iCa7Cd1lFSRicjXD?=
- =?us-ascii?Q?eExlLtJUvO2BaBZOP/jzJuk55IRB3JBpIxrAhhEr8Qw01aDdbOCx2QWQJ+l0?=
- =?us-ascii?Q?83avDbXx86xBLXN6Vuu7rDRs2jOjARfBycE/KxlLNe6dtqMGWm7tI36HBIA/?=
- =?us-ascii?Q?QaJnDCE+MVlhWle9lh3mOlTcurMHdh23XI+aemJOCbm7IrtIdYF+cJ/5frFj?=
- =?us-ascii?Q?cNjA7g25gU99u+CXpvKGDf2c6QsZwBPaHo/bskWZo7+Nbscz/HqmauJgmiJ1?=
- =?us-ascii?Q?EEZLXtQow5fpRlgyBN9dd7jPxcwwV+/0W4EOU3lCWbRMWrJ3CCKkmWRlvzGM?=
- =?us-ascii?Q?u6sMRBAAklAGyX1PiSOtRIgNuJe8VdzD+V0w63GbOLcY7Lh99Ah11e0ctQIZ?=
- =?us-ascii?Q?gFRvr+DTGZBsQ7XJ4VY4NcYIrYbgmH+Fsw9MSx3DQc/pCJ76GnRhCBYy5uN+?=
- =?us-ascii?Q?qB+RKjv7i++D72ZJET4FzWTL+xuuibwCkvWTuw4FgBdqHJeodFoyZIqkyXth?=
- =?us-ascii?Q?044yOeiLM6TBXJQcYt1wRfk5LQW5G0dpkB5fqdI3JxmVYQCquewY3EapQABv?=
- =?us-ascii?Q?q44oqV3Iww+zx02+ttnLCJNSuxK0uqvX3uW4vVQESHXGxmWJ1BlCYPim5XB1?=
- =?us-ascii?Q?IZ4ENE7D3YW93ApEka+eUputlAJSrDzv2c3jTniKVmZPz2kOPeljodph5NaM?=
- =?us-ascii?Q?zRUTEqLu5u/OhucX6P6/yr3dayIA5XP0urEZxtJZ8c+lBCfczfq1ZZDfDTJE?=
- =?us-ascii?Q?TNqYVirzwjcTefX498n3RFqrClYMxk9Jdge9TZJB1ak3ryxTztw958DL6yeJ?=
- =?us-ascii?Q?mUWLrDjhwAswIu/q3EIdaPGHttdHPrMBjUGprqlKewCMKqcRT7MyobaWFutJ?=
- =?us-ascii?Q?wbdqlKzoIBjCe4qT0C+K/HX0XW3Pttf0Y4qQkaCKkW6TTWE7osHafGC5Hwak?=
- =?us-ascii?Q?eUx1BK02fs1TSZ3CKuoNFajkmMhNvbwglwoAw/fiYwWYH4Bj20f5?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7d6600d9-1f85-44ab-ba90-08df65302bbb
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 22:16:07.7786
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Nx+dK+/MBNT2iunwu9McBJD+fI5gnypMQUEEbsHC+O+/puawvUlZVeTIUOmWUJWqfzwrmcZPX1c6siC7xOiF7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5604
+Content-Transfer-Encoding: 8bit
 
-Thanks for the thorough review. I'll reply inline, and send v3
-shortly.
+This patchset applies to mainline commit ec4bfec84a86f.  It is targeting
+libcrypto-next for 7.6.  It can also be retrieved from:
 
-On Mon, Dec 28, 2026 at 09:35:42AM +0100, Mete Durlu wrote:
-> On 15/12/2026 03:24, Yury Norov wrote:
-> > The scheduler needs to restore the preferred CPU mask when CPU hotplug
-> > removes the last preferred CPU. Move the steal governor's reset helper
-> > into cpumask.h so the scheduler can use it in the following patch.
-> > 
-> > Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
-> > to restore all active CPUs as preferred.
-> > 
-> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> > ---
-> >   drivers/virt/steal_governor.c | 16 +++++-----------
-> >   include/linux/cpumask.h       | 13 +++++++++++++
-> >   2 files changed, 18 insertions(+), 11 deletions(-)
-> > 
-> > diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> > index 81e5089ba824..99bebd3dee8c 100644
-> > --- a/drivers/virt/steal_governor.c
-> > +++ b/drivers/virt/steal_governor.c
-> > @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
-> >   	.low_threshold	=	200,	/* 2% */
-> >   };
-> > -static void restore_preferred_to_active(void)
-> > -{
-> > -	int cpu;
-> > -
-> > -	guard(cpus_read_lock)();
-> > -	for_each_cpu(cpu, cpu_active_mask)
-> > -		set_cpu_preferred(cpu, true);
-> > -}
-> > -
-> >   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
-> >   {
-> >   	unsigned int interval;
-> > @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
-> >   	 * module restores to active if CPU hotplug breaks those assumptions.
-> >   	 */
-> >   	if (!preferred_cpus_valid()) {
-> > -		restore_preferred_to_active();
-> > +		guard(cpus_read_lock)();
-> > +
-> ^
-> Stray new line here and you remove it with patch 3.
-> 
-> > +		reset_preferred_cpumask();
-> >   		return;
-> >   	}
-> > @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
-> >   static void __exit steal_governor_exit(void)
-> >   {
-> >   	disable_delayed_work_sync(&sg_ctx.work);
-> > -	restore_preferred_to_active();
-> > +	guard(cpus_read_lock)();
-> > +	reset_preferred_cpumask();
-> >   	pr_info("disabled\n");
-> >   }
-> > diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
-> > index bf89bb3f30f6..b13d099474bc 100644
-> > --- a/include/linux/cpumask.h
-> > +++ b/include/linux/cpumask.h
-> > @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
-> >   #define set_cpu_preferred(cpu, preferred) do { } while (0)
-> >   #endif
-> > +/**
-> > + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
-> > + *
-> > + * Callers must serialize against CPU hotplug and other preferred cpumask
-> > + * writers.
-> > + */
-> > +static inline void reset_preferred_cpumask(void)
-> > +{
-> > +#ifdef CONFIG_PREFERRED_CPU
-> > +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
-> > +#endif
-> > +}
-> > +
-> I agree with Shrikanth here, maybe it is better to keep it as
-> a loop.
+    git fetch https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git aes-migrate-remaining-v1
 
-The problem with the original 
-       for_each_cpu(cpu, cpu_active_mask)
-           set_cpu_preferred(cpu, true);
+(Sorry for the very long patchset!  However, sending all this out will
+get Sashiko to review the patches, and it helps ensure the different
+architectures are handled consistently.  Patches 1-4 are resends of
+already-applied prerequisites, included so the series applies cleanly.)
 
-is that set_cpu_preferred() is an atomic operation; and a sequence of
-atomics is not atomic in whole. So, non-atomic cpumask_copy is faster
-and doesn't bring the above concern.
+This series migrates all remaining architecture-optimized AES mode and
+GHASH implementations from arch/{arm64,arm,s390,powerpc}/crypto/ into
+libaes and libgf128hash, removing ~4500 lines of code.
 
-The reset_preferred_cpumask() explicitly requires protection, thus
-a series of atomic writes is useless and trashes the interconnect for
-nothing.
- 
-> Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
-> tag, but it is not possible to directly pick it and have a compiling
-> tree as patch 2 depends on patch 1. Just a thought for backports and
-> such.
+This completes the work started by the x86, riscv, and sparc migrations.
 
-OK, I can merge 1 and 2
+Previously, optimized AES modes on arm64, arm, s390, and powerpc existed
+only as arch/*/crypto/ skcipher and aead drivers gated by arch-specific
+Kconfig options.  As a result:
+
+- Direct libaes callers fell back to generic or single-block AES.
+
+- Kernels without the arch Kconfig symbols silently ran unoptimized
+  code.
+
+- The architectures duplicated traditional crypto API integration,
+  scatterlist walking, partial blocks, CTS, RFC4106, and fallback logic.
+
+After this series:
+
+- All clear-key AES modes and GHASH implementations live in lib/crypto/.
+
+- In-kernel users can start using the simpler and easier-to-use library
+  APIs without regressing performance compared to crypto_skcipher /
+  crypto_aead.  For some planned conversions, see patches 14-33 of
+  https://lore.kernel.org/linux-crypto/20260707053503.209874-1-ebiggers@kernel.org/T/#u
+
+- crypto/aes.c provides the traditional crypto API registrations on all
+  architectures with fixed priorities, similar to the hash algorithms.
+  Existing crypto_skcipher and crypto_aead users immediately benefit
+  from avoiding skcipher_walk on linear inputs and from direct
+  cts(cbc(aes)), ccm(aes), gcm(aes), and rfc4106(gcm(aes)), whereas
+  before those often went through inefficient templates.
+
+- arch/arm/crypto/ and arch/powerpc/crypto/ are removed completely.
+
+Notable changes as part of the migration:
+
+  Common:
+  - Allow architecture AES-XTS hooks to skip tweak writeback on final
+    chunks, keeping single-shot fast paths on s390 MSA10 and POWER8+.
+  - Add stitched AES-CCM data update hooks (for arm64) by keeping the
+    CBC-MAC accumulator unencrypted on block boundaries.
+
+  arm64:
+  - Speed up standalone GHASH in libgf128hash using 64-bit PMULL instead
+    of 8-bit ASIMD.
+  - Hash AAD in the same kernel-mode NEON section as payload and tag in
+    one-shot AES-GCM, reducing NEON transitions.
+  - On CPUs without AES instructions, convert bit-sliced NEON keys on
+    demand into per-CPU buffers instead of bloating struct aes_enckey by
+    1.7 KiB on all arm64 CPUs.
+  - Keep the stitched CE AES-CCM full-block loop while delegating AAD,
+    partial blocks, and tag finalization to lib/crypto/aes.c.
+  - Use lib/crypto/aes.c for XTS ciphertext stealing instead of custom
+    assembly (in-kernel XTS users operate on whole blocks).
+  - Remove the dedicated essiv(cbc(aes),sha256) implementations in favor
+    of crypto/essiv.c (which still uses accelerated AES-CBC and SHA-256).
+  - Fix AAPCS64 32-bit 'int rounds' and length handling.
+  - Fix AES-GCM 32-bit bit-length overflows.
+
+  arm:
+  - Accelerate single-block AES with CE, also speeding up CMAC, XCBC,
+    and CCM.
+  - Speed up standalone GHASH in libgf128hash using 64-bit PMULL.
+  - Fix 64-bit PMULL GHASH and AES-GCM on big-endian kernels.
+  - On CPUs without AES instructions, convert bit-sliced NEON keys on
+    demand into per-CPU buffers instead of bloating struct aes_enckey by
+    1.7 KiB on all arm CPUs.
+  - Use lib/crypto/aes.c for XTS ciphertext stealing instead of custom
+    assembly (in-kernel XTS users operate on whole blocks).
+  - Fix AES-GCM 32-bit bit-length overflows.
+  - Fix the missing HWCAP2_AES check in AES-GCM.
+
+  s390:
+  - Replace the semaphore-locked 4 KiB CTR page with a lockless 512-byte
+    stack buffer, eliminating lock contention and single-block fallbacks.
+  - Keep MSA10 CPACF_KM_XTS_*_FULL for single-chunk whole-block requests
+    such as disk sectors, and use MSA4 CPACF_KM_XTS_* for multi-chunk
+    and CTS requests (avoiding the old fallback skcipher).
+  - Encrypt initial MSA4 XTS tweaks with KM instead of PCC.
+  - Speed up contiguous AES-GCM (and add direct rfc4106(gcm(aes))) by
+    reusing precomputed H via CPACF_KMA_HS in a single cpacf_kma() call.
+  - Keep nonlinear AES-GCM accelerated using cpacf_kma() for full blocks
+    and CPACF KIMD/KM via lib/crypto/aes.c for AAD, tails, and tags.
+  - Fix AES-GCM 32-bit bit-length overflows.
+
+  powerpc:
+  - Keep the stitched Power10 AES-GCM full-block loop (replacing divdu
+    with shifts) while delegating partial-block handling to
+    lib/crypto/aes.c.
+  - Speed up Power10 AES-GCM on short and medium messages by
+    precomputing the 13-entry GHASH key table per key instead of per
+    request.
+  - Handle < 64-byte Power10 AES-GCM messages directly in libaes instead
+    of via a fallback crypto_aead.
+  - Eliminate Power10 AES-GCM's per-request kmalloc() for multi-segment
+    AAD.
+  - Reuse the existing POWER8 AES and GHASH perlasm instead of duplicate
+    Power10 copies that used no Power10 instructions.
+  - Advance POWER8 CTR counters in O(1) instead of per-block
+    crypto_inc().
+  - Keep POWER8 XTS's single-call fast path up to 4 KiB.
+  - Build GHASH H^1 in C without entering VSX.
+  - Bound preemption-disabled VSX sections to 4 KiB in AES modes and
+    GHASH.
+  - Preserve 32-bit e500 SPE ECB/CBC/CTR/XTS in lib/crypto/powerpc/.
+  - Fix the Power10 AES-GCM 32-bit bit-length overflow.
+
+The removed arch-specific Kconfig options are superseded by CRYPTO_AES
+plus the standard mode options for crypto API users, or CRYPTO_LIB_* for
+library users.  Arch-optimized code is now enabled automatically.
+
+All migrated implementations are now directly exercised by the KUnit
+suites in lib/crypto/tests/, including randomized multi-chunk,
+alignment, and buffer-guard tests.
+
+Almost everything has been tested in QEMU.  A known gap is that QEMU
+still does not support the MSA10 CPACF_KM_XTS_*_FULL, MSA4
+CPACF_KIMD_GHASH, or MSA8 CPACF_KMA_GCM_AES_* instructions.  Until that
+is fixed, someone will need to test those on a real z/Architecture
+mainframe (or else that code will need to be dropped as untestable).
+
+Eric Biggers (40):
+  crypto: aes - Prioritize library modes over template instances
+  crypto: arm/ghash-ce - Disable on big-endian kernels
+  crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
+  lib/crypto: tests: Add long-length incremental AEAD and skcipher tests
+  lib/crypto: aes-xts: Pass flags to indicate whether more chunks follow
+  lib/crypto: aes-ccm: Keep CBC-MAC accumulator unencrypted
+  lib/crypto: aes-ccm: Add architecture hooks for stitched
+    implementations
+  crypto: arm64/aes-neonbs - Use 32-bit registers for 'int rounds'
+  crypto: arm64/ghash-ce - Use 32-bit register for 'int rounds'
+  crypto: arm64/aes - Remove dedicated essiv(cbc(aes),sha256)
+    implementations
+  lib/crypto: arm64/aes: Move aes-neonbs-core.S into library
+  lib/crypto: arm64/aes-ecb: Migrate optimized code into library
+  lib/crypto: arm64/aes-cbc: Migrate optimized code into library
+  lib/crypto: arm64/aes-ctr: Migrate optimized code into library
+  lib/crypto: arm64/aes-xts: Migrate optimized code into library
+  lib/crypto: arm64/aes-ccm: Migrate optimized code into library
+  lib/crypto: arm64/gf128hash: Add 64-bit PMULL accelerated GHASH
+  lib/crypto: arm64/aes-gcm: Migrate optimized code into library
+  lib/crypto: arm/aes: Move aes-ce-core.S and aes-neonbs-core.S into
+    library
+  lib/crypto: arm/aes: Add CE key expansion and single-block AES
+  lib/crypto: arm/aes-ecb: Migrate optimized code into library
+  lib/crypto: arm/aes-cbc: Migrate optimized code into library
+  lib/crypto: arm/aes-ctr: Migrate optimized code into library
+  lib/crypto: arm/aes-xts: Migrate optimized code into library
+  lib/crypto: arm/gf128hash: Add 64-bit PMULL accelerated GHASH
+  lib/crypto: arm/aes-gcm: Migrate optimized code into library
+  lib/crypto: s390/aes-ecb: Migrate optimized code into library
+  lib/crypto: s390/aes-cbc: Migrate optimized code into library
+  lib/crypto: s390/aes-ctr: Migrate optimized code into library
+  lib/crypto: s390/aes-xts: Migrate optimized code into library
+  lib/crypto: s390/aes-gcm: Migrate optimized code into library
+  lib/crypto: powerpc/aes: Split SPE code into aes-spe.h
+  lib/crypto: powerpc/aes-ecb: Migrate optimized code into library
+  lib/crypto: powerpc/aes-cbc: Migrate optimized code into library
+  lib/crypto: powerpc/aes-ctr: Migrate optimized code into library
+  lib/crypto: powerpc/aes-xts: Migrate optimized code into library
+  lib/crypto: powerpc/gf128hash: Precompute Power10 GHASH key table
+  lib/crypto: powerpc/gf128hash: Limit VSX sections to 4 KiB
+  lib/crypto: powerpc/aes-gcm: Migrate optimized code into library
+  crypto: aes - Drop obsolete per-architecture priority adjustments
+
+ Documentation/filesystems/fscrypt.rst         |    6 -
+ MAINTAINERS                                   |   11 +-
+ arch/arm/Kbuild                               |    1 -
+ arch/arm/configs/exynos_defconfig             |    1 -
+ arch/arm/configs/milbeaut_m10v_defconfig      |    3 -
+ arch/arm/configs/multi_v7_defconfig           |    3 -
+ arch/arm/configs/omap2plus_defconfig          |    3 +-
+ arch/arm/crypto/.gitignore                    |    5 -
+ arch/arm/crypto/Kconfig                       |   63 -
+ arch/arm/crypto/Makefile                      |   13 -
+ arch/arm/crypto/aes-ce-glue.c                 |  648 ----------
+ arch/arm/crypto/aes-neonbs-glue.c             |  414 -------
+ arch/arm/crypto/ghash-ce-glue.c               |  446 -------
+ arch/arm64/configs/defconfig                  |    7 +-
+ arch/arm64/crypto/Kconfig                     |   84 --
+ arch/arm64/crypto/Makefile                    |   15 -
+ arch/arm64/crypto/aes-ce-ccm-core.S           |  142 ---
+ arch/arm64/crypto/aes-ce-ccm-glue.c           |  324 -----
+ arch/arm64/crypto/aes-glue-ce.c               |    2 -
+ arch/arm64/crypto/aes-glue-neon.c             |    1 -
+ arch/arm64/crypto/aes-glue.c                  |  726 -----------
+ arch/arm64/crypto/aes-neonbs-glue.c           |  464 -------
+ arch/arm64/crypto/ghash-ce-glue.c             |  400 ------
+ arch/powerpc/Kbuild                           |    1 -
+ arch/powerpc/configs/powernv_defconfig        |    2 +-
+ arch/powerpc/configs/ppc64_defconfig          |    3 +-
+ arch/powerpc/crypto/.gitignore                |    5 -
+ arch/powerpc/crypto/Kconfig                   |   65 -
+ arch/powerpc/crypto/Makefile                  |   35 -
+ arch/powerpc/crypto/aes-gcm-p10-glue.c        |  512 --------
+ arch/powerpc/crypto/aes-spe-glue.c            |  445 -------
+ arch/powerpc/crypto/aes_cbc.c                 |  137 ---
+ arch/powerpc/crypto/aes_ctr.c                 |  153 ---
+ arch/powerpc/crypto/aes_xts.c                 |  166 ---
+ arch/powerpc/crypto/aesp10-ppc.pl             |  585 ---------
+ arch/powerpc/crypto/aesp8-ppc.h               |    7 -
+ arch/powerpc/crypto/ghashp10-ppc.pl           |  370 ------
+ arch/powerpc/crypto/vmx.c                     |   53 -
+ arch/s390/configs/debug_defconfig             |    1 -
+ arch/s390/configs/defconfig                   |    1 -
+ arch/s390/crypto/Kconfig                      |   20 -
+ arch/s390/crypto/Makefile                     |    1 -
+ arch/s390/crypto/aes_s390.c                   | 1069 -----------------
+ crypto/Kconfig                                |    6 -
+ crypto/aes.c                                  |   97 +-
+ include/crypto/aes-ccm.h                      |   11 +-
+ include/crypto/aes-xts.h                      |   56 +-
+ include/crypto/aes.h                          |  111 --
+ include/crypto/gf128hash.h                    |   42 +-
+ lib/crypto/Makefile                           |   27 +-
+ lib/crypto/aes.c                              |  197 ++-
+ .../crypto => lib/crypto/arm}/aes-ce-core.S   |  151 +--
+ .../crypto/arm/aes-ce-gcm.S                   |  234 ++--
+ .../crypto/arm}/aes-neonbs-core.S             |   57 +-
+ lib/crypto/arm/aes.h                          |  897 +++++++++++++-
+ lib/crypto/arm/gf128hash.h                    |   72 +-
+ lib/crypto/arm/ghash-ce-core.S                |  202 ++++
+ lib/crypto/arm64/aes-ce-ccm.S                 |   99 ++
+ .../crypto/arm64/aes-ce-gcm.S                 |  205 +---
+ lib/crypto/arm64/aes-ce.S                     |    3 -
+ lib/crypto/arm64/aes-modes.S                  |  275 ++---
+ lib/crypto/arm64/aes-neon.S                   |    5 -
+ .../crypto/arm64}/aes-neonbs-core.S           |   73 +-
+ lib/crypto/arm64/aes.h                        |  868 ++++++++++++-
+ lib/crypto/arm64/gf128hash.h                  |   66 +-
+ lib/crypto/arm64/ghash-ce-core.S              |  176 +++
+ lib/crypto/gf128hash.c                        |   16 -
+ .../crypto/powerpc}/aes-gcm-p10.S             |  490 ++------
+ lib/crypto/powerpc/aes-spe.h                  |  263 ++++
+ lib/crypto/powerpc/aes.h                      |  392 ++++--
+ lib/crypto/powerpc/aesp8-ppc.pl               |    1 -
+ lib/crypto/powerpc/gf128hash.h                |  107 +-
+ lib/crypto/powerpc/ghashp8-ppc.pl             |   49 -
+ .../crypto/powerpc}/ppc-xlate.pl              |    0
+ lib/crypto/riscv/aes.h                        |   21 +-
+ lib/crypto/s390/aes.h                         |  512 +++++++-
+ lib/crypto/s390/gf128hash.h                   |    2 +-
+ lib/crypto/sparc/aes.h                        |   24 +-
+ lib/crypto/tests/aead-test-template.h         |  146 +++
+ lib/crypto/tests/aes_cbc_cts_kunit.c          |    5 +-
+ lib/crypto/tests/aes_cbc_kunit.c              |    4 +-
+ lib/crypto/tests/aes_ctr_kunit.c              |    4 +-
+ lib/crypto/tests/aes_ecb_kunit.c              |    4 +-
+ lib/crypto/tests/aes_xctr_kunit.c             |    2 +-
+ lib/crypto/tests/aes_xts_kunit.c              |    2 +
+ lib/crypto/tests/skcipher-test-template.h     |  678 +++++++----
+ lib/crypto/x86/aes.h                          |   20 +-
+ 87 files changed, 4787 insertions(+), 9298 deletions(-)
+ delete mode 100644 arch/arm/crypto/.gitignore
+ delete mode 100644 arch/arm/crypto/Kconfig
+ delete mode 100644 arch/arm/crypto/Makefile
+ delete mode 100644 arch/arm/crypto/aes-ce-glue.c
+ delete mode 100644 arch/arm/crypto/aes-neonbs-glue.c
+ delete mode 100644 arch/arm/crypto/ghash-ce-glue.c
+ delete mode 100644 arch/arm64/crypto/aes-ce-ccm-core.S
+ delete mode 100644 arch/arm64/crypto/aes-ce-ccm-glue.c
+ delete mode 100644 arch/arm64/crypto/aes-glue-ce.c
+ delete mode 100644 arch/arm64/crypto/aes-glue-neon.c
+ delete mode 100644 arch/arm64/crypto/aes-glue.c
+ delete mode 100644 arch/arm64/crypto/aes-neonbs-glue.c
+ delete mode 100644 arch/arm64/crypto/ghash-ce-glue.c
+ delete mode 100644 arch/powerpc/crypto/.gitignore
+ delete mode 100644 arch/powerpc/crypto/Kconfig
+ delete mode 100644 arch/powerpc/crypto/Makefile
+ delete mode 100644 arch/powerpc/crypto/aes-gcm-p10-glue.c
+ delete mode 100644 arch/powerpc/crypto/aes-spe-glue.c
+ delete mode 100644 arch/powerpc/crypto/aes_cbc.c
+ delete mode 100644 arch/powerpc/crypto/aes_ctr.c
+ delete mode 100644 arch/powerpc/crypto/aes_xts.c
+ delete mode 100644 arch/powerpc/crypto/aesp10-ppc.pl
+ delete mode 100644 arch/powerpc/crypto/aesp8-ppc.h
+ delete mode 100644 arch/powerpc/crypto/ghashp10-ppc.pl
+ delete mode 100644 arch/powerpc/crypto/vmx.c
+ delete mode 100644 arch/s390/crypto/aes_s390.c
+ rename {arch/arm/crypto => lib/crypto/arm}/aes-ce-core.S (87%)
+ rename arch/arm/crypto/ghash-ce-core.S => lib/crypto/arm/aes-ce-gcm.S (67%)
+ rename {arch/arm/crypto => lib/crypto/arm}/aes-neonbs-core.S (95%)
+ create mode 100644 lib/crypto/arm/ghash-ce-core.S
+ create mode 100644 lib/crypto/arm64/aes-ce-ccm.S
+ rename arch/arm64/crypto/ghash-ce-core.S => lib/crypto/arm64/aes-ce-gcm.S (67%)
+ rename {arch/arm64/crypto => lib/crypto/arm64}/aes-neonbs-core.S (93%)
+ create mode 100644 lib/crypto/arm64/ghash-ce-core.S
+ rename {arch/powerpc/crypto => lib/crypto/powerpc}/aes-gcm-p10.S (65%)
+ create mode 100644 lib/crypto/powerpc/aes-spe.h
+ rename {arch/powerpc/crypto => lib/crypto/powerpc}/ppc-xlate.pl (100%)
+
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.98.0
+
