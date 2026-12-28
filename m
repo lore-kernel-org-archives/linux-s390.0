@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442435;
-	b=gU0OifGvESD7rKbd5wHWYV9y7xMPwEbiRq2XUVNB/NjCNNX78z63FNmAO8uycCWdTb+a
-	 8S6I6LsgXEmYoUNwaRx0cyNlFz72OVBQ1TM/Q7OarPb2T+Ib+C1SC/S4Hn37MLWBFFN8s
-	 3IDPtT+g6vV8PlS4MI0s3FpXCXacrGhFlEt3/qBB0DHrTQ4+GYxvJqt9m9qLGsKwGwNRt
-	 nXOg347SNQwiylpf9UGm6/O9WMgGE6qivNZs83nTboXs6JFA7w8xhbFZQSVMRWGfID956
-	 nkYCq3CXT98cbFN7dc+l7XZM5vatHXH9HWJwPjMzqvY5SdW30pSAw+uhb4nwvClII+A==
+	t=1798442436;
+	b=s+ALIH5hZ5IzSHhosZvl+vIdfnCviYBSIySEt1NuDq140ah5RaOKT6G8wf9OnDHMpGBS
+	 +yP2aE6RIv+XA+uAMXHMtF4oXZ/pUqKDIiLw2XtMs9lR/DfbjjjmFR9nrPaBdWXQAMW+w
+	 b8sVPV/1yWNHGIWwO4PBOr87xtMNMm6+/6y3ozkOtQCu47uIOe8uNdces/JT9gVab4OTg
+	 5apKpuLWIu+TJfqs35Mpv+Go6lgQcyKMnZVKzkhVSgyzcovUcOph5OYxW1rIZ2LGBuisT
+	 +uiumyQJd4QVxRcOtQXveXDKBDdgdx099wSelMbeuBpZrJRrOnTriD0utujhJKinfvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442436;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=duEQ05JmAQ/UkRpnQ918rTzKVqZZP5a74aaLgmIqbEo=;
-	b=ktgCjYwxu5H8lgc2mLTElOg0mxEI7IpJ7cCru2Rqe9Zyw/3MbC5Zd1erJ/E/q+82S2dF
-	 IcCcOesFVPywxt1AxOVZP7DbsL96F2sJePIagXataqSqpcBfSsnj4d1+Nb3EWezEnBdQy
-	 Q1GeCa9CFSg0p4HHEjz457dIlOywB0HUkQ+l1AYZm1YHSinl4LCOS1lbS31hlURvD0EfG
-	 0blKX+vDJkw9EuDwgiB+cKEH7cb2j2r8F0NwF/6867atrTsg0drdrzTGYZpmqY8i9HC0k
-	 N4g5YAWiWqyokOR43Ww4RZITusJm9al5+t2wqjsL+OjxRrVKjbHSagLHO9NmioDYb+w==
+	bh=DyTyKg28LD7gBOsVyRpduehPvQ6ZowCRGKlaUK0smnE=;
+	b=oRWFge5/BvKR2qt0ZfSi//Rsehv6g3iIi6THwSTIEeJZyN0Wz1aApGlTUGmszQ8Vg8Nx
+	 fKoyfb9bv4AO5nvH2es7cIWGxocGKjqT2oH1DnM4oEru9pvk3+jhIf1hx+jkTsyzTT06j
+	 GzD75M+06MR4u10FHpQcvnbMUfkmDW3jyqn6QwRvTD7Z1B/IA18kJfXbFy/gcqjo/uLaD
+	 9q/CdRy73KXeuH2uNubZR4QKIU2xx2Yk7W54JFwBrkGGQFyTNcKRb93GsV6upObmgyExy
+	 YCCr/+EkQMQf5pii5MVSB/iEo30rNgLJKwsS+chveKXRTYiiP8IOmHlLWyv3pCq55jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6AAWFJI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7h6A8Qa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF86606A31F;
-	Mon, 28 Dec 2026 07:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6593606A693;
+	Mon, 28 Dec 2026 07:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6AAWFJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E266E1F000D9;
-	Mon, 28 Dec 2026 07:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7h6A8Qa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE3D1F000DA;
+	Mon, 28 Dec 2026 07:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442434;
-	bh=duEQ05JmAQ/UkRpnQ918rTzKVqZZP5a74aaLgmIqbEo=;
+	s=k20260515; t=1798442436;
+	bh=DyTyKg28LD7gBOsVyRpduehPvQ6ZowCRGKlaUK0smnE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W6AAWFJI+JcuiI3HqNbbm8KluqNuVrzaCDEhXE5RnLNG3rl6gOXs88grtdIqENViL
-	 lywHT19W8Ys50ZNZiTcR4guLJPHY/9QKmEczuGxOZiBTBPAodyxXmLXyVUjiHX9DA5
-	 lNc9VXQIwjDFVBeZ7Kfy+gq4jcuhj7h6DWa2fWAZi9B7nLXaCOzh/SaJdEe9CHO/cL
-	 8HXttGhJHrEknmKkCAq2uJAuV5Lei1wZ3wZN3frgDe7ZgIk/dYKuZOJ2FvXv4lwEzO
-	 FQN7jG6CSF4Z86aP0ZMf+1qx1W8SCGlmnbtJyTL/vfK7Nan33ZtiSeIHZwXnhqGQRW
-	 axoSPSEk9f9lw==
-Subject: Re: [PATCH net 1/4] net/smc: validate the peer consumer cursor in CDC
- messages
+	b=C7h6A8Qa13FagP2A175DwVkLpUGAkFqi3uPccLylyUH1vxKnwXANHJHNKRIzzzROX
+	 MGFgTt3EOMpYEnVUDJY9Kr+3BaJ9BWzeAdVf04zjYQApi5n/RKJyfWecsZ7PUY72Qk
+	 6BiJW8h96lUZ9YfA0sunsclHe18a2oYHGA17vP+cmh+odWFnZHsXsJhJXUiEC9fIAC
+	 c8WvexzSNvL7w14fo49/i3rN1YnKMchK+3SAcVxP/bKQmoj1TH8FLKYErbdb13H7bL
+	 FmL1tbflygZMf/t6kEvV2Azq0YGlD9lY94PFWRh54ClTNYUyWu4P21MZya9xJjrS0u
+	 n/TmBhoNPwbNQ==
+Subject: Re: [PATCH net 2/4] net/smc: validate the peer producer cursor and
+ receive length
 From: netdev-bot+sashiko@kernel.org
 To: mjambigi@linux.ibm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -50,10 +50,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
  guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
  linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 07:20:33 +0000
-Message-ID: <179844243342.179043.6727810248043901416@kernel.org>
-In-Reply-To: <20261224070622.31858-7-mjambigi@linux.ibm.com>
-References: <20261224070622.31858-7-mjambigi@linux.ibm.com>
+Date: Mon, 28 Dec 2026 07:20:35 +0000
+Message-ID: <179844243509.179043.2788880776121492143@kernel.org>
+In-Reply-To: <20261224070622.31858-8-mjambigi@linux.ibm.com>
+References: <20261224070622.31858-8-mjambigi@linux.ibm.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 15 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 (2) · High: 7 (1) · Medium: 5 · Low: 3
+Critical: 0 (2) · High: 3 (3) · Medium: 1 (1) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,215 +78,118 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] [Resolved later in the series; retained only because
-  requires_validation is true] In smc_cdc_msg_recv_action()…
-- [High] [Resolved later in the series; retained only because
-  requires_validation is true] The new catch-up in…
-- [High] [Resolved later in the series; retained only because
-  requires_validation is true] At this commit smc_switch_cursor()…
-- [High] [Resolved later in the series; retained only because
-  requires_validation is true] At this commit smc_tx_rdma_writes()…
-- [High] The violation path added by this patch leaks connection
-  resources.
-- [High] smc_cdc_msg_recv_action() commits the new consumer cursor,
-  checks it against prod, and credits peer_rmbe_space without holding…
-- [High] The new SMC-R consumer-violation path can deadlock with a
-  concurrent close.
-- [Medium] The new clamp in smc_tx_sendmsg() (net/smc/smc_tx.c:241-242)
-  sets writespace to the full sndbuf length whenever sndbuf_space is…
-- [Medium] The failover catch-up in smc_cdc_msg_recv_action()
-  (net/smc/smc_cdc.c) can drain the send queue by moving tx_curs_sent up…
-- [Medium] smc_cdc_msg_recv_action() reads conn->peer_rmbe_size once to
-  decide whether to validate the consumer cursor (net/smc/smc_cdc.c:361)…
-- [Medium] For SMC-R, smc_cdc_rx_handler() tests conn->out_of_sync and
-  the CDC sequence number before bh_lock_sock() is taken, and neither is…
-- [Medium] net/smc: SMC-D abort_work uncanceled and smc_conn_kill() lacks
-  killed check
-- [Low] On SMC-R the new consumer-cursor validation in
-  smc_cdc_msg_recv_action() does not see most backward cursors.
-- [Low] [Resolved later in the series; retained only because
-  requires_validation is true] smc_curs_advance() and…
-- [Low] The testing paragraph of the commit message is ambiguous about
-  the rewritten DMB no-copy code in smc_cdc_msg_recv_action().
+- [High] The new producer-window check in smc_cdc_msg_recv_action()
+  passes the live `&conn->local_tx_ctrl.cons` directly to…
+- [High] The new out_abort path queues conn->abort_work for an invalid
+  SMC-R producer cursor, but smc_conn_free() can deadlock against that…
+- [High] net/smc: smc_conn_kill() leaks buffer slots and empty link
+  groups on abort
+- [Medium] The commit message says the patch will "Ignore an SMC-R
+  producer rewind within one RMB, but reject other backward or out-of-…
 
 Pre-existing issues:
 - [Critical] This problem wasn't introduced by this patch, but
-  smc_cdc_protocol_violation() (net/smc/smc_cdc.c:318) carries over the…
-- [Critical] This problem wasn't introduced by this patch, but
-  smc_cdc_msg_recv_action() dereferences conn->rmb_desc unconditionally…
-- [High] This problem wasn't introduced by this patch, but
-  smc_cdc_msg_recv_action() can use a freed send-buffer descriptor on…
+  smc_cdc_msg_recv_action() dereferences conn->rmb_desc->len without…
+- [Critical] This problem wasn't introduced by this patch, but bounding
+  bytes_to_rcv does not stop recv() from reading past the RMB.
+- [High] The accounting error wasn't introduced by this patch, but the
+  new consumer/producer check turns it into a connection abort.
+- [High] This problem wasn't introduced by this patch, but the abort
+  teardown that the new cursor rejection uses can leak the socket…
+- [High] This problem wasn't introduced by this patch, but DMA syncing is
+  disabled for reused SMC-R buffers.
+- [Medium] This problem wasn't introduced by this patch, but
+  smc_cdc_handle_urg_data_arrival() reads the urgent byte from the RMB…
 
 --
 
-net/smc: validate the peer consumer cursor in CDC messages
+net/smc: validate the peer producer cursor and receive length
 
-This commit decodes each CDC into a temporary message and validates the peer
-consumer cursor before committing it, aborting the connection on a violation.
-It also catches the send cursors up when a failover leaves the producer
-cursor behind the peer's consumer cursor, and bounds the send-side credits
-and writespace.
+This commit validates the peer producer cursor in smc_cdc_msg_recv_action()
+before it is committed to local_rx_ctrl.prod, and aborts the connection when
+the cursor is not acceptable. SMC-R rewinds within one RMB are ignored
+instead, and bytes_to_rcv is bounded by the RMB length.
 
-> The peer consumer cursor acknowledges data we sent. It is applied to
-> peer_rmbe_space and, for SMC-D DMB no-copy, to sndbuf_space without
-> checking its range, wrap, or direction. A peer can therefore acknowledge
-> data we never sent, move the cursor backward, or corrupt the send-side
-> accounting.
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 69900ea455e6c..71a9555b040e9 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -347,14 +347,31 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
 
 [ ... ]
 
-> Runtime testing covered SMC-D and SMC-R network transfers, SMC-D
-> loopback, and SMC-R loopback, all with zero retransmits. SMC-D DMB
-> no-copy and SMC-R link failover were not exercised.
-
-[Severity: Low]
-This isn't a bug, but could the testing paragraph say which device was used
-for the SMC-D loopback test?
-
-smc_ism_support_dmb_nocopy() in net/smc/smc_ism.c depends on the
-support_mmapped_rdmb callback. Only dibs_loopback implements it, and there it
-returns a constant:
-
-drivers/dibs/dibs_loopback.c:dibs_lo_support_dmb_nocopy() {
-	return DIBS_LO_SUPPORT_NOCOPY;
-}
-
-SMC-D over loopback-ism would therefore always take the rewritten no-copy
-branch in smc_cdc_msg_recv_action(), which seems to conflict with "SMC-D DMB
-no-copy ... not exercised". If the test used two sockets on one host over a
-real ISM device, both statements hold, but the message doesn't say so.
-
-The first paragraph also says a peer can corrupt sndbuf_space through
-no-copy. Should it mention that the only no-copy device is loopback, where
-the peer is the same kernel?
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..69900ea455e6c 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -305,6 +305,23 @@ static void smc_cdc_handle_urg_data_arrival(struct smc_sock *smc,
->  	sk_send_sigurg(&smc->sk);
->  }
+>  	rx_ctrl = conn->local_rx_ctrl;
+>  	smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
+>  	smc_curs_copy(&rx_ctrl.cons, &cons_old, conn);
+>  	smc_cdc_msg_to_host(&rx_ctrl, cdc, conn);
 >  
-> +static void smc_cdc_protocol_violation(struct smc_sock *smc,
-> +				       struct smc_link *link)
-> +{
-> +	struct smc_connection *conn = &smc->conn;
-> +
-> +	/* Prevent any further receives and tear the connection down. */
-> +	conn->out_of_sync = 1;
-> +	spin_lock_bh(&conn->send_lock);
-> +	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
-> +	if (link)
-> +		conn->lnk = link;
+> +	/* The producer cursor indexes our RMB.  On SMC-R a peer may
+> +	 * rewind its producer cursor to the confirmed cursor when it
+> +	 * switches links. Such a rewind is not new data: keep the current
+> +	 * cursor and wait for the retransmission to catch up.
+> +	 */
+> +	if (!smc_curs_valid_advance(conn->rmb_desc->len, &prod_old,
+> +				    &rx_ctrl.prod)) {
 
 [Severity: Critical]
-This is a pre-existing issue carried over from smc_cdc_msg_validate(), but
-can this assignment in smc_cdc_protocol_violation() lead to a live smc_link
-being released too early?
+This is a pre-existing issue and was not introduced by this patch, but can
+conn->rmb_desc be NULL here in smc_cdc_msg_recv_action() in
+net/smc/smc_cdc.c?
 
-The link reference and conn_cnt are not moved along with the pointer.
-net/smc/smc_core.c:smc_switch_link_and_count() shows the full accounting:
+On SMC-R, smc_conn_create() makes the connection findable before
+smc_buf_create() assigns the RMB:
 
-	atomic_dec(&conn->lnk->conn_cnt);
-	/* link_hold in smc_conn_create() */
-	smcr_link_put(conn->lnk);
-	conn->lnk = to_lnk;
-	atomic_inc(&conn->lnk->conn_cnt);
-	/* link_put in smc_conn_free() */
-	smcr_link_hold(conn->lnk);
+smc_listen_rdma_init()
+    smc_conn_create()
+        smc_lgr_register_conn()
+            conn->alert_token_local = atomic_inc_return(&nexttoken);
+            <connection is now in lgr->conns_all>
+    smc_buf_create()
+        __smc_buf_create()
+            conn->rmb_desc = buf_desc;
 
-Suppose a connection is assigned to link A, and the peer sends a
-failover_validation CDC for its token on link B with a seqno ahead of
-local_rx_ctrl.seqno:
+smc_cdc_rx_handler() only checks this after the token lookup:
 
-smc_cdc_msg_validate()
-  smc_cdc_protocol_violation(smc, link B)
-    conn->lnk = link B
+	if (!conn || conn->out_of_sync) {
 
-smc_conn_free()
-  smcr_link_put(link B)        <- reference was never taken
+The tokens are sequential. If a peer on an existing link group sends a CDC
+for a predicted token inside that window, would conn->rmb_desc->len be a
+NULL pointer dereference in softirq context?
 
-If link B has no connections, its refcount is 1 and this put drops it to
-zero. __smcr_link_clear() then frees the work request buffers while the QP is
-still active and has receives posted into them.
+The new checks move the dereference earlier in the function without adding a
+guard. Could CDCs be dropped while rmb_desc is NULL?
 
-Link A also keeps a reference that is never dropped.
-
-The new consumer cursor caller passes NULL and is not affected.
-
-> +	spin_unlock_bh(&conn->send_lock);
-> +	sock_hold(&smc->sk); /* sock_put in abort_work */
-> +	if (!queue_work(smc_close_wq, &conn->abort_work))
-> +		sock_put(&smc->sk);
-
-[Severity: Medium]
-Can this queue_work() cause SMC-D teardown to run a second time after the
-link group has already been freed?
-
-Before this patch abort_work was only queued by smc_cdc_msg_validate() on
-SMC-R. smc_cdc_msg_recv_action() also runs from smcd_cdc_rx_tsklet(), so
-abort_work can now be pending on SMC-D connections too, but the SMC-D
-side never cancels it. net/smc/smc_core.c:smc_conn_free() does so only in
-the SMC-R branch:
-
-	if (lgr->is_smcd) {
-		smc_ism_unset_conn(conn);
-		tasklet_kill(&conn->rx_tsklet);
-		...
-	} else {
-		smc_cdc_wait_pend_tx_wr(conn);
-		if (current_work() != &conn->abort_work &&
-		    cancel_work_sync(&conn->abort_work))
-			sock_put(&smc->sk);
-	}
-
-and smc_close_cancel_work() cancels only close_work and tx_work.
-
-If the link group is terminated while abort_work is still pending:
-
-smc_cdc_protocol_violation()
-  queue_work(abort_work)
-
-__smc_lgr_terminate()
-  smc_conn_kill()             <- sets conn->killed, conn->freed stays 0
-  smc_lgr_free()              <- destroys tx_wq, puts the VLAN, drops
-                                 the reference on smcd->dibs->dev
-
-smc_conn_abort_work()
-  smc_conn_kill()             <- runs the SMC-D teardown again
-
-smc_conn_kill() returns early for conn->freed but does not test
-conn->killed. The second pass calls smc_ism_unset_conn(), dereferences
-lgr->smcd->dibs->ops in smc_ism_support_dmb_nocopy() after the link
-group's device reference is gone, and enters smc_close_active_abort()
-again, which can call tcp_abort() a second time.
-
-The connection still holds its link group reference, and
-smcd_unregister_dev() waits for lgr_cnt to reach 0, so an immediate
-use-after-free of the smcd looks unlikely. The teardown is still not
-meant to run twice, and a peer can now help trigger this by sending a bad
-consumer cursor around link group termination.
-
-The later patches in the series don't appear to change this.
-
-Should smc_conn_kill() return early when conn->killed is already set, and
-should abort_work be cancelled for SMC-D as well? Adding
-cancel_work_sync() to the SMC-D branch of smc_conn_free() could deadlock,
-because the worker takes lock_sock() and callers of smc_conn_free() can
-hold it. Would smc_close_cancel_work(), which drops the socket lock
-first, be a better place, with a current_work() test for the case where
-abort_work itself gets there?
+> +		if (conn->lgr->is_smcd ||
+> +		    !smc_curs_valid_advance(conn->rmb_desc->len,
+> +					    &rx_ctrl.prod, &prod_old))
+> +			goto out_abort;
 
 [Severity: High]
-Does this abort path leak the connection's RMB/DMB and send buffer, and
-possibly the link group?
+Does aborting the connection from here leak its buffers, and possibly the
+whole link group?
+
+The leak itself is in existing code in net/smc/smc_core.c, but this patch
+lets a peer trigger it with a single invalid producer cursor. On SMC-D,
+abort_work was not reachable at all before this series.
+
+The path from out_abort is:
+
+smc_cdc_protocol_violation()
+    queue_work(smc_close_wq, &conn->abort_work)
 
 smc_conn_abort_work()
-  smc_conn_kill()
-    smc_lgr_unregister_conn()   <- clears alert_token_local
+    smc_conn_kill()
+        smc_lgr_unregister_conn()
+            <conns_num is decremented, alert_token_local is set to 0>
+        smc_close_active_abort()
 
-When net/smc/smc_core.c:smc_conn_free() runs later, it takes the early exit:
+smc_conn_kill() calls neither smc_buf_unuse() nor
+smc_lgr_schedule_free_work(). That is fine for __smc_lgr_terminate(),
+which tears down the whole link group afterwards, but nothing does that
+when only one connection is aborted.
+
+When smc_conn_free() runs later, smc_conn_lgr_valid() is false because
+alert_token_local has already been cleared, so it takes this exit:
 
 	if (!smc_conn_lgr_valid(conn))
 		/* Connection has already unregistered from
@@ -294,78 +197,101 @@ When net/smc/smc_core.c:smc_conn_free() runs later, it takes the early exit:
 		 */
 		goto lgr_put;
 
-This skips smc_buf_unuse(), so buf_desc->used stays 1 and the buffers can't
-be reused. It also skips the only call to smc_lgr_schedule_free_work(), so a
-link group whose last connection was aborted is not scheduled for freeing.
+This skips both smc_buf_unuse() and smc_lgr_schedule_free_work().
 
-That is harmless when __smc_lgr_terminate() calls smc_conn_kill(), because the
-whole group is going away. Here the link group stays alive.
+Doesn't that leave the RMB and sndbuf slots marked used = 1 for as long
+as the link group exists, with the SMC-R rkey cleanup in smcr_buf_unuse()
+never done? The exception seems to be the SMC-D nocopy sndbuf_desc, which
+smc_conn_kill() detaches.
 
-Before this patch only the SMC-R failover sequence check queued abort_work.
-Now any CDC with an invalid consumer cursor does, on SMC-D as well, so a peer
-could repeat connect plus bad cursor and pin new buffers each time.
+If this was the last connection in the group, free_work is never
+scheduled either. The smc_link_group then stays around with its links or
+ISM device references and all of its buffers. A remote peer could repeat
+this to exhaust memory and RMBs.
+
+Where would you prefer to fix this? Could the abort_work path release the
+buffers and schedule free_work once conns_num drops to zero, or should
+smc_conn_free() stop using alert_token_local to decide whether that
+cleanup is still needed? Either way, the __smc_lgr_terminate() caller of
+smc_conn_kill() must not end up releasing the buffers twice.
 
 [Severity: High]
-Can queueing abort_work from the new SMC-R consumer cursor check deadlock
-with a concurrent close?
+Can this new goto out_abort in smc_cdc_msg_recv_action() deadlock against a
+concurrent close on SMC-R?
 
-The worker needs the socket lock, in net/smc/smc_core.c:smc_conn_abort_work():
+out_abort calls smc_cdc_protocol_violation(), which queues conn->abort_work.
+smc_conn_free() in net/smc/smc_core.c cancels that work synchronously, and
+callers such as __smc_release() and smc_close_passive_work() hold the socket
+lock at that point:
 
-	lock_sock(&smc->sk);
-	smc_conn_kill(conn);
-
-while smc_conn_free() waits for the worker with that lock held by its caller:
-
-	if (current_work() != &conn->abort_work &&
-	    cancel_work_sync(&conn->abort_work))
-		sock_put(&smc->sk);
-
-CPU0                                 CPU1
+closing task                            smc_close_wq worker
 smc_release()
-  lock_sock()
-                                     smc_cdc_msg_recv()
-                                       bh_lock_sock()
-                                       smc_cdc_msg_recv_action()
-                                         queue_work(abort_work)
-                                     smc_conn_abort_work()
-                                       lock_sock()  <- sleeps
+  lock_sock(sk)
   __smc_release()
+                                        smc_conn_abort_work()
+                                          lock_sock(&smc->sk)
+                                          <blocks>
     smc_conn_free()
-      cancel_work_sync()  <- waits for the worker
+      cancel_work_sync(&conn->abort_work)
+      <waits for the worker>
 
-smc_close_passive_work() also calls smc_conn_free() under the socket lock.
+The connection stays in lgr->conns_all until smc_lgr_unregister_conn() runs
+later in smc_conn_free(), so smc_cdc_rx_handler() can still find it.
+smc_cdc_msg_recv() only takes bh_lock_sock(), so a CDC with a bad producer
+cursor can queue the work while the closing task owns the socket.
 
-The current_work() test only covers self-cancellation, and the conn->freed
-test in smc_conn_kill() runs only after the worker has the lock.
+The cancel under the lock was there before, but this patch makes abort_work
+reachable from any ordinary CDC with an invalid producer cursor.
 
-smc_close_cancel_work() drops the socket lock before its synchronous cancels.
-Is something similar needed here, now that a peer can queue abort_work with
-any bad consumer cursor?
+Could the socket lock be dropped around the cancel, as
+smc_close_cancel_work() does for close_work and tx_work, or could the
+synchronous cancel be avoided?
 
-> +}
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+the abort teardown used by this new rejection path leak the smc_sock
+reference reserved for passive closing?
 
-[ ... ]
+smc_close_active_abort() in net/smc/smc_close.c does this for SMC_ACTIVE,
+SMC_APPCLOSEWAIT1 and SMC_APPCLOSEWAIT2:
 
->  static void smc_cdc_msg_recv_action(struct smc_sock *smc,
->  				    struct smc_cdc_msg *cdc)
->  {
+		sk->sk_state = SMC_PEERABORTWAIT;
+		smc_close_cancel_work(smc);
+		if (sk->sk_state != SMC_PEERABORTWAIT)
+			break;
+		sk->sk_state = SMC_CLOSED;
+		sock_put(sk); /* (postponed) passive closing */
 
-[ ... ]
+smc_close_cancel_work() temporarily drops the socket lock. If smc_release()
+takes the lock in that window, smc_close_active() makes this transition
+without a sock_put():
 
-> +	/* Decode into a temporary message and validate the consumer cursor
-> +	 * before committing anything to the connection.
-> +	 */
-> +	rx_ctrl = conn->local_rx_ctrl;
-> +	smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
-> +	smc_curs_copy(&rx_ctrl.cons, &cons_old, conn);
-> +	smc_cdc_msg_to_host(&rx_ctrl, cdc, conn);
+	case SMC_PEERABORTWAIT:
+		sk->sk_state = SMC_CLOSED;
+		break;
 
-[Severity: Low]
-On SMC-R, does the validation below ever see most backward consumer cursors?
+smc_close_active_abort() then sees the changed state and breaks out before
+its own sock_put(). Is there any other path that drops the reference taken in
+smc_connect() with this line?
 
-rx_ctrl.cons is preloaded with cons_old, and
-net/smc/smc_cdc.h:smc_cdc_cursor_to_host() returns without writing when the
-received cursor is behind it:
+	sock_hold(&smc->sk); /* sock put in passive closing */
+
+The SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2 and SMC_PEERFINCLOSEWAIT branch
+looks like it leaks the same reference when close_work makes the transition
+through smc_close_passive_abort_received().
+
+> +		smc_curs_copy(&rx_ctrl.prod, &prod_old, conn);
+> +	}
+
+[Severity: Medium]
+Does this check see the raw SMC-R producer cursor? The commit message says:
+
+    Ignore an SMC-R producer rewind within one RMB, but reject other
+    backward or out-of-range producer cursors
+
+smc_cdc_msg_recv_action() preloads rx_ctrl.prod with prod_old, and SMC-R then
+decodes through smcr_cdc_msg_to_host()->smc_cdc_cursor_to_host() in
+net/smc/smc_cdc.h, which still filters backward values:
 
 	if ((old.wrap > temp.wrap) && temp.wrap)
 		return;
@@ -373,435 +299,184 @@ received cursor is behind it:
 	    (old.count > temp.count))
 		return;
 
-smc_curs_valid_advance() then compares cons_old with itself and accepts the
-message, and the rest of the CDC is committed. The backward value never takes
-effect, so the accounting is not corrupted.
+In those cases rx_ctrl.prod stays equal to prod_old, so the new check
+compares prod_old with itself and passes.
 
-On SMC-D, smcd_cdc_msg_to_host() copies the cursor unfiltered and the same
-violation aborts the connection. An SMC-R step back to wrap 0 is also copied
-through and aborts.
+For example, with prod_old.wrap = 5, a peer cursor of wrap = 2 and
+count = 0xffffffff is ignored rather than rejected. The seqno, the flags and
+the consumer cursor from the same CDC are then processed as usual. The same
+violation with wrap = 0 is stored by the helper and aborts the connection.
 
-The commit message describes a backward cursor as a violation that tears the
-connection down. Should the SMC-R decoder pass these cursors through, or
-should the message describe the difference?
+The new rewind branch therefore appears to run only when the peer's wrap is 0
+or across the 0xffff to 0 rollover, which is narrower than the comment
+suggests.
+
+Should the raw decoded SMC-R cursor be validated here, or should the commit
+message and the code comment be corrected?
+
+> +	if (!smc_curs_valid_advance(conn->rmb_desc->len,
+> +				    &conn->local_tx_ctrl.cons, &rx_ctrl.prod))
+> +		goto out_abort;
+
+[Severity: High]
+Can this check in smc_cdc_msg_recv_action() read a torn consumer cursor and
+abort a healthy connection?
+
+It passes the live &conn->local_tx_ctrl.cons, and smc_curs_valid_advance() in
+net/smc/smc_cdc.h reads old->wrap and old->count with separate plain loads.
+
+smc_rx_update_consumer() in net/smc/smc_rx.c can update the same cursor at
+the same time from recvmsg() or from a splice release:
+
+	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+
+That writer owns the socket through lock_sock(), while smc_cdc_msg_recv()
+only takes bh_lock_sock() and does not check for a user owner, so the two can
+run in parallel.
+
+For an RMB of size S, suppose cons moves from (W, S-10) to (W+1, 5) while a
+valid CDC carries prod = (W+1, 100). Both the old and the new cons value pass
+the check, but the mixed values do not:
+
+    (W, 5):       wrap_delta is 1, and 100 <= 5 is false
+    (W+1, S-10):  wrap_delta is 0, and S-10 <= 100 is false
+
+Would it be better to take a snapshot with smc_curs_copy() into a local union
+smc_host_cursor first, as this function already does for prod_old, cons_old
+and tx_prod_max?
+
+[Severity: High]
+This accounting issue is pre-existing and was not introduced by this patch,
+but can the new check now turn it into a connection abort?
+
+When splice() reads data that wraps the RMB, smc_rx_recvmsg() in
+net/smc/smc_rx.c calls smc_rx_splice() twice. If the first chunk of n bytes
+enters the pipe and the second call fails, for example with -EAGAIN because
+the pipe is full, this path is taken:
+
+				if (rc < 0) {
+					if (!read_done)
+						read_done = -EFAULT;
+					goto out;
+				}
+
+That skips the only decrement in the function:
+
+			atomic_sub(copylen, &conn->bytes_to_rcv);
+
+smc_rx_pipe_buf_release() still advances local_tx_ctrl.cons by n when the
+pipe is drained, so bytes_to_rcv is left n too high.
+
+Later reads can then return n stale bytes beyond the producer cursor and
+leave cons at prod + n. Wouldn't the next CDC that advances prod by less than
+n fail this check and reset the connection?
+
+Could the first chunk be deducted from bytes_to_rcv before leaving the loop?
 
 > +
-> +	/* The consumer cursor indexes the peer's RMB. peer_rmbe_size is
-> +	 * zero until the handshake has saved the peer information.
-> +	 */
-> +	if (conn->peer_rmbe_size) {
-> +		smc_curs_copy(&prod_max, &conn->tx_prod_max, conn);
-> +		if (!smc_curs_valid_advance(conn->peer_rmbe_size, &cons_old,
-> +					    &rx_ctrl.cons) ||
-> +		    !smc_curs_valid_advance(conn->peer_rmbe_size,
-> +					    &rx_ctrl.cons, &prod_max))
-> +			goto out_abort;
+>  	/* The consumer cursor indexes the peer's RMB. peer_rmbe_size is
+>  	 * zero until the handshake has saved the peer information.
+>  	 */
+> @@ -519,8 +536,8 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+>  			smc_cdc_handle_urg_data_arrival(smc, &diff_prod);
 
 [Severity: Medium]
-Could a stale, reordered SMC-R CDC reach this goto and abort a healthy
-connection?
-
-net/smc/smc_cdc.c:smc_cdc_rx_handler() tests conn->out_of_sync and the
-sequence number before smc_cdc_msg_recv() takes bh_lock_sock(), and neither
-is rechecked under the lock. Receive tasklets are per IB device, so CDCs from
-an old and a new link can be processed in parallel around a failover:
-
-CPU0 (old link)                      CPU1 (new link)
-seqno 10 passes smc_cdc_before()
-                                     bh_lock_sock()
-                                     applies seqno 11, cons wrap 0 -> 1
-                                     bh_unlock_sock()
-bh_lock_sock()
-applies seqno 10, cons wrap 0
-
-smc_cdc_cursor_to_host() copies a lower wrap when it is 0, so
-smc_curs_valid_advance() sees a wrap delta of 0xffff and returns false. In
-other wrap positions the decoder drops the stale cursor.
-
-For the same reason, a receiver already past the out_of_sync test can still
-apply its message after a violation has been declared.
-
-Would rechecking both conditions after bh_lock_sock() close this?
-
-> +		diff_cons = smc_curs_diff(conn->peer_rmbe_size, &cons_old,
-> +					  &rx_ctrl.cons);
-> +	}
-> +
-> +	smc_curs_copy(&conn->local_rx_ctrl.prod, &rx_ctrl.prod, conn);
-> +	if (conn->peer_rmbe_size)
-> +		smc_curs_copy(&conn->local_rx_ctrl.cons, &rx_ctrl.cons, conn);
-
-[Severity: Medium]
-What happens if conn->peer_rmbe_size changes from zero to non-zero between
-the check above and this one?
-
-The handshake stores it from process context without a lock shared with the
-receive path, for example in net/smc/af_smc.c:smcd_conn_save_peer_info():
-
-	smc->conn.peer_rmbe_size = bufsize - sizeof(struct smcd_cdc_msg);
-
-On the SMC-D client, smc_connect_ism() calls smc_buf_create() before the peer
-information is saved, so the receive tasklet can already be running:
-
-tasklet                              connect path
-reads 0, skips validation
-                                     stores peer_rmbe_size
-reads non-zero, commits raw cons
-
-local_rx_ctrl.cons would then hold an unvalidated peer cursor, possibly with
-count >= size. diff_cons stays 0 for that message, and the next CDC would
-normally fail validation and abort the connection.
-
-Could the size be read once with READ_ONCE() into a local variable and used
-for both decisions?
-
-[ ... ]
-
->  	if (diff_cons) {
-
-[ ... ]
-
-> +		if (conn->sndbuf_desc) {
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can conn->sndbuf_desc point to
-a freed descriptor here on SMC-R? The new catch-up block adds more
-dereferences of it.
-
-net/smc/smc_core.c:smc_conn_free() releases the buffers before it unregisters
-the connection:
-
-	if (!list_empty(&lgr->list))
-		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
-	smc_lgr_unregister_conn(conn);
-
-For a vmalloc-backed send buffer with is_reg_err set, smcr_buf_unuse() calls
-smc_buf_free() but leaves conn->sndbuf_desc unchanged. smcr_link_reg_buf()
-can set is_reg_err on an established connection's buffer when registration on
-a newly added link fails.
-
-smc_buf_unuse() then releases the RMB, which can wait for the peer's response
-in smc_llc_do_delete_rkey(). A CDC received during that time still finds the
-connection, because smc_cdc_rx_handler() checks out_of_sync but not freed or
-killed. The non-NULL check passes on the stale pointer and sndbuf_desc->len
-is read from freed memory.
-
-conn->rmb_desc has the same lifetime problem. Before this patch the same path
-already read sndbuf_desc->len through smc_tx_prepared_sends().
-
-> +			union smc_host_cursor prod_now;
-> +
-> +			smc_curs_copy(&prod_now, &conn->local_tx_ctrl.prod, conn);
-> +			if (smc_curs_valid_advance(conn->peer_rmbe_size,
-> +						   &prod_now, &rx_ctrl.cons) &&
-> +			    smc_curs_diff(conn->peer_rmbe_size, &prod_now,
-> +					  &rx_ctrl.cons)) {
-> +				spin_lock_bh(&conn->send_lock);
-
-[ ... ]
-
-> +					/* A late completion can leave a fin cursor
-> +					 * ahead of its data cursor. Do not move it
-> +					 * backward or credit the same bytes twice.
-> +					 */
-> +					can_catch_up =
-> +						smc_curs_valid_advance(conn->sndbuf_desc->len,
-> +								       &fin, &sent) &&
-> +						smc_curs_valid_advance(conn->peer_rmbe_size,
-> +								       &local_fin, &prod_now);
-
-[Severity: High]
-When can_catch_up is false here, is part of the peer's acknowledgment lost
-for good?
-
-smc_switch_cursor() rewinds tx_curs_sent and local_tx_ctrl.prod. A late
-successful completion from the old link then runs smc_cdc_tx_handler(), which
-at this commit stores its cursor unconditionally:
-
-	smc_curs_copy(&conn->tx_curs_fin, &cdcpend->cursor, conn);
-
-With fin ahead of sent, a CDC with cons ahead of prod takes the !caught_up
-fallback. smc_atomic_add_bounded() clamps peer_rmbe_space to peer_rmbe_size
-while prod is still behind cons, so the credit for cons - prod is discarded.
-
-After the retransmission the send window stays short by that amount and may
-stay at 0, where smc_tx_sndbuf_nonempty() stops sending. urg_tx_pend would
-also not be cleared, since that needs peer_rmbe_space == peer_rmbe_size.
-
-This looks resolved later in the series by "net/smc: bound the link failover
-cursor advance", which makes smc_cdc_tx_handler() ignore completions that are
-past tx_curs_sent or local_tx_ctrl.prod. Should that guard come before or
-with this patch?
-
-[ ... ]
-
-> +							smc_curs_add(conn->sndbuf_desc->len,
-> +								     &sent, catch_up);
-> +							smc_curs_copy(&conn->tx_curs_sent,
-> +								      &sent, conn);
-> +							smc_curs_copy(&conn->tx_curs_fin,
-> +								      &sent, conn);
-
-[Severity: High]
-Can a completion that arrives after this catch-up move the fin cursors
-backward, so that the same bytes are credited to sndbuf_space twice?
-
-At this commit net/smc/smc_cdc.c:smc_cdc_tx_handler() applies the pending
-snapshot without a direction check:
-
-	atomic_add(diff, &cdcpend->conn->sndbuf_space);
-	...
-	smc_curs_copy(&conn->tx_curs_fin, &cdcpend->cursor, conn);
-	smc_curs_copy(&conn->local_tx_ctrl_fin, &cdcpend->p_cursor,
-		      conn);
-
-A possible sequence:
-
-1. smc_switch_cursor() posts the validation CDC with rewound cursors S0/P0.
-2. A peer CDC with cons = P0 + k triggers the catch-up, which credits k.
-3. The validation completion writes S0/P0 back into the fin cursors.
-4. The next completion credits k again.
-
-If S0 + k wrapped, smc_curs_diff() in step 3 returns 2 * size - k.
-
-An over-credited sndbuf_space would let smc_tx_sendmsg() overwrite unsent
-data in the send ring.
-
-This also looks resolved later in the series by "net/smc: bound the link
-failover cursor advance", which adds smc_curs_valid_advance() checks under
-send_lock and a bounded credit to smc_cdc_tx_handler(). Could that part be
-ordered before the catch-up?
-
-[ ... ]
-
-> +							caught_up = true;
-> +							smc_tx_sndbuf_nonfull(smc);
-
-[Severity: Medium]
-Does this path also need smc_close_wake_tx_prepared()?
-
-The catch-up can empty the send queue by moving tx_curs_sent up to
-tx_curs_prep. A task in net/smc/smc_close.c:smc_close_stream_wait() sleeps on
-that condition:
-
-	rc = sk_wait_event(sk, &timeout,
-			   !smc_tx_prepared_sends(&smc->conn) ||
-
-smc_tx_sndbuf_nonfull() does nothing unless SOCK_NOSPACE is set. When tx_work
-runs later, smc_tx_sndbuf_nonempty() exits before its close wakeup:
-
-	/* No data in the send queue */
-	if (unlikely(smc_tx_prepared_sends(conn) <= 0))
-		goto out;
-
-If a failover rewinds the cursors during close() or shutdown(), and the peer
-then acknowledges everything queued before tx_work retransmits, the closing
-task would sleep until its timeout or an unrelated wakeup. The timeout is
-sk_lingertime with SO_LINGER, otherwise SMC_MAX_STREAM_WAIT_TIMEOUT.
-
-[ ... ]
-
-> +		if (!caught_up) {
-
-[Severity: High]
-If this fallback opens the window while prod is still behind a wrapped
-consumer cursor, can the next RDMA write run past the end of the peer's RMBE?
-
-At this commit net/smc/smc_tx.c:smc_tx_rdma_writes() treats any wrap mismatch
-as prod being ahead of cons:
-
-	if (prod.wrap == cons.wrap) {
-		...
-	} else {
-		...
-		dst_len = len;
-	}
-
-With a 64K RMBE, prod = (0, 60K), cons = (1, 10K) and 64K queued, this writes
-64K at offset 60K. That could cause a remote access error that takes the new
-link down, or a write into a neighbouring RMBE if the peer packs several into
-one RMB.
-
-The same state is possible if a sender runs before the catch-up.
-
-This looks resolved later in the series by "net/smc: keep RDMA writes inside
-the send buffer and peer RMBE", which always limits dst_len to
-peer_rmbe_size - prod.count. Should that patch come first?
-
-> +			/* peer_rmbe_space is decreased during data transfer
-> +			 * with RDMA write
-> +			 */
-> +			smp_mb__before_atomic();
-> +			smc_atomic_add_bounded(&conn->peer_rmbe_space,
-> +					       diff_cons,
-> +					       conn->peer_rmbe_size);
-
-[Severity: High]
-Can diff_cons be counted twice here if a link failover runs after the new
-consumer cursor has been committed?
-
-The cursor commit, the first comparison with prod and this credit all happen
-without send_lock. net/smc/smc_core.c:smc_switch_cursor() holds only
-send_lock when it recomputes the window from the committed cursor:
-
-	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
-
-For example, with peer_rmbe_size = 1000, cons_old = 50, prod = 300 and
-local_tx_ctrl_fin = 200:
-
-CPU0 (receive)                       CPU1 (smc_switch_conns)
-commits cons = 100, diff_cons = 50
-prod is ahead of cons, so the
-send_lock block is skipped
-                                     rewinds prod to 200
-                                     space = 1000 - (200 - 100) = 900
-adds 50, space = 950
-
-Only 900 bytes are free, and the clamp doesn't catch it because 950 is in
-range. The sender could then overwrite data the peer has not read yet, or
-have the connection aborted once prod is more than one RMB ahead of cons.
-
-The race is older than this patch, but the commit message describes avoiding
-over-crediting after a failover. Should the commit, the comparison and the
-credit be done under a single send_lock hold?
-
-> +			smp_mb__after_atomic();
-> +		}
-
-[ ... ]
-
->  	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
-> -				  &conn->local_rx_ctrl.prod);
-> +				  &rx_ctrl.prod);
+This is a pre-existing issue and was not introduced by this patch, but does
+smc_cdc_handle_urg_data_arrival() in net/smc/smc_cdc.c need a DMA sync before
+it reads the urgent byte?
+
+	if (conn->urg_curs.count)
+		conn->urg_rx_byte = *(base + conn->urg_curs.count - 1);
+	else
+		conn->urg_rx_byte = *(base + conn->rmb_desc->len - 1);
+
+On SMC-R the RMB is a streaming DMA_FROM_DEVICE mapping. The only caller of
+smc_rmb_sync_sg_for_cpu() is smc_rx_recvmsg(), which runs after this byte has
+already been cached.
+
+When the mapping needs syncing, as with swiotlb or non-coherent DMA, can
+recv(MSG_OOB) return a stale byte from conn->urg_rx_byte?
+
+The patch bounds the index of this read but doesn't add the sync. Would
+calling smc_rmb_sync_sg_for_cpu(conn) before the dereference fix it?
+
+>  		/* bytes_to_rcv is decreased in smc_recvmsg */
+>  		smp_mb__before_atomic();
+> -		atomic_add(diff_prod, &conn->bytes_to_rcv);
+> -		/* guarantee 0 <= bytes_to_rcv <= rmb_desc->len */
+> +		smc_atomic_add_bounded(&conn->bytes_to_rcv, diff_prod,
+> +				       conn->rmb_desc->len);
 
 [Severity: Critical]
-This is a pre-existing issue, but can conn->rmb_desc still be NULL here for
-an early SMC-R CDC?
+This is a pre-existing issue and was not introduced by this patch, but can
+recv() still read past the RMB even with bytes_to_rcv bounded here?
 
-smc_conn_create()
-  smc_lgr_register_conn()
-    smc_lgr_add_alert_token()     <- connection can now be looked up
+smc_rx_data_available() in net/smc/smc_rx.h returns a signed difference, and
+callers treat any non-zero value as data available:
 
-smc_buf_create()
-  __smc_buf_create()
-    conn->rmb_desc = buf_desc;    <- only set here
+	return atomic_read(&conn->bytes_to_rcv) - peeked;
 
-Between those two steps, smc_cdc_rx_handler() rejects only a missing
-connection, out_of_sync and an old seqno, and a new connection passes all
-three. peer_rmbe_size is 0, so the new consumer check is skipped as intended,
-and conn->rmb_desc->len is then read through a NULL pointer in softirq
-context.
+Consider two threads on one socket:
 
-Alert tokens come from atomic_inc_return(&nexttoken), so a peer with an
-established link in the same link group could predict the next one and send
-CDCs for it during the buffer allocation.
+thread A                                thread B
+recv(MSG_PEEK | MSG_WAITALL)
+  peeked_bytes = N
+  smc_rx_wait()
+    <socket lock dropped>
+                                        recv()
+                                          consumes the N bytes
+                                          bytes_to_rcv = 0
+  smc_rx_data_available() returns -N
 
-The next patch in the series adds an earlier unguarded conn->rmb_desc->len
-read for the producer check. Could CDCs be dropped while rmb_desc is NULL, or
-until the handshake completes?
+smc_rx_recvmsg() in net/smc/smc_rx.c then does:
 
-[ ... ]
+		copylen = min_t(size_t, read_remaining, readable);
 
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 696cc11f2303b..6dcd40364cf00 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
+The negative readable value becomes a huge size_t, so copylen is the
+remaining user buffer length. The first chunk is limited by the RMB length,
+but the second one is not:
 
-[ ... ]
+			chunk_len = copylen - chunk_len; /* remainder */
 
-> @@ -97,6 +98,32 @@ static inline void smc_curs_add(int size, union smc_host_cursor *curs,
->  	}
->  }
->  
-> +/* smc_curs_add() for a value that may exceed size */
-> +static inline void smc_curs_advance(unsigned int size,
-> +				    union smc_host_cursor *curs, u32 value)
+With a user buffer larger than the RMB, does memcpy_to_msg() then copy
+adjacent kernel memory to user space?
 
-[Severity: Low]
-This isn't a bug, but smc_curs_advance() and smc_curs_signed_diff() in
-net/smc/smc_cdc.h have no callers at this commit, and the linux/math64.h
-include is only needed for the former.
-
-Their users, smc_switch_cursor() and smc_write_space(), arrive later in the
-series with "net/smc: bound the link failover cursor advance". Would it be
-cleaner to add the helpers there?
-
-[ ... ]
-
-> +/* Return true if @new is in [@old, @old + size]. The wrap delta is
-> + * evaluated modulo 2^16, so the 0xffff -> 0x0000 rollover is handled.
-> + */
-> +static inline bool smc_curs_valid_advance(unsigned int size,
-> +					  const union smc_host_cursor *old,
-> +					  const union smc_host_cursor *new)
+Could the available length be clamped at zero, and peeked_bytes revalidated
+after sleeping?
 
 [Severity: High]
-The receive side now orders wraps modulo 2^16, but does the failover path
-still get the 0xffff to 0x0000 rollover wrong at this commit?
+This is a pre-existing issue and was not introduced by this patch, but is DMA
+syncing disabled for the data counted here when the SMC-R buffer was reused
+from the link group pool?
 
-net/smc/smc_core.c:smc_switch_cursor() still uses smc_curs_comp():
+__smc_buf_create() in net/smc/smc_core.c clears the flag on reuse:
 
-	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+		buf_desc = smc_buf_get_slot(lock, buf_list);
+		if (buf_desc) {
+			buf_desc->is_dma_need_sync = 0;
 
-which compares the wraps as plain integers:
+The buffer is still mapped, so smcr_buf_map_link() returns early:
 
-	if (old->wrap > new->wrap ||
-	    (old->wrap == new->wrap && old->count > new->count))
+	if (buf_desc->is_map_ib[lnk->link_idx])
+		return 0;
 
-With cons = (0xffff, 4095) and local_tx_ctrl_fin = (0, 0), cons is treated as
-ahead of fin and every send cursor is advanced, which skips data that should
-be retransmitted. In the opposite case a needed catch-up is missed and
-smc_write_space() can compute a negative window.
+and never reaches the only assignment that sets the flag:
 
-This looks resolved later in the series by "net/smc: bound the link failover
-cursor advance", which switches to smc_curs_signed_diff() and clamps the
-window. Should this patch mention that dependency, given the stable tag?
+	buf_desc->is_dma_need_sync |=
+		smc_ib_is_sg_need_sync(lnk, buf_desc) << lnk->link_idx;
 
-[ ... ]
+After that, smc_rmb_sync_sg_for_cpu() and smc_sndbuf_sync_sg_for_device()
+return without syncing for that buffer.
 
-> diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
-> index 386d172c57528..5db15ae92d8ce 100644
-> --- a/net/smc/smc_tx.c
-> +++ b/net/smc/smc_tx.c
-> @@ -233,6 +233,13 @@ int smc_tx_sendmsg(struct smc_sock *smc, struct msghdr *msg, size_t len)
->  		/* initialize variables for 1st iteration of subsequent loop */
->  		/* could be just 1 byte, even after smc_tx_wait above */
->  		writespace = atomic_read(&conn->sndbuf_space);
-> +		/* sndbuf_space can be out of range after a failover or with
-> +		 * SMC-D DMB merge. Bound writespace, which sizes the copy; a
-> +		 * negative value would become huge in the size_t min_t()
-> +		 * below.
-> +		 */
-> +		if (writespace < 0 || writespace > conn->sndbuf_desc->len)
-> +			writespace = conn->sndbuf_desc->len;
+On swiotlb or non-coherent DMA, can recv() and splice() then return stale RMB
+contents, and can the RNIC transmit stale send buffer contents?
 
-[Severity: Medium]
-Should a negative or over-range sndbuf_space be treated as an entirely free
-ring here?
+Should the flag be preserved on reuse, or recomputed for links that are
+already mapped?
 
-A negative count means no space is available, and an over-range count only
-shows that the accounting is wrong. In both cases writespace becomes the full
-buffer length, so memcpy_from_msg() could overwrite bytes between tx_curs_fin
-and tx_curs_prep that have not been sent or completed.
-
-The wait earlier in the loop doesn't catch negative values, since it only
-tests for zero:
-
-	if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
-
-smc_atomic_add_bounded() in this same patch does the opposite and clamps
-negative values to 0.
-
-At this commit an over-range value looks reachable through the unbounded
-atomic_add() in smc_cdc_tx_handler(), when a stale completion follows a
-wrapped catch-up. No writer producing a negative value was found, and later
-patches in the series bound the other writers, so the trigger at the end of
-the series is unproven.
-
-Would it be safer to wait when the value is not positive, or to derive the
-free space from the cursors?
-
-[ ... ]
+>  		smp_mb__after_atomic();
+>  		smc->sk.sk_data_ready(&smc->sk);
+>  	} else {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224070622.31858-6-mjambigi%40linux.ibm.com
