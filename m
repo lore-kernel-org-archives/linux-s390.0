@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442439;
-	b=WS2e951gZIo6xcEW0yQXkvsqtiAbi1/7KK08koISg3nMcpqorPAGZ3Ky5xVmSFiZPNGO
-	 C8Wj/hSlR/pbqRhvzY1Dg5GhAV+cpnDZkG46QqKo4WSjNoim3TFWyqCrlr61BUtv+4cqB
-	 G9WCuz9qkJTpB3JW9FbSAaqFb7taKANAMpteBJcQQkxdpcbqlo3dJTISH5PN5pdXbhc5x
-	 1Z1HCVHJ/XPUPiCe5kwFhg30SqARJzvhC5xHDqIeXYwgwRdjXuAV4b/r/z5SiT7zrmLaQ
-	 QlXkAlPdHETY/tTOt6ZDouhwh9hFYIrbi6RLf5/R2TiWebuVIA09louUiLV6gZEPMDg==
+	t=1798446992;
+	b=lNk+hQj/OLGhCoMhYRld4ocKBFnFhuBKQJbZcQF4rsV493SieBvXEI1p5Wj6Xi9cBq8h
+	 5SR4GJML/nNFVOGeC7VJyEbS54PFluMKz7ptwXD/BYSxQ/y2ODVattmiET3OjLPZoHgeH
+	 4HFaKPyYDmzFA85etPiDJDl9ThcD/zw7tWS8L/QtoDaA6A3+Wwnmb+rfwG54iCsBMLEkX
+	 dC4EzFE66Z6w/1uYYXud5KdxtnB0XXoAe3LLyc0Sps95OM1xrQiODYJ99jUGkT30uIFY6
+	 LeOy4YyTcCmE8JV/W+ZhyNX2xNXnq34ajeP3BoABDjjV59v3CEEGKeRt8F2x/4tK9FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442439;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=UJ0GUiUJ+VD4s8MRQ2ZqNAjORM57sj818FUjnySPRjI=;
-	b=UY6U+jmvIFHAyEgyMJ6CxPL5lYn0NKRb5Uk9YVkHoODcEe5E6J4o//TXrUG9lW6rFlaz
-	 qt8eYTiTjrrxp86RY2p849KqyWHFh6nBvRxFvToltNXR4oVIeUvKX7/IAIqSYixC+o62Q
-	 3g69pGHyfUjkv4apfDiLZ467Bigm4qMrmqG4UGUb9zjyl4DVhXccmL17t9T8kQDJ3Y8DP
-	 zUgQifKCjIaXQYe0A1eo0QQ9J05T7lqbj9YyjiTAHTqbx7rRI03PYIIspal4vXbq4NiWG
-	 KXSBL6cwX68BZ9Ethi74iDCRwrfCEFm7ipHdCHlUF933Xg/pwxykyXgRiiZf8+kzZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446992;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pqYDJFK6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=;
+	b=ZkN1BwhZh+IjaT30Zxti+2st2AI6QkUKrg+9JqsDUNaPCQFRvXGxBz/cHljJvGSPO5hC
+	 WIVyiO5XaVa/KZz0PRSqjOMvTs/EkOMjHIGiYdOOk9Xmu5u3xTEX25c3H7hXd8GIBt/I3
+	 LpYV2DJ182vzJw6hci9FmokNFiNBcbPHKA8E3Os5j7hmBKqCgEtiVN+lfV+Q2npZLumDs
+	 wWcm98+mP1GV59K/VX/calyX/IQWwk3kAY/SuwxKXD4kA/N70Jwtl/ueqTJy+81pFNlXl
+	 tCP25rZw1gvcJg97i054dw8FM1AJKY+urvcMnRYk+OWR+ZdQvwzQpdmb76lWLaWHv/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti73lL2m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD06F606A682;
-	Mon, 28 Dec 2026 07:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C59606A683;
+	Mon, 28 Dec 2026 08:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C59606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti73lL2m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B3B1F000DB;
-	Mon, 28 Dec 2026 07:20:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442439;
-	bh=UJ0GUiUJ+VD4s8MRQ2ZqNAjORM57sj818FUjnySPRjI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ti73lL2mu+JLBCM03sD5NpfuaXfEbSSdmSqlgDSXD9AfPphSLGqsJOjPxB3G5T+ax
-	 kfP9TZ/YxTfIDT90mEBB/r5KRMKxZmnjvz1HEErMhou9aYdmdNDvfGXbezlUCeCYpj
-	 CLZ20+5qhuwko0k4ZCiaNiRuOMZ2j4axvodyJSb9tjM/D/Rd+b1ZraZg9rsq/TV6/K
-	 2kT3mRQ7gF6Xe0Nt6AAF9SZdQXfULhbDCTC3MZ+IIlpwxi/tJSTw7eGLv9813yXfRG
-	 mMqBN3UtxkXkZ+ZPMaRqMR97he14BdqN0+m/Yeruq0e38phM4283P0Xgb8isgDNUQO
-	 MTPlhE6SgCxlg==
-Subject: Re: [PATCH net 4/4] net/smc: bound the link failover cursor advance
-From: netdev-bot+sashiko@kernel.org
-To: mjambigi@linux.ibm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
- dust.li@linux.alibaba.com, sidraya@linux.ibm.com, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 07:20:38 +0000
-Message-ID: <179844243828.179043.9584104407648618937@kernel.org>
-In-Reply-To: <20261224070622.31858-10-mjambigi@linux.ibm.com>
-References: <20261224070622.31858-10-mjambigi@linux.ibm.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80FUB351607;
+	Mon, 28 Dec 2026 08:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pqYDJF
+	K6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=; b=QWdPsrs5H/WdnAhCT72v9C
+	9Leh/g3d2eMJ+CcP2nwv6X9dSySw1ANpyGLnvS0u3Bg1aPTJJ3B2r+r89/Q0ICz+
+	GLaF5rvJ648hVnSHcRjQw0I/qfh2/vmmJsGV0DSpjfFo7QMBdLecD6iNrNODCmAt
+	XmJXIT1Df41E9Wp91GiAWqOR0qydMZ0z2uusfg6sSl3g30eursytQGRk27nL0aPc
+	SKHqihMTbq/JOb30QZ+BZjZKazqw1/XScECAoA+b3LNTMFcIkiRlbSCtETU2tEkA
+	4lM25nMdv6dFKsQEmPeGFVxCYi9t1ReGeV1qssQTa6v+bES2qcWHWXz+mBwtP9Xw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57unvfq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:53 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oFPi400939;
+	Mon, 28 Dec 2026 08:35:52 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w3xnk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8ZoWt26804772
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 28 Dec 2026 08:35:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AD71D5805B;
+	Mon, 28 Dec 2026 08:35:50 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B2A6058059;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Received: from [9.68.17.252] (unknown [9.68.17.252])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Message-ID: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
+Date: Mon, 28 Dec 2026 09:35:42 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -65,447 +85,159 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 (2) · Medium: 1 (2) · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] smc_cdc_tx_handler() now drops valid send completions when more
-  than one peer RMBE of data is awaiting completion processing.
-- [High] smc_cdc_tx_handler() still accepts a late completion from the
-  old link once the same bytes have been retransmitted on the new link.
-- [Medium] net/smc: unlocked prod pre-check in smc_cdc_msg_recv_action()
-  races failover
-- [Low] The commit message states that SMC-R link failover was not
-  exercised, although the patch rewrites smc_switch_cursor(), which runs…
-- [Low] The hunk in smc_cdc_msg_recv_action() only re-indents the line
-  `cons_diff = smc_curs_diff(...)`.
-- [Low] tx_cdc_seq_fin is documented as the sequence number of the last
-  completed transmit, but smc_cdc_tx_handler() now updates it only when…
-- [Low] The comment in smc_cdc_msg_recv_action() that says "A late
-  completion can leave a fin cursor ahead of its data cursor" is stale…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the link
-  switch and the CDC receive path update peer_rmbe_space without a…
-- [High] This problem wasn't introduced by this patch, but
-  smc_switch_conns() can operate on a connection that smc_conn_free()…
-- [Medium] This problem wasn't introduced by this patch, but
-  smc_curs_comp(), which the commit message says misorders cursors…
-- [Medium] This problem wasn't introduced by this patch, but completion
-  of a failover validation message can set tx_cdc_seq_fin to a sequence…
-
---
-
-net/smc: bound the link failover cursor advance
-
-This commit reworks smc_switch_cursor() to use a signed wrap-safe cursor
-distance, capped by tx_curs_prep, when catching up after a link switch. It
-bounds the sndbuf_space credit and computes peer_rmbe_space with the same
-distance. It also takes send_lock in smc_cdc_tx_handler() and validates the
-completion cursors before moving the fin cursors.
-
-> Link failover can rewind the send cursors while completions from the old
-> link are still arriving. smc_switch_cursor() compares the peer consumer
-> cursor with local_tx_ctrl_fin using smc_curs_comp(), which misorders
-> them across the wrap rollover, and advances the send cursors by a
-> peer-supplied distance.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should smc_curs_comp() in
-net/smc/smc_cdc.h be fixed as well? It is left unchanged and still has a
-caller in net/smc/smc_rx.c:smc_rx_update_consumer():
-
-	diff = smc_curs_comp(conn->rmb_desc->len, &cons,
-			     &conn->urg_curs);
-
-Take an urgent byte right at the 0xffff -> 0x0000 wrap rollover of the RMB:
-
-	cons     = {wrap 0xffff, count size - 1}
-	urg_curs = {wrap 0,      count 0}
-
-The correct distance is 1, but smc_curs_comp() sees old->wrap > new->wrap
-and returns -(2 * size - 1).
-
-smc_rx_update_consumer() expects diff == 1 to skip the urgent byte. Here it
-would take the diff < -1 branch and set SMC_URG_READ without skipping.
-
-Can the urgent byte then be delivered in the normal stream?
-
-[ ... ]
-
-> W=1. Runtime testing covered SMC-D and SMC-R network transfers, SMC-D
-> loopback, and SMC-R loopback, all with zero retransmits. SMC-D DMB
-> no-copy and SMC-R link failover were not exercised.
-
-[Severity: Low]
-This isn't a bug, but could SMC-R link failover be exercised before this goes
-to stable?
-
-smc_switch_cursor() in net/smc/smc_core.c is only called from
-smc_switch_conns(), so the listed runtime tests do not reach the rewritten
-function. They also do not cover late completions from the old link.
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 71a9555b040e9..1aaa9dbdecb7c 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -36,13 +36,24 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
->  	sndbuf_desc = conn->sndbuf_desc;
->  	smc = container_of(conn, struct smc_sock, conn);
->  	bh_lock_sock(&smc->sk);
-> -	if (!wc_status && sndbuf_desc) {
-> +	spin_lock_bh(&conn->send_lock);
-> +	if (!wc_status && sndbuf_desc &&
-> +	    smc_curs_valid_advance(sndbuf_desc->len, &conn->tx_curs_fin,
-> +				   &cdcpend->cursor) &&
-> +	    smc_curs_valid_advance(sndbuf_desc->len, &cdcpend->cursor,
-> +				   &conn->tx_curs_sent) &&
-
-[Severity: High]
-Can smc_cdc_tx_handler() in net/smc/smc_cdc.c still accept a late completion
-from the old link once the same bytes have been resent on the new link?
-
-The new checks compare cursor positions only. The link argument is never
-compared with conn->lnk.
-
-smc_llc_delete_asym_link() switches first and drains afterwards, so
-successful old-link completions after the switch are expected:
-
-	lnk_new = smc_switch_conns(lgr, lnk_asym, false);
-	smc_wr_tx_wait_no_pending_sends(lnk_asym);
-
-smc_llc_process_srv_delete_link() uses the same order.
-
-Consider this sequence:
-
-  - WR1 is posted on link A for sndbuf range [0,N), so tx_curs_fin = 0 and
-    tx_curs_sent = N
-  - smc_switch_cursor() rewinds tx_curs_sent and prod to the fin cursors,
-    and conn->lnk becomes link B
-  - tx_work reposts [0,N) on link B as WR2, and smc_tx_rdma_writes() moves
-    tx_curs_sent back to N at post time
-  - WR1 completes, and all four checks pass because
-    fin <= cursor <= sent holds again
-  - tx_curs_fin moves to N and N bytes are credited to sndbuf_space while
-    WR2 is still outstanding
-
-If the send buffer was full, can smc_tx_sendmsg() now copy new data over
-[0,N) before link B has read it, so that wrong bytes land in the peer RMBE?
-
-The same path can also lower tx_cdc_seq_fin. An old CDC whose cursor equals
-tx_curs_fin passes as a zero-length advance, and the assignment from
-cdcpend->ctrl_seq has no ordering check.
-
-Would comparing link with conn->lnk under send_lock, or a per-switch
-generation in the pending record, close this?
-
-> +	    smc_curs_valid_advance(conn->peer_rmbe_size,
-> +				   &conn->local_tx_ctrl_fin,
-> +				   &cdcpend->p_cursor) &&
-> +	    smc_curs_valid_advance(conn->peer_rmbe_size, &cdcpend->p_cursor,
-> +				   &conn->local_tx_ctrl.prod)) {
-
-[Severity: High]
-Can these two p_cursor checks in net/smc/smc_cdc.c:smc_cdc_tx_handler()
-reject valid completions during ordinary traffic, with no failover involved?
-
-smc_curs_valid_advance() returns false for any wrap delta above 1, so both
-checks limit the distance to one peer_rmbe_size. The unconfirmed distance is
-really bounded by sndbuf_desc->len, which can be larger than peer_rmbe_size.
-
-smc_tx_rdma_writes() applies the one-RMBE limit per call only:
-
-	len = min_t(size_t, len, conn->peer_rmbe_size);
-
-smc_cdc_msg_recv_action() reopens peer_rmbe_space from the peer's consumer
-updates without waiting for send completions. prod can therefore move several
-RMBEs past local_tx_ctrl_fin if send CQE processing lags.
-
-For example, with a send buffer of four times peer_rmbe_size and
-local_tx_ctrl_fin = {wrap 0, count 0}:
-
-	CDC 1 p_cursor = {1, 0}
-	CDC 2 p_cursor = {2, 0}
-	CDC 3 p_cursor = {3, 0}, prod = {3, 0}
-
-	completion 1: p_cursor -> prod has wrap delta 2, rejected
-	completion 2: fin -> p_cursor has wrap delta 2, rejected
-	completion 3: fin -> p_cursor has wrap delta 3, rejected
-
-local_tx_ctrl_fin stays at {0, 0} and later p_cursor values are only further
-away, so all later completions are rejected too.
-
-Once smc_tx_sendmsg() has used up sndbuf_space, does the sender then block
-forever in smc_tx_wait(), or keep getting -EAGAIN if non-blocking?
-
-A send buffer of twice peer_rmbe_size is also enough, for example with
-p_cursor at 0.5, 1.5 and 2 times peer_rmbe_size.
-
-Could the p_cursor checks use a signed wrap-safe ordering test, or a bound
-derived from the send buffer size?
-
->  		diff = smc_curs_diff(sndbuf_desc->len,
->  				     &cdcpend->conn->tx_curs_fin,
->  				     &cdcpend->cursor);
-
-[ ... ]
-
-> @@ -50,6 +61,7 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
->  			      conn);
->  		conn->tx_cdc_seq_fin = cdcpend->ctrl_seq;
-
-[Severity: Low]
-This isn't a functional problem, but do the comments on tx_cdc_seq_fin need
-an update?
-
-smc_cdc_tx_handler() in net/smc/smc_cdc.c now sets the field only when all
-four cursor checks pass. A successful completion with rejected cursors leaves
-it at an older value.
-
-struct smc_connection in net/smc/smc.h still says:
-
-	u16			tx_cdc_seq_fin;	/* sequence # - tx completed */
-
-and smcr_cdc_msg_send_validation() says:
-
-	peer->seqno = htons(conn->tx_cdc_seq_fin); /* seqno last compl. tx */
-
-[Severity: Medium]
-This is a pre-existing issue, but can completion of a failover validation
-message set tx_cdc_seq_fin to a sequence number the peer never received?
-
-In net/smc/smc_cdc.c, smc_cdc_add_pending_send() records the newest sequence
-number for every message type:
-
-	pend->ctrl_seq = conn->tx_cdc_seq;
-
-while smcr_cdc_msg_send_validation() transmits tx_cdc_seq_fin.
-
-Consider this sequence:
-
-  - an ordinary CDC with sequence number N completes with an error on the old
-    link, so the peer has only seen N-1
-  - the validation message is sent on the new link with ctrl_seq = N in its
-    pending record
-  - it completes, equal cursor positions pass the checks, and tx_cdc_seq_fin
-    becomes N
-  - the connection stays idle, so no newer CDC reaches the peer
-  - another link switch happens and the validation message advertises N
-
-The peer then computes (N-1) - N < 0 in smc_cdc_msg_validate():
-
-	diff = conn->local_rx_ctrl.seqno - recv_seq;
-	if (diff < 0) /* diff larger than 0x7fff */
-		smc_cdc_protocol_violation(smc, link);
-
-Would this abort an otherwise healthy connection?
-
->  	}
-> +	spin_unlock_bh(&conn->send_lock);
->  
->  	if (atomic_dec_and_test(&conn->cdc_pend_tx_wr)) {
->  		/* If user owns the sock_lock, mark the connection need sending.
-> @@ -438,7 +450,7 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
->  						smc_curs_valid_advance(conn->peer_rmbe_size,
->  								       &local_fin, &prod_now);
-
-[Severity: Low]
-This isn't a bug, but is the comment just above this check in
-net/smc/smc_cdc.c:smc_cdc_msg_recv_action() stale after this patch?
-
-	/* A late completion can leave a fin cursor
-	 * ahead of its data cursor. Do not move it
-	 * backward or credit the same bytes twice.
-	 */
-
-smc_cdc_tx_handler() now rejects a completion whose cursor is past
-tx_curs_sent or whose p_cursor is past local_tx_ctrl.prod, so a late
-completion can no longer create that state.
-
-Could the comment say that the check is defensive, or name another path that
-can still get there?
-
->  					if (can_catch_up) {
-> -							cons_diff = smc_curs_diff(conn->peer_rmbe_size,
-> +						cons_diff = smc_curs_diff(conn->peer_rmbe_size,
->  									 &prod_now,
->  									 &rx_ctrl.cons);
-
-[Severity: Low]
-This isn't a bug, but this hunk in net/smc/smc_cdc.c:smc_cdc_msg_recv_action()
-only re-indents the cons_diff assignment, and the commit message doesn't
-mention it.
-
-The line was added earlier in this series by "net/smc: validate the peer
-consumer cursor in CDC messages". Could the whitespace fix be folded into
-that patch?
-
->  						catch_up = min(cons_diff,
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index 5463da416dca7..c65a3633214df 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -1041,47 +1041,61 @@ static int smc_write_space(struct smc_connection *conn)
-
-[ ... ]
-
->  static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
->  			     struct smc_wr_buf *wr_buf)
->  {
->  	struct smc_connection *conn = &smc->conn;
-> -	union smc_host_cursor cons, fin;
-> +	union smc_host_cursor cons, fin, prep, prod, sent;
-> +	s64 diff;
->  	int rc = 0;
-> -	int diff;
-
-[Severity: High]
-This is a pre-existing issue, but can smc_switch_cursor() be reached for a
-connection that smc_conn_free() has already torn down?
-
-The caller, net/smc/smc_core.c:smc_switch_conns(), drops conns_lock and may
-then sleep waiting for a slot while holding only a socket reference:
-
-	rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
-	if (!rc) {
-		/* avoid race with smcr_tx_sndbuf_nonempty() */
-		spin_lock_bh(&conn->send_lock);
-		smc_switch_link_and_count(conn, to_lnk);
-
-After the wait, smc_cdc_get_free_slot() checks conn->killed but not
-conn->freed.
-
-llc_conf_mutex normally blocks smc_conn_free() here, but that step is skipped
-once the link group is off its list:
-
-	if (!list_empty(&lgr->list))
-		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
-	smc_lgr_unregister_conn(conn);
-
-A possible sequence:
-
-  - smc_switch_conns() picks the connection, drops conns_lock and waits for
-    a slot
-  - smc_lgr_terminate_sched() takes the link group off its list, before
-    terminate_work has set conn->killed
-  - the socket is closed, and smc_conn_free() sets conn->freed and calls
-    smcr_link_put(conn->lnk) without clearing conn->lnk
-  - a slot becomes free, and smc_switch_link_and_count() puts the old link a
-    second time and takes a reference and a conn_cnt on the new link
-
-A later smc_conn_free() returns early because conn->freed is set, so nobody
-drops the new link's reference.
-
-Can this underflow the old link's refcount, and leave device removal waiting
-in smc_smcr_terminate_all() for the new link?
-
-Would rechecking conn->freed or the registration state after the slot is
-obtained, serialized against smc_conn_free(), close the window?
-
-[ ... ]
-
-> +	if (diff <= 0) {
-> +		/* set prod cursor to old state, enforce tx_rdma_writes() */
-> +		smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-> +		smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
->  	}
->  	/* recalculate, value is used by tx_rdma_writes() */
->  	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
-
-[Severity: Medium]
-Can this rewind be missed by the catch-up logic in
-net/smc/smc_cdc.c:smc_cdc_msg_recv_action()?
-
-smc_switch_conns() calls smc_switch_cursor() under conn->send_lock only.
-The receive path holds the socket spinlock, stores local_rx_ctrl.cons,
-and then reads local_tx_ctrl.prod without send_lock to decide whether a
-catch-up is needed:
-
-	smc_curs_copy(&prod_now, &conn->local_tx_ctrl.prod, conn);
-	if (smc_curs_valid_advance(conn->peer_rmbe_size,
-				   &prod_now, &rx_ctrl.cons) &&
-
-prod is read again under send_lock only if this unlocked check passes,
-so a wrong "no catch-up needed" result is never corrected.
-
-With peer_rmbe_size = 16384, cons = 0, local_tx_ctrl_fin = 2000,
-prod = 8000 and an incoming CDC that moves cons to 6000:
-
-CPU1 smc_switch_cursor(), send_lock held
-	reads the old cons = 0, so diff = -2000
-
-CPU0 smc_cdc_msg_recv_action()
-	stores local_rx_ctrl.cons = 6000
-	reads prod = 8000, which is ahead of cons, so it skips the
-	catch-up block and caught_up stays false
-
-CPU1 smc_switch_cursor()
-	takes the diff <= 0 branch and rewinds prod to 2000 and
-	tx_curs_sent to tx_curs_fin
-	sets peer_rmbe_space to 16384, as used is clamped to 0
-
-CPU0 smc_cdc_msg_recv_action()
-	adds diff_cons = 6000 to peer_rmbe_space
-
-Neither side has now moved tx_curs_sent, tx_curs_fin, prod and
-local_tx_ctrl_fin up to cons = 6000. Doesn't the next
-smc_tx_rdma_writes() then resend bytes the peer has already consumed,
-which is the case the catch-up code is meant to prevent?
-
-The late credit is also wrong. If new data is sent after CPU1 drops
-send_lock but before CPU0 adds diff_cons, peer_rmbe_space can end up
-larger than the real free space in the peer RMBE.
-
-The unlocked check itself is not touched by this patch, but the patch
-relies on send_lock to serialize against the link switch. Could
-smc_cdc_msg_recv_action() take send_lock before it reads prod, instead
-of only after the check passes? Or would you rather have the cons
-update, the catch-up decision and the peer_rmbe_space credit all in one
-send_lock section?
-
-[Severity: High]
-This is a pre-existing issue, but can this atomic_set() in
-net/smc/smc_core.c:smc_switch_cursor() race with the credit added in
-net/smc/smc_cdc.c:smc_cdc_msg_recv_action()?
-
-The switch runs under conn->send_lock only. The receive path holds the socket
-spinlock and takes send_lock only inside the conditional catch-up block. This
-patch serializes the completion handler with the switch, but not the receive
-path.
-
-With peer_rmbe_size = 64K, cons = 0, prod = local_tx_ctrl_fin = 60K and
-peer_rmbe_space = 4K:
-
-CPU0 smc_cdc_msg_recv_action()
-	stores local_rx_ctrl.cons = 20K, diff_cons = 20K
-
-CPU1 smc_switch_cursor()
-	smc_write_space() returns 64K - (60K - 20K) = 24K
-	atomic_set(peer_rmbe_space, 24K)
-
-CPU0 smc_cdc_msg_recv_action()
-	prod is ahead of cons, so the catch-up block is skipped
-	smc_atomic_add_bounded(peer_rmbe_space, 20K) gives 44K
-
-Only 24K is free in the peer RMBE at that point, and the clamp to
-peer_rmbe_size doesn't catch it. Can smc_tx_rdma_writes() then overwrite 20K
-of data the peer hasn't read yet?
-
-In the opposite order, CPU1 reads the old cons in smc_write_space(), CPU0
-stores the new cons and adds diff_cons, and the atomic_set() overwrites that
-add. If the result is 0 and the peer has already drained everything, can
-transmission stall because no further consumer update arrives?
-
-Could the cons update, the choice between catch-up and credit, and the
-peer_rmbe_space update share one send_lock section?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224070622.31858-6-mjambigi%40linux.ibm.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Language: en-US
+From: Mete Durlu <meted@linux.ibm.com>
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: uaX4UmR7It0Gm7m-Wsoz5AsaAZhwoU13
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX5Ai010lYKKlW
+ jiiXrl7jRst9P0OVj7/wzbabrQGxE1fw0rD4zKpYMAyu+LLchq3VY7h+p0Gbg8GLy6jWIh5TUz0
+ cAgWvJNFkRcKBt/mluG981plSJSuMSk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfXw2z8qydk3m/K
+ boLpIlC0kNROf7Kk9rrYwWPkVHlR7bP/xezBg6KP8vKIFcRxJoiXHGC2A2fgygiSKrX1ytumFRh
+ UUyjH/tXRPpq6ZX16FKZMv7n1wUqRO7pp6g0TTxf3+LUTNjjNtqXdPS7n+Gxdz7vYhISimlj2Jj
+ 2k9f3pr5MyWHGDF1Rp/u1QV5gmjd1YFMGg9vcstsbL9MNkVyVza5w/dUZqtBzaGdrjrcDhRpFzf
+ RewmT3yXjWuZ70unLcYdRpaDLPtDVnjcpf7xU1fdWqeBKCqq9J3MZeU5mQLBhI+mkV2Mb1odN1H
+ cspEXlF25iwQde2cz5b1ChUN0+McelZp4weRixyP6+eHopw6xW3UuH4srxgc63Um1i30u0pw206
+ zBwKEWDYJiB8kvUol3faF43A3fIUSf9kDvKLN79IWV92/7AwLuyebBYx8X03BFd71QIj+JkGZKu
+ pHswPVpGUAnIkj5RcLQ==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b321f69 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=i5b0B0EseE9bn2p6R5MA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: RN5UhHyUvkFF8CmgXhuFp26KODkXoaL7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
+
+On 15/12/2026 03:24, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+^
+Stray new line here and you remove it with patch 3.
+
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
+I agree with Shrikanth here, maybe it is better to keep it as
+a loop.
+
+Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
+tag, but it is not possible to directly pick it and have a compiling
+tree as patch 2 depends on patch 1. Just a thought for backports and
+such.
+
+Thanks!
+-Mete
