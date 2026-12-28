@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497788;
-	b=hoJUVYpYLkA84nxGS/0zO79Yy9k25hF/86+0IGr6kZ5i+HYRkfxwBEf36J7T0tVfl82k
-	 r3MJFgewhMya79m1bgLejPeo9HzS5FMirS/PSAAEh8PIluGQz4YU7cxZJ9J3outlpZtOs
-	 Uj2F1uEyiPCy0fqrshhsWrUY2fMkk0AdeN/aPSwAFBV09Yj6iqHBbfjHhqKr8dXEw4U3U
-	 jc9hXv5MVnVAa/tUnHx4acsj+0pUbQbTXySxKogtTUyP+W74q0rn+udbFRXLZaNx95E0y
-	 L+urqaHYoJkzQxsrSbXGRKS4cf5qjHQsMfCv8CKVmikbREN2R9zTGOdIUuRwmN9FzcA==
+	t=1798497800;
+	b=bwH6zCUS+rreStQWN5nHSh0kYOe+aTpuSDu/M6WTj9l0JZl23FZqPiNRRPXDCC5fJN/G
+	 mJBitMBshddyNjTYn79+kYkn2sUewFekIZteaB/uCk+AXI6V7mvfo3ze6NZg5ak95xNYm
+	 25D8uqRD3C2jc04vsw2fHP470Y5yM89sl8pE9ZOnYi+PcSZD14l9cvSRdbuxpKbQ0kZY8
+	 Loq0NZGH3BMGsvVRzQusbKUDSGr93/k2ahg+RX091vUo9VKi6XzAYnVbNapgK6zaoxxoH
+	 U79G3ISTGq1yHw55AF2nietnMUBv/Z37ykTNKDnCFamyjbUZLgXDsyKfuBJiGJBx9Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497800;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BAda1oImM5sXM3LSTFBdXEucPu7/9Iau+M3Thnpfsaw=;
-	b=V+82wmyW48SSfu6YEuPuRYCItryRkfzG8udILprQYRLpvq2FSlk9dWWfwzj7sn6Gp5Yz
-	 gNq12rWLpqVJ2pu5JhAQP5RN1l+3B4ttF93ReChqjlfpnvb8V5UUZTDkZSWlMY/Ma3d2l
-	 JU++pLVjmOEAIcu/RgMWwOxI231HcT4F9CQCo9QYZ16QoBvGD1dzUuaMSiWoMwRApD4Ml
-	 Urt5ZPm6/90Yw+ayCjHaocohH2sZs7nDmaoMgi4l1St7I7nzx4KdOgtq/32BZNQF/8jnm
-	 SK/FEslHZYR/OAbNq/+2O8tl5LbXNkHEQhaH3U14eYvB7KAGipRREvcko7GoNnGSPHQ==
+	bh=0WQXIbeHCXkV8y0eVRS48+jK0hmMIVshz3uSMPwm7+E=;
+	b=J2oTXJUM8qo5jIAsGjXkLMG2iWOzOwVM+PLjAvofi1cryn9tUhGpclNvToQZ1IVJ4BUA
+	 gfURyWClLQxUJsha8Cfv4bFUJN0kobccjr49imaDmmVCq3u/SFr0CQxp/p1zyZx1cz2Pc
+	 m3tmL5WarKqoSCA0sQc+fjVXPZ/WGDgr9Rinn7ZlB4ESawHqC6Qgp60CtGqeuTtPl44Yh
+	 EwjypyRDApTIGPxRcChw+PIXf8Qfo0r6vxxtGx3ycR+LXEonp/WyvG04ToqvGPQRUWhZx
+	 Th64xg8maxB05mch9lviCHCMgabq1zRi15G17G9CwJfu0YzjRs4Et3aCZlip8YqhGZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHQxXITz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LElava8B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B64606A31F;
-	Mon, 28 Dec 2026 22:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A18606A686
+	for <linux-s390@vger.kernel.org>; Mon, 28 Dec 2026 22:43:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHQxXITz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0A41F000DC;
-	Mon, 28 Dec 2026 22:43:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LElava8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32B61F000D9;
+	Mon, 28 Dec 2026 22:43:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798497788;
-	bh=BAda1oImM5sXM3LSTFBdXEucPu7/9Iau+M3Thnpfsaw=;
+	s=k20260515; t=1798497800;
+	bh=0WQXIbeHCXkV8y0eVRS48+jK0hmMIVshz3uSMPwm7+E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BHQxXITzDsBV3YvRo1nCnFxkm5abori9ltrd2Jw1/iFjm0xJTxCr8cFaomEm24J6A
-	 ah1hCJy7mhZ/prT5byLgCvPxzM1oVku0jZmX9I27ovG7ly9cNcmHL9GvpMj4j2hzth
-	 zUY8onSY2PA66qPm065rZkw0ks/qXjZe7GPhKQpQgoVB3thbL0HqRIRMVwLHATGYOw
-	 ljUo8aPXfsofoTQyTum8dEAzOEAIlvuW7EpEp4SIlGURV8puZAJsfiO6cEL3C7NJ4h
-	 hbELe4QN0ZBLYKC0I4UNmvIlf4D8A5faBA/yZTRf6hjIAK6q1qtOZb54yoL0pTipi7
-	 7X1nZ3YoZt7Kg==
-Message-ID: <sashiko-outbox-290952@kernel.org>
+	b=LElava8BqHgBDv1CmD+3neIAIzu5TeoRlI9rMcEWulF2yjp3AqWE910kq93qNIt31
+	 uCPb9QhsNDWss3V5ycuIzXwYN4mJxoJFRmYOnRJxEHiFfodfo9pdORmAGXIGge++II
+	 o71coZoNyFm2k/vxF3FvDzNHOKwskyV+XJwBVSL5zRxL9mjTFU3jUGgIodfAl6zkds
+	 4cddCEVNVdJZJiHQBsVdDBA9T9pGSsM53APqeln4dI+xzsrW6INrK5Rj/988r2cVj7
+	 AAM+qjOtOzfLNTXqRstbRw9ca3cPLUUp0ZDqJAn6cmDPyYg+4VJo3VKaS4J5ULqLkc
+	 qmL0iivEL5TwQ==
+Message-ID: <sashiko-outbox-290954@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 35/40] lib/crypto: powerpc/aes-ctr: Migrate optimized
- code into library
+Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
+ lib/crypto/
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
-Cc: "Ard Biesheuvel" <ardb@kernel.org>, "Jason A . Donenfeld" <Jason@zx2c4.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, linux-s390@vger.kernel.org,
- =?utf-8?b?QnJlbm8gTGVpdMOjbw==?= <leitao@debian.org>, "Nayna Jain" <nayna@linux.ibm.com>, "Paulo
- Flabiano Smorigo" <pfsmorigo@gmail.com>, "Harald Freudenberger" <freude@linux.ibm.com>, "Holger
- Dengler" <dengler@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+To: "Eric Biggers" <ebiggers@kernel.org>
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261228222145.1157409-36-ebiggers@kernel.org>
+In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
- <20261228222145.1157409-36-ebiggers@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -67,78 +62,47 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:43:07 +0000
+Date: Mon, 28 Dec 2026 22:43:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: aes: unconditional CONFIG_PPC priority shadows PPC4xx
-  and NX offloads
---
+Sashiko has finished reviewing this 40-patch series:
 
-commit d103db0f0b325d2784b119d2bd09031f350e9c4a
-Author: Eric Biggers <ebiggers@kernel.org>
+- Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
+- Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
+  potential issue (1 Low)
+- Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
+  potential issue (1 Low)
+- Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
+  1 potential issue (1 Medium)
+- Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
+  1 potential issue (1 Medium)
+- Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
+  1 potential issue (1 Medium)
+- Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
+  1 potential issue (1 Medium)
+- Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
+  1 potential issue (1 Medium)
+- Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
+  1 potential issue (1 Low)
+- Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
+  potential issue (1 Medium)
+- Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
+  potential issues (1 High, 2 Medium)
+- Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
+  potential issue (1 Medium)
+- Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
+  1 potential issue (1 Medium)
 
-lib/crypto: powerpc/aes-ctr: Migrate optimized code into library
-
-This commit replaces the PowerPC SPE and POWER8 VMX AES-CTR skcipher
-drivers with implementations of the AES-CTR library hooks and raises the
-priority of ctr-aes-lib and ccm-aes-lib on PowerPC.
-
-> diff --git a/crypto/aes.c b/crypto/aes.c
-> index a26deaf15a661..e7f84c0fe2f8f 100644
-> --- a/crypto/aes.c
-> +++ b/crypto/aes.c
-> @@ -699,6 +699,7 @@ static struct skcipher_alg skcipher_algs[] =3D {
->  		.base.cra_driver_name =3D "ctr-aes-lib",
->  		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM) ||
->  				      IS_ENABLED(CONFIG_ARM64) ||
-> +				      IS_ENABLED(CONFIG_PPC) ||
->  				      IS_ENABLED(CONFIG_RISCV) ||
->  				      IS_ENABLED(CONFIG_S390) ||
->  				      IS_ENABLED(CONFIG_SPARC) ||
-> @@ -1261,14 +1262,7 @@ static struct aead_alg aead_algs[] =3D {
->  		.chunksize =3D AES_BLOCK_SIZE,
->  	},
->  #endif /* CONFIG_CRYPTO_GCM */
-> -	/*
-> -	 * Don't register library-based "ccm(aes)" on architectures where it
-> -	 * might block a "better" implementation from being instantiated via the
-> -	 * "ccm" template.  These exclusions are temporary and will go away as
-> -	 * the arch-optimized AES code is migrated into the library.
-> -	 */
-> -#if IS_ENABLED(CONFIG_CRYPTO_CCM) && \
-> -	!IS_ENABLED(CONFIG_PPC)
-> +#if IS_ENABLED(CONFIG_CRYPTO_CCM)
->  	{
->  		.base.cra_name =3D "ccm(aes)",
->  		.base.cra_driver_name =3D "ccm-aes-lib",
-> @@ -1278,6 +1272,7 @@ static struct aead_alg aead_algs[] =3D {
->  		 */
->  		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM) ||
->  				      IS_ENABLED(CONFIG_ARM64) ||
-> +				      IS_ENABLED(CONFIG_PPC) ||
->  				      IS_ENABLED(CONFIG_RISCV) ||
->  				      IS_ENABLED(CONFIG_S390) ||
->  				      IS_ENABLED(CONFIG_SPARC) ||
-
-[Severity: Medium]
-Can setting cra_priority to 500 for ctr-aes-lib and 410 for ccm-aes-lib
-on all CONFIG_PPC builds shadow hardware crypto offload drivers with
-generic software AES?
-
-CONFIG_CRYPTO_LIB_AES_ARCH is only enabled for PPC && (SPE || (PPC64 &&
-VSX)), so platforms like AMCC PPC4xx use generic C AES.  On POWER7 and
-POWER7+ systems lacking PPC_FEATURE2_VEC_CRYPTO, have_vec_crypto stays
-false and aes_ctr_arch() likewise falls back to generic C AES.
-
-Because ctr-aes-lib (500) and ccm-aes-lib (410) register above priority
-300, Crypto API lookups for ctr(aes), ccm(aes), and templates such as
-rfc3686(ctr(aes)) will silently select generic software AES over
-priority-300 hardware drivers like crypto4xx and NX.
-
-Setting the higher priority only when arch-accelerated AES is available
-at runtime would avoid demoting those hardware offloads.
+Detailed reviews have been sent as separate replies to patches 1, 8, 9,
+13, 15, 16, 21-26, 33-35, and 40.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228222145.1157=
-409-1-ebiggers@kernel.org?part=3D35
+409-1-ebiggers@kernel.org
