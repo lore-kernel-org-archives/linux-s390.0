@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446992;
-	b=lNk+hQj/OLGhCoMhYRld4ocKBFnFhuBKQJbZcQF4rsV493SieBvXEI1p5Wj6Xi9cBq8h
-	 5SR4GJML/nNFVOGeC7VJyEbS54PFluMKz7ptwXD/BYSxQ/y2ODVattmiET3OjLPZoHgeH
-	 4HFaKPyYDmzFA85etPiDJDl9ThcD/zw7tWS8L/QtoDaA6A3+Wwnmb+rfwG54iCsBMLEkX
-	 dC4EzFE66Z6w/1uYYXud5KdxtnB0XXoAe3LLyc0Sps95OM1xrQiODYJ99jUGkT30uIFY6
-	 LeOy4YyTcCmE8JV/W+ZhyNX2xNXnq34ajeP3BoABDjjV59v3CEEGKeRt8F2x/4tK9FQ==
+	t=1798447473;
+	b=a4mk9GWU7uOAAMDJavzZC1iM3tSiCNWQwSoB4Mru9RnYmYgoPCqZtRPjZIpZn3n/ww2K
+	 SflIYXB57iAbVPXdfBp8jz7xPVMPxW9y23apBRp7yAiQ4YMlcUr0Qgu7/Vip7b3QDRJzE
+	 rX6akdIOxatBW76cfPxH6Ls0TXIc0CF9QUs2PQd6ilwq6XcbehVJVi0RO0X4vZMSnxdPv
+	 kWasuhvvCkiDkCldT4hhY8RHDhiMQStgqzwf6sCbAOHALxCHcQC4bHuPXUuxx+j4ysf65
+	 ivGAgir4MLezBg5y/itn+46Dn7qDiNE+e0rBnKKzrZoMIwkd+ZfA0LyfQfS1MGPujUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447473;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pqYDJFK6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=;
-	b=ZkN1BwhZh+IjaT30Zxti+2st2AI6QkUKrg+9JqsDUNaPCQFRvXGxBz/cHljJvGSPO5hC
-	 WIVyiO5XaVa/KZz0PRSqjOMvTs/EkOMjHIGiYdOOk9Xmu5u3xTEX25c3H7hXd8GIBt/I3
-	 LpYV2DJ182vzJw6hci9FmokNFiNBcbPHKA8E3Os5j7hmBKqCgEtiVN+lfV+Q2npZLumDs
-	 wWcm98+mP1GV59K/VX/calyX/IQWwk3kAY/SuwxKXD4kA/N70Jwtl/ueqTJy+81pFNlXl
-	 tCP25rZw1gvcJg97i054dw8FM1AJKY+urvcMnRYk+OWR+ZdQvwzQpdmb76lWLaWHv/A==
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S3HDb0fZaZN26uIneRJkRKYkklE7Y4C2WR9hKXPC928=;
+	b=SZLFdplEWA5uZur8jZia98IjC4DK5JzEi9a8VuFa8NEZQ1XvTEFXg3DsYRbh+qlYPscY
+	 1uPadE+FiqM/e+zzA+9bNs30vchAIXh0GH8c8DBRe4NBVchijc898RT9y5gEBckJLdM1d
+	 UURtGT2fDUlQhaJKgwSrr0ZCB2JUg9Hb8Zp9QpZx270aUggZo3fXO255GoELemOXR9IQX
+	 sC653n8JOhZxYGZ4SfokCjXx7+hCMLLaG8slQfoUQ7xQqC9T/2iL5WQScFdzypYohvHnG
+	 ARmUnz4P/0vdp/dClZU1SK53GOa7MoKF+C3qKJW98zrUjjv4d7GXSflLfN1SEvxmUJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZLEX8bZx;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C59606A683;
-	Mon, 28 Dec 2026 08:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C59606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5CB606A31F;
+	Mon, 28 Dec 2026 08:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5CB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80FUB351607;
-	Mon, 28 Dec 2026 08:35:53 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZLEX8bZx
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80udV2928972;
+	Mon, 28 Dec 2026 08:43:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=pqYDJF
-	K6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=; b=QWdPsrs5H/WdnAhCT72v9C
-	9Leh/g3d2eMJ+CcP2nwv6X9dSySw1ANpyGLnvS0u3Bg1aPTJJ3B2r+r89/Q0ICz+
-	GLaF5rvJ648hVnSHcRjQw0I/qfh2/vmmJsGV0DSpjfFo7QMBdLecD6iNrNODCmAt
-	XmJXIT1Df41E9Wp91GiAWqOR0qydMZ0z2uusfg6sSl3g30eursytQGRk27nL0aPc
-	SKHqihMTbq/JOb30QZ+BZjZKazqw1/XScECAoA+b3LNTMFcIkiRlbSCtETU2tEkA
-	4lM25nMdv6dFKsQEmPeGFVxCYi9t1ReGeV1qssQTa6v+bES2qcWHWXz+mBwtP9Xw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=S3HDb0
+	fZaZN26uIneRJkRKYkklE7Y4C2WR9hKXPC928=; b=ZLEX8bZxIlQTYpqMaTpEw0
+	2SVKtrIDhXf4elDAIqpiSY6Sv8Qe7YK746NPc+SJwvNEd+QDS9R4kW24t4mgEnJO
+	6qSv/U1K1EbzUdknV5f6oDBg24mTP11vDxJCm8b00S6yDOJWaDTjKfDbF6ZW6bUQ
+	iOg3O8SpT0EyGal5kk90UkDtPj7Kn/94uJ/NYUlawEC1FJ/quudCKXpdd/RjCSh8
+	o2rB5m+runxcmmZMZQ2Qte+wsb2Pm1EN3k582zaT9RcbYSNnJlKgSFFbqTLQhVza
+	oxwbKjRynWn286dB5kSuhWn8+xi2IpziF01BD9G+9H5fd9dfd/wqniP8MIFOzSxA
 	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57unvfq-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58qwyee-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:35:53 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oFPi400939;
-	Mon, 28 Dec 2026 08:35:52 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w3xnk-1
+	Mon, 28 Dec 2026 08:43:53 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7na6W2633615;
+	Mon, 28 Dec 2026 08:43:52 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtrwjkupg-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:35:52 +0000 (GMT)
+	Mon, 28 Dec 2026 08:43:52 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8ZoWt26804772
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8hoJA22741714
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 08:35:51 GMT
+	Mon, 28 Dec 2026 08:43:51 GMT
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AD71D5805B;
-	Mon, 28 Dec 2026 08:35:50 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id A3B4C58058;
+	Mon, 28 Dec 2026 08:43:50 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B2A6058059;
-	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D6A7158059;
+	Mon, 28 Dec 2026 08:43:43 +0000 (GMT)
 Received: from [9.68.17.252] (unknown [9.68.17.252])
 	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
-Message-ID: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
-Date: Mon, 28 Dec 2026 09:35:42 +0100
+	Mon, 28 Dec 2026 08:43:43 +0000 (GMT)
+Message-ID: <bda48e65-3293-4b55-81ce-08b925e124d9@linux.ibm.com>
+Date: Mon, 28 Dec 2026 09:43:42 +0100
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,7 +87,8 @@ List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+Subject: Re: [PATCH v2 2/6] sched: restore preferred CPUs when hotplug removes
+ the last one
 To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
         Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
         Juri Lelli <juri.lelli@redhat.com>,
@@ -117,127 +119,85 @@ Cc: Yury Norov <yury.norov@gmail.com>,
         linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
         linux-s390@vger.kernel.org, sashiko-bot@kernel.org
 References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-2-ynorov@nvidia.com>
+ <20261215022449.1757605-3-ynorov@nvidia.com>
 Content-Language: en-US
 From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+In-Reply-To: <20261215022449.1757605-3-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: uaX4UmR7It0Gm7m-Wsoz5AsaAZhwoU13
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX5Ai010lYKKlW
- jiiXrl7jRst9P0OVj7/wzbabrQGxE1fw0rD4zKpYMAyu+LLchq3VY7h+p0Gbg8GLy6jWIh5TUz0
- cAgWvJNFkRcKBt/mluG981plSJSuMSk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfXw2z8qydk3m/K
- boLpIlC0kNROf7Kk9rrYwWPkVHlR7bP/xezBg6KP8vKIFcRxJoiXHGC2A2fgygiSKrX1ytumFRh
- UUyjH/tXRPpq6ZX16FKZMv7n1wUqRO7pp6g0TTxf3+LUTNjjNtqXdPS7n+Gxdz7vYhISimlj2Jj
- 2k9f3pr5MyWHGDF1Rp/u1QV5gmjd1YFMGg9vcstsbL9MNkVyVza5w/dUZqtBzaGdrjrcDhRpFzf
- RewmT3yXjWuZ70unLcYdRpaDLPtDVnjcpf7xU1fdWqeBKCqq9J3MZeU5mQLBhI+mkV2Mb1odN1H
- cspEXlF25iwQde2cz5b1ChUN0+McelZp4weRixyP6+eHopw6xW3UuH4srxgc63Um1i30u0pw206
- zBwKEWDYJiB8kvUol3faF43A3fIUSf9kDvKLN79IWV92/7AwLuyebBYx8X03BFd71QIj+JkGZKu
- pHswPVpGUAnIkj5RcLQ==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b321f69 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX7QANZCvJSM1e
+ 3YdKBBtvkyCruR1Dcq2N5ZuyUiMWQRhTzg/AlmtJ5KUpwKetA9qyEui7m9Ps07epc/CVyNql+p+
+ P1sNeEpL67u5NKUGg3JGEsrUW6MvYliLGiOQOn7Om9yaEAwPKUXHYa8V61A55CFbSjfdbCG28ll
+ VGWu0zp/gay4viHwqJWI7GeuS7GUIjTyRPzamScUxgWM1ouyOPj2saZMSINzTJKD/JorQP0Wtci
+ vzN9NUZDyxm0yB1ja7MKiUpZl6kcALol8T/L6VTjfkgaFgfprwLxiy+f43Vh/uWjnQaMOz3YZrV
+ Zo2AmRjccdjfnjwZ0d7FNV+2HztgL5Idtv6MaqP8BZI+FoLaVhtJZnT1DWFC+WHoMdqxx4CaNQ7
+ C11q1jgKlB33035eCwfd+uXWkaz3W/aKLdvZi16arfcxjaXepuZbRD7r9dpmtTiJ+XYTyuTMinw
+ Vo3cg9+s32uy8E2c4JA==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b32214a cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
- a=i5b0B0EseE9bn2p6R5MA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: RN5UhHyUvkFF8CmgXhuFp26KODkXoaL7
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=Ikd4Dj_1AAAA:8
+ a=VnNF1IyMAAAA:8 a=OtaU6LeFVPFOD7ZRgJQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: n_lJzI_V2d7NvaDobQdmCocTfuSwGD1K
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX0tFIzFksAU+8
+ 9/D7cZzl6/n8pMO9eBVb72E2OvHZmQnW8Scrf1QZUfNvuk61y2/si9WaSPS8E5NDE+Quq7Bb4Y6
+ IbiFf1rdcMkbvjHBReFS5taqZgDsq6s=
+X-Proofpoint-ORIG-GUID: LNOpuStkUIsrSDnVN311d0-d_r0UycfC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
 
 On 15/12/2026 03:24, Yury Norov wrote:
-> The scheduler needs to restore the preferred CPU mask when CPU hotplug
-> removes the last preferred CPU. Move the steal governor's reset helper
-> into cpumask.h so the scheduler can use it in the following patch.
+> Offlining the last preferred CPU leaves cpu_preferred_mask empty. Normal
+> fair load balancing stops, potentially leaving CPUs idle while having
+> queued tasks.
 > 
-> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
-> to restore all active CPUs as preferred.
+> Currently, steal governor is the only module that may modify the mask,
+> so it takes care of it by resetting the mask to mirror the active cpumask.
 > 
+> The design allows alternative preferred cpumask managers; relying on
+> loadable modules to maintain consistency of the core data structure
+> is not worthwhile in general.
+> 
+> Restore all remaining active CPUs as preferred in sched_cpu_deactivate()
+> path, without relying on the steal governor to recover.
+> 
+> Fixes: 4ee29b029058 ("sched/fair: Load balance only among preferred CPUs")
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
->   drivers/virt/steal_governor.c | 16 +++++-----------
->   include/linux/cpumask.h       | 13 +++++++++++++
->   2 files changed, 18 insertions(+), 11 deletions(-)
+>   kernel/sched/core.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
 > 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 81e5089ba824..99bebd3dee8c 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
->   	.low_threshold	=	200,	/* 2% */
->   };
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 175b52a7ea79..1929be229e6c 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -8723,6 +8723,14 @@ int sched_cpu_deactivate(unsigned int cpu)
 >   
-> -static void restore_preferred_to_active(void)
-> -{
-> -	int cpu;
-> -
-> -	guard(cpus_read_lock)();
-> -	for_each_cpu(cpu, cpu_active_mask)
-> -		set_cpu_preferred(cpu, true);
-> -}
-> -
->   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
->   {
->   	unsigned int interval;
-> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
->   	 * module restores to active if CPU hotplug breaks those assumptions.
->   	 */
->   	if (!preferred_cpus_valid()) {
-> -		restore_preferred_to_active();
-> +		guard(cpus_read_lock)();
-> +
-^
-Stray new line here and you remove it with patch 3.
-
-> +		reset_preferred_cpumask();
->   		return;
->   	}
+>   	set_cpu_active(cpu, false);
 >   
-> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
->   static void __exit steal_governor_exit(void)
->   {
->   	disable_delayed_work_sync(&sg_ctx.work);
-> -	restore_preferred_to_active();
-> +	guard(cpus_read_lock)();
-> +	reset_preferred_cpumask();
->   	pr_info("disabled\n");
->   }
->   
-> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
-> index bf89bb3f30f6..b13d099474bc 100644
-> --- a/include/linux/cpumask.h
-> +++ b/include/linux/cpumask.h
-> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
->   #define set_cpu_preferred(cpu, preferred) do { } while (0)
->   #endif
->   
-> +/**
-> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
-> + *
-> + * Callers must serialize against CPU hotplug and other preferred cpumask
-> + * writers.
-> + */
-> +static inline void reset_preferred_cpumask(void)
-> +{
 > +#ifdef CONFIG_PREFERRED_CPU
-> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +	if (cpumask_empty(cpu_preferred_mask)) {
+> +		reset_preferred_cpumask();
+> +		pr_notice("sched: last preferred CPU%u offlined; make all active CPUs preferred\n",
+> +			  cpu);
+> +	}
 > +#endif
-> +}
 > +
-I agree with Shrikanth here, maybe it is better to keep it as
-a loop.
+>   	/*
+>   	 * From this point forward, this CPU will refuse to run any task that
+>   	 * is not: migrate_disable() or KTHREAD_IS_PER_CPU, and will actively
 
-Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
-tag, but it is not possible to directly pick it and have a compiling
-tree as patch 2 depends on patch 1. Just a thought for backports and
-such.
 
-Thanks!
--Mete
+This looks great to me. Prevents misconfigurations killing fair
+scheduling when there is eventually more than one mechanism
+modifying the preferred cpu set to choose from.
+
+Reviewed-by: Mete Durlu <meted@linux.ibm.com>
