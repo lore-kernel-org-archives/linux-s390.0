@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497800;
-	b=bwH6zCUS+rreStQWN5nHSh0kYOe+aTpuSDu/M6WTj9l0JZl23FZqPiNRRPXDCC5fJN/G
-	 mJBitMBshddyNjTYn79+kYkn2sUewFekIZteaB/uCk+AXI6V7mvfo3ze6NZg5ak95xNYm
-	 25D8uqRD3C2jc04vsw2fHP470Y5yM89sl8pE9ZOnYi+PcSZD14l9cvSRdbuxpKbQ0kZY8
-	 Loq0NZGH3BMGsvVRzQusbKUDSGr93/k2ahg+RX091vUo9VKi6XzAYnVbNapgK6zaoxxoH
-	 U79G3ISTGq1yHw55AF2nietnMUBv/Z37ykTNKDnCFamyjbUZLgXDsyKfuBJiGJBx9Hw==
+	t=1798497799;
+	b=hOBoaqwcmmoKhcGs/0MyUAkkGZTogUgym5EXwbwC96UqueGK/Q9tLXPGvH1qzyZ7iRjf
+	 4DlGfYkuAN4lk2Q2Y/WK67dHfJ8FjmlX55BZ47LuFAzamfDFqrBHwZeLyy6bwNZKRqGRy
+	 R0wnm80FMtZTk+psyh7g26AE3m67v9YIVzXGcswThuf+epfH+6pjyeWp+txNS8v4ngu3G
+	 unxehVNAKFDeAh42PW2CkFS5JsIFL0empekQ6VJ0W0DuCAorOjatViE2EaBhEqx8qws2f
+	 pKEooX/C6AoIMnZgNE/Ge1pZgy+DCezmn189uF4Tt4JxXqZXnlf3pWpNaVhO8gCpsxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0WQXIbeHCXkV8y0eVRS48+jK0hmMIVshz3uSMPwm7+E=;
-	b=J2oTXJUM8qo5jIAsGjXkLMG2iWOzOwVM+PLjAvofi1cryn9tUhGpclNvToQZ1IVJ4BUA
-	 gfURyWClLQxUJsha8Cfv4bFUJN0kobccjr49imaDmmVCq3u/SFr0CQxp/p1zyZx1cz2Pc
-	 m3tmL5WarKqoSCA0sQc+fjVXPZ/WGDgr9Rinn7ZlB4ESawHqC6Qgp60CtGqeuTtPl44Yh
-	 EwjypyRDApTIGPxRcChw+PIXf8Qfo0r6vxxtGx3ycR+LXEonp/WyvG04ToqvGPQRUWhZx
-	 Th64xg8maxB05mch9lviCHCMgabq1zRi15G17G9CwJfu0YzjRs4Et3aCZlip8YqhGZQ==
+	bh=oqOOsTzPR+URf2p10wsEAKkufwuapxKJu9ZoqNEo+qQ=;
+	b=jq7Mw38orxTulnFTfZtNem7OePen1c/AbUgzB4GPWRIgU4mczk8cUgAgH26YC9jQQZ/9
+	 PJEfbAakfq2ArsAXHSJAJLs1Eh0AzdV3Y2H/oW4P+h0S/e62/k+Kqa7wmlVfxSCUl1FOg
+	 EvuM5fH0tFgEL0gCN9fwjMoJNBSIgWEBsG5UkBI+iRduT9ICZq5dApqgiILowed6HdW5z
+	 ga29NrF7x/m8UUnD8pPiYIQt9Xt+O109HKssZmh6N6WHLLqf6O5pg/5oOsijvC+RKcZZL
+	 6VPE51619+H/0j4Wd+5L2avHll8PdJeTFkUlQdEFoawGIkleGCbWx/Ej78dona/2Www==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LElava8B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENUXM8M9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A18606A686
-	for <linux-s390@vger.kernel.org>; Mon, 28 Dec 2026 22:43:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LElava8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32B61F000D9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87229606A31F;
 	Mon, 28 Dec 2026 22:43:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENUXM8M9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E751F000D9;
+	Mon, 28 Dec 2026 22:43:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798497800;
-	bh=0WQXIbeHCXkV8y0eVRS48+jK0hmMIVshz3uSMPwm7+E=;
+	s=k20260515; t=1798497799;
+	bh=oqOOsTzPR+URf2p10wsEAKkufwuapxKJu9ZoqNEo+qQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LElava8BqHgBDv1CmD+3neIAIzu5TeoRlI9rMcEWulF2yjp3AqWE910kq93qNIt31
-	 uCPb9QhsNDWss3V5ycuIzXwYN4mJxoJFRmYOnRJxEHiFfodfo9pdORmAGXIGge++II
-	 o71coZoNyFm2k/vxF3FvDzNHOKwskyV+XJwBVSL5zRxL9mjTFU3jUGgIodfAl6zkds
-	 4cddCEVNVdJZJiHQBsVdDBA9T9pGSsM53APqeln4dI+xzsrW6INrK5Rj/988r2cVj7
-	 AAM+qjOtOzfLNTXqRstbRw9ca3cPLUUp0ZDqJAn6cmDPyYg+4VJo3VKaS4J5ULqLkc
-	 qmL0iivEL5TwQ==
-Message-ID: <sashiko-outbox-290954@kernel.org>
+	b=ENUXM8M98OVgmRfx6Nb+AzibS1hRqIp3atOZ/1S//bnKre6lAq7LvXuDAHWgNfUpI
+	 FiaiwYSTg258yak6jkmHWVx+5f9TP3DavbZeSJx74RIpvYTQgTZ1wbAzck0Sd3pOAr
+	 iQmbSdi1m8s5H8441BJBqS9VKBbHXeNl1HG8RLF5s/Gyh14dt3R1PaVMFOXPvHX7LH
+	 c7px8J545r5t33JTGcWMI5gK6k4cXoxhvmnJ6Xsc7gIHQqps3vz4XFKTI+yRd6qeCm
+	 2Fx8PXnGguyqCFua2rVlchvNCBTatpUZ/wsNFTm1ZYyzyUhufFbLUBY+avMQ4m4Z+m
+	 e58iBpmr0bznA==
+Message-ID: <sashiko-outbox-290953@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
- lib/crypto/
+Subject: Re: [PATCH 40/40] crypto: aes - Drop obsolete per-architecture
+ priority adjustments
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Biggers" <ebiggers@kernel.org>
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
+Cc: "Ard Biesheuvel" <ardb@kernel.org>, "Jason A . Donenfeld" <Jason@zx2c4.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, linux-s390@vger.kernel.org,
+ =?utf-8?b?QnJlbm8gTGVpdMOjbw==?= <leitao@debian.org>, "Nayna Jain" <nayna@linux.ibm.com>, "Paulo
+ Flabiano Smorigo" <pfsmorigo@gmail.com>, "Harald Freudenberger" <freude@linux.ibm.com>, "Holger
+ Dengler" <dengler@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
+In-Reply-To: <20261228222145.1157409-41-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
+ <20261228222145.1157409-41-ebiggers@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
@@ -62,47 +67,60 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:43:19 +0000
+Date: Mon, 28 Dec 2026 22:43:18 +0000
 
-Sashiko has finished reviewing this 40-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] crypto: aes - unconditional priority 410-520 shadows offload
+  drivers
+--
 
-- Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
-- Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
-  potential issue (1 Low)
-- Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
-  potential issue (1 Low)
-- Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
-  1 potential issue (1 Medium)
-- Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
-  1 potential issue (1 Medium)
-- Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
-  1 potential issue (1 Medium)
-- Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
-  1 potential issue (1 Medium)
-- Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
-  1 potential issue (1 Medium)
-- Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
-  1 potential issue (1 Low)
-- Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
-  potential issue (1 Medium)
-- Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
-  potential issues (1 High, 2 Medium)
-- Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
-  potential issue (1 Medium)
-- Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
-  1 potential issue (1 Medium)
+commit f5c656fcf3812a753e89890cf77bbec85ef94df4
+Author: Eric Biggers <ebiggers@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 1, 8, 9,
-13, 15, 16, 21-26, 33-35, and 40.
+crypto: aes - Drop obsolete per-architecture priority adjustments
+
+This commit removes the per-architecture IS_ENABLED() checks from
+cra_priority in skcipher_algs and aead_algs in crypto/aes.c, assigning
+fixed priorities of 410 to 520 to all *-aes-lib algorithms.
+
+> diff --git a/crypto/aes.c b/crypto/aes.c
+> index 5d45de5fa3389..5f61abe7bd2c1 100644
+> --- a/crypto/aes.c
+> +++ b/crypto/aes.c
+> @@ -631,13 +631,7 @@ static struct skcipher_alg skcipher_algs[] =3D {
+>  	{
+>  		.base.cra_name =3D "ecb(aes)",
+>  		.base.cra_driver_name =3D "ecb-aes-lib",
+> -		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM) ||
+> -				      IS_ENABLED(CONFIG_ARM64) ||
+> -				      IS_ENABLED(CONFIG_PPC) ||
+> -				      IS_ENABLED(CONFIG_RISCV) ||
+> -				      IS_ENABLED(CONFIG_S390) ||
+> -				      IS_ENABLED(CONFIG_SPARC) ||
+> -				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
+> +		.base.cra_priority =3D 500,
+>  		.base.cra_blocksize =3D AES_BLOCK_SIZE,
+>  		.base.cra_ctxsize =3D sizeof(struct aes_key),
+>  		.base.cra_module =3D THIS_MODULE,
+
+[Severity: Medium]
+Can setting cra_priority to 410-520 unconditionally across skcipher_algs
+and aead_algs shadow hardware and VirtIO crypto offload drivers on
+architectures without accelerated AES?
+
+Architectures where CONFIG_CRYPTO_LIB_AES_ARCH is disabled (such as MIPS
+and LoongArch) run generic C AES in lib/crypto/aes.c.
+
+Offload drivers like SafeXcel (priority 300) and VirtIO crypto cbc(aes)
+(priority 150) previously beat the 110-215 generic priorities.  They are
+now shadowed by pure-C *-aes-lib, causing encryption workloads to silently
+fall back to software AES.
+
+Gating the elevated priorities on IS_ENABLED(CONFIG_CRYPTO_LIB_AES_ARCH)
+would still drop the manual architecture list without advertising generic
+C AES above offload drivers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228222145.1157=
-409-1-ebiggers@kernel.org
+409-1-ebiggers@kernel.org?part=3D40
