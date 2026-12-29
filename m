@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531572;
-	b=f+zrHkBtioZ9RhS0MvkQC9Nf1LK/scTFWvyAsVEcOFr2RpNtuVug9xUQSybzdrEv+IIJ
-	 5pzgRS55zCfpTFrRCgJqRO1O/X/HdjDPCiQDwaMXI7I3DDGcMMxJ7THO7uTARM5ezEbpQ
-	 vW7RzR1gyrHxGTmKDNi3pkb5cpNyUaE+bqckzPX3f+2XxVHLAXPd3bHRqqnpTo1mR4uRG
-	 Ud3CHJWl4OtCmxaYCKzN7CKMEKb4TfdZWk7ISBcdPPIz0PZA709zq9lcnpOboOE7d1Tfl
-	 ilwUL70a6kSjIuU3UY4dFOgEEW+gfuChkiE9XjDLrzx+z0AthYbxZmaPIATn1hL7hgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531572;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4iurvfoIZnIMYTa5BzDbffWb6x3UkGtCCqMwa1n+cyY=;
-	b=VLPzVId/T2euHVIOfme1pirPfuLlgVsekwCP4f4Ie/10SyfDqkix9AFCA1WK7peqMn3k
-	 HkWOeTH388MceTvTP8CSSg2Gs6v51fzbZ4Qtf7wEqJwUiwLf5muwVqcgNdZgmxFi8tiVs
-	 V5JxS7W45k7LqIBj+Nz2+UnwqhxcHAu59R+g3ubTCB6xz6OPRABmWlyj+3z+0dHAjaIlS
-	 wa/Q1PB+ZrrZfppRY33u4Lxv7Nxc1dK3Fbl/0LCgyMHOBhr64Xru5nLy3L3T7Ii7CeBtC
-	 padQSQ7NooDbdgL1H0lZt4fFXaHAgUA/PZusBrpUwtc6oDsJWdMYcbW/5G8kuODMQXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmsXtmA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798552945;
+	b=tW1UUCLxRVJRkPfbnM16X+d7of89JnE82+aG0VTpYstWPZi+gbDTHBEdpU4BP+zYbpFI
+	 GodSIpTwocEsjjePTYqfOhSmgmxGR0K7I3NWN8IX7elW+ooBxWi7pL3pww72QBXMUM+U7
+	 bwkQJ9pG8TVEQ6opoxkNRNRBRPr/Y10V6x7VZwpSnqWm2Cn91hAWJSrGriWz+pkeVwJWn
+	 +hRUbqqUZDPUJueHnuL4nGjTDpUTQDgUElS57p1h23yWUJNImPKQNixNgP15I9VCoKxZb
+	 kb4Min90g0kYElbMpPKs5zH6uujTjYzfc4x+ZiTrshUiT+2ow0LDLTWftOlSDwn496A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+	b=Zr1+g8yf6QLZjvmKw7T5oUV7naGjcd+RJuQppVDrcZVTynIEL/kBW1jc8IB0hQUftlfD
+	 6hIr8mXgag9jNJl3MO5hm7JNEoK9XP7fjK4yiv1xmhO1Wdb0+VBUNHm3M9fW2L7R3cnaa
+	 YPrxqsHZ7Gz7IV4J9FCa3bGYiOl96T0j43f38khgfXY18jA4ck9Pp56HrtB/QJQ68vpEv
+	 uKsYEIj0q6Ctw5S3FlhCIpyP9ZB8TRpxCYM+0Ou0QeSIHh6V4nGYRSOsAujifwtqgeM91
+	 F1ZBNB9q3Ww3GYLzhkFYZz3/wTncwAtjw+KQGUZrhSbw9PBqXNvl1sne+IBwJ3Tc80Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jr9L4u72;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBF1606A31F;
-	Tue, 29 Dec 2026 08:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CAE606A31F
+	for <linux-s390@vger.kernel.org>; Tue, 29 Dec 2026 14:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmsXtmA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041831F000D9;
-	Tue, 29 Dec 2026 08:06:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798531572;
-	bh=4iurvfoIZnIMYTa5BzDbffWb6x3UkGtCCqMwa1n+cyY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nQmsXtmA+4jizSC8bqLqccWkpAswThbUVrlsaxhVb7z6m2gc7kPjjpBfyH6cFvJ2v
-	 wXz4b6a/vI2pPE4gZd8YqAMTFzWQ83omVLUNBHxFyd0PGyH5mPw/W7Y4IuJ9PdRrQD
-	 8L+dbfSuRidm9wwslU9B+wP14ZWlNhQLJU5SITjpMEnMRi3N6I1q79nimkslVlB2/6
-	 D86A5Btuv8aOf2d3/oR0wvq2EVFqH3GQP8OMInHUys0ZM0sGMZSSdxiZkT8DK1A/BG
-	 uyh1N1n7Z2P0CZW4/OmnCbmh+6C3eFvMOowPokGvQJ8JltemboEIn9q6fqhSE7Qfb+
-	 KFwEM3WM6Usaw==
-Subject:
- Re: [PATCH net v3] net/smc: skip CDC receive action after connection teardown
-From: netdev-bot+sashiko@kernel.org
-To: bestswngs@gmail.com
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org
-Date: Tue, 29 Dec 2026 08:06:10 +0000
-Message-ID: <179853157049.2435140.7373785155930851787@kernel.org>
-In-Reply-To: <20261225075703.2659345-2-bestswngs@gmail.com>
-References: <20261225075703.2659345-2-bestswngs@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jr9L4u72
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-681e3bfaee2so5366235d50.0
+        for <linux-s390@vger.kernel.org>; Tue, 29 Dec 2026 06:02:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798552944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gQqYmPqCBhoyUEgGilbvy0ewXOvjV6GqAhIg1WcvK9dcADAld18ImFcXBcQWg3oDr/
+         dPpyVgNSjF97xPasUqqADg5M9a3XJgePaVw3pTM/cielg9G1hzE5zIkgV1QHrppmCWai
+         Z2/v7zTF/4gqVReMoz5nEHPEXKpsiGbo0ijhCeyJEL41QxwwhX+1Ia6FdmqNHUDMhgky
+         EIYgNprgdtGQmUF5AqJl6GFagh/GYJl3kFb0Crt4tnuqYGDXbQ8sJ79UyPYf/TRHs/KM
+         CSmd0Mfbg3HElwJDv4KUqi0rpBio/kQDjItb+q5Vhqaf8ua95HO5yh89kzB86Jbphras
+         v36A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        fh=7qXBbBxDSgtiieHoWTimPAezXmZFDPJkYv3p/cavEs4=;
+        b=ZVZhKcpkHChSmutM2fChg8SK6SeKbU7YYiWInJXfnE2v7CSeQGk0oCpngmCV1TZOKz
+         lZzYVBmmK6xvQIBzyEsJ6Gr7VlvTNrC/dxU2G2zPMA0IICeH+V+hHNt8UgAWo/f0SWC9
+         LTxXh9TXTXuwFLqOp7diImWk6cSaNo1oz8g3SSskMzeOtLc3AtY6zv2fwzWhKoMdS9u5
+         BDE7xOn3fH2YF0Vvwvtaypa6UilN2RGJKrxvOfPx2czohvJshqtTYd59mU8gq3gAPRRb
+         0bU+LdsDtu9ap/29o4v5R5otboRhDI+joS4WRAsk3b8eWh2mcs9UOhvKGDH0TspYv4Nb
+         MLsw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798552944; x=1799157744; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        b=jr9L4u72mGfwi8f4ZtsB8PZtfrBNlk3+Fz9xwTnJU1XUQBY+tJ3H40H0M93kPZsIYF
+         xG33gT25lRUuImy7JPsBMKSqMLyl/lpsyQ9oF9N5OcX9ZkWi37CF8XlTthSk2VlfRtHT
+         sowT8+MK67y0wR/kdMWQLTrX1QPAYU8qO/m+EeyjhnPq1NBUcVFk72mSm1bQw/bIcsws
+         k3//wdi2Kl1J4ptTjSMeuzbAewebBNuN1DQ7a+qoEKQW5ZFIm2bnVaCjIUVK2BMVlhbx
+         EJVD+zClCaQY0A3q4BOP3olySRuqxhNehXlujb7Zbkw7w4utbvLZeVKVqyPluNt3e1H9
+         v4AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798552944; x=1799157744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        b=neetVFh4WkunRDG4WFqKNr28pJ3kCP8EFD6/MP2Sm/QJ9M1GkQED/U+fdGj5+ABIEi
+         78spLicPxBW05toKNXY3e1PTn/xe6/GhW3yMIdO6YPIvUWgRfJPnu7qyVlxA9Evmtsfh
+         Bj7PCl5daCzdUptJWJCU7xhdDFyuqNhklXxVtXUOR16/oMuWdqssRQ1D5W3WYamV1iT1
+         DL8ZkrKYXzDtT4MCENxJsBJ0cmXGhJFesxGYZPBMotqPgwdwL/K2VUmXvMualGvkC+Op
+         JS667Sz9OzxnUnKpYHoEZtGMcR7JRbNX3Pb2HKlnE38bZ5J1fn0M1ubHDtCJ2tjSFh81
+         +RHg==
+X-Forwarded-Encrypted: i=1; AL+hErEckVh+mv++kHk7PBwdJ2hEOsiBYBfu+rbu4OfdtN4ajN5VRlJX6KIt/UEgKIA9zHTEfzzZ3u7tZHkp@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO+lIMr+5Q6hxL+DJmTNYXyrZoxLn+vU/KQe1lAwmfLwmYXXwg
+	GXaK3+YUzEAh5Wvi1q8hgU5OGJ+9TGMssDG6ae69l1nVPE/YFORO97oZzXb+w9XIffSIdFVF0CM
+	KP8+F7o0U3RhWmojhgccvfZyAyuQLHLU=
+X-Gm-Gg: AZFdTZclTijnsXfn0JVUet98GJCKWleIcjwb1Oo0Eg+U74gy9IOQpv0B6AhymhxIKkl
+	CSTu7HEXjioaqoXW4a8qQDvde+dgr7w2Pr73OhTGa2oMA/sKP6kV/Q05UI3VPKxZ9czzcZVuyfL
+	aN+k8AWLsvG5Hb8EkVth612B0xwfGJZVJizps8GdKMbBDxqHBmF3giK2LIXCKaeyTUjROhk/KvP
+	gT+6rgEk885shs667ZMU7v/ovlgre9+5n5ty0V3DCn94nGz6vNJbRbEsExRbfn7vqS7Y0Qlbuns
+	HM7N/AO1qJ30ziUjRVlOxWU8TGvUsE41kR4UZ6AU1+8eGqwZIe748uSVxi7YLJ9VgfTJI3yu1bV
+	wrUR2PiKQ8r99Zh7I+S10pjdcrnUyU26DtH58PPnoEVktlT+WYnlWsJkL0S2DmxGBLxoUMRtXLq
+	lyDYv81klUYeiBXN0=
+X-Received: by 2002:a05:690e:4802:b0:682:20ae:b9a0 with SMTP id
+ 956f58d0204a3-68220aebdb5mr3068263d50.16.1798552944059; Tue, 29 Dec 2026
+ 06:02:24 -0800 (PST)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -67,321 +105,151 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 (3) · High: 2 (2) · Medium: 0 · Low: 0 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The new `!smc->conn.freed` guard in smc_cdc_msg_recv()
-  (net/smc/smc_cdc.c:431) does not close the stale conn->rmb_desc…
-- [High] conn->freed is a reusable boolean, so smc_cdc_msg_recv()
-  (net/smc/smc_cdc.c:431) cannot detect that the connection was freed…
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  smc_conn_create() publishes a connection in lgr->conns_all through…
-- [Critical] This problem wasn't introduced by this patch, but
-  smc_cdc_msg_validate() assigns `conn->lnk = link`…
-- [Critical] This problem wasn't introduced by this patch, but the
-  producer cursor count in a peer's CDC message is never checked against…
-- [High] This problem wasn't introduced by this patch, but
-  smc_buf_unuse() (net/smc/smc_core.c:1246) releases conn->sndbuf_desc…
-- [High] This problem wasn't introduced by this patch, but the
-  failover_validation path in smc_cdc_rx_handler() still runs without…
-- [Low] This problem wasn't introduced by this patch, but the comment on
-  `freed` in struct smc_connection (net/smc/smc.h:282) says "normal…
-
---
-
-net/smc: skip CDC receive action after connection teardown
-
-This commit updates conn->freed under sk_lock.slock in smc_conn_free() and
-smc_conn_create(), and makes smc_cdc_msg_recv() skip
-smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop the
-CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() has
-returned or freed the buffer.
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..499a2473b79b4 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
->  {
->  	sock_hold(&smc->sk);
->  	bh_lock_sock(&smc->sk);
-> -	smc_cdc_msg_recv_action(smc, cdc);
-> +	if (!smc->conn.freed)
-
-[Severity: High]
-Can smc_cdc_msg_recv() still reach a stale conn->rmb_desc when the handshake
-retries on the same smc_sock?
-
-smc_buf_unuse() in net/smc/smc_core.c releases or frees the RMB descriptor,
-but conn->rmb_desc is not cleared. smc_conn_create() then sets conn->freed
-back to 0 before a new RMB exists.
-
-On the server, the sequence would be:
-
-smc_find_rdma_v2_device_serv()
-  smc_listen_rdma_init()         /* conn->rmb_desc assigned */
-  smc_listen_rdma_reg()          /* fails, is_reg_err may be set */
-  smc_conn_abort()
-    smc_conn_free()
-      smc_buf_unuse()
-        smcr_buf_unuse()
-          smc_buf_free()         /* conn->rmb_desc now dangling */
-
-smc_find_rdma_v1_device_serv()
-  smc_listen_rdma_init()
-    smc_conn_create()            /* back in conns_all, freed = 0 */
-    smc_buf_create()             /* can sleep before rmb_desc is replaced */
-
-If the retry reuses a link group with an active link, a CDC message that
-resolves to this connection before __smc_buf_create() assigns the new
-descriptor passes the freed check. smc_cdc_msg_recv_action() then does:
-
-	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
-				  &conn->local_rx_ctrl.prod);
-
-Is that a use-after-free read of the old descriptor?
-
-Would it work to clear the descriptor pointers under slock when they are
-released and test conn->rmb_desc here, or to clear conn->freed only after the
-new buffers are installed?
-
-[Severity: High]
-Is a boolean enough to detect that the connection was freed and then
-re-created after the lookup in smc_cdc_rx_handler()?
-
-The handler drops lgr->conns_lock before slock is taken, and the lookup is
-not rechecked afterwards:
-
-CPU0                                  CPU1
-smc_cdc_rx_handler()
-  conn = smc_lgr_find_conn()
-  sock_hold()
-  read_unlock_bh(conns_lock)
-                                      smc_listen_rdma_reg() fails
-                                      smc_conn_abort()
-                                        smc_conn_free()
-                                          conn->freed = 1
-                                      smc_conn_create()  /* V1 retry */
-                                        new alert_token_local
-                                        conn->freed = 0
-  smc_cdc_msg_recv()
-    bh_lock_sock()
-    conn->freed == 0
-    smc_cdc_msg_recv_action()
-
-In this case a message for the old registration is processed against the new
-one. Before the new RMB is installed, that dereferences the stale
-conn->rmb_desc. After it is installed, old cursors and state flags are
-applied to the new connection.
-
-Should the receive path confirm under slock that conn->lgr and
-conn->alert_token_local still match the link group and cdc->token used for
-the lookup?
-
-> +		smc_cdc_msg_recv_action(smc, cdc);
-
-[Severity: Critical]
-This is a pre-existing issue, but is the producer cursor count from the peer
-ever checked against the RMB size before smc_cdc_msg_recv_action() uses it?
-
-smc_cdc_cursor_to_host() in net/smc/smc_cdc.h only rejects cursors that
-appear to move backwards:
-
-	temp.count = ntohl(net.count);
-	temp.wrap = ntohs(net.wrap);
-	if ((old.wrap > temp.wrap) && temp.wrap)
-		return;
-	if ((old.wrap == temp.wrap) &&
-	    (old.count > temp.count))
-		return;
-
-If the peer sends a count larger than the RMB with urg_data_present set,
-smc_cdc_handle_urg_data_arrival() in net/smc/smc_cdc.c does:
-
-	conn->urg_rx_byte = *(base + conn->urg_curs.count - 1);
-
-Can this read outside the RMB in softirq context?
-
-Without the urgent flag, the inflated diff_prod is added to
-conn->bytes_to_rcv. smc_rx_recvmsg() in net/smc/smc_rx.c limits the first
-chunk to the RMB length, but not the second:
-
-	chunk_len = copylen - chunk_len; /* remainder */
-
-With a large enough user buffer, can memcpy_to_msg() then copy memory beyond
-the RMB to user space?
-
->  	bh_unlock_sock(&smc->sk);
->  	sock_put(&smc->sk); /* no free sk in softirq-context */
->  }
-> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index 747d13adcb7b5..b204c5e1ff705 100644
-> --- a/net/smc/smc_core.c
-> +++ b/net/smc/smc_core.c
-> @@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
->  		 */
->  		return;
->  
-> +	spin_lock_bh(&smc->sk.sk_lock.slock);
->  	conn->freed = 1;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but could the comment on the freed
-field of struct smc_connection in net/smc/smc.h be updated?
-
-	u8			killed;		/* abnormal termination */
-	u8			freed;		/* normal termination */
-
-smc_conn_free() sets freed for every teardown, including abnormal termination
-through smc_close_active_abort() and failed handshakes through
-smc_conn_abort(). smc_conn_create() clears it again on a retry.
-
-smc_cdc_msg_recv() now relies on that broader meaning, and writes to the
-field are now done under sk_lock.slock. Could both be documented at the
-field?
-
-> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
->  	if (!smc_conn_lgr_valid(conn))
->  		/* Connection has already unregistered from
->  		 * link group.
-
-[Severity: High]
-This is a pre-existing issue, but can smc_conn_free() release the same
-smc_buf_desc twice when a handshake retry fails?
-
-smc_buf_unuse() in net/smc/smc_core.c leaves conn->sndbuf_desc and
-conn->rmb_desc set after releasing them. When is_reg_err is set,
-smcr_buf_unuse() unlinks and frees the descriptor:
-
-	smc_lgr_buf_list_del(lgr, is_rmb, buf_desc);
-	up_write(lock);
-
-	smc_buf_free(lgr, is_rmb, buf_desc);
-
-If this happens after smc_listen_rdma_reg() fails in the SMC-R V2 attempt,
-the V1 retry continues with the stale pointers:
-
-smc_find_rdma_v1_device_serv()
-  smc_listen_rdma_init()
-    smc_conn_create()            /* freed = 0 */
-    smc_buf_create()             /* fails */
-    smc_conn_abort()
-      smc_conn_free()            /* runs in full again */
-        smc_buf_unuse()
-
-An early send buffer failure in smc_buf_create() leaves both old pointers in
-place, and an RMB failure clears only sndbuf_desc.
-
-Does the second smc_buf_unuse() then read conn->rmb_desc->len and is_reg_err
-from freed memory, and repeat the list_del() and kfree()?
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can smc_conn_free() drop a
-reference on a link that the connection never held?
-
-smc_cdc_msg_validate() in net/smc/smc_cdc.c replaces conn->lnk with the link
-the message arrived on:
-
-	conn->lnk = link;
-
-There is no smcr_link_put(), smcr_link_hold() or conn_cnt update here, unlike
-in smc_switch_link_and_count().
-
-In a link group with more than one link, a peer can send a
-failover_validation message on a link other than the connection's current one,
-with a sequence number newer than conn->local_rx_ctrl.seqno. The teardown
-queued through abort_work then decrements conn_cnt on the wrong link, and
-smc_conn_free() does:
-
-	smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
-
-If the receiving link holds only its base reference, does this put reach zero
-and call __smcr_link_clear() on a link that is still active? The reference on
-the original link also appears to be leaked.
-
-[Severity: High]
-This is a pre-existing issue, and the commit message explicitly leaves the
-failover_validation path out of scope, but can smc_cdc_msg_validate() run
-after smc_conn_free() has finished cancelling abort_work?
-
-smc_cdc_msg_validate() in net/smc/smc_cdc.c takes only conn->send_lock and
-does not check conn->freed:
-
-CPU0                                  CPU1
-smc_cdc_rx_handler()
-  finds conn, drops conns_lock
-                                      smc_conn_free()
-                                        conn->freed = 1
-                                        cancel_work_sync(abort_work)
-                                        smc_buf_unuse()  /* can sleep */
-  smc_cdc_msg_validate()
-    conn->lnk = link
-    queue_work(abort_work)
-                                        smcr_link_put(conn->lnk)
-
-If the message arrived on a different link, the put is applied to the
-overwritten conn->lnk.
-
-If the handshake then retries on the same smc_sock, smc_conn_create() runs
-INIT_WORK() on abort_work. Can that re-initialize a work item that is still
-pending and corrupt the workqueue list?
-
-When there is no retry, the late abort_work looks harmless by itself, since
-smc_conn_kill() sees conn->freed and only unregisters the connection.
-
-> @@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
->  	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
->  	if (!conn->lgr->is_smcd)
->  		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
-> +	spin_lock_bh(&smc->sk.sk_lock.slock);
->  	conn->freed = 0;
-> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
-
-[Severity: Critical]
-This is a pre-existing issue, but can a CDC message reach a new connection
-before its RMB has been created?
-
-Earlier in smc_conn_create(), smc_lgr_register_conn() assigns the token and
-inserts the connection into lgr->conns_all. Callers such as
-smc_listen_rdma_init() in net/smc/af_smc.c call smc_buf_create() only after
-smc_conn_create() returns.
-
-On a new socket conn->freed is already 0 and conn->rmb_desc is NULL, so the
-new check in smc_cdc_msg_recv() does not cover this window.
-
-The token comes from a sequential counter:
-
-	conn->alert_token_local = atomic_inc_return(&nexttoken);
-
-If a peer that already shares an active link group starts another handshake
-and sends a CDC message with the predicted next token, does
-smc_cdc_msg_recv_action() dereference a NULL conn->rmb_desc in softirq
-context?
-
-	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
-				  &conn->local_rx_ctrl.prod);
-
-abort_work has a similar window, because INIT_WORK() runs only after the
-connection can be found. If the message sets failover_validation,
-smc_cdc_msg_validate() can call queue_work() on the uninitialized item. On a
-zeroed socket that looks like it would trigger the list_empty() warning in
-__queue_work() and leak the sock_hold() reference.
-
->  	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
->  	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
->  	conn->urg_state = SMC_URG_READ;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225075703.2659345-2-bestswngs%40gmail.com
+References: <20261225075703.2659345-2-bestswngs@gmail.com> <179853157049.2435140.7373785155930851787@kernel.org>
+In-Reply-To: <179853157049.2435140.7373785155930851787@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 29 Dec 2026 22:01:48 +0800
+X-Gm-Features: Aa3M54rlYw9Gl2ht6ftAiYEGObz03MdmXRx-_dBOIK0obIBm0EMgILP3UR908rM
+Message-ID: <CANgPUi3YW-xQxRaBRmQs0HhoM1PLVbdxbwUY-=jgcyDFkPPLpQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/smc: skip CDC receive action after connection teardown
+To: netdev-bot+sashiko@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Dec 29, 2026 at 4:06=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 (3) =C2=B7 High: 2 (2) =C2=B7 Medium: 0 =C2=B7 Low: 0 (1)
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> New issues:
+> - [High] The new `!smc->conn.freed` guard in smc_cdc_msg_recv()
+>   (net/smc/smc_cdc.c:431) does not close the stale conn->rmb_desc=E2=80=
+=A6
+> - [High] conn->freed is a reusable boolean, so smc_cdc_msg_recv()
+>   (net/smc/smc_cdc.c:431) cannot detect that the connection was freed=E2=
+=80=A6
+>
+> Pre-existing issues:
+> - [Critical] This problem wasn't introduced by this patch, but
+>   smc_conn_create() publishes a connection in lgr->conns_all through=E2=
+=80=A6
+> - [Critical] This problem wasn't introduced by this patch, but
+>   smc_cdc_msg_validate() assigns `conn->lnk =3D link`=E2=80=A6
+> - [Critical] This problem wasn't introduced by this patch, but the
+>   producer cursor count in a peer's CDC message is never checked against=
+=E2=80=A6
+> - [High] This problem wasn't introduced by this patch, but
+>   smc_buf_unuse() (net/smc/smc_core.c:1246) releases conn->sndbuf_desc=E2=
+=80=A6
+> - [High] This problem wasn't introduced by this patch, but the
+>   failover_validation path in smc_cdc_rx_handler() still runs without=E2=
+=80=A6
+> - [Low] This problem wasn't introduced by this patch, but the comment on
+>   `freed` in struct smc_connection (net/smc/smc.h:282) says "normal=E2=80=
+=A6
+>
+> --
+>
+> net/smc: skip CDC receive action after connection teardown
+>
+> This commit updates conn->freed under sk_lock.slock in smc_conn_free() an=
+d
+> smc_conn_create(), and makes smc_cdc_msg_recv() skip
+> smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop th=
+e
+> CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() =
+has
+> returned or freed the buffer.
+>
+> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> > index 32d6d03df3214..499a2473b79b4 100644
+> > --- a/net/smc/smc_cdc.c
+> > +++ b/net/smc/smc_cdc.c
+> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
+struct smc_cdc_msg *cdc)
+> >  {
+> >       sock_hold(&smc->sk);
+> >       bh_lock_sock(&smc->sk);
+> > -     smc_cdc_msg_recv_action(smc, cdc);
+> > +     if (!smc->conn.freed)
+>
+> [Severity: High]
+> Can smc_cdc_msg_recv() still reach a stale conn->rmb_desc when the handsh=
+ake
+> retries on the same smc_sock?
+
+This is a pre-existing handshake-retry issue (mainline already leaves
+conn->rmb_desc set before smc_buf_create()), and is covered by Bryam
+Vargas's series  ?  [1]
+
+
+>
+> smc_buf_unuse() in net/smc/smc_core.c releases or frees the RMB descripto=
+r,
+> but conn->rmb_desc is not cleared. smc_conn_create() then sets conn->free=
+d
+> back to 0 before a new RMB exists.
+>
+> On the server, the sequence would be:
+>
+> smc_find_rdma_v2_device_serv()
+>   smc_listen_rdma_init()         /* conn->rmb_desc assigned */
+>   smc_listen_rdma_reg()          /* fails, is_reg_err may be set */
+>   smc_conn_abort()
+>     smc_conn_free()
+>       smc_buf_unuse()
+>         smcr_buf_unuse()
+>           smc_buf_free()         /* conn->rmb_desc now dangling */
+>
+> smc_find_rdma_v1_device_serv()
+>   smc_listen_rdma_init()
+>     smc_conn_create()            /* back in conns_all, freed =3D 0 */
+>     smc_buf_create()             /* can sleep before rmb_desc is replaced=
+ */
+>
+> If the retry reuses a link group with an active link, a CDC message that
+> resolves to this connection before __smc_buf_create() assigns the new
+> descriptor passes the freed check. smc_cdc_msg_recv_action() then does:
+>
+>         diff_prod =3D smc_curs_diff(conn->rmb_desc->len, &prod_old,
+>                                   &conn->local_rx_ctrl.prod);
+>
+> Is that a use-after-free read of the old descriptor?
+>
+> Would it work to clear the descriptor pointers under slock when they are
+> released and test conn->rmb_desc here, or to clear conn->freed only after=
+ the
+> new buffers are installed?
+>
+> [Severity: High]
+> Is a boolean enough to detect that the connection was freed and then
+> re-created after the lookup in smc_cdc_rx_handler()?
+>
+
+This is also pre-existing: conn->freed only resets to 0 when a failed
+handshake retries smc_conn_create(). For established connections it
+transitions 0 -> 1 once, closing the teardown UAF targeted here.
+
+[1] https://lore.kernel.org/netdev/20261112-b4-disp-1c8d3a53-v6-0-36a38ae35=
+021@proton.me/
+
+Thanks,
+Weiming Shi
