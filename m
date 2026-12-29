@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567339;
-	b=b0VLWfWdwkWoXPqQXyz3ACqzSNk7jNLNh4dxO6w1AhXE4bbkGTxCQVme8ukvCqpPQc5l
-	 9iUU7go5JBQGYj84XK3AFTj/NuUxGC85WCYEnnBmKJ5az6+AjZhcMJQdo4/soo0AmA1nH
-	 /5ic5g5aKW48UQn/mCbMqqinfl06env0yCnVZQ8ykgG2CeAO3JV9GC/Vd/fA5XynEmHI+
-	 o4M55uIvc7bP1bRwf9JKvV/vKaYhbCfgQiOGO9G/iYOIic77njHviySAxAIzsCN7wYjkp
-	 XZ9+qhsEgtk9Lkp8B3jZpWk/ZnOs9bTFkUYUODlPrfjkvXK9l2Ix7ReqcIpHs3K/Bag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567339;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Gs+Mv0W1/VBmmC0k0dPqMruYA/BV/rWJZx54W0iN+Ec=;
-	b=DmZ1S8by7FmMUzFBOhzG3Ki/xq5pQ4FeAVs3ScsGDOojUmCq9rcarO23Qo6BzRkcMSEV
-	 KynHGKXO1wqm7eVavOUL3xpaIMRTO5jkwac9djByQSHhuFjuI2GZMWlkUvwjYY4F8NOJm
-	 qRulA79LC7bzEkjEfRQ3qp7a+CqZvUT1rCQLgiwhU1BEz7qQZDZfpepDv8rRm6v6sq9Kh
-	 y3vXtKNSNgbnhhfb1gkXo0NEZ+iyCXZfmPPW7gfh3afZak7LQ+6vYPkPTZsKOe8SAzktH
-	 z5XKCMPk/Y3L7OFg4SGTZn1hdeCgReQYJiaM6H7R+CeTllT1S5wksyFSea71nGdRaWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nvAB1Z1u;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798576380;
+	b=K6A9glsVhsOk4ufknLpcxHsPKTBHLW4GM729vaABLVjH8d4Kz/Ojc8JxBO++FdDip5rE
+	 TbUVtHCLeb2pphJraDcl1xUIRPXy9RGaEdHyQlCVxcM65Z8nxyZ5aDRv7K3ejoEkhtfxr
+	 p3AmI4Mf6a2iKF0ZOJnMHIWDIPYRaTCZrVrzK1Gzbf6YVgs8DrpvYgtPW+0Pr3dKF1LWb
+	 Z8FIch+lFQ6xAo5EFZuIKbAJmlJi2WU5skEpQGtxGnxF9//G22IPbctX1WqdRN9upDEWQ
+	 HaeB3nIwf0imVMf2zsxwKnAmIfMtLo+cC1SyPWF6EZUru6b6X3Gej2Cy2fNuhJwaBSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576380;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=bNT9WRV1wnDs2ZIAxOF3xyj5EgNgl8hyRDKCUkiNZkk=;
+	b=QMeFsVz0252rQ1fxtdf241r8kwD41r8HL3vzZcI9hPoG0Ji/QmY4QnWDa1a3EDJYTHHJ
+	 oUxJ/IlkvX0plqDUsoabQ1qSPKTYjitCpnq+2yY9qF+F/BBnbeCe2IkcD/zTUhKPt7aS1
+	 xM9mJ4JLjCb+pXFhdzyfYqFcF1fRw+rRDhmfYdJSJfCa4R2CglTpaysPHNceP4ngzZU7u
+	 i4yiNu9pXDLWPI+dGFjRMPlZnYlW/5aFAkQWomnyj91h1rwG077kQeqC4Q84AbBCDabrn
+	 s9zHVZHPFzCo17ld3yNglu9QKwUDyqbPbm2OUciwJ1VaNNolf8Jsw2tg+FPXT1MNHBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=N4Zvjh9E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAC8606A335;
-	Tue, 29 Dec 2026 18:02:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EAC8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F9D606A31F;
+	Tue, 29 Dec 2026 20:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2F9D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nvAB1Z1u
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id B9B5D40727;
-	Tue, 29 Dec 2026 18:02:10 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id 754D520027;
-	Tue, 29 Dec 2026 18:02:08 +0000 (UTC)
-Date: Tue, 29 Dec 2026 13:02:06 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Jens Remus <jremus@linux.ibm.com>
-Cc: Ian Rogers <irogers@google.com>, Heiko Carstens <hca@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, dylanbhatch@google.com, Linux Trace
- Kernel <linux-trace-kernel@vger.kernel.org>, linux-s390@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, Ulrich Weigand
- <ulrich.weigand@de.ibm.com>
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261229130206.68d5a4de@gandalf.local.home>
-In-Reply-To: <9642bdca-179c-4617-81da-77d8412fedbb@linux.ibm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<CAP-5=fUqyfM97Y4peZLE6kUQiHjTwRG+UKaw6cjhsdsnnB6E1g@mail.gmail.com>
-	<13a1da0c-8545-499f-8695-1dbd9e17729d@linux.ibm.com>
-	<9642bdca-179c-4617-81da-77d8412fedbb@linux.ibm.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=N4Zvjh9E
+ARC-Seal: i=1; a=rsa-sha256; t=1798576356; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZFB0PqaXWV0yRR96uK56BgQm6+QoNkcbKnW0Y8wMUcbiqaVj3AuOxftGvEA8UqPI56VVVDZyUR2OfF+MeMR4xPvkKtiXb0FvPouyDRR05a8A0z+2WuPjuZG9mb5alWsaf5482j2QGoSLdhmJDFmxBuTFDoXuhkD/myzsLzT5xec=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798576356; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=bNT9WRV1wnDs2ZIAxOF3xyj5EgNgl8hyRDKCUkiNZkk=; 
+	b=RTWGAKFajKAfLuew7uBQKY1RTfQIiagJXZ//kaK5PDBHnZAo8oi2KpOh/Je5sp3CMlGD6f8Zh+m4LmhDdC4+pSxwaFV6OdxtILa6T3EnrWfgQRDXYdCVPFsguAU5lGhuZ+bRB11Pj0HG1ucLyCOTUAgki4+iPnEOzLw83l2j01w=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=N4Zvjh9EIMx92pLT+VizIzppzjNm2x3SrFGmvYMHkaAreeNHV2h8mrB751udp4u7FJOomcGxnV7fVGPdgKzIjE+V+/MXm3wDSppd1CmQ2kiydc40g/586cnBl5ur3vrbCtGgWQWubHwwqxpetZyIEP7tL2r/aY1EC4OPEi2GcgU=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=bNT9WRV1wnDs2ZIAxOF3xyj5EgNgl8hyRDKCUkiNZkk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798576355152426.20396546823406;
+	Tue, 29 Dec 2026 12:32:35 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-s390@vger.kernel.org,
+	Breno Leitao <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>
+Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into lib/crypto/
+Date: Tue, 29 Dec 2026 12:32:30 -0800
+Message-ID: <20261229203230.21820-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
+References: <20261228222145.1157409-1-ebiggers@kernel.org>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -66,33 +76,25 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 754D520027
-X-Stat-Signature: 6w4mh3n1f5yysic1ep8p68yne7hy813o
-X-Rspamd-Server: rspamout07
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+N9tH/h3xLt/Us/sa3zCD7yxOJA54nhHk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Gs+Mv0W1/VBmmC0k0dPqMruYA/BV/rWJZx54W0iN+Ec=; b=nvAB1Z1uwkPwpx+eXqt4yzs94KmRQCMXb7yP9u1c+5h5tsYhtxq+adUVqiMo5nISTlxtkmZ13x6ZL6ZKhkHSci5WgdrgxKoNhE1BJthIaGE8HHiD9NY+3ESbdKhEzkXKxHUR3Bx5zOxUDuKHqYLZGU9Oeoixwt1fVqjx82XUzFA=
-X-HE-Tag: 1798567328-613093
-X-HE-Meta: U2FsdGVkX1+iiVR5AerqRXXh8lOlFkAXflsBhmxlgR107BymPgJHGUCPit7L9J7Pqf2oLrT/tpvCv82fOXJHaz/jeEhrpsdJROz4ssOCekimtV5PMtwH12cN0if0s+CuAofUE1IN3XTmuJJvLr63q+u4V8jDq2MbmmMCo3VUutCjuhuBmPNKGFIW/2RdB9/BYVHQmg1iukKedVdvvbnqFAhh3lA4EamWwdfBoEziE+UDng+UqCOmpKDR+Ae7R3WpRvQ5D2hvHoTtCs46vsh0ASp4afVcfjMq4H2hCCyld2nPvfGAxyWoTuDGx2UjLZMQF9+nWyf7y8tIWnciOFXo71EBtgUjZm57
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Mon, 21 Dec 2026 18:02:55 +0100
-Jens Remus <jremus@linux.ibm.com> wrote:
+I tested the common changes and the arm64 CE paths in a KVM guest. AES
+and GHASH KUnit passed with KASAN and lockdep. dm-crypt wrote the same
+ciphertext as before with XTS and ESSIV.
 
-> I would not annotate the existing trampolines with only .cfi_signal_frame.
-> I haven't tested it, but an FDE with the flag and no register rules
-> would mark the frame as a signal frame without telling the unwinder
-> where the registers are.  I'd rather leave the vDSO alone and handle the
-> limit in the generic code:  when unwind_user_sigreturn() matches a
-> sigreturn trampoline at UNWIND_USER_MAX_SIGNALS, set state->done = true.
+On dm-crypt with the workqueues off XTS was no slower. ESSIV reads with
+512 byte sectors were 6% to 7% slower.
 
-Since VDSO is created by the kernel and the kernel would know that the user
-space task address happens to be in the VDSO area, couldn't you just make a
-separate table to use when the unwind enters the VDSO area? It doesn't need
-to be covered by the eh_frame.
+I also unlocked a LUKS root from an Ubuntu 24.04 initramfs with the
+removed modules listed in it.
 
-Is there a way to have another look up for s390 for VDSO area to figure out
-where the return address is?
+I checked sashiko's Kconfig point on patch 15 and it holds. I ran
+olddefconfig on a minimal config with DM_CRYPT and
+CRYPTO_AES_ARM64_CE_BLK and got neither CRYPTO_AES nor CRYPTO_XTS. I saw
+no such problem with a config based on the arm64 defconfig.
 
--- Steve
+Tested-by: Laveesh Bansal <laveeshb@laveeshbansal.com> # arm64 CE, patches 1, 4-7, 9-10, 12-18, 40
+
+Thanks
+Laveesh
