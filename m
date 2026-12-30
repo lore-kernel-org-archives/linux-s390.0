@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656402;
-	b=0hCj+ID1ztpZRJsbe7PhtjHWxDBS6Z4Ti2WQQjkfikKKY1vAcByPDzBQAZS42dk/GxrT
-	 Iv6igizkLo1kH+0thPjTjtW87GRORv1ajluEjX1chGsYHVzcgqepSFH/K9EKb21u54QYa
-	 TQ5EXLyk24Stvtyg7jP8irHmegU5Q7JXBo2vpeCFD5NYsimsGs4l79f6pcnqxxZHuy2c9
-	 iXaW5fwMSOUx0nihv91ncNpghPNJ+db9KrgGvudNbJrKccpC9wSpBSlP9iKBEKiwe3i5r
-	 hNjI8Y4BAm8oMxyxT4y4rAyJXDH4NotxGClEbhhHvVCm1Jt91pNvFhE2S2QzAluwU8w==
+	t=1798661320;
+	b=UHDCG2AB84VhrhS4MSmhP+8ZBLJswPSYHYKXW6AsIl8opA5Mzwg3gvsyYksnFM5kl9P/
+	 EOowhegI1aOsTM6x/DhvPJi8nHvTg2TvHEOHCx8ayvjhmZKoQcLZV19TlWJ4+VVncEnxw
+	 tBHVWXwdhLFyp1nD5ofiFL4G9XUWnINEfr3X7fQkhJAWiRh3nJB8qsjD8J36YXvsJzora
+	 Cd4pt4Hd/WQMQjRaJTkWDCAHh6spS+91ylVDW6gQ6i7jHtHXe1ZhdKu6YiYa3MGagl8VT
+	 WhT5V6q9mNB5zN/HW6azS0KK0Achx2/PGTeckQd0VAPO0LrOODWusg2ETmEXTUDo07g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661320;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ohcki+DT1Og3VDV3y+TFP8EiVH59Obg8Vv18Wlqc7AA=;
-	b=DwcDrwodHa1ljnBNbHYfUp2GSrA2sSvHSGd9DGfWOF6zFzTdWKOpsZoCBi09FG0RaMpq
-	 7jE/YrOlZaTPfF7LzcVG3LgWgLB1ZaWQ0wOlWSdxmzyML9yBKSvGhv2Xfzb34Q6iQB9Co
-	 KpBNNBCWdDeiVcl2MtqoTl5hGoGKVPq1UPqL5LGLjpPiE/OvbxxLkraLl+zyLdk583j29
-	 Uh9z+pc6oUoy1aIUBCfFusINt8Shk917qVE6lngXSNygDSJk5hWK6XOcbG/qjRsgrWvgb
-	 efwUTIlzJ5uYqU1GPEXSNDpJBuRfEjwYGGjgyf4HpUh5VyrcSjioNR8FR6czDEpf0aQ==
+	bh=W+m7mkmYJE60Jd+phzR60gLrqwq9kuXX7KV3bNi5dS4=;
+	b=ZMJRK2DDyLxvH8ACRfgcqxPkjTRFiCziraXSVDj8SxXJWYeNaVmklN/4i60+bMpH+rF4
+	 D7GGMfRbLOb/W4wb2GMw10anjtUpqUHVnPxmL1AAe8kuJSlpq9l385EoWUR7imrgFj0VM
+	 cNNSFjeh9AP6XmfuLAboW5GL/7vgzkZv68Yxng8p/mVSYd98E+TG057+Hb3J3MXTsV6Gx
+	 Wg4tCejuIE0EGgKpoy7VUQBbkKaBCNi18dtZQVDQxUd8lAHTmx6unKO86UNFym3mhW8UO
+	 cc1dQmYLlIr0fgkEDS5BAY8a8DUAu/rIYu83pFZJUMvtOWTkqiwCI6Db5L5KhAF2Igg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jGGu0U6J;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WZ6gwcgX;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D327606A31F;
-	Wed, 30 Dec 2026 18:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D327606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AB1606A683;
+	Wed, 30 Dec 2026 20:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AB1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jGGu0U6J
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DC1961A0B29;
-	Wed, 30 Dec 2026 18:46:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id B52F218;
-	Wed, 30 Dec 2026 18:46:27 +0000 (UTC)
-Date: Wed, 30 Dec 2026 13:46:26 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WZ6gwcgX
+Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id BB062120196;
+	Wed, 30 Dec 2026 20:08:31 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id 5342660011;
+	Wed, 30 Dec 2026 20:08:28 +0000 (UTC)
+Date: Wed, 30 Dec 2026 15:08:27 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v5 01/16] unwind: Add Minimal DWARF CFI bytecode
- interpreter
-Message-ID: <20261230134626.02271a9f@gandalf.local.home>
-In-Reply-To: <20261230134448.5ebeb40a@gandalf.local.home>
-References: <20261216053228.145757-1-irogers@google.com>
-	<20261216053228.145757-2-irogers@google.com>
-	<20261230134448.5ebeb40a@gandalf.local.home>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Ian Rogers" <irogers@google.com>,
+ linux-trace-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>,
+ "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev"
+ <agordeev@linux.ibm.com>, "Christian Borntraeger"
+ <borntraeger@linux.ibm.com>
+Subject: Re: [RFC PATCH v6 03/15] unwind_user: Support Minimal DWARF CFI
+ user-space unwinding
+Message-ID: <20261230150827.142ceb25@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-274587@kernel.org>
+References: <20261217054630.1711222-1-irogers@google.com>
+	<20261217054630.1711222-4-irogers@google.com>
+	<sashiko-outbox-274587@kernel.org>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
@@ -76,37 +68,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9dse54tu65si8hqs73rwqo6z7q5fp98c
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: B52F218
+X-Stat-Signature: j98zpfi8mqa3rkk3osspefuu3iu8zh5q
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 5342660011
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/OOF83CtEaQlpPh9KShlOyAxmPzKLlUDg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ohcki+DT1Og3VDV3y+TFP8EiVH59Obg8Vv18Wlqc7AA=; b=jGGu0U6JgcmrrDNmo+trfEDgdtKMd9L08vfQemzmRJOUZXRRnvSpwRgD9VQFbvkYaY+p0E8sSPdpEEN4w2W8O2nFBB4hrbkI6rh0PkmNGgOOVUa98bum6NhSmyMJFrTyW1ymhcLwro3+HNuGWu9IJcSgzH7xolg2xsTvyryz0Hk=
-X-HE-Tag: 1798656387-42498
-X-HE-Meta: U2FsdGVkX18soajUR/8Hujqf0x/hSOYycLw7Z/lGqIGNuoQj3zkYEo+11Shav2+Ab72GMmrOts1//DSfZXJbiHMCKSos4mTvrFCZEB2yXL/lXTybinKEOaFJKPM71VAKyr/j307ezYM7O/CtD7J7uF1y0uhTYSDi2uihDU6FbadbkIlX6Bf6PgW0G0XrH+T+dz+vi2cCIpfvxwEJn4Avu9LB9tEpKzU4ZvPS/mSEMByOOMVlCB4lbI/vSjspJWmtRxeyL1OP0iTLd3Ra9WF9YMV+UrUDoBgoWAjNebstjXVmPLiv6y2ZvHEobKIPrDwI+Diebw9kdyqfuJPxVYKwY1EycORp+hvPLwN94Yyw6wNC2Br0bmh1JhBQ6+6X+3IkGTTyow/9o+mp505PEa93vy9fis5r7FzJFiimVrzuovM2gwSag3RopA==
+X-Session-ID: U2FsdGVkX18W/3N7t+clg1XZSsvBBUoUBaLzdCQp9Q4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=W+m7mkmYJE60Jd+phzR60gLrqwq9kuXX7KV3bNi5dS4=; b=WZ6gwcgXXrZTGL/F8JUXtHf+LSWunbAfRYiZD7gqc7OTj9zRnk5yCcugkSxBHtyI67Aq4QSljGylLQZfI6gDSHKWO2vf3bjDpFv1Go2uZkvqSMkOgTZ6PJ6ptcFFMQ8jZwRVIfmVZAhwkDbctVtdfEnSoDU50hvUNRE/3alBngw=
+X-HE-Tag: 1798661308-482091
+X-HE-Meta: U2FsdGVkX18ynYzwVZOu1ESM5pl5ZEotxz7drmDARbcJ2xoCoeF3dZLX+TpxZ7gasLz2kKuOYVzzX2x2PPzULR/PGeq5eg/6FDCmLqLLIeogJ/X1aAc5x3N0XgFYJ396qMyTtt+Zsuxcc0ds4W6Tut81pJ3ZMpMrS3/PO+CW1KEiE0j0RNXhrgcP2hSEN/mkfwNGHsgEpwbEmKyLU27tQDgbX/c/3cwpRhPcq2VDilHeCdT8bnJ23p9gYHQLaz7QyBMTRAVkh2IHvmamLnaCTy1u94upOqS0qyqnCVq/cAmcQmiFi4w1bNz6J30Y9pfPFLEaz83bMgtNC4BTmH1f7DG2ZGWRXXbc
 
-On Wed, 30 Dec 2026 13:44:48 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+On Thu, 17 Dec 2026 06:01:31 +0000
+sashiko-bot@kernel.org wrote:
 
-> On Tue, 15 Dec 2026 21:32:13 -0800
-> Ian Rogers <irogers@google.com> wrote:
+> > diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+> > index 90ab3c1a205ef..b77ba40589c46 100644
+> > --- a/kernel/unwind/user.c
+> > +++ b/kernel/unwind/user.c  
 > 
-> > Add a strictly bounded DWARF Call Frame Information (.eh_frame /
-> > .eh_frame_hdr) interpreter (CONFIG_UNWIND_DWARF_CFI) matching SFrame's
-> > stack-unwinding state model and security properties, without requiring
-> > new toolchain sections or duplicating user-space unwind metadata.
-> > 
-> > Instead of implementing a general DWARF expression virtual machine or
-> > tracking arbitrary architectural register arrays, struct dwarf_cfi_row
-> > tracks only:  
+> [ ... ]
 > 
-> Was AI used to create this because the below looks very much like something
-> AI would write, as it's pretty unreadable. It has run-on equations that no
-> human would use.
+> > @@ -90,11 +292,35 @@ static int unwind_user_next(struct unwind_user_state *state)
+> >  	if (state->done)
+> >  		return -EINVAL;
+> >  
+> > +	if (state->nr_signals < UNWIND_USER_MAX_SIGNALS &&
+> > +	    unwind_user_sigreturn(state)) {
+> > +		state->sp_valid = true;
+> > +		state->nr_signals++;
+> > +		return 0;
+> > +	}
+> > +	if (state->done) {
+> > +		state->current_type = UNWIND_USER_TYPE_NONE;
+> > +		return -EINVAL;
+> > +	}
+> > +
+> >  	for_each_set_bit(bit, &iter_mask, NR_UNWIND_USER_TYPE_BITS) {
+> >  		enum unwind_user_type type = BIT(bit);
+> >  
+> >  		state->current_type = type;
+> >  		switch (type) {
+> > +		case UNWIND_USER_TYPE_CFI: {
+> > +			struct unwind_user_frame frame;
+> > +			bool signal = false;
+> > +
+> > +			if (!unwind_user_next_cfi(state, &frame, &signal) &&
+> > +			    !unwind_user_next_common(state, &frame, signal)) {
+> > +				state->sp_valid = true;
+> > +				return 0;
+> > +			}
+> > +			if (state->done)
+> > +				break;
+> > +			continue;
+> > +		}
+> >  		case UNWIND_USER_TYPE_FP:
+> >  			if (!unwind_user_next_fp(state))
+> >  				return 0;  
+> 
+> [Severity: Low]
+> Should -EINTR from unwind_user_next_cfi() abort the stack walk instead of
+> falling back to UNWIND_USER_TYPE_FP?
+> 
+> find_user_eh_frame_hdr() returns -EINTR when mmap_read_lock_killable() sees
+> a fatal signal, and unwind_user_next_cfi() propagates it without setting
+> state->done.  Falling through to FP unwinding can keep walking a dying task
+> and record bogus frames; setting state->done = true on -EINTR would stop it.
 
+Would it be bogus frames?
 
-I just realized I replied to v5. Yeah, you have too many patches :-p
+The FP would likely fail anyway though. :-/
 
-Anyway, I'm sure it is still relevant to v6.
+> 
+> > diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
+> > new file mode 100644
+> > index 0000000000000..7de53f0f53b78
+> > --- /dev/null
+> > +++ b/kernel/unwind/user_cfi.c  
+> 
+> [ ... ]
+> 
+> > +static int find_user_eh_frame_hdr(struct unwind_user_state *state,
+> > +				  unsigned long ip,
+> > +				  struct dwarf_cfi_user_hdr *out_hdr)
+> > +{  
+> 
+> [ ... ]
+> 
+> > +	seq_valid = mmap_lock_speculate_try_begin(mm, &seq);
+> > +	if (cache) {
+> > +		if (!seq_valid) {
+> > +			cfi_cache_reset(cache, /*mm=*/NULL, 0, 0, 0);
+> > +		} else if (cache->mm != mm || cache->exec_id != exec_id ||
+> > +			   cache->mm_seq != seq || cache->ws != state->ws) {
+> > +			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
+> > +		} else {
+> > +			for (i = 0; i < ARRAY_SIZE(cache->entries); i++) {
+> > +				const struct unwind_user_cfi_cache *c =
+> > +					&cache->entries[i];
+> > +
+> > +				if (!c->vma_end)
+> > +					break;
+> > +				if (ip >= c->vma_start && ip < c->vma_end) {
+> > +					cache->referenced |= BIT(i);
+> > +					if (!c->hdr.hdr_uaddr)
+> > +						return -ENOENT;
+> > +					*out_hdr = c->hdr;
+> > +					return 0;
+> > +				}
+> > +			}
+> > +		}
+> > +	}  
+> 
+> [Severity: Low]
+> Can 32-bit wraparound of mm->mm_lock_seq cause a stale cfi_cache hit here?
+> 
+> unwind_reset_info() keeps cfi_cache across kernel exits, and
+> vma_end_write_all() handles 32-bit mm->mm_lock_seq wraparound after 2^31
+> mmap write-lock cycles by resetting VMA seqcounts, without invalidating
+> per-task cfi_cache tables.
+> 
+> If a thread populates cfi_cache, stays idle across 2^31 mmap write-lock
+> cycles that remap a cached executable VMA, and then unwinds at the wrapped
+> sequence number, find_user_eh_frame_hdr() reuses the stale entry and
+> produces an incorrect or truncated stack trace.
+> 
+
+Well, that's a 1 in 4 billion chance of happening and the worse that can
+happen is a truncated or incorrect stack. We could add some logic to handle
+this, but I'm not really sure it is necessary.
 
 -- Steve
