@@ -1,82 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619453;
-	b=tIbZJxfsR/mO0wyPy/RurWCpvqiIUSCCwJtvVRtFxhBxNmcFtYe6Fcz+hgXYK/is2yO8
-	 p9M/KTr0NO5JYQVIyRaM+IfAQAY10U9L9Yqq/mvooG2OjtcUsg9MTlEoBB8kHr4DeEq04
-	 ZtrlSGHBm9iaR01KvGaLEnJo+QKysmLVQEtMe/sROoQgAnGCMK5wkhTcI2xg8vB5NAHg0
-	 swpOgyZ3es9+b4BoEaleNl8MCuQA4kPfKlTh59VjtxaY8WErLCePbmhd/xvHugz8xNQMM
-	 bKXItcpX0rr7ajNdylxd2lm4CB+F3YtXiXuWt2eW8u6LIdEML/3dWrz8G87RLfPnbKg==
+	t=1798621378;
+	b=WbYzzN7R9WUJtZ3N7HtTrlrzAodo6puDtrrg2C7b39BcgMD8uxJzerwW6aaMmaoAkWkF
+	 hSuHdgvx5UcdCWq7bxZQmroih9PcFWBbtK1/D80Nq+Ak3vMml6ER971Lm8Lpz2xxl6iMC
+	 d4pABak3rvPYrK+I1rRl075n1goK4LGdgVvl+qPivhnWBueO3SmZlbUB5x2jMiq2LmWCh
+	 dU1FOC1ITTEOWgsHuohbRC5E0K93Dok7EQ9wqbKmVxRBnpQIbOyh40HJGTMU+MHN9VJLn
+	 BPzck/uRfAcFLxaL5mzpY0iCP+FQepW+oj3t9bg/o+Ao1lleIXTYxQX1ttKLJuhVl8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619453;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VG+ph1Z6R6hWSdopnxQcX+6oBH6Jr4kpLVbb62hniCU=;
-	b=a+2JZSV7wWCVjsCnV9QPxfhs5MQVNXFlUBu7MR1TKORHRPmeTkrQng7Xs0VP9NuIbCLG
-	 Bwj6P57ZB8F1i111TO1eQi5tqlI0pKJiQDwp5rsPj6/fg9yKw2rawdTA8JCiL38MN0v5a
-	 xIpZIbvbNpsP/yth9h6vQzC9LwgUTZiNOdpIVtEis8NpSczlJ7ihWiI3fgdw5mcHQABzl
-	 Cxv4QTGhoNbPhKN9sSMy0jbv6UbVXn2d4joo4xbxhEKQKEDxtZ+TlFY/IMH/emToafx8l
-	 6t3bnb85C3m8K+yh/c98E/r93cBMiV4fjA8teODlwwyOp2Je8aOjMfBv+w798mQzcNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621378;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R37HhKOBKAIX8MULjcF3XpOgJU7UMZtY1zPIVZ5WBcg=;
+	b=qvoiwccxZ6ggsLzU8aLQvRIRFsr3HffviRcWv08nAVV4F9D726QodR4MBEYE9revS1qw
+	 i+o3t7UsYNka6nlDt0S4AILjpn1rsvJHy+ek8KGD+nLdFoyd3/eW9fT5iR27h7KFcivyb
+	 gxIAksxIzbU9YGV4iVup7lnFiwQoJmQP75oIUMsIuXrOrVd/jYeA06tg4QfK4j+Z6yqwX
+	 /D+NCukfNBcCZ7VyjETDNyUTwwkTkr3HPnoR0YexDfVlZrq+CmjnOTXH2jGWHkSWhKWvU
+	 cwxJ8t8YRhl9zcPfvhTlZbbrW7t5aBanL2woQ3hexdP5UUz8w06iZ9DljlSpIanRCVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qGkQkqmQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="HUWxVD/p";
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672B4606A31F;
-	Wed, 30 Dec 2026 08:30:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 672B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E35606A335;
+	Wed, 30 Dec 2026 09:02:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E35606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qGkQkqmQ
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU70Gl2163270;
-	Wed, 30 Dec 2026 08:30:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VG+ph1
-	Z6R6hWSdopnxQcX+6oBH6Jr4kpLVbb62hniCU=; b=qGkQkqmQNMgdUi4xmVRmht
-	+gYpKtiRGz1CxdVDsVffV+97E65TXRKbDFSD7Dn9oGKwLzY5ze42vgqdqWBUhCJL
-	M5eWxLkONN27MBHh2wYM4S55Um1d+pbmVshr30akeTcMcMc5dcN1xStWhtaxSuUW
-	BQQtYfxppcImlhYV0UKkPM+XhchMqT649uq5EXw8BkZjguv2igclQGSxzvHzV9Vn
-	AcZLB92BtouimX8HSTMS1e6jYAZmP3pxJf8E4WJxyiPD1JXd1S5AXws37Y5Bu+ry
-	geGAz8Ul8f+KrohcjUu8dW26JVefq1sKC035neu1J311zT3KlRCa88BHq2al6nIg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58r562b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 08:30:45 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6YZIN2970516;
-	Wed, 30 Dec 2026 08:30:45 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpquh803-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 08:30:45 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BU8Uh9t52429100
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 30 Dec 2026 08:30:43 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7100F5805C;
-	Wed, 30 Dec 2026 08:30:43 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1F02D5805D;
-	Wed, 30 Dec 2026 08:30:37 +0000 (GMT)
-Received: from [9.123.15.38] (unknown [9.123.15.38])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 30 Dec 2026 08:30:36 +0000 (GMT)
-Message-ID: <2c2b67e2-bfc3-4db5-8669-91f6a168e532@linux.ibm.com>
-Date: Wed, 30 Dec 2026 14:00:35 +0530
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HUWxVD/p
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798621368; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=R37HhKOBKAIX8MULjcF3XpOgJU7UMZtY1zPIVZ5WBcg=;
+	b=HUWxVD/p/SGqeJLwkU2QsAT1lyRd8f9E+Ng/X4LE8FtI5Nz8+YJIN2BbgSiMLLZIFiTuar33THhdjVEnC8WiqbklXDYnObr0KF6FqivNhi0HA2ctCQx5ChD+3Yea4bNPyz55WrINmFBlk257u6BMrouKR6clya7z57P8n3ZeCWA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfGw_1798621363;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfGw_1798621363 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 30 Dec 2026 17:02:45 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: linux-pci@vger.kernel.org
+Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
+	"Oliver O'Halloran" <oohall@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Gerd Bayer <gbayer@linux.ibm.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>,
+	Matt Evans <mattev@meta.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 0/9] PCI: Block IOMMU activity during slot and bus resets
+Date: Wed, 30 Dec 2026 17:02:25 +0800
+Message-ID: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -86,99 +95,102 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] s390/ctcm: Serialize fsm_timer event and argument
- updates
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-        pabeni@redhat.com, wintera@linux.ibm.com, aswin@linux.ibm.com,
-        hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
-        borntraeger@linux.ibm.com, svens@linux.ibm.com, kees@kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        Sashiko <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
-References: <20261221102720.4009317-1-nagamani@linux.ibm.com>
- <20261229172543.2c09ee27@kernel.org>
-Content-Language: en-US
-From: Nagamani PV <nagamani@linux.ibm.com>
-In-Reply-To: <20261229172543.2c09ee27@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMSBTYWx0ZWRfX0NUpzkgTMd+9
- qWmF74hYYrqzKhpfPOkv8m8mdhNyrHPzusZztedzlf3t1AXtw1NPF+kMnwdOYMZUHlJQrwC0Ld9
- ooJv1zm4BATqNkrSjQJxcTXykhiF3ejy5Youqzp+QXQcr0Z1F4FBGHI1VQUh/fMaIeKebzfnJPq
- GGxi/Fv9Lz/NVsgovUbQy+HXdK+pVA6fB2EcUfInrCB7Y7jcmcFt7mhDwQYBt1y4nJ1If8ORY/7
- uzooZxyTBgRaxnuKcvl2Fhja0eyYYQYWh7ctgAqAGfZbRox1RG972bczIq56fvgwoteIB+HlXcT
- nBuDQjPTSVhF2UwkyQzMFD0MV9G06qesXAN4oNBNDhsM2/yEOVw4OUlIPW7wEH549oD4Dq4ldgD
- R4u5yT0MZd6RHNa9CTxZ5xRPevM0NR9pnM35iwrBr0oQDrTimMHuUoRh9Hyui4fBPMcnkIynBKD
- G5zFZTaUdeMV60fkBaw==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b34c136 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=4sVkdx-JDwXVBjJAibEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: QiJ96_t8n28sfDs7hYiWhBDH_6BilUeo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMSBTYWx0ZWRfX7yp7A/NcnxFD
- iGJ56z8c7xp1kl6H4XNKzx1rylmEjGsz8RbFbGVMQXTC2xmci9s5cfwqfveod1TP5YWTCzY1He6
- 78iFngqAuHcowrrEQ4M9UzAUABNCFPE=
-X-Proofpoint-ORIG-GUID: 3ibgsQjbvIbTfC7n-Fj5H0h8evYlfUfQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300031
+Content-Transfer-Encoding: 8bit
+
+Slot and bus resets can reset several functions and downstream devices.
+This series blocks IOMMU activity before the physical reset and restores
+it before driver reset_done callbacks.
+
+The reset path uses referenced scopes and rechecks the topology. It
+restores PCI config, ACS and PASID state before IOMMU RID/PASID state and
+ATS re-enable, then invokes driver callbacks only after the entire scope
+has recovered.
+
+It also fixes reset object lifetime and lock context handling for IOMMU
+groups, hotplug slots and subordinate buses, and propagates transient
+reset serialization failures through PowerPC EEH.
+
+Ordinary function reset behavior is unchanged. AER PCI_RESET_NO_RESTORE
+is outside the new IOMMU blocking coverage.
+
+---
+
+Changes in v4:
+- Complete locked link retraining and rollback, fail-fast public reset
+  locking and PowerNV -EAGAIN propagation.
+- Track reset cookie/depth across nested completion and release/reprobe;
+  reject blocked-alias probing and avoid release-domain attachment after
+  pre-attach rejection.
+- Use stable VFIO slot membership, per-slot multi-slot reset and precise
+  -ENOTTY-only fallback.
+- Expand production-path KUnit coverage to 39 cases, including hotplug
+  alias probing, deinit, retrain contention and multi-slot cleanup.
+- Fix intermediate-build dependencies, reduced-configuration stubs and
+  kernel-doc.
+
+Validation:
+- ARM64 W=1 object builds at each of the nine patches.
+- LOCKDEP, no-LOCKDEP and KASAN+DEBUG_KOBJECT_RELEASE QEMU: 39/39 each.
+- PowerPC PowerNV hotplug, EEH and pseries objects built with Clang 17
+  and LLD.
+- Reduced builds: no-IOMMU, no-IOV, no-KUnit, PCI_QUIRKS=n and
+  PCIEPORTBUS=n.
+- L3 security review: no findings.
+- checkpatch: no errors.
+
+AI-assisted code analysis and KUnit development were used during this
+rework.
+
+v3: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+
+Jiangtian Feng (9):
+  IOMMU: Add safe group handling for PCI resets
+  PCI: Retain slot and bus references during resets
+  PCI: Serialize hotplug resets and add locked bus wait
+  PCI: host-common: Use locked reset during root-port recovery
+  powerpc/EEH: Propagate rescan lock state through PE resets
+  PCI: Serialize public bridge resets with rescan/remove
+  PCI: Block IOMMU activity during slot and bus resets
+  VFIO: PCI: Retain reset slot references
+  PCI: KUnit: Test IOMMU-aware slot and bus resets
+
+ arch/powerpc/include/asm/eeh.h               |    2 +-
+ arch/powerpc/include/asm/ppc-pci.h           |    1 +
+ arch/powerpc/kernel/eeh.c                    |   46 +-
+ arch/powerpc/kernel/eeh_driver.c             |    2 +-
+ arch/powerpc/platforms/powernv/eeh-powernv.c |   15 +-
+ arch/powerpc/platforms/pseries/eeh_pseries.c |    3 +-
+ drivers/iommu/iommu-priv.h                   |   11 +
+ drivers/iommu/iommu.c                        |  354 +++-
+ drivers/pci/Kconfig                          |   10 +
+ drivers/pci/ats.c                            |    7 +-
+ drivers/pci/controller/pci-host-common.c     |    2 -
+ drivers/pci/hotplug/pci_hotplug_core.c       |    9 +-
+ drivers/pci/hotplug/pciehp.h                 |    6 +-
+ drivers/pci/hotplug/pciehp_ctrl.c            |    2 +-
+ drivers/pci/hotplug/pciehp_hpc.c             |   22 +-
+ drivers/pci/hotplug/pciehp_pci.c             |   30 +-
+ drivers/pci/hotplug/pnv_php.c                |   12 +-
+ drivers/pci/hotplug/s390_pci_hpc.c           |    3 +-
+ drivers/pci/iov.c                            |   10 +-
+ drivers/pci/pci.c                            | 1046 ++++++++--
+ drivers/pci/pci.h                            |    9 +
+ drivers/pci/pci_kunit_group_test.c           |  691 +++++++
+ drivers/pci/pci_kunit_test.c                 | 1941 ++++++++++++++++++
+ drivers/pci/pcie/bwctrl.c                    |   33 +-
+ drivers/pci/quirks.c                         |   30 +-
+ drivers/pci/slot.c                           |   13 +-
+ drivers/vfio/pci/vfio_pci_core.c             |   55 +-
+ include/linux/iommu.h                        |   12 +
+ include/linux/pci.h                          |   17 +
+ include/linux/pci_hotplug.h                  |    4 +-
+ include/linux/vfio_pci_core.h                |    1 +
+ 31 files changed, 4157 insertions(+), 242 deletions(-)
+ create mode 100644 drivers/pci/pci_kunit_group_test.c
+ create mode 100644 drivers/pci/pci_kunit_test.c
 
 
-
-On 30/12/26 6:55 AM, Jakub Kicinski wrote:
-> What does that lead to? A crash? 
-
-I found no path to a crash or memory corruption.  Only
-priv->restart_timer is armed with different events (DEV_EVENT_START,
-DEV_EVENT_RESTART, DEV_EVENT_STOP), and always with the net_device as
-argument, so the argument is never of the wrong type.  The effect is an
-unintended event for the device FSM, for example a STOP delivered while
-the device is running, which stops its channels, or a START or RESTART
-delivered twice.  The other fsm_timers use a fixed event and argument.
-v2 states this in the commit message.
-
-> 
->> Cc: stable+noautosel@kernel.org # no observed failure
-> 
-> Did you add this tag yourself or did your LLM add it?
-
-I added it myself.  The earlier ctcm series went in with
-stable+noautosel, and I used the same tag here because no failure has
-been seen outside a test module.
-
-> I'm not sure what this means - not seen in real life or you haven't
-> triggered the race even artificially?
-> 
-
-Not seen in real life.  It was found by code review and triggered
-artificially: a test module with a private copy of fsm.c re-arms one
-fsm_timer from several CPUs.  On the unpatched code it shows:
-
- - a few event/argument mismatches per minute with no injected delay
-   (5 in 45 s on 8 CPUs);
- - about 1100 mismatches in 10 s with a 500 us delay injected between
-   the two stores;
- - duplicate deliveries (11 to 311 in 8 s) and delivery of a cancelled
-   arm with the callback entry delayed.
-
-With v2 there were none in any of these runs.  The module does not go
-through the driver's own paths.  The tag comment is reworded in v2 to
-"not seen outside a test module", and the commit message says the same.
-
-> Please address these questions / improve the commit msg
-> and address sashiko feedback in a timely manner.
-
-I replied to both Sashiko reviews earlier today.  v2 adds an ->armed flag
-so a cancelled arm is never delivered, and will be sent shortly.  The
-lock-free change for the fixed-pair timers will follow for net-next once
-v2 is merged there.
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+-- 
+2.47.3
 
