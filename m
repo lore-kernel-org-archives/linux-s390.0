@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593945;
-	b=hlntbswwUBCsGBkOb0A5O4MFq0PwOxgIQGdXGqxn7f8Te2EV1ct8QFU8iuL6V+7YIvBL
-	 vXWBPVSWriSDdpVZ+tRPG+tnfFQITjEQMdtAuUa5B1ZSOTHvRbNry9SJ6JZNsKI73fLyX
-	 KKB0XEsd16leGBdmHWE9ag5TL9fuFSH730kKUtlPfthOR5+Ue9TgC26WdEe5RtHQOZFwW
-	 I8lMAcMJVrRLUAowqlpgW01Av8Pyl+w9lm+p72Hi/1cCOGMz7Cw+RTOx1RmlPoZQyBxoV
-	 fP3v0JYzZB3qx62k9sZcZmac3ytohbc5PDXTxnbNbiikTHHEM7cOANxUy2UsgCPKYCQ==
+	t=1798614586;
+	b=psY3IJooxmBiI2iIah5UQ969QW2mNPR6bkHhz7OqVI6+FEVU1mInvkr2ts9JZGHuSPyH
+	 FuZyxliLZGdgQ3UMJ2v7k6ilpfW9kTzRXyyq+YA/I0YJBBDI1RNmX9/P8Tyb9O++Ebztm
+	 MMHfEARdx99ta2eb9fTPdkBAZRqwvDOCK94xwsZnBZAfc0TTJqHED1s8CHxxSDj2We9Mk
+	 LwAkBNSdbaw3x/a5KC5bvAmwjI/o58073LcAdxCVMna5+uesrqEDQBOo99mp+O2t2cRF4
+	 jCmQDMTWNkvd7JH5VYYHcFDh5N5VOTH4yTla9cgNU7/zVYGj5xGiMW1iMFr951cSovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593945;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=y6fFYjFnf5YVXEz0pWBIKOkvaKG/YLNtNeWdxxy59sc=;
-	b=ZSFpVM/yjWBbIumtMXNX42sLxdC2caniQCCWsnxjsecfKBKDszeOEXUCmCFkucQ59XuL
-	 u0ZByGPp3WLYEJwtd0nqgh4sI7KY1adTKc2LawzDekAxdhsitbJOyBqigzH/2fkZJddBC
-	 r9Ao2vR19XOpx6DCXlbl+7Oo+n/G09lElLy9b4aF60zMtmgWf61yhueR8EnUBek0PnX/a
-	 P0PydWmyRt+bdrW2qwbq7zxzLQxdnalABBGoyNtpHZ/Efh6Cx11NBKAUUm56mg/RajMW7
-	 Mq6zY3xts6ULhnUXx6qpK15yDygGjrQQriw+kq7RAp/zo4z7LF9a/32Ggz7YPR95nZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614586;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=44QnS2lvZDYzeLirTeTmqwV+CyUMolxL3f87Q5oXwNE=;
+	b=L3m/9Ao9vmV6bW/pwAo3kHX0IxLSx9rMjJ9BFLGomqVSp06rU2nHXHNg22ICyQzyObYE
+	 MfxVBL56Atr/rxFp0OtL4aVl2KDqbSWPpkNA0fSuIYarlkHFnUO7yUD9zXPufqFLrRhfT
+	 A2tZYus+7eSf4Tkpedca+1LI1hnu1TE+bVW2a8qhlwgheTPm/Ed27eznBeEj8aq1R9Sjz
+	 W5i4nAHkK3GeaRAffzi2+BicBb+W7HWfyPuSX4XXQ8CeN7/ibnGaUCSvVcKAXPlajqPHN
+	 VUpQHHqQ7uQaV1HEaZD3z6Ogen67ycE+Oh1YHmHKxrgHix8BI6RG1ODzgihXKeuhVzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZEh/8pN7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IPe7Gs7n;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CCC606A31F;
-	Wed, 30 Dec 2026 01:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4F5606A31F;
+	Wed, 30 Dec 2026 07:09:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA4F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEh/8pN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53F3E1F000D9;
-	Wed, 30 Dec 2026 01:25:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593944;
-	bh=y6fFYjFnf5YVXEz0pWBIKOkvaKG/YLNtNeWdxxy59sc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZEh/8pN7C9kwAuXcrdzNS/Rg4T6VLG7jYO6tCvdSwangUpniiwwcuHTctesHDXEmp
-	 E7PDFpQqpscLu5G/LNcI1nLhBMxu1z6l32gnPWD4mFCQJqvFqXJQKQswHj6bjl04dj
-	 TBQRBmL0GQapfYxRft6Lpczvm40W5kCVq98KF6OdY2IiWm7Nj3uxYJZRmhnIAUCn+u
-	 /VJ5fuGmJjdgwgm8nPxkOnXf4o06/YmhfgrWJDXqsA9BjLkG2gIXEs+Aiu+F6OR9jN
-	 v3mFcM9N3S9Ysqif7dohZNaAewZApf9ip+2/irF6EzleTEf/q8BrvyJzbjWQc0XdHK
-	 eeyj77FGJ08xQ==
-Date: Tue, 29 Dec 2026 17:25:43 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Nagamani PV <nagamani@linux.ibm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, wintera@linux.ibm.com, aswin@linux.ibm.com,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, kees@kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org, Sashiko
- <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
-Subject: Re: [PATCH net] s390/ctcm: Serialize fsm_timer event and argument
- updates
-Message-ID: <20261229172543.2c09ee27@kernel.org>
-In-Reply-To: <20261221102720.4009317-1-nagamani@linux.ibm.com>
-References: <20261221102720.4009317-1-nagamani@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IPe7Gs7n
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU70KML467857;
+	Wed, 30 Dec 2026 07:09:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=44QnS2
+	lvZDYzeLirTeTmqwV+CyUMolxL3f87Q5oXwNE=; b=IPe7Gs7na/DuSwnAWT/OSo
+	UoBnzKlR6OM7dVyvUoHZkrih5XdoImkk14xG88TyiXF0USUSbU67zFRbY9vKGsWO
+	gsQp9+0uGxmFbY301rtRW/q745T0g0Ll3EKQQZ5wFFAQLonbE5in7X5A+XCCNt9N
+	ezqpDc/nr4XXe/1zTDH5DjBirAA1bA4Pk11H2UHmu2YRY3rti/CjWmSaftF3aIzl
+	0FzxNIfwFvf1hAVNwjtNczraxME9IPvQ5UupiHhKH0Hu3csXjRiw6Pheo5gpyHbz
+	srDxbotGLZPv6OKHEcnVFZE+gTyogfbgo0oLtAkQqzn3uDj3lsnZOUHaZ3GlT2vA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40e4w7q-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 07:09:38 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6YMHZ999783;
+	Wed, 30 Dec 2026 07:09:37 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgtmm0-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 07:09:37 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BU79aJs197582
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 30 Dec 2026 07:09:36 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AD8EF5805C;
+	Wed, 30 Dec 2026 07:09:36 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 504D758054;
+	Wed, 30 Dec 2026 07:09:34 +0000 (GMT)
+Received: from [9.123.15.38] (unknown [9.123.15.38])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 30 Dec 2026 07:09:33 +0000 (GMT)
+Message-ID: <df41528c-a8f0-4ea0-833c-ab3b21e997d7@linux.ibm.com>
+Date: Wed, 30 Dec 2026 12:39:32 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -63,42 +85,74 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] s390/ctcm: Serialize fsm_timer event and argument
+ updates
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>
+References: <20261221102720.4009317-1-nagamani@linux.ibm.com>
+ <sashiko-outbox-284129@kernel.org>
+Content-Language: en-US
+From: Nagamani PV <nagamani@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-284129@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNyBTYWx0ZWRfX8/jV8tX7RmIL
+ GlwwA6aaMIQPvYHhKwaJL4AgR8FQaoeQ8QwkwIsnmTwZzw+lyNzPrp7GwHPVkBeqtMV1UEjpS9k
+ rUhvQYwgusrE/ddj3xo3aGnlvA2Gp3U=
+X-Proofpoint-ORIG-GUID: YCpyNH_yKu8xeilUH-ao25C6r7g2M9x5
+X-Proofpoint-GUID: YCpyNH_yKu8xeilUH-ao25C6r7g2M9x5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNyBTYWx0ZWRfX9MSmT8HhOY6f
+ foV4PNTFDRM7tzii9s4IN4puImMRW9kSiNXAIDNJ9+FNmkiCnZH+FUjGdtwCHr4VTSFy87GKuqY
+ 1kFr59LbghIfk0xhjOoNW58c3RfXeB/kv43U+/+PAyDalvfNE98kmsj4RMLX+WF7u8vZGFsrp/a
+ bvE8IvEgQhvYyB/TjbZpYIwJEQEbzkR8pry0jATesyLDEBbmNxU99sy+ryGHBQKI2OewUbE1Ioj
+ mwxRs7VJBUCE+DL+g5l3hOEx4BavwISGug3FiCIBrXQtgOqrNzEN+Q/ib3+EkmViSaVfvzkFJ9E
+ NJ23dcdfUEhBZVmrYvuL2QFzuxbNeX9aaHpVShhDxeooq3YNlzXgtrqSx4gDRiNsXlNlRKk9ph+
+ FhVeyZrtbPY4pchfO1eSSqjYNMTbU0AFUztc+cJAORsLgVSyxhYdNbvuDQTIofUivNTOmih2DJg
+ nc866egAktnX7MmBK/A==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b34ae32 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=aRPlPRMa2KhdUX1lUzYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1011 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300027
 
-On Mon, 21 Dec 2026 11:27:20 +0100 Nagamani PV wrote:
-> fsm_addtimer() and fsm_modtimer() store expire_event and event_arg with
-> plain stores before calling mod_timer(). fsm_expire_timer() reads both
-> from timer softirq context, with no lock or barrier shared with the
-> writer.
+Thanks for the review.
+
+
+On 22/12/26 3:57 PM, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can an ABA transition on timer_pending(&this->tl) cause fsm_expire_timer()
+> to deliver a cancelled timer's event?
 > 
-> If a timer is re-armed while it expires on another CPU, the callback can
-> read the new expire_event with the old event_arg. It can also read the
-> pair of the new arm before that arm has expired, so that the FSM sees
-> the event twice.
 
-What does that lead to? A crash? 
+Yes.  v2 adds an ->armed flag, set by fsm_addtimer()/fsm_modtimer() and
+cleared by fsm_deltimer(), all under the per-timer lock.  The callback
+delivers only if the timer is armed and not pending, so a cancelled arm is
+never delivered.
 
-> Protect the pair with a spinlock taken by the arming functions and by
-> the callback. The callback returns without delivering if the timer is
-> pending again: the pair then belongs to the re-armed timer, which
-> delivers it on expiry unless it is cancelled first. fsm_event() is
-> called after the lock is dropped, so FSM actions can re-arm the timer.
+> [Severity: Medium]
+> Does acquiring spin_lock_irqsave(&this->lock, flags) across mod_timer()
+> add avoidable overhead on the CTCM transmit hot path?
 > 
-> This relies on fsm_addtimer() no longer calling timer_setup() on an
-> already initialized timer; see commit 10c339aff290 ("s390/ctcm: Fix timer
-> corruption in fsm_addtimer()").
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/r/178900839135.219967.4379937251971534684@kernel.org
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable+noautosel@kernel.org # no observed failure
+It adds one uncontended per-timer spinlock next to mod_timer(), which takes
+the timer-base lock the same way.  I have not measured a difference.
 
-Did you add this tag yourself or did your LLM add it?
-I'm not sure what this means - not seen in real life or you haven't
-triggered the race even artificially?
+You are right that only priv->restart_timer changes its (event, arg) pair;
+I checked all fsm_addtimer() call sites.  Binding the pair at setup for
+the other timers is an optimization, not a fix, so I will send it
+separately to net-next once v2 is merged there.
 
-Please address these questions / improve the commit msg
-and address sashiko feedback in a timely manner.
--- 
-pw-bot: cr
+
