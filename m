@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621378;
-	b=WbYzzN7R9WUJtZ3N7HtTrlrzAodo6puDtrrg2C7b39BcgMD8uxJzerwW6aaMmaoAkWkF
-	 hSuHdgvx5UcdCWq7bxZQmroih9PcFWBbtK1/D80Nq+Ak3vMml6ER971Lm8Lpz2xxl6iMC
-	 d4pABak3rvPYrK+I1rRl075n1goK4LGdgVvl+qPivhnWBueO3SmZlbUB5x2jMiq2LmWCh
-	 dU1FOC1ITTEOWgsHuohbRC5E0K93Dok7EQ9wqbKmVxRBnpQIbOyh40HJGTMU+MHN9VJLn
-	 BPzck/uRfAcFLxaL5mzpY0iCP+FQepW+oj3t9bg/o+Ao1lleIXTYxQX1ttKLJuhVl8A==
+	t=1798621381;
+	b=bDlwqB0GmYGo+9Pow28eO0BHv0aZq0oHR3pKzatCMwleZMenxi0jNXqjy+ONP7JvX8o1
+	 /zmmS0dwQ9I/fVP4ip6lpTzinbCsf1BnNFtWDL0X9YhVU0cGml/zPOpWMOOMrb034M48M
+	 LyNWiKv3st+Dj1zY/3I0oH7lHbRtrTeeN+XQSU31Zw3zWr9Qk8yr5qRa08My0+PDqVRVK
+	 DO9WlPZXhTkF2/Q62s1okBFz/lWUUzA/AkIuZyXR6Y4VuK0Ow2WQXqMvEXUZrjWCy5RTy
+	 9NQND4hc4Dy3cmEyduK76Ydr83Hil0ulIn7MJksOVV7OQwMBYuYAO5ZwtazAD38BkbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621381;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=R37HhKOBKAIX8MULjcF3XpOgJU7UMZtY1zPIVZ5WBcg=;
-	b=qvoiwccxZ6ggsLzU8aLQvRIRFsr3HffviRcWv08nAVV4F9D726QodR4MBEYE9revS1qw
-	 i+o3t7UsYNka6nlDt0S4AILjpn1rsvJHy+ek8KGD+nLdFoyd3/eW9fT5iR27h7KFcivyb
-	 gxIAksxIzbU9YGV4iVup7lnFiwQoJmQP75oIUMsIuXrOrVd/jYeA06tg4QfK4j+Z6yqwX
-	 /D+NCukfNBcCZ7VyjETDNyUTwwkTkr3HPnoR0YexDfVlZrq+CmjnOTXH2jGWHkSWhKWvU
-	 cwxJ8t8YRhl9zcPfvhTlZbbrW7t5aBanL2woQ3hexdP5UUz8w06iZ9DljlSpIanRCVA==
+	bh=cd2wH3bTzTebmcoZMuB/NJ6jcRqBHklZAxnsunna2Xo=;
+	b=QsyMFwMBZXB4Gbol4J3O20FA7KByzdyrcBXBszfLNtburvccZ4fXguZnPPXiNknFGK2D
+	 0dhOVggJuxTueMa3oFLI0grCApdPYTkAgmTSGUuf9MWBKUe7eyZ3Ff7Ft3yTyBnsIGEGX
+	 o/mo2nC0wW4Y30WfzMH0eEMlursIqdVheXWa+QWlYWdBpT8yRl/PG5NYygnzjYYZRfFiT
+	 avuNPv9PDuDHHzI05Kl37qwFPfPLx/Eu9GwJe3sf7IgRjU31Qtq534UN67cIpwhPp/DUQ
+	 8TkFvJ/UG53F7J2l53M7kSQyCEOO/c+u54cWwNKHwLIhSNR2EAw91bB3oRTr+HI3X9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="HUWxVD/p";
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LY6HDJiE;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E35606A335;
-	Wed, 30 Dec 2026 09:02:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E35606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF962606A68E;
+	Wed, 30 Dec 2026 09:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF962606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HUWxVD/p
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LY6HDJiE
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798621368; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=R37HhKOBKAIX8MULjcF3XpOgJU7UMZtY1zPIVZ5WBcg=;
-	b=HUWxVD/p/SGqeJLwkU2QsAT1lyRd8f9E+Ng/X4LE8FtI5Nz8+YJIN2BbgSiMLLZIFiTuar33THhdjVEnC8WiqbklXDYnObr0KF6FqivNhi0HA2ctCQx5ChD+3Yea4bNPyz55WrINmFBlk257u6BMrouKR6clya7z57P8n3ZeCWA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfGw_1798621363;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfGw_1798621363 cluster:ay36)
+	t=1798621371; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cd2wH3bTzTebmcoZMuB/NJ6jcRqBHklZAxnsunna2Xo=;
+	b=LY6HDJiEhZLAvkGrtxn2JBh+YN7N9Mc2jlamOS6teLQc0EXiS0spzTOrHCN7Hi2xnlCKXYL+xo03NfHCjqpoDsxkQjDM9SJpOvt/9znFaDzuXaq9m2VleLzqkUGpGnqJxRJYJkMUWx89j0pBMWaVXC3pfX+u/wiZBMr7qTNQ974=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfI4_1798621366;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfI4_1798621366 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 17:02:45 +0800
+          Wed, 30 Dec 2026 17:02:49 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -80,12 +80,12 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v4 0/9] PCI: Block IOMMU activity during slot and bus resets
-Date: Wed, 30 Dec 2026 17:02:25 +0800
-Message-ID: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 1/9] IOMMU: Add safe group handling for PCI resets
+Date: Wed, 30 Dec 2026 17:02:26 +0800
+Message-ID: <c4a16977d39c2a8c87d79aabec15d77352700976.1798619407.git.jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
-References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
+References: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -97,100 +97,529 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Slot and bus resets can reset several functions and downstream devices.
-This series blocks IOMMU activity before the physical reset and restores
-it before driver reset_done callbacks.
+PCI reset preparation and restoration can race with group removal,
+reprobe and handle replacement. Serialize group lookup with
+iommu_probe_device_lock and hold a group reference and the group mutex
+through each operation.
 
-The reset path uses referenced scopes and rechecks the topology. It
-restores PCI config, ACS and PASID state before IOMMU RID/PASID state and
-ATS re-enable, then invokes driver callbacks only after the entire scope
-has recovered.
+Track reset cookie and depth across prepare/done so nested resets,
+release/reprobe and stale completion cannot restore the wrong group
+device generation. Reject new preparation until stale depth is drained.
 
-It also fixes reset object lifetime and lock context handling for IOMMU
-groups, hotplug slots and subordinate buses, and propagates transient
-reset serialization failures through PowerPC EEH.
+Check DMA aliases when preparing a reset and when attaching a newly
+probed device. Reject aliases of blocked devices, including non-ATS
+siblings, and skip release-domain attachment only when pre-attach
+validation rejected the device. Preserve non-ATS and non-IOMMU no-op
+paths.
 
-Ordinary function reset behavior is unchanged. AER PCI_RESET_NO_RESTORE
-is outside the new IOMMU blocking coverage.
-
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
+ drivers/iommu/iommu.c | 269 +++++++++++++++++++++++++++++++++++++-----
+ drivers/pci/ats.c     |   7 +-
+ include/linux/iommu.h |  12 ++
+ include/linux/pci.h   |   4 +
+ 4 files changed, 262 insertions(+), 30 deletions(-)
 
-Changes in v4:
-- Complete locked link retraining and rollback, fail-fast public reset
-  locking and PowerNV -EAGAIN propagation.
-- Track reset cookie/depth across nested completion and release/reprobe;
-  reject blocked-alias probing and avoid release-domain attachment after
-  pre-attach rejection.
-- Use stable VFIO slot membership, per-slot multi-slot reset and precise
-  -ENOTTY-only fallback.
-- Expand production-path KUnit coverage to 39 cases, including hotplug
-  alias probing, deinit, retrain contention and multi-slot cleanup.
-- Fix intermediate-build dependencies, reduced-configuration stubs and
-  kernel-doc.
-
-Validation:
-- ARM64 W=1 object builds at each of the nine patches.
-- LOCKDEP, no-LOCKDEP and KASAN+DEBUG_KOBJECT_RELEASE QEMU: 39/39 each.
-- PowerPC PowerNV hotplug, EEH and pseries objects built with Clang 17
-  and LLD.
-- Reduced builds: no-IOMMU, no-IOV, no-KUnit, PCI_QUIRKS=n and
-  PCIEPORTBUS=n.
-- L3 security review: no findings.
-- checkpatch: no errors.
-
-AI-assisted code analysis and KUnit development were used during this
-rework.
-
-v3: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
-
-Jiangtian Feng (9):
-  IOMMU: Add safe group handling for PCI resets
-  PCI: Retain slot and bus references during resets
-  PCI: Serialize hotplug resets and add locked bus wait
-  PCI: host-common: Use locked reset during root-port recovery
-  powerpc/EEH: Propagate rescan lock state through PE resets
-  PCI: Serialize public bridge resets with rescan/remove
-  PCI: Block IOMMU activity during slot and bus resets
-  VFIO: PCI: Retain reset slot references
-  PCI: KUnit: Test IOMMU-aware slot and bus resets
-
- arch/powerpc/include/asm/eeh.h               |    2 +-
- arch/powerpc/include/asm/ppc-pci.h           |    1 +
- arch/powerpc/kernel/eeh.c                    |   46 +-
- arch/powerpc/kernel/eeh_driver.c             |    2 +-
- arch/powerpc/platforms/powernv/eeh-powernv.c |   15 +-
- arch/powerpc/platforms/pseries/eeh_pseries.c |    3 +-
- drivers/iommu/iommu-priv.h                   |   11 +
- drivers/iommu/iommu.c                        |  354 +++-
- drivers/pci/Kconfig                          |   10 +
- drivers/pci/ats.c                            |    7 +-
- drivers/pci/controller/pci-host-common.c     |    2 -
- drivers/pci/hotplug/pci_hotplug_core.c       |    9 +-
- drivers/pci/hotplug/pciehp.h                 |    6 +-
- drivers/pci/hotplug/pciehp_ctrl.c            |    2 +-
- drivers/pci/hotplug/pciehp_hpc.c             |   22 +-
- drivers/pci/hotplug/pciehp_pci.c             |   30 +-
- drivers/pci/hotplug/pnv_php.c                |   12 +-
- drivers/pci/hotplug/s390_pci_hpc.c           |    3 +-
- drivers/pci/iov.c                            |   10 +-
- drivers/pci/pci.c                            | 1046 ++++++++--
- drivers/pci/pci.h                            |    9 +
- drivers/pci/pci_kunit_group_test.c           |  691 +++++++
- drivers/pci/pci_kunit_test.c                 | 1941 ++++++++++++++++++
- drivers/pci/pcie/bwctrl.c                    |   33 +-
- drivers/pci/quirks.c                         |   30 +-
- drivers/pci/slot.c                           |   13 +-
- drivers/vfio/pci/vfio_pci_core.c             |   55 +-
- include/linux/iommu.h                        |   12 +
- include/linux/pci.h                          |   17 +
- include/linux/pci_hotplug.h                  |    4 +-
- include/linux/vfio_pci_core.h                |    1 +
- 31 files changed, 4157 insertions(+), 242 deletions(-)
- create mode 100644 drivers/pci/pci_kunit_group_test.c
- create mode 100644 drivers/pci/pci_kunit_test.c
-
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index ad84d450eb92..ed4ed0760005 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -84,6 +84,7 @@ struct group_device {
+ 	 */
+ 	bool blocked;
+ 	unsigned int reset_depth;
++	u64 reset_cookie;
+ };
+ 
+ /* Iterate over each struct group_device in a struct iommu_group */
+@@ -143,6 +144,9 @@ static int __iommu_device_set_domain(struct iommu_group *group,
+ 				     struct iommu_domain *new_domain,
+ 				     struct iommu_domain *old_domain,
+ 				     unsigned int flags);
++static int __iommu_group_attach_device(struct iommu_group *group,
++				       struct group_device *gdev,
++				       bool *attach_skipped);
+ static int __iommu_group_set_domain_internal(struct iommu_group *group,
+ 					     struct iommu_domain *new_domain,
+ 					     unsigned int flags);
+@@ -546,7 +550,9 @@ static int iommu_init_device(struct device *dev)
+ 	return ret;
+ }
+ 
+-static void iommu_deinit_device(struct device *dev)
++static void iommu_deinit_device(struct device *dev,
++				struct iommu_domain *old_domain,
++				bool attach_release)
+ {
+ 	struct iommu_group *group = dev->iommu_group;
+ 	const struct iommu_ops *ops = dev_iommu_ops(dev);
+@@ -572,7 +578,7 @@ static void iommu_deinit_device(struct device *dev)
+ 	 * Regardless, if a delayed attach never occurred, then the release
+ 	 * should still avoid touching any hardware configuration either.
+ 	 */
+-	if (!dev->iommu->attach_deferred && ops->release_domain) {
++	if (attach_release && !dev->iommu->attach_deferred && ops->release_domain) {
+ 		struct iommu_domain *release_domain = ops->release_domain;
+ 
+ 		/*
+@@ -584,8 +590,7 @@ static void iommu_deinit_device(struct device *dev)
+ 		    release_domain == ops->blocked_domain)
+ 			release_domain = ops->identity_domain;
+ 
+-		release_domain->ops->attach_dev(release_domain, dev,
+-						group->domain);
++		release_domain->ops->attach_dev(release_domain, dev, old_domain);
+ 	}
+ 
+ 	if (ops->release_device)
+@@ -628,6 +633,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ {
+ 	struct iommu_group *group;
+ 	struct group_device *gdev;
++	bool attach_skipped = false;
+ 	int ret;
+ 
+ 	/*
+@@ -670,8 +676,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ 	if (group->default_domain)
+ 		iommu_create_device_direct_mappings(group->default_domain, dev);
+ 	if (group->domain) {
+-		ret = __iommu_device_set_domain(group, dev, group->domain, NULL,
+-						0);
++		ret = __iommu_group_attach_device(group, gdev, &attach_skipped);
+ 		if (ret)
+ 			goto err_remove_gdev;
+ 	} else if (!group->default_domain && !group_list) {
+@@ -703,7 +708,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ 	list_del(&gdev->list);
+ 	__iommu_group_free_device(group, gdev);
+ err_put_group:
+-	iommu_deinit_device(dev);
++	iommu_deinit_device(dev, group->domain, !attach_skipped);
+ 	mutex_unlock(&group->mutex);
+ 	iommu_group_put(group);
+ 
+@@ -752,20 +757,30 @@ static void __iommu_group_free_device(struct iommu_group *group,
+ }
+ 
+ /* Remove the iommu_group from the struct device. */
+-static void __iommu_group_remove_device(struct device *dev)
++static void __iommu_group_remove_device_locked(struct device *dev)
+ {
+ 	struct iommu_group *group = dev->iommu_group;
++	struct iommu_domain *old_domain;
+ 	struct group_device *device;
+ 
++	lockdep_assert_held(&iommu_probe_device_lock);
+ 	mutex_lock(&group->mutex);
+ 	for_each_group_device(group, device) {
+ 		if (device->dev != dev)
+ 			continue;
+ 
++		old_domain = device->blocked ? group->blocking_domain : group->domain;
++		if (device->reset_depth) {
++			device->reset_depth = 0;
++			device->reset_cookie = 0;
++			device->blocked = false;
++			if (!WARN_ON(group->recovery_cnt == 0))
++				group->recovery_cnt--;
++		}
+ 		list_del(&device->list);
+ 		__iommu_group_free_device(group, device);
+ 		if (dev_has_iommu(dev))
+-			iommu_deinit_device(dev);
++			iommu_deinit_device(dev, old_domain, true);
+ 		else
+ 			dev->iommu_group = NULL;
+ 		break;
+@@ -779,14 +794,18 @@ static void __iommu_group_remove_device(struct device *dev)
+ 	iommu_group_put(group);
+ }
+ 
+-static void iommu_release_device(struct device *dev)
++static void __iommu_group_remove_device(struct device *dev)
+ {
+-	struct iommu_group *group = dev->iommu_group;
++	guard(mutex)(&iommu_probe_device_lock);
++	__iommu_group_remove_device_locked(dev);
++}
+ 
+-	if (group)
+-		__iommu_group_remove_device(dev);
++static void iommu_release_device(struct device *dev)
++{
++	guard(mutex)(&iommu_probe_device_lock);
+ 
+-	/* Free any fwspec if no iommu_driver was ever attached */
++	if (dev->iommu_group)
++		__iommu_group_remove_device_locked(dev);
+ 	if (dev->iommu)
+ 		dev_iommu_free(dev);
+ }
+@@ -4124,6 +4143,43 @@ int iommu_replace_group_handle(struct iommu_group *group,
+ }
+ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
+ 
++
++static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev);
++static bool pci_reset_group_alias_unsupported(struct pci_dev *pdev,
++					      struct iommu_group *group,
++					      struct group_device *gdev);
++static u64 pci_reset_cookie;
++
++static bool pci_reset_done_stale_locked(struct pci_dev *pdev)
++{
++	lockdep_assert_held(&iommu_probe_device_lock);
++	if (!pdev->reset_iommu_depth)
++		return false;
++	if (!--pdev->reset_iommu_depth)
++		pdev->reset_iommu_cookie = 0;
++	return true;
++}
++
++static void pci_reset_done_without_group(struct pci_dev *pdev)
++{
++	mutex_lock(&iommu_probe_device_lock);
++	pci_reset_done_stale_locked(pdev);
++	mutex_unlock(&iommu_probe_device_lock);
++}
++
++static int pci_reset_prepare_without_group(struct pci_dev *pdev)
++{
++	int ret = 0;
++
++	mutex_lock(&iommu_probe_device_lock);
++	if (pdev->reset_iommu_depth ||
++	    (pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev) &&
++	     pdev->dev.iommu_group))
++		ret = -EAGAIN;
++	mutex_unlock(&iommu_probe_device_lock);
++	return ret;
++}
++
+ /**
+  * pci_dev_reset_iommu_prepare() - Block IOMMU to prepare for a PCI device reset
+  * @pdev: PCI device that is going to enter a reset routine
+@@ -4150,27 +4206,56 @@ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
+  */
+ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ {
+-	struct iommu_group *group = pdev->dev.iommu_group;
++	struct iommu_group *group = NULL;
+ 	struct group_device *gdev;
+ 	unsigned long pasid;
+ 	void *entry;
+ 	int ret;
+ 
+-	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+-		return 0;
+ 
+-	guard(mutex)(&group->mutex);
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group))
++		return PTR_ERR(group);
++	if (!group)
++		return pci_reset_prepare_without_group(pdev);
+ 
+ 	gdev = __dev_to_gdev(&pdev->dev);
+-	if (WARN_ON(!gdev))
++	if (WARN_ON(!gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return -ENODEV;
++	}
+ 
+-	if (gdev->reset_depth++)
++	if (pdev->reset_iommu_depth || gdev->reset_depth) {
++		if (!pdev->reset_iommu_depth || !gdev->reset_depth ||
++		    gdev->reset_cookie != pdev->reset_iommu_cookie) {
++			mutex_unlock(&group->mutex);
++			iommu_group_put(group);
++			mutex_unlock(&iommu_probe_device_lock);
++			return -EAGAIN;
++		}
++		gdev->reset_depth++;
++		pdev->reset_iommu_depth++;
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return 0;
++	}
++	if (pci_reset_group_alias_unsupported(pdev, group, gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
++		return -EOPNOTSUPP;
++	}
++	gdev->reset_depth = 1;
+ 
+ 	ret = __iommu_group_alloc_blocking_domain(group);
+ 	if (ret) {
+ 		gdev->reset_depth--;
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return ret;
+ 	}
+ 
+@@ -4185,6 +4270,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 					    old_domain);
+ 		if (ret) {
+ 			gdev->reset_depth--;
++			mutex_unlock(&group->mutex);
++			iommu_group_put(group);
++			mutex_unlock(&iommu_probe_device_lock);
+ 			return ret;
+ 		}
+ 	}
+@@ -4211,7 +4299,13 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 		}
+ 	}
+ 
++	gdev->reset_cookie = ++pci_reset_cookie;
++	pdev->reset_iommu_cookie = gdev->reset_cookie;
++	pdev->reset_iommu_depth = 1;
+ 	group->recovery_cnt++;
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_prepare);
+@@ -4251,6 +4345,90 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
+ 	return false;
+ }
+ 
++static int __iommu_group_attach_device(struct iommu_group *group,
++				       struct group_device *gdev,
++				       bool *attach_skipped)
++{
++	lockdep_assert_held(&group->mutex);
++	if (group_device_dma_alias_is_blocked(group, gdev)) {
++		if (attach_skipped)
++			*attach_skipped = true;
++		return -EBUSY;
++	}
++	return __iommu_device_set_domain(group, gdev->dev, group->domain, NULL, 0);
++}
++
++static bool pci_reset_group_alias_unsupported(struct pci_dev *pdev,
++					      struct iommu_group *group,
++					      struct group_device *gdev)
++{
++	struct group_device *sibling;
++
++	lockdep_assert_held(&group->mutex);
++	for_each_group_device(group, sibling) {
++		if (sibling == gdev || !dev_is_pci(sibling->dev) ||
++		    !dev_has_iommu(sibling->dev))
++			continue;
++		if (pci_for_each_dma_alias(pdev, group_device_cmp_dma_alias,
++					   to_pci_dev(sibling->dev)))
++			return true;
++	}
++	return false;
++}
++
++static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev)
++{
++	struct iommu_group *group;
++
++	mutex_lock(&iommu_probe_device_lock);
++	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)) {
++		mutex_unlock(&iommu_probe_device_lock);
++		return NULL;
++	}
++	group = pdev->dev.iommu_group;
++	if (!group) {
++		mutex_unlock(&iommu_probe_device_lock);
++		return ERR_PTR(-ENODEV);
++	}
++	iommu_group_ref_get(group);
++	mutex_lock(&group->mutex);
++	return group;
++}
++
++bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
++{
++	guard(mutex)(&iommu_probe_device_lock);
++	return pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev);
++}
++EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_required);
++
++bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
++{
++	struct iommu_group *group = NULL;
++	struct group_device *gdev;
++	bool unsupported;
++
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group))
++		return true;
++	if (!group)
++		return false;
++	gdev = __dev_to_gdev(&pdev->dev);
++	if (WARN_ON(!gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
++		return true;
++	}
++
++	unsupported = pci_reset_group_alias_unsupported(pdev, group, gdev);
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
++	return unsupported;
++}
++EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_alias_unsupported);
++
+ /**
+  * pci_dev_reset_iommu_done() - Restore IOMMU after a PCI device reset is done
+  * @pdev: PCI device that has finished a reset routine
+@@ -4267,28 +4445,60 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
+  */
+ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ {
+-	struct iommu_group *group = pdev->dev.iommu_group;
++	struct iommu_group *group = NULL;
+ 	struct group_device *gdev;
+ 	unsigned long pasid;
+ 	void *entry;
+ 
+-	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+-		return;
+ 
+-	guard(mutex)(&group->mutex);
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group) || !group) {
++		pci_reset_done_without_group(pdev);
++		return;
++	}
+ 
+ 	gdev = __dev_to_gdev(&pdev->dev);
+-	if (WARN_ON(!gdev))
++	if (WARN_ON(!gdev)) {
++		pci_reset_done_stale_locked(pdev);
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
++		return;
++	}
++
++	if (gdev->reset_cookie != pdev->reset_iommu_cookie) {
++		if (!pci_reset_done_stale_locked(pdev))
++			WARN_ON(1);
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
+ 
+ 	/* Unbalanced done() calls would underflow the counter */
+-	if (WARN_ON(gdev->reset_depth == 0))
++	if (WARN_ON(!gdev->reset_depth || !pdev->reset_iommu_depth)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
+-	if (--gdev->reset_depth)
++	}
++	gdev->reset_depth--;
++	pdev->reset_iommu_depth--;
++	if (gdev->reset_depth) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
++	pdev->reset_iommu_cookie = 0;
++	gdev->reset_cookie = 0;
+ 
+-	if (WARN_ON(!group->blocking_domain))
++	if (WARN_ON(!group->blocking_domain)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
+ 
+ 	if (group_device_dma_alias_is_blocked(group, gdev)) {
+ 		/*
+@@ -4341,6 +4551,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 
+ 	if (!WARN_ON(group->recovery_cnt == 0))
+ 		group->recovery_cnt--;
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
+ }
+ EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+ 
+diff --git a/drivers/pci/ats.c b/drivers/pci/ats.c
+index 9cb23780093d..34147f86376f 100644
+--- a/drivers/pci/ats.c
++++ b/drivers/pci/ats.c
+@@ -43,8 +43,11 @@ bool pci_ats_supported(struct pci_dev *dev)
+ 	if (!dev->ats_cap || dev->untrusted)
+ 		return false;
+ 
+-	if (dev->is_virtfn)
+-		return pci_ats_supported(pci_physfn(dev));
++	if (dev->is_virtfn) {
++		if (!dev->physfn)
++			return false;
++		return pci_ats_supported(dev->physfn);
++	}
+ 
+ 	return true;
+ }
+diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+index ef5043752a36..7682cd7e6d9f 100644
+--- a/include/linux/iommu.h
++++ b/include/linux/iommu.h
+@@ -1225,6 +1225,8 @@ void iommu_free_global_pasid(ioasid_t pasid);
+ /* PCI device reset functions */
+ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev);
+ void pci_dev_reset_iommu_done(struct pci_dev *pdev);
++bool pci_dev_reset_iommu_required(struct pci_dev *pdev);
++bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev);
+ #else /* CONFIG_IOMMU_API */
+ 
+ struct iommu_ops {};
+@@ -1557,6 +1559,16 @@ static inline int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ static inline void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ {
+ }
++
++static inline bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
++{
++	return false;
++}
++
++static inline bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
++{
++	return false;
++}
+ #endif /* CONFIG_IOMMU_API */
+ 
+ #ifdef CONFIG_IRQ_MSI_IOMMU
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a60..91f56604f9cc 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -593,6 +593,10 @@ struct pci_dev {
+ 
+ 	/* These methods index pci_reset_fn_methods[] */
+ 	u8 reset_methods[PCI_NUM_RESET_METHODS]; /* In priority order */
++#ifdef CONFIG_IOMMU_API
++	u64 reset_iommu_cookie;
++	unsigned int reset_iommu_depth;
++#endif
+ 
+ 	struct gpio_desc *wake;		/* WAKE# GPIO */
+ 
 -- 
 2.47.3
 
