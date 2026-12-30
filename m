@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621385;
-	b=onvO4RTGFWSg+ZMhoYd6SQL45UU9YbXsrSjlWNDtBa0Q+RuRgJ4EvIt/a1bLpXgYfJts
-	 ZMV5kSHK1mnmAg+njJtI6G2zjfEOL5P73FqW0RncCAkBec9ZxIpk7/ZCEglobttX+zoMU
-	 3/1LXkmyoM7KITyfJOxRR64sqUONV9ITMwawZ/YDy+JMq/MXOcHnkx+zKpASTQwb4zpME
-	 IiQqbAs09XIfteJSNlXajJ+gIfJDcX0SiXclzVBiqVmYBUyN9YWQ7QqNXZDGh6wwGXbUw
-	 YJBh3lRClV6FvXheq6Mt4qHpF0KYkOuT3wimeXiwmoUpd0Y83hDh0NZCoan/C08uCrg==
+	t=1798621387;
+	b=5XrCHGdr55hsZ5AkUV9gCrCB5BEQSGrc03K5mQtpq9YmcXgpVifxlxj1VoOSlsHA5ao/
+	 z0LrDlFqY9BXtQl3fllXBbaJU61g8eiss8TdTQydDrSYUwb1JHgMBjcyNqvjZYG/QKrS2
+	 2UfHko+7sfHtOWQDTaT+P8Ibzi+4wXXDx9dakMEpM3ATjNVifGAJ5W4RJjAH0ccyIFchr
+	 sWlP4DTX+aOcQyosv7mZwR9hUNGJaBdbprHcEVmxFeEqiOFNoYT4riAJlRm8BcldDC+5I
+	 FS0cBma3aXVIj75IVcgZcBZhA42f66mXDCOBQtsrrcJ1qUpTwRHGUbfrXv61nYxzR0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621387;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8YSCMHD1r/kUBaYPlT7ZYlfOfYPNtRiPurfol6Aj5Bc=;
-	b=AUWoXFHPK2bSn6TzBG2MNbd1lJ+ZhEPDY4cSUaQsNlKdo7EYSnBJCNJLiaOmQwqJv9DW
-	 X5UWSgyWNYOISKPQFBtvXxDLzyIUMX5mClUcZeqceoIv3q7gm9/RJqCKwcvash/ZqQETH
-	 mnyQTurlLwEX6ikE2qN7CYZFfLEh+bamlChwPC+dx+Y08I5krzf32g797902650uSMcsh
-	 X2JAgDe0Vj+wnNamQEMqvU7jd/NRS7zOvNEAiRWPlMuLEi2IA4VEsZ2cTH2pheDwmZsc+
-	 BXi8F89WySO5XRV1Kaoz8Bn/jsaCzP/yMDGrDZ5YGk0vrb3DTUjahm8BU+d+xU7Bg/w==
+	bh=sEAAY94Lutsf/gZ6yynBDGUD/PhBwIID/gH7dugbiUM=;
+	b=jMfyUx4wc56YVQznfqrh/ZHmxRVEvMoGaTBtUi+0Wa6JpBIpioOz/3trZJVb4t5W6SwM
+	 nWRnE2QeQCDakA5sjO/VeqsBiyW33YDCGLry3YohQ24wG5+I2JZ+/BzUi89jMDhVFDcjy
+	 P5wFKgG6PHZh+Wbs0kb4X+jsGbJWK/DccXCM/tpyD5tScapucjAoFwFsGuCks9KgcvbUi
+	 L7fOjYNpWYetEmK4c8slWUelb6LpREtni4m0ERuOyxkndn+p+l2iWodl8Xa8nqlF1FLW1
+	 KcoNor9QZ9LydSCbzWTT0ndDnQfaoFftamq2Gh2NluYdyl+at6erYHqDAygSYWi1K7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=A6WLT3v7;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="HG93bJ/l";
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AEC606A6B7;
-	Wed, 30 Dec 2026 09:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AEC606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC05A606A683;
+	Wed, 30 Dec 2026 09:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC05A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=A6WLT3v7
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HG93bJ/l
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798621381; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8YSCMHD1r/kUBaYPlT7ZYlfOfYPNtRiPurfol6Aj5Bc=;
-	b=A6WLT3v7QfEhL4RLmzdcvOMfq0J/PKhcQTg9aUcR+KhAw83Nku2khRea5mn4Tp/ypgapBwgLCpdQlV4w0+ATtsISCfyYmJGbZvyVM+hw8rEiVTutG7FAcsR2VODLZaYUu95nF+VhdJI5Yucj1HEwBhlS89/oF+bek7wH5N81t90=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfQE_1798621378;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfQE_1798621378 cluster:ay36)
+	t=1798621377; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sEAAY94Lutsf/gZ6yynBDGUD/PhBwIID/gH7dugbiUM=;
+	b=HG93bJ/lfkPxVXh4GfT+BpWKOqgLvUqH/8Q2ZvlbJl+DMDZ7OLobBbV6znJX1iWJwBQpVXU3N8K3ALUf5sdB+LHbqj/yZWQHiCFcgb+X7wCCnLc4RBAQUseN02h3/m9zIHiAidCIH3BeNlOb71Nx6cM96o4oYRW9Q6R/H/K21j4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R671e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XJ4xfOK_1798621374;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ4xfOK_1798621374 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 17:02:59 +0800
+          Wed, 30 Dec 2026 17:02:55 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -80,9 +80,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v4 6/9] PCI: Serialize public bridge resets with rescan/remove
-Date: Wed, 30 Dec 2026 17:02:31 +0800
-Message-ID: <3b548e1d561a7c382b8c1ef67c25f275a6693bfe.1798619407.git.jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v4 4/9] PCI: host-common: Use locked reset during root-port recovery
+Date: Wed, 30 Dec 2026 17:02:29 +0800
+Message-ID: <e02336084a3807a4a1865cd92e92d235fb4ae79e.1798619407.git.jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
 References: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
@@ -97,130 +97,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A bridge's subordinate pointer and bus slots are protected by the
-rescan/remove topology lock. Require that lock in pci_reset_bridge()
-and use mutex_trylock() in the public error-reset, try-reset and SR-IOV
-paths so contention returns -EAGAIN instead of forming a wait cycle.
-
-Host-common uses the public fail-fast wrapper. PowerNV propagates
--EAGAIN in locked and unlocked contexts instead of continuing with a
-physical fallback after transient serialization or reference failures.
+The root-port recovery callback already holds pci_rescan_remove_lock.
+Use pci_bus_error_reset_locked() so the public bridge reset can serialize
+its subordinate bus capture without recursively taking the same lock.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/powerpc/platforms/powernv/eeh-powernv.c |  2 ++
- drivers/pci/controller/pci-host-common.c     |  4 +---
- drivers/pci/iov.c                            | 10 ++++++++--
- drivers/pci/pci.c                            | 19 +++++++++++++++++--
- 4 files changed, 28 insertions(+), 7 deletions(-)
+ drivers/pci/controller/pci-host-common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/platforms/powernv/eeh-powernv.c b/arch/powerpc/platforms/powernv/eeh-powernv.c
-index 4f71dc097e6e..058f589d38ff 100644
---- a/arch/powerpc/platforms/powernv/eeh-powernv.c
-+++ b/arch/powerpc/platforms/powernv/eeh-powernv.c
-@@ -1116,6 +1116,8 @@ static int pnv_eeh_reset(struct eeh_pe *pe, int option, bool rescan_locked)
- 			rc = pci_bus_error_reset_locked(bus->self);
- 		else
- 			rc = pci_bus_error_reset(bus->self);
-+		if (rc == -EAGAIN)
-+			return rc;
- 		if (!rc)
- 			return 0;
- 	}
 diff --git a/drivers/pci/controller/pci-host-common.c b/drivers/pci/controller/pci-host-common.c
-index 7885dbe0e2f7..e2c42fcce15c 100644
+index 35ee51cf9d06..7885dbe0e2f7 100644
 --- a/drivers/pci/controller/pci-host-common.c
 +++ b/drivers/pci/controller/pci-host-common.c
-@@ -329,9 +329,7 @@ static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
- {
+@@ -330,7 +330,7 @@ static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
  	int ret;
  
--	pci_lock_rescan_remove();
--	ret = pci_bus_error_reset_locked(dev);
--	pci_unlock_rescan_remove();
-+	ret = pci_bus_error_reset(dev);
+ 	pci_lock_rescan_remove();
+-	ret = pci_bus_error_reset(dev);
++	ret = pci_bus_error_reset_locked(dev);
+ 	pci_unlock_rescan_remove();
  	if (ret) {
  		pci_err(dev, "Failed to reset Root Port: %d\n", ret);
- 		return PCI_ERS_RESULT_DISCONNECT;
-diff --git a/drivers/pci/iov.c b/drivers/pci/iov.c
-index 9185934a900f..fc3562044a2d 100644
---- a/drivers/pci/iov.c
-+++ b/drivers/pci/iov.c
-@@ -470,7 +470,10 @@ static ssize_t sriov_numvfs_store(struct device *dev,
- 
- 	if (num_vfs == 0) {
- 		/* disable VFs */
--		pci_lock_rescan_remove();
-+		if (!mutex_trylock(&pci_rescan_remove_lock)) {
-+			ret = -EAGAIN;
-+			goto exit;
-+		}
- 		ret = pdev->driver->sriov_configure(pdev, 0);
- 		pci_unlock_rescan_remove();
- 		goto exit;
-@@ -484,7 +487,10 @@ static ssize_t sriov_numvfs_store(struct device *dev,
- 		goto exit;
- 	}
- 
--	pci_lock_rescan_remove();
-+	if (!mutex_trylock(&pci_rescan_remove_lock)) {
-+		ret = -EAGAIN;
-+		goto exit;
-+	}
- 	ret = pdev->driver->sriov_configure(pdev, num_vfs);
- 	pci_unlock_rescan_remove();
- 	if (ret < 0)
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index e4843c43cb0f..96e554c7442c 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -5952,6 +5952,8 @@ static int pci_try_reset_bus(struct pci_bus *bus)
-  * This function will first try to reset the slots on this bus if the method is
-  * available. If slot reset is not available, this will fall back to a
-  * secondary bus reset.
-+ *
-+ * Context: The caller must hold pci_rescan_remove_lock.
-  */
- static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- {
-@@ -5961,6 +5963,7 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- 	unsigned int nr_slots = 0, i;
- 	int ret = 0;
- 
-+	lockdep_assert_held(&pci_rescan_remove_lock);
- 	bus = pci_bus_get(bridge->subordinate);
- 	if (!bus)
- 		return -ENOTTY;
-@@ -6039,7 +6042,13 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
-  */
- int pci_bus_error_reset(struct pci_dev *bridge)
- {
--	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+	int rc;
-+
-+	if (!mutex_trylock(&pci_rescan_remove_lock))
-+		return -EAGAIN;
-+	rc = pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+	pci_unlock_rescan_remove();
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
- 
-@@ -6051,7 +6060,13 @@ int pci_bus_error_reset_locked(struct pci_dev *bridge)
- EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
--	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	int rc;
-+
-+	if (!mutex_trylock(&pci_rescan_remove_lock))
-+		return -EAGAIN;
-+	rc = pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	pci_unlock_rescan_remove();
-+	return rc;
- }
- 
- /**
 -- 
 2.47.3
 
