@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579489;
-	b=pOwD6tpUrf939OGwr0BZ0XETEEIxFNeUUZxXs2ozigE930aS3aQkunKDlMj926+0Zk5T
-	 IChLJfLWb8yllb8qi8eB3daodjoPgFL/aY+8wx0wza01YdEjPZKHehWMGLITFLQwEGalz
-	 BhZu0akt3dO8etPyAjg+hwx2krXP+R0khjifwQvXuhj32L6DKdSUw8ha+J3JRUAmUEleZ
-	 ibRbOGjiNoiYJNM22QnfveHhgcCMndnMEZzBFJJeE8lV8WZ/Qk1x6izQExCGnbqWrhGmK
-	 NuVU865O+ys0F95QjaRjggj56EIugrVsOEA8Q1qD90OV1HMXyygR0toQWORGdrghP2w==
+	t=1798593945;
+	b=hlntbswwUBCsGBkOb0A5O4MFq0PwOxgIQGdXGqxn7f8Te2EV1ct8QFU8iuL6V+7YIvBL
+	 vXWBPVSWriSDdpVZ+tRPG+tnfFQITjEQMdtAuUa5B1ZSOTHvRbNry9SJ6JZNsKI73fLyX
+	 KKB0XEsd16leGBdmHWE9ag5TL9fuFSH730kKUtlPfthOR5+Ue9TgC26WdEe5RtHQOZFwW
+	 I8lMAcMJVrRLUAowqlpgW01Av8Pyl+w9lm+p72Hi/1cCOGMz7Cw+RTOx1RmlPoZQyBxoV
+	 fP3v0JYzZB3qx62k9sZcZmac3ytohbc5PDXTxnbNbiikTHHEM7cOANxUy2UsgCPKYCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593945;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
-	b=yOYj8FPAPJrvdz6CrwBC/jIL57B3cBgh/HL7dpl3w16ycYAYXpnpo56PP5js7zchc1sT
-	 RTUF8vIVBarrgl7MrBvZUCb6FheXw5jHNoi8RPwNvQETORUFLGLJjPubp1dK3JLk8CbCi
-	 p8bRqO8yrl6biqCsg8OAaIKfFMKWPze2SBaV/lH2jUpOzQ/27xhPYhUDe3Ys/dFH9ImTM
-	 1n02oDlijGmI/MBdDx5BoKjqI7qh25n+M53Nw61SilYIxoZrugX9DeRpUcYA96MdfiCXL
-	 4vMwK84aSyA0Y6gU+6QJNdEj/sbtN7h9UMrB1UGJ63dcwYdmCH7Lyj2uvl24vwaw5Iw==
+	bh=y6fFYjFnf5YVXEz0pWBIKOkvaKG/YLNtNeWdxxy59sc=;
+	b=ZSFpVM/yjWBbIumtMXNX42sLxdC2caniQCCWsnxjsecfKBKDszeOEXUCmCFkucQ59XuL
+	 u0ZByGPp3WLYEJwtd0nqgh4sI7KY1adTKc2LawzDekAxdhsitbJOyBqigzH/2fkZJddBC
+	 r9Ao2vR19XOpx6DCXlbl+7Oo+n/G09lElLy9b4aF60zMtmgWf61yhueR8EnUBek0PnX/a
+	 P0PydWmyRt+bdrW2qwbq7zxzLQxdnalABBGoyNtpHZ/Efh6Cx11NBKAUUm56mg/RajMW7
+	 Mq6zY3xts6ULhnUXx6qpK15yDygGjrQQriw+kq7RAp/zo4z7LF9a/32Ggz7YPR95nZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dNyqVZNb;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZEh/8pN7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C331606A335
-	for <linux-s390@vger.kernel.org>; Tue, 29 Dec 2026 21:24:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C331606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CCC606A31F;
+	Wed, 30 Dec 2026 01:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dNyqVZNb
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-926551e1f83so93433616d6.1
-        for <linux-s390@vger.kernel.org>; Tue, 29 Dec 2026 13:24:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798579488; x=1799184288; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
-        b=dNyqVZNbAz617+T3au29mTinBO2UtQq+0m7d9bKm9xQB30mMssRiSnhgbjRhjtuDYI
-         CI/S7I5EcDYhFEWaVAGiudGAZpdt/pSVRZde1ZtzTcwiwyxxmwOSsFFvSTeTPuIn37KV
-         lorsxEvEocSms8PXWTv2q70jzRh8WHNnUR8+j8uEQd4pgJlfyV6MA4+tkhKRSBCN20Q1
-         hSCYGeZu3I9tCmqK7hAt9snNbwalaQAiVVOu7njUHFM42aHXv20Br1o1BDh+69dlgCO/
-         jKFIY4wc8ZeotF1USKTyy77SoE6ThGwcatLNgIMYKI6OwNx14XqkiHMOr/Doduw0p1mu
-         /Qpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798579488; x=1799184288;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
-        b=hyB2yfORfEaGtb9E9GaumUYN2pJTOfRXOR5EPMx34AIE8PpMkyEeZdcTYTe5SX4LuX
-         bM9w3k7tE+Up3D3UxjoRk15d9lxS6RehDWwV/Sif4eMzG4zgvHermCByixAt8TBRtJ9c
-         TMuH8hZ9/fB4TipUyWi+raLa/qJqsPcn/VQO6XC3kDxmrITA3GIyAIZ+H1anWYEAFb+X
-         c32m49pRPzsQLAjK4v573zc6llqRm4Wv6U4rD99+kTUX77EKJpJPzcoSfIrPEtEWHt7Q
-         rv/lcxuIzZWurF6TmIcPoPg+HGxsKesAFbIZjz4ZdbqZLkek6wSitpjw4SKnKScsyfco
-         iGiw==
-X-Forwarded-Encrypted: i=1; AL+hErEpaBmGD76pTzL8s6FTjV+HIB9A9Dzw1pPm321JjAgbnjhcurBXUkxBxC7aSXeJKJOJkA1syUyfipmh@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4VW+h1NuVgkjCHl3pWWcsS8moSNIa6cEiHIoamJLcVHi+t4di
-	EQgcfz7yg60tewylTYDorJ3kpvs//ZxF04Ayeb/g59zCwwMc1zrR6zUw3+LD9rZQpeaCInUaLl2
-	+2BTh/eRMDQ==
-X-Received: from qvbpz9.prod.google.com ([2002:ad4:5509:0:b0:926:8931:49e8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5a07:b0:926:5618:fde
- with SMTP id 6a1803df08f44-92656181376mr387048946d6.38.1798579488044; Tue, 29
- Dec 2026 13:24:48 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:24:47 -0500
-In-Reply-To: <179798488711.179043.11383135053382852375@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEh/8pN7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53F3E1F000D9;
+	Wed, 30 Dec 2026 01:25:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798593944;
+	bh=y6fFYjFnf5YVXEz0pWBIKOkvaKG/YLNtNeWdxxy59sc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZEh/8pN7C9kwAuXcrdzNS/Rg4T6VLG7jYO6tCvdSwangUpniiwwcuHTctesHDXEmp
+	 E7PDFpQqpscLu5G/LNcI1nLhBMxu1z6l32gnPWD4mFCQJqvFqXJQKQswHj6bjl04dj
+	 TBQRBmL0GQapfYxRft6Lpczvm40W5kCVq98KF6OdY2IiWm7Nj3uxYJZRmhnIAUCn+u
+	 /VJ5fuGmJjdgwgm8nPxkOnXf4o06/YmhfgrWJDXqsA9BjLkG2gIXEs+Aiu+F6OR9jN
+	 v3mFcM9N3S9Ysqif7dohZNaAewZApf9ip+2/irF6EzleTEf/q8BrvyJzbjWQc0XdHK
+	 eeyj77FGJ08xQ==
+Date: Tue, 29 Dec 2026 17:25:43 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Nagamani PV <nagamani@linux.ibm.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ pabeni@redhat.com, wintera@linux.ibm.com, aswin@linux.ibm.com,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, kees@kernel.org,
+ linux-s390@vger.kernel.org, netdev@vger.kernel.org, Sashiko
+ <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
+Subject: Re: [PATCH net] s390/ctcm: Serialize fsm_timer event and argument
+ updates
+Message-ID: <20261229172543.2c09ee27@kernel.org>
+In-Reply-To: <20261221102720.4009317-1-nagamani@linux.ibm.com>
+References: <20261221102720.4009317-1-nagamani@linux.ibm.com>
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -79,42 +62,43 @@ List-Subscribe: <mailto:linux-s390+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me> <179798488711.179043.11383135053382852375@kernel.org>
-Message-ID: <willemb.1982c9244e0b2@google.com>
-Subject: Re: [PATCH net v2] net/iucv: reconcile the socket state when
- connect() severs the path
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, hexlabsecurity@proton.me
-Cc: kuba@kernel.org, wintera@linux.ibm.com, edumazet@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, davem@davemloft.net, 
-	hidayath@linux.ibm.com, netdev@vger.kernel.org, nagamani@linux.ibm.com, 
-	linux-s390@vger.kernel.org, horms@kernel.org, twinkler@linux.ibm.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 2 =C2=B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] The fix's correctness argument ("Once the sever has returned,
->   the iucv tasklet runs no callback for the path") assumes the socket=E2=
-=80=A6
-> - [Medium] The commit body understates what the bug does.
-> - [Medium] The patch puts sk_state right only after iucv_sever_path() has
->   returned, so a CONNECTED-with-NULL-path window remains.
+On Mon, 21 Dec 2026 11:27:20 +0100 Nagamani PV wrote:
+> fsm_addtimer() and fsm_modtimer() store expire_event and event_arg with
+> plain stores before calling mod_timer(). fsm_expire_timer() reads both
+> from timer softirq context, with no lock or barrier shared with the
+> writer.
+> 
+> If a timer is re-armed while it expires on another CPU, the callback can
+> read the new expire_event with the old event_arg. It can also read the
+> pair of the new arm before that arm has expired, so that the FSM sees
+> the event twice.
 
-PTAL at these findings
+What does that lead to? A crash? 
 
+> Protect the pair with a spinlock taken by the arming functions and by
+> the callback. The callback returns without delivering if the timer is
+> pending again: the pair then belongs to the re-armed timer, which
+> delivers it on expiry unless it is cancelled first. fsm_event() is
+> called after the lock is dropped, so FSM actions can re-arm the timer.
+> 
+> This relies on fsm_addtimer() no longer calling timer_setup() on an
+> already initialized timer; see commit 10c339aff290 ("s390/ctcm: Fix timer
+> corruption in fsm_addtimer()").
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/r/178900839135.219967.4379937251971534684@kernel.org
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable+noautosel@kernel.org # no observed failure
+
+Did you add this tag yourself or did your LLM add it?
+I'm not sure what this means - not seen in real life or you haven't
+triggered the race even artificially?
+
+Please address these questions / improve the commit msg
+and address sashiko feedback in a timely manner.
+-- 
 pw-bot: cr
