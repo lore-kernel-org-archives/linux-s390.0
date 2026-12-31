@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684758;
-	b=EIaBGeY9EbqkSJ+pUo6WdRKhkXreK6KPvjtNRCJj4npWfB1rQlZJ2uTHsx646U/7+Go9
-	 X0JtJtpmxToZ/mW1kp5GTHBVYYZE8BIqb5BPK2qumkgp2A5ERFi6eAJjTk9azeRGQ6pJS
-	 sD76XHz1cMoMeWMmWHNQs5dkqvIZLnuiaKjafoiH+k2kKq7q6PEIvuVjNbJnun/FWKcji
-	 UNtdtqerIj/IET9dZOVUmkle527UvCHOoGuk1C+aWJ5NuBP4IYybqcqSatHAaUuSLVvIK
-	 t8dVOuqciaT6r6aAGXoikId+ufywABbEvWG2wfkp1/K6hB9hRQCIEVCDNAXGDvt4/3Q==
+	t=1798686853;
+	b=DK0xVX7CTU9K7HcYRVMDf3J5GcwaVT/NngJVQZAzlKSQa5JNmtB+sL1ZhNQC7ymkIfLw
+	 hFhMjn4eGZe2jf2IB7BHyoDTrvxtPbcYAHM24stStVGqUrcjEgsF4mdp581d1nEPerxiB
+	 yRP1qkd8aKA2t8Dh5OPfA7jvD5vbn4MPwFbUqMncBBPlQTyORa9o+SrB+1KsuUYXMxd2l
+	 wXacaBxaQqeeBdJzliaaTyP4xztUc+FN/mgCYsVqjHZDNjatZv8MbcZ2EfdsFxfvKlsA+
+	 3GPSdHAlWVt+ez+mNGbpl1agx0tUT9SRWQoM+Udmmuv9WtK5zklbx62IptQnl0cxJOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684758;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uSd065yNKRB5yII2CLWAQ/xRvFfnKpJJlHQnDhPX7xY=;
-	b=RIxOTBnY3gX9kzW94GfLBMO+gbK1aGKPCvlhEdu0RjX+KX26aX4mOV+74AQSYOIOVUQg
-	 Dq3i843dHQJoKpHyZUmr44Vtlav+qX3bVnnBFZe6bEmaWtvMd7YWqRQfSOE6SaNSaOxf2
-	 rVi+rVWQmSUJ622duYoB0nKsVb/RF9H1CoS8D0rHyVUuMczvVzr7KW8l9mqBhznkacnjq
-	 8kPnTLojCVtQjxUN8dq0xq0p4Dnl6Z6mAWpa+Zyx0AkBZ0xD5vQpd3VQYYvh1+SY3VxH5
-	 wv1hO11gmAK6xsHCSOcdFDSD36tv7VI8vT1nS3R9G2Azi5/gX63Sh16z5BMZjcbvN6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686853;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
+	b=hP9IgcPvu7cendngTv/UW6AazZee1Mb0PX6UMhclqXidSVOGoEsWWGUKXl8c35B8lL2m
+	 e5JaHiWYEhey++xilehHlomAQyBXO4n2oWHV7ophWwoEpAooOyT1wuct7D86lXPaIgOHZ
+	 peg/GNITMnJubQ1hYwn3wgr5fwscjsxrBsdQB4vUlTaNGuXO7tp2QE4BnAsJ9Zx2VVKox
+	 bHLPU3L9apFYIF3hOYBmazzjw7dXCKOkGvb3s0wnlJ6R8xOwkz+V/aiBHqJQIwKIoZzcI
+	 dpMuSVXjoZN/wWUBAt1Bgix90wPSNjueHh/DEQRs86NgDJJEqKqkpvNI4lj9WY/4TPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf8tDZP0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF75A606A683;
-	Thu, 31 Dec 2026 02:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF75A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798684749; x=1798943949;
-	bh=uSd065yNKRB5yII2CLWAQ/xRvFfnKpJJlHQnDhPX7xY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ESAo8+GWAojKu6CcgtrRiWOlvxVWCCoomYLt5mgZf0RMl9MUt+xclQPx7r4+jPPKj
-	 b8YfQqEFejW90Xomoh4dutQlIXgzW5HeAsS1AhjW/0oHwpAdNwewbjKl9nd1U/qzaw
-	 ggal4k+NE4nO2GRDyFFCW0hRR0azyxsdC38qsr34dq1uf6fu8aFnHmqe/Hzk/EwPmx
-	 RWAE8bI8XkFB0qMyDSHCPMTcbbIvfZRRvMPnmfvz7B5hXpAft2rr5bD3Bw9wpqsE+Y
-	 TTHHghWo/HulI1zAake18js0/kEQ2ZnKpD8elPtQYwkBJytwtrxEONmXgb62bT/qJk
-	 bZSmLm938op7g==
-Date: Thu, 31 Dec 2026 02:38:57 +0000
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>, Simon Horman <horms@kernel.org>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org, linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net 0/4] net/smc: harden CDC cursor handling and buffer accounting
-Message-ID: <20261231023849.1406171-1-hexlabsecurity@proton.me>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 1fd14ac55aeeef09b18d6678d336e2b54ef9de82
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C30B606A31F
+	for <linux-s390@vger.kernel.org>; Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf8tDZP0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151AE1F000DA;
+	Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798686852;
+	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qf8tDZP01FeS3wgJ1qvZi8GaK4jM3qUT2A/aTVWVNubVnhRwx5yztAt0jBTnRYlJZ
+	 mvfTk7F3HA35e+7GWdzFbYNe891/YWjqYyA66J3tyoOUnziuukpbYXXluQIktd0+Um
+	 JLhzmbum3DmF5GHK6Qzf9QYphXrav/0345pxTb5VNlNVDRISaY58oLYAe4FhSVbzxq
+	 u9D5HHU00MZa3gXWCo3C1iOFA6inAiSto3c/Z+eYT8P/3oTlrahSI2jZ/PRo4056vz
+	 IEYxAU6udZtl4vnFJoMzX07RbCXXJmXhZjDdgrXiG5pwFVEglM51xb4T2dzme/HCXg
+	 h4W/xdmzoH0oQ==
+Message-ID: <sashiko-outbox-293519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for
+ HVO sections
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Muchun Song" <songmuchun@bytedance.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Lance
+ Yang" <lance.yang@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Gerald
+ Schaefer" <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org, linux-s390@vger.kernel.org
+In-Reply-To: <20261231022320.2555944-1-songmuchun@bytedance.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261231022320.2555944-1-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -58,76 +66,41 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 03:14:11 +0000
 
-On Thu, 24 Dec 2026 12:36:23 +0530, Mahanta Jambigi wrote:
-> Mahanta Jambigi (4):
->   net/smc: validate the peer consumer cursor in CDC messages
->   net/smc: validate the peer producer cursor and receive length
->   net/smc: keep RDMA writes inside the send buffer and peer RMBE
->   net/smc: bound the link failover cursor advance
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: missing Fixes trailer for commit 65044d30c44f
+--
 
-Mahanta,
+commit ff8109d47bd8c326899d9403e8407ec375ad8679
+Author: Muchun Song <muchun.song@linux.dev>
 
-Two series of mine, already on the list, fix much of what this series
-fixes, and parts of it are code from them. It has neither my name nor
-a link to them. You were on the To: line of both:
+> mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
+>
+> An optimizable section can span more than one PMD even when each of
+> its compound pages occupies less than a PMD of vmemmap. Finding an
+> existing PMD after installing shared PTEs can clear the section's
+> optimization state with read-only mappings still in place. Later
+> struct page initialization may then write through those mappings.
+>
+> Reject an existing PMD when the section or compound-page vmemmap
+> covers a full PMD. A neighboring section cannot account for that
+> mapping.
+>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 
-[1] [PATCH net v9 0/6] net/smc: bound wire-controlled CDC cursors
-    against the local buffers, 12 Nov
-[2] [PATCH net v4 0/8] net/smc: fix the failover cursor switch and
-    wrap rollover, 6 Dec (v1 was 14 Nov)
+[Severity: Low]
+This fixes the incomplete existing-PMD check in vmemmap_populate_hugepages()
+introduced when commit 65044d30c44f ("mm/sparse-vmemmap: support PMD mappin=
+gs
+spanning sections") replaced the section_vmemmap_optimizable() check with o=
+ne
+that only tested nr_pages.  Should this include:
 
-Your 3/4 is my [1] 4/6 and 5/6. The code is the same, with min3()
-written as two min_t() calls, and its two comments are word for word
-those of 5/6 ("The cursor wraps do not decide that: the peer's cursor
-comes off the wire, and after a link failover prod can be behind
-it.").
+  Fixes: 65044d30c44f ("mm/sparse-vmemmap: support PMD mappings spanning se=
+ctions")
 
-1/4 has smc_curs_advance() from [2] 4/8, comment included. Its
-smc_curs_signed_diff() is smc_curs_sdiff() from [2] 2/8 with a new
-name. Before your series, both helpers were only in [2]; net has
-neither. The writespace bound that 1/4 adds in smc_tx_sendmsg() is
-[1] 3/6.
-
-In smc_switch_cursor(), 4/4 does what [2] 3/8 and 4/8 do: it works on
-copies, stores each cursor once, takes the catch-up from the signed
-distance and caps it at tx_curs_prep. Its subject is that of
-[1] 6/6 without "to the send buffer". On 10 Dec Sidraya asked me to
-drop 6/6 because [2] 3/8 and 4/8 replace it [3].
-
-The consumer cursor check in 1/4 and most of 2/4 are new, and yours.
-
-> SMC-D DMB no-copy and SMC-R link failover were not exercised.
-
-[2] was run on a failover rig: soft-RoCE on veth, data in flight on
-the failing link, old-link completions held and handed back after the
-switch, and two failovers in a row. The runs are in its covers, v2 to
-v4. [2] 1/8 to 6/8 have Sidraya's Reviewed-by.
-
-One difference I found by reading (I haven't run your series):
-smc_cdc_tx_handler() in 4/4 doesn't check whether a completion is
-from before the last switch. [2] 2/8 tags each CDC pend with a switch
-generation for that. Both AI reviews of 4/4 report the same gap.
-
-[1] and [2] were posted first. So [1] 2/6 to 5/6 and [2] should go
-in, with your new checks on top and without the code that your series
-takes from them. 1/6 is in net as fa3fe4f8b22e (same code, posted
-alone, new subject). Both series are marked changes requested, so
-each needs a new version first. For [2], Sidraya asked me to address
-the AI review of 7/8 and 8/8.
-
-Netdev maintainers: until the overlap is settled, please do not apply
-this series as it is.
-
-[1] https://lore.kernel.org/netdev/20261112-b4-disp-0287c16e-v9-0-e5e8fa688=
-177@proton.me/
-[2] https://lore.kernel.org/netdev/20261206-b4-disp-7aa83bc6-v4-0-90de28500=
-8a0@proton.me/
-[3] https://lore.kernel.org/netdev/48144d1f-e575-4e81-a5b7-b5f4eccaf582@lin=
-ux.ibm.com/
-
-Thanks,
-Bryam
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231022320.2555=
+944-1-songmuchun@bytedance.com?part=3D1
