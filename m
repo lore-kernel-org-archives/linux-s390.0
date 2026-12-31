@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689401;
-	b=ZSF/f3DUlk5GzkHKnS1EnxcaZyNlN4Yf9K09hvXe04aIryOftjuN6/liZnUhQE8gSd3f
-	 hEDaUy6UNaaTdyF0lOXLKcfRUJJsp3qoUWtaJhbSAV94USlK/Bn6INEVO8xGsqLCdd7xv
-	 HI6t5ZJ4LQNGnvGTQBZ+g6/cfFJaNdEwPQ0otP1yDLuiaiwgCXHoOuuJVO8mlBBpsNrJx
-	 0aGINFJAeRSX1bMex8/eSDVN5oHuwE/C8/2QeDf/eOA5MCWyL7hIJ7XG0+qcK+cwTJYRK
-	 U2FGujWXmDbMk5mQYoVeZANBy2FJGQfFyLnva9F0BFHvvSXk5gkczEEZ1mtJFqNb0xA==
+	t=1798699899;
+	b=1XEc+Fn/1CGZjIkJoK1FN8cOWHLBuk6tVQyDCSHeO9tWVm1XzKGJwb+bqE6tJ58auvND
+	 5rz866GsGBsLJhXJlSF3mr3a0RANFDvR1S6T6y+ccG9ExsfILHMZeSjf9PQDmeZ+vZ9Y6
+	 W7DC9g5Pd3DI8E8tytrhIBpoJHp4dXz4UDZeTUC6yV/9j7KjG4Z9K3WmBimGl9VL7OoQ/
+	 f7AqZdSlC06PaxDP2PG2AAjyZkqsQSXVnt1b1RilglEfYOQs8YQb3A2d1CoNvWONvpgh2
+	 LZFVJuX4VWJyqnLRVCUwyEbkGSLz33cpQDxKwihNRimAaXh041PEzt+Kvb4AiQwO6sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689401;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=f0qmtSkJBdeXNV7nNLTvpsi8VEKsawu7/vKIhdm0RRE=;
-	b=5gbyoM+2X/reXQ1QLVdhpBBU+J4exgzZcTNEr9mBac/HVxZSNNmnL+G3pa+wGNURn7Kr
-	 3eVXE+fqd0B+k/CnWVHgGf/zAQhqwx6SSdgF7SDIGTR8DA9/7diyyG9ndSHRgNinS6c0W
-	 p1LxkEQGQ/7vMjsdBrXugDfSeyLiLHiT5QyS8+/Vlqe3/54Ro2h86v3snOR/l4Nfc7jlL
-	 Dq66opfTzMHqJOooJDeqbdi6FJ1VguwcosA1sIkUKMe5IW6MbtFUga+Rf5Vuix4iL5IBH
-	 Rem8CVhIghLqGheS/BQpSaIdkrpyS7wA9a+cW9CTKjhNUtCZP601sYlPtKp0umCgMnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699899;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TU20HIOe3IG3iwcaE0aRZxpibbazGlOZKYYKRc8uGq8=;
+	b=4otNUQ/cYDgSdllgyNrPUuMQP4NAcbPkv7pTpNK8pOLGSAedu8XyX6DKH4o9YJ6y95s8
+	 iLYZ2Vk5PDiGJjWy2F6mrreUnjGlDa8P3Cff+KNtzSO5hLpsh5G1o/2edbEY6q6egh2eI
+	 yRKnxISiu9YkHWxLxRkDcYTjfVcQn/Evb5ZvYUJE3DwKSChDEaZB1hwjo70RgB+uybMMr
+	 eXBMgz/sOz0nOmyHRWRIiVZfhtigOtyouTN6I/bVaW/q8x9NnFiSIy7x96h4NrumH5BoX
+	 vGRJ2C5lzC2223mf/fTh+FRT8GAopLEnoj1ixnseD2NJvwiedaeCZpMQpQvPmVnRmdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=antgroup.com;
-	spf=pass smtp.mailfrom=antgroup.com;
-	dkim=pass header.d=antgroup.com header.i=@antgroup.com header.a=rsa-sha256 header.s=default header.b="U/W2rvEm";
-	arc=none smtp.remote-ip=115.124.28.170
-Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bRpJLJLg;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C959606A31F;
-	Thu, 31 Dec 2026 03:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C959606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=antgroup.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=antgroup.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9F1606A693;
+	Thu, 31 Dec 2026 06:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9F1606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antgroup.com header.i=@antgroup.com header.a=rsa-sha256 header.s=default header.b=U/W2rvEm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=antgroup.com; s=default;
-	t=1798689391; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=f0qmtSkJBdeXNV7nNLTvpsi8VEKsawu7/vKIhdm0RRE=;
-	b=U/W2rvEm9wbyGrZ0jvfvORmaaCmAPMPFMT2KnYiG23I7lCMHFx3oBQTlBa6/Tj0dMtsQtj/i4gLvaQlnNgiXlut8CsghlnG77QmUhfy17mQcGAGNH2gmxYgyg3Q5P4+RoeBy7o4yVsDyU+DoMJaVloDIXpseL5J+6YJ2C7hjlkU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R801e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=houwenlong.hwl@antgroup.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---.ka3505c_1798689389;
-Received: from localhost(mailfrom:houwenlong.hwl@antgroup.com fp:SMTPD_---.ka3505c_1798689389 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 11:56:29 +0800
-Date: Thu, 31 Dec 2026 11:56:28 +0800
-From: Hou Wenlong <houwenlong.hwl@antgroup.com>
-To: daejun7.park@samsung.com
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Andreas Grapentin <gra@linux.ibm.com>,
-	Marc Zyngier <maz@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Douglas Freimuth <freimuth@linux.ibm.com>,
-	Marcelo Tosatti <mtosatti@redhat.com>, Avi Kivity <avi@redhat.com>,
-	Dominik Dingel <dingel@linux.vnet.ibm.com>, kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, Vivek Goyal <vgoyal@redhat.com>,
-	pdaejun@gmail.com, zyr_ms@outlook.com
-Subject: Re: [PATCH 0/3] KVM: Don't treat guest reads as writes in the async
- #PF worker
-Message-ID: <20261231035628.GA98324@k08j02272.eu95sqa>
-References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bRpJLJLg
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV60CgZ2887749;
+	Thu, 31 Dec 2026 06:51:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=TU20HIOe3IG3iwcaE0aRZxpibbazGlOZKYYKRc8uG
+	q8=; b=bRpJLJLgGEoOVh4DOKEq6Yjm1XV/nOJ5sP3CTdioEC69fBvSPLruF8WCE
+	8Vm1eignZUn6JOHbk+Zp6Fbqfm0jMc5cLDceBB6WTIT+kkvFdJh7XW0RZbk1U/o/
+	W+PExNZON2KRdImP5aU9zLhwvYdJ0ABhMLkVqfa0Kr+7xxo3bUuuNatx6QwUus+S
+	7aAZpHoL+ck0+dlanjnSNpGLsEQ7/k9lHZbHbAt5G36wEjkvtMj93Ye7PinV9zSE
+	DBR/PEJZYiGRFh06YYMiXFJ/jUMYOy7SMLPAkJDCtAWJZnWl2OPXdczHMLpi7MZ8
+	A0dJThdDhtl5Z/9sE4dspOUGWd8GA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58r8vcr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 06:51:24 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV64SkR2519440;
+	Thu, 31 Dec 2026 06:51:24 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgxe7e-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 06:51:24 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BV6pM7v49349060
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 31 Dec 2026 06:51:22 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3EBAA58068;
+	Thu, 31 Dec 2026 06:51:22 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C06525805A;
+	Thu, 31 Dec 2026 06:51:18 +0000 (GMT)
+Received: from t83lp71.lnxne.boe (unknown [9.87.84.240])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 31 Dec 2026 06:51:18 +0000 (GMT)
+From: Nagamani PV <nagamani@linux.ibm.com>
+To: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        kuba@kernel.org, pabeni@redhat.com
+Cc: wintera@linux.ibm.com, aswin@linux.ibm.com, hca@linux.ibm.com,
+        gor@linux.ibm.com, agordeev@linux.ibm.com, borntraeger@linux.ibm.com,
+        svens@linux.ibm.com, kees@kernel.org, linux-s390@vger.kernel.org,
+        netdev@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
+        Sashiko <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
+Subject: [PATCH net v2] s390/ctcm: Serialize fsm_timer event and argument updates
+Date: Thu, 31 Dec 2026 07:51:12 +0100
+Message-ID: <20261231065112.224366-1-nagamani@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -81,187 +94,234 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfXzTEYclUk2c71
+ eKHG4Ca347bU3iBDny2bh5OqXrAWAcw+nexTKcARUie4URIuYk3CWsCv7tOUfV+rs/5D5VXFr1A
+ 9s+r1LuvTx5dXxZrZjsFQ6AL+/NK7XvD2hGDaXkymPAMG+OQUgkbquqhHuY/lX/CiDB0e/wS7ha
+ SUv7Nbu0nYDrxD9x/W93mCBFQoK5qSe723hVS5mkWyFaWsPol64Iuq9jMoZt3JLIMfsZnFFjSEs
+ guoCHRq5EJwKdC2zSBJhTTUAT8Vs1Ey7ry4vl9dKKXEbj7Ms+Gk+mz7WY/bBaA6H2fbhgYHeLCi
+ pCzqRik3layPtp+SZn/wwgjwMufGOCMT93lg/+32ag7zUamLkS9Udx09ieorY67H7LIWpUzBIQg
+ aM1Gjzshq856qfgulOsJUSeo/v379kt6VEem6tWpoUs7Pq/3kJZBT9SE/8lJfqC9S0h1JH7HQIw
+ ijoLozb7Bg5UzMnAI5g==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b35fb6d cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=_vdG8Gygvd47dAtajX8A:9
+X-Proofpoint-GUID: cVdWzmfXMQPeqeYNbFLZJk0ZVGrvXWmu
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAyNSBTYWx0ZWRfX1c8ehj4onI1U
+ lMQAzsBNIb4lNEF37IqJ9beoBj49GpRYLp9JS+H/QE4oLnGZ6RV1Ke9/3D83Uwe7tecOOR9WVym
+ t1pMJsXjTDQ0CI+shKxkwWBSo0HtTmQ=
+X-Proofpoint-ORIG-GUID: kYC-MWar7LdImX0SJrE1Jenhy3Zvd7oB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310025
 
-On Wed, Dec 23, 2026 at 02:17:22AM +0900, Daejun Park via B4 Relay wrote:
-> Make KVM's async #PF worker use the access type of the guest fault, on
-> x86 (patch 1) and s390 (patch 2). Patch 3 is a regression test for
-> patch 1.
-> 
-> Tested on AMD, nested, with NPT enabled and disabled: the new test, the
-> reporter's program, all x86 KVM selftests and KVM-unit-tests. The same
-> tests fail as on v7.4-rc5: x86/fix_hypercall_test,
-> x86/svm_nested_efer_test, svm_pause_filter and, with NPT disabled,
-> x86/hyperv_tlb_flush [1]. On bare metal, fix_hypercall_test passes and
-> svm_pause_filter fails too.
-> 
-> Patch 2 is only compile tested, so a run on s390 would be welcome. With
-> pfault on, guest reads of a cold MAP_PRIVATE file mapping should no
-> longer add Anonymous memory to the VMM.
-> 
-> Vivek Goyal posted the same idea for x86 in 2020 [2].
-> 
-> [1] https://lore.kernel.org/kvm/bb63796e-37ad-4c88-a4cb-198bd6da65e3@redhat.com
-> [2] https://lore.kernel.org/kvm/20200616214847.24482-4-vgoyal@redhat.com
-> 
-> ---
-> Daejun Park (3):
->       KVM: Don't treat guest reads as writes in the async #PF worker
->       KVM: s390: Don't treat guest reads as writes in the async #PF worker
->       KVM: selftests: Verify the access type of faults handled by async #PF
-> 
->  arch/s390/kvm/arm64/arm.h                          |   2 +-
->  arch/s390/kvm/gmap/faultin.c                       |   4 +-
->  arch/s390/kvm/s390/s390.c                          |   5 +-
->  arch/s390/kvm/s390/s390.h                          |   2 +-
->  arch/x86/kvm/mmu/mmu.c                             |   3 +-
->  include/linux/kvm_host.h                           |   4 +-
->  tools/testing/selftests/kvm/Makefile.kvm           |   1 +
->  .../selftests/kvm/x86/async_pf_access_test.c       | 112 +++++++++++++++++++++
->  virt/kvm/async_pf.c                                |   7 +-
->  9 files changed, 130 insertions(+), 10 deletions(-)
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261223-kvm-apf-read-faults-3214fac7204b
-> 
-> Best regards,
-> -- 
-> Daejun Park <daejun7.park@samsung.com>
-> 
-> 
->
-Hi Daejun,
+fsm_addtimer() and fsm_modtimer() store expire_event and event_arg with
+plain stores before mod_timer(), while fsm_expire_timer() reads them in
+timer softirq context.  If a timer is re-armed while it expires on
+another CPU, the callback can read the new expire_event with the old
+event_arg, or deliver an arm that has not expired yet.
 
-I ran into the same issue and was working on a fix when I saw that
-you'd already posted this series.
+In ctcm only priv->restart_timer is armed with different events
+(DEV_EVENT_START, DEV_EVENT_RESTART and DEV_EVENT_STOP), always with the
+net_device as argument; the other fsm_timers use a fixed pair.  RESTART
+and STOP are armed only by the MPC group code, and START only from
+dev_action_restart(), so this is limited to MPC mode.  The MPC code arms
+RESTART and STOP with a 500 ms delay on purpose, because halting
+outstanding I/O at once can leave VTAM with an inoperative PU.  A re-arm
+that races with an expiry can deliver the new event early, and again
+when its delay expires.  I found no path from the mismatch itself to a
+crash or memory corruption.
 
-Comparing your changes with mine, I noticed one case that the series
-doesn't cover. For a read-only memslot, kvm_vcpu_gfn_to_hva() always
-requests write access and thus returns KVM_HVA_ERR_RO_BAD even for a
-read. As a result, KVM falls back to synchronous GUP before it can
-queue the async page fault.
+Protect the pair with a per-timer spinlock taken by the arming functions,
+fsm_deltimer() and the callback.  The callback skips delivery if the
+timer is pending again, because that re-arm delivers the pair; as
+fsm_deltimer() also clears an ->armed flag, a re-arm cancelled in the
+meantime is not delivered by the earlier expiry.  An arm cancelled
+before the callback claims it is never delivered.  A delivery that has
+already started is not waited for, as with timer_delete(); a
+timer_delete_sync() would deadlock, since FSM actions call
+fsm_deltimer() from the callback.  fsm_event() runs after the lock is
+dropped, so FSM actions can re-arm or cancel the timer.  A re-arm that
+races with an expiry before the callback claims the pair supersedes it
+(latest arm wins).
 
-The patch below is my fix for read-only memslots, based on your series.
-If you're planning to post a v2, could you include it in the series?
-Alternatively, I can post the fix separately first if you prefer.
+This relies on fsm_addtimer() no longer calling timer_setup() on an
+initialized timer; see commit 10c339aff290 ("s390/ctcm: Fix timer
+corruption in fsm_addtimer()").
 
-Thanks,
-Wenlong
+Not seen on real hardware.  Found by code review and reproduced with a
+test module that re-arms one fsm_timer from several CPUs, not through
+the driver's own paths.  On the unpatched code it showed a few
+mismatches per minute on 8 CPUs, and many more with delays injected to
+widen the window; with this patch it showed none.
 
-From: Hou Wenlong <houwenlong.hwl@antgroup.com>
-Date: Thu, 31 Dec 2026 11:43:33 +0800
-Subject: [PATCH] KVM: Allow async page faults on read-only memslots
-
-The GFN-to-HVA lookup assumes write access and rejects read-only
-memslots even for guest reads. Pass the GFN to kvm_setup_async_pf()
-and resolve it with kvm_vcpu_gfn_to_hva_prot() instead.
-
-Signed-off-by: Hou Wenlong <houwenlong.hwl@antgroup.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/178900839135.219967.4379937251971534684@kernel.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: <stable+noautosel@kernel.org> # not seen outside a test module
+Signed-off-by: Nagamani PV <nagamani@linux.ibm.com>
 ---
- arch/s390/kvm/s390/s390.c | 7 +++----
- arch/x86/kvm/mmu/mmu.c    | 4 +---
- include/linux/kvm_host.h  | 3 +--
- virt/kvm/async_pf.c       | 7 +++++--
- 4 files changed, 10 insertions(+), 11 deletions(-)
+Changes in v2:
+  - Close the re-arm/cancel race reported by Sashiko: fsm_deltimer() now
+    takes the per-timer lock and clears ->armed, and the callback delivers
+    only if armed and not pending.
+  - Document the latest-arm-wins semantics.
+  - Commit message: state the effect of the race and how it was reproduced.
+  - Drop Aswin Karuvally's Reviewed-by, as the patch changed substantially.
+  - Link to v1: https://lore.kernel.org/r/20261221102720.4009317-1-nagamani@linux.ibm.com
 
-diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
-index cf9e24ad5d8a..7b572fe070b9 100644
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4497,8 +4497,8 @@ bool
-kvm_arch_can_dequeue_async_page_present(struct kvm_vcpu *vcpu)
- 
- bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu, bool write)
+Tested with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on s390x z/VM under ctcm
+traffic and link flaps: no lockdep or sleeping-function reports.
+---
+
+ drivers/s390/net/fsm.c | 40 +++++++++++++++++++++++++++++++++++++++-
+ drivers/s390/net/fsm.h |  7 ++++++-
+ 2 files changed, 45 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/s390/net/fsm.c b/drivers/s390/net/fsm.c
+index 936ed0bc8401..2b0fcff2e566 100644
+--- a/drivers/s390/net/fsm.c
++++ b/drivers/s390/net/fsm.c
+@@ -134,17 +134,42 @@ static void
+ fsm_expire_timer(struct timer_list *t)
  {
--	hva_t hva;
- 	struct kvm_arch_async_pf arch;
-+	gfn_t gfn;
- 
- 	if (vcpu->arch.pfault_token == KVM_S390_PFAULT_TOKEN_INVALID)
- 		return false;
-@@ -4514,12 +4514,11 @@ bool kvm_arch_setup_async_pf(struct kvm_vcpu
-*vcpu, bool write)
- 	if (!pfault_enabled(vcpu->arch.gmap))
- 		return false;
- 
--	hva = gfn_to_hva(vcpu->kvm, current->thread.gmap_teid.addr);
-+	gfn = current->thread.gmap_teid.addr;
- 	if (read_guest_real(vcpu, vcpu->arch.pfault_token,
-&arch.pfault_token, 8))
- 		return false;
- 
--	return kvm_setup_async_pf(vcpu, current->thread.gmap_teid.addr *
-	PAGE_SIZE, hva,
--				  write, &arch);
-+	return kvm_setup_async_pf(vcpu, gfn * PAGE_SIZE, gfn, write,
-&arch);
+ 	fsm_timer *this = timer_container_of(this, t, tl);
++	unsigned long flags;
++	int event;
++	void *arg;
++
+ #if FSM_TIMER_DEBUG
+ 	printk(KERN_DEBUG "fsm(%s): Timer %p expired\n",
+ 	       this->fi->name, this);
+ #endif
+-	fsm_event(this->fi, this->expire_event, this->event_arg);
++	/*
++	 * The latest arm owns the stored pair.  If the timer is pending
++	 * again, it was re-armed while this expiry was in flight; let the
++	 * new arm deliver the pair when it expires.  fsm_deltimer() clears
++	 * ->armed under the same lock, so an arm cancelled before this
++	 * callback claims it is never delivered; a delivery already started
++	 * is not waited for.  A timer cannot run concurrently with itself,
++	 * so the next expiry runs only after this callback has returned.
++	 */
++	spin_lock_irqsave(&this->lock, flags);
++	if (!this->armed || timer_pending(&this->tl)) {
++		spin_unlock_irqrestore(&this->lock, flags);
++		return;
++	}
++	this->armed = false;
++	event = this->expire_event;
++	arg = this->event_arg;
++	spin_unlock_irqrestore(&this->lock, flags);
++
++	fsm_event(this->fi, event, arg);
  }
  
- static int vcpu_pre_run(struct kvm_vcpu *vcpu)
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index abb394498293..f82c62ac9f9c 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -4713,9 +4713,7 @@ static bool kvm_arch_setup_async_pf(struct
-kvm_vcpu *vcpu,
- 	else
- 		arch.cr3 = kvm_mmu_get_guest_pgd(vcpu,
-vcpu->arch.mmu->w);
- 
--	return kvm_setup_async_pf(vcpu, fault->addr,
--				  kvm_vcpu_gfn_to_hva(vcpu, fault->gfn),
--				  fault->write, &arch);
-+	return kvm_setup_async_pf(vcpu, fault->addr, fault->gfn,
-fault->write, &arch);
+ void
+ fsm_settimer(fsm_instance *fi, fsm_timer *this)
+ {
+ 	this->fi = fi;
++	spin_lock_init(&this->lock);
++	this->armed = false;
+ #if FSM_TIMER_DEBUG
+ 	printk(KERN_DEBUG "fsm(%s): Create timer %p\n", fi->name,
+ 	       this);
+@@ -155,25 +180,34 @@ fsm_settimer(fsm_instance *fi, fsm_timer *this)
+ void
+ fsm_deltimer(fsm_timer *this)
+ {
++	unsigned long flags;
++
+ #if FSM_TIMER_DEBUG
+ 	printk(KERN_DEBUG "fsm(%s): Delete timer %p\n", this->fi->name,
+ 		this);
+ #endif
++	spin_lock_irqsave(&this->lock, flags);
++	this->armed = false;
+ 	timer_delete(&this->tl);
++	spin_unlock_irqrestore(&this->lock, flags);
  }
  
- static void kvm_mmu_finish_page_fault(struct kvm_vcpu *vcpu,
-diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index 1288ece2219a..6a472cf4c589 100644
---- a/include/linux/kvm_host.h
-+++ b/include/linux/kvm_host.h
-@@ -254,8 +254,7 @@ struct kvm_async_pf {
- void kvm_clear_async_pf_completion_queue(struct kvm_vcpu *vcpu);
- void kvm_check_async_pf_completion(struct kvm_vcpu *vcpu);
- bool kvm_setup_async_pf(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
--			unsigned long hva, bool write,
--			struct kvm_arch_async_pf *arch);
-+			gfn_t gfn, bool write, struct kvm_arch_async_pf
-*arch);
- int kvm_async_pf_wakeup_all(struct kvm_vcpu *vcpu);
+ int
+ fsm_addtimer(fsm_timer *this, int millisec, int event, void *arg)
+ {
++	unsigned long flags;
+ 
+ #if FSM_TIMER_DEBUG
+ 	printk(KERN_DEBUG "fsm(%s): Add timer %p %dms\n",
+ 	       this->fi->name, this, millisec);
  #endif
  
-diff --git a/virt/kvm/async_pf.c b/virt/kvm/async_pf.c
-index 5faedac52e9c..e11f4e5947a3 100644
---- a/virt/kvm/async_pf.c
-+++ b/virt/kvm/async_pf.c
-@@ -181,14 +181,17 @@ void kvm_check_async_pf_completion(struct kvm_vcpu
-*vcpu)
-  * success, 'false' on failure (page fault has to be handled
-  * synchronously).
-  */
- bool kvm_setup_async_pf(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
--			unsigned long hva, bool write,
--			struct kvm_arch_async_pf *arch)
-+			gfn_t gfn, bool write, struct kvm_arch_async_pf
-*arch)
++	spin_lock_irqsave(&this->lock, flags);
+ 	this->expire_event = event;
+ 	this->event_arg = arg;
++	this->armed = true;
+ 	mod_timer(&this->tl, jiffies + msecs_to_jiffies(millisec));
++	spin_unlock_irqrestore(&this->lock, flags);
+ 	return 0;
+ }
+ 
+@@ -181,15 +215,19 @@ fsm_addtimer(fsm_timer *this, int millisec, int event, void *arg)
+ void
+ fsm_modtimer(fsm_timer *this, int millisec, int event, void *arg)
  {
- 	struct kvm_async_pf *work;
-+	unsigned long hva;
++	unsigned long flags;
  
- 	if (vcpu->async_pf.queued >= ASYNC_PF_PER_VCPU)
- 		return false;
+ #if FSM_TIMER_DEBUG
+ 	printk(KERN_DEBUG "fsm(%s): Restart timer %p %dms\n",
+ 		this->fi->name, this, millisec);
+ #endif
  
-+	/* A read fault can target a read-only memslot. */
-+	hva = kvm_vcpu_gfn_to_hva_prot(vcpu, gfn, NULL);
-+
- 	/* Arch specific code should not do async PF in this case */
- 	if (unlikely(kvm_is_error_hva(hva)))
- 		return false;
-
-base-commit: d79294f532b110fb4cfaa34344084d40dea9a571
++	spin_lock_irqsave(&this->lock, flags);
+ 	this->expire_event = event;
+ 	this->event_arg = arg;
++	this->armed = true;
+ 	mod_timer(&this->tl, jiffies + msecs_to_jiffies(millisec));
++	spin_unlock_irqrestore(&this->lock, flags);
+ }
+ 
+ EXPORT_SYMBOL(init_fsm);
+diff --git a/drivers/s390/net/fsm.h b/drivers/s390/net/fsm.h
+index 6a0b47ca87f0..7bca3a074f36 100644
+--- a/drivers/s390/net/fsm.h
++++ b/drivers/s390/net/fsm.h
+@@ -10,6 +10,7 @@
+ #include <linux/sched.h>
+ #include <linux/string.h>
+ #include <linux/atomic.h>
++#include <linux/spinlock.h>
+ 
+ /*
+  * Define this to get debugging messages.
+@@ -90,6 +91,8 @@ typedef struct {
+ typedef struct {
+ 	fsm_instance *fi;
+ 	struct timer_list tl;
++	spinlock_t lock;	/* serializes arming against expiry */
++	bool armed;		/* an arm has not been consumed yet */
+ 	int expire_event;
+ 	void *event_arg;
+ } fsm_timer;
+@@ -238,7 +241,9 @@ void fsm_settimer(fsm_instance *fi, fsm_timer *this);
+  * fsm_deltimer - Clears a pending timer of an FSM instance
+  * @timer: The timer to clear
+  *
+- * Stops and removes the timer. Safe to call on an inactive timer.
++ * Stops and removes the timer.  An expiry that has not yet claimed the
++ * stored event is not delivered; one that has is not waited for.  Safe to
++ * call on an inactive timer.
+  */
+ void fsm_deltimer(fsm_timer *timer);
+ 
 -- 
-2.43.7
+2.50.1 (Apple Git-155)
+
