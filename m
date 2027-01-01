@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798787865;
-	b=c9RlPsx4q/ZRQUaNADF6m3Ls9eluJML6tr3cbVWeSKP3r6nc+C/tVYR26tOcL/aKzHPX
-	 jvO4qyLvl9T6jOoBgEYJTUrjzd/fbjNANknTL9vgHlHwdP0LkHH+SOMaV9S22fLBSwUW2
-	 2SHu1y0Ix8mp4KL48BNqNBahpBXF186P7cYEYqPfOTJZHtswsyA5ff5QuDn+9Hhx7frFz
-	 MPNAUzmQg3GW5DTQE81jeJ2Jgn3t3wurbdd1gkkKS7CC2Qn1YJVsTflxVs+bqQloxmouM
-	 RthUlAX9p2uw8j8C01LPm8uDfhGzr1m/hcT05JqT6Z9UraaP7mj4dLv/pdNUXJhRuxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-	b=gdlzxJTnSUnVYvP/GDH75h9OV7kXrmN3YwX1qMqk/N0pwarkFg1RzL/B+8hb0W3X2U+6
-	 F8tHSAzLbbOBnkGLhh+Jfwsf+RsWePqo8B56q69F16o2WqZeOLvYGM1tyyzP7qu6cyr3L
-	 t5UUrEdvt7b0fu96g9yqfm4N+G1dV1ihOkVKy7zTyb+INWGtm3m9WmPWsL+U92jJ0ApkF
-	 OzhEwvD7lT55BmZyTbeUtasUxsNB6IKKgcTVPyiSp7wR7soMzyzR46/BtBgyMbW+8gsfW
-	 5R7xpoM+TVDDCe1oOxC1XS+JA+wpdG611aaQZMI84oFFW5a2T7AZk37WU/5jSnYKptg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798791496;
+	b=ZCn6FpcQQXNvZT2XIi5v0Zuxmf6c/taFh9ceeNQ+CqaXO/n2snVxJ7bKIOMuxU82SJeS
+	 s8EaT+2vIyV7VCfx/n6ggADQyO570qTeTQOVuIIvIzT9v0ZAFjtx7Xv6wMwWCMs/YwiRm
+	 2ImZpmIPCO/EGu5Gs54CI3jnNhCdUO5RQ6+/iFYFlp2Tfk7w0HZWpuDgJ7psK8hlSYOro
+	 cRx7jaOLnynpYEAj2RH6K+68s/g49XdRiZax1EjGlaQtKEeB2eyBjPse/7wadAS8aIFLb
+	 MrpGJJsfTjBsbxIVYChmFqkkGv3ROQWxR2gyM8aB8knvoI/thrJZDitbDQId6WmW4XA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791496;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=/vn2j38S2Ln5g8DkaShNV6+8A5mxDhrPKQIrv2iKpmc=;
+	b=XoCjhRsaMULAFGX4WkXfYoPcFSbckwr/AIWV+sVAGuTiby2CeJjkgaar1MPmPzxd64nj
+	 pqPD+oFp0yO3988fygqfBAaC4w0GzZkNjm8cXsGek5QJI0LdjVh3jnMk/DMHkb5ax4cJM
+	 SqKrCwkExzHxABem4yc1CUDlCtpjF6EUR0+7ctVp1ZR5IaGLQ0zcGUydak+yqMe9+Wdhf
+	 NE22TqEiBgHCTOhqMKtvxxK32ud20yCsIEs55e24CZa33DEBX6B9S/N8I9kBwMsWUn5kj
+	 brpY/XKGfEBdCu0JuM09kzS+jZ4dp7sG9jsYgf8cMbnO255H2KKbMgjSllPuRE2+UqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DiBLYvms;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB08606A31F
-	for <linux-s390@vger.kernel.org>; Fri,  1 Jan 2027 07:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB08606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112EA606A31F;
+	Fri,  1 Jan 2027 08:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHuaTnh6
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso7679439a12.3
-        for <linux-s390@vger.kernel.org>; Thu, 31 Dec 2026 23:17:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798787863; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ONMHyLeho2mVViXq/ZjGUWBsVgi4vZHCMDZNdua8NH7AV4ClOSf1+DknLNiAuZjHre
-         UfLr9xXVOCWEqcW/jYfJLwbeXh9Ve4sygN3sItUA4ybIKxkeFbma1Mok+B/nE5NxKS+A
-         fBHcTQk0jOHIyduugJwv6VfDybRn9WMqzhOVoSMvhRI3vlG4zYENDolCVaBklAIKv5AZ
-         noXpjucVgzveywTPFUwEbYVR3bQpis1rCL4yqWgZ8qgl/irM5viTv1TOLA+4oX6XJwGH
-         N7O9XC/wZHxT1s6oNaZejLBmCrr/1lyR0XXfnnCTu1hqY7sPcGuUMWyMPwMUxzGYG4fT
-         2nkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        fh=vrFXAVQQYCGcb3yRk3nOePD7ypRJuNnnudQuKikZ0to=;
-        b=OoG49rcbyj8KSEGbVufkf6WmT+2p/eY0QdN5FdRBOwcAc2aGITtwTgS4a2HgHSyAbq
-         P0BUuCkuD5SDUWjKSz7KYSwDeIET/2yF3h8BEO076c5PkmzucYoY0+AW+4OVWz0QQanQ
-         c83T96tSXIFX+uDPtGgJHPL6ajptrUK7+NSh9v36AdDe/KnT0ODTubD8EZDQz0s45PKM
-         BpxXZH+ItcKyM7oLswioHkZ4lAHfKqwHYmWrVvwtqItGkB7qqcVa6tEsX7L2Oe7eA1s8
-         kGRHCcTmov4J5nk3QR6GbFj9kumhjvM0A+A8SHVRlwFpZtRwjAY99d8hsOO8NsJz0u15
-         5eGw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798787863; x=1799392663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        b=ZHuaTnh63Dtp8v2+N/zKAhYCsW0FtRl39lqpp0n/PrXM59EULk0OvljRIu3OYY52+y
-         LpuLTfa3I6kFiIJ7P0SF3362+lFKCEASDOEKoKUFIlog3OuZHA5+db/bTFSQ9OKEX2NL
-         vHLg1e4RQfnPCWvXpp3dNkeFiGuslnOqOmV4PJoJvwZRCv0+oNIsq4eEUpZRHg4D8bgJ
-         QPhi9kIGSXsyK1x++7W6F65iJyJEsBP+if6ZoF9WQAOxoqpjbh1DqCymWNFgeEwNNPBe
-         ih1q2zPNz99STFQ81AOnjDu31Ufe3/egzatFx5mizbzaSdaznrZJe0hM1rK1ieFjjMWm
-         ph5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798787863; x=1799392663;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o0HryLaryRRzKhyta5jqzBFiimMn7uogU2XouOWr1lc=;
-        b=LkjG3jCEB1Rhfxf7d+Z89pL/UMCMW9OjWPjqhWUQmFEk1v6wyR01V0QN2F5ZQQWgVd
-         CHbcacrWXj/ggWr1kdXCGiytr5dkVQjIpe8/DUQpE49VvEs36JddP8e5JlXcyXOOmlwQ
-         7JSA1hDdAE79iXW0+JTsrxjqOvWqdpLNvK+FVewyJoXyNN8jAd0/CVVia8fYD5GmwvRv
-         TKOADQUR174n7spIgyfseKUWnBoZqATBL6GMBOZO7Bk27uGpXVOr3tahw2qL+nCEqOkU
-         pvNek/CevewOIO+Mg7aDGmU0Ro1DMLc3Psj179WF3IRALc7WLXtsuHxqKKGHUO7NXYCq
-         El9g==
-X-Forwarded-Encrypted: i=1; AL+hErF1NShFLi+uxkkWv5c0ko5zbV1k5zjMtkogmt0kIOVYtYRo3gU+K9UhiIk12YSjqMH3KTekVNSaPehv@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+IV+gr9fBaWzgIE50qiCzvI5J7iXkD2ac0NRFxqFaMXCl2SDG
-	jn8ePigN0p06Q/EejhACbc4A7GzFmYyyDEsJCCyicJDa5ojm1QPcMHucVA0DUkLJbxvKOfCTBhN
-	Ra01deuNDcGKWJm+XXy1ncg+eulP8nqI=
-X-Gm-Gg: AZFdTZcylmARBDV9vgVudiYUuHMkVIuOSD5DjkyaC1RPg9b6Nr07KVUPgLH0i93BCUb
-	NTTmksQCJXDY5v0kuqQTl3GkDM5vQ/I9ZiSSY6cRwY06KggJ1K3ORC6giyBb6B+NGFKs4egsiHY
-	0Irxy8V5bgnqjpsaLLfx4BjVo9aDTxZrBn9wZvtMfLVQuxMKOdTl0+u7uISXXs82AP6DimScEWU
-	GNbYKzKYF0QqRCf6gP5UwpwBE4ZOdgB3IxZwKX51/yOShISrXsE1W6teEuGWH+oXtl0U31DcKpq
-	kYdWSCIocF9DMTgRV6Sk9LS2LCh5hlSo9YE3s3A9PrrRpgZevk5EeysJpZEJ1KBKHodMOo70ZF6
-	3ZKt9SqbPEYRCQ9sZadMBjRGTJWOqs8qaW6MM/ulA5VFkCT4X2VsS4myqtg==
-X-Received: by 2002:a05:6402:5c9:b0:6e4:3e6f:c211 with SMTP id
- 4fb4d7f45d1cf-6e43e6fc3ecmr283405a12.40.1798787863289; Thu, 31 Dec 2026
- 23:17:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DiBLYvms
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Jt33189811;
+	Fri, 1 Jan 2027 08:17:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=/vn2j3
+	8S2Ln5g8DkaShNV6+8A5mxDhrPKQIrv2iKpmc=; b=DiBLYvmsdnvsepvys/UdGH
+	mufzsxZElpMFSLfQ3c464k7ixiYK3B4/bWHvgTMqg824qdTbeHHGIcuAzc9qD6Vs
+	blZcXg+KwhJLcb0Hog/d4xLipeyaORjJrypLfyLWEIErNsX1GfGhNHLlFa4icXMC
+	pJyMeD3Kv5g/+2cbf07LDB8TVVwrDP9O+9dQOcrxr/LrVXQlZFRYhAJ+39vMY2hR
+	M+9Srn+QSnlS/oQ6E5TypjhwRdTzSsK7FcCH8EzvmMOKs0rF33dlWhP/n5OVoUJO
+	rG04vw82zLUk86f2LZCSh5dlGOQejIijwb8mAde17wcJDxo9UcjMvlf+zNj+5XJw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4mnw0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 08:17:50 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nUKf4088673;
+	Fri, 1 Jan 2027 08:17:49 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabjsuc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 08:17:49 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7018Hm7L45154788
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 08:17:48 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DEF7758056;
+	Fri,  1 Jan 2027 08:17:47 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DC4AF58052;
+	Fri,  1 Jan 2027 08:17:41 +0000 (GMT)
+Received: from [9.43.66.96] (unknown [9.43.66.96])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 08:17:41 +0000 (GMT)
+Message-ID: <c0350d8f-c23f-4b5a-aa3f-7eeee64bb811@linux.ibm.com>
+Date: Fri, 1 Jan 2027 13:47:40 +0530
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -104,100 +85,148 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101065211.22132-1-zayy4699@gmail.com> <179878653793.3287.685754091335599944@kernel.org>
- <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
-In-Reply-To: <CAJYdxaprVgQPZ06WNRSk9wyZOM_jjF2qJrex8xSvwe7enWa9ww@mail.gmail.com>
-From: zay yar <zayy4699@gmail.com>
-Date: Fri, 1 Jan 2027 13:47:31 +0630
-X-Gm-Features: Aa3M54qFwYbIPLljjMup9FReJ15s10yFukzH5dMcpXYWtOzV4ZFGHCmwLLFJ_xk
-Message-ID: <CAJYdxapABGNLniyRmiVCPFeq53WHp2njnH8FdLtLssODF-g2qw@mail.gmail.com>
-Subject: Re: [PATCH net] net/smc: fix NULL dereference during DELETE_LINK handling
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, alibuda@linux.alibaba.com, 
-	dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com, 
-	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, gregkh@linuxfoundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 0/4] net/smc: harden CDC cursor handling and buffer
+ accounting
+To: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S . Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "D . Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond
+ <sidraya@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>,
+        Halil Pasic <pasic@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org
+References: <20261231023849.1406171-1-hexlabsecurity@proton.me>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261231023849.1406171-1-hexlabsecurity@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX5TUTUKn517VW
+ Rbygmlrisj1iVzxeC3NGiOEXrS6ZzNBE6XyZ0P+63uoD9C7S1y0UCD4TDO9qOSX7U4X6vrTg76N
+ uEaOAhwgO/5IESItUZs1D1FP/rNJXWd5rpj7vwaaz7dXAngYiKFF9PHPzrRl/LaN7qvt1doX+p3
+ G+UJspJf5swp9B0G8UUP4siz1YT5T58KOj+dgrEQkcvCMBjd/ujB1gy3bj91z9ZM14/hojsgKUY
+ +cKmX37S7fBsNTjV15Y9hR9iaswiTf+qXPk/J8Ma/XZnPQfTwyMYXxtx3Ak5yz5bWon9HyUVUue
+ L0vnrW94dkMD7hp2Shk9QgrOzUl/j5K/HQOusys2xOjxUFz7FWaDGhbaepzDwus8rQQ1s40vq9X
+ 5qBUTDXvHUf8PKtJ6zoFQXlu7o2aPyQCnqLubvsx4/Da/4OiqpFEZlFFiM9utrsd3bCfEo0JLPP
+ hsSqEjUGjlC2FRZU2ww==
+X-Proofpoint-GUID: -GNa2KH7txbVHvFKkssc8gJP2I1cH2Yc
+X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37612f cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=5hw-IIMhVUXuU2u4QbcA:9 a=QEXdDO2ut3YA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-ORIG-GUID: 0OBh1rzqfithZ00a7rStIXEllSunX6i0
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfXw/7da4DulgQ8
+ OgC2PLaPmVmgqOkDt8xNrs01IVFGCyHJoaXrKkONkJAFTeY1NSX3awAYcjets0kyIqZPQ54F3WI
+ 68JwOsnmq2jXGPxmnwXlZ0sFM5yBg9w=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010031
 
-Hi,
+Hi Bryam,
 
-The issue was discovered through source code inspection of the SMC-R
-DELETE_LINK handling path, specifically the interaction between
-smc_llc_delete_link_work() and __smcr_link_clear().
+You're right. My series duplicates substantial parts of your CDC-bounds
+and failover-switch series, including the cursor helpers, writespace and
+RDMA bounds, and the failover catch-up. I should have cited and built on
+your work instead of posting a parallel implementation. *Sorry about
+that.*
 
-I reproduced the issue in a two-VM SMC-Rv2/RXE environment using an
-instrumented peer to send a DELETE_LINK request targeting the
-receiving link. The unmodified KASAN-enabled Linux 7.3.9 target
-panicked due to a NULL pointer dereference.
+I'm withdrawing this series; Since you're already
+working in this area, please go ahead and address all the related CDC
+cursor and failover issues in your series. I'll continue my local work,
+but I won't post a competing series or duplicate your fixes. Any
+follow-up from me will be limited to the new consumer/producer
+validation and will build on your work with proper attribution.
 
-After applying the fix, the same test completed without a kernel panic
-or KASAN report. Normal link management and connection teardown were
-also tested successfully with an unmodified peer.
+You're also right about old-link completions in 4/4. The cursor-range
+checks do not exclude a completion from before the switch. That needs
+the generation handling from your 2/8, not the checks in my current
+patch.
 
-The crafted request required an instrumented peer. I have not
-confirmed whether an unmodified peer can trigger the same condition.
+Mahanta
 
-Best regards,
-Zay Yar Htet
+On 31/12/26 8:08 am, Bryam Vargas wrote:
+> On Thu, 24 Dec 2026 12:36:23 +0530, Mahanta Jambigi wrote:
+>> Mahanta Jambigi (4):
+>>   net/smc: validate the peer consumer cursor in CDC messages
+>>   net/smc: validate the peer producer cursor and receive length
+>>   net/smc: keep RDMA writes inside the send buffer and peer RMBE
+>>   net/smc: bound the link failover cursor advance
+> 
+> Mahanta,
+> 
+> Two series of mine, already on the list, fix much of what this series
+> fixes, and parts of it are code from them. It has neither my name nor
+> a link to them. You were on the To: line of both:
+> 
+> [1] [PATCH net v9 0/6] net/smc: bound wire-controlled CDC cursors
+>     against the local buffers, 12 Nov
+> [2] [PATCH net v4 0/8] net/smc: fix the failover cursor switch and
+>     wrap rollover, 6 Dec (v1 was 14 Nov)
+> 
+> Your 3/4 is my [1] 4/6 and 5/6. The code is the same, with min3()
+> written as two min_t() calls, and its two comments are word for word
+> those of 5/6 ("The cursor wraps do not decide that: the peer's cursor
+> comes off the wire, and after a link failover prod can be behind
+> it.").
+> 
+> 1/4 has smc_curs_advance() from [2] 4/8, comment included. Its
+> smc_curs_signed_diff() is smc_curs_sdiff() from [2] 2/8 with a new
+> name. Before your series, both helpers were only in [2]; net has
+> neither. The writespace bound that 1/4 adds in smc_tx_sendmsg() is
+> [1] 3/6.
+> 
+> In smc_switch_cursor(), 4/4 does what [2] 3/8 and 4/8 do: it works on
+> copies, stores each cursor once, takes the catch-up from the signed
+> distance and caps it at tx_curs_prep. Its subject is that of
+> [1] 6/6 without "to the send buffer". On 10 Dec Sidraya asked me to
+> drop 6/6 because [2] 3/8 and 4/8 replace it [3].
+> 
+> The consumer cursor check in 1/4 and most of 2/4 are new, and yours.
+> 
+>> SMC-D DMB no-copy and SMC-R link failover were not exercised.
+> 
+> [2] was run on a failover rig: soft-RoCE on veth, data in flight on
+> the failing link, old-link completions held and handed back after the
+> switch, and two failovers in a row. The runs are in its covers, v2 to
+> v4. [2] 1/8 to 6/8 have Sidraya's Reviewed-by.
+> 
+> One difference I found by reading (I haven't run your series):
+> smc_cdc_tx_handler() in 4/4 doesn't check whether a completion is
+> from before the last switch. [2] 2/8 tags each CDC pend with a switch
+> generation for that. Both AI reviews of 4/4 report the same gap.
+> 
+> [1] and [2] were posted first. So [1] 2/6 to 5/6 and [2] should go
+> in, with your new checks on top and without the code that your series
+> takes from them. 1/6 is in net as fa3fe4f8b22e (same code, posted
+> alone, new subject). Both series are marked changes requested, so
+> each needs a new version first. For [2], Sidraya asked me to address
+> the AI review of 7/8 and 8/8.
+> 
+> Netdev maintainers: until the overlap is settled, please do not apply
+> this series as it is.
+> 
+> [1] https://lore.kernel.org/netdev/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me/
+> [2] https://lore.kernel.org/netdev/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me/
+> [3] https://lore.kernel.org/netdev/48144d1f-e575-4e81-a5b7-b5f4eccaf582@linux.ibm.com/
+> 
+> Thanks,
+> Bryam
+> 
 
-
-=E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=81=
-=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=90=
-=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=83=E1=81=87 =E1=81=8C=
- =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA zay yar <zayy4699@gmail.com> =E1=80=
-=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=BA=
-=E1=80=99=E1=80=BE=E1=80=AC -
->
-> Hi,
->
-> The issue was identified through source code inspection of the SMC-R DELE=
-TE_LINK handling path, particularly the interaction between smc_llc_delete_=
-link_work() and __smcr_link_clear().
->
-> I subsequently reproduced the issue in a two-VM SMC-Rv2/RXE setup using a=
-n instrumented peer to send a DELETE_LINK request targeting the receiving l=
-ink.
->
-> The unmodified KASAN-enabled Linux 7.3.9 target triggered a NULL pointer =
-dereference in smc_llc_delete_link_work() and panicked.
->
-> With the patch applied, the same test completed without a KASAN report or=
- kernel panic. Normal link management and connection teardown were also tes=
-ted with an unmodified peer.
->
-> The crafted DELETE_LINK request required an instrumented peer; I have not=
- established that the same condition can be triggered by an unmodified peer=
-.
->
-> Best regards,
-> Zay Yar Htet
->
->
-> =E1=81=82=E1=81=80=E1=81=82=E1=81=87 =E1=80=87=E1=80=94=E1=80=BA =E1=81=
-=81=E1=81=8A =E1=80=9E=E1=80=B1=E1=80=AC=E1=80=80=E1=80=BC=E1=80=AC =E1=80=
-=90=E1=80=BD=E1=80=84=E1=80=BA =E1=81=81=E1=81=83:=E1=81=82=E1=81=85 =E1=81=
-=8C =E1=80=90=E1=80=BD=E1=80=84=E1=80=BA <netdev-bot+sinfo@kernel.org> =E1=
-=80=9B=E1=80=B1=E1=80=B8=E1=80=81=E1=80=B2=E1=80=B7=E1=80=9E=E1=80=8A=E1=80=
-=BA=E1=80=99=E1=80=BE=E1=80=AC -
->>
->> Hi!
->>
->> This is an automated message. This series looks like a fix, but its
->> commit messages seem to be missing some information:
->>
->>  - How the issue was discovered, e.g. hit in production, hit during
->>    development, syzbot report, manual code inspection, LLM or static
->>    analysis tool scan.
->>
->> Please do not repost the series just to address the above. Instead,
->> reply to this email with the missing information, so that reviewers
->> can take it into account.
->>
->> *IMPORTANT*: If you do repost (for other reasons) - please include
->> the relevant info in the cover letter or commit messages.
->> --
->> The evaluation is done by an LLM so it may be wrong, if you think
->> that is the case please reply and explain.
