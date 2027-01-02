@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791496;
-	b=ZCn6FpcQQXNvZT2XIi5v0Zuxmf6c/taFh9ceeNQ+CqaXO/n2snVxJ7bKIOMuxU82SJeS
-	 s8EaT+2vIyV7VCfx/n6ggADQyO570qTeTQOVuIIvIzT9v0ZAFjtx7Xv6wMwWCMs/YwiRm
-	 2ImZpmIPCO/EGu5Gs54CI3jnNhCdUO5RQ6+/iFYFlp2Tfk7w0HZWpuDgJ7psK8hlSYOro
-	 cRx7jaOLnynpYEAj2RH6K+68s/g49XdRiZax1EjGlaQtKEeB2eyBjPse/7wadAS8aIFLb
-	 MrpGJJsfTjBsbxIVYChmFqkkGv3ROQWxR2gyM8aB8knvoI/thrJZDitbDQId6WmW4XA==
+	t=1798863511;
+	b=qrS+au9i/z0NzrrZydwQshLn1cN6biSK3KnIBJKAkVjgK81rGjKmNaRiNCxDGRVnlOK/
+	 bYIfDZT4QAxBd8a8Rgm8rj8CysTvWZGnBQln+K7mVge/RK/DSOVuptatzjyHx+2dFA9Ac
+	 rij5oroudD0ic5m61V7+tEB20tN+PXMIfJdsz/lOrU4vdjbjjdSkbsv6wblE/Wlv0PbR8
+	 lL81yGmnEbvdOvUooIQJ6VQL83QDc7/BCSHL6yxRjZnWq1RnkFbYkoc6xGN5+i3TnAyfi
+	 YcyM2Sk8DZK7q170R0vmSKGKarqubZK+hi2UBaxPGIyxeHvF++XfDDHs74CAKGtRWMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791496;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/vn2j38S2Ln5g8DkaShNV6+8A5mxDhrPKQIrv2iKpmc=;
-	b=XoCjhRsaMULAFGX4WkXfYoPcFSbckwr/AIWV+sVAGuTiby2CeJjkgaar1MPmPzxd64nj
-	 pqPD+oFp0yO3988fygqfBAaC4w0GzZkNjm8cXsGek5QJI0LdjVh3jnMk/DMHkb5ax4cJM
-	 SqKrCwkExzHxABem4yc1CUDlCtpjF6EUR0+7ctVp1ZR5IaGLQ0zcGUydak+yqMe9+Wdhf
-	 NE22TqEiBgHCTOhqMKtvxxK32ud20yCsIEs55e24CZa33DEBX6B9S/N8I9kBwMsWUn5kj
-	 brpY/XKGfEBdCu0JuM09kzS+jZ4dp7sG9jsYgf8cMbnO255H2KKbMgjSllPuRE2+UqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	b=TZsjowNrccD97om+ftmouRtELUOkJEKICVBfkou525MA5NKXdyrF9SzLpKmHQcKB/N+C
+	 ixSQE8E+peqM6/TNPLj9286I0iYdffbV2tZ0v0KroiU6MG1R/b1JOpDJedmJC/c4jNlNt
+	 Sjbn4V1gKdHakskvyjeyavHFrqJYFj5BTZJHIPxuyryLRLK7qUCis6IJoae7PMbfIwb58
+	 8Bf0dGxmVnU/W7EBRETMkkX3foLMnIhyaLVG+3rYWsVLdpjvLyDV6I84V1tLqk5/CgGEw
+	 18FrGU/GpOXEpzziBf9WvpHO138jujTxAgBmzf/soFl7BKGhMbLzc+eJFcPoV5hxd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DiBLYvms;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112EA606A31F;
-	Fri,  1 Jan 2027 08:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112EA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36F9E606A31F;
+	Sat,  2 Jan 2027 04:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DiBLYvms
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Jt33189811;
-	Fri, 1 Jan 2027 08:17:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/vn2j3
-	8S2Ln5g8DkaShNV6+8A5mxDhrPKQIrv2iKpmc=; b=DiBLYvmsdnvsepvys/UdGH
-	mufzsxZElpMFSLfQ3c464k7ixiYK3B4/bWHvgTMqg824qdTbeHHGIcuAzc9qD6Vs
-	blZcXg+KwhJLcb0Hog/d4xLipeyaORjJrypLfyLWEIErNsX1GfGhNHLlFa4icXMC
-	pJyMeD3Kv5g/+2cbf07LDB8TVVwrDP9O+9dQOcrxr/LrVXQlZFRYhAJ+39vMY2hR
-	M+9Srn+QSnlS/oQ6E5TypjhwRdTzSsK7FcCH8EzvmMOKs0rF33dlWhP/n5OVoUJO
-	rG04vw82zLUk86f2LZCSh5dlGOQejIijwb8mAde17wcJDxo9UcjMvlf+zNj+5XJw
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4mnw0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:17:50 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nUKf4088673;
-	Fri, 1 Jan 2027 08:17:49 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabjsuc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:17:49 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7018Hm7L45154788
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 08:17:48 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DEF7758056;
-	Fri,  1 Jan 2027 08:17:47 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DC4AF58052;
-	Fri,  1 Jan 2027 08:17:41 +0000 (GMT)
-Received: from [9.43.66.96] (unknown [9.43.66.96])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 08:17:41 +0000 (GMT)
-Message-ID: <c0350d8f-c23f-4b5a-aa3f-7eeee64bb811@linux.ibm.com>
-Date: Fri, 1 Jan 2027 13:47:40 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWjzZ1BW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8B1411F000C4;
+	Sat,  2 Jan 2027 04:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798863510;
+	bh=ZSkm6TOjdQpkbTyIDLd2nKv7/32G44+N5j7ExipZfuE=;
+	h=From:To:Cc:Subject:Date;
+	b=ZWjzZ1BWOJmSLmGq7/POzE0z8qc/oQLtWPnskFozEpm/ZRkD8PK4WSj79IIhuAGhV
+	 9RQtyGZp5kJL0laQrZBKkU1tIwuV+XMQ49z+dj0vHPPbIMygWW0KesJMqlBxo5clF+
+	 nJsOscerdTyrNA2eYL28GAI6XRFXycYItHEhgBOzPDNB/7E4/1h0fxUmLNJKlptXzq
+	 w8jufXlhj/aQvfMjfGjGKlLh6ftq/CtZZJlkL8s25SMhRslfcZkCKUjcfJBnCW7EwW
+	 zfm5V22nkCAv0USoUQXhCUkyx93YrzyH+iw4Mxk1v+8E8b8YQk4xrHFW9QM7+K74bF
+	 Po+VNFy/SQXOA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v11 00/15] KEYS: Drop key_type_dead
+Date: Sat,  2 Jan 2027 06:18:08 +0200
+Message-ID: <20270102041823.1606873-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-s390@vger.kernel.org
 List-Id: <linux-s390.vger.kernel.org>
 List-Post: <mailto:linux-s390@vger.kernel.org>
@@ -85,148 +102,291 @@ List-Unsubscribe: <mailto:linux-s390+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-s390+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/4] net/smc: harden CDC cursor handling and buffer
- accounting
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "D . Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond
- <sidraya@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>,
-        Halil Pasic <pasic@linux.ibm.com>, Simon Horman <horms@kernel.org>,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-rdma@vger.kernel.org
-References: <20261231023849.1406171-1-hexlabsecurity@proton.me>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261231023849.1406171-1-hexlabsecurity@proton.me>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX5TUTUKn517VW
- Rbygmlrisj1iVzxeC3NGiOEXrS6ZzNBE6XyZ0P+63uoD9C7S1y0UCD4TDO9qOSX7U4X6vrTg76N
- uEaOAhwgO/5IESItUZs1D1FP/rNJXWd5rpj7vwaaz7dXAngYiKFF9PHPzrRl/LaN7qvt1doX+p3
- G+UJspJf5swp9B0G8UUP4siz1YT5T58KOj+dgrEQkcvCMBjd/ujB1gy3bj91z9ZM14/hojsgKUY
- +cKmX37S7fBsNTjV15Y9hR9iaswiTf+qXPk/J8Ma/XZnPQfTwyMYXxtx3Ak5yz5bWon9HyUVUue
- L0vnrW94dkMD7hp2Shk9QgrOzUl/j5K/HQOusys2xOjxUFz7FWaDGhbaepzDwus8rQQ1s40vq9X
- 5qBUTDXvHUf8PKtJ6zoFQXlu7o2aPyQCnqLubvsx4/Da/4OiqpFEZlFFiM9utrsd3bCfEo0JLPP
- hsSqEjUGjlC2FRZU2ww==
-X-Proofpoint-GUID: -GNa2KH7txbVHvFKkssc8gJP2I1cH2Yc
-X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37612f cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=5hw-IIMhVUXuU2u4QbcA:9 a=QEXdDO2ut3YA:10
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-ORIG-GUID: 0OBh1rzqfithZ00a7rStIXEllSunX6i0
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfXw/7da4DulgQ8
- OgC2PLaPmVmgqOkDt8xNrs01IVFGCyHJoaXrKkONkJAFTeY1NSX3awAYcjets0kyIqZPQ54F3WI
- 68JwOsnmq2jXGPxmnwXlZ0sFM5yBg9w=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
- impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010031
+Content-Transfer-Encoding: 8bit
 
-Hi Bryam,
+When a module unregisters a key type, the garbage collector makes several
+passes over the serial tree to find live keys of that type, change their
+type to key_type_dead and destroy their payloads.
 
-You're right. My series duplicates substantial parts of your CDC-bounds
-and failover-switch series, including the cursor helpers, writespace and
-RDMA bounds, and the failover catch-up. I should have cited and built on
-your work instead of posting a parallel implementation. *Sorry about
-that.*
+Let keys and keyring restrictions pin the module that provides their key
+type. This prevents module unload while the type is in use and removes
+the need for key_type_dead.
 
-I'm withdrawing this series; Since you're already
-working in this area, please go ahead and address all the related CDC
-cursor and failover issues in your series. I'll continue my local work,
-but I won't post a competing series or duplicate your fixes. Any
-follow-up from me will be limited to the new consumer/producer
-validation and will build on your work with proper attribution.
+Release cached keys before module unload. Where keys can outlive their
+users, move the key type into a separate module so that the keys do not
+pin the client module.
 
-You're also right about old-link completions in 4/4. The cursor-range
-checks do not exclude a completion from before the switch. That needs
-the generation handling from your 2/8, not the checks in my current
-patch.
+CHANGES
+=======
 
-Mahanta
+v11:
+- Replaced the dedicated key_gc workqueue with system_dfl_long_wq, as a
+  serial tree scan can occupy a per-CPU worker for seconds. Dropped the
+  Reviewed-by and Tested-by tags of Guicai Ma from the rewritten patch.
+- Made the keyring_index workqueue unbound.
+- Revoked the authorisation key also after a failed request-key upcall.
+  This replaces the pass over authorisation keys and the two additional
+  RCU barriers in key_gc_flush().
+- Changed key_gc_flush() to collect all requested key types in one pass,
+  starting with the keys already detached by the collector. Dropped the
+  nested keyring teardown and serialized flushes with a single mutex.
+- Placed the allocation and final put counters on separate cache lines
+  and skipped both for permanent key types.
+- Moved the NFSv4 idmap key types into a separate module. The idmap
+  cache now survives the last unmount and is released on module exit.
+- Dropped the calling task's cached idmap key on every NFSv4 server
+  teardown, not only when the client is freed.
+- Fixed an authorisation key reference leak on failure to prepare a
+  legacy idmap upcall.
+- Skipped clearing the SMB caches when neither key type is in use.
+- Removed an unused include from s390/cert_store.
+- Added missing includes to nvme-keyring (kernel test robot).
 
-On 31/12/26 8:08 am, Bryam Vargas wrote:
-> On Thu, 24 Dec 2026 12:36:23 +0530, Mahanta Jambigi wrote:
->> Mahanta Jambigi (4):
->>   net/smc: validate the peer consumer cursor in CDC messages
->>   net/smc: validate the peer producer cursor and receive length
->>   net/smc: keep RDMA writes inside the send buffer and peer RMBE
->>   net/smc: bound the link failover cursor advance
-> 
-> Mahanta,
-> 
-> Two series of mine, already on the list, fix much of what this series
-> fixes, and parts of it are code from them. It has neither my name nor
-> a link to them. You were on the To: line of both:
-> 
-> [1] [PATCH net v9 0/6] net/smc: bound wire-controlled CDC cursors
->     against the local buffers, 12 Nov
-> [2] [PATCH net v4 0/8] net/smc: fix the failover cursor switch and
->     wrap rollover, 6 Dec (v1 was 14 Nov)
-> 
-> Your 3/4 is my [1] 4/6 and 5/6. The code is the same, with min3()
-> written as two min_t() calls, and its two comments are word for word
-> those of 5/6 ("The cursor wraps do not decide that: the peer's cursor
-> comes off the wire, and after a link failover prod can be behind
-> it.").
-> 
-> 1/4 has smc_curs_advance() from [2] 4/8, comment included. Its
-> smc_curs_signed_diff() is smc_curs_sdiff() from [2] 2/8 with a new
-> name. Before your series, both helpers were only in [2]; net has
-> neither. The writespace bound that 1/4 adds in smc_tx_sendmsg() is
-> [1] 3/6.
-> 
-> In smc_switch_cursor(), 4/4 does what [2] 3/8 and 4/8 do: it works on
-> copies, stores each cursor once, takes the catch-up from the signed
-> distance and caps it at tx_curs_prep. Its subject is that of
-> [1] 6/6 without "to the send buffer". On 10 Dec Sidraya asked me to
-> drop 6/6 because [2] 3/8 and 4/8 replace it [3].
-> 
-> The consumer cursor check in 1/4 and most of 2/4 are new, and yours.
-> 
->> SMC-D DMB no-copy and SMC-R link failover were not exercised.
-> 
-> [2] was run on a failover rig: soft-RoCE on veth, data in flight on
-> the failing link, old-link completions held and handed back after the
-> switch, and two failovers in a row. The runs are in its covers, v2 to
-> v4. [2] 1/8 to 6/8 have Sidraya's Reviewed-by.
-> 
-> One difference I found by reading (I haven't run your series):
-> smc_cdc_tx_handler() in 4/4 doesn't check whether a completion is
-> from before the last switch. [2] 2/8 tags each CDC pend with a switch
-> generation for that. Both AI reviews of 4/4 report the same gap.
-> 
-> [1] and [2] were posted first. So [1] 2/6 to 5/6 and [2] should go
-> in, with your new checks on top and without the code that your series
-> takes from them. 1/6 is in net as fa3fe4f8b22e (same code, posted
-> alone, new subject). Both series are marked changes requested, so
-> each needs a new version first. For [2], Sidraya asked me to address
-> the AI review of 7/8 and 8/8.
-> 
-> Netdev maintainers: until the overlap is settled, please do not apply
-> this series as it is.
-> 
-> [1] https://lore.kernel.org/netdev/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me/
-> [2] https://lore.kernel.org/netdev/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me/
-> [3] https://lore.kernel.org/netdev/48144d1f-e575-4e81-a5b7-b5f4eccaf582@linux.ibm.com/
-> 
-> Thanks,
-> Bryam
-> 
+v10:
+- Pinned the module from key_type_lookup() to key_type_put() so that
+  callbacks such as preparse() cannot race with module exit.
+- Moved the GC request flags to a separate cache line and batched
+  counter updates for consecutive keys of the same type.
+- Moved keyring index teardown to a separate workqueue and dropped the
+  GC locks between chunks of the serial tree scan.
+- Reaped the requested key types first in key_gc_flush(). Limited
+  nested keyring teardown to the keyring search depth.
+- Drained request-key authorisation keys and the RCU callbacks that
+  release the target key and credentials after an upcall.
+- Dropped the calling task's cached key before decrementing the NFSv4
+  client or SMB session count. Rechecked the count before flushing.
+
+v9:
+- Split the quota fix out of the s390 patch and moved both fixes to the
+  start of the series. The quota update now holds a keyring reference
+  to prevent a double refund.
+- Avoided queueing another GC pass when one is already pending.
+- Changed key_gc_flush() to accept multiple key types and serialize
+  flushes per type. It now reaps keyrings first and waits for index
+  cleanup.
+- Limited last-user cache clearing to unloadable NFSv4 and SMB modules
+  and moved GC flushes outside the cache and session mutexes.
+- Distinguished -EPERM from an uninitialized s390 certificate store.
+- Detached the device from Turris signing keys on unbind.
+- Added cleanup of the trusted key type on TEE driver registration
+  failure.
+- Hid key types from lookup until module initialization completes.
+- Flushed pending keys in unregister_key_type().
+- Reserved the former 'D' column in /proc/keys.
+
+v8:
+- Updated the series for the switch from assoc_array to rhashtable.
+- Rebased on next-20261210.
+- Updated the keygcbench results.
+- Checked KEY_FLAG_USER_ALIVE before reading keyring restrictions in
+  key_gc_flush() to avoid racing with restriction changes (Guicai Ma).
+- Protected the restriction reference drop on keyring allocation failure
+  with RCU. In unregister_key_type(), wait for outstanding RCU readers
+  before warning about a nonzero key count (Guicai Ma).
+- Unlinked the s390 cert_store keyring from its parent before invalidating
+  it so that GC cannot remove the link first (Anastasia Eskova).
+- Refunded link quota in keyring_gc() when removing invalidated keys
+  (Anastasia Eskova). After 50 invalidations, an empty keyring no longer
+  accounts for an extra 200 bytes.
+
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
+v5:
+- Moved TEE session lifetime synchronization before suppression of the
+  sysfs bind attributes.
+- Released conn->key in rxrpc_process_event() on failure of
+  init_connection_security().
+- Updated Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Stored the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
+
+v4:
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
+
+v3:
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
+
+v2:
+- Adapted the client subsystems to module pinning.
+
+VERSIONS
+========
+
+- v10:
+  https://lore.kernel.org/r/20261221000657.335245-1-jarkko@kernel.org/
+- v9:
+  https://lore.kernel.org/r/20261220200308.2963925-1-jarkko@kernel.org/
+- v8:
+  https://lore.kernel.org/r/20261212225653.4053928-1-jarkko@kernel.org/
+- v7:
+  https://lore.kernel.org/r/20261129170543.2915157-1-jarkko@kernel.org/
+- v6:
+  https://lore.kernel.org/r/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/r/20261108222719.304712-1-jarkko@kernel.org/
+- v4:
+  https://lore.kernel.org/r/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/r/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/r/20261103030226.2685251-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-nvme@lists.infradead.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: Marek Behún <kabel@kernel.org>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
+
+Jarkko Sakkinen (15):
+  KEYS: Refund quota for links removed by keyring_gc()
+  rxrpc: Release conn->key when init_connection_security() fails
+  KEYS: Run garbage collection on system_dfl_long_wq
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Move idmap key types into a separate module
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  36 +-
+ arch/s390/kernel/cert_store.c               | 191 ++++----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  65 +--
+ drivers/nvme/common/psk_key.c               |  74 +++
+ drivers/platform/cznic/turris-signing-key.c |  24 +-
+ fs/nfs/Makefile                             |   2 +-
+ fs/nfs/nfs4client.c                         |   1 +
+ fs/nfs/nfs4idmap.c                          |  79 +---
+ fs/nfs/nfs4idmap.h                          |  11 +
+ fs/nfs/nfs4idmap_keys.c                     |  72 +++
+ fs/smb/client/cifs_spnego.c                 |   6 +
+ fs/smb/client/cifsacl.c                     |   8 +-
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |  11 +
+ fs/smb/client/misc.c                        |  58 ++-
+ include/linux/key-type.h                    |  16 +-
+ include/linux/key.h                         |  15 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  64 +++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  19 +-
+ net/rxrpc/ar-internal.h                     |  53 +--
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 ++---
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +--
+ net/rxrpc/rxkad.c                           |  47 --
+ net/rxrpc/security.c                        | 185 ++++++++
+ net/rxrpc/server_key.c                      | 260 ++++++-----
+ security/keys/gc.c                          | 487 ++++++++++++--------
+ security/keys/internal.h                    |  22 +-
+ security/keys/key.c                         | 267 +++++------
+ security/keys/keyring.c                     |  95 ++--
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/request_key.c                 |  21 +-
+ security/keys/trusted-keys/trusted_tee.c    |  30 +-
+ 47 files changed, 1477 insertions(+), 1112 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+ create mode 100644 fs/nfs/nfs4idmap_keys.c
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+--
+2.47.3
 
